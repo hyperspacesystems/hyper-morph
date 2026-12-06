@@ -98,7 +98,8 @@ export function mergeIdentityOf(el, extra = [], warn = false) {
 }
 
 /**
- * Signatures of every non-ignored HTML script under root, excluding <head>.
+ * Signatures of every non-ignored HTML script under root. A whole-document merge passes
+ * the document element, so head scripts count too.
  * @param {Element} root
  * @param {(n: Node) => boolean} ignored
  * @param {string} baseURI

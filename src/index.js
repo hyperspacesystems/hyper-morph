@@ -381,6 +381,7 @@ function run({
   }
   let swapped = null;
   let scriptVetoes = null;
+  let executedScripts = [];
   if (before) {
     const ex = executeNewScripts(liveRoot, before, {
       ignored: o.ignored,
@@ -393,6 +394,7 @@ function run({
     loads.push(...ex.loads);
     swapped = ex.swapped;
     scriptVetoes = ex.vetoed;
+    executedScripts = ex.executed;
   }
 
   // A merged node's live node: its twin, the text node holding its text
@@ -459,6 +461,7 @@ function run({
     identities: ap.identities,
     moved: ap.moved,
     replaced: ap.replaced,
+    scripts: { executed: executedScripts, swapped: swapped || new Map() },
     stats,
   };
   if (lineage) report.lineage = lineage.finish(result.lineage, lookup);
