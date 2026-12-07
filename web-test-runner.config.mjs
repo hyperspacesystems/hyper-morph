@@ -35,6 +35,9 @@ let config = {
   `,
 
   testFramework: { config: { timeout: 20000 } },
+  // A release qualification runs this beside many other checks on one Mac, where a
+  // test page once took over the 30s default to start (2026-12-07).
+  browserStartTimeout: 120000,
   nodeResolve: true,
   coverage: true,
   coverageConfig: {
