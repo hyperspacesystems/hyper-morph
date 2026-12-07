@@ -16,6 +16,11 @@
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-07
+
+### Added
+- `report.scripts.swapped` maps each changed head or body script to the live element it replaced, so you can tell a changed script in an app from a newly added one.
+
 ## [1.7.0] - 2026-10-30
 
 ### Added
