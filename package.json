@@ -77,7 +77,7 @@
     "browser:install": "node scripts/chrome-for-testing/browser-runtime.cjs install",
     "test:browser": "web-test-runner",
     "test:debug": "web-test-runner --manual --open",
-    "test:chrome": "node scripts/run-browser-tests.mjs chromium",
+    "test:chrome": "node scripts/chrome-for-testing/browser-runtime.cjs install && node scripts/run-browser-tests.mjs chromium",
     "test:firefox": "node scripts/run-browser-tests.mjs firefox --concurrency 1",
     "test:webkit": "node scripts/run-browser-tests.mjs webkit",
     "test:all": "node scripts/run-browser-tests.mjs chromium,firefox,webkit --concurrency 1",
