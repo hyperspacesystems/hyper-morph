@@ -1,3 +1,4 @@
+import { setAttr } from "./set-attr.js";
 /**
  * scripts.js — script identity, JSON-merge recognition, inert clones, and
  * the execute-once pass.
@@ -126,8 +127,7 @@ export function makeInertScript(script, doc) {
   const container = doc.createElement("div");
   container.innerHTML = "<scr" + "ipt></scr" + "ipt>";
   const inert = container.firstChild;
-  for (const attr of script.attributes)
-    inert.setAttribute(attr.name, attr.value);
+  for (const attr of script.attributes) setAttr(inert, attr, attr.value);
   inert.textContent = script.textContent;
   return inert;
 }
@@ -157,7 +157,7 @@ export function executeNewScripts(root, before, o) {
     if (!isHtmlScript(el) || o.ignored(el) || o.skip.has(el)) continue;
     if (before.has(scriptSignature(el, o.baseURI))) continue;
     const fresh = el.ownerDocument.createElement("script");
-    for (const attr of el.attributes) fresh.setAttribute(attr.name, attr.value);
+    for (const attr of el.attributes) setAttr(fresh, attr, attr.value);
     fresh.textContent = el.textContent;
     if (o.beforeNodeAdded(fresh) === false) {
       vetoed?.add(el);

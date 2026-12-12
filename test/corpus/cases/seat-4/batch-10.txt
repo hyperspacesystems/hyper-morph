@@ -1,0 +1,807 @@
+=== base: makers-event-page-div-soup
+context: Event page of a community makerspace written entirely with divs: top bar with links, an event block with title, time, text and two buttons, a sidebar of other events and a footer line.
+tags: refactor, div-soup, repeated-siblings, near-identical-rows, pretty-printed
+
+--- before
+<div class="page" sid="page">
+  <div class="top" sid="top">
+    <div class="top__logo" sid="logo">Riverside Makers</div>
+    <div class="top__nav" sid="nav">
+      <div class="top__link" sid="l-events">Events</div>
+      <div class="top__link" sid="l-classes">Classes</div>
+      <div class="top__link" sid="l-join">Join</div>
+    </div>
+  </div>
+  <div class="content" sid="content">
+    <div class="event" sid="event">
+      <div class="event__title" sid="title">Soldering for beginners</div>
+      <div class="event__when" sid="when">Saturday 9 January, 10 am to 1 pm</div>
+      <div class="event__text" sid="text">Learn to solder through-hole parts and finish a blinking badge to take home. All tools and parts are provided.</div>
+      <div class="event__cta" sid="cta">
+        <div class="btn btn--primary" sid="btn-book">Book a place</div>
+        <div class="btn" sid="btn-share">Share</div>
+      </div>
+    </div>
+    <div class="side" sid="side">
+      <div class="side__title" sid="side-title">Also this month</div>
+      <div class="side__item" sid="si-1">Laser cutter safety, 16 January</div>
+      <div class="side__item" sid="si-2">Open workshop night, 21 January</div>
+      <div class="side__item" sid="si-3">Open workshop night, 28 January</div>
+    </div>
+  </div>
+  <div class="bottom" sid="bottom">
+    <div class="bottom__text" sid="addr">14 Canal Street, open Tuesday to Saturday</div>
+  </div>
+</div>
+
+--- edit: agent-semantic-landmarks
+kind: retag, wrap, attr-change, restructure
+actor: agent
+note: An agent replaces the div soup with landmark and text elements: header, nav with real links, main, article, heading, paragraphs, a link and a button, aside with a list, and a footer.
+---
+<div class="page" sid="page">
+  <header class="top" sid="top">
+    <div class="top__logo" sid="logo">Riverside Makers</div>
+    <nav class="top__nav" aria-label="Main" sid="nav">
+      <a class="top__link" href="/events" sid="l-events">Events</a>
+      <a class="top__link" href="/classes" sid="l-classes">Classes</a>
+      <a class="top__link" href="/join" sid="l-join">Join</a>
+    </nav>
+  </header>
+  <main class="content" sid="content">
+    <article class="event" sid="event">
+      <h1 class="event__title" sid="title">Soldering for beginners</h1>
+      <p class="event__when" sid="when">Saturday 9 January, 10 am to 1 pm</p>
+      <p class="event__text" sid="text">Learn to solder through-hole parts and finish a blinking badge to take home. All tools and parts are provided.</p>
+      <div class="event__cta" sid="cta">
+        <a class="btn btn--primary" href="/events/soldering/book" sid="btn-book">Book a place</a>
+        <button type="button" class="btn" sid="btn-share">Share</button>
+      </div>
+    </article>
+    <aside class="side" sid="side">
+      <h2 class="side__title" sid="side-title">Also this month</h2>
+      <ul class="side__list" sid="side-list">
+        <li class="side__item" sid="si-1">Laser cutter safety, 16 January</li>
+        <li class="side__item" sid="si-2">Open workshop night, 21 January</li>
+        <li class="side__item" sid="si-3">Open workshop night, 28 January</li>
+      </ul>
+    </aside>
+  </main>
+  <footer class="bottom" sid="bottom">
+    <p class="bottom__text" sid="addr">14 Canal Street, open Tuesday to Saturday</p>
+  </footer>
+</div>
+
+--- edit: editor-rename-side-to-related
+kind: class-toggle, attr-change
+actor: editor
+note: A developer renames the side block to related, so side, side__title and side__item become related, related__title and related__item.
+---
+<div class="page" sid="page">
+  <div class="top" sid="top">
+    <div class="top__logo" sid="logo">Riverside Makers</div>
+    <div class="top__nav" sid="nav">
+      <div class="top__link" sid="l-events">Events</div>
+      <div class="top__link" sid="l-classes">Classes</div>
+      <div class="top__link" sid="l-join">Join</div>
+    </div>
+  </div>
+  <div class="content" sid="content">
+    <div class="event" sid="event">
+      <div class="event__title" sid="title">Soldering for beginners</div>
+      <div class="event__when" sid="when">Saturday 9 January, 10 am to 1 pm</div>
+      <div class="event__text" sid="text">Learn to solder through-hole parts and finish a blinking badge to take home. All tools and parts are provided.</div>
+      <div class="event__cta" sid="cta">
+        <div class="btn btn--primary" sid="btn-book">Book a place</div>
+        <div class="btn" sid="btn-share">Share</div>
+      </div>
+    </div>
+    <div class="related" sid="side">
+      <div class="related__title" sid="side-title">Also this month</div>
+      <div class="related__item" sid="si-1">Laser cutter safety, 16 January</div>
+      <div class="related__item" sid="si-2">Open workshop night, 21 January</div>
+      <div class="related__item" sid="si-3">Open workshop night, 28 January</div>
+    </div>
+  </div>
+  <div class="bottom" sid="bottom">
+    <div class="bottom__text" sid="addr">14 Canal Street, open Tuesday to Saturday</div>
+  </div>
+</div>
+
+--- edit: change-end-time
+kind: text-edit
+actor: user
+note: Changes the end time of the event from 1 pm to 2 pm.
+---
+<div class="page" sid="page">
+  <div class="top" sid="top">
+    <div class="top__logo" sid="logo">Riverside Makers</div>
+    <div class="top__nav" sid="nav">
+      <div class="top__link" sid="l-events">Events</div>
+      <div class="top__link" sid="l-classes">Classes</div>
+      <div class="top__link" sid="l-join">Join</div>
+    </div>
+  </div>
+  <div class="content" sid="content">
+    <div class="event" sid="event">
+      <div class="event__title" sid="title">Soldering for beginners</div>
+      <div class="event__when" sid="when">Saturday 9 January, 10 am to 2 pm</div>
+      <div class="event__text" sid="text">Learn to solder through-hole parts and finish a blinking badge to take home. All tools and parts are provided.</div>
+      <div class="event__cta" sid="cta">
+        <div class="btn btn--primary" sid="btn-book">Book a place</div>
+        <div class="btn" sid="btn-share">Share</div>
+      </div>
+    </div>
+    <div class="side" sid="side">
+      <div class="side__title" sid="side-title">Also this month</div>
+      <div class="side__item" sid="si-1">Laser cutter safety, 16 January</div>
+      <div class="side__item" sid="si-2">Open workshop night, 21 January</div>
+      <div class="side__item" sid="si-3">Open workshop night, 28 January</div>
+    </div>
+  </div>
+  <div class="bottom" sid="bottom">
+    <div class="bottom__text" sid="addr">14 Canal Street, open Tuesday to Saturday</div>
+  </div>
+</div>
+
+--- edit: add-printing-clinic
+kind: insert-element
+actor: user
+note: Adds a new item to the sidebar list, a 3D printing clinic on 30 January, copied from the existing side item markup.
+---
+<div class="page" sid="page">
+  <div class="top" sid="top">
+    <div class="top__logo" sid="logo">Riverside Makers</div>
+    <div class="top__nav" sid="nav">
+      <div class="top__link" sid="l-events">Events</div>
+      <div class="top__link" sid="l-classes">Classes</div>
+      <div class="top__link" sid="l-join">Join</div>
+    </div>
+  </div>
+  <div class="content" sid="content">
+    <div class="event" sid="event">
+      <div class="event__title" sid="title">Soldering for beginners</div>
+      <div class="event__when" sid="when">Saturday 9 January, 10 am to 1 pm</div>
+      <div class="event__text" sid="text">Learn to solder through-hole parts and finish a blinking badge to take home. All tools and parts are provided.</div>
+      <div class="event__cta" sid="cta">
+        <div class="btn btn--primary" sid="btn-book">Book a place</div>
+        <div class="btn" sid="btn-share">Share</div>
+      </div>
+    </div>
+    <div class="side" sid="side">
+      <div class="side__title" sid="side-title">Also this month</div>
+      <div class="side__item" sid="si-1">Laser cutter safety, 16 January</div>
+      <div class="side__item" sid="si-2">Open workshop night, 21 January</div>
+      <div class="side__item" sid="si-3">Open workshop night, 28 January</div>
+      <div class="side__item" sid="si-4">3D printing clinic, 30 January</div>
+    </div>
+  </div>
+  <div class="bottom" sid="bottom">
+    <div class="bottom__text" sid="addr">14 Canal Street, open Tuesday to Saturday</div>
+  </div>
+</div>
+
+--- edit: delete-second-workshop-night
+kind: delete-element
+actor: user
+note: Deletes the 28 January workshop night from the sidebar. The 21 January item has the same title.
+---
+<div class="page" sid="page">
+  <div class="top" sid="top">
+    <div class="top__logo" sid="logo">Riverside Makers</div>
+    <div class="top__nav" sid="nav">
+      <div class="top__link" sid="l-events">Events</div>
+      <div class="top__link" sid="l-classes">Classes</div>
+      <div class="top__link" sid="l-join">Join</div>
+    </div>
+  </div>
+  <div class="content" sid="content">
+    <div class="event" sid="event">
+      <div class="event__title" sid="title">Soldering for beginners</div>
+      <div class="event__when" sid="when">Saturday 9 January, 10 am to 1 pm</div>
+      <div class="event__text" sid="text">Learn to solder through-hole parts and finish a blinking badge to take home. All tools and parts are provided.</div>
+      <div class="event__cta" sid="cta">
+        <div class="btn btn--primary" sid="btn-book">Book a place</div>
+        <div class="btn" sid="btn-share">Share</div>
+      </div>
+    </div>
+    <div class="side" sid="side">
+      <div class="side__title" sid="side-title">Also this month</div>
+      <div class="side__item" sid="si-1">Laser cutter safety, 16 January</div>
+      <div class="side__item" sid="si-2">Open workshop night, 21 January</div>
+    </div>
+  </div>
+  <div class="bottom" sid="bottom">
+    <div class="bottom__text" sid="addr">14 Canal Street, open Tuesday to Saturday</div>
+  </div>
+</div>
+
+--- edit: seats-left-line
+kind: insert-element
+actor: app
+note: The booking script adds a line under the date saying 6 places left.
+---
+<div class="page" sid="page">
+  <div class="top" sid="top">
+    <div class="top__logo" sid="logo">Riverside Makers</div>
+    <div class="top__nav" sid="nav">
+      <div class="top__link" sid="l-events">Events</div>
+      <div class="top__link" sid="l-classes">Classes</div>
+      <div class="top__link" sid="l-join">Join</div>
+    </div>
+  </div>
+  <div class="content" sid="content">
+    <div class="event" sid="event">
+      <div class="event__title" sid="title">Soldering for beginners</div>
+      <div class="event__when" sid="when">Saturday 9 January, 10 am to 1 pm</div>
+      <div class="event__seats" sid="seats">6 places left</div>
+      <div class="event__text" sid="text">Learn to solder through-hole parts and finish a blinking badge to take home. All tools and parts are provided.</div>
+      <div class="event__cta" sid="cta">
+        <div class="btn btn--primary" sid="btn-book">Book a place</div>
+        <div class="btn" sid="btn-share">Share</div>
+      </div>
+    </div>
+    <div class="side" sid="side">
+      <div class="side__title" sid="side-title">Also this month</div>
+      <div class="side__item" sid="si-1">Laser cutter safety, 16 January</div>
+      <div class="side__item" sid="si-2">Open workshop night, 21 January</div>
+      <div class="side__item" sid="si-3">Open workshop night, 28 January</div>
+    </div>
+  </div>
+  <div class="bottom" sid="bottom">
+    <div class="bottom__text" sid="addr">14 Canal Street, open Tuesday to Saturday</div>
+  </div>
+</div>
+
+--- both: change-end-time + delete-second-workshop-night
+<div class="page" sid="page">
+  <div class="top" sid="top">
+    <div class="top__logo" sid="logo">Riverside Makers</div>
+    <div class="top__nav" sid="nav">
+      <div class="top__link" sid="l-events">Events</div>
+      <div class="top__link" sid="l-classes">Classes</div>
+      <div class="top__link" sid="l-join">Join</div>
+    </div>
+  </div>
+  <div class="content" sid="content">
+    <div class="event" sid="event">
+      <div class="event__title" sid="title">Soldering for beginners</div>
+      <div class="event__when" sid="when">Saturday 9 January, 10 am to 2 pm</div>
+      <div class="event__text" sid="text">Learn to solder through-hole parts and finish a blinking badge to take home. All tools and parts are provided.</div>
+      <div class="event__cta" sid="cta">
+        <div class="btn btn--primary" sid="btn-book">Book a place</div>
+        <div class="btn" sid="btn-share">Share</div>
+      </div>
+    </div>
+    <div class="side" sid="side">
+      <div class="side__title" sid="side-title">Also this month</div>
+      <div class="side__item" sid="si-1">Laser cutter safety, 16 January</div>
+      <div class="side__item" sid="si-2">Open workshop night, 21 January</div>
+    </div>
+  </div>
+  <div class="bottom" sid="bottom">
+    <div class="bottom__text" sid="addr">14 Canal Street, open Tuesday to Saturday</div>
+  </div>
+</div>
+
+=== base: catering-quote-lines-table
+context: Quote page of a catering company: a table of five line items with quantity, unit price and total, and a grand total in the table footer. Two lines are both service staff.
+tags: refactor, tables, derived-values, repeated-siblings, near-identical-rows, pretty-printed
+
+--- before
+<section class="quote" sid="quote">
+  <h2 class="quote__title" sid="q-title">Quote 2207, Lindqvist wedding</h2>
+  <table class="lines" sid="lines">
+    <thead><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead>
+    <tbody sid="body">
+      <tr class="line" sid="ln-canapes"><td class="line__item">Canapé selection</td><td class="line__qty">120</td><td class="line__unit">$3.20</td><td class="line__total">$384.00</td></tr>
+      <tr class="line" sid="ln-mains"><td class="line__item">Main course, plated</td><td class="line__qty">60</td><td class="line__unit">$28.00</td><td class="line__total">$1,680.00</td></tr>
+      <tr class="line" sid="ln-dessert"><td class="line__item">Dessert platters</td><td class="line__qty">8</td><td class="line__unit">$24.00</td><td class="line__total">$192.00</td></tr>
+      <tr class="line" sid="ln-staff"><td class="line__item">Service staff, evening</td><td class="line__qty">6</td><td class="line__unit">$140.00</td><td class="line__total">$840.00</td></tr>
+      <tr class="line" sid="ln-staff2"><td class="line__item">Service staff, setup</td><td class="line__qty">2</td><td class="line__unit">$140.00</td><td class="line__total">$280.00</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="3">Total</td><td class="line__total" sid="grand">$3,376.00</td></tr></tfoot>
+  </table>
+</section>
+
+--- edit: agent-table-to-cards
+kind: restructure, replace-subtree, retag
+actor: agent
+note: An agent turns the table into a stack of cards: each row becomes an article with a heading and a description list, and the footer becomes a total line.
+---
+<section class="quote" sid="quote">
+  <h2 class="quote__title" sid="q-title">Quote 2207, Lindqvist wedding</h2>
+  <div class="lines" sid="lines">
+    <article class="line" sid="ln-canapes">
+      <h3 class="line__item">Canapé selection</h3>
+      <dl class="line__facts"><dt>Qty</dt><dd class="line__qty">120</dd><dt>Unit</dt><dd class="line__unit">$3.20</dd><dt>Total</dt><dd class="line__total">$384.00</dd></dl>
+    </article>
+    <article class="line" sid="ln-mains">
+      <h3 class="line__item">Main course, plated</h3>
+      <dl class="line__facts"><dt>Qty</dt><dd class="line__qty">60</dd><dt>Unit</dt><dd class="line__unit">$28.00</dd><dt>Total</dt><dd class="line__total">$1,680.00</dd></dl>
+    </article>
+    <article class="line" sid="ln-dessert">
+      <h3 class="line__item">Dessert platters</h3>
+      <dl class="line__facts"><dt>Qty</dt><dd class="line__qty">8</dd><dt>Unit</dt><dd class="line__unit">$24.00</dd><dt>Total</dt><dd class="line__total">$192.00</dd></dl>
+    </article>
+    <article class="line" sid="ln-staff">
+      <h3 class="line__item">Service staff, evening</h3>
+      <dl class="line__facts"><dt>Qty</dt><dd class="line__qty">6</dd><dt>Unit</dt><dd class="line__unit">$140.00</dd><dt>Total</dt><dd class="line__total">$840.00</dd></dl>
+    </article>
+    <article class="line" sid="ln-staff2">
+      <h3 class="line__item">Service staff, setup</h3>
+      <dl class="line__facts"><dt>Qty</dt><dd class="line__qty">2</dd><dt>Unit</dt><dd class="line__unit">$140.00</dd><dt>Total</dt><dd class="line__total">$280.00</dd></dl>
+    </article>
+  </div>
+  <p class="quote__total" sid="grand-row">Total <strong sid="grand">$3,376.00</strong></p>
+</section>
+
+--- edit: raise-mains-to-64
+kind: text-edit
+actor: user
+note: Raises the plated main course from 60 to 64 guests, so its total and the grand total both change.
+---
+<section class="quote" sid="quote">
+  <h2 class="quote__title" sid="q-title">Quote 2207, Lindqvist wedding</h2>
+  <table class="lines" sid="lines">
+    <thead><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead>
+    <tbody sid="body">
+      <tr class="line" sid="ln-canapes"><td class="line__item">Canapé selection</td><td class="line__qty">120</td><td class="line__unit">$3.20</td><td class="line__total">$384.00</td></tr>
+      <tr class="line" sid="ln-mains"><td class="line__item">Main course, plated</td><td class="line__qty">64</td><td class="line__unit">$28.00</td><td class="line__total">$1,792.00</td></tr>
+      <tr class="line" sid="ln-dessert"><td class="line__item">Dessert platters</td><td class="line__qty">8</td><td class="line__unit">$24.00</td><td class="line__total">$192.00</td></tr>
+      <tr class="line" sid="ln-staff"><td class="line__item">Service staff, evening</td><td class="line__qty">6</td><td class="line__unit">$140.00</td><td class="line__total">$840.00</td></tr>
+      <tr class="line" sid="ln-staff2"><td class="line__item">Service staff, setup</td><td class="line__qty">2</td><td class="line__unit">$140.00</td><td class="line__total">$280.00</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="3">Total</td><td class="line__total" sid="grand">$3,488.00</td></tr></tfoot>
+  </table>
+</section>
+
+--- edit: delete-dessert-line
+kind: delete-element, text-edit
+actor: user
+note: Deletes the dessert platters line, so the grand total drops by $192.00.
+---
+<section class="quote" sid="quote">
+  <h2 class="quote__title" sid="q-title">Quote 2207, Lindqvist wedding</h2>
+  <table class="lines" sid="lines">
+    <thead><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead>
+    <tbody sid="body">
+      <tr class="line" sid="ln-canapes"><td class="line__item">Canapé selection</td><td class="line__qty">120</td><td class="line__unit">$3.20</td><td class="line__total">$384.00</td></tr>
+      <tr class="line" sid="ln-mains"><td class="line__item">Main course, plated</td><td class="line__qty">60</td><td class="line__unit">$28.00</td><td class="line__total">$1,680.00</td></tr>
+      <tr class="line" sid="ln-staff"><td class="line__item">Service staff, evening</td><td class="line__qty">6</td><td class="line__unit">$140.00</td><td class="line__total">$840.00</td></tr>
+      <tr class="line" sid="ln-staff2"><td class="line__item">Service staff, setup</td><td class="line__qty">2</td><td class="line__unit">$140.00</td><td class="line__total">$280.00</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="3">Total</td><td class="line__total" sid="grand">$3,184.00</td></tr></tfoot>
+  </table>
+</section>
+
+--- edit: add-bar-service-line
+kind: insert-element, text-edit
+actor: user
+note: Adds a bar service line of $450.00 after the setup staff line, so the grand total goes up by that amount.
+---
+<section class="quote" sid="quote">
+  <h2 class="quote__title" sid="q-title">Quote 2207, Lindqvist wedding</h2>
+  <table class="lines" sid="lines">
+    <thead><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead>
+    <tbody sid="body">
+      <tr class="line" sid="ln-canapes"><td class="line__item">Canapé selection</td><td class="line__qty">120</td><td class="line__unit">$3.20</td><td class="line__total">$384.00</td></tr>
+      <tr class="line" sid="ln-mains"><td class="line__item">Main course, plated</td><td class="line__qty">60</td><td class="line__unit">$28.00</td><td class="line__total">$1,680.00</td></tr>
+      <tr class="line" sid="ln-dessert"><td class="line__item">Dessert platters</td><td class="line__qty">8</td><td class="line__unit">$24.00</td><td class="line__total">$192.00</td></tr>
+      <tr class="line" sid="ln-staff"><td class="line__item">Service staff, evening</td><td class="line__qty">6</td><td class="line__unit">$140.00</td><td class="line__total">$840.00</td></tr>
+      <tr class="line" sid="ln-staff2"><td class="line__item">Service staff, setup</td><td class="line__qty">2</td><td class="line__unit">$140.00</td><td class="line__total">$280.00</td></tr>
+      <tr class="line" sid="ln-bar"><td class="line__item">Bar service</td><td class="line__qty">1</td><td class="line__unit">$450.00</td><td class="line__total">$450.00</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="3">Total</td><td class="line__total" sid="grand">$3,826.00</td></tr></tfoot>
+  </table>
+</section>
+
+--- edit: tax-line-appears
+kind: insert-element, text-edit
+actor: app
+note: The quote script adds an 8 percent tax line after the last service line and adds the tax to the grand total.
+---
+<section class="quote" sid="quote">
+  <h2 class="quote__title" sid="q-title">Quote 2207, Lindqvist wedding</h2>
+  <table class="lines" sid="lines">
+    <thead><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead>
+    <tbody sid="body">
+      <tr class="line" sid="ln-canapes"><td class="line__item">Canapé selection</td><td class="line__qty">120</td><td class="line__unit">$3.20</td><td class="line__total">$384.00</td></tr>
+      <tr class="line" sid="ln-mains"><td class="line__item">Main course, plated</td><td class="line__qty">60</td><td class="line__unit">$28.00</td><td class="line__total">$1,680.00</td></tr>
+      <tr class="line" sid="ln-dessert"><td class="line__item">Dessert platters</td><td class="line__qty">8</td><td class="line__unit">$24.00</td><td class="line__total">$192.00</td></tr>
+      <tr class="line" sid="ln-staff"><td class="line__item">Service staff, evening</td><td class="line__qty">6</td><td class="line__unit">$140.00</td><td class="line__total">$840.00</td></tr>
+      <tr class="line" sid="ln-staff2"><td class="line__item">Service staff, setup</td><td class="line__qty">2</td><td class="line__unit">$140.00</td><td class="line__total">$280.00</td></tr>
+      <tr class="line line--tax" sid="ln-tax"><td class="line__item">Tax, 8%</td><td class="line__qty"></td><td class="line__unit"></td><td class="line__total">$270.08</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="3">Total</td><td class="line__total" sid="grand">$3,646.08</td></tr></tfoot>
+  </table>
+</section>
+
+--- edit: editor-num-classes
+kind: attr-change
+actor: editor
+note: A developer adds a num class to every quantity, unit and total cell so the stylesheet can right-align them.
+---
+<section class="quote" sid="quote">
+  <h2 class="quote__title" sid="q-title">Quote 2207, Lindqvist wedding</h2>
+  <table class="lines" sid="lines">
+    <thead><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead>
+    <tbody sid="body">
+      <tr class="line" sid="ln-canapes"><td class="line__item">Canapé selection</td><td class="line__qty num">120</td><td class="line__unit num">$3.20</td><td class="line__total num">$384.00</td></tr>
+      <tr class="line" sid="ln-mains"><td class="line__item">Main course, plated</td><td class="line__qty num">60</td><td class="line__unit num">$28.00</td><td class="line__total num">$1,680.00</td></tr>
+      <tr class="line" sid="ln-dessert"><td class="line__item">Dessert platters</td><td class="line__qty num">8</td><td class="line__unit num">$24.00</td><td class="line__total num">$192.00</td></tr>
+      <tr class="line" sid="ln-staff"><td class="line__item">Service staff, evening</td><td class="line__qty num">6</td><td class="line__unit num">$140.00</td><td class="line__total num">$840.00</td></tr>
+      <tr class="line" sid="ln-staff2"><td class="line__item">Service staff, setup</td><td class="line__qty num">2</td><td class="line__unit num">$140.00</td><td class="line__total num">$280.00</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="3">Total</td><td class="line__total num" sid="grand">$3,376.00</td></tr></tfoot>
+  </table>
+</section>
+
+--- both: raise-mains-to-64 + editor-num-classes
+<section class="quote" sid="quote">
+  <h2 class="quote__title" sid="q-title">Quote 2207, Lindqvist wedding</h2>
+  <table class="lines" sid="lines">
+    <thead><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead>
+    <tbody sid="body">
+      <tr class="line" sid="ln-canapes"><td class="line__item">Canapé selection</td><td class="line__qty num">120</td><td class="line__unit num">$3.20</td><td class="line__total num">$384.00</td></tr>
+      <tr class="line" sid="ln-mains"><td class="line__item">Main course, plated</td><td class="line__qty num">64</td><td class="line__unit num">$28.00</td><td class="line__total num">$1,792.00</td></tr>
+      <tr class="line" sid="ln-dessert"><td class="line__item">Dessert platters</td><td class="line__qty num">8</td><td class="line__unit num">$24.00</td><td class="line__total num">$192.00</td></tr>
+      <tr class="line" sid="ln-staff"><td class="line__item">Service staff, evening</td><td class="line__qty num">6</td><td class="line__unit num">$140.00</td><td class="line__total num">$840.00</td></tr>
+      <tr class="line" sid="ln-staff2"><td class="line__item">Service staff, setup</td><td class="line__qty num">2</td><td class="line__unit num">$140.00</td><td class="line__total num">$280.00</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="3">Total</td><td class="line__total num" sid="grand">$3,488.00</td></tr></tfoot>
+  </table>
+</section>
+
+=== base: elm-grove-visit-sections
+context: Visit page of a community centre with three sections of cards: rooms, hiring prices and a single card with opening hours and contact details.
+tags: refactor, sections, cards, repeated-siblings, pretty-printed
+
+--- before
+<main class="visit" sid="visit">
+  <section class="block" sid="sec-rooms">
+    <h2 sid="h-rooms">Our rooms</h2>
+    <div class="cards" sid="cards-rooms">
+      <article class="card" sid="c-hall"><h3>Main hall</h3><p>Seats 120. Sprung floor, stage and a kitchen hatch.</p></article>
+      <article class="card" sid="c-meeting"><h3>Meeting room</h3><p>Seats 14. Projector, whiteboard and tea station.</p></article>
+    </div>
+  </section>
+  <section class="block" sid="sec-hire">
+    <h2 sid="h-hire">Hiring a room</h2>
+    <div class="cards" sid="cards-hire">
+      <article class="card" sid="c-hall-hire"><h3>Main hall hire</h3><p>$45 an hour, minimum two hours.</p></article>
+      <article class="card" sid="c-meeting-hire"><h3>Meeting room hire</h3><p>$20 an hour, minimum one hour.</p></article>
+    </div>
+  </section>
+  <section class="block" sid="sec-info">
+    <h2 sid="h-info">Find us</h2>
+    <div class="cards" sid="cards-info">
+      <article class="card" sid="c-info">
+        <h3 sid="h-info-card">Hours and contact</h3>
+        <ul sid="hours"><li sid="hr-wk">Monday to Friday, 9 am to 9 pm</li><li sid="hr-we">Saturday, 10 am to 4 pm</li></ul>
+        <p class="contact" sid="contact">Call 555 0142 or email hello@elmgrove.example</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+--- edit: agent-merge-rooms-and-hire
+kind: restructure, move-cross-parent, delete-element, text-edit
+actor: agent
+note: An agent merges the hiring section into the rooms section: both hire cards move into the rooms card list, the hiring section and its heading disappear, and the heading becomes Rooms and hire.
+---
+<main class="visit" sid="visit">
+  <section class="block" sid="sec-rooms">
+    <h2 sid="h-rooms">Rooms and hire</h2>
+    <div class="cards" sid="cards-rooms">
+      <article class="card" sid="c-hall"><h3>Main hall</h3><p>Seats 120. Sprung floor, stage and a kitchen hatch.</p></article>
+      <article class="card" sid="c-meeting"><h3>Meeting room</h3><p>Seats 14. Projector, whiteboard and tea station.</p></article>
+      <article class="card" sid="c-hall-hire"><h3>Main hall hire</h3><p>$45 an hour, minimum two hours.</p></article>
+      <article class="card" sid="c-meeting-hire"><h3>Meeting room hire</h3><p>$20 an hour, minimum one hour.</p></article>
+    </div>
+  </section>
+  <section class="block" sid="sec-info">
+    <h2 sid="h-info">Find us</h2>
+    <div class="cards" sid="cards-info">
+      <article class="card" sid="c-info">
+        <h3 sid="h-info-card">Hours and contact</h3>
+        <ul sid="hours"><li sid="hr-wk">Monday to Friday, 9 am to 9 pm</li><li sid="hr-we">Saturday, 10 am to 4 pm</li></ul>
+        <p class="contact" sid="contact">Call 555 0142 or email hello@elmgrove.example</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+--- edit: split-hours-and-contact-card
+kind: split-block, move-cross-parent, insert-element, text-edit
+actor: user
+note: Splits the Hours and contact card into two cards: the first keeps the hours under a new title and the contact line moves into a new Contact card.
+---
+<main class="visit" sid="visit">
+  <section class="block" sid="sec-rooms">
+    <h2 sid="h-rooms">Our rooms</h2>
+    <div class="cards" sid="cards-rooms">
+      <article class="card" sid="c-hall"><h3>Main hall</h3><p>Seats 120. Sprung floor, stage and a kitchen hatch.</p></article>
+      <article class="card" sid="c-meeting"><h3>Meeting room</h3><p>Seats 14. Projector, whiteboard and tea station.</p></article>
+    </div>
+  </section>
+  <section class="block" sid="sec-hire">
+    <h2 sid="h-hire">Hiring a room</h2>
+    <div class="cards" sid="cards-hire">
+      <article class="card" sid="c-hall-hire"><h3>Main hall hire</h3><p>$45 an hour, minimum two hours.</p></article>
+      <article class="card" sid="c-meeting-hire"><h3>Meeting room hire</h3><p>$20 an hour, minimum one hour.</p></article>
+    </div>
+  </section>
+  <section class="block" sid="sec-info">
+    <h2 sid="h-info">Find us</h2>
+    <div class="cards" sid="cards-info">
+      <article class="card" sid="c-info">
+        <h3 sid="h-info-card">Opening hours</h3>
+        <ul sid="hours"><li sid="hr-wk">Monday to Friday, 9 am to 9 pm</li><li sid="hr-we">Saturday, 10 am to 4 pm</li></ul>
+      </article>
+      <article class="card" sid="c-contact"><h3 sid="h-contact">Contact</h3><p class="contact" sid="contact">Call 555 0142 or email hello@elmgrove.example</p></article>
+    </div>
+  </section>
+</main>
+
+--- edit: edit-hall-hire-price
+kind: text-edit
+actor: user
+note: Raises the main hall hire price from $45 to $48 an hour.
+---
+<main class="visit" sid="visit">
+  <section class="block" sid="sec-rooms">
+    <h2 sid="h-rooms">Our rooms</h2>
+    <div class="cards" sid="cards-rooms">
+      <article class="card" sid="c-hall"><h3>Main hall</h3><p>Seats 120. Sprung floor, stage and a kitchen hatch.</p></article>
+      <article class="card" sid="c-meeting"><h3>Meeting room</h3><p>Seats 14. Projector, whiteboard and tea station.</p></article>
+    </div>
+  </section>
+  <section class="block" sid="sec-hire">
+    <h2 sid="h-hire">Hiring a room</h2>
+    <div class="cards" sid="cards-hire">
+      <article class="card" sid="c-hall-hire"><h3>Main hall hire</h3><p>$48 an hour, minimum two hours.</p></article>
+      <article class="card" sid="c-meeting-hire"><h3>Meeting room hire</h3><p>$20 an hour, minimum one hour.</p></article>
+    </div>
+  </section>
+  <section class="block" sid="sec-info">
+    <h2 sid="h-info">Find us</h2>
+    <div class="cards" sid="cards-info">
+      <article class="card" sid="c-info">
+        <h3 sid="h-info-card">Hours and contact</h3>
+        <ul sid="hours"><li sid="hr-wk">Monday to Friday, 9 am to 9 pm</li><li sid="hr-we">Saturday, 10 am to 4 pm</li></ul>
+        <p class="contact" sid="contact">Call 555 0142 or email hello@elmgrove.example</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+--- edit: drag-meeting-room-first
+kind: reorder
+actor: user
+note: Drags the Meeting room card above the Main hall card in the rooms section.
+---
+<main class="visit" sid="visit">
+  <section class="block" sid="sec-rooms">
+    <h2 sid="h-rooms">Our rooms</h2>
+    <div class="cards" sid="cards-rooms">
+      <article class="card" sid="c-meeting"><h3>Meeting room</h3><p>Seats 14. Projector, whiteboard and tea station.</p></article>
+      <article class="card" sid="c-hall"><h3>Main hall</h3><p>Seats 120. Sprung floor, stage and a kitchen hatch.</p></article>
+    </div>
+  </section>
+  <section class="block" sid="sec-hire">
+    <h2 sid="h-hire">Hiring a room</h2>
+    <div class="cards" sid="cards-hire">
+      <article class="card" sid="c-hall-hire"><h3>Main hall hire</h3><p>$45 an hour, minimum two hours.</p></article>
+      <article class="card" sid="c-meeting-hire"><h3>Meeting room hire</h3><p>$20 an hour, minimum one hour.</p></article>
+    </div>
+  </section>
+  <section class="block" sid="sec-info">
+    <h2 sid="h-info">Find us</h2>
+    <div class="cards" sid="cards-info">
+      <article class="card" sid="c-info">
+        <h3 sid="h-info-card">Hours and contact</h3>
+        <ul sid="hours"><li sid="hr-wk">Monday to Friday, 9 am to 9 pm</li><li sid="hr-we">Saturday, 10 am to 4 pm</li></ul>
+        <p class="contact" sid="contact">Call 555 0142 or email hello@elmgrove.example</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+--- edit: open-now-badge
+kind: insert-element
+actor: app
+note: The page script adds an Open now badge under the title of the hours card because it is currently open.
+---
+<main class="visit" sid="visit">
+  <section class="block" sid="sec-rooms">
+    <h2 sid="h-rooms">Our rooms</h2>
+    <div class="cards" sid="cards-rooms">
+      <article class="card" sid="c-hall"><h3>Main hall</h3><p>Seats 120. Sprung floor, stage and a kitchen hatch.</p></article>
+      <article class="card" sid="c-meeting"><h3>Meeting room</h3><p>Seats 14. Projector, whiteboard and tea station.</p></article>
+    </div>
+  </section>
+  <section class="block" sid="sec-hire">
+    <h2 sid="h-hire">Hiring a room</h2>
+    <div class="cards" sid="cards-hire">
+      <article class="card" sid="c-hall-hire"><h3>Main hall hire</h3><p>$45 an hour, minimum two hours.</p></article>
+      <article class="card" sid="c-meeting-hire"><h3>Meeting room hire</h3><p>$20 an hour, minimum one hour.</p></article>
+    </div>
+  </section>
+  <section class="block" sid="sec-info">
+    <h2 sid="h-info">Find us</h2>
+    <div class="cards" sid="cards-info">
+      <article class="card" sid="c-info">
+        <h3 sid="h-info-card">Hours and contact</h3>
+        <span class="badge badge--open" sid="open-badge">Open now</span>
+        <ul sid="hours"><li sid="hr-wk">Monday to Friday, 9 am to 9 pm</li><li sid="hr-we">Saturday, 10 am to 4 pm</li></ul>
+        <p class="contact" sid="contact">Call 555 0142 or email hello@elmgrove.example</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+--- edit: editor-card-title-class
+kind: attr-change
+actor: editor
+note: A developer gives every card heading a card__title class.
+---
+<main class="visit" sid="visit">
+  <section class="block" sid="sec-rooms">
+    <h2 sid="h-rooms">Our rooms</h2>
+    <div class="cards" sid="cards-rooms">
+      <article class="card" sid="c-hall"><h3 class="card__title">Main hall</h3><p>Seats 120. Sprung floor, stage and a kitchen hatch.</p></article>
+      <article class="card" sid="c-meeting"><h3 class="card__title">Meeting room</h3><p>Seats 14. Projector, whiteboard and tea station.</p></article>
+    </div>
+  </section>
+  <section class="block" sid="sec-hire">
+    <h2 sid="h-hire">Hiring a room</h2>
+    <div class="cards" sid="cards-hire">
+      <article class="card" sid="c-hall-hire"><h3 class="card__title">Main hall hire</h3><p>$45 an hour, minimum two hours.</p></article>
+      <article class="card" sid="c-meeting-hire"><h3 class="card__title">Meeting room hire</h3><p>$20 an hour, minimum one hour.</p></article>
+    </div>
+  </section>
+  <section class="block" sid="sec-info">
+    <h2 sid="h-info">Find us</h2>
+    <div class="cards" sid="cards-info">
+      <article class="card" sid="c-info">
+        <h3 class="card__title" sid="h-info-card">Hours and contact</h3>
+        <ul sid="hours"><li sid="hr-wk">Monday to Friday, 9 am to 9 pm</li><li sid="hr-we">Saturday, 10 am to 4 pm</li></ul>
+        <p class="contact" sid="contact">Call 555 0142 or email hello@elmgrove.example</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+--- both: edit-hall-hire-price + open-now-badge
+<main class="visit" sid="visit">
+  <section class="block" sid="sec-rooms">
+    <h2 sid="h-rooms">Our rooms</h2>
+    <div class="cards" sid="cards-rooms">
+      <article class="card" sid="c-hall"><h3>Main hall</h3><p>Seats 120. Sprung floor, stage and a kitchen hatch.</p></article>
+      <article class="card" sid="c-meeting"><h3>Meeting room</h3><p>Seats 14. Projector, whiteboard and tea station.</p></article>
+    </div>
+  </section>
+  <section class="block" sid="sec-hire">
+    <h2 sid="h-hire">Hiring a room</h2>
+    <div class="cards" sid="cards-hire">
+      <article class="card" sid="c-hall-hire"><h3>Main hall hire</h3><p>$48 an hour, minimum two hours.</p></article>
+      <article class="card" sid="c-meeting-hire"><h3>Meeting room hire</h3><p>$20 an hour, minimum one hour.</p></article>
+    </div>
+  </section>
+  <section class="block" sid="sec-info">
+    <h2 sid="h-info">Find us</h2>
+    <div class="cards" sid="cards-info">
+      <article class="card" sid="c-info">
+        <h3 sid="h-info-card">Hours and contact</h3>
+        <span class="badge badge--open" sid="open-badge">Open now</span>
+        <ul sid="hours"><li sid="hr-wk">Monday to Friday, 9 am to 9 pm</li><li sid="hr-we">Saturday, 10 am to 4 pm</li></ul>
+        <p class="contact" sid="contact">Call 555 0142 or email hello@elmgrove.example</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+=== base: volunteer-signup-form-field-classes
+context: Volunteer signup form where every field is a label with a form-row class, a form-label span and a form-input control, followed by a skills checkbox group and a submit button.
+tags: refactor, forms, class-rename, form-state, repeated-siblings, compact
+
+--- before
+<form class="signup" action="/volunteer" method="post" sid="signup"><h2 class="signup__title" sid="title">Volunteer with us</h2><label class="form-row" sid="row-name"><span class="form-label" sid="lbl-name">Full name</span><input class="form-input" type="text" name="name" sid="in-name"></label><label class="form-row" sid="row-email"><span class="form-label" sid="lbl-email">Email</span><input class="form-input" type="email" name="email" sid="in-email"></label><label class="form-row" sid="row-shift"><span class="form-label" sid="lbl-shift">Preferred shift</span><select class="form-input" name="shift" sid="in-shift"><option value="sat-am" selected sid="opt-1">Saturday morning</option><option value="sat-pm" sid="opt-2">Saturday afternoon</option><option value="sun-am" sid="opt-3">Sunday morning</option></select></label><fieldset class="form-group" sid="skills"><legend sid="skills-legend">Skills</legend><label class="form-check" sid="ck-drive"><input type="checkbox" name="skills" value="driving"> Driving</label><label class="form-check" sid="ck-cook"><input type="checkbox" name="skills" value="cooking"> Cooking</label><label class="form-check" sid="ck-aid"><input type="checkbox" name="skills" value="first-aid"> First aid</label></fieldset><button type="submit" class="btn" sid="submit">Sign up</button></form>
+
+--- edit: agent-rename-form-classes
+kind: class-toggle, attr-change, multi
+actor: agent
+note: An agent renames the form- class prefix everywhere: form-row becomes field, form-label becomes field__label, form-input becomes field__input, and the group and check classes follow.
+---
+<form class="signup" action="/volunteer" method="post" sid="signup"><h2 class="signup__title" sid="title">Volunteer with us</h2><label class="field" sid="row-name"><span class="field__label" sid="lbl-name">Full name</span><input class="field__input" type="text" name="name" sid="in-name"></label><label class="field" sid="row-email"><span class="field__label" sid="lbl-email">Email</span><input class="field__input" type="email" name="email" sid="in-email"></label><label class="field" sid="row-shift"><span class="field__label" sid="lbl-shift">Preferred shift</span><select class="field__input" name="shift" sid="in-shift"><option value="sat-am" selected sid="opt-1">Saturday morning</option><option value="sat-pm" sid="opt-2">Saturday afternoon</option><option value="sun-am" sid="opt-3">Sunday morning</option></select></label><fieldset class="field-group" sid="skills"><legend sid="skills-legend">Skills</legend><label class="field-check" sid="ck-drive"><input type="checkbox" name="skills" value="driving"> Driving</label><label class="field-check" sid="ck-cook"><input type="checkbox" name="skills" value="cooking"> Cooking</label><label class="field-check" sid="ck-aid"><input type="checkbox" name="skills" value="first-aid"> First aid</label></fieldset><button type="submit" class="btn" sid="submit">Sign up</button></form>
+
+--- edit: type-volunteer-name
+kind: form-state, attr-change
+actor: user
+note: Types a name into the Full name input, which shows up as a value attribute in the saved file.
+---
+<form class="signup" action="/volunteer" method="post" sid="signup"><h2 class="signup__title" sid="title">Volunteer with us</h2><label class="form-row" sid="row-name"><span class="form-label" sid="lbl-name">Full name</span><input class="form-input" type="text" name="name" value="Maya Ortiz" sid="in-name"></label><label class="form-row" sid="row-email"><span class="form-label" sid="lbl-email">Email</span><input class="form-input" type="email" name="email" sid="in-email"></label><label class="form-row" sid="row-shift"><span class="form-label" sid="lbl-shift">Preferred shift</span><select class="form-input" name="shift" sid="in-shift"><option value="sat-am" selected sid="opt-1">Saturday morning</option><option value="sat-pm" sid="opt-2">Saturday afternoon</option><option value="sun-am" sid="opt-3">Sunday morning</option></select></label><fieldset class="form-group" sid="skills"><legend sid="skills-legend">Skills</legend><label class="form-check" sid="ck-drive"><input type="checkbox" name="skills" value="driving"> Driving</label><label class="form-check" sid="ck-cook"><input type="checkbox" name="skills" value="cooking"> Cooking</label><label class="form-check" sid="ck-aid"><input type="checkbox" name="skills" value="first-aid"> First aid</label></fieldset><button type="submit" class="btn" sid="submit">Sign up</button></form>
+
+--- edit: pick-sunday-shift
+kind: form-state
+actor: user
+note: Picks Sunday morning in the shift select, so the selected attribute moves from the first option to the third.
+---
+<form class="signup" action="/volunteer" method="post" sid="signup"><h2 class="signup__title" sid="title">Volunteer with us</h2><label class="form-row" sid="row-name"><span class="form-label" sid="lbl-name">Full name</span><input class="form-input" type="text" name="name" sid="in-name"></label><label class="form-row" sid="row-email"><span class="form-label" sid="lbl-email">Email</span><input class="form-input" type="email" name="email" sid="in-email"></label><label class="form-row" sid="row-shift"><span class="form-label" sid="lbl-shift">Preferred shift</span><select class="form-input" name="shift" sid="in-shift"><option value="sat-am" sid="opt-1">Saturday morning</option><option value="sat-pm" sid="opt-2">Saturday afternoon</option><option value="sun-am" selected sid="opt-3">Sunday morning</option></select></label><fieldset class="form-group" sid="skills"><legend sid="skills-legend">Skills</legend><label class="form-check" sid="ck-drive"><input type="checkbox" name="skills" value="driving"> Driving</label><label class="form-check" sid="ck-cook"><input type="checkbox" name="skills" value="cooking"> Cooking</label><label class="form-check" sid="ck-aid"><input type="checkbox" name="skills" value="first-aid"> First aid</label></fieldset><button type="submit" class="btn" sid="submit">Sign up</button></form>
+
+--- edit: tick-first-aid
+kind: form-state, attr-change
+actor: user
+note: Ticks the First aid checkbox, which adds a checked attribute.
+---
+<form class="signup" action="/volunteer" method="post" sid="signup"><h2 class="signup__title" sid="title">Volunteer with us</h2><label class="form-row" sid="row-name"><span class="form-label" sid="lbl-name">Full name</span><input class="form-input" type="text" name="name" sid="in-name"></label><label class="form-row" sid="row-email"><span class="form-label" sid="lbl-email">Email</span><input class="form-input" type="email" name="email" sid="in-email"></label><label class="form-row" sid="row-shift"><span class="form-label" sid="lbl-shift">Preferred shift</span><select class="form-input" name="shift" sid="in-shift"><option value="sat-am" selected sid="opt-1">Saturday morning</option><option value="sat-pm" sid="opt-2">Saturday afternoon</option><option value="sun-am" sid="opt-3">Sunday morning</option></select></label><fieldset class="form-group" sid="skills"><legend sid="skills-legend">Skills</legend><label class="form-check" sid="ck-drive"><input type="checkbox" name="skills" value="driving"> Driving</label><label class="form-check" sid="ck-cook"><input type="checkbox" name="skills" value="cooking"> Cooking</label><label class="form-check" sid="ck-aid"><input type="checkbox" name="skills" value="first-aid" checked> First aid</label></fieldset><button type="submit" class="btn" sid="submit">Sign up</button></form>
+
+--- edit: email-validation-error
+kind: class-toggle, attr-change, insert-element, multi
+actor: app
+note: The form script flags the email field as invalid: the row gets a has-error class, the input gets aria-invalid and an error message is added inside the row.
+---
+<form class="signup" action="/volunteer" method="post" sid="signup"><h2 class="signup__title" sid="title">Volunteer with us</h2><label class="form-row" sid="row-name"><span class="form-label" sid="lbl-name">Full name</span><input class="form-input" type="text" name="name" sid="in-name"></label><label class="form-row has-error" sid="row-email"><span class="form-label" sid="lbl-email">Email</span><input class="form-input" type="email" name="email" aria-invalid="true" sid="in-email"><span class="form-error" role="alert" sid="err-email">Enter a valid email address</span></label><label class="form-row" sid="row-shift"><span class="form-label" sid="lbl-shift">Preferred shift</span><select class="form-input" name="shift" sid="in-shift"><option value="sat-am" selected sid="opt-1">Saturday morning</option><option value="sat-pm" sid="opt-2">Saturday afternoon</option><option value="sun-am" sid="opt-3">Sunday morning</option></select></label><fieldset class="form-group" sid="skills"><legend sid="skills-legend">Skills</legend><label class="form-check" sid="ck-drive"><input type="checkbox" name="skills" value="driving"> Driving</label><label class="form-check" sid="ck-cook"><input type="checkbox" name="skills" value="cooking"> Cooking</label><label class="form-check" sid="ck-aid"><input type="checkbox" name="skills" value="first-aid"> First aid</label></fieldset><button type="submit" class="btn" sid="submit">Sign up</button></form>
+
+--- edit: editor-input-attribute-order
+kind: reformat
+actor: editor
+note: A developer puts type and name before class on the name and email inputs. Only the attribute order changes.
+---
+<form class="signup" action="/volunteer" method="post" sid="signup"><h2 class="signup__title" sid="title">Volunteer with us</h2><label class="form-row" sid="row-name"><span class="form-label" sid="lbl-name">Full name</span><input type="text" name="name" class="form-input" sid="in-name"></label><label class="form-row" sid="row-email"><span class="form-label" sid="lbl-email">Email</span><input type="email" name="email" class="form-input" sid="in-email"></label><label class="form-row" sid="row-shift"><span class="form-label" sid="lbl-shift">Preferred shift</span><select class="form-input" name="shift" sid="in-shift"><option value="sat-am" selected sid="opt-1">Saturday morning</option><option value="sat-pm" sid="opt-2">Saturday afternoon</option><option value="sun-am" sid="opt-3">Sunday morning</option></select></label><fieldset class="form-group" sid="skills"><legend sid="skills-legend">Skills</legend><label class="form-check" sid="ck-drive"><input type="checkbox" name="skills" value="driving"> Driving</label><label class="form-check" sid="ck-cook"><input type="checkbox" name="skills" value="cooking"> Cooking</label><label class="form-check" sid="ck-aid"><input type="checkbox" name="skills" value="first-aid"> First aid</label></fieldset><button type="submit" class="btn" sid="submit">Sign up</button></form>
+
+--- both: tick-first-aid + agent-rename-form-classes
+<form class="signup" action="/volunteer" method="post" sid="signup"><h2 class="signup__title" sid="title">Volunteer with us</h2><label class="field" sid="row-name"><span class="field__label" sid="lbl-name">Full name</span><input class="field__input" type="text" name="name" sid="in-name"></label><label class="field" sid="row-email"><span class="field__label" sid="lbl-email">Email</span><input class="field__input" type="email" name="email" sid="in-email"></label><label class="field" sid="row-shift"><span class="field__label" sid="lbl-shift">Preferred shift</span><select class="field__input" name="shift" sid="in-shift"><option value="sat-am" selected sid="opt-1">Saturday morning</option><option value="sat-pm" sid="opt-2">Saturday afternoon</option><option value="sun-am" sid="opt-3">Sunday morning</option></select></label><fieldset class="field-group" sid="skills"><legend sid="skills-legend">Skills</legend><label class="field-check" sid="ck-drive"><input type="checkbox" name="skills" value="driving"> Driving</label><label class="field-check" sid="ck-cook"><input type="checkbox" name="skills" value="cooking"> Cooking</label><label class="field-check" sid="ck-aid"><input type="checkbox" name="skills" value="first-aid" checked> First aid</label></fieldset><button type="submit" class="btn" sid="submit">Sign up</button></form>
+
+=== base: bakery-visit-page-redundant-wrappers
+context: Visit page of a bakery with three banded sections, each holding one inner wrap div around its heading and content, which is the same wrapper repeated three times.
+tags: refactor, unwrap, near-identical-sections, compact
+
+--- before
+<main class="bakery" sid="main"><section class="band" sid="s-hours"><div class="wrap" sid="w-hours"><h2 sid="h-hours">Opening hours</h2><ul class="hours" sid="hours"><li sid="hr-1">Tuesday to Friday, 7 am to 3 pm</li><li sid="hr-2">Saturday, 8 am to 2 pm</li><li sid="hr-3">Sunday and Monday, closed</li></ul></div></section><section class="band" sid="s-orders"><div class="wrap" sid="w-orders"><h2 sid="h-orders">Pre-order for the weekend</h2><p sid="p-orders">Orders close on Thursday at noon. Collect on Friday after 2 pm or on Saturday morning.</p><a class="btn" href="/order" sid="order-btn">Place an order</a></div></section><section class="band" sid="s-find"><div class="wrap" sid="w-find"><h2 sid="h-find">Find us</h2><p sid="p-find">22 Mill Lane, next to the post office.</p><div class="map" sid="map"><img src="/img/map.png" alt="Map showing 22 Mill Lane" width="320" height="180"></div></div></section></main>
+
+--- edit: agent-unwrap-wrap-divs
+kind: unwrap, class-toggle, multi
+actor: agent
+note: An agent removes the three inner wrap divs, promotes their children into the sections and moves the wrap class onto each section.
+---
+<main class="bakery" sid="main"><section class="band wrap" sid="s-hours"><h2 sid="h-hours">Opening hours</h2><ul class="hours" sid="hours"><li sid="hr-1">Tuesday to Friday, 7 am to 3 pm</li><li sid="hr-2">Saturday, 8 am to 2 pm</li><li sid="hr-3">Sunday and Monday, closed</li></ul></section><section class="band wrap" sid="s-orders"><h2 sid="h-orders">Pre-order for the weekend</h2><p sid="p-orders">Orders close on Thursday at noon. Collect on Friday after 2 pm or on Saturday morning.</p><a class="btn" href="/order" sid="order-btn">Place an order</a></section><section class="band wrap" sid="s-find"><h2 sid="h-find">Find us</h2><p sid="p-find">22 Mill Lane, next to the post office.</p><div class="map" sid="map"><img src="/img/map.png" alt="Map showing 22 Mill Lane" width="320" height="180"></div></section></main>
+
+--- edit: saturday-closes-at-one
+kind: text-edit
+actor: user
+note: Changes the Saturday closing time from 2 pm to 1 pm.
+---
+<main class="bakery" sid="main"><section class="band" sid="s-hours"><div class="wrap" sid="w-hours"><h2 sid="h-hours">Opening hours</h2><ul class="hours" sid="hours"><li sid="hr-1">Tuesday to Friday, 7 am to 3 pm</li><li sid="hr-2">Saturday, 8 am to 1 pm</li><li sid="hr-3">Sunday and Monday, closed</li></ul></div></section><section class="band" sid="s-orders"><div class="wrap" sid="w-orders"><h2 sid="h-orders">Pre-order for the weekend</h2><p sid="p-orders">Orders close on Thursday at noon. Collect on Friday after 2 pm or on Saturday morning.</p><a class="btn" href="/order" sid="order-btn">Place an order</a></div></section><section class="band" sid="s-find"><div class="wrap" sid="w-find"><h2 sid="h-find">Find us</h2><p sid="p-find">22 Mill Lane, next to the post office.</p><div class="map" sid="map"><img src="/img/map.png" alt="Map showing 22 Mill Lane" width="320" height="180"></div></div></section></main>
+
+--- edit: orders-close-wednesday
+kind: text-edit
+actor: user
+note: Moves the order deadline from Thursday at noon to Wednesday at 6 pm.
+---
+<main class="bakery" sid="main"><section class="band" sid="s-hours"><div class="wrap" sid="w-hours"><h2 sid="h-hours">Opening hours</h2><ul class="hours" sid="hours"><li sid="hr-1">Tuesday to Friday, 7 am to 3 pm</li><li sid="hr-2">Saturday, 8 am to 2 pm</li><li sid="hr-3">Sunday and Monday, closed</li></ul></div></section><section class="band" sid="s-orders"><div class="wrap" sid="w-orders"><h2 sid="h-orders">Pre-order for the weekend</h2><p sid="p-orders">Orders close on Wednesday at 6 pm. Collect on Friday after 2 pm or on Saturday morning.</p><a class="btn" href="/order" sid="order-btn">Place an order</a></div></section><section class="band" sid="s-find"><div class="wrap" sid="w-find"><h2 sid="h-find">Find us</h2><p sid="p-find">22 Mill Lane, next to the post office.</p><div class="map" sid="map"><img src="/img/map.png" alt="Map showing 22 Mill Lane" width="320" height="180"></div></div></section></main>
+
+--- edit: delete-map
+kind: delete-element
+actor: user
+note: Deletes the map block and its image from the Find us section.
+---
+<main class="bakery" sid="main"><section class="band" sid="s-hours"><div class="wrap" sid="w-hours"><h2 sid="h-hours">Opening hours</h2><ul class="hours" sid="hours"><li sid="hr-1">Tuesday to Friday, 7 am to 3 pm</li><li sid="hr-2">Saturday, 8 am to 2 pm</li><li sid="hr-3">Sunday and Monday, closed</li></ul></div></section><section class="band" sid="s-orders"><div class="wrap" sid="w-orders"><h2 sid="h-orders">Pre-order for the weekend</h2><p sid="p-orders">Orders close on Thursday at noon. Collect on Friday after 2 pm or on Saturday morning.</p><a class="btn" href="/order" sid="order-btn">Place an order</a></div></section><section class="band" sid="s-find"><div class="wrap" sid="w-find"><h2 sid="h-find">Find us</h2><p sid="p-find">22 Mill Lane, next to the post office.</p></div></section></main>
+
+--- edit: closed-today-notice
+kind: insert-element
+actor: app
+note: The page script adds a notice at the top of the page that says the bakery is closed today.
+---
+<main class="bakery" sid="main"><p class="notice" role="status" sid="notice">We are closed today.</p><section class="band" sid="s-hours"><div class="wrap" sid="w-hours"><h2 sid="h-hours">Opening hours</h2><ul class="hours" sid="hours"><li sid="hr-1">Tuesday to Friday, 7 am to 3 pm</li><li sid="hr-2">Saturday, 8 am to 2 pm</li><li sid="hr-3">Sunday and Monday, closed</li></ul></div></section><section class="band" sid="s-orders"><div class="wrap" sid="w-orders"><h2 sid="h-orders">Pre-order for the weekend</h2><p sid="p-orders">Orders close on Thursday at noon. Collect on Friday after 2 pm or on Saturday morning.</p><a class="btn" href="/order" sid="order-btn">Place an order</a></div></section><section class="band" sid="s-find"><div class="wrap" sid="w-find"><h2 sid="h-find">Find us</h2><p sid="p-find">22 Mill Lane, next to the post office.</p><div class="map" sid="map"><img src="/img/map.png" alt="Map showing 22 Mill Lane" width="320" height="180"></div></div></section></main>
+
+--- edit: editor-bold-deadline
+kind: format-inline
+actor: editor
+note: A developer wraps the deadline Thursday at noon in a strong element.
+---
+<main class="bakery" sid="main"><section class="band" sid="s-hours"><div class="wrap" sid="w-hours"><h2 sid="h-hours">Opening hours</h2><ul class="hours" sid="hours"><li sid="hr-1">Tuesday to Friday, 7 am to 3 pm</li><li sid="hr-2">Saturday, 8 am to 2 pm</li><li sid="hr-3">Sunday and Monday, closed</li></ul></div></section><section class="band" sid="s-orders"><div class="wrap" sid="w-orders"><h2 sid="h-orders">Pre-order for the weekend</h2><p sid="p-orders">Orders close on <strong>Thursday at noon</strong>. Collect on Friday after 2 pm or on Saturday morning.</p><a class="btn" href="/order" sid="order-btn">Place an order</a></div></section><section class="band" sid="s-find"><div class="wrap" sid="w-find"><h2 sid="h-find">Find us</h2><p sid="p-find">22 Mill Lane, next to the post office.</p><div class="map" sid="map"><img src="/img/map.png" alt="Map showing 22 Mill Lane" width="320" height="180"></div></div></section></main>
+
+--- both: saturday-closes-at-one + agent-unwrap-wrap-divs
+<main class="bakery" sid="main"><section class="band wrap" sid="s-hours"><h2 sid="h-hours">Opening hours</h2><ul class="hours" sid="hours"><li sid="hr-1">Tuesday to Friday, 7 am to 3 pm</li><li sid="hr-2">Saturday, 8 am to 1 pm</li><li sid="hr-3">Sunday and Monday, closed</li></ul></section><section class="band wrap" sid="s-orders"><h2 sid="h-orders">Pre-order for the weekend</h2><p sid="p-orders">Orders close on Thursday at noon. Collect on Friday after 2 pm or on Saturday morning.</p><a class="btn" href="/order" sid="order-btn">Place an order</a></section><section class="band wrap" sid="s-find"><h2 sid="h-find">Find us</h2><p sid="p-find">22 Mill Lane, next to the post office.</p><div class="map" sid="map"><img src="/img/map.png" alt="Map showing 22 Mill Lane" width="320" height="180"></div></section></main>

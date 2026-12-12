@@ -1,0 +1,91 @@
+{
+  "reproductions": {
+    "R23 a list of sizes: each side appends a different size": [
+      "body: got \"<p>Sizes 8,10,12,16 in stock</p>\", want \"<p>Sizes 8,10,12,14,16 in stock</p>\""
+    ],
+    "A1.6 One tab swaps two tags in a JSON data attribute array while the other renames the second tag; alpha disappears": [
+      "body: got \"<div data-tags=\\\"[&quot;beta&quot;,&quot;gamma&quot;]\\\"></div>\", want \"<div data-tags=\\\"[&quot;gamma&quot;,&quot;alpha&quot;]\\\"></div>\""
+    ],
+    "A1.7 One tab reorders a keyed JSON array in a data attribute while the other edits a field of one item; the local t": [
+      "body: got \"<div data-items=\\\"[{&quot;id&quot;:1,&quot;v&quot;:&quot;A&quot;},{&quot;id&quot;:2,&quot;v&quot;:&quot;b&quot;}]\\\"></div>\", want \"<div data-items=\\\"[{&quot;id&quot;:2,&quot;v&quot;:&quot;b&quot;},{&quot;id&quot;:1,&quot;v&quot;:&quot;A&quot;}]\\\"></div>\""
+    ],
+    "A1.8 One tab deletes organic from a grocery list item while the other converts the list into a two-column table; th": [
+      "body: got \"<table><tbody><tr><td>Milk</td><td>organic</td></tr><tr><td>Eggs</td><td>organic</td></tr></tbody></table>\", want \"<table><tbody><tr><td>Milk</td><td></td></tr><tr><td>Eggs</td><td>organic</td></tr></tbody></table>\""
+    ],
+    "A1.9 One tab edits Buy milk to Buy oat milk in a list while the other replaces the list with a heading and a table;": [
+      "body: got \"<h2>Buy oat milk and eggs</h2><table><tbody><tr><td>Buy milk</td></tr><tr><td>Buy eggs</td></tr></tbody></table>\", want \"<h2>Buy milk and eggs</h2><table><tbody><tr><td>Buy oat milk</td></tr><tr><td>Buy eggs</td></tr></tbody></table>\""
+    ],
+    "A1.10 One tab cuts a word from the first paragraph and pastes it into the second while the other tab edits that same": [
+      "body: got \"<div><p>Alpha BRAVO charlie</p><p>Delta bravo echo</p></div>\", want \"<div><p>Alpha charlie</p><p>Delta BRAVO echo</p></div>\""
+    ],
+    "A1.16 Two people open different panels in a tabbed view that hides panels with inline style=\"display: none\"; both De": [
+      "body: got \"<div><section style=\\\"display: none\\\">Overview</section><section>Details</section><section>Settings</section></div>\", want \"<div><section style=\\\"display: none\\\">Overview</section><section style=\\\"display: none\\\">Details</section><section>Settings</section></div>\""
+    ],
+    "A1.20 An author puts merge-literal on a template to keep attributes inside it literal, and two tabs edit an image's ": [
+      "body: got \"<template merge-literal=\\\"\\\"><img alt=\\\"big red fast car\\\"></template>\", want \"<template merge-literal=\\\"\\\"><img alt=\\\"red fast car\\\"></template>\""
+    ],
+    "A1.23 In a section whose heading has an id, one tab inserts a paragraph before two identical Add buttons and edits t": [
+      "body: got \"<h1 id=\\\"t\\\">List</h1><p>Intro</p><button>Add</button><button>Add task</button><p>Done</p>\", want \"<h1 id=\\\"t\\\">List</h1><p>Intro</p><button>Add task</button><button>Add</button><p>Done</p>\""
+    ],
+    "A1.24 Two tabs swap different pairs of items in a list while the remote tab also appends Zebra then Apple; the merge": [
+      "body: got \"<ul><li>2</li><li>1</li><li>4</li><li>3</li><li>Apple</li><li>Zebra</li></ul>\", want \"<ul><li>2</li><li>1</li><li>4</li><li>3</li><li>Zebra</li><li>Apple</li></ul>\""
+    ],
+    "A2.1 Tab A, on an indented page, deletes \"apple pie\", adds \"new item\" after \"milk\", and marks \"pie\"; tab B deletes ": [
+      "conflicts: got [], want [\"text\"]"
+    ],
+    "A2.2 On an indented to-do list, tab A deletes \"buy blue\", adds \"new ok\" after \"milk\" and marks the last row; tab B ": [
+      "conflicts: got [], want [\"text\"]"
+    ],
+    "A2.4 A map widget stores its points in a data attribute as an array of {x,y} objects without ids. Tab A moves the s": [
+      "body: got \"<div data-t=\\\"[{&quot;x&quot;:1,&quot;y&quot;:2},{&quot;x&quot;:3,&quot;y&quot;:4},{&quot;x&quot;:5,&quot;y&quot;:6}]\\\"></div>\", want \"<div data-t=\\\"[{&quot;x&quot;:1,&quot;y&quot;:2},{&quot;x&quot;:30,&quot;y&quot;:4},{&quot;x&quot;:5,&quot;y&quot;:6}]\\\"></div>\""
+    ],
+    "A2.5 A data attribute holds a list of records without ids. Tab A inserts a record at the front, tab B edits the las": [
+      "body: got \"<div data-items=\\\"[{&quot;v&quot;:&quot;a&quot;},{&quot;v&quot;:&quot;b2&quot;}]\\\"></div>\", want \"<div data-items=\\\"[{&quot;v&quot;:&quot;new&quot;},{&quot;v&quot;:&quot;a&quot;},{&quot;v&quot;:&quot;b2&quot;}]\\\"></div>\""
+    ],
+    "A2.6 A chart stores rows as an array of arrays. Tab A changes a value in the second row, tab B appends a third row;": [
+      "body: got \"<div data-t=\\\"[[1,2],[3,4],[5,6]]\\\"></div>\", want \"<div data-t=\\\"[[1,2],[3,40],[5,6]]\\\"></div>\""
+    ],
+    "A2.7 A data attribute holds a list of records without ids. Tab A deletes the middle record, tab B edits the last re": [
+      "body: got \"<div data-items=\\\"[{&quot;v&quot;:&quot;a&quot;},{&quot;v&quot;:&quot;b&quot;},{&quot;v&quot;:&quot;c2&quot;}]\\\"></div>\", want \"<div data-items=\\\"[{&quot;v&quot;:&quot;a&quot;},{&quot;v&quot;:&quot;c2&quot;}]\\\"></div>\""
+    ],
+    "A2.8 A card keeps {\"id\":<19-digit id>,\"title\",\"done\"} in a data attribute. Tab A renames the title, tab B ticks don": [
+      "body: got \"<div data-s=\\\"{&quot;id&quot;:1234567890123456789,&quot;title&quot;:&quot;a&quot;,&quot;done&quot;:true}\\\"></div>\", want \"<div data-s=\\\"{&quot;id&quot;:1234567890123456789,&quot;title&quot;:&quot;a2&quot;,&quot;done&quot;:true}\\\"></div>\""
+    ],
+    "A2.9 A footer says \"Call (555) 123-4567 now\". Tab A fixes the last digits, tab B fixes the area code; the merged pa": [
+      "body: got \"<p>Call (556) 123-4568 now</p>\", want \"<p>Call (556) 123-4567 now</p>\""
+    ],
+    "A2.10 Same as the dashed phone number but written +1 555 123 4567: tab A edits the last block, tab B the first block": [
+      "body: got \"<p>Call +1 556 123 4568 now</p>\", want \"<p>Call +1 556 123 4567 now</p>\""
+    ],
+    "A2.11 A billing note shows \"Card 4111 1111 1111 1111\". Tab A corrects the last group, tab B the first group; the mer": [
+      "body: got \"<p>Card 4112 1111 1111 1112 ok</p>\", want \"<p>Card 4112 1111 1111 1111 ok</p>\""
+    ],
+    "A2.19 Tab A switches to B. Tab B adds a new tab C, which becomes the active tab. The merged tab bar has B and C both": [
+      "body: got \"<div><button class=\\\"tab\\\">A</button><button class=\\\"tab active\\\">B</button><button class=\\\"tab\\\">C</button><button class=\\\"tab active\\\">D</button></div>\", want \"<div><button class=\\\"tab\\\">A</button><button class=\\\"tab\\\">B</button><button class=\\\"tab\\\">C</button><button class=\\\"tab active\\\">D</button></div>\""
+    ],
+    "A2.20 Tab B splits a section in two after paragraph one. Tab A appends a new paragraph after \"two\" (the end of the s": [
+      "body: got \"<section><h2>T</h2><p>one</p><p>new</p></section><section><p>two</p></section>\", want \"<section><h2>T</h2><p>one</p></section><section><p>two</p><p>new</p></section>\""
+    ],
+    "A2.21 Tab A deletes paragraph \"two\"; tab B splits the section so \"two\" starts the second section. The deleted paragr": [
+      "body: got \"<section><h2>T</h2><p>one</p></section><section><p>two</p><p>three</p></section>\", want \"<section><h2>T</h2><p>one</p></section><section><p>three</p></section>\""
+    ],
+    "A2.22 Tab B turns a shopping list into a table; tab A deleted \"Eggs\" before. The merged table still has the Eggs row": [
+      "body: got \"<table><tbody><tr><td>Milk</td></tr><tr><td>Eggs</td></tr><tr><td>Tea</td></tr></tbody></table>\", want \"<table><tbody><tr><td>Milk</td></tr><tr><td>Tea</td></tr></tbody></table>\""
+    ],
+    "A2.23 Tab A adds \"N\" between rows T and B; tab B deletes T and edits B to B2. The merged list puts N after B2, not b": [
+      "body: got \"<ul><li>B2</li><li>N</li><li>C</li></ul>\", want \"<ul><li>N</li><li>B2</li><li>C</li></ul>\""
+    ],
+    "A2.24 On a shopping list, tab A deletes \"milk\"; tab B types \"oat\" right after \"milk\". One tab ends with \"Buy milk oa": [
+      "body: got \"<ul><li>Buy milk oat eggs</li></ul>\", want \"<ul><li>Buy oat eggs</li></ul>\""
+    ],
+    "A2.25 Tab A changes \"big\" to \"small\"; tab B types \"very\" right before \"big\". One tab keeps only \"very big\" (A's chan": [
+      "body: got \"<p>Hello very big world</p>\", want \"<p>Hello very small world</p>\""
+    ],
+    "A2.26 Tab A deletes a bold word; tab B types a word right after it. Depending on the tab, the bold word returns or t": [
+      "body: got \"<p>Hello <b>big</b> wide world</p>\", want \"<p>Hello wide world</p>\""
+    ]
+  },
+  "laws": {
+    "law-4-indentation/flat": [285]
+  }
+}

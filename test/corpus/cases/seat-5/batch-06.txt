@@ -1,0 +1,995 @@
+=== base: page-builder-sixteen-level-chain
+context: A bike shop hero section saved by a page builder plugin: a heading, a paragraph and a button, each at the bottom of a long chain of single-child wrapper divs.
+tags: deep-nesting, single-child-chains, tabs, empty-elements, pretty-printed
+
+--- before
+<div class="pb-page">
+	<section class="pb-section pb-section--boxed" data-pb-type="section">
+		<div class="pb-section-inner">
+			<div class="pb-container">
+				<div class="pb-row">
+					<div class="pb-column pb-col-100" data-pb-type="column">
+						<div class="pb-column-inner">
+							<div class="pb-widget-wrap pb-populated">
+								<div class="pb-element pb-widget-heading" data-pb-type="widget">
+									<div class="pb-element-inner">
+										<div class="pb-widget-container">
+											<h2 class="pb-heading-title" sid="hero-title">Spring tune-ups, booked online</h2>
+										</div>
+									</div>
+								</div>
+								<div class="pb-element pb-widget-text" data-pb-type="widget">
+									<div class="pb-element-inner">
+										<div class="pb-widget-container">
+											<div class="pb-text-editor pb-clearfix">
+												<p sid="hero-copy">Pick a slot, drop the bike off, and we'll text you when it's ready.</p>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="pb-element pb-widget-button" data-pb-type="widget" sid="button-widget">
+									<div class="pb-element-inner">
+										<div class="pb-widget-container">
+											<div class="pb-button-wrapper">
+												<a class="pb-button" href="/book" sid="hero-button">
+													<span class="pb-button-content-wrapper">
+														<span class="pb-button-icon">
+															<i class="icon-calendar" aria-hidden="true"></i>
+														</span>
+														<span class="pb-button-text">Book a tune-up</span>
+													</span>
+												</a>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</div>
+
+--- edit: user-edits-hero-copy
+kind: text-insert
+actor: user
+note: The shop owner types an extra phrase into the paragraph that sits eleven wrappers deep.
+---
+<div class="pb-page">
+	<section class="pb-section pb-section--boxed" data-pb-type="section">
+		<div class="pb-section-inner">
+			<div class="pb-container">
+				<div class="pb-row">
+					<div class="pb-column pb-col-100" data-pb-type="column">
+						<div class="pb-column-inner">
+							<div class="pb-widget-wrap pb-populated">
+								<div class="pb-element pb-widget-heading" data-pb-type="widget">
+									<div class="pb-element-inner">
+										<div class="pb-widget-container">
+											<h2 class="pb-heading-title" sid="hero-title">Spring tune-ups, booked online</h2>
+										</div>
+									</div>
+								</div>
+								<div class="pb-element pb-widget-text" data-pb-type="widget">
+									<div class="pb-element-inner">
+										<div class="pb-widget-container">
+											<div class="pb-text-editor pb-clearfix">
+												<p sid="hero-copy">Pick a slot, drop the bike off, and we'll text you, usually within two days, when it's ready.</p>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="pb-element pb-widget-button" data-pb-type="widget" sid="button-widget">
+									<div class="pb-element-inner">
+										<div class="pb-widget-container">
+											<div class="pb-button-wrapper">
+												<a class="pb-button" href="/book" sid="hero-button">
+													<span class="pb-button-content-wrapper">
+														<span class="pb-button-icon">
+															<i class="icon-calendar" aria-hidden="true"></i>
+														</span>
+														<span class="pb-button-text">Book a tune-up</span>
+													</span>
+												</a>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</div>
+
+--- edit: agent-flattens-builder-wrappers
+kind: unwrap, restructure, reformat
+actor: agent
+note: An agent replaces the whole builder chain with a plain section holding the heading, paragraph and link, re-indented with spaces.
+---
+<section class="hero">
+  <h2 class="hero__title" sid="hero-title">Spring tune-ups, booked online</h2>
+  <p class="hero__copy" sid="hero-copy">Pick a slot, drop the bike off, and we'll text you when it's ready.</p>
+  <a class="button" href="/book" sid="hero-button"><i class="icon-calendar" aria-hidden="true"></i> Book a tune-up</a>
+</section>
+
+--- edit: app-adds-motion-wrapper-mid-chain
+kind: wrap, reformat
+actor: app
+note: The page builder updates and re-saves the page with a new motion wrapper in the middle of the chain, so every line below it gains one tab.
+---
+<div class="pb-page">
+	<section class="pb-section pb-section--boxed" data-pb-type="section">
+		<div class="pb-section-inner">
+			<div class="pb-container">
+				<div class="pb-row">
+					<div class="pb-column pb-col-100" data-pb-type="column">
+						<div class="pb-column-inner">
+							<div class="pb-motion-effects" data-pb-motion="fade-up">
+								<div class="pb-widget-wrap pb-populated">
+									<div class="pb-element pb-widget-heading" data-pb-type="widget">
+										<div class="pb-element-inner">
+											<div class="pb-widget-container">
+												<h2 class="pb-heading-title" sid="hero-title">Spring tune-ups, booked online</h2>
+											</div>
+										</div>
+									</div>
+									<div class="pb-element pb-widget-text" data-pb-type="widget">
+										<div class="pb-element-inner">
+											<div class="pb-widget-container">
+												<div class="pb-text-editor pb-clearfix">
+													<p sid="hero-copy">Pick a slot, drop the bike off, and we'll text you when it's ready.</p>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="pb-element pb-widget-button" data-pb-type="widget" sid="button-widget">
+										<div class="pb-element-inner">
+											<div class="pb-widget-container">
+												<div class="pb-button-wrapper">
+													<a class="pb-button" href="/book" sid="hero-button">
+														<span class="pb-button-content-wrapper">
+															<span class="pb-button-icon">
+																<i class="icon-calendar" aria-hidden="true"></i>
+															</span>
+															<span class="pb-button-text">Book a tune-up</span>
+														</span>
+													</a>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</div>
+
+--- edit: user-duplicates-button-widget
+kind: duplicate, text-edit, attr-change
+actor: user
+note: The owner duplicates the button widget in the builder and changes the copy into a phone link.
+---
+<div class="pb-page">
+	<section class="pb-section pb-section--boxed" data-pb-type="section">
+		<div class="pb-section-inner">
+			<div class="pb-container">
+				<div class="pb-row">
+					<div class="pb-column pb-col-100" data-pb-type="column">
+						<div class="pb-column-inner">
+							<div class="pb-widget-wrap pb-populated">
+								<div class="pb-element pb-widget-heading" data-pb-type="widget">
+									<div class="pb-element-inner">
+										<div class="pb-widget-container">
+											<h2 class="pb-heading-title" sid="hero-title">Spring tune-ups, booked online</h2>
+										</div>
+									</div>
+								</div>
+								<div class="pb-element pb-widget-text" data-pb-type="widget">
+									<div class="pb-element-inner">
+										<div class="pb-widget-container">
+											<div class="pb-text-editor pb-clearfix">
+												<p sid="hero-copy">Pick a slot, drop the bike off, and we'll text you when it's ready.</p>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="pb-element pb-widget-button" data-pb-type="widget" sid="button-widget">
+									<div class="pb-element-inner">
+										<div class="pb-widget-container">
+											<div class="pb-button-wrapper">
+												<a class="pb-button" href="/book" sid="hero-button">
+													<span class="pb-button-content-wrapper">
+														<span class="pb-button-icon">
+															<i class="icon-calendar" aria-hidden="true"></i>
+														</span>
+														<span class="pb-button-text">Book a tune-up</span>
+													</span>
+												</a>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="pb-element pb-widget-button" data-pb-type="widget" sid="call-widget">
+									<div class="pb-element-inner">
+										<div class="pb-widget-container">
+											<div class="pb-button-wrapper">
+												<a class="pb-button" href="tel:+441132460917" sid="call-button">
+													<span class="pb-button-content-wrapper">
+														<span class="pb-button-icon">
+															<i class="icon-phone" aria-hidden="true"></i>
+														</span>
+														<span class="pb-button-text">Call the workshop</span>
+													</span>
+												</a>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</div>
+
+--- edit: user-rewords-button
+kind: text-edit
+actor: user
+note: The owner changes the button text from Book a tune-up to Book your tune-up.
+---
+<div class="pb-page">
+	<section class="pb-section pb-section--boxed" data-pb-type="section">
+		<div class="pb-section-inner">
+			<div class="pb-container">
+				<div class="pb-row">
+					<div class="pb-column pb-col-100" data-pb-type="column">
+						<div class="pb-column-inner">
+							<div class="pb-widget-wrap pb-populated">
+								<div class="pb-element pb-widget-heading" data-pb-type="widget">
+									<div class="pb-element-inner">
+										<div class="pb-widget-container">
+											<h2 class="pb-heading-title" sid="hero-title">Spring tune-ups, booked online</h2>
+										</div>
+									</div>
+								</div>
+								<div class="pb-element pb-widget-text" data-pb-type="widget">
+									<div class="pb-element-inner">
+										<div class="pb-widget-container">
+											<div class="pb-text-editor pb-clearfix">
+												<p sid="hero-copy">Pick a slot, drop the bike off, and we'll text you when it's ready.</p>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="pb-element pb-widget-button" data-pb-type="widget" sid="button-widget">
+									<div class="pb-element-inner">
+										<div class="pb-widget-container">
+											<div class="pb-button-wrapper">
+												<a class="pb-button" href="/book" sid="hero-button">
+													<span class="pb-button-content-wrapper">
+														<span class="pb-button-icon">
+															<i class="icon-calendar" aria-hidden="true"></i>
+														</span>
+														<span class="pb-button-text">Book your tune-up</span>
+													</span>
+												</a>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</div>
+
+--- edit: editor-removes-empty-icon
+kind: delete-element
+actor: editor
+note: Someone deletes the icon span and its empty i element from the button.
+---
+<div class="pb-page">
+	<section class="pb-section pb-section--boxed" data-pb-type="section">
+		<div class="pb-section-inner">
+			<div class="pb-container">
+				<div class="pb-row">
+					<div class="pb-column pb-col-100" data-pb-type="column">
+						<div class="pb-column-inner">
+							<div class="pb-widget-wrap pb-populated">
+								<div class="pb-element pb-widget-heading" data-pb-type="widget">
+									<div class="pb-element-inner">
+										<div class="pb-widget-container">
+											<h2 class="pb-heading-title" sid="hero-title">Spring tune-ups, booked online</h2>
+										</div>
+									</div>
+								</div>
+								<div class="pb-element pb-widget-text" data-pb-type="widget">
+									<div class="pb-element-inner">
+										<div class="pb-widget-container">
+											<div class="pb-text-editor pb-clearfix">
+												<p sid="hero-copy">Pick a slot, drop the bike off, and we'll text you when it's ready.</p>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="pb-element pb-widget-button" data-pb-type="widget" sid="button-widget">
+									<div class="pb-element-inner">
+										<div class="pb-widget-container">
+											<div class="pb-button-wrapper">
+												<a class="pb-button" href="/book" sid="hero-button">
+													<span class="pb-button-content-wrapper">
+														<span class="pb-button-text">Book a tune-up</span>
+													</span>
+												</a>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</div>
+
+--- both: user-edits-hero-copy + user-rewords-button
+<div class="pb-page">
+	<section class="pb-section pb-section--boxed" data-pb-type="section">
+		<div class="pb-section-inner">
+			<div class="pb-container">
+				<div class="pb-row">
+					<div class="pb-column pb-col-100" data-pb-type="column">
+						<div class="pb-column-inner">
+							<div class="pb-widget-wrap pb-populated">
+								<div class="pb-element pb-widget-heading" data-pb-type="widget">
+									<div class="pb-element-inner">
+										<div class="pb-widget-container">
+											<h2 class="pb-heading-title" sid="hero-title">Spring tune-ups, booked online</h2>
+										</div>
+									</div>
+								</div>
+								<div class="pb-element pb-widget-text" data-pb-type="widget">
+									<div class="pb-element-inner">
+										<div class="pb-widget-container">
+											<div class="pb-text-editor pb-clearfix">
+												<p sid="hero-copy">Pick a slot, drop the bike off, and we'll text you, usually within two days, when it's ready.</p>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="pb-element pb-widget-button" data-pb-type="widget" sid="button-widget">
+									<div class="pb-element-inner">
+										<div class="pb-widget-container">
+											<div class="pb-button-wrapper">
+												<a class="pb-button" href="/book" sid="hero-button">
+													<span class="pb-button-content-wrapper">
+														<span class="pb-button-icon">
+															<i class="icon-calendar" aria-hidden="true"></i>
+														</span>
+														<span class="pb-button-text">Book your tune-up</span>
+													</span>
+												</a>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</div>
+
+=== base: nursery-email-outlook-conditionals
+context: A plant nursery order email with Outlook conditional comments wrapped around and between the column divs, plus label comments.
+tags: comments, conditional-comments, email-html, pretty-printed
+
+--- before
+<div class="email-body" style="background:#F3F1EC">
+<!--[if mso]><table role="presentation" width="600" align="center"><tr><td><![endif]-->
+<div class="wrap" style="max-width:600px;margin:0 auto">
+  <!-- header -->
+  <div class="hdr" sid="hdr"><img src="https://img.fernlane.co/logo.png" width="120" alt="Fern Lane"></div>
+  <!-- hero -->
+  <div class="hero" sid="hero">
+    <h1 sid="hero-title">Your spring box ships Monday</h1>
+    <p sid="hero-text">Six perennials, two bags of peat-free compost and a planting plan for a north-facing border.</p>
+  </div>
+  <!--[if mso]></td></tr><tr><td><![endif]-->
+  <div class="cols" sid="cols">
+    <!--[if mso]><table role="presentation" width="100%"><tr><td width="50%" valign="top"><![endif]-->
+    <div class="col" sid="col-left"><p>Hellebore 'Ivory Prince'</p><p class="qty">x2</p></div>
+    <!--[if mso]></td><td width="50%" valign="top"><![endif]-->
+    <div class="col" sid="col-right"><p>Brunnera 'Jack Frost'</p><p class="qty">x2</p></div>
+    <!--[if mso]></td></tr></table><![endif]-->
+  </div>
+  <!-- footer -->
+  <div class="ftr" sid="ftr"><p>Fern Lane Nursery, Hebden Bridge</p></div>
+</div>
+<!--[if mso]></td></tr></table><![endif]-->
+</div>
+
+--- edit: agent-strips-outlook-comments
+kind: other
+actor: agent
+note: An agent drops Outlook support and deletes every conditional comment; the ordinary label comments stay.
+---
+<div class="email-body" style="background:#F3F1EC">
+<div class="wrap" style="max-width:600px;margin:0 auto">
+  <!-- header -->
+  <div class="hdr" sid="hdr"><img src="https://img.fernlane.co/logo.png" width="120" alt="Fern Lane"></div>
+  <!-- hero -->
+  <div class="hero" sid="hero">
+    <h1 sid="hero-title">Your spring box ships Monday</h1>
+    <p sid="hero-text">Six perennials, two bags of peat-free compost and a planting plan for a north-facing border.</p>
+  </div>
+  <div class="cols" sid="cols">
+    <div class="col" sid="col-left"><p>Hellebore 'Ivory Prince'</p><p class="qty">x2</p></div>
+    <div class="col" sid="col-right"><p>Brunnera 'Jack Frost'</p><p class="qty">x2</p></div>
+  </div>
+  <!-- footer -->
+  <div class="ftr" sid="ftr"><p>Fern Lane Nursery, Hebden Bridge</p></div>
+</div>
+</div>
+
+--- edit: user-edits-hero-count
+kind: text-edit
+actor: user
+note: The marketer changes Six perennials to Eight perennials in the hero text.
+---
+<div class="email-body" style="background:#F3F1EC">
+<!--[if mso]><table role="presentation" width="600" align="center"><tr><td><![endif]-->
+<div class="wrap" style="max-width:600px;margin:0 auto">
+  <!-- header -->
+  <div class="hdr" sid="hdr"><img src="https://img.fernlane.co/logo.png" width="120" alt="Fern Lane"></div>
+  <!-- hero -->
+  <div class="hero" sid="hero">
+    <h1 sid="hero-title">Your spring box ships Monday</h1>
+    <p sid="hero-text">Eight perennials, two bags of peat-free compost and a planting plan for a north-facing border.</p>
+  </div>
+  <!--[if mso]></td></tr><tr><td><![endif]-->
+  <div class="cols" sid="cols">
+    <!--[if mso]><table role="presentation" width="100%"><tr><td width="50%" valign="top"><![endif]-->
+    <div class="col" sid="col-left"><p>Hellebore 'Ivory Prince'</p><p class="qty">x2</p></div>
+    <!--[if mso]></td><td width="50%" valign="top"><![endif]-->
+    <div class="col" sid="col-right"><p>Brunnera 'Jack Frost'</p><p class="qty">x2</p></div>
+    <!--[if mso]></td></tr></table><![endif]-->
+  </div>
+  <!-- footer -->
+  <div class="ftr" sid="ftr"><p>Fern Lane Nursery, Hebden Bridge</p></div>
+</div>
+<!--[if mso]></td></tr></table><![endif]-->
+</div>
+
+--- edit: editor-adds-third-column
+kind: duplicate, text-edit, insert-element
+actor: editor
+note: Someone copies the right column and its separator comment to make a third plant, and changes the widths inside every column comment from 50% to 33%.
+---
+<div class="email-body" style="background:#F3F1EC">
+<!--[if mso]><table role="presentation" width="600" align="center"><tr><td><![endif]-->
+<div class="wrap" style="max-width:600px;margin:0 auto">
+  <!-- header -->
+  <div class="hdr" sid="hdr"><img src="https://img.fernlane.co/logo.png" width="120" alt="Fern Lane"></div>
+  <!-- hero -->
+  <div class="hero" sid="hero">
+    <h1 sid="hero-title">Your spring box ships Monday</h1>
+    <p sid="hero-text">Six perennials, two bags of peat-free compost and a planting plan for a north-facing border.</p>
+  </div>
+  <!--[if mso]></td></tr><tr><td><![endif]-->
+  <div class="cols" sid="cols">
+    <!--[if mso]><table role="presentation" width="100%"><tr><td width="33%" valign="top"><![endif]-->
+    <div class="col" sid="col-left"><p>Hellebore 'Ivory Prince'</p><p class="qty">x2</p></div>
+    <!--[if mso]></td><td width="33%" valign="top"><![endif]-->
+    <div class="col" sid="col-right"><p>Brunnera 'Jack Frost'</p><p class="qty">x2</p></div>
+    <!--[if mso]></td><td width="33%" valign="top"><![endif]-->
+    <div class="col" sid="col-third"><p>Pulmonaria 'Blue Ensign'</p><p class="qty">x2</p></div>
+    <!--[if mso]></td></tr></table><![endif]-->
+  </div>
+  <!-- footer -->
+  <div class="ftr" sid="ftr"><p>Fern Lane Nursery, Hebden Bridge</p></div>
+</div>
+<!--[if mso]></td></tr></table><![endif]-->
+</div>
+
+--- edit: user-swaps-columns
+kind: reorder
+actor: user
+note: The marketer swaps the two plant columns; the conditional comments between them stay where they were.
+---
+<div class="email-body" style="background:#F3F1EC">
+<!--[if mso]><table role="presentation" width="600" align="center"><tr><td><![endif]-->
+<div class="wrap" style="max-width:600px;margin:0 auto">
+  <!-- header -->
+  <div class="hdr" sid="hdr"><img src="https://img.fernlane.co/logo.png" width="120" alt="Fern Lane"></div>
+  <!-- hero -->
+  <div class="hero" sid="hero">
+    <h1 sid="hero-title">Your spring box ships Monday</h1>
+    <p sid="hero-text">Six perennials, two bags of peat-free compost and a planting plan for a north-facing border.</p>
+  </div>
+  <!--[if mso]></td></tr><tr><td><![endif]-->
+  <div class="cols" sid="cols">
+    <!--[if mso]><table role="presentation" width="100%"><tr><td width="50%" valign="top"><![endif]-->
+    <div class="col" sid="col-right"><p>Brunnera 'Jack Frost'</p><p class="qty">x2</p></div>
+    <!--[if mso]></td><td width="50%" valign="top"><![endif]-->
+    <div class="col" sid="col-left"><p>Hellebore 'Ivory Prince'</p><p class="qty">x2</p></div>
+    <!--[if mso]></td></tr></table><![endif]-->
+  </div>
+  <!-- footer -->
+  <div class="ftr" sid="ftr"><p>Fern Lane Nursery, Hebden Bridge</p></div>
+</div>
+<!--[if mso]></td></tr></table><![endif]-->
+</div>
+
+--- edit: app-inlines-css
+kind: style-change
+actor: app
+note: The email service inlines the stylesheet, writing long style attributes onto the heading, the paragraph and both columns.
+---
+<div class="email-body" style="background:#F3F1EC">
+<!--[if mso]><table role="presentation" width="600" align="center"><tr><td><![endif]-->
+<div class="wrap" style="max-width:600px;margin:0 auto">
+  <!-- header -->
+  <div class="hdr" sid="hdr"><img src="https://img.fernlane.co/logo.png" width="120" alt="Fern Lane"></div>
+  <!-- hero -->
+  <div class="hero" sid="hero">
+    <h1 sid="hero-title" style="font-family:Georgia,serif;font-size:28px;line-height:34px;color:#2E3B2C;margin:0 0 12px">Your spring box ships Monday</h1>
+    <p sid="hero-text" style="font-family:Arial,sans-serif;font-size:16px;line-height:24px;color:#3F4A3C;margin:0">Six perennials, two bags of peat-free compost and a planting plan for a north-facing border.</p>
+  </div>
+  <!--[if mso]></td></tr><tr><td><![endif]-->
+  <div class="cols" sid="cols">
+    <!--[if mso]><table role="presentation" width="100%"><tr><td width="50%" valign="top"><![endif]-->
+    <div class="col" sid="col-left" style="display:inline-block;width:50%;vertical-align:top"><p>Hellebore 'Ivory Prince'</p><p class="qty">x2</p></div>
+    <!--[if mso]></td><td width="50%" valign="top"><![endif]-->
+    <div class="col" sid="col-right" style="display:inline-block;width:50%;vertical-align:top"><p>Brunnera 'Jack Frost'</p><p class="qty">x2</p></div>
+    <!--[if mso]></td></tr></table><![endif]-->
+  </div>
+  <!-- footer -->
+  <div class="ftr" sid="ftr"><p>Fern Lane Nursery, Hebden Bridge</p></div>
+</div>
+<!--[if mso]></td></tr></table><![endif]-->
+</div>
+
+--- edit: app-inserts-preheader
+kind: insert-element
+actor: app
+note: The email service inserts a hidden preheader div padded with zero-width non-joiner and no-break space entities at the top.
+---
+<div class="email-body" style="background:#F3F1EC">
+<div class="preheader" style="display:none;max-height:0;overflow:hidden">Your plants are packed and ready. &zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;</div>
+<!--[if mso]><table role="presentation" width="600" align="center"><tr><td><![endif]-->
+<div class="wrap" style="max-width:600px;margin:0 auto">
+  <!-- header -->
+  <div class="hdr" sid="hdr"><img src="https://img.fernlane.co/logo.png" width="120" alt="Fern Lane"></div>
+  <!-- hero -->
+  <div class="hero" sid="hero">
+    <h1 sid="hero-title">Your spring box ships Monday</h1>
+    <p sid="hero-text">Six perennials, two bags of peat-free compost and a planting plan for a north-facing border.</p>
+  </div>
+  <!--[if mso]></td></tr><tr><td><![endif]-->
+  <div class="cols" sid="cols">
+    <!--[if mso]><table role="presentation" width="100%"><tr><td width="50%" valign="top"><![endif]-->
+    <div class="col" sid="col-left"><p>Hellebore 'Ivory Prince'</p><p class="qty">x2</p></div>
+    <!--[if mso]></td><td width="50%" valign="top"><![endif]-->
+    <div class="col" sid="col-right"><p>Brunnera 'Jack Frost'</p><p class="qty">x2</p></div>
+    <!--[if mso]></td></tr></table><![endif]-->
+  </div>
+  <!-- footer -->
+  <div class="ftr" sid="ftr"><p>Fern Lane Nursery, Hebden Bridge</p></div>
+</div>
+<!--[if mso]></td></tr></table><![endif]-->
+</div>
+
+--- both: agent-strips-outlook-comments + user-edits-hero-count
+<div class="email-body" style="background:#F3F1EC">
+<div class="wrap" style="max-width:600px;margin:0 auto">
+  <!-- header -->
+  <div class="hdr" sid="hdr"><img src="https://img.fernlane.co/logo.png" width="120" alt="Fern Lane"></div>
+  <!-- hero -->
+  <div class="hero" sid="hero">
+    <h1 sid="hero-title">Your spring box ships Monday</h1>
+    <p sid="hero-text">Eight perennials, two bags of peat-free compost and a planting plan for a north-facing border.</p>
+  </div>
+  <div class="cols" sid="cols">
+    <div class="col" sid="col-left"><p>Hellebore 'Ivory Prince'</p><p class="qty">x2</p></div>
+    <div class="col" sid="col-right"><p>Brunnera 'Jack Frost'</p><p class="qty">x2</p></div>
+  </div>
+  <!-- footer -->
+  <div class="ftr" sid="ftr"><p>Fern Lane Nursery, Hebden Bridge</p></div>
+</div>
+</div>
+
+=== base: react-basket-comment-separators
+context: A shopping basket drawer rendered on the server by React and MUI, with empty comment separators between text parts, generated class hashes and empty placeholder boxes.
+tags: comments, empty-elements, deep-nesting, derived-values, compact
+
+--- before
+<div class="MuiDrawer-root"><div class="MuiPaper-root MuiDrawer-paper css-1160xiw"><div class="MuiBox-root css-0"><div class="MuiStack-root css-j7qwjs"><h6 class="MuiTypography-root MuiTypography-h6 css-1anx036">Your basket (<!-- -->3<!-- --> items)</h6><ul class="MuiList-root css-1uzmcsd"><li class="MuiListItem-root css-1ugrfmc" sid="item-oat"><div class="MuiListItemText-root css-1tsvksn"><span class="MuiTypography-root css-yb0lig">Oat milk, 1 L</span><p class="MuiTypography-root css-8ki5ln">£<!-- -->1.65<!-- --> × <!-- -->2</p></div><div class="MuiBox-root css-0"></div></li><li class="MuiListItem-root css-1ugrfmc" sid="item-loaf"><div class="MuiListItemText-root css-1tsvksn"><span class="MuiTypography-root css-yb0lig">Sourdough loaf</span><p class="MuiTypography-root css-8ki5ln">£<!-- -->3.20<!-- --> × <!-- -->1</p></div><div class="MuiBox-root css-0"></div></li><li class="MuiListItem-root css-1ugrfmc" sid="item-eggs"><div class="MuiListItemText-root css-1tsvksn"><span class="MuiTypography-root css-yb0lig">Free-range eggs, 6</span><p class="MuiTypography-root css-8ki5ln">£<!-- -->2.45<!-- --> × <!-- -->1</p></div><div class="MuiBox-root css-0"></div></li></ul><p class="MuiTypography-root css-9l3uo3" sid="total">Total £<!-- -->8.95</p></div></div></div></div>
+
+--- edit: user-adds-third-oat-milk
+kind: text-edit
+actor: user
+note: The shopper presses plus on oat milk; the quantity and the total change inside text that React split with empty comments.
+---
+<div class="MuiDrawer-root"><div class="MuiPaper-root MuiDrawer-paper css-1160xiw"><div class="MuiBox-root css-0"><div class="MuiStack-root css-j7qwjs"><h6 class="MuiTypography-root MuiTypography-h6 css-1anx036">Your basket (<!-- -->3<!-- --> items)</h6><ul class="MuiList-root css-1uzmcsd"><li class="MuiListItem-root css-1ugrfmc" sid="item-oat"><div class="MuiListItemText-root css-1tsvksn"><span class="MuiTypography-root css-yb0lig">Oat milk, 1 L</span><p class="MuiTypography-root css-8ki5ln">£<!-- -->1.65<!-- --> × <!-- -->3</p></div><div class="MuiBox-root css-0"></div></li><li class="MuiListItem-root css-1ugrfmc" sid="item-loaf"><div class="MuiListItemText-root css-1tsvksn"><span class="MuiTypography-root css-yb0lig">Sourdough loaf</span><p class="MuiTypography-root css-8ki5ln">£<!-- -->3.20<!-- --> × <!-- -->1</p></div><div class="MuiBox-root css-0"></div></li><li class="MuiListItem-root css-1ugrfmc" sid="item-eggs"><div class="MuiListItemText-root css-1tsvksn"><span class="MuiTypography-root css-yb0lig">Free-range eggs, 6</span><p class="MuiTypography-root css-8ki5ln">£<!-- -->2.45<!-- --> × <!-- -->1</p></div><div class="MuiBox-root css-0"></div></li></ul><p class="MuiTypography-root css-9l3uo3" sid="total">Total £<!-- -->10.60</p></div></div></div></div>
+
+--- edit: app-client-render-drops-separators
+kind: replace-subtree, other
+actor: app
+note: The drawer remounts on the client and is saved again; React built plain text nodes this time, so every empty comment separator is gone and the text reads the same.
+---
+<div class="MuiDrawer-root"><div class="MuiPaper-root MuiDrawer-paper css-1160xiw"><div class="MuiBox-root css-0"><div class="MuiStack-root css-j7qwjs"><h6 class="MuiTypography-root MuiTypography-h6 css-1anx036">Your basket (3 items)</h6><ul class="MuiList-root css-1uzmcsd"><li class="MuiListItem-root css-1ugrfmc" sid="item-oat"><div class="MuiListItemText-root css-1tsvksn"><span class="MuiTypography-root css-yb0lig">Oat milk, 1 L</span><p class="MuiTypography-root css-8ki5ln">£1.65 × 2</p></div><div class="MuiBox-root css-0"></div></li><li class="MuiListItem-root css-1ugrfmc" sid="item-loaf"><div class="MuiListItemText-root css-1tsvksn"><span class="MuiTypography-root css-yb0lig">Sourdough loaf</span><p class="MuiTypography-root css-8ki5ln">£3.20 × 1</p></div><div class="MuiBox-root css-0"></div></li><li class="MuiListItem-root css-1ugrfmc" sid="item-eggs"><div class="MuiListItemText-root css-1tsvksn"><span class="MuiTypography-root css-yb0lig">Free-range eggs, 6</span><p class="MuiTypography-root css-8ki5ln">£2.45 × 1</p></div><div class="MuiBox-root css-0"></div></li></ul><p class="MuiTypography-root css-9l3uo3" sid="total">Total £8.95</p></div></div></div></div>
+
+--- edit: user-removes-sourdough
+kind: delete-element, text-edit
+actor: user
+note: The shopper removes the sourdough loaf; the item count and the total update.
+---
+<div class="MuiDrawer-root"><div class="MuiPaper-root MuiDrawer-paper css-1160xiw"><div class="MuiBox-root css-0"><div class="MuiStack-root css-j7qwjs"><h6 class="MuiTypography-root MuiTypography-h6 css-1anx036">Your basket (<!-- -->2<!-- --> items)</h6><ul class="MuiList-root css-1uzmcsd"><li class="MuiListItem-root css-1ugrfmc" sid="item-oat"><div class="MuiListItemText-root css-1tsvksn"><span class="MuiTypography-root css-yb0lig">Oat milk, 1 L</span><p class="MuiTypography-root css-8ki5ln">£<!-- -->1.65<!-- --> × <!-- -->2</p></div><div class="MuiBox-root css-0"></div></li><li class="MuiListItem-root css-1ugrfmc" sid="item-eggs"><div class="MuiListItemText-root css-1tsvksn"><span class="MuiTypography-root css-yb0lig">Free-range eggs, 6</span><p class="MuiTypography-root css-8ki5ln">£<!-- -->2.45<!-- --> × <!-- -->1</p></div><div class="MuiBox-root css-0"></div></li></ul><p class="MuiTypography-root css-9l3uo3" sid="total">Total £<!-- -->5.75</p></div></div></div></div>
+
+--- edit: agent-removes-empty-boxes
+kind: delete-element
+actor: agent
+note: An agent deletes the empty placeholder Box div at the end of every list item.
+---
+<div class="MuiDrawer-root"><div class="MuiPaper-root MuiDrawer-paper css-1160xiw"><div class="MuiBox-root css-0"><div class="MuiStack-root css-j7qwjs"><h6 class="MuiTypography-root MuiTypography-h6 css-1anx036">Your basket (<!-- -->3<!-- --> items)</h6><ul class="MuiList-root css-1uzmcsd"><li class="MuiListItem-root css-1ugrfmc" sid="item-oat"><div class="MuiListItemText-root css-1tsvksn"><span class="MuiTypography-root css-yb0lig">Oat milk, 1 L</span><p class="MuiTypography-root css-8ki5ln">£<!-- -->1.65<!-- --> × <!-- -->2</p></div></li><li class="MuiListItem-root css-1ugrfmc" sid="item-loaf"><div class="MuiListItemText-root css-1tsvksn"><span class="MuiTypography-root css-yb0lig">Sourdough loaf</span><p class="MuiTypography-root css-8ki5ln">£<!-- -->3.20<!-- --> × <!-- -->1</p></div></li><li class="MuiListItem-root css-1ugrfmc" sid="item-eggs"><div class="MuiListItemText-root css-1tsvksn"><span class="MuiTypography-root css-yb0lig">Free-range eggs, 6</span><p class="MuiTypography-root css-8ki5ln">£<!-- -->2.45<!-- --> × <!-- -->1</p></div></li></ul><p class="MuiTypography-root css-9l3uo3" sid="total">Total £<!-- -->8.95</p></div></div></div></div>
+
+--- edit: app-new-build-class-hashes
+kind: attr-change
+actor: app
+note: A new deploy renders the same drawer with different generated css- class hashes on nearly every element.
+---
+<div class="MuiDrawer-root"><div class="MuiPaper-root MuiDrawer-paper css-wf16b5"><div class="MuiBox-root css-0"><div class="MuiStack-root css-1p5k7xs"><h6 class="MuiTypography-root MuiTypography-h6 css-12xz9rs">Your basket (<!-- -->3<!-- --> items)</h6><ul class="MuiList-root css-h4y409"><li class="MuiListItem-root css-1q9sb5m" sid="item-oat"><div class="MuiListItemText-root css-np5b2c"><span class="MuiTypography-root css-10hburv">Oat milk, 1 L</span><p class="MuiTypography-root css-1pysi3f">£<!-- -->1.65<!-- --> × <!-- -->2</p></div><div class="MuiBox-root css-0"></div></li><li class="MuiListItem-root css-1q9sb5m" sid="item-loaf"><div class="MuiListItemText-root css-np5b2c"><span class="MuiTypography-root css-10hburv">Sourdough loaf</span><p class="MuiTypography-root css-1pysi3f">£<!-- -->3.20<!-- --> × <!-- -->1</p></div><div class="MuiBox-root css-0"></div></li><li class="MuiListItem-root css-1q9sb5m" sid="item-eggs"><div class="MuiListItemText-root css-np5b2c"><span class="MuiTypography-root css-10hburv">Free-range eggs, 6</span><p class="MuiTypography-root css-1pysi3f">£<!-- -->2.45<!-- --> × <!-- -->1</p></div><div class="MuiBox-root css-0"></div></li></ul><p class="MuiTypography-root css-1c2ek5v" sid="total">Total £<!-- -->8.95</p></div></div></div></div>
+
+--- edit: user-applies-promo-code
+kind: insert-element, text-edit
+actor: user
+note: The shopper applies a ten percent code; a discount row is added to the list and the total drops.
+---
+<div class="MuiDrawer-root"><div class="MuiPaper-root MuiDrawer-paper css-1160xiw"><div class="MuiBox-root css-0"><div class="MuiStack-root css-j7qwjs"><h6 class="MuiTypography-root MuiTypography-h6 css-1anx036">Your basket (<!-- -->3<!-- --> items)</h6><ul class="MuiList-root css-1uzmcsd"><li class="MuiListItem-root css-1ugrfmc" sid="item-oat"><div class="MuiListItemText-root css-1tsvksn"><span class="MuiTypography-root css-yb0lig">Oat milk, 1 L</span><p class="MuiTypography-root css-8ki5ln">£<!-- -->1.65<!-- --> × <!-- -->2</p></div><div class="MuiBox-root css-0"></div></li><li class="MuiListItem-root css-1ugrfmc" sid="item-loaf"><div class="MuiListItemText-root css-1tsvksn"><span class="MuiTypography-root css-yb0lig">Sourdough loaf</span><p class="MuiTypography-root css-8ki5ln">£<!-- -->3.20<!-- --> × <!-- -->1</p></div><div class="MuiBox-root css-0"></div></li><li class="MuiListItem-root css-1ugrfmc" sid="item-eggs"><div class="MuiListItemText-root css-1tsvksn"><span class="MuiTypography-root css-yb0lig">Free-range eggs, 6</span><p class="MuiTypography-root css-8ki5ln">£<!-- -->2.45<!-- --> × <!-- -->1</p></div><div class="MuiBox-root css-0"></div></li><li class="MuiListItem-root css-1ugrfmc" sid="promo"><div class="MuiListItemText-root css-1tsvksn"><span class="MuiTypography-root css-yb0lig">Code SPRING10</span><p class="MuiTypography-root css-8ki5ln">−£<!-- -->0.90</p></div><div class="MuiBox-root css-0"></div></li></ul><p class="MuiTypography-root css-9l3uo3" sid="total">Total £<!-- -->8.05</p></div></div></div></div>
+
+--- both: user-removes-sourdough + agent-removes-empty-boxes
+<div class="MuiDrawer-root"><div class="MuiPaper-root MuiDrawer-paper css-1160xiw"><div class="MuiBox-root css-0"><div class="MuiStack-root css-j7qwjs"><h6 class="MuiTypography-root MuiTypography-h6 css-1anx036">Your basket (<!-- -->2<!-- --> items)</h6><ul class="MuiList-root css-1uzmcsd"><li class="MuiListItem-root css-1ugrfmc" sid="item-oat"><div class="MuiListItemText-root css-1tsvksn"><span class="MuiTypography-root css-yb0lig">Oat milk, 1 L</span><p class="MuiTypography-root css-8ki5ln">£<!-- -->1.65<!-- --> × <!-- -->2</p></div></li><li class="MuiListItem-root css-1ugrfmc" sid="item-eggs"><div class="MuiListItemText-root css-1tsvksn"><span class="MuiTypography-root css-yb0lig">Free-range eggs, 6</span><p class="MuiTypography-root css-8ki5ln">£<!-- -->2.45<!-- --> × <!-- -->1</p></div></li></ul><p class="MuiTypography-root css-9l3uo3" sid="total">Total £<!-- -->5.75</p></div></div></div></div>
+
+=== base: trail-crew-gmail-quote-chain
+context: A reply being written in a webmail client, with four earlier messages nested inside each other as Gmail quote blocks.
+tags: deep-nesting, nested-blockquotes, compact, email-html
+
+--- before
+<div class="msg-compose"><div dir="ltr" sid="m5">Make it 7:30, the gate opens late on Saturdays.<br><br>Hana</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Tue, 4 Mar 2026 at 18:02, Ravi Shah &lt;ravi.shah@fastmail.example&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir="ltr" sid="m4">Sounds good, see you at the depot at 7.</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Mon, 3 Mar 2026 at 07:55, Hana Kim &lt;hana@ridgeline.example&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir="ltr" sid="m3">Gloves are in the shed. Can you bring the long loppers?</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Sun, 2 Mar 2026 at 20:41, Ravi Shah &lt;ravi.shah@fastmail.example&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir="ltr" sid="m2">I'm in. Do we need to bring our own gloves?</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Sat, 1 Mar 2026 at 09:14, Hana Kim &lt;hana@ridgeline.example&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir="ltr" sid="m1">Trail day this Saturday: we're clearing bramble on the north loop. Who can come?</div></blockquote></div></blockquote></div></blockquote></div></blockquote></div></div>
+
+--- edit: user-trims-oldest-quotes
+kind: delete-element
+actor: user
+note: Before sending, the user deletes the two oldest quoted messages at the bottom of the chain, the innermost levels.
+---
+<div class="msg-compose"><div dir="ltr" sid="m5">Make it 7:30, the gate opens late on Saturdays.<br><br>Hana</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Tue, 4 Mar 2026 at 18:02, Ravi Shah &lt;ravi.shah@fastmail.example&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir="ltr" sid="m4">Sounds good, see you at the depot at 7.</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Mon, 3 Mar 2026 at 07:55, Hana Kim &lt;hana@ridgeline.example&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir="ltr" sid="m3">Gloves are in the shed. Can you bring the long loppers?</div></blockquote></div></blockquote></div></div>
+
+--- edit: user-changes-meeting-time
+kind: text-edit
+actor: user
+note: The user changes 7:30 to 7:45 in the new reply at the top.
+---
+<div class="msg-compose"><div dir="ltr" sid="m5">Make it 7:45, the gate opens late on Saturdays.<br><br>Hana</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Tue, 4 Mar 2026 at 18:02, Ravi Shah &lt;ravi.shah@fastmail.example&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir="ltr" sid="m4">Sounds good, see you at the depot at 7.</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Mon, 3 Mar 2026 at 07:55, Hana Kim &lt;hana@ridgeline.example&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir="ltr" sid="m3">Gloves are in the shed. Can you bring the long loppers?</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Sun, 2 Mar 2026 at 20:41, Ravi Shah &lt;ravi.shah@fastmail.example&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir="ltr" sid="m2">I'm in. Do we need to bring our own gloves?</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Sat, 1 Mar 2026 at 09:14, Hana Kim &lt;hana@ridgeline.example&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir="ltr" sid="m1">Trail day this Saturday: we're clearing bramble on the north loop. Who can come?</div></blockquote></div></blockquote></div></blockquote></div></blockquote></div></div>
+
+--- edit: agent-flattens-quote-chain
+kind: replace-subtree, unwrap
+actor: agent
+note: An agent rebuilds the nested quotes as a flat list of quoted messages, newest first, pretty-printed.
+---
+<div class="msg-compose">
+  <div dir="ltr" sid="m5">Make it 7:30, the gate opens late on Saturdays.<br><br>Hana</div>
+  <section class="history">
+    <article class="quoted-msg"><p class="quoted-msg__from">Ravi Shah &lt;ravi.shah@fastmail.example&gt;, Tue, 4 Mar 2026 at 18:02</p><div dir="ltr" sid="m4">Sounds good, see you at the depot at 7.</div></article>
+    <article class="quoted-msg"><p class="quoted-msg__from">Hana Kim &lt;hana@ridgeline.example&gt;, Mon, 3 Mar 2026 at 07:55</p><div dir="ltr" sid="m3">Gloves are in the shed. Can you bring the long loppers?</div></article>
+    <article class="quoted-msg"><p class="quoted-msg__from">Ravi Shah &lt;ravi.shah@fastmail.example&gt;, Sun, 2 Mar 2026 at 20:41</p><div dir="ltr" sid="m2">I'm in. Do we need to bring our own gloves?</div></article>
+    <article class="quoted-msg"><p class="quoted-msg__from">Hana Kim &lt;hana@ridgeline.example&gt;, Sat, 1 Mar 2026 at 09:14</p><div dir="ltr" sid="m1">Trail day this Saturday: we're clearing bramble on the north loop. Who can come?</div></article>
+  </section>
+</div>
+
+--- edit: app-collapses-quoted-text
+kind: wrap
+actor: app
+note: The mail client wraps the whole quoted chain in a details element with a three-dot summary.
+---
+<div class="msg-compose"><div dir="ltr" sid="m5">Make it 7:30, the gate opens late on Saturdays.<br><br>Hana</div><br><details class="quoted"><summary>···</summary><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Tue, 4 Mar 2026 at 18:02, Ravi Shah &lt;ravi.shah@fastmail.example&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir="ltr" sid="m4">Sounds good, see you at the depot at 7.</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Mon, 3 Mar 2026 at 07:55, Hana Kim &lt;hana@ridgeline.example&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir="ltr" sid="m3">Gloves are in the shed. Can you bring the long loppers?</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Sun, 2 Mar 2026 at 20:41, Ravi Shah &lt;ravi.shah@fastmail.example&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir="ltr" sid="m2">I'm in. Do we need to bring our own gloves?</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Sat, 1 Mar 2026 at 09:14, Hana Kim &lt;hana@ridgeline.example&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir="ltr" sid="m1">Trail day this Saturday: we're clearing bramble on the north loop. Who can come?</div></blockquote></div></blockquote></div></blockquote></div></blockquote></div></details></div>
+
+--- edit: user-edits-deep-quote
+kind: text-insert
+actor: user
+note: The user adds a word to Ravi's quoted question about gloves, four quote levels down.
+---
+<div class="msg-compose"><div dir="ltr" sid="m5">Make it 7:30, the gate opens late on Saturdays.<br><br>Hana</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Tue, 4 Mar 2026 at 18:02, Ravi Shah &lt;ravi.shah@fastmail.example&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir="ltr" sid="m4">Sounds good, see you at the depot at 7.</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Mon, 3 Mar 2026 at 07:55, Hana Kim &lt;hana@ridgeline.example&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir="ltr" sid="m3">Gloves are in the shed. Can you bring the long loppers?</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Sun, 2 Mar 2026 at 20:41, Ravi Shah &lt;ravi.shah@fastmail.example&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir="ltr" sid="m2">I'm in. Do we need to bring our own gloves and a flask?</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Sat, 1 Mar 2026 at 09:14, Hana Kim &lt;hana@ridgeline.example&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir="ltr" sid="m1">Trail day this Saturday: we're clearing bramble on the north loop. Who can come?</div></blockquote></div></blockquote></div></blockquote></div></blockquote></div></div>
+
+--- edit: editor-strips-quote-styles
+kind: style-change
+actor: editor
+note: Someone removes the long inline style from every blockquote.
+---
+<div class="msg-compose"><div dir="ltr" sid="m5">Make it 7:30, the gate opens late on Saturdays.<br><br>Hana</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Tue, 4 Mar 2026 at 18:02, Ravi Shah &lt;ravi.shah@fastmail.example&gt; wrote:<br></div><blockquote class="gmail_quote"><div dir="ltr" sid="m4">Sounds good, see you at the depot at 7.</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Mon, 3 Mar 2026 at 07:55, Hana Kim &lt;hana@ridgeline.example&gt; wrote:<br></div><blockquote class="gmail_quote"><div dir="ltr" sid="m3">Gloves are in the shed. Can you bring the long loppers?</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Sun, 2 Mar 2026 at 20:41, Ravi Shah &lt;ravi.shah@fastmail.example&gt; wrote:<br></div><blockquote class="gmail_quote"><div dir="ltr" sid="m2">I'm in. Do we need to bring our own gloves?</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Sat, 1 Mar 2026 at 09:14, Hana Kim &lt;hana@ridgeline.example&gt; wrote:<br></div><blockquote class="gmail_quote"><div dir="ltr" sid="m1">Trail day this Saturday: we're clearing bramble on the north loop. Who can come?</div></blockquote></div></blockquote></div></blockquote></div></blockquote></div></div>
+
+--- both: user-trims-oldest-quotes + user-changes-meeting-time
+<div class="msg-compose"><div dir="ltr" sid="m5">Make it 7:45, the gate opens late on Saturdays.<br><br>Hana</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Tue, 4 Mar 2026 at 18:02, Ravi Shah &lt;ravi.shah@fastmail.example&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir="ltr" sid="m4">Sounds good, see you at the depot at 7.</div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Mon, 3 Mar 2026 at 07:55, Hana Kim &lt;hana@ridgeline.example&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir="ltr" sid="m3">Gloves are in the shed. Can you bring the long loppers?</div></blockquote></div></blockquote></div></div>
+
+=== base: dahlia-forum-nested-replies
+context: A gardening forum thread where replies nest inside replies five levels deep, each level a ul inside an li.
+tags: deep-nesting, nested-lists, repeated-siblings, pretty-printed
+
+--- before
+<section class="thread">
+  <ul class="replies">
+    <li class="reply" sid="c1">
+      <article class="comment"><header class="comment__meta"><b>mossgarden</b> · 3h</header><div class="comment__body"><p>Has anyone left dahlias in the ground over winter in Leeds?</p></div></article>
+      <ul class="replies">
+        <li class="reply" sid="c2">
+          <article class="comment"><header class="comment__meta"><b>pete_allotment</b> · 2h</header><div class="comment__body"><p>Two winters now, under 10 cm of bark mulch. Lost one out of six.</p></div></article>
+          <ul class="replies">
+            <li class="reply" sid="c3">
+              <article class="comment"><header class="comment__meta"><b>ivy_and_bean</b> · 2h</header><div class="comment__body"><p>Which variety did you lose?</p></div></article>
+              <ul class="replies">
+                <li class="reply" sid="c4">
+                  <article class="comment"><header class="comment__meta"><b>pete_allotment</b> · 1h</header><div class="comment__body"><p>'Bishop of Llandaff'. The dark-leaved ones seem softer.</p></div></article>
+                  <ul class="replies">
+                    <li class="reply" sid="c5">
+                      <article class="comment"><header class="comment__meta"><b>ivy_and_bean</b> · 1h</header><div class="comment__body"><p>Same here!</p></div></article>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li class="reply" sid="c6">
+          <article class="comment"><header class="comment__meta"><b>rhubarbrhubarb</b> · 1h</header><div class="comment__body"><p>I lift mine every year, too much clay.</p></div></article>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+--- edit: moderator-deletes-c3-keeps-replies
+kind: text-edit
+actor: user
+note: A moderator deletes the third comment; its name and text become [deleted] and its replies stay underneath.
+---
+<section class="thread">
+  <ul class="replies">
+    <li class="reply" sid="c1">
+      <article class="comment"><header class="comment__meta"><b>mossgarden</b> · 3h</header><div class="comment__body"><p>Has anyone left dahlias in the ground over winter in Leeds?</p></div></article>
+      <ul class="replies">
+        <li class="reply" sid="c2">
+          <article class="comment"><header class="comment__meta"><b>pete_allotment</b> · 2h</header><div class="comment__body"><p>Two winters now, under 10 cm of bark mulch. Lost one out of six.</p></div></article>
+          <ul class="replies">
+            <li class="reply" sid="c3">
+              <article class="comment"><header class="comment__meta"><b>[deleted]</b> · 2h</header><div class="comment__body"><p>[deleted]</p></div></article>
+              <ul class="replies">
+                <li class="reply" sid="c4">
+                  <article class="comment"><header class="comment__meta"><b>pete_allotment</b> · 1h</header><div class="comment__body"><p>'Bishop of Llandaff'. The dark-leaved ones seem softer.</p></div></article>
+                  <ul class="replies">
+                    <li class="reply" sid="c5">
+                      <article class="comment"><header class="comment__meta"><b>ivy_and_bean</b> · 1h</header><div class="comment__body"><p>Same here!</p></div></article>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li class="reply" sid="c6">
+          <article class="comment"><header class="comment__meta"><b>rhubarbrhubarb</b> · 1h</header><div class="comment__body"><p>I lift mine every year, too much clay.</p></div></article>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+--- edit: app-ticks-relative-times
+kind: text-edit
+actor: app
+note: An hour passes and the script adds one hour to every relative timestamp in the thread.
+---
+<section class="thread">
+  <ul class="replies">
+    <li class="reply" sid="c1">
+      <article class="comment"><header class="comment__meta"><b>mossgarden</b> · 4h</header><div class="comment__body"><p>Has anyone left dahlias in the ground over winter in Leeds?</p></div></article>
+      <ul class="replies">
+        <li class="reply" sid="c2">
+          <article class="comment"><header class="comment__meta"><b>pete_allotment</b> · 3h</header><div class="comment__body"><p>Two winters now, under 10 cm of bark mulch. Lost one out of six.</p></div></article>
+          <ul class="replies">
+            <li class="reply" sid="c3">
+              <article class="comment"><header class="comment__meta"><b>ivy_and_bean</b> · 3h</header><div class="comment__body"><p>Which variety did you lose?</p></div></article>
+              <ul class="replies">
+                <li class="reply" sid="c4">
+                  <article class="comment"><header class="comment__meta"><b>pete_allotment</b> · 2h</header><div class="comment__body"><p>'Bishop of Llandaff'. The dark-leaved ones seem softer.</p></div></article>
+                  <ul class="replies">
+                    <li class="reply" sid="c5">
+                      <article class="comment"><header class="comment__meta"><b>ivy_and_bean</b> · 2h</header><div class="comment__body"><p>Same here!</p></div></article>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li class="reply" sid="c6">
+          <article class="comment"><header class="comment__meta"><b>rhubarbrhubarb</b> · 2h</header><div class="comment__body"><p>I lift mine every year, too much clay.</p></div></article>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+--- edit: moderator-moves-c5-up
+kind: move-cross-parent, delete-element
+actor: user
+note: A moderator moves Same here! from five levels deep to the end of the replies to the first comment, and the now empty reply list is removed.
+---
+<section class="thread">
+  <ul class="replies">
+    <li class="reply" sid="c1">
+      <article class="comment"><header class="comment__meta"><b>mossgarden</b> · 3h</header><div class="comment__body"><p>Has anyone left dahlias in the ground over winter in Leeds?</p></div></article>
+      <ul class="replies">
+        <li class="reply" sid="c2">
+          <article class="comment"><header class="comment__meta"><b>pete_allotment</b> · 2h</header><div class="comment__body"><p>Two winters now, under 10 cm of bark mulch. Lost one out of six.</p></div></article>
+          <ul class="replies">
+            <li class="reply" sid="c3">
+              <article class="comment"><header class="comment__meta"><b>ivy_and_bean</b> · 2h</header><div class="comment__body"><p>Which variety did you lose?</p></div></article>
+              <ul class="replies">
+                <li class="reply" sid="c4">
+                  <article class="comment"><header class="comment__meta"><b>pete_allotment</b> · 1h</header><div class="comment__body"><p>'Bishop of Llandaff'. The dark-leaved ones seem softer.</p></div></article>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li class="reply" sid="c6">
+          <article class="comment"><header class="comment__meta"><b>rhubarbrhubarb</b> · 1h</header><div class="comment__body"><p>I lift mine every year, too much clay.</p></div></article>
+        </li>
+        <li class="reply" sid="c5">
+          <article class="comment"><header class="comment__meta"><b>ivy_and_bean</b> · 1h</header><div class="comment__body"><p>Same here!</p></div></article>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+--- edit: agent-flattens-with-depth
+kind: restructure, unwrap, attr-change
+actor: agent
+note: An agent rewrites the nested lists as one flat ordered list where each reply carries a data-depth attribute.
+---
+<section class="thread">
+  <ol class="thread-flat">
+    <li class="reply" data-depth="0" sid="c1"><article class="comment"><header class="comment__meta"><b>mossgarden</b> · 3h</header><div class="comment__body"><p>Has anyone left dahlias in the ground over winter in Leeds?</p></div></article></li>
+    <li class="reply" data-depth="1" sid="c2"><article class="comment"><header class="comment__meta"><b>pete_allotment</b> · 2h</header><div class="comment__body"><p>Two winters now, under 10 cm of bark mulch. Lost one out of six.</p></div></article></li>
+    <li class="reply" data-depth="2" sid="c3"><article class="comment"><header class="comment__meta"><b>ivy_and_bean</b> · 2h</header><div class="comment__body"><p>Which variety did you lose?</p></div></article></li>
+    <li class="reply" data-depth="3" sid="c4"><article class="comment"><header class="comment__meta"><b>pete_allotment</b> · 1h</header><div class="comment__body"><p>'Bishop of Llandaff'. The dark-leaved ones seem softer.</p></div></article></li>
+    <li class="reply" data-depth="4" sid="c5"><article class="comment"><header class="comment__meta"><b>ivy_and_bean</b> · 1h</header><div class="comment__body"><p>Same here!</p></div></article></li>
+    <li class="reply" data-depth="1" sid="c6"><article class="comment"><header class="comment__meta"><b>rhubarbrhubarb</b> · 1h</header><div class="comment__body"><p>I lift mine every year, too much clay.</p></div></article></li>
+  </ol>
+</section>
+
+--- edit: user-edits-deep-c4
+kind: text-insert
+actor: user
+note: The author of the fourth comment adds a second variety to it.
+---
+<section class="thread">
+  <ul class="replies">
+    <li class="reply" sid="c1">
+      <article class="comment"><header class="comment__meta"><b>mossgarden</b> · 3h</header><div class="comment__body"><p>Has anyone left dahlias in the ground over winter in Leeds?</p></div></article>
+      <ul class="replies">
+        <li class="reply" sid="c2">
+          <article class="comment"><header class="comment__meta"><b>pete_allotment</b> · 2h</header><div class="comment__body"><p>Two winters now, under 10 cm of bark mulch. Lost one out of six.</p></div></article>
+          <ul class="replies">
+            <li class="reply" sid="c3">
+              <article class="comment"><header class="comment__meta"><b>ivy_and_bean</b> · 2h</header><div class="comment__body"><p>Which variety did you lose?</p></div></article>
+              <ul class="replies">
+                <li class="reply" sid="c4">
+                  <article class="comment"><header class="comment__meta"><b>pete_allotment</b> · 1h</header><div class="comment__body"><p>'Bishop of Llandaff' and 'Twynings After Eight'. The dark-leaved ones seem softer.</p></div></article>
+                  <ul class="replies">
+                    <li class="reply" sid="c5">
+                      <article class="comment"><header class="comment__meta"><b>ivy_and_bean</b> · 1h</header><div class="comment__body"><p>Same here!</p></div></article>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li class="reply" sid="c6">
+          <article class="comment"><header class="comment__meta"><b>rhubarbrhubarb</b> · 1h</header><div class="comment__body"><p>I lift mine every year, too much clay.</p></div></article>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+--- edit: user-replies-to-c2
+kind: insert-element
+actor: user
+note: A user posts a new reply to the second comment; it goes after the existing reply in that list.
+---
+<section class="thread">
+  <ul class="replies">
+    <li class="reply" sid="c1">
+      <article class="comment"><header class="comment__meta"><b>mossgarden</b> · 3h</header><div class="comment__body"><p>Has anyone left dahlias in the ground over winter in Leeds?</p></div></article>
+      <ul class="replies">
+        <li class="reply" sid="c2">
+          <article class="comment"><header class="comment__meta"><b>pete_allotment</b> · 2h</header><div class="comment__body"><p>Two winters now, under 10 cm of bark mulch. Lost one out of six.</p></div></article>
+          <ul class="replies">
+            <li class="reply" sid="c3">
+              <article class="comment"><header class="comment__meta"><b>ivy_and_bean</b> · 2h</header><div class="comment__body"><p>Which variety did you lose?</p></div></article>
+              <ul class="replies">
+                <li class="reply" sid="c4">
+                  <article class="comment"><header class="comment__meta"><b>pete_allotment</b> · 1h</header><div class="comment__body"><p>'Bishop of Llandaff'. The dark-leaved ones seem softer.</p></div></article>
+                  <ul class="replies">
+                    <li class="reply" sid="c5">
+                      <article class="comment"><header class="comment__meta"><b>ivy_and_bean</b> · 1h</header><div class="comment__body"><p>Same here!</p></div></article>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li class="reply" sid="c7">
+              <article class="comment"><header class="comment__meta"><b>mossgarden</b> · now</header><div class="comment__body"><p>Bark mulch worked for me too, on sandy soil.</p></div></article>
+            </li>
+          </ul>
+        </li>
+        <li class="reply" sid="c6">
+          <article class="comment"><header class="comment__meta"><b>rhubarbrhubarb</b> · 1h</header><div class="comment__body"><p>I lift mine every year, too much clay.</p></div></article>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+--- both: app-ticks-relative-times + user-edits-deep-c4
+<section class="thread">
+  <ul class="replies">
+    <li class="reply" sid="c1">
+      <article class="comment"><header class="comment__meta"><b>mossgarden</b> · 4h</header><div class="comment__body"><p>Has anyone left dahlias in the ground over winter in Leeds?</p></div></article>
+      <ul class="replies">
+        <li class="reply" sid="c2">
+          <article class="comment"><header class="comment__meta"><b>pete_allotment</b> · 3h</header><div class="comment__body"><p>Two winters now, under 10 cm of bark mulch. Lost one out of six.</p></div></article>
+          <ul class="replies">
+            <li class="reply" sid="c3">
+              <article class="comment"><header class="comment__meta"><b>ivy_and_bean</b> · 3h</header><div class="comment__body"><p>Which variety did you lose?</p></div></article>
+              <ul class="replies">
+                <li class="reply" sid="c4">
+                  <article class="comment"><header class="comment__meta"><b>pete_allotment</b> · 2h</header><div class="comment__body"><p>'Bishop of Llandaff' and 'Twynings After Eight'. The dark-leaved ones seem softer.</p></div></article>
+                  <ul class="replies">
+                    <li class="reply" sid="c5">
+                      <article class="comment"><header class="comment__meta"><b>ivy_and_bean</b> · 2h</header><div class="comment__body"><p>Same here!</p></div></article>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li class="reply" sid="c6">
+          <article class="comment"><header class="comment__meta"><b>rhubarbrhubarb</b> · 2h</header><div class="comment__body"><p>I lift mine every year, too much clay.</p></div></article>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</section>

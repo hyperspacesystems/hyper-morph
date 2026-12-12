@@ -36,7 +36,8 @@ function sameAttrs(x, y, ignoreAttribute, attributeMerge) {
   const declared = (el, name) =>
     y.getAttribute(name) !== null &&
     typeof attributeMerge === "function" &&
-    !!attributeMerge(el, name);
+    !!attributeMerge(el, name) &&
+    attributeMerge(el, name) !== "whole";
   let n = 0;
   for (const a of x.attributes) {
     if (ignoreAttribute(x, a.name) || declared(x, a.name)) continue;

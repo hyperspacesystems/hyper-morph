@@ -1,0 +1,632 @@
+=== base: verne-ferry-longread
+context: Local history article with a figure, a block quote, a pull quote and numbered footnotes that link back and forth. Footnotes use ids.
+tags: footnotes, ids, derived-values, figure, pretty-printed
+
+--- before
+<article class="post" sid="post">
+  <header sid="head">
+    <h1>The last paddle ferry on Lake Verne</h1>
+    <p class="byline" sid="byline">By <a href="/people/odile-marchetti">Odile Marchetti</a> · <time datetime="2026-09-03">3 September 2026</time></p>
+  </header>
+  <p sid="p1">For ninety years the <em>Marguerite</em> carried mail, schoolchildren and cattle across the narrow part of the lake.<sup><a href="#fn1" id="ref1">1</a></sup> By the time the bridge opened in 1974 she was already running at a loss.</p>
+  <figure sid="fig1">
+    <img src="/img/marguerite-1931.jpg" alt="A paddle steamer at a wooden jetty, 1931" width="640" height="420">
+    <figcaption>The <em>Marguerite</em> at Pell Landing, 1931. Photo: Verne Historical Society.</figcaption>
+  </figure>
+  <p sid="p2">"We set the clock by her," said Anselm Roy, whose father stoked the boiler.<sup><a href="#fn2" id="ref2">2</a></sup> The whistle sounded twice at the north jetty and once at the south.</p>
+  <blockquote sid="quote"><p>She was never on time, but she was always there.</p><footer>Anselm Roy, interviewed in 2019</footer></blockquote>
+  <aside class="pullquote" sid="pull">Ninety years, one boiler, four captains.</aside>
+  <ol class="footnotes" sid="notes">
+    <li id="fn1" sid="fn1">Verne County Gazette, 12 May 1974. <a href="#ref1">Back</a></li>
+    <li id="fn2" sid="fn2">Oral history tape 14, Verne Historical Society. <a href="#ref2">Back</a></li>
+  </ol>
+</article>
+
+--- edit: fix-year
+kind: text-edit
+actor: user
+note: Corrects the year the bridge opened from 1974 to 1975 in the first paragraph. The footnote keeps its own date.
+---
+<article class="post" sid="post">
+  <header sid="head">
+    <h1>The last paddle ferry on Lake Verne</h1>
+    <p class="byline" sid="byline">By <a href="/people/odile-marchetti">Odile Marchetti</a> · <time datetime="2026-09-03">3 September 2026</time></p>
+  </header>
+  <p sid="p1">For ninety years the <em>Marguerite</em> carried mail, schoolchildren and cattle across the narrow part of the lake.<sup><a href="#fn1" id="ref1">1</a></sup> By the time the bridge opened in 1975 she was already running at a loss.</p>
+  <figure sid="fig1">
+    <img src="/img/marguerite-1931.jpg" alt="A paddle steamer at a wooden jetty, 1931" width="640" height="420">
+    <figcaption>The <em>Marguerite</em> at Pell Landing, 1931. Photo: Verne Historical Society.</figcaption>
+  </figure>
+  <p sid="p2">"We set the clock by her," said Anselm Roy, whose father stoked the boiler.<sup><a href="#fn2" id="ref2">2</a></sup> The whistle sounded twice at the north jetty and once at the south.</p>
+  <blockquote sid="quote"><p>She was never on time, but she was always there.</p><footer>Anselm Roy, interviewed in 2019</footer></blockquote>
+  <aside class="pullquote" sid="pull">Ninety years, one boiler, four captains.</aside>
+  <ol class="footnotes" sid="notes">
+    <li id="fn1" sid="fn1">Verne County Gazette, 12 May 1974. <a href="#ref1">Back</a></li>
+    <li id="fn2" sid="fn2">Oral history tape 14, Verne Historical Society. <a href="#ref2">Back</a></li>
+  </ol>
+</article>
+
+--- edit: add-footnote-first
+kind: insert-element, text-edit
+actor: user
+note: Adds a new footnote reference after "cattle". The app renumbers the references, so the old 1 and 2 become 2 and 3, and inserts the new note at the top of the footnote list.
+---
+<article class="post" sid="post">
+  <header sid="head">
+    <h1>The last paddle ferry on Lake Verne</h1>
+    <p class="byline" sid="byline">By <a href="/people/odile-marchetti">Odile Marchetti</a> · <time datetime="2026-09-03">3 September 2026</time></p>
+  </header>
+  <p sid="p1">For ninety years the <em>Marguerite</em> carried mail, schoolchildren and cattle<sup><a href="#fn3" id="ref3">1</a></sup> across the narrow part of the lake.<sup><a href="#fn1" id="ref1">2</a></sup> By the time the bridge opened in 1974 she was already running at a loss.</p>
+  <figure sid="fig1">
+    <img src="/img/marguerite-1931.jpg" alt="A paddle steamer at a wooden jetty, 1931" width="640" height="420">
+    <figcaption>The <em>Marguerite</em> at Pell Landing, 1931. Photo: Verne Historical Society.</figcaption>
+  </figure>
+  <p sid="p2">"We set the clock by her," said Anselm Roy, whose father stoked the boiler.<sup><a href="#fn2" id="ref2">3</a></sup> The whistle sounded twice at the north jetty and once at the south.</p>
+  <blockquote sid="quote"><p>She was never on time, but she was always there.</p><footer>Anselm Roy, interviewed in 2019</footer></blockquote>
+  <aside class="pullquote" sid="pull">Ninety years, one boiler, four captains.</aside>
+  <ol class="footnotes" sid="notes">
+    <li id="fn3" sid="fn3">Verne Post Office ledger, 1920 to 1950. <a href="#ref3">Back</a></li>
+    <li id="fn1" sid="fn1">Verne County Gazette, 12 May 1974. <a href="#ref1">Back</a></li>
+    <li id="fn2" sid="fn2">Oral history tape 14, Verne Historical Society. <a href="#ref2">Back</a></li>
+  </ol>
+</article>
+
+--- edit: delete-clock-paragraph
+kind: delete-element
+actor: user
+note: Deletes the whole "We set the clock by her" paragraph together with its footnote.
+---
+<article class="post" sid="post">
+  <header sid="head">
+    <h1>The last paddle ferry on Lake Verne</h1>
+    <p class="byline" sid="byline">By <a href="/people/odile-marchetti">Odile Marchetti</a> · <time datetime="2026-09-03">3 September 2026</time></p>
+  </header>
+  <p sid="p1">For ninety years the <em>Marguerite</em> carried mail, schoolchildren and cattle across the narrow part of the lake.<sup><a href="#fn1" id="ref1">1</a></sup> By the time the bridge opened in 1974 she was already running at a loss.</p>
+  <figure sid="fig1">
+    <img src="/img/marguerite-1931.jpg" alt="A paddle steamer at a wooden jetty, 1931" width="640" height="420">
+    <figcaption>The <em>Marguerite</em> at Pell Landing, 1931. Photo: Verne Historical Society.</figcaption>
+  </figure>
+  <blockquote sid="quote"><p>She was never on time, but she was always there.</p><footer>Anselm Roy, interviewed in 2019</footer></blockquote>
+  <aside class="pullquote" sid="pull">Ninety years, one boiler, four captains.</aside>
+  <ol class="footnotes" sid="notes">
+    <li id="fn1" sid="fn1">Verne County Gazette, 12 May 1974. <a href="#ref1">Back</a></li>
+  </ol>
+</article>
+
+--- edit: agent-semantic-cleanup
+kind: multi, retag, attr-change, text-edit
+actor: agent
+note: An AI agent turns the pull quote into a blockquote, the quote footer into a cite, gives the header a class, lazy-loads the image and rewrites the caption credit.
+---
+<article class="post" sid="post">
+  <header class="post-header" sid="head">
+    <h1>The last paddle ferry on Lake Verne</h1>
+    <p class="byline" sid="byline">By <a href="/people/odile-marchetti">Odile Marchetti</a> · <time datetime="2026-09-03">3 September 2026</time></p>
+  </header>
+  <p sid="p1">For ninety years the <em>Marguerite</em> carried mail, schoolchildren and cattle across the narrow part of the lake.<sup><a href="#fn1" id="ref1">1</a></sup> By the time the bridge opened in 1974 she was already running at a loss.</p>
+  <figure sid="fig1">
+    <img src="/img/marguerite-1931.jpg" alt="A paddle steamer at a wooden jetty, 1931" width="640" height="420" loading="lazy">
+    <figcaption>The <em>Marguerite</em> at Pell Landing, 1931. Photograph courtesy of the Verne Historical Society.</figcaption>
+  </figure>
+  <p sid="p2">"We set the clock by her," said Anselm Roy, whose father stoked the boiler.<sup><a href="#fn2" id="ref2">2</a></sup> The whistle sounded twice at the north jetty and once at the south.</p>
+  <blockquote sid="quote"><p>She was never on time, but she was always there.</p><cite>Anselm Roy, interviewed in 2019</cite></blockquote>
+  <blockquote class="pullquote" sid="pull">Ninety years, one boiler, four captains.</blockquote>
+  <ol class="footnotes" sid="notes">
+    <li id="fn1" sid="fn1">Verne County Gazette, 12 May 1974. <a href="#ref1">Back</a></li>
+    <li id="fn2" sid="fn2">Oral history tape 14, Verne Historical Society. <a href="#ref2">Back</a></li>
+  </ol>
+</article>
+
+--- edit: link-society
+kind: format-inline
+actor: user
+note: Selects "Verne Historical Society" in the figure caption and turns it into a link.
+---
+<article class="post" sid="post">
+  <header sid="head">
+    <h1>The last paddle ferry on Lake Verne</h1>
+    <p class="byline" sid="byline">By <a href="/people/odile-marchetti">Odile Marchetti</a> · <time datetime="2026-09-03">3 September 2026</time></p>
+  </header>
+  <p sid="p1">For ninety years the <em>Marguerite</em> carried mail, schoolchildren and cattle across the narrow part of the lake.<sup><a href="#fn1" id="ref1">1</a></sup> By the time the bridge opened in 1974 she was already running at a loss.</p>
+  <figure sid="fig1">
+    <img src="/img/marguerite-1931.jpg" alt="A paddle steamer at a wooden jetty, 1931" width="640" height="420">
+    <figcaption>The <em>Marguerite</em> at Pell Landing, 1931. Photo: <a href="https://vernehistory.example.org">Verne Historical Society</a>.</figcaption>
+  </figure>
+  <p sid="p2">"We set the clock by her," said Anselm Roy, whose father stoked the boiler.<sup><a href="#fn2" id="ref2">2</a></sup> The whistle sounded twice at the north jetty and once at the south.</p>
+  <blockquote sid="quote"><p>She was never on time, but she was always there.</p><footer>Anselm Roy, interviewed in 2019</footer></blockquote>
+  <aside class="pullquote" sid="pull">Ninety years, one boiler, four captains.</aside>
+  <ol class="footnotes" sid="notes">
+    <li id="fn1" sid="fn1">Verne County Gazette, 12 May 1974. <a href="#ref1">Back</a></li>
+    <li id="fn2" sid="fn2">Oral history tape 14, Verne Historical Society. <a href="#ref2">Back</a></li>
+  </ol>
+</article>
+
+--- edit: editor-move-figure
+kind: reorder
+actor: editor
+note: Cuts the whole figure and pastes it below the "We set the clock" paragraph.
+---
+<article class="post" sid="post">
+  <header sid="head">
+    <h1>The last paddle ferry on Lake Verne</h1>
+    <p class="byline" sid="byline">By <a href="/people/odile-marchetti">Odile Marchetti</a> · <time datetime="2026-09-03">3 September 2026</time></p>
+  </header>
+  <p sid="p1">For ninety years the <em>Marguerite</em> carried mail, schoolchildren and cattle across the narrow part of the lake.<sup><a href="#fn1" id="ref1">1</a></sup> By the time the bridge opened in 1974 she was already running at a loss.</p>
+  <p sid="p2">"We set the clock by her," said Anselm Roy, whose father stoked the boiler.<sup><a href="#fn2" id="ref2">2</a></sup> The whistle sounded twice at the north jetty and once at the south.</p>
+  <figure sid="fig1">
+    <img src="/img/marguerite-1931.jpg" alt="A paddle steamer at a wooden jetty, 1931" width="640" height="420">
+    <figcaption>The <em>Marguerite</em> at Pell Landing, 1931. Photo: Verne Historical Society.</figcaption>
+  </figure>
+  <blockquote sid="quote"><p>She was never on time, but she was always there.</p><footer>Anselm Roy, interviewed in 2019</footer></blockquote>
+  <aside class="pullquote" sid="pull">Ninety years, one boiler, four captains.</aside>
+  <ol class="footnotes" sid="notes">
+    <li id="fn1" sid="fn1">Verne County Gazette, 12 May 1974. <a href="#ref1">Back</a></li>
+    <li id="fn2" sid="fn2">Oral history tape 14, Verne Historical Society. <a href="#ref2">Back</a></li>
+  </ol>
+</article>
+
+--- both: fix-year + link-society
+<article class="post" sid="post">
+  <header sid="head">
+    <h1>The last paddle ferry on Lake Verne</h1>
+    <p class="byline" sid="byline">By <a href="/people/odile-marchetti">Odile Marchetti</a> · <time datetime="2026-09-03">3 September 2026</time></p>
+  </header>
+  <p sid="p1">For ninety years the <em>Marguerite</em> carried mail, schoolchildren and cattle across the narrow part of the lake.<sup><a href="#fn1" id="ref1">1</a></sup> By the time the bridge opened in 1975 she was already running at a loss.</p>
+  <figure sid="fig1">
+    <img src="/img/marguerite-1931.jpg" alt="A paddle steamer at a wooden jetty, 1931" width="640" height="420">
+    <figcaption>The <em>Marguerite</em> at Pell Landing, 1931. Photo: <a href="https://vernehistory.example.org">Verne Historical Society</a>.</figcaption>
+  </figure>
+  <p sid="p2">"We set the clock by her," said Anselm Roy, whose father stoked the boiler.<sup><a href="#fn2" id="ref2">2</a></sup> The whistle sounded twice at the north jetty and once at the south.</p>
+  <blockquote sid="quote"><p>She was never on time, but she was always there.</p><footer>Anselm Roy, interviewed in 2019</footer></blockquote>
+  <aside class="pullquote" sid="pull">Ninety years, one boiler, four captains.</aside>
+  <ol class="footnotes" sid="notes">
+    <li id="fn1" sid="fn1">Verne County Gazette, 12 May 1974. <a href="#ref1">Back</a></li>
+    <li id="fn2" sid="fn2">Oral history tape 14, Verne Historical Society. <a href="#ref2">Back</a></li>
+  </ol>
+</article>
+
+=== base: unwrap-in-library-code
+context: Developer blog post about Rust error handling, saved as one compact block with inline code, a link around code, a list, a figure and a pull quote. No ids.
+tags: compact, inline-formatting, no-whitespace, repeated-siblings, inline-code
+
+--- before
+<article class="post" sid="post"><h1 sid="title">Stop unwrapping in library code</h1><p class="dek" sid="dek">A short guide to returning <code>Result</code> from public functions.</p><p sid="p1">Calling <code>unwrap()</code> in a library turns a recoverable failure into a panic that the caller cannot catch. The fix is almost always to return <code>Result&lt;T, E&gt;</code> and let the caller decide.</p><h2 sid="h-why">Why it matters</h2><p sid="p2">Consider <a href="https://doc.rust-lang.org/std/fs/fn.read_to_string.html"><code>fs::read_to_string</code></a>: it can fail for four different reasons, and each one has a different fix.</p><ul sid="reasons"><li sid="r1">The file does not exist.</li><li sid="r2">The file is not valid UTF-8.</li><li sid="r3">The process lacks permission.</li><li sid="r4">The disk returned an I/O error.</li></ul><figure sid="fig"><pre><code>let text = fs::read_to_string(path)?;</code></pre><figcaption>The <code>?</code> operator forwards the error to the caller.</figcaption></figure><aside class="pullquote" sid="pull">A panic in a library is a decision made on behalf of every caller.</aside></article>
+
+--- edit: type-at-start-of-p1
+kind: text-insert
+actor: user
+note: Types "Quick rule: " at the very start of the first paragraph.
+---
+<article class="post" sid="post"><h1 sid="title">Stop unwrapping in library code</h1><p class="dek" sid="dek">A short guide to returning <code>Result</code> from public functions.</p><p sid="p1">Quick rule: Calling <code>unwrap()</code> in a library turns a recoverable failure into a panic that the caller cannot catch. The fix is almost always to return <code>Result&lt;T, E&gt;</code> and let the caller decide.</p><h2 sid="h-why">Why it matters</h2><p sid="p2">Consider <a href="https://doc.rust-lang.org/std/fs/fn.read_to_string.html"><code>fs::read_to_string</code></a>: it can fail for four different reasons, and each one has a different fix.</p><ul sid="reasons"><li sid="r1">The file does not exist.</li><li sid="r2">The file is not valid UTF-8.</li><li sid="r3">The process lacks permission.</li><li sid="r4">The disk returned an I/O error.</li></ul><figure sid="fig"><pre><code>let text = fs::read_to_string(path)?;</code></pre><figcaption>The <code>?</code> operator forwards the error to the caller.</figcaption></figure><aside class="pullquote" sid="pull">A panic in a library is a decision made on behalf of every caller.</aside></article>
+
+--- edit: bold-across-code
+kind: format-inline
+actor: user
+note: Selects "Calling unwrap() in a library" and makes it bold. The selection runs across the existing code element.
+---
+<article class="post" sid="post"><h1 sid="title">Stop unwrapping in library code</h1><p class="dek" sid="dek">A short guide to returning <code>Result</code> from public functions.</p><p sid="p1"><strong>Calling <code>unwrap()</code> in a library</strong> turns a recoverable failure into a panic that the caller cannot catch. The fix is almost always to return <code>Result&lt;T, E&gt;</code> and let the caller decide.</p><h2 sid="h-why">Why it matters</h2><p sid="p2">Consider <a href="https://doc.rust-lang.org/std/fs/fn.read_to_string.html"><code>fs::read_to_string</code></a>: it can fail for four different reasons, and each one has a different fix.</p><ul sid="reasons"><li sid="r1">The file does not exist.</li><li sid="r2">The file is not valid UTF-8.</li><li sid="r3">The process lacks permission.</li><li sid="r4">The disk returned an I/O error.</li></ul><figure sid="fig"><pre><code>let text = fs::read_to_string(path)?;</code></pre><figcaption>The <code>?</code> operator forwards the error to the caller.</figcaption></figure><aside class="pullquote" sid="pull">A panic in a library is a decision made on behalf of every caller.</aside></article>
+
+--- edit: split-p2-mid-word
+kind: split-block
+actor: user
+note: Presses Enter in the middle of the word "different", in the paragraph that follows the link.
+---
+<article class="post" sid="post"><h1 sid="title">Stop unwrapping in library code</h1><p class="dek" sid="dek">A short guide to returning <code>Result</code> from public functions.</p><p sid="p1">Calling <code>unwrap()</code> in a library turns a recoverable failure into a panic that the caller cannot catch. The fix is almost always to return <code>Result&lt;T, E&gt;</code> and let the caller decide.</p><h2 sid="h-why">Why it matters</h2><p sid="p2">Consider <a href="https://doc.rust-lang.org/std/fs/fn.read_to_string.html"><code>fs::read_to_string</code></a>: it can fail for four dif</p><p sid="p2b">ferent reasons, and each one has a different fix.</p><ul sid="reasons"><li sid="r1">The file does not exist.</li><li sid="r2">The file is not valid UTF-8.</li><li sid="r3">The process lacks permission.</li><li sid="r4">The disk returned an I/O error.</li></ul><figure sid="fig"><pre><code>let text = fs::read_to_string(path)?;</code></pre><figcaption>The <code>?</code> operator forwards the error to the caller.</figcaption></figure><aside class="pullquote" sid="pull">A panic in a library is a decision made on behalf of every caller.</aside></article>
+
+--- edit: delete-utf8-reason
+kind: delete-element
+actor: user
+note: Deletes the list item about invalid UTF-8.
+---
+<article class="post" sid="post"><h1 sid="title">Stop unwrapping in library code</h1><p class="dek" sid="dek">A short guide to returning <code>Result</code> from public functions.</p><p sid="p1">Calling <code>unwrap()</code> in a library turns a recoverable failure into a panic that the caller cannot catch. The fix is almost always to return <code>Result&lt;T, E&gt;</code> and let the caller decide.</p><h2 sid="h-why">Why it matters</h2><p sid="p2">Consider <a href="https://doc.rust-lang.org/std/fs/fn.read_to_string.html"><code>fs::read_to_string</code></a>: it can fail for four different reasons, and each one has a different fix.</p><ul sid="reasons"><li sid="r1">The file does not exist.</li><li sid="r3">The process lacks permission.</li><li sid="r4">The disk returned an I/O error.</li></ul><figure sid="fig"><pre><code>let text = fs::read_to_string(path)?;</code></pre><figcaption>The <code>?</code> operator forwards the error to the caller.</figcaption></figure><aside class="pullquote" sid="pull">A panic in a library is a decision made on behalf of every caller.</aside></article>
+
+--- edit: agent-add-section
+kind: multi, retag, insert-element, text-edit
+actor: agent
+note: An AI agent turns the bullet list into a numbered list, rewrites the dek, and adds a new section before the pull quote.
+---
+<article class="post" sid="post"><h1 sid="title">Stop unwrapping in library code</h1><p class="dek" sid="dek">A practical guide to returning <code>Result</code> from every public function, with examples.</p><p sid="p1">Calling <code>unwrap()</code> in a library turns a recoverable failure into a panic that the caller cannot catch. The fix is almost always to return <code>Result&lt;T, E&gt;</code> and let the caller decide.</p><h2 sid="h-why">Why it matters</h2><p sid="p2">Consider <a href="https://doc.rust-lang.org/std/fs/fn.read_to_string.html"><code>fs::read_to_string</code></a>: it can fail for four different reasons, and each one has a different fix.</p><ol sid="reasons"><li sid="r1">The file does not exist.</li><li sid="r2">The file is not valid UTF-8.</li><li sid="r3">The process lacks permission.</li><li sid="r4">The disk returned an I/O error.</li></ol><figure sid="fig"><pre><code>let text = fs::read_to_string(path)?;</code></pre><figcaption>The <code>?</code> operator forwards the error to the caller.</figcaption></figure><h2 sid="h-next">What to return instead</h2><p sid="p-next">Define one error enum per module and implement <code>From</code> for the errors it wraps, so that <code>?</code> converts them for you.</p><aside class="pullquote" sid="pull">A panic in a library is a decision made on behalf of every caller.</aside></article>
+
+--- edit: editor-library-to-crate
+kind: text-edit
+actor: editor
+note: Find and replace turns every "library" into "crate": in the title, the first paragraph and the pull quote.
+---
+<article class="post" sid="post"><h1 sid="title">Stop unwrapping in crate code</h1><p class="dek" sid="dek">A short guide to returning <code>Result</code> from public functions.</p><p sid="p1">Calling <code>unwrap()</code> in a crate turns a recoverable failure into a panic that the caller cannot catch. The fix is almost always to return <code>Result&lt;T, E&gt;</code> and let the caller decide.</p><h2 sid="h-why">Why it matters</h2><p sid="p2">Consider <a href="https://doc.rust-lang.org/std/fs/fn.read_to_string.html"><code>fs::read_to_string</code></a>: it can fail for four different reasons, and each one has a different fix.</p><ul sid="reasons"><li sid="r1">The file does not exist.</li><li sid="r2">The file is not valid UTF-8.</li><li sid="r3">The process lacks permission.</li><li sid="r4">The disk returned an I/O error.</li></ul><figure sid="fig"><pre><code>let text = fs::read_to_string(path)?;</code></pre><figcaption>The <code>?</code> operator forwards the error to the caller.</figcaption></figure><aside class="pullquote" sid="pull">A panic in a crate is a decision made on behalf of every caller.</aside></article>
+
+--- both: split-p2-mid-word + editor-library-to-crate
+<article class="post" sid="post"><h1 sid="title">Stop unwrapping in crate code</h1><p class="dek" sid="dek">A short guide to returning <code>Result</code> from public functions.</p><p sid="p1">Calling <code>unwrap()</code> in a crate turns a recoverable failure into a panic that the caller cannot catch. The fix is almost always to return <code>Result&lt;T, E&gt;</code> and let the caller decide.</p><h2 sid="h-why">Why it matters</h2><p sid="p2">Consider <a href="https://doc.rust-lang.org/std/fs/fn.read_to_string.html"><code>fs::read_to_string</code></a>: it can fail for four dif</p><p sid="p2b">ferent reasons, and each one has a different fix.</p><ul sid="reasons"><li sid="r1">The file does not exist.</li><li sid="r2">The file is not valid UTF-8.</li><li sid="r3">The process lacks permission.</li><li sid="r4">The disk returned an I/O error.</li></ul><figure sid="fig"><pre><code>let text = fs::read_to_string(path)?;</code></pre><figcaption>The <code>?</code> operator forwards the error to the caller.</figcaption></figure><aside class="pullquote" sid="pull">A panic in a crate is a decision made on behalf of every caller.</aside></article>
+
+=== base: fenwick-cycle-lane-op-ed
+context: Opinion column with a pull quote that repeats a sentence from the body, a block quote with a citation, and a link inside a sentence. No ids.
+tags: echo, repeated-text, inline-formatting, pretty-printed
+
+--- before
+<article class="op-ed" sid="article">
+  <h1 sid="title">Build the cycle lane first, then argue about parking</h1>
+  <p class="byline" sid="byline">Opinion · Tamsin Okafor · 6 min read</p>
+  <p sid="p1">When Fenwick Road closed for resurfacing last spring, the number of people cycling to the hospital tripled in a week. Nobody had asked them to.</p>
+  <p sid="p2">That is the strongest argument for a protected lane. People do not need to be persuaded to cycle, they need to <em>stop being frightened</em>. The council's own survey found that 61% of residents would cycle if the route were separated from traffic.</p>
+  <aside class="pull" sid="pull"><p>People do not need to be persuaded to cycle, they need to stop being frightened.</p></aside>
+  <blockquote cite="https://council.example.org/survey-2026" sid="quote">
+    <p>61% of residents said they would cycle to work if a separated route existed.</p>
+    <footer>— <cite>Fenwick Travel Survey, 2026</cite></footer>
+  </blockquote>
+  <p sid="p3">Shop owners worry about parking. The evidence from other towns suggests they should worry less: <a href="https://example.org/ledger-study">a ledger study of 40 high streets</a> found takings rose after lanes went in.</p>
+  <p class="end" sid="end">The lane costs less than one year of the hospital's parking subsidy.</p>
+</article>
+
+--- edit: reword-fear-line
+kind: text-edit
+actor: user
+note: Retypes the emphasised phrase "stop being frightened" as "feel safe" in the second paragraph. The pull quote still has the old words.
+---
+<article class="op-ed" sid="article">
+  <h1 sid="title">Build the cycle lane first, then argue about parking</h1>
+  <p class="byline" sid="byline">Opinion · Tamsin Okafor · 6 min read</p>
+  <p sid="p1">When Fenwick Road closed for resurfacing last spring, the number of people cycling to the hospital tripled in a week. Nobody had asked them to.</p>
+  <p sid="p2">That is the strongest argument for a protected lane. People do not need to be persuaded to cycle, they need to <em>feel safe</em>. The council's own survey found that 61% of residents would cycle if the route were separated from traffic.</p>
+  <aside class="pull" sid="pull"><p>People do not need to be persuaded to cycle, they need to stop being frightened.</p></aside>
+  <blockquote cite="https://council.example.org/survey-2026" sid="quote">
+    <p>61% of residents said they would cycle to work if a separated route existed.</p>
+    <footer>— <cite>Fenwick Travel Survey, 2026</cite></footer>
+  </blockquote>
+  <p sid="p3">Shop owners worry about parking. The evidence from other towns suggests they should worry less: <a href="https://example.org/ledger-study">a ledger study of 40 high streets</a> found takings rose after lanes went in.</p>
+  <p class="end" sid="end">The lane costs less than one year of the hospital's parking subsidy.</p>
+</article>
+
+--- edit: agent-rewrite-p2-and-pull
+kind: text-edit, multi
+actor: agent
+note: An AI agent rewrites the second paragraph for tone, changing most of its words, and updates the pull quote to match.
+---
+<article class="op-ed" sid="article">
+  <h1 sid="title">Build the cycle lane first, then argue about parking</h1>
+  <p class="byline" sid="byline">Opinion · Tamsin Okafor · 6 min read</p>
+  <p sid="p1">When Fenwick Road closed for resurfacing last spring, the number of people cycling to the hospital tripled in a week. Nobody had asked them to.</p>
+  <p sid="p2">Here is the case for a protected lane in one line: nobody has to be talked into cycling, they only need to <em>feel safe on the road</em>. In the council's own survey, 61% of residents said a separated route would get them on a bike.</p>
+  <aside class="pull" sid="pull"><p>Nobody has to be talked into cycling, they only need to feel safe on the road.</p></aside>
+  <blockquote cite="https://council.example.org/survey-2026" sid="quote">
+    <p>61% of residents said they would cycle to work if a separated route existed.</p>
+    <footer>— <cite>Fenwick Travel Survey, 2026</cite></footer>
+  </blockquote>
+  <p sid="p3">Shop owners worry about parking. The evidence from other towns suggests they should worry less: <a href="https://example.org/ledger-study">a ledger study of 40 high streets</a> found takings rose after lanes went in.</p>
+  <p class="end" sid="end">The lane costs less than one year of the hospital's parking subsidy.</p>
+</article>
+
+--- edit: split-p1-before-nobody
+kind: split-block
+actor: user
+note: Presses Enter before "Nobody had asked them to." so the opening paragraph becomes two.
+---
+<article class="op-ed" sid="article">
+  <h1 sid="title">Build the cycle lane first, then argue about parking</h1>
+  <p class="byline" sid="byline">Opinion · Tamsin Okafor · 6 min read</p>
+  <p sid="p1">When Fenwick Road closed for resurfacing last spring, the number of people cycling to the hospital tripled in a week.</p>
+  <p sid="p1b">Nobody had asked them to.</p>
+  <p sid="p2">That is the strongest argument for a protected lane. People do not need to be persuaded to cycle, they need to <em>stop being frightened</em>. The council's own survey found that 61% of residents would cycle if the route were separated from traffic.</p>
+  <aside class="pull" sid="pull"><p>People do not need to be persuaded to cycle, they need to stop being frightened.</p></aside>
+  <blockquote cite="https://council.example.org/survey-2026" sid="quote">
+    <p>61% of residents said they would cycle to work if a separated route existed.</p>
+    <footer>— <cite>Fenwick Travel Survey, 2026</cite></footer>
+  </blockquote>
+  <p sid="p3">Shop owners worry about parking. The evidence from other towns suggests they should worry less: <a href="https://example.org/ledger-study">a ledger study of 40 high streets</a> found takings rose after lanes went in.</p>
+  <p class="end" sid="end">The lane costs less than one year of the hospital's parking subsidy.</p>
+</article>
+
+--- edit: link-survey
+kind: format-inline
+actor: user
+note: Selects "council's own survey" and makes it a link to the survey page.
+---
+<article class="op-ed" sid="article">
+  <h1 sid="title">Build the cycle lane first, then argue about parking</h1>
+  <p class="byline" sid="byline">Opinion · Tamsin Okafor · 6 min read</p>
+  <p sid="p1">When Fenwick Road closed for resurfacing last spring, the number of people cycling to the hospital tripled in a week. Nobody had asked them to.</p>
+  <p sid="p2">That is the strongest argument for a protected lane. People do not need to be persuaded to cycle, they need to <em>stop being frightened</em>. The <a href="https://council.example.org/survey-2026">council's own survey</a> found that 61% of residents would cycle if the route were separated from traffic.</p>
+  <aside class="pull" sid="pull"><p>People do not need to be persuaded to cycle, they need to stop being frightened.</p></aside>
+  <blockquote cite="https://council.example.org/survey-2026" sid="quote">
+    <p>61% of residents said they would cycle to work if a separated route existed.</p>
+    <footer>— <cite>Fenwick Travel Survey, 2026</cite></footer>
+  </blockquote>
+  <p sid="p3">Shop owners worry about parking. The evidence from other towns suggests they should worry less: <a href="https://example.org/ledger-study">a ledger study of 40 high streets</a> found takings rose after lanes went in.</p>
+  <p class="end" sid="end">The lane costs less than one year of the hospital's parking subsidy.</p>
+</article>
+
+--- edit: editor-curly-apostrophes
+kind: text-edit
+actor: editor
+note: Turns the straight apostrophes into curly ones, in "council's" and in "hospital's".
+---
+<article class="op-ed" sid="article">
+  <h1 sid="title">Build the cycle lane first, then argue about parking</h1>
+  <p class="byline" sid="byline">Opinion · Tamsin Okafor · 6 min read</p>
+  <p sid="p1">When Fenwick Road closed for resurfacing last spring, the number of people cycling to the hospital tripled in a week. Nobody had asked them to.</p>
+  <p sid="p2">That is the strongest argument for a protected lane. People do not need to be persuaded to cycle, they need to <em>stop being frightened</em>. The council’s own survey found that 61% of residents would cycle if the route were separated from traffic.</p>
+  <aside class="pull" sid="pull"><p>People do not need to be persuaded to cycle, they need to stop being frightened.</p></aside>
+  <blockquote cite="https://council.example.org/survey-2026" sid="quote">
+    <p>61% of residents said they would cycle to work if a separated route existed.</p>
+    <footer>— <cite>Fenwick Travel Survey, 2026</cite></footer>
+  </blockquote>
+  <p sid="p3">Shop owners worry about parking. The evidence from other towns suggests they should worry less: <a href="https://example.org/ledger-study">a ledger study of 40 high streets</a> found takings rose after lanes went in.</p>
+  <p class="end" sid="end">The lane costs less than one year of the hospital’s parking subsidy.</p>
+</article>
+
+--- edit: editor-move-shops-and-soften
+kind: reorder, text-edit
+actor: editor
+note: Cuts the shop owners paragraph, pastes it above the block quote, and softens "worry less" to "worry a good deal less" while there.
+---
+<article class="op-ed" sid="article">
+  <h1 sid="title">Build the cycle lane first, then argue about parking</h1>
+  <p class="byline" sid="byline">Opinion · Tamsin Okafor · 6 min read</p>
+  <p sid="p1">When Fenwick Road closed for resurfacing last spring, the number of people cycling to the hospital tripled in a week. Nobody had asked them to.</p>
+  <p sid="p2">That is the strongest argument for a protected lane. People do not need to be persuaded to cycle, they need to <em>stop being frightened</em>. The council's own survey found that 61% of residents would cycle if the route were separated from traffic.</p>
+  <aside class="pull" sid="pull"><p>People do not need to be persuaded to cycle, they need to stop being frightened.</p></aside>
+  <p sid="p3">Shop owners worry about parking. The evidence from other towns suggests they should worry a good deal less: <a href="https://example.org/ledger-study">a ledger study of 40 high streets</a> found takings rose after lanes went in.</p>
+  <blockquote cite="https://council.example.org/survey-2026" sid="quote">
+    <p>61% of residents said they would cycle to work if a separated route existed.</p>
+    <footer>— <cite>Fenwick Travel Survey, 2026</cite></footer>
+  </blockquote>
+  <p class="end" sid="end">The lane costs less than one year of the hospital's parking subsidy.</p>
+</article>
+
+--- both: split-p1-before-nobody + link-survey
+<article class="op-ed" sid="article">
+  <h1 sid="title">Build the cycle lane first, then argue about parking</h1>
+  <p class="byline" sid="byline">Opinion · Tamsin Okafor · 6 min read</p>
+  <p sid="p1">When Fenwick Road closed for resurfacing last spring, the number of people cycling to the hospital tripled in a week.</p>
+  <p sid="p1b">Nobody had asked them to.</p>
+  <p sid="p2">That is the strongest argument for a protected lane. People do not need to be persuaded to cycle, they need to <em>stop being frightened</em>. The <a href="https://council.example.org/survey-2026">council's own survey</a> found that 61% of residents would cycle if the route were separated from traffic.</p>
+  <aside class="pull" sid="pull"><p>People do not need to be persuaded to cycle, they need to stop being frightened.</p></aside>
+  <blockquote cite="https://council.example.org/survey-2026" sid="quote">
+    <p>61% of residents said they would cycle to work if a separated route existed.</p>
+    <footer>— <cite>Fenwick Travel Survey, 2026</cite></footer>
+  </blockquote>
+  <p sid="p3">Shop owners worry about parking. The evidence from other towns suggests they should worry less: <a href="https://example.org/ledger-study">a ledger study of 40 high streets</a> found takings rose after lanes went in.</p>
+  <p class="end" sid="end">The lane costs less than one year of the hospital's parking subsidy.</p>
+</article>
+
+=== base: tidepool-release-notes
+context: Product release notes: three release sections, each with a heading, a date and a list of changes with bold lead-ins, inline code and key caps. Saved compact. No ids.
+tags: compact, repeated-siblings, no-whitespace, inline-code, kbd
+
+--- before
+<article class="changelog" sid="log"><h1 sid="title">Tidepool 3.2 release notes</h1><p class="lede" sid="lede">Faster imports, a calmer sidebar, and a fix for the bug that ate your tags.</p><section class="release" sid="r32"><h2 sid="h32">3.2.0 <small>12 November</small></h2><ul sid="l32"><li sid="n1"><strong>Imports are 4x faster.</strong> We now stream large CSV files instead of loading them whole. See <a href="/docs/import">the import guide</a>.</li><li sid="n2"><strong>Calmer sidebar.</strong> Pinned boards stay at the top; <kbd>Ctrl</kbd>+<kbd>B</kbd> collapses it.</li><li sid="n3"><strong>Fixed:</strong> tags containing <code>&amp;</code> were dropped on export.</li></ul></section><section class="release" sid="r31"><h2 sid="h31">3.1.2 <small>29 October</small></h2><ul sid="l31"><li sid="m1"><strong>Fixed:</strong> the date picker opened one month early on Safari.</li><li sid="m2"><strong>Fixed:</strong> the sidebar flickered on narrow windows.</li></ul></section><section class="release" sid="r30"><h2 sid="h30">3.1.1 <small>14 October</small></h2><ul sid="l30"><li sid="k1"><strong>Fixed:</strong> exports failed when a board name contained a slash.</li></ul></section></article>
+
+--- edit: fix-import-speed
+kind: text-edit
+actor: user
+note: Changes the claim "4x faster" to "5x faster" in the first bullet.
+---
+<article class="changelog" sid="log"><h1 sid="title">Tidepool 3.2 release notes</h1><p class="lede" sid="lede">Faster imports, a calmer sidebar, and a fix for the bug that ate your tags.</p><section class="release" sid="r32"><h2 sid="h32">3.2.0 <small>12 November</small></h2><ul sid="l32"><li sid="n1"><strong>Imports are 5x faster.</strong> We now stream large CSV files instead of loading them whole. See <a href="/docs/import">the import guide</a>.</li><li sid="n2"><strong>Calmer sidebar.</strong> Pinned boards stay at the top; <kbd>Ctrl</kbd>+<kbd>B</kbd> collapses it.</li><li sid="n3"><strong>Fixed:</strong> tags containing <code>&amp;</code> were dropped on export.</li></ul></section><section class="release" sid="r31"><h2 sid="h31">3.1.2 <small>29 October</small></h2><ul sid="l31"><li sid="m1"><strong>Fixed:</strong> the date picker opened one month early on Safari.</li><li sid="m2"><strong>Fixed:</strong> the sidebar flickered on narrow windows.</li></ul></section><section class="release" sid="r30"><h2 sid="h30">3.1.1 <small>14 October</small></h2><ul sid="l30"><li sid="k1"><strong>Fixed:</strong> exports failed when a board name contained a slash.</li></ul></section></article>
+
+--- edit: add-search-note
+kind: insert-element
+actor: user
+note: Adds a new bullet "Improved: board search now ignores accents." at the end of the 3.2.0 list.
+---
+<article class="changelog" sid="log"><h1 sid="title">Tidepool 3.2 release notes</h1><p class="lede" sid="lede">Faster imports, a calmer sidebar, and a fix for the bug that ate your tags.</p><section class="release" sid="r32"><h2 sid="h32">3.2.0 <small>12 November</small></h2><ul sid="l32"><li sid="n1"><strong>Imports are 4x faster.</strong> We now stream large CSV files instead of loading them whole. See <a href="/docs/import">the import guide</a>.</li><li sid="n2"><strong>Calmer sidebar.</strong> Pinned boards stay at the top; <kbd>Ctrl</kbd>+<kbd>B</kbd> collapses it.</li><li sid="n3"><strong>Fixed:</strong> tags containing <code>&amp;</code> were dropped on export.</li><li sid="n4"><strong>Improved:</strong> board search now ignores accents.</li></ul></section><section class="release" sid="r31"><h2 sid="h31">3.1.2 <small>29 October</small></h2><ul sid="l31"><li sid="m1"><strong>Fixed:</strong> the date picker opened one month early on Safari.</li><li sid="m2"><strong>Fixed:</strong> the sidebar flickered on narrow windows.</li></ul></section><section class="release" sid="r30"><h2 sid="h30">3.1.1 <small>14 October</small></h2><ul sid="l30"><li sid="k1"><strong>Fixed:</strong> exports failed when a board name contained a slash.</li></ul></section></article>
+
+--- edit: join-fixed-bullets
+kind: join-block
+actor: user
+note: Presses Backspace at the start of the second 3.1.2 bullet, which joins it onto the first bullet.
+---
+<article class="changelog" sid="log"><h1 sid="title">Tidepool 3.2 release notes</h1><p class="lede" sid="lede">Faster imports, a calmer sidebar, and a fix for the bug that ate your tags.</p><section class="release" sid="r32"><h2 sid="h32">3.2.0 <small>12 November</small></h2><ul sid="l32"><li sid="n1"><strong>Imports are 4x faster.</strong> We now stream large CSV files instead of loading them whole. See <a href="/docs/import">the import guide</a>.</li><li sid="n2"><strong>Calmer sidebar.</strong> Pinned boards stay at the top; <kbd>Ctrl</kbd>+<kbd>B</kbd> collapses it.</li><li sid="n3"><strong>Fixed:</strong> tags containing <code>&amp;</code> were dropped on export.</li></ul></section><section class="release" sid="r31"><h2 sid="h31">3.1.2 <small>29 October</small></h2><ul sid="l31"><li sid="m1"><strong>Fixed:</strong> the date picker opened one month early on Safari.<strong>Fixed:</strong> the sidebar flickered on narrow windows.</li></ul></section><section class="release" sid="r30"><h2 sid="h30">3.1.1 <small>14 October</small></h2><ul sid="l30"><li sid="k1"><strong>Fixed:</strong> exports failed when a board name contained a slash.</li></ul></section></article>
+
+--- edit: agent-group-added-fixed
+kind: restructure, insert-element, move-cross-parent
+actor: agent
+note: An AI agent splits the 3.2.0 list into an "Added" list and a "Fixed" list, each under its own h3, and drops the "Fixed:" prefix from the moved bullet.
+---
+<article class="changelog" sid="log"><h1 sid="title">Tidepool 3.2 release notes</h1><p class="lede" sid="lede">Faster imports, a calmer sidebar, and a fix for the bug that ate your tags.</p><section class="release" sid="r32"><h2 sid="h32">3.2.0 <small>12 November</small></h2><h3 sid="h-added">Added</h3><ul sid="l32"><li sid="n1"><strong>Imports are 4x faster.</strong> We now stream large CSV files instead of loading them whole. See <a href="/docs/import">the import guide</a>.</li><li sid="n2"><strong>Calmer sidebar.</strong> Pinned boards stay at the top; <kbd>Ctrl</kbd>+<kbd>B</kbd> collapses it.</li></ul><h3 sid="h-fixed">Fixed</h3><ul sid="l32-fixed"><li sid="n3">Tags containing <code>&amp;</code> were dropped on export.</li></ul></section><section class="release" sid="r31"><h2 sid="h31">3.1.2 <small>29 October</small></h2><ul sid="l31"><li sid="m1"><strong>Fixed:</strong> the date picker opened one month early on Safari.</li><li sid="m2"><strong>Fixed:</strong> the sidebar flickered on narrow windows.</li></ul></section><section class="release" sid="r30"><h2 sid="h30">3.1.1 <small>14 October</small></h2><ul sid="l30"><li sid="k1"><strong>Fixed:</strong> exports failed when a board name contained a slash.</li></ul></section></article>
+
+--- edit: editor-short-dates
+kind: text-edit
+actor: editor
+note: Rewrites the three release dates from "12 November" style to "Nov 12" style with a regular expression.
+---
+<article class="changelog" sid="log"><h1 sid="title">Tidepool 3.2 release notes</h1><p class="lede" sid="lede">Faster imports, a calmer sidebar, and a fix for the bug that ate your tags.</p><section class="release" sid="r32"><h2 sid="h32">3.2.0 <small>Nov 12</small></h2><ul sid="l32"><li sid="n1"><strong>Imports are 4x faster.</strong> We now stream large CSV files instead of loading them whole. See <a href="/docs/import">the import guide</a>.</li><li sid="n2"><strong>Calmer sidebar.</strong> Pinned boards stay at the top; <kbd>Ctrl</kbd>+<kbd>B</kbd> collapses it.</li><li sid="n3"><strong>Fixed:</strong> tags containing <code>&amp;</code> were dropped on export.</li></ul></section><section class="release" sid="r31"><h2 sid="h31">3.1.2 <small>Oct 29</small></h2><ul sid="l31"><li sid="m1"><strong>Fixed:</strong> the date picker opened one month early on Safari.</li><li sid="m2"><strong>Fixed:</strong> the sidebar flickered on narrow windows.</li></ul></section><section class="release" sid="r30"><h2 sid="h30">3.1.1 <small>Oct 14</small></h2><ul sid="l30"><li sid="k1"><strong>Fixed:</strong> exports failed when a board name contained a slash.</li></ul></section></article>
+
+--- edit: delete-oldest-release
+kind: delete-element
+actor: user
+note: Deletes the whole 3.1.1 release section.
+---
+<article class="changelog" sid="log"><h1 sid="title">Tidepool 3.2 release notes</h1><p class="lede" sid="lede">Faster imports, a calmer sidebar, and a fix for the bug that ate your tags.</p><section class="release" sid="r32"><h2 sid="h32">3.2.0 <small>12 November</small></h2><ul sid="l32"><li sid="n1"><strong>Imports are 4x faster.</strong> We now stream large CSV files instead of loading them whole. See <a href="/docs/import">the import guide</a>.</li><li sid="n2"><strong>Calmer sidebar.</strong> Pinned boards stay at the top; <kbd>Ctrl</kbd>+<kbd>B</kbd> collapses it.</li><li sid="n3"><strong>Fixed:</strong> tags containing <code>&amp;</code> were dropped on export.</li></ul></section><section class="release" sid="r31"><h2 sid="h31">3.1.2 <small>29 October</small></h2><ul sid="l31"><li sid="m1"><strong>Fixed:</strong> the date picker opened one month early on Safari.</li><li sid="m2"><strong>Fixed:</strong> the sidebar flickered on narrow windows.</li></ul></section></article>
+
+--- both: fix-import-speed + join-fixed-bullets
+<article class="changelog" sid="log"><h1 sid="title">Tidepool 3.2 release notes</h1><p class="lede" sid="lede">Faster imports, a calmer sidebar, and a fix for the bug that ate your tags.</p><section class="release" sid="r32"><h2 sid="h32">3.2.0 <small>12 November</small></h2><ul sid="l32"><li sid="n1"><strong>Imports are 5x faster.</strong> We now stream large CSV files instead of loading them whole. See <a href="/docs/import">the import guide</a>.</li><li sid="n2"><strong>Calmer sidebar.</strong> Pinned boards stay at the top; <kbd>Ctrl</kbd>+<kbd>B</kbd> collapses it.</li><li sid="n3"><strong>Fixed:</strong> tags containing <code>&amp;</code> were dropped on export.</li></ul></section><section class="release" sid="r31"><h2 sid="h31">3.1.2 <small>29 October</small></h2><ul sid="l31"><li sid="m1"><strong>Fixed:</strong> the date picker opened one month early on Safari.<strong>Fixed:</strong> the sidebar flickered on narrow windows.</li></ul></section><section class="release" sid="r30"><h2 sid="h30">3.1.1 <small>14 October</small></h2><ul sid="l30"><li sid="k1"><strong>Fixed:</strong> exports failed when a board name contained a slash.</li></ul></section></article>
+
+=== base: tuz-lake-photo-essay
+context: Photo essay with a standfirst, three figures whose captions end in the same photo credit, and two paragraphs between them. No ids.
+tags: figure, identical-siblings, repeated-text, pretty-printed
+
+--- before
+<article class="essay" sid="essay">
+  <h1 sid="title">A week with the salt harvesters of Tuz Lake</h1>
+  <p class="standfirst" sid="stand">Every August, families rake the crust of a dried-out lake into white ridges.</p>
+  <figure class="wide" sid="f1">
+    <img src="/essay/tuz-dawn.jpg" alt="Workers walking across a white salt flat at dawn">
+    <figcaption>Dawn on the flats. <span class="credit">Photo: Imke Brandt</span></figcaption>
+  </figure>
+  <p sid="p1">The work starts before sunrise, when the crust is still cool and hard enough to walk on.</p>
+  <figure sid="f2">
+    <img src="/essay/tuz-rakes.jpg" alt="Wooden rakes leaning against a salt ridge">
+    <figcaption>Rakes left at the ridge overnight. <span class="credit">Photo: Imke Brandt</span></figcaption>
+  </figure>
+  <figure sid="f3">
+    <img src="/essay/tuz-sacks.jpg" alt="Stacked sacks of salt beside a lorry">
+    <figcaption>Sacks wait for the afternoon lorry. <span class="credit">Photo: Imke Brandt</span></figcaption>
+  </figure>
+  <p sid="p2">By noon the heat makes the flats shimmer, and the families retreat to the tin-roofed sheds.</p>
+</article>
+
+--- edit: reword-rakes-caption
+kind: text-edit
+actor: user
+note: Retypes the start of the second figure caption: "Rakes left at the ridge" becomes "Rakes left leaning on the ridge".
+---
+<article class="essay" sid="essay">
+  <h1 sid="title">A week with the salt harvesters of Tuz Lake</h1>
+  <p class="standfirst" sid="stand">Every August, families rake the crust of a dried-out lake into white ridges.</p>
+  <figure class="wide" sid="f1">
+    <img src="/essay/tuz-dawn.jpg" alt="Workers walking across a white salt flat at dawn">
+    <figcaption>Dawn on the flats. <span class="credit">Photo: Imke Brandt</span></figcaption>
+  </figure>
+  <p sid="p1">The work starts before sunrise, when the crust is still cool and hard enough to walk on.</p>
+  <figure sid="f2">
+    <img src="/essay/tuz-rakes.jpg" alt="Wooden rakes leaning against a salt ridge">
+    <figcaption>Rakes left leaning on the ridge overnight. <span class="credit">Photo: Imke Brandt</span></figcaption>
+  </figure>
+  <figure sid="f3">
+    <img src="/essay/tuz-sacks.jpg" alt="Stacked sacks of salt beside a lorry">
+    <figcaption>Sacks wait for the afternoon lorry. <span class="credit">Photo: Imke Brandt</span></figcaption>
+  </figure>
+  <p sid="p2">By noon the heat makes the flats shimmer, and the families retreat to the tin-roofed sheds.</p>
+</article>
+
+--- edit: drag-sacks-above-rakes
+kind: reorder
+actor: user
+note: Drags the sacks figure above the rakes figure.
+---
+<article class="essay" sid="essay">
+  <h1 sid="title">A week with the salt harvesters of Tuz Lake</h1>
+  <p class="standfirst" sid="stand">Every August, families rake the crust of a dried-out lake into white ridges.</p>
+  <figure class="wide" sid="f1">
+    <img src="/essay/tuz-dawn.jpg" alt="Workers walking across a white salt flat at dawn">
+    <figcaption>Dawn on the flats. <span class="credit">Photo: Imke Brandt</span></figcaption>
+  </figure>
+  <p sid="p1">The work starts before sunrise, when the crust is still cool and hard enough to walk on.</p>
+  <figure sid="f3">
+    <img src="/essay/tuz-sacks.jpg" alt="Stacked sacks of salt beside a lorry">
+    <figcaption>Sacks wait for the afternoon lorry. <span class="credit">Photo: Imke Brandt</span></figcaption>
+  </figure>
+  <figure sid="f2">
+    <img src="/essay/tuz-rakes.jpg" alt="Wooden rakes leaning against a salt ridge">
+    <figcaption>Rakes left at the ridge overnight. <span class="credit">Photo: Imke Brandt</span></figcaption>
+  </figure>
+  <p sid="p2">By noon the heat makes the flats shimmer, and the families retreat to the tin-roofed sheds.</p>
+</article>
+
+--- edit: agent-wrap-gallery
+kind: wrap, reformat
+actor: agent
+note: An AI agent wraps the two small figures in a gallery div and indents them one level deeper.
+---
+<article class="essay" sid="essay">
+  <h1 sid="title">A week with the salt harvesters of Tuz Lake</h1>
+  <p class="standfirst" sid="stand">Every August, families rake the crust of a dried-out lake into white ridges.</p>
+  <figure class="wide" sid="f1">
+    <img src="/essay/tuz-dawn.jpg" alt="Workers walking across a white salt flat at dawn">
+    <figcaption>Dawn on the flats. <span class="credit">Photo: Imke Brandt</span></figcaption>
+  </figure>
+  <p sid="p1">The work starts before sunrise, when the crust is still cool and hard enough to walk on.</p>
+  <div class="gallery" sid="gallery">
+    <figure sid="f2">
+      <img src="/essay/tuz-rakes.jpg" alt="Wooden rakes leaning against a salt ridge">
+      <figcaption>Rakes left at the ridge overnight. <span class="credit">Photo: Imke Brandt</span></figcaption>
+    </figure>
+    <figure sid="f3">
+      <img src="/essay/tuz-sacks.jpg" alt="Stacked sacks of salt beside a lorry">
+      <figcaption>Sacks wait for the afternoon lorry. <span class="credit">Photo: Imke Brandt</span></figcaption>
+    </figure>
+  </div>
+  <p sid="p2">By noon the heat makes the flats shimmer, and the families retreat to the tin-roofed sheds.</p>
+</article>
+
+--- edit: agent-single-credit-line
+kind: multi, delete-element, insert-element
+actor: agent
+note: An AI agent removes the three repeated credit spans from the captions and adds one credit line at the end of the article.
+---
+<article class="essay" sid="essay">
+  <h1 sid="title">A week with the salt harvesters of Tuz Lake</h1>
+  <p class="standfirst" sid="stand">Every August, families rake the crust of a dried-out lake into white ridges.</p>
+  <figure class="wide" sid="f1">
+    <img src="/essay/tuz-dawn.jpg" alt="Workers walking across a white salt flat at dawn">
+    <figcaption>Dawn on the flats.</figcaption>
+  </figure>
+  <p sid="p1">The work starts before sunrise, when the crust is still cool and hard enough to walk on.</p>
+  <figure sid="f2">
+    <img src="/essay/tuz-rakes.jpg" alt="Wooden rakes leaning against a salt ridge">
+    <figcaption>Rakes left at the ridge overnight.</figcaption>
+  </figure>
+  <figure sid="f3">
+    <img src="/essay/tuz-sacks.jpg" alt="Stacked sacks of salt beside a lorry">
+    <figcaption>Sacks wait for the afternoon lorry.</figcaption>
+  </figure>
+  <p sid="p2">By noon the heat makes the flats shimmer, and the families retreat to the tin-roofed sheds.</p>
+  <p class="credits" sid="credits">All photographs by Imke Brandt.</p>
+</article>
+
+--- edit: standfirst-to-h2
+kind: retag
+actor: user
+note: Turns the standfirst paragraph into a second-level heading.
+---
+<article class="essay" sid="essay">
+  <h1 sid="title">A week with the salt harvesters of Tuz Lake</h1>
+  <h2 class="standfirst" sid="stand">Every August, families rake the crust of a dried-out lake into white ridges.</h2>
+  <figure class="wide" sid="f1">
+    <img src="/essay/tuz-dawn.jpg" alt="Workers walking across a white salt flat at dawn">
+    <figcaption>Dawn on the flats. <span class="credit">Photo: Imke Brandt</span></figcaption>
+  </figure>
+  <p sid="p1">The work starts before sunrise, when the crust is still cool and hard enough to walk on.</p>
+  <figure sid="f2">
+    <img src="/essay/tuz-rakes.jpg" alt="Wooden rakes leaning against a salt ridge">
+    <figcaption>Rakes left at the ridge overnight. <span class="credit">Photo: Imke Brandt</span></figcaption>
+  </figure>
+  <figure sid="f3">
+    <img src="/essay/tuz-sacks.jpg" alt="Stacked sacks of salt beside a lorry">
+    <figcaption>Sacks wait for the afternoon lorry. <span class="credit">Photo: Imke Brandt</span></figcaption>
+  </figure>
+  <p sid="p2">By noon the heat makes the flats shimmer, and the families retreat to the tin-roofed sheds.</p>
+</article>
+
+--- edit: editor-credit-surname
+kind: text-edit
+actor: editor
+note: Find and replace gives the photographer a double-barrelled surname in all three credits.
+---
+<article class="essay" sid="essay">
+  <h1 sid="title">A week with the salt harvesters of Tuz Lake</h1>
+  <p class="standfirst" sid="stand">Every August, families rake the crust of a dried-out lake into white ridges.</p>
+  <figure class="wide" sid="f1">
+    <img src="/essay/tuz-dawn.jpg" alt="Workers walking across a white salt flat at dawn">
+    <figcaption>Dawn on the flats. <span class="credit">Photo: Imke Brandt-Aydin</span></figcaption>
+  </figure>
+  <p sid="p1">The work starts before sunrise, when the crust is still cool and hard enough to walk on.</p>
+  <figure sid="f2">
+    <img src="/essay/tuz-rakes.jpg" alt="Wooden rakes leaning against a salt ridge">
+    <figcaption>Rakes left at the ridge overnight. <span class="credit">Photo: Imke Brandt-Aydin</span></figcaption>
+  </figure>
+  <figure sid="f3">
+    <img src="/essay/tuz-sacks.jpg" alt="Stacked sacks of salt beside a lorry">
+    <figcaption>Sacks wait for the afternoon lorry. <span class="credit">Photo: Imke Brandt-Aydin</span></figcaption>
+  </figure>
+  <p sid="p2">By noon the heat makes the flats shimmer, and the families retreat to the tin-roofed sheds.</p>
+</article>
+
+--- both: reword-rakes-caption + standfirst-to-h2
+<article class="essay" sid="essay">
+  <h1 sid="title">A week with the salt harvesters of Tuz Lake</h1>
+  <h2 class="standfirst" sid="stand">Every August, families rake the crust of a dried-out lake into white ridges.</h2>
+  <figure class="wide" sid="f1">
+    <img src="/essay/tuz-dawn.jpg" alt="Workers walking across a white salt flat at dawn">
+    <figcaption>Dawn on the flats. <span class="credit">Photo: Imke Brandt</span></figcaption>
+  </figure>
+  <p sid="p1">The work starts before sunrise, when the crust is still cool and hard enough to walk on.</p>
+  <figure sid="f2">
+    <img src="/essay/tuz-rakes.jpg" alt="Wooden rakes leaning against a salt ridge">
+    <figcaption>Rakes left leaning on the ridge overnight. <span class="credit">Photo: Imke Brandt</span></figcaption>
+  </figure>
+  <figure sid="f3">
+    <img src="/essay/tuz-sacks.jpg" alt="Stacked sacks of salt beside a lorry">
+    <figcaption>Sacks wait for the afternoon lorry. <span class="credit">Photo: Imke Brandt</span></figcaption>
+  </figure>
+  <p sid="p2">By noon the heat makes the flats shimmer, and the families retreat to the tin-roofed sheds.</p>
+</article>
+

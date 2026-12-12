@@ -9,8 +9,8 @@
  * Rules, in the order they matter:
  *   - identity first, then content: alignment (align.js) decides which nodes
  *     correspond; this file decides what the corresponding nodes become
- *   - edits beat deletes; moves beat deletes; the order side (remote unless
- *     only local reordered) decides sibling order
+ *   - edits beat deletes; moves beat deletes; the order side (the side that
+ *     reordered, else the conflicts side) decides sibling order
  *   - insertions anchor on the nearest preceding sibling that produced output
  *   - a local insertion echoed back by remote under the same identity pairs
  *     with it and takes local's version
@@ -21,12 +21,14 @@
  */
 
 import { createAnalyzer } from "./similarity.js";
+import { setAttr, BOOLEAN_ATTRS, mergeBooleanAttr } from "./set-attr.js";
 import { emptyStats } from "./stats.js";
 import { align } from "./align.js";
 import { merge3Text, diff } from "./text-merge.js";
 import {
   mergeInline as mergeInlineCore,
   isInlineUnit,
+  BLOCK_TAGS,
   MARK_TAGS,
 } from "./inline-merge.js";
 import { createLineageRecorder, planLineage } from "./lineage.js";
@@ -36,6 +38,7 @@ import { indexByIdentity, defaultIdentity, warnDuplicate } from "./identity.js";
 import { headSignature } from "./head-merge.js";
 import { isHtmlScript, mergeIdentityOf } from "./scripts.js";
 import { mergeScriptText } from "./hyper-morph-json-merge.js";
+import { attrMode, guessAllowed } from "./attr-mode.js";
 import { createRecovery } from "./recovery.js";
 import { createMergeMoveDestinations } from "./move-destinations.js";
 import { createCrossParentConsumer } from "./cross-parent-consumer.js";
@@ -50,8 +53,15 @@ const isEl = (u) => !!u && u.nodeType === 1;
 
 // Children two sides inserted at one anchor have no base order between them:
 // they go by a key both tabs compute the same way.
+// Elements with the same text (two photos, two blank items) break the tie on
+// their markup, so no two different children ever tie.
 const insertKey = (u) => {
-  if (isEl(u)) return u.getAttribute("data-id") || u.textContent || "";
+  if (isEl(u))
+    return (
+      (u.getAttribute("data-id") || u.textContent || "") +
+      "\u0000" +
+      u.outerHTML
+    );
   return u.value !== undefined ? u.value : u.nodeValue || "";
 };
 
@@ -126,7 +136,7 @@ export function structuralKey(mergeTags, baseURI) {
  * @param {(n: Node) => boolean} o.ignored
  * @param {(el: Element) => boolean} o.remoteWins
  * @param {(el: Element, name: string) => boolean} o.ignoreAttribute
- * @param {(el: Element, name: string) => ("tokens" | "max" | null)} [o.attributeMerge] - how a shared attribute merges when both sides changed it: "tokens" merges it as a three-way set, "max" takes the larger number; nothing keeps today's conflict
+ * @param {(el: Element, name: string) => ("tokens" | "max" | "words" | "json" | "whole" | null)} [o.attributeMerge] - how a shared attribute merges when both sides changed it: "tokens" merges it as a three-way set, "max" takes the larger number, "words" word by word, "json" key by key, "whole" as one value; nothing keeps today's conflict
  * @param {"remote" | "local" | "both"} o.conflicts
  * @param {Array} o.mergeTags
  * @param {string} o.baseURI
@@ -135,8 +145,13 @@ export function structuralKey(mergeTags, baseURI) {
  * @param {object} [o.scope] - the fast path's one changed branch (fast-path.js): its identity indexes stand in for the whole-document ones, and the merge returns null, before building anything, when the alignment did not pair the branch's ancestors as the scope assumed
  * @returns {MergeResult | null}
  */
+const RAW_TAGS = new Set(["PRE", "TEXTAREA", "SCRIPT", "STYLE", "CODE"]);
+
 export function merge3(baseDoc, localDoc, remoteDoc, o) {
   const ignored = o.ignored;
+  // Per merge: a caller may change a node between merges.
+  const contentKeys = new WeakMap(),
+    rawContentKeys = new WeakMap();
   const stats = o.stats || emptyStats();
   const analyzer = createAnalyzer({
     ignored,
@@ -274,6 +289,8 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
   splitCrossRewrites();
   demoteEchoes(L, R);
   demoteEchoes(R, L);
+  swapDeletedTwins(L, R);
+  swapDeletedTwins(R, L);
   for (const A of [L, R])
     if (A.refused)
       for (const b of A.refused) if (!A.moved.has(b)) stats.ambiguousMoves++;
@@ -333,6 +350,7 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
   else out.body.appendChild(html);
   destinations?.drain(html);
   incoming?.drain(html);
+  settleChoices(html);
   if (prof) prof.build = (prof.build || 0) + (performance.now() - t0);
   const localDiverged = o.childrenOnly
     ? !sameChildren(kidsOf(html), kidsOf(rRoot))
@@ -537,6 +555,75 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
     );
     localDecision({ kind: "insert", el: node, source: "both" });
     return node;
+  }
+
+  /**
+   * Two identical unnamed rows, one deleted on side D: from D alone there is
+   * no telling which one went, and the alignment picks by position. When
+   * the other side E edited the row D's pick deleted and left the row D kept
+   * untouched, D is taken to have deleted the untouched one, so E's edit
+   * lands on the row that stays: delete the first of two "Brake pads" rows
+   * and tick the second, and one ticked row remains.
+   */
+  function swapDeletedTwins(D, E) {
+    const named = (x) => {
+      const stack = [x];
+      while (stack.length) {
+        const n = stack.pop();
+        if (!isEl(n)) continue;
+        if (bIndex.has(idBase(n))) return true;
+        stack.push(...unitsOf(n));
+      }
+      return false;
+    };
+    const blank = (u) => !isEl(u) && u.kind === "text" && !/\S/.test(u.value);
+    const stack = [bRoot];
+    while (stack.length) {
+      const p = stack.pop();
+      const kids = unitsOf(p);
+      const els = kids.filter(isEl);
+      stack.push(...els);
+      const dp = D.map.get(p);
+      if (els.length < 2 || !dp) continue;
+      for (const gone of els) {
+        if (D.map.has(gone)) continue;
+        if (!E.map.has(gone) || E.identical.has(gone) || named(gone)) continue;
+        // Only twins in one run (nothing but twins and blank text between
+        // them) are interchangeable; the nearest one D kept in place and E
+        // left alone takes the delete, so D's order never crosses.
+        const twin = (u) =>
+          isEl(u) && analyzer.equalUnits(u, gone) && !named(u);
+        const keeps = (u) => {
+          const t = D.map.get(u);
+          return (
+            t &&
+            t.parentNode === dp &&
+            !D.moved.has(u) &&
+            (D.identical.has(u) || analyzer.equalUnits(u, t)) &&
+            E.identical.has(u)
+          );
+        };
+        const gi = kids.indexOf(gone);
+        let kept = null;
+        for (let d = 1, left = true, right = true; left || right; d++) {
+          for (const [i, side] of [
+            [gi - d, "left"],
+            [gi + d, "right"],
+          ]) {
+            if (side === "left" ? !left : !right) continue;
+            const u = kids[i];
+            if (!u || !(blank(u) || twin(u))) {
+              if (side === "left") left = false;
+              else right = false;
+              continue;
+            }
+            if (!kept && twin(u) && keeps(u)) kept = u;
+          }
+          if (kept) break;
+        }
+        if (kept) D.swapTwin(kept, gone);
+      }
+    }
   }
 
   // A weak pair (made with no content evidence) whose side element the
@@ -769,6 +856,407 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
     };
   }
 
+  // What an element says, whatever its formatting: layout whitespace, the
+  // spelling of a boolean attribute and the order of class tokens left out.
+  // `skip` leaves out element children the key should not cover (what a
+  // deleting side carried elsewhere); such keys are not cached.
+  function contentKey(node, raw = false, skip = null) {
+    if (!isEl(node))
+      return node.kind === "comment"
+        ? "C" + node.value
+        : "T" + (raw ? node.value : node.value.replace(/\s+/g, " "));
+    const keys = raw ? rawContentKeys : contentKeys;
+    let key = skip ? undefined : keys.get(node);
+    if (key !== undefined) return key;
+    const attrs = [];
+    for (const a of node.attributes) {
+      if (o.ignoreAttribute(node, a.name)) continue;
+      let v = a.value;
+      if (
+        BOOLEAN_ATTRS.has(a.name) &&
+        !(a.name === "hidden" && v === "until-found")
+      )
+        v = "";
+      else if (a.name === "class")
+        v = v.split(/\s+/).filter(Boolean).sort().join(" ");
+      attrs.push(a.name + "=" + v);
+    }
+    attrs.sort();
+    const r = raw || RAW_TAGS.has(node.tagName);
+    const inlineOpts = { ignored, remoteWins: o.remoteWins, inlineCache };
+    const inlineEl = (x) => !!x && isEl(x) && isInlineUnit(x, inlineOpts);
+    const units = unitsOf(node);
+    const parts = [];
+    for (let i = 0; i < units.length; i++) {
+      const u = units[i];
+      if (skip && isEl(u) && skip(u)) continue;
+      if (r || isEl(u) || u.kind !== "text") {
+        parts.push(contentKey(u, r, skip));
+        continue;
+      }
+      let v = u.value.replace(/\s+/g, " ");
+      if (!inlineEl(units[i - 1])) v = v.replace(/^ /, "");
+      if (!inlineEl(units[i + 1])) v = v.replace(/ $/, "");
+      if (v) parts.push("T" + v);
+    }
+    key =
+      "E" +
+      node.tagName +
+      "\u0002" +
+      attrs.join("\u0001") +
+      "\u0003" +
+      parts.join("\u0004");
+    if (!skip) keys.set(node, key);
+    return key;
+  }
+
+  // An edit that counts against a deletion: a change to what the element
+  // says, never to how its markup is laid out.
+  // Inside pre, textarea, script or style, whitespace is content.
+  function inRaw(u) {
+    for (let p = isEl(u) ? u.parentNode : u.parent; p; p = p.parentNode)
+      if (p.nodeType === 1 && RAW_TAGS.has(p.tagName)) return true;
+    return false;
+  }
+
+  // The text runs of an element in document order, script and style left
+  // out, so words in two cells never run together.
+  function textRunsOf(el, list = []) {
+    for (const u of unitsOf(el)) {
+      if (isEl(u)) {
+        if (!/^(SCRIPT|STYLE)$/.test(u.tagName)) textRunsOf(u, list);
+      } else if (u.kind === "text") list.push(u);
+    }
+    return list;
+  }
+
+  // A side that deleted bk and put new elements beside it holding at least
+  // half of bk's words rebuilt it: those elements, or null.
+  function rebuildTargets(bk, V) {
+    if (V.asBase) return null;
+    const tokens = (el) => {
+      const set = new Set();
+      for (const u of textRunsOf(el))
+        for (const t of u.value.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [])
+          set.add(t);
+      return set;
+    };
+    const mine = tokens(bk);
+    if (!mine.size) return null;
+    const targets = [],
+      shared = new Set();
+    for (const u of V.units) {
+      if (!isEl(u) || V.baseOf(u)) continue;
+      let hit = false;
+      for (const t of tokens(u))
+        if (mine.has(t)) {
+          hit = true;
+          shared.add(t);
+        }
+      if (hit) targets.push(u);
+    }
+    return targets.length && shared.size * 2 >= mine.size ? targets : null;
+  }
+
+  // Leaves in a kept-beside element only what the editing side added or
+  // changed: base children it left as they were went into the rebuild.
+  // A paragraph keeps all of itself: its bold words and links belong to
+  // its sentence. A container keeps its edited children, pruned in turn.
+  function pruneCarried(node, bk, A, D) {
+    if (unitsOf(bk).some((u) => !isEl(u) && /\S/.test(u.value))) return;
+    for (const child of Array.from(node.childNodes)) {
+      const b = provenance.get(child)?.base;
+      if (!b || !isEl(b) || logicalParent(b) !== bk) continue;
+      if (edited(b, twinIn(A, b), A, D)) {
+        pruneCarried(child, b, A, D);
+        continue;
+      }
+      const gap = child.previousSibling;
+      if (gap && gap.nodeType === 3 && !/\S/.test(gap.nodeValue)) gap.remove();
+      child.remove();
+    }
+  }
+
+  // Whether the deleting side D kept an element of bk somewhere (a
+  // checkbox moved into a table cell): such a rebuild is not one of words,
+  // and both versions stay as for any edit against a delete.
+  function carriedOut(bk, D) {
+    for (const u of unitsOf(bk))
+      if (isEl(u) && (twinIn(D, u) || carriedOut(u, D))) return true;
+    return false;
+  }
+
+  function holdsContent(node) {
+    for (const c of node.childNodes)
+      if (c.nodeType === 1 || (c.nodeType === 3 && /\S/.test(c.nodeValue)))
+        return true;
+    return false;
+  }
+
+  // Word edits of su against bk, mapped onto the rebuild's text: each
+  // changed stretch must fall inside one text run of the new structure.
+  // Null when su changed anything but text, or a stretch does not map.
+  function planWordCarry(bk, su, targets) {
+    const pairs = [];
+    const attrKey = (el) =>
+      Array.from(el.attributes)
+        .filter((a) => !o.ignoreAttribute(el, a.name))
+        .map(
+          (a) =>
+            a.name +
+            "=" +
+            (BOOLEAN_ATTRS.has(a.name) &&
+            !(a.name === "hidden" && a.value === "until-found")
+              ? ""
+              : a.value),
+        )
+        .sort()
+        .join("\u0001");
+    const same = (b, s) => {
+      if (isEl(b) !== isEl(s)) return false;
+      if (!isEl(b)) {
+        if (b.kind !== s.kind) return false;
+        if (b.value !== s.value) {
+          if (b.kind !== "text") return false;
+          pairs.push([b, s]);
+        }
+        return true;
+      }
+      if (b.tagName !== s.tagName || attrKey(b) !== attrKey(s)) return false;
+      if (b.tagName === "SCRIPT" || b.tagName === "STYLE")
+        return contentKey(b, true) === contentKey(s, true);
+      const bu = unitsOf(b),
+        su2 = unitsOf(s);
+      return bu.length === su2.length && bu.every((x, i) => same(x, su2[i]));
+    };
+    if (!same(bk, su) || !pairs.length) return null;
+    const words = (u) =>
+      Array.from(u.value.matchAll(/\S+/g), (m) => ({
+        u,
+        s: m.index,
+        e: m.index + m[0].length,
+        w: m[0],
+      }));
+    const bRuns = textRunsOf(bk);
+    const offset = new Map();
+    const bTok = [];
+    for (const u of bRuns) {
+      offset.set(u, bTok.length);
+      bTok.push(...words(u));
+    }
+    const tTok = targets.flatMap((t) => textRunsOf(t).flatMap(words));
+    if (!bTok.length || bTok.length * tTok.length > 200000) return null;
+    const runStart = [],
+      runEnd = [];
+    for (let t = 0; t < tTok.length; t++)
+      runStart[t] = t && tTok[t - 1].u === tTok[t].u ? runStart[t - 1] : t;
+    for (let t = tTok.length - 1; t >= 0; t--)
+      runEnd[t] =
+        t < tTok.length - 1 && tTok[t + 1].u === tTok[t].u
+          ? runEnd[t + 1]
+          : t + 1;
+    const link = new Array(bTok.length).fill(-1);
+    for (const [i, j] of lcsPairs(
+      bTok.map((x) => x.w),
+      tTok.map((x) => x.w),
+    ))
+      link[i] = j;
+    const reps = [];
+    for (const [bu, sRun] of pairs) {
+      const off = offset.get(bu),
+        bw = words(bu),
+        sw = words(sRun),
+        sv = sRun.value;
+      const matches = lcsPairs(
+        bw.map((x) => x.w),
+        sw.map((x) => x.w),
+      );
+      matches.push([bw.length, sw.length]);
+      const inHunk = new Set();
+      let pi = 0,
+        pk = 0;
+      for (const [mi, mk] of matches) {
+        if (mi > pi || mk > pk) {
+          const i = pi,
+            j = mi,
+            k = pk,
+            l = mk;
+          for (let x = i; x < j; x++) inHunk.add(x);
+          // The deleting side typed the same change into its rebuild.
+          const before = i > 0 ? link[off + i - 1] : -1,
+            after = j < bw.length ? link[off + j] : -1,
+            anchor = before >= 0 ? before : after;
+          if (anchor >= 0) {
+            const from = before >= 0 ? before + 1 : runStart[anchor],
+              to = after >= 0 ? after : runEnd[anchor];
+            if (
+              tTok
+                .slice(from, to)
+                .map((x) => x.w)
+                .join(" ") ===
+              sw
+                .slice(k, l)
+                .map((x) => x.w)
+                .join(" ")
+            ) {
+              pi = mi + 1;
+              pk = mk + 1;
+              continue;
+            }
+          }
+          if (j > i) {
+            const ts = [];
+            for (let x = i; x < j; x++) ts.push(link[off + x]);
+            if (
+              ts.some((t, n) => t < 0 || (n && t !== ts[n - 1] + 1)) ||
+              ts.some((t) => tTok[t].u !== tTok[ts[0]].u)
+            )
+              return null;
+            const first = tTok[ts[0]],
+              last = tTok[ts[ts.length - 1]];
+            let s = first.s,
+              e = last.e;
+            if (l === k) {
+              const v = first.u.value;
+              if (/\s/.test(v[e] || "")) e++;
+              else if (s > 0 && /\s/.test(v[s - 1])) s--;
+            }
+            reps.push({
+              u: first.u,
+              s,
+              e,
+              text: l > k ? sv.slice(sw[k].s, sw[l - 1].e) : "",
+            });
+          } else {
+            const prev = i > 0 ? link[off + i - 1] : -1,
+              next = i < bw.length ? link[off + i] : -1;
+            if (prev >= 0 && next >= 0) {
+              if (next !== prev + 1 || tTok[prev].u !== tTok[next].u)
+                return null;
+              reps.push({
+                u: tTok[prev].u,
+                s: tTok[prev].e,
+                e: tTok[next].s,
+                text: sv.slice(sw[k - 1].e, sw[l].s),
+              });
+            } else if (prev >= 0 && i === bw.length)
+              reps.push({
+                u: tTok[prev].u,
+                s: tTok[prev].e,
+                e: tTok[prev].e,
+                text: sv.slice(sw[k - 1].e, sw[l - 1].e),
+              });
+            else if (next >= 0 && i === 0)
+              reps.push({
+                u: tTok[next].u,
+                s: tTok[next].s,
+                e: tTok[next].s,
+                text: sv.slice(sw[k].s, sw[l].s),
+              });
+            else return null;
+          }
+        }
+        pi = mi + 1;
+        pk = mk + 1;
+      }
+      // The words the side left alone must all be found, inside one part
+      // of the rebuild (a row) that holds no other run's words.
+      const here = [];
+      for (let x = 0; x < bw.length; x++) {
+        const t = link[off + x];
+        if (t >= 0) here.push(tTok[t].u.parent);
+        else if (!inHunk.has(x)) return null;
+      }
+      let top = here[0];
+      while (top && !here.every((p) => top.contains(p))) top = top.parentNode;
+      if (top)
+        for (const other of bRuns) {
+          if (other === bu) continue;
+          const at = offset.get(other);
+          for (let x = 0; x < words(other).length; x++) {
+            const t = link[at + x];
+            if (t >= 0 && top.contains(tTok[t].u.parent)) return null;
+          }
+        }
+    }
+    const byRun = new Map();
+    for (const r of reps) {
+      if (!byRun.has(r.u)) byRun.set(r.u, []);
+      byRun.get(r.u).push(r);
+    }
+    for (const list of byRun.values()) {
+      list.sort((a, b) => a.s - b.s);
+      for (let n = 1; n < list.length; n++)
+        if (list[n].s < list[n - 1].e) return null;
+    }
+    return byRun;
+  }
+
+  // Writes a planned word carry into the built output of the rebuild: the
+  // text nodes it changed. Null, changing nothing, when an output run is
+  // not the plain copy.
+  function applyWordCarry(byRun, outs, side) {
+    const found = new Map();
+    for (const out of outs) {
+      const walker = out.ownerDocument.createTreeWalker(out, 4);
+      for (
+        let t = out.nodeType === 3 ? out : walker.nextNode();
+        t;
+        t = walker.nextNode()
+      ) {
+        const nodes = provenance.get(t)?.[side];
+        for (const u of byRun.keys())
+          if (nodes === u.nodes && t.nodeValue === u.value) found.set(u, t);
+        if (out.nodeType === 3) break;
+      }
+    }
+    if (found.size !== byRun.size) return null;
+    const changed = [];
+    for (const [u, list] of byRun) {
+      const t = found.get(u);
+      let v = t.nodeValue;
+      for (let n = list.length - 1; n >= 0; n--)
+        v = v.slice(0, list[n].s) + list[n].text + v.slice(list[n].e);
+      t.nodeValue = v;
+      changed.push(t);
+    }
+    return changed;
+  }
+
+  // D, when given, is the side that deleted bk: what it carried out of bk
+  // into a new place is merged there, so only the rest of the element can
+  // hold an edit the deletion would lose.
+  function edited(bk, su, A, D) {
+    if (!su) return false;
+    if (A && A.identical.has(bk)) return false;
+    const raw = inRaw(bk);
+    if (!isEl(bk)) return contentKey(bk, raw) !== contentKey(su, raw);
+    if (contentKey(bk, raw) === contentKey(su, raw))
+      return !twinsInStep(bk, su, A);
+    if (!D || !isEl(su)) return true;
+    const carried = new Set(),
+      sideCarried = new Set();
+    const stack = unitsOf(bk).filter(isEl);
+    while (stack.length) {
+      const x = stack.pop();
+      const t = twinIn(A, x);
+      // A child the editing side moved to another parent inside bk was
+      // placed there on purpose: that move is an edit of bk.
+      if (
+        twinIn(D, x) &&
+        !(t && A.reverse.get(logicalParent(t)) !== logicalParent(x))
+      ) {
+        carried.add(x);
+        if (t) sideCarried.add(t);
+      } else stack.push(...unitsOf(x).filter(isEl));
+    }
+    if (!carried.size) return true;
+    return (
+      contentKey(bk, raw, (u) => carried.has(u)) !==
+      contentKey(su, raw, (u) => sideCarried.has(u))
+    );
+  }
+
   function changed(bk, su, A) {
     if (!su) return false;
     if (A && A.identical.has(bk)) return false;
@@ -785,12 +1273,13 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
     const stack = [[bk, su]];
     while (stack.length) {
       const [x, y] = stack.pop();
-      const xu = unitsOf(x),
-        yu = unitsOf(y);
+      // Element children only: a layout whitespace node on one side never
+      // shifts the comparison.
+      const xu = unitsOf(x).filter(isEl),
+        yu = unitsOf(y).filter(isEl);
       for (let i = 0; i < xu.length && i < yu.length; i++) {
         const b = xu[i],
           s = yu[i];
-        if (!isEl(b) || !isEl(s)) continue;
         const t = A.map.get(b);
         if (t !== undefined && t !== s) return false;
         const z = A.reverse.get(s);
@@ -809,10 +1298,22 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
     // element remote moved in reads local as base and one remote moved out
     // does not. Base decides only for an element remote deleted.
     const asBase = localAsBase || (r ? o.remoteWins(r) : o.remoteWins(b));
+    // A retagged element (bullets to numbers) takes the side's new tag; the
+    // merge root keeps its own, whatever wrapper the content came in.
+    const lTag = l && !asBase ? l.tagName : b.tagName,
+      rTag = r ? r.tagName : b.tagName;
+    const tagName =
+      childrenOnly || b === bRoot || lTag === rTag || rTag === b.tagName
+        ? childrenOnly || b === bRoot
+          ? b.tagName
+          : lTag
+        : lTag === b.tagName || policy !== "local"
+          ? rTag
+          : lTag;
     const el =
       b.namespaceURI && b.namespaceURI !== "http://www.w3.org/1999/xhtml"
-        ? out.createElementNS(b.namespaceURI, b.tagName)
-        : out.createElement(b.tagName);
+        ? out.createElementNS(b.namespaceURI, tagName)
+        : out.createElement(tagName);
     const prov = { base: b, local: l || null, remote: r || null };
     provenance.set(el, prov);
     if (
@@ -849,10 +1350,7 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
       !o.remoteWins(b)
     ) {
       prov.unchanged = true;
-      for (const a of b.attributes) {
-        if (a.namespaceURI) el.setAttributeNS(a.namespaceURI, a.name, a.value);
-        else el.setAttribute(a.name, a.value);
-      }
+      for (const a of b.attributes) setAttr(el, a, a.value);
       destinations?.produced(b, el);
       return el;
     }
@@ -957,6 +1455,292 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
     el.textContent = wholeText(bt, lt, rt, el, "text");
   }
 
+  // One of many: a state that base, local and remote each give to exactly
+  // one member of a group, which the two sides moved to different members,
+  // is one choice. The same choice wins in every tab, whichever side is
+  // local: the holder whose text, then markup, sorts later (as two values
+  // over one number do). It wins for the whole group, silently, with one
+  // decision (detail "one-of-many"). Radio groups,
+  // single selects and named details follow HTML's own rule; other groups
+  // of same-tag siblings (a class like "active", aria-selected, a hidden
+  // panel) are a guess that options.guess and merge-literal turn off, and
+  // only members that were already in base count there: a side that
+  // inserted a member holding the state (a new chat message marked "new")
+  // added a holder rather than moving one.
+  function settleChoices(html) {
+    // A tab with no edits of its own ends on the remote page: nothing to settle.
+    if (o.localIsBase) return;
+    // A children-only merge builds its children inside a template.
+    const root =
+      html.localName === "template" && html.content ? html.content : html;
+    const all = (sel) => [
+      ...(root.nodeType === 1 && root.matches(sel) ? [root] : []),
+      ...root.querySelectorAll(sel),
+    ];
+    let side;
+    const twin = (m, s) => provenance.get(m)?.[s] ?? null;
+    const choiceKey = (el) =>
+      el ? (el.textContent || "") + "\u0000" + el.outerHTML : "";
+    // Asked of the input elements, where the predicates know their roots.
+    const usable = (el) => {
+      const p = provenance.get(el);
+      if (!p || p.pinned) return false;
+      for (const t of [p.base, p.local, p.remote])
+        if (t && t.nodeType === 1 && (ignored(t) || o.remoteWins(t)))
+          return false;
+      return true;
+    };
+    const settle = (members, name, holds, native) => {
+      const of = (s) => members.filter((m) => holds(twin(m, s)));
+      const hl = of("local"),
+        hr = of("remote");
+      if (hl.length !== 1 || hr.length !== 1 || hl[0] === hr[0]) return false;
+      if (!native) {
+        const hb = of("base");
+        if (hb.length !== 1 || hb[0] === hl[0] || hb[0] === hr[0]) return false;
+        // The holders were in base, and the old holder is on both sides:
+        // an inserted or deleted member makes the count mean something else.
+        if (!twin(hl[0], "base") || !twin(hr[0], "base")) return false;
+        if (!twin(hb[0], "local") || !twin(hb[0], "remote")) return false;
+      }
+      if (members.filter(holds).length < 2) return false;
+      side =
+        choiceKey(twin(hl[0], "local")) > choiceKey(twin(hr[0], "remote"))
+          ? "local"
+          : "remote";
+      decisions.push({
+        kind: "attr",
+        el: side === "local" ? hl[0] : hr[0],
+        name,
+        source: side,
+        detail: "one-of-many",
+      });
+      return true;
+    };
+    // Every member takes the policy side's value; a member only the other
+    // side has keeps its own, unless it holds the state, which it gives up
+    // (off: the value a member without the state has; null removes it).
+    const copyAttr = (members, name, holds, off) => {
+      for (const m of members) {
+        if (provenance.get(m)?.unchanged) continue;
+        const w = twin(m, side);
+        if (holds(m) === holds(w)) continue;
+        const v = w ? w.getAttribute(name) : off;
+        if (v == null) m.removeAttribute(name);
+        else {
+          const sample = (w || m).getAttributeNode(name);
+          if (sample) setAttr(m, sample, v);
+          else m.setAttribute(name, v);
+        }
+      }
+    };
+    const present = (name) => (x) => !!x && x.hasAttribute(name);
+    const groups = new Map();
+    const forms = new Map();
+    // A radio's group is its form owner and name: form="f" and a radio
+    // inside <form id="f"> are one group, as check.js counts them.
+    const scopeOf = (el) => {
+      const f = el.getAttribute("form");
+      if (f) return "#" + f;
+      const owner = el.closest("form");
+      if (!owner) return "";
+      if (owner.id) return "#" + owner.id;
+      if (!forms.has(owner)) forms.set(owner, forms.size);
+      return forms.get(owner);
+    };
+    const add = (key, el) => {
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(el);
+    };
+    for (const el of all("input[name]"))
+      if (
+        (el.getAttribute("type") || "").toLowerCase() === "radio" &&
+        el.getAttribute("name") &&
+        usable(el) &&
+        !o.ignoreAttribute(el, "checked")
+      )
+        add("r\u0001" + scopeOf(el) + "\u0001" + el.getAttribute("name"), el);
+    for (const el of all("details[name]"))
+      if (
+        el.getAttribute("name") &&
+        usable(el) &&
+        !o.ignoreAttribute(el, "open")
+      )
+        add("d\u0001" + el.getAttribute("name"), el);
+    for (const [key, g] of groups) {
+      const name = key[0] === "r" ? "checked" : "open";
+      if (g.length > 1 && settle(g, name, present(name), true))
+        copyAttr(g, name, present(name), null);
+    }
+    for (const sel of all("select")) {
+      if (sel.hasAttribute("multiple") || !usable(sel)) continue;
+      const g = [...sel.querySelectorAll("option")].filter(
+        (x) => usable(x) && !o.ignoreAttribute(x, "selected"),
+      );
+      if (g.length > 1 && settle(g, "selected", present("selected"), true))
+        copyAttr(g, "selected", present("selected"), null);
+    }
+    // Same-tag siblings. A group is looked at only when each side changed
+    // the attributes of at least one member, and only the class tokens and
+    // attributes of changed members are candidates (a moved state changes
+    // its old and new holder), so a long list costs one comparison per item.
+    const SKIP = new Set(
+      "class style id data-id name value for href src checked selected open aria-pressed aria-checked aria-expanded merge-literal".split(
+        " ",
+      ),
+    );
+    if (o.guess?.oneOfMany === false) return;
+    const differs = (a, b) => {
+      if (!a || !b || a === b) return false;
+      if (a.attributes.length !== b.attributes.length) return true;
+      for (const x of a.attributes)
+        if (b.getAttribute(x.name) !== x.value) return true;
+      return false;
+    };
+    const tokensOf = (x) =>
+      (x?.getAttribute("class") || "").split(/\s+/).filter(Boolean);
+    const stateOf = (x, name) =>
+      BOOLEAN_ATTRS.has(name) && x.getAttribute(name) !== "until-found"
+        ? x.hasAttribute(name)
+        : x.getAttribute(name);
+    for (const parent of [root, ...root.querySelectorAll("*")]) {
+      if (parent.children.length < 2 || !usable(parent)) continue;
+      const byTag = new Map();
+      for (const k of parent.children) {
+        if (!usable(k)) continue;
+        if (!byTag.has(k.localName)) byTag.set(k.localName, []);
+        byTag.get(k.localName).push(k);
+      }
+      // A group is also the one child each member wraps, level by level:
+      // the link in each list item of a nav, the button in each wrapper.
+      const groupsOf = [];
+      for (const g0 of byTag.values()) {
+        let g = g0;
+        while (g.length >= 2) {
+          groupsOf.push(g);
+          const kids = g.map((m) =>
+            m.children.length === 1 ? m.firstElementChild : null,
+          );
+          if (
+            kids.some((k) => !k || !usable(k)) ||
+            kids.some((k) => k.localName !== kids[0].localName)
+          )
+            break;
+          g = kids;
+        }
+      }
+      for (const g of groupsOf) {
+        if (g.length < 2) continue;
+        const changedL = g.filter((m) =>
+          differs(twin(m, "local"), twin(m, "base")),
+        );
+        if (!changedL.length) continue;
+        const changedR = g.filter((m) =>
+          differs(twin(m, "remote"), twin(m, "base")),
+        );
+        if (!changedR.length) continue;
+        // A member under merge-literal sits out; the rest still settle.
+        const free = g.filter((m) => guessAllowed(m, "one-of-many", o.guess));
+        if (free.length < 2) continue;
+        const tokens = new Set(),
+          names = new Set();
+        for (const m of [...changedL, ...changedR])
+          for (const s of ["base", "local", "remote"]) {
+            const t = twin(m, s);
+            if (!t) continue;
+            for (const c of tokensOf(t)) tokens.add(c);
+            for (const a of t.attributes) names.add(a.name);
+          }
+        const declared = (name) =>
+          free.some(
+            (m) =>
+              o.ignoreAttribute(m, name) ||
+              (name !== "class" &&
+                attrMode(
+                  [twin(m, "base"), twin(m, "local"), twin(m, "remote")],
+                  name,
+                  ["base", "local", "remote"].map(
+                    (s) => twin(m, s)?.getAttribute(name) ?? null,
+                  ),
+                  o,
+                ) !== null),
+          );
+        // The group for one state: the members that carry it on some side,
+        // so a sibling of another kind (a tab bar beside its panels, an
+        // "Add" button after the tabs) does not count as a holder.
+        const carriers = (has) =>
+          free.filter((m) =>
+            ["base", "local", "remote"].some((s) => has(twin(m, s))),
+          );
+        if (!declared("class"))
+          for (const t of tokens) {
+            const has = (x) => !!x && tokensOf(x).includes(t);
+            const members = carriers(has);
+            // The state is having the token (active) or lacking it (the
+            // one panel without "hidden").
+            for (const present of [true, false]) {
+              const holds = (x) => !!x && has(x) === present;
+              if (!settle(members, "class", holds, false)) continue;
+              for (const m of members) {
+                if (provenance.get(m)?.unchanged) continue;
+                const w = twin(m, side);
+                if (holds(m) === holds(w)) continue;
+                const want = w ? has(w) : !present;
+                const now = tokensOf(m);
+                const next = want ? [...now, t] : now.filter((x) => x !== t);
+                const wt = [...new Set(tokensOf(w))];
+                if (!next.length && !w?.hasAttribute("class"))
+                  m.removeAttribute("class");
+                else if (
+                  w?.hasAttribute("class") &&
+                  wt.length === next.length &&
+                  wt.every((x) => next.includes(x))
+                )
+                  m.setAttribute("class", w.getAttribute("class"));
+                else m.setAttribute("class", next.join(" "));
+              }
+              break;
+            }
+          }
+        const radios = free.every((m) =>
+          /^(radio|menuitemradio)$/.test(m.getAttribute("role") || ""),
+        );
+        for (const name of names) {
+          if (SKIP.has(name) && !(name === "aria-checked" && radios)) continue;
+          if (declared(name)) continue;
+          const members = carriers((x) => !!x && x.hasAttribute(name));
+          const states = new Set();
+          for (const m of members) {
+            const t = twin(m, "base");
+            if (t) states.add(stateOf(t, name));
+          }
+          // Two numbers are a count or a position, not a choice.
+          // A roving tabindex (one 0 among -1) is the exception.
+          if (
+            states.size !== 2 ||
+            (name !== "tabindex" &&
+              [...states].every(
+                (s) => typeof s === "string" && /^-?\d+$/.test(s),
+              ))
+          )
+            continue;
+          const [s1, s2] = states;
+          for (const [s, other] of [
+            [s1, s2],
+            [s2, s1],
+          ]) {
+            const holds = (x) => !!x && stateOf(x, name) === s;
+            if (!settle(members, name, holds, false)) continue;
+            const off =
+              typeof other === "boolean" ? (other ? "" : null) : other;
+            copyAttr(members, name, holds, off);
+            break;
+          }
+        }
+      }
+    }
+  }
+
   // ---------------------------------------------------------------------
   // Attributes
   // ---------------------------------------------------------------------
@@ -972,19 +1756,50 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
         lv = l ? l.getAttribute(name) : bv,
         rv = r ? r.getAttribute(name) : bv;
       let v;
+      const bool = mergeBooleanAttr(name, bv, lv, rv, policy);
       if (lv === rv) v = lv;
-      else if (lv === bv) {
+      else if (bool !== undefined) {
+        v = bool.value;
+        if (bool.source === "local")
+          localDecision({ kind: "attr", el, name, source: "local" });
+        else if (bool.source === "remote")
+          remoteDecision({ kind: "attr", el, name, source: "remote" });
+        else if (bool.source === "both")
+          decisions.push({ kind: "attr", el, name, source: "both" });
+      } else if (lv === bv) {
         v = rv;
         remoteDecision({ kind: "attr", el, name, source: "remote" });
       } else if (rv === bv) {
         v = lv;
         localDecision({ kind: "attr", el, name, source: "local" });
       } else {
-        v =
-          mergeTokenAttr(name, bv, lv, rv) ??
-          mergeDeclared(name, [b, l, r], bv, lv, rv);
-        if (v === undefined) {
-          v = policy === "local" ? lv : rv;
+        v = mergeTokenAttr(name, bv, lv, rv);
+        let clash = v === undefined;
+        // A style clash over one property: the merged value keeps the
+        // other properties, and the clash is still a conflict.
+        const partial = v && typeof v === "object";
+        if (partial) v = v.value;
+        if (clash) {
+          const typed = mergeTyped(
+            attrMode([b, l, r], name, [bv, lv, rv], o),
+            bv,
+            lv,
+            rv,
+          );
+          if (typed) {
+            v = typed.v;
+            clash = typed.clash;
+            for (const pick of typed.picks)
+              decisions.push({
+                kind: "attr",
+                el,
+                name,
+                detail: "single-value",
+                ...pick,
+              });
+          } else v = policy === "local" ? lv : rv;
+        }
+        if (clash || partial) {
           conflict(
             {
               kind: "attr",
@@ -1000,28 +1815,46 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
         }
         decisions.push({ kind: "attr", el, name, source: "both" });
       }
-      if (v != null) {
-        if (sample.namespaceURI)
-          el.setAttributeNS(sample.namespaceURI, sample.name, v);
-        else el.setAttribute(name, v);
-      }
+      if (v != null) setAttr(el, sample, v);
     }
   }
 
-  function mergeDeclared(name, els, bv, lv, rv) {
-    const declared = o.attributeMerge;
-    if (typeof declared !== "function") return undefined;
-    const kinds = els.filter(Boolean).map((x) => declared(x, name));
-    if (!kinds.length || kinds.some((k) => k !== kinds[0])) return undefined;
-    if (kinds[0] === "tokens") return mergeTokenSet(bv, lv, rv);
-    if (kinds[0] === "max") {
+  // A value both sides changed, merged by its mode (attrMode): null when
+  // the mode does not apply to these values, so the whole value conflicts.
+  // A clash keeps what merged around it; the contested part goes to the
+  // policy side, as a whole value would.
+  function mergeTyped(mode, bv, lv, rv) {
+    if (mode === "tokens")
+      return { v: mergeTokenSet(bv, lv, rv), clash: false, picks: [] };
+    if (mode === "max") {
       const a = Number(lv),
         c = Number(rv);
       return Number.isFinite(a) && Number.isFinite(c) && lv !== "" && rv !== ""
-        ? String(Math.max(a, c))
-        : undefined;
+        ? { v: String(Math.max(a, c)), clash: false, picks: [] }
+        : null;
     }
-    return undefined;
+    if (mode === "words") {
+      if (bv == null || lv == null || rv == null) return null;
+      const res = merge3Text(
+        bv,
+        lv,
+        rv,
+        policy === "local" ? "local" : "remote",
+      );
+      const clash = res.conflicts.length > 0;
+      return { v: res.text, clash, picks: clash ? [] : res.picks || [] };
+    }
+    if (mode === "json") {
+      if (lv == null || rv == null) return null;
+      // mergeJson gives contested keys to its third argument.
+      const res =
+        policy === "local"
+          ? mergeScriptText(bv, rv, lv, { parse: JSON.parse })
+          : mergeScriptText(bv, lv, rv, { parse: JSON.parse });
+      if (res.warnings.length) return null;
+      return { v: res.text, clash: res.conflicts.length > 0, picks: [] };
+    }
+    return null;
   }
 
   function mergeTokenSet(bv, lv, rv) {
@@ -1112,8 +1945,14 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
         }
         if (v != null) outMap.set(k, v);
       }
-      if (hadConflict) return undefined;
-      return [...outMap].map(([k, v]) => `${k}: ${v}`).join("; ");
+      const merged = [...outMap].map(([k, v]) => `${k}: ${v}`).join("; ");
+      if (!hadConflict) return merged;
+      // A clash over one property keeps every other property's change. When
+      // nothing else changed, the policy side's value lands as it was written.
+      const [won, W] = policy === "local" ? [lv, Lm] : [rv, Rm];
+      const whole =
+        outMap.size === W.size && [...outMap].every(([k, v]) => W.get(k) === v);
+      return { value: whole ? won : merged };
     }
     return undefined;
   }
@@ -1138,7 +1977,10 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
       });
       textMappers.set(node, res.mapLocalOffset);
     }
-    if (lv !== bv && rv !== bv) {
+    if (res.picks && res.picks.length && !res.conflicts.length)
+      for (const pick of res.picks)
+        decisions.push({ kind: "text", node, detail: "single-value", ...pick });
+    else if (lv !== bv && rv !== bv) {
       decisions.push({ kind: "text", node, source: "both" });
     } else if (lv !== bv)
       localDecision({ kind: "text", node, source: "local" });
@@ -1169,24 +2011,21 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
     // Both sides inserted text at the same anchor with no base run.
     const lv = lRun ? lRun.value : "",
       rv = rRun ? rRun.value : "";
-    let text;
+    let text,
+      shift = 0,
+      both = lv !== "" && lv === rv;
     if (lv === rv || !rv) text = lv;
     else if (!lv) text = rv;
     else if (extendsText(lv, rv)) text = rv;
     else if (extendsText(rv, lv)) text = lv;
     else {
-      text = policy === "local" ? lv : policy === "both" ? lv + rv : rv;
-      conflict(
-        {
-          kind: "structure",
-          el: null,
-          detail: "insert-collision",
-          local: lv,
-          remote: rv,
-          resolved: text,
-        },
-        { unit: { b: null, l: lRun, r: rRun }, localLost: policy === "remote" },
-      );
+      // Two different texts typed at one place both land, in an order that
+      // does not depend on which side is local, so both tabs end alike.
+      const [a, b] = lv <= rv ? [lv, rv] : [rv, lv];
+      text = a + (/\s$/.test(a) || /^\s/.test(b) ? "" : " ") + b;
+      // A caret in local's text moves with it when local's text comes second.
+      if (a !== lv) shift = text.length - b.length;
+      both = true;
     }
     if (lRun) resolved.add(lRun);
     if (rRun) resolved.add(rRun);
@@ -1197,12 +2036,9 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
       local: lRun ? lRun.nodes : null,
       remote: rRun ? rRun.nodes : null,
     });
-    if (lv)
-      localDecision({
-        kind: "insert",
-        el: node,
-        source: rv && lv === rv ? "both" : "local",
-      });
+    if (shift) textMappers.set(node, (n) => n + shift);
+    if (both) decisions.push({ kind: "insert", el: node, source: "both" });
+    else if (lv) localDecision({ kind: "insert", el: node, source: "local" });
     else remoteDecision({ kind: "insert", el: node, source: "remote" });
     return node;
   }
@@ -1214,19 +2050,32 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
    * typing carried on after the copy and formatting added to it both land.
    * Otherwise the copies collide and the policy picks one.
    */
-  function mergeEchoPair(lu, ru) {
+  // The copy that serves as base when two inserted copies of one element
+  // merge: one whose inline text the other extends (or equals). Copies with
+  // no text are one element only when their shared attributes agree, since
+  // their attributes are all they hold (two photos differ by src). Null when
+  // the copies would collide.
+  function echoBase(lu, ru) {
     const inlineOpts = { ignored, remoteWins: o.remoteWins, inlineCache };
     const inline = (el) =>
       unitsOf(el).every((u) =>
         isEl(u) ? isInlineUnit(u, inlineOpts) : u.kind === "text",
       );
-    let base = null;
-    if (inline(lu) && inline(ru)) {
-      const lt = lu.textContent,
-        rt = ru.textContent;
-      if (lt === rt || extendsText(rt, lt)) base = ru;
-      else if (extendsText(lt, rt)) base = lu;
-    }
+    if (!inline(lu) || !inline(ru)) return null;
+    const lt = lu.textContent,
+      rt = ru.textContent;
+    if (!/\S/.test(lt) && !/\S/.test(rt))
+      for (const a of lu.attributes) {
+        const v = ru.getAttribute(a.name);
+        if (v !== null && v !== a.value) return null;
+      }
+    if (lt === rt || extendsText(rt, lt)) return ru;
+    if (extendsText(lt, rt)) return lu;
+    return null;
+  }
+
+  function mergeEchoPair(lu, ru) {
+    const base = echoBase(lu, ru);
     if (!base) {
       const fromLocal = policy === "local";
       const node = cloneUnit(
@@ -1308,10 +2157,7 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
       su.namespaceURI && su.namespaceURI !== "http://www.w3.org/1999/xhtml"
         ? out.createElementNS(su.namespaceURI, su.tagName)
         : out.createElement(su.tagName);
-    for (const a of su.attributes) {
-      if (a.namespaceURI) el.setAttributeNS(a.namespaceURI, a.name, a.value);
-      else el.setAttribute(a.name, a.value);
-    }
+    for (const a of su.attributes) setAttr(el, a, a.value);
     provenance.set(el, {
       base: null,
       local: side === "local" ? su : null,
@@ -1419,6 +2265,100 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
 
     // Output list with bookkeeping for anchors.
     const result = [];
+    // Elements a side rebuilt (a list redone as a table) that the other side
+    // edited: settled once every child here has its output (rebuilt below).
+    const rebuilds = [];
+    // Whether su's change to bk is one every sibling of its tag got alike:
+    // the same attributes or class names added or dropped, the same new
+    // children at the same places, nothing moved in or out, and no base
+    // child changed (text typed into a gap between children counts).
+    const bulkChange = (bk, su, A) => {
+      if (!isEl(bk) || !isEl(su) || inRaw(bk) || RAW_TAGS.has(bk.tagName))
+        return false;
+      const solid = (u) => isEl(u) || /\S/.test(u.value);
+      const attrs = (el) => {
+        const out = [];
+        for (const a of el.attributes) {
+          if (o.ignoreAttribute(el, a.name)) continue;
+          if (a.name === "class")
+            for (const t of a.value.split(/\s+/).filter(Boolean))
+              out.push("class~" + t);
+          else
+            out.push(
+              a.name +
+                "=" +
+                (BOOLEAN_ATTRS.has(a.name) &&
+                !(a.name === "hidden" && a.value === "until-found")
+                  ? ""
+                  : a.value),
+            );
+        }
+        return out;
+      };
+      const delta = (c, t) => {
+        const tk = new Map();
+        for (const u of unitsOf(t)) {
+          const b = A.reverse.get(u);
+          if (!b) continue;
+          if (logicalParent(b) !== c) return null;
+          tk.set(b, u);
+        }
+        for (const k of unitsOf(c)) {
+          const tw = isEl(k) ? twinIn(A, k) : tk.get(k);
+          if (!tw || (isEl(tw) && tw.parentNode !== t)) {
+            if (solid(k)) return null;
+            continue;
+          }
+          if (contentKey(k) !== contentKey(tw)) return null;
+        }
+        const added = [];
+        let at = 0;
+        for (const u of unitsOf(t)) {
+          if (!solid(u)) continue;
+          if (!A.reverse.get(u)) added.push(at + ":" + contentKey(u));
+          at++;
+        }
+        const ta = attrs(t),
+          ca = attrs(c);
+        return JSON.stringify([
+          ta.filter((x) => !ca.includes(x)).sort(),
+          ca.filter((x) => !ta.includes(x)).sort(),
+          added,
+        ]);
+      };
+      const memo = bulkMemo.get(A) || new Map();
+      bulkMemo.set(A, memo);
+      const deltaOf = (c, t) => {
+        if (!memo.has(c)) memo.set(c, delta(c, t));
+        return memo.get(c);
+      };
+      const mine = deltaOf(bk, su);
+      if (!mine || mine === "[[],[],[]]") return false;
+      // Every row deleted here asks the same question of the same siblings.
+      const verdictKey = "\u0000" + bk.tagName + "\u0000" + mine;
+      if (memo.has(verdictKey)) return memo.get(verdictKey);
+      const sibs = bUnits.filter(
+        (u) => u !== bk && isEl(u) && u.tagName === bk.tagName,
+      );
+      if (!sibs.length) return false;
+      // A header row (all th) gets the same change in its own cells: a
+      // th where the rows got a td.
+      const header = (el) =>
+        el.tagName === "TR" &&
+        el.children.length > 0 &&
+        [...el.children].every((k) => k.tagName === "TH");
+      const verdict = sibs.every((c) => {
+        const t = twinIn(A, c);
+        if (!t) return false;
+        const d = deltaOf(c, t);
+        return (
+          d === mine || (header(c) && header(t) && d && d !== "[[],[],[]]")
+        );
+      });
+      memo.set(verdictKey, verdict);
+      return verdict;
+    };
+    const bulkMemo = new Map();
     const inResult = new Set();
     const outputOfUnit = new Map(); // side/base unit -> output node
     const oInserted = new Set(); // output nodes that are O-side insertions
@@ -1482,15 +2422,27 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
           for (const pos of lMay) if (rMay.has(pos)) settled = null;
         }
       }
-      return { lRe, rRe, settled };
+      const lK = keptUnits(Lv),
+        rK = keptUnits(Rv);
+      // Both sides put every child they both kept in the same order.
+      const inR = new Set(rK),
+        inL = new Set(lK);
+      const lCommon = lK.filter((bk) => inR.has(bk)),
+        rCommon = rK.filter((bk) => inL.has(bk));
+      const sameOrder =
+        lRe && rRe && lCommon.every((bk, i) => bk === rCommon[i]);
+      return { lRe, rRe, settled, sameOrder };
     };
     // Whitespace between children is layout in a parent both sides reorder:
     // it forms no inline segment there, so a segment never takes the order of
     // the children apart.
-    const early = reorderOf();
-    mergeSegments(early.lRe && early.rRe);
-    const { lRe, rRe, settled } = reorderOf();
-    const bothReordered = lRe && rRe;
+    mergeSegments(true);
+    const { lRe, rRe, settled, sameOrder } = reorderOf();
+    const layoutGap = (u) => isGap(u) && !segUnits.has(u);
+    for (const u of bUnits) if (layoutGap(u)) resolved.add(u);
+    for (const V of [Lv, Rv])
+      for (const u of V.units) if (layoutGap(u)) resolved.add(u);
+    const bothReordered = lRe && rRe && !sameOrder;
     if (bothReordered && !settled)
       conflict(
         {
@@ -1501,36 +2453,27 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
         },
         { subject: b, lKept: keptUnits(Lv, true), rKept: keptUnits(Rv, true) },
       );
-    const O =
-      rRe || !lRe
-        ? {
-            V: Rv,
-            A: R,
-            side: "remote",
-            other: Lv,
-            otherA: L,
-            otherSide: "local",
-          }
-        : {
-            V: Lv,
-            A: L,
-            side: "local",
-            other: Rv,
-            otherA: R,
-            otherSide: "remote",
-          };
-    let sideGaps = null;
-    let sideOrder = null;
-    if (bothReordered) {
-      sideGaps = gapRunsOf(O.V.units);
-      sideOrder = O.V.units;
-      if (settled) O.V = interleave(O.V, settled);
-      // The gaps are put back at the end: no walk may emit them, so a moved
-      // child is never anchored to whitespace.
-      for (const u of bUnits) if (isGap(u)) resolved.add(u);
-      for (const V of [Lv, Rv])
-        for (const u of V.units) if (isGap(u)) resolved.add(u);
-    }
+    // The order side: the one that reordered, or else the policy's side,
+    // so a mirrored merge (sides and policy swapped) walks the same way.
+    const preferLocal = policy === "local";
+    const O = !(preferLocal ? lRe || !rRe : lRe && !rRe)
+      ? {
+          V: Rv,
+          A: R,
+          side: "remote",
+          other: Lv,
+          otherA: L,
+          otherSide: "local",
+        }
+      : {
+          V: Lv,
+          A: L,
+          side: "local",
+          other: Rv,
+          otherA: R,
+          otherSide: "remote",
+        };
+    if (bothReordered && settled) O.V = interleave(O.V, settled);
     if (lRe)
       localDecision({
         kind: "move",
@@ -1602,6 +2545,12 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
         const named = !!freshLocal(lu);
         if (!ru && !named) {
           const cands = rByHash.get(analyzer.unitHash(lu));
+          // A copy of a row the base already holds (a look-alike list):
+          // markup says nothing, so only the same place makes it one insert.
+          const lookAlike =
+            isEl(lu) &&
+            bUnits.some((bu) => isEl(bu) && analyzer.equalUnits(bu, lu));
+          const at = lookAlike ? anchorOf(Lv, lu) : null;
           if (cands)
             ru =
               cands.find(
@@ -1611,7 +2560,8 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
                   (isEl(x)
                     ? x.tagName === lu.tagName && !freshRemote(x)
                     : x.kind === lu.kind) &&
-                  analyzer.equalUnits(lu, x),
+                  analyzer.equalUnits(lu, x) &&
+                  (!lookAlike || anchorOf(Rv, x) === at),
               ) || null;
         }
         if (!ru && isEl(lu) && !named) {
@@ -1627,7 +2577,10 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
                 x.tagName === lu.tagName &&
                 !freshRemote(x) &&
                 !(la && ra && la !== ra) &&
-                analyzer.similar(lu, x)
+                analyzer.similar(lu, x) &&
+                // Copies that would collide are two elements: keeping
+                // both loses nothing (two people adding two tasks).
+                !!echoBase(lu, x)
               );
             },
           );
@@ -1760,12 +2713,12 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
         remoteDecision({ kind: "remove", source: "both", base: bk });
         return null;
       }
-      if (!lk && !changed(bk, rk, R)) {
+      if (!lk && !edited(bk, rk, R, L)) {
         resolved.add(bk);
         localDecision({ kind: "remove", source: "local", base: bk });
         return null;
       }
-      if (!rk && !changed(bk, lk, L)) {
+      if (!rk && !edited(bk, lk, L, R)) {
         resolved.add(bk);
         remoteDecision({ kind: "remove", source: "remote", base: bk });
         if (lin) {
@@ -1774,6 +2727,31 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
         }
         return null;
       }
+      // A delete stands against a change the other side made to every row
+      // alike (a unit column added to each): that row had nothing typed in.
+      if ((!lk || !rk) && bulkChange(bk, lk || rk, lk ? L : R)) {
+        resolved.add(bk);
+        const source = lk ? "remote" : "local";
+        (source === "local" ? localDecision : remoteDecision)({
+          kind: "remove",
+          source,
+          base: bk,
+          detail: "delete-beats-bulk-change",
+          edited: lk || rk,
+        });
+        if (!rk && lin) {
+          lin.remove(lk);
+          gone.push({ bk, lk });
+        }
+        return null;
+      }
+      const rebuild =
+        isEl(bk) &&
+        (!lk || !rk) &&
+        !o.remoteWins(bk) &&
+        !carriedOut(bk, lk ? R : L)
+          ? rebuildTargets(bk, lk ? Rv : Lv)
+          : null;
       const resurrected = !lk || !rk;
       // A side read as base still hands its real twin to provenance, so
       // apply keeps the live nodes of a remoteWins region instead of
@@ -1796,6 +2774,19 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
         node = mergeComment(bk, lTwin, rk, Lv.asBase);
       else node = mergeRun(bk, lTwin, rk, Lv.asBase);
       resolved.add(bk);
+      if (node && rebuild) {
+        const A = lk ? L : R;
+        pruneCarried(node, bk, A, lk ? R : L);
+        rebuilds.push({
+          node,
+          bk,
+          targets: rebuild,
+          side: lk ? "local" : "remote",
+          deleting: lk ? "remote" : "local",
+          carry: planWordCarry(bk, lk || rk, rebuild),
+        });
+        return null;
+      }
       if (node) {
         outputOfUnit.set(bk, node);
         if (lk) outputOfUnit.set(lk, node);
@@ -2099,7 +3090,11 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
             insertKey(result[pos]) < key
           )
             pos++;
-        } else if (anchor && !pendingAfter && pSide === "remote") {
+        } else if (
+          anchor &&
+          !pendingAfter &&
+          pSide === (preferLocal ? "local" : "remote")
+        ) {
           while (pos < result.length && oInserted.has(result[pos])) pos++;
         }
         result.splice(pos, 0, node);
@@ -2121,8 +3116,54 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
       result.splice(afterBase(i), 0, node);
     }
 
+    // A rebuilt region: the other side's word edits land in the new
+    // structure; what cannot be carried (an added item, an edit that spans
+    // two cells) stays directly after it. Nothing is listed as a conflict.
+    for (const rb of rebuilds) {
+      const outs = rb.targets
+        .map((t) => outputOfUnit.get(t))
+        .filter((n) => n && result.includes(n));
+      const changed =
+        rb.carry && outs.length
+          ? applyWordCarry(rb.carry, outs, rb.deleting)
+          : null;
+      if (changed) {
+        for (const node of changed)
+          (rb.side === "local" ? localDecision : remoteDecision)({
+            kind: "text",
+            node,
+            source: rb.side,
+          });
+        continue;
+      }
+      if (!holdsContent(rb.node)) continue;
+      // The new structure took over the region's ids: the copy kept beside
+      // it gives them up, so the page holds each id once.
+      for (const a of ["id", "data-id"]) {
+        const taken = new Set();
+        for (const n of outs)
+          if (isEl(n))
+            for (const x of [n, ...n.querySelectorAll("[" + a + "]")])
+              if (x.getAttribute(a)) taken.add(x.getAttribute(a));
+        for (const x of [rb.node, ...rb.node.querySelectorAll("[" + a + "]")])
+          if (taken.has(x.getAttribute(a))) x.removeAttribute(a);
+      }
+      const at = outs.length
+        ? Math.max(...outs.map((n) => result.indexOf(n))) + 1
+        : afterBase(bUnits.indexOf(rb.bk));
+      result.splice(at, 0, rb.node);
+      outputOfUnit.set(rb.bk, rb.node);
+      (rb.side === "local" ? localDecision : remoteDecision)({
+        kind: "insert",
+        el: rb.node,
+        source: rb.side,
+        detail: "kept-beside-rebuild",
+        base: rb.bk,
+      });
+    }
+
     if (lin && gone.length && fresh.length) proveRetags();
-    return bothReordered ? withGaps(result) : result;
+    return withLeads(result);
 
     // Lineage only: a base element the remote side removed and a remote
     // element it inserted alone in the same gap, equal but for the tag, are
@@ -2135,6 +3176,7 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
       const gapsOf = (units, baseOf) => {
         const gaps = [{ prev: null, units: [] }];
         for (const u of units) {
+          if (layoutGap(u)) continue;
           const a = anchor(baseOf(u));
           if (a) gaps.push({ prev: a, units: [] });
           else gaps[gaps.length - 1].units.push(u);
@@ -2244,75 +3286,125 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
       return true;
     }
 
-    // The whitespace runs of a list, one list per gap between its content.
-    function gapRunsOf(units) {
-      const runs = [[]];
-      for (const u of units) {
-        if (isGap(u)) runs[runs.length - 1].push(u);
-        else runs.push([]);
-      }
-      return runs;
-    }
-
-    // The settled order dropped the gaps: each goes back after the child it
-    // followed, by identity, the base's text for that gap or the kept side's
-    // where the base has none.
-    function withGaps(nodes) {
-      const baseRuns = gapRunsOf(bUnits);
-      const after = (units, runs) => {
-        const at = new Map();
-        const content = units.filter((u) => !isGap(u));
-        for (let i = 0; i < content.length; i++)
-          at.set(content[i], runs[i + 1]);
-        return at;
+    // Layout whitespace belongs to the child it precedes, and the last run to
+    // the parent. Each merges as one value: the side that changed it wins.
+    function withLeads(nodes) {
+      const leadsOf = (units) => {
+        const lead = new Map();
+        let pending = [];
+        for (const u of units) {
+          if (layoutGap(u)) pending.push(u);
+          else {
+            lead.set(u, pending);
+            pending = [];
+          }
+        }
+        return { lead, tail: pending };
       };
-      const baseAfter = after(bUnits, baseRuns);
-      const sideAfter = after(sideOrder, sideGaps);
-      const gapOf = new Map();
-      for (const [unit, node] of outputOfUnit) {
-        if (!node || gapOf.has(node)) continue;
-        const base = baseAfter.get(unit),
-          side = sideAfter.get(unit);
-        if (base || side) gapOf.set(node, [base, side]);
-      }
-      const out = [];
-      const lead = gapNode(baseRuns[0], sideGaps[0]);
-      if (lead) out.push(lead);
-      for (const node of nodes) {
-        out.push(node);
-        const pair = gapOf.get(node);
-        const text = pair ? gapNode(pair[0], pair[1]) : null;
-        if (text) out.push(text);
-      }
-      return out;
-    }
-
-    function gapNode(base, side) {
-      const fromBase = !!base && base.length > 0;
-      const runs = fromBase ? base : side || [];
-      const value = runs.map((r) => r.value).join("");
-      if (value === "") return null;
-      const node = out.createTextNode(value);
-      const nodesOf = (list) => {
+      const B = leadsOf(bUnits),
+        Ld = Lv.asBase ? null : leadsOf(Lv.units),
+        Rd = Rv.asBase ? null : leadsOf(Rv.units);
+      const sides = new Map();
+      const assign = (D, key, units) => {
+        for (const u of units) {
+          const node = outputOfUnit.get(u);
+          if (!node || !D.lead.has(u)) continue;
+          let rec = sides.get(node);
+          if (!rec) sides.set(node, (rec = {}));
+          if (!(key in rec)) rec[key] = D.lead.get(u);
+        }
+      };
+      assign(B, "b", bUnits);
+      if (Ld) assign(Ld, "l", Lv.units);
+      if (Rd) assign(Rd, "r", Rv.units);
+      const val = (runs) => (runs ? runs.map((x) => x.value).join("") : null);
+      const nodesOf = (runs) => {
         const all = [];
-        for (const r of list || []) if (r) all.push(...r.nodes);
+        for (const x of runs || []) all.push(...x.nodes);
         return all.length ? all : null;
       };
-      provenance.set(
-        node,
-        fromBase
+      const sameTree = o.localIsBase || bRoot === lRoot;
+      const pick = (bv, lv, rv) =>
+        lv === rv
+          ? lv
+          : bv !== null && lv === bv
+            ? rv
+            : bv !== null && rv === bv
+              ? lv
+              : policy === "local"
+                ? lv
+                : rv;
+      // A side lays its children out uniformly when every child after the
+      // first has the same leading whitespace. When all sides do, the output
+      // follows that layout by position: a child moved to the end takes the
+      // separator, not the empty lead it had as the first child.
+      const uniform = (D, units) => {
+        const els = units.filter((u) => isEl(u) && D.lead.has(u));
+        if (els.length < 2) return null;
+        const seps = new Set(els.slice(1).map((u) => val(D.lead.get(u))));
+        if (seps.size !== 1) return null;
+        return { first: val(D.lead.get(els[0])), sep: [...seps][0] };
+      };
+      const uB = uniform(B, bUnits),
+        uL = Ld ? uniform(Ld, Lv.units) : uB,
+        uR = Rd ? uniform(Rd, Rv.units) : uB;
+      const U =
+        uB && uL && uR
           ? {
-              base: nodesOf(base),
-              local: nodesOf(base.map((r) => (Lv.asBase ? null : Lv.twin(r)))),
-              remote: nodesOf(base.map((r) => (Rv.asBase ? null : Rv.twin(r)))),
+              first: pick(uB.first, uL.first, uR.first),
+              sep: pick(uB.sep, uL.sep, uR.sep),
             }
-          : {
-              base: null,
-              local: O.side === "local" ? nodesOf(runs) : null,
-              remote: O.side === "remote" ? nodesOf(runs) : null,
-            },
-      );
-      return node;
+          : null;
+      const textOf = (v, b, l, r) => {
+        const node = out.createTextNode(v);
+        provenance.set(node, {
+          base: nodesOf(b),
+          local: Ld ? nodesOf(l) : sameTree ? nodesOf(b) : null,
+          remote: Rd ? nodesOf(r) : null,
+        });
+        return node;
+      };
+      const make = (b, l, r) => {
+        if (!Ld) l = b;
+        if (!Rd) r = b;
+        const bv = val(b),
+          lv = val(l),
+          rv = val(r);
+        let v;
+        if (lv === null && rv === null) v = bv;
+        else if (lv === null) v = rv;
+        else if (rv === null) v = lv;
+        else v = pick(bv, lv, rv);
+        if (!v) return null;
+        return textOf(v, b, l, r);
+      };
+      const list = [];
+      let position = 0,
+        prev = null;
+      for (const node of nodes) {
+        const rec = sides.get(node);
+        let lead;
+        if (U && node.nodeType === 1) {
+          const v = position++ === 0 ? U.first : U.sep;
+          lead = v ? textOf(v, rec?.b, rec?.l, rec?.r) : null;
+        } else if (rec) {
+          // A side that removed the child before this one (kept for the
+          // other side's edit) closed the gap as a side effect: its lead
+          // here says nothing about layout.
+          const dropped = (k) => prev && "b" in prev && !(k in prev);
+          lead = make(
+            rec.b,
+            dropped("l") ? null : rec.l,
+            dropped("r") ? null : rec.r,
+          );
+        } else lead = null;
+        if (lead) list.push(lead);
+        list.push(node);
+        prev = rec || null;
+      }
+      const tail = make(B.tail, Ld ? Ld.tail : null, Rd ? Rd.tail : null);
+      if (tail) list.push(tail);
+      return list;
     }
 
     // The position after the output of the nearest base unit before index i.
@@ -2366,17 +3458,27 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
           }
         }
       }
+      // Indentation between the blocks is layout: the native plan reads the
+      // blocks alone when everything else on every side is whitespace.
+      const solid = (us) => us.filter((u) => !isGap(u));
+      const solidNodes = (el) =>
+        Array.from(kidsOf(el).childNodes).filter(
+          (n) => !(n.nodeType === 3 && /^[\t\n\f\r ]*$/.test(n.nodeValue)),
+        );
+      const nb = solid(bUnits),
+        nl = Lv.asBase ? null : solid(Lv.units),
+        nr = Rv.asBase ? null : solid(Rv.units);
       const nativePlan =
         !Lv.asBase &&
         !Rv.asBase &&
-        bUnits.length >= 2 &&
-        TEXT_BLOCK_TAGS.has(bUnits[0].tagName) &&
-        Lv.units.length === bUnits.length &&
-        Rv.units.length === bUnits.length
+        nb.length >= 2 &&
+        TEXT_BLOCK_TAGS.has(nb[0].tagName) &&
+        nl.length === nb.length &&
+        nr.length === nb.length
           ? planNativeTransfers({
-              base: bUnits,
-              local: Lv.units,
-              remote: Rv.units,
+              base: nb,
+              local: nl,
+              remote: nr,
               localTwin: Lv.twin,
               remoteTwin: Rv.twin,
               eligible: (u) =>
@@ -2385,9 +3487,9 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
                 !ignored(u) &&
                 !o.remoteWins(u),
               nodes: {
-                base: Array.from(kidsOf(b).childNodes),
-                local: Array.from(kidsOf(Lv.el).childNodes),
-                remote: Array.from(kidsOf(Rv.el).childNodes),
+                base: solidNodes(b),
+                local: solidNodes(Lv.el),
+                remote: solidNodes(Rv.el),
               },
             })
           : null;
@@ -2505,8 +3607,53 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
         blocks = new Set();
         for (const unit of certPlan.blocks) blocks.add(unit);
       }
+      // A parent whose children are items, not prose: no side has text of
+      // its own there, so its element children merge as units.
+      // A parent whose children are items, not prose: no side has text of
+      // its own there, and either every child is an item (a block, a
+      // control, a custom element) or the children are one repeated tag with
+      // attributes and nothing at all between them (a row of tab links).
+      // Rich text (styled spans, links beside spans, a line break between
+      // marks) is prose and stays on the inline path.
+      const structural = (() => {
+        if (b.tagName === "PRE" || b.tagName === "TEXTAREA") return false;
+        const phrasing =
+          MARK_TAGS.has(b.tagName) || /^(P|H[1-6])$/.test(b.tagName);
+        const item = (t) =>
+          (BLOCK_TAGS.has(t) && t !== "BR") ||
+          /^(BUTTON|LABEL|INPUT|SELECT)$/.test(t) ||
+          t.includes("-");
+        let any = false,
+          allItems = true,
+          weak = !phrasing,
+          tag = null;
+        for (const units of [bUnits, Lv.units, Rv.units]) {
+          let n = 0;
+          for (const u of units) {
+            if (!isEl(u)) {
+              if (u.kind === "text" && /[^\t\n\f\r ]/.test(u.value))
+                return false;
+              // Indentation between the tags is layout: a row of links laid
+              // out on lines is the same row as one written flat.
+              if (!(gapsAreLayout && isGap(u))) weak = false;
+              continue;
+            }
+            any = true;
+            n++;
+            const t = u.tagName;
+            if (!item(t)) allItems = false;
+            if (u.attributes.length === 0 || (tag !== null && t !== tag))
+              weak = false;
+            tag = t;
+          }
+          if (n < 2) weak = false;
+        }
+        return any && (allItems || weak);
+      })();
       const isInline = (u) =>
-        !incoming?.consumes(u) && ((blocks && blocks.has(u)) || inline0(u));
+        !incoming?.consumes(u) &&
+        ((blocks && blocks.has(u)) ||
+          (structural ? !isEl(u) && inline0(u) : inline0(u)));
       const bInline = bUnits.map(isInline);
       if (!bInline.includes(true)) return;
       // A side's anchors are the blocks it kept here, in base order. Between
@@ -2604,7 +3751,14 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
         // Whitespace between children is layout, not content: in a parent
         // both sides reorder, a group holding nothing else would only take
         // the order of the children apart.
-        if (gapsAreLayout && !units.some((u) => isInline(u) && !isGap(u)))
+        const realInline = (us) =>
+          !!us && us.some((u) => isInline(u) && !isGap(u));
+        if (
+          gapsAreLayout &&
+          !realInline(units) &&
+          !realInline(Lv.asBase ? null : inlineScopeUnits(Ls, g)) &&
+          !realInline(Rv.asBase ? null : inlineScopeUnits(Rs, g))
+        )
           continue;
         let groupCertificates = null;
         if (certPlan)
@@ -2928,29 +4082,47 @@ export function merge3(baseDoc, localDoc, remoteDoc, o) {
     return node;
   }
 
-  /** Base counterpart of the parent a side moved `x` into, or null when x was not moved by that side. */
-  function destOf(x, A) {
+  /** Base element a side moved `x` under: the moved twin's nearest
+   * ancestor that has a base counterpart. Undefined when that side did not
+   * move x, null when the walk reaches the root. */
+  function movedUnder(x, A) {
     const tw = twinIn(A, x);
-    if (!tw) return null;
-    const p = isEl(tw) ? tw.parentNode : tw.parent;
-    const bParent = isEl(x) ? x.parentNode : x.parent;
-    if (twinIn(A, bParent) === p) return null; // still under its base parent
-    return A.reverse.get(p) || null; // null: an inserted container
+    if (!tw) return undefined;
+    let p = isEl(tw) ? tw.parentNode : tw.parent;
+    if (twinIn(A, logicalParent(x)) === p) return undefined;
+    while (p && !A.reverse.get(p)) p = p.parentNode;
+    return p ? A.reverse.get(p) : null;
   }
 
-  /** True when following the moves out of `bk` leads back into `bk`. */
+  /** True when `bk` would end up inside itself: walk up the merged page,
+   * where each element sits under the parent a side moved it to, or else
+   * under its base parent, and see whether the walk comes back to bk. A
+   * parent swapped with its child on one side moves the child out first,
+   * so the walk leaves bk and no cycle is found. */
   function moveCycle(bk) {
-    const seen = new Set([bk]);
-    let cur = bk;
-    for (let i = 0; i < 64; i++) {
-      const d = destOf(cur, L) || destOf(cur, R);
-      if (!d) return false;
-      if (d === bk || (isEl(bk) && isEl(d) && bk.contains(d)) || seen.has(d))
-        return true;
-      seen.add(d);
-      cur = d;
+    // Follow the move the merge itself would take: the policy side's first,
+    // and never a local move inside a remoteWins region.
+    const sides = policy === "local" ? [L, R] : [R, L];
+    const movedTo = (x) => {
+      for (const A of sides) {
+        if (A === L && isEl(x) && o.remoteWins(x)) continue;
+        const to = movedUnder(x, A);
+        if (to !== undefined) return to;
+      }
+      return undefined;
+    };
+    const first = movedTo(bk);
+    if (!first) return false;
+    const seen = new Set();
+    for (let cur = first; cur; ) {
+      if (cur === bk) return true;
+      // A loop above bk that bk is not on: bk itself is not in a cycle.
+      if (seen.has(cur)) return false;
+      seen.add(cur);
+      const up = movedTo(cur);
+      cur = up === undefined ? logicalParent(cur) : up;
     }
-    return true;
+    return false;
   }
 
   function isSameParent(sideUnit, sideParentEl, A) {
@@ -3042,6 +4214,25 @@ function runLengths(seq) {
     out[i] = lo + 1;
   }
   return out;
+}
+
+// The longest common subsequence of two string lists, as index pairs.
+function lcsPairs(a, b) {
+  const n = a.length,
+    m = b.length;
+  const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--)
+    for (let j = m - 1; j >= 0; j--)
+      dp[i][j] =
+        a[i] === b[j]
+          ? dp[i + 1][j + 1] + 1
+          : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const pairs = [];
+  for (let i = 0, j = 0; i < n && j < m; )
+    if (a[i] === b[j]) pairs.push([i++, j++]);
+    else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+    else j++;
+  return pairs;
 }
 
 // Base indices a side may have moved: those outside at least one longest run of

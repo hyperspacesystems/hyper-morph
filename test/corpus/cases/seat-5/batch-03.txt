@@ -1,0 +1,546 @@
+=== base: cinema-row-twelve-identical-seats
+context: One row of a cinema seat picker: twelve identical empty seat buttons between two row labels.
+tags: minimal, identical-siblings, compact
+
+--- before
+<div class="seatmap" role="grid" aria-label="Screen 2, Friday 19:30">
+  <div class="row" role="row" sid="row-f"><span class="row__label">F</span><button class="seat" aria-pressed="false" sid="f1"></button><button class="seat" aria-pressed="false" sid="f2"></button><button class="seat" aria-pressed="false" sid="f3"></button><button class="seat" aria-pressed="false" sid="f4"></button><button class="seat" aria-pressed="false" sid="f5"></button><button class="seat" aria-pressed="false" sid="f6"></button><button class="seat" aria-pressed="false" sid="f7"></button><button class="seat" aria-pressed="false" sid="f8"></button><button class="seat" aria-pressed="false" sid="f9"></button><button class="seat" aria-pressed="false" sid="f10"></button><button class="seat" aria-pressed="false" sid="f11"></button><button class="seat" aria-pressed="false" sid="f12"></button><span class="row__label">F</span></div>
+</div>
+
+--- edit: user-picks-seat-5
+kind: attr-change, class-toggle
+actor: user
+note: The customer clicks the fifth seat; the script adds seat--picked and sets aria-pressed to true.
+---
+<div class="seatmap" role="grid" aria-label="Screen 2, Friday 19:30">
+  <div class="row" role="row" sid="row-f"><span class="row__label">F</span><button class="seat" aria-pressed="false" sid="f1"></button><button class="seat" aria-pressed="false" sid="f2"></button><button class="seat" aria-pressed="false" sid="f3"></button><button class="seat" aria-pressed="false" sid="f4"></button><button class="seat seat--picked" aria-pressed="true" sid="f5"></button><button class="seat" aria-pressed="false" sid="f6"></button><button class="seat" aria-pressed="false" sid="f7"></button><button class="seat" aria-pressed="false" sid="f8"></button><button class="seat" aria-pressed="false" sid="f9"></button><button class="seat" aria-pressed="false" sid="f10"></button><button class="seat" aria-pressed="false" sid="f11"></button><button class="seat" aria-pressed="false" sid="f12"></button><span class="row__label">F</span></div>
+</div>
+
+--- edit: app-marks-seat-5-sold
+kind: class-toggle, attr-change
+actor: app
+note: Another buyer takes the fifth seat; the live seat map marks it sold and disables it.
+---
+<div class="seatmap" role="grid" aria-label="Screen 2, Friday 19:30">
+  <div class="row" role="row" sid="row-f"><span class="row__label">F</span><button class="seat" aria-pressed="false" sid="f1"></button><button class="seat" aria-pressed="false" sid="f2"></button><button class="seat" aria-pressed="false" sid="f3"></button><button class="seat" aria-pressed="false" sid="f4"></button><button class="seat seat--sold" aria-pressed="false" disabled sid="f5"></button><button class="seat" aria-pressed="false" sid="f6"></button><button class="seat" aria-pressed="false" sid="f7"></button><button class="seat" aria-pressed="false" sid="f8"></button><button class="seat" aria-pressed="false" sid="f9"></button><button class="seat" aria-pressed="false" sid="f10"></button><button class="seat" aria-pressed="false" sid="f11"></button><button class="seat" aria-pressed="false" sid="f12"></button><span class="row__label">F</span></div>
+</div>
+
+--- edit: editor-adds-aisle-gap
+kind: insert-element
+actor: editor
+note: Someone adds an aisle gap between the sixth and seventh seats.
+---
+<div class="seatmap" role="grid" aria-label="Screen 2, Friday 19:30">
+  <div class="row" role="row" sid="row-f"><span class="row__label">F</span><button class="seat" aria-pressed="false" sid="f1"></button><button class="seat" aria-pressed="false" sid="f2"></button><button class="seat" aria-pressed="false" sid="f3"></button><button class="seat" aria-pressed="false" sid="f4"></button><button class="seat" aria-pressed="false" sid="f5"></button><button class="seat" aria-pressed="false" sid="f6"></button><span class="aisle"></span><button class="seat" aria-pressed="false" sid="f7"></button><button class="seat" aria-pressed="false" sid="f8"></button><button class="seat" aria-pressed="false" sid="f9"></button><button class="seat" aria-pressed="false" sid="f10"></button><button class="seat" aria-pressed="false" sid="f11"></button><button class="seat" aria-pressed="false" sid="f12"></button><span class="row__label">F</span></div>
+</div>
+
+--- edit: agent-merges-last-two-seats
+kind: delete-element, insert-element
+actor: agent
+note: An agent replaces the last two identical seats with one wheelchair space.
+---
+<div class="seatmap" role="grid" aria-label="Screen 2, Friday 19:30">
+  <div class="row" role="row" sid="row-f"><span class="row__label">F</span><button class="seat" aria-pressed="false" sid="f1"></button><button class="seat" aria-pressed="false" sid="f2"></button><button class="seat" aria-pressed="false" sid="f3"></button><button class="seat" aria-pressed="false" sid="f4"></button><button class="seat" aria-pressed="false" sid="f5"></button><button class="seat" aria-pressed="false" sid="f6"></button><button class="seat" aria-pressed="false" sid="f7"></button><button class="seat" aria-pressed="false" sid="f8"></button><button class="seat" aria-pressed="false" sid="f9"></button><button class="seat" aria-pressed="false" sid="f10"></button><span class="seat seat--wheelchair" aria-label="Wheelchair space" sid="wheelchair"></span><span class="row__label">F</span></div>
+</div>
+
+--- edit: app-rerenders-with-labels
+kind: replace-subtree, attr-change
+actor: app
+note: The seat map re-renders and every seat gets an aria-label with its number, so the twelve buttons stop being identical.
+---
+<div class="seatmap" role="grid" aria-label="Screen 2, Friday 19:30">
+  <div class="row" role="row" sid="row-f"><span class="row__label">F</span><button class="seat" aria-label="F1" aria-pressed="false" sid="f1"></button><button class="seat" aria-label="F2" aria-pressed="false" sid="f2"></button><button class="seat" aria-label="F3" aria-pressed="false" sid="f3"></button><button class="seat" aria-label="F4" aria-pressed="false" sid="f4"></button><button class="seat" aria-label="F5" aria-pressed="false" sid="f5"></button><button class="seat" aria-label="F6" aria-pressed="false" sid="f6"></button><button class="seat" aria-label="F7" aria-pressed="false" sid="f7"></button><button class="seat" aria-label="F8" aria-pressed="false" sid="f8"></button><button class="seat" aria-label="F9" aria-pressed="false" sid="f9"></button><button class="seat" aria-label="F10" aria-pressed="false" sid="f10"></button><button class="seat" aria-label="F11" aria-pressed="false" sid="f11"></button><button class="seat" aria-label="F12" aria-pressed="false" sid="f12"></button><span class="row__label">F</span></div>
+</div>
+
+--- edit: user-picks-seat-9
+kind: attr-change, class-toggle
+actor: user
+note: The customer clicks the ninth seat instead.
+---
+<div class="seatmap" role="grid" aria-label="Screen 2, Friday 19:30">
+  <div class="row" role="row" sid="row-f"><span class="row__label">F</span><button class="seat" aria-pressed="false" sid="f1"></button><button class="seat" aria-pressed="false" sid="f2"></button><button class="seat" aria-pressed="false" sid="f3"></button><button class="seat" aria-pressed="false" sid="f4"></button><button class="seat" aria-pressed="false" sid="f5"></button><button class="seat" aria-pressed="false" sid="f6"></button><button class="seat" aria-pressed="false" sid="f7"></button><button class="seat" aria-pressed="false" sid="f8"></button><button class="seat seat--picked" aria-pressed="true" sid="f9"></button><button class="seat" aria-pressed="false" sid="f10"></button><button class="seat" aria-pressed="false" sid="f11"></button><button class="seat" aria-pressed="false" sid="f12"></button><span class="row__label">F</span></div>
+</div>
+
+--- both: user-picks-seat-9 + editor-adds-aisle-gap
+<div class="seatmap" role="grid" aria-label="Screen 2, Friday 19:30">
+  <div class="row" role="row" sid="row-f"><span class="row__label">F</span><button class="seat" aria-pressed="false" sid="f1"></button><button class="seat" aria-pressed="false" sid="f2"></button><button class="seat" aria-pressed="false" sid="f3"></button><button class="seat" aria-pressed="false" sid="f4"></button><button class="seat" aria-pressed="false" sid="f5"></button><button class="seat" aria-pressed="false" sid="f6"></button><span class="aisle"></span><button class="seat" aria-pressed="false" sid="f7"></button><button class="seat" aria-pressed="false" sid="f8"></button><button class="seat seat--picked" aria-pressed="true" sid="f9"></button><button class="seat" aria-pressed="false" sid="f10"></button><button class="seat" aria-pressed="false" sid="f11"></button><button class="seat" aria-pressed="false" sid="f12"></button><span class="row__label">F</span></div>
+</div>
+
+=== base: ten-untitled-notes
+context: A notes app sidebar holding ten notes that are all still called Untitled.
+tags: minimal, identical-siblings, contenteditable, pretty-printed
+
+--- before
+<ul class="notes" sortable>
+  <li class="note" sid="n1"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n2"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n3"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n4"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n5"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n6"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n7"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n8"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n9"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n10"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+</ul>
+
+--- edit: user-names-third-note
+kind: text-edit
+actor: user
+note: The user types a title into the third of ten Untitled notes.
+---
+<ul class="notes" sortable>
+  <li class="note" sid="n1"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n2"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n3"><span class="note__title" contenteditable>Call the plumber about the boiler</span><time class="note__when">today</time></li>
+  <li class="note" sid="n4"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n5"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n6"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n7"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n8"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n9"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n10"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+</ul>
+
+--- edit: user-deletes-eighth-note
+kind: delete-element
+actor: user
+note: The user deletes the eighth Untitled note; the HTML is the same whichever of the ten was deleted.
+---
+<ul class="notes" sortable>
+  <li class="note" sid="n1"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n2"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n3"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n4"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n5"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n6"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n7"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n9"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n10"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+</ul>
+
+--- edit: app-prepends-new-note
+kind: insert-element
+actor: app
+note: The app adds one more Untitled note at the top after a press of the New button.
+---
+<ul class="notes" sortable>
+  <li class="note" sid="n0"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n1"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n2"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n3"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n4"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n5"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n6"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n7"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n8"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n9"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n10"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+</ul>
+
+--- edit: user-renames-sixth-drags-to-top
+kind: reorder, text-edit
+actor: user
+note: The user names the sixth note and drags it to the top of the list.
+---
+<ul class="notes" sortable>
+  <li class="note" sid="n6"><span class="note__title" contenteditable>Gate code 4471</span><time class="note__when">today</time></li>
+  <li class="note" sid="n1"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n2"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n3"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n4"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n5"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n7"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n8"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n9"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n10"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+</ul>
+
+--- edit: agent-numbered-list-with-checkboxes
+kind: retag, insert-element, reformat
+actor: agent
+note: An agent turns the list into an ol, gives each note a checkbox and re-indents with four spaces.
+---
+<ol class="notes" sortable>
+    <li class="note" sid="n1">
+        <input type="checkbox" class="note__done">
+        <span class="note__title" contenteditable>Untitled</span>
+        <time class="note__when">today</time>
+    </li>
+    <li class="note" sid="n2">
+        <input type="checkbox" class="note__done">
+        <span class="note__title" contenteditable>Untitled</span>
+        <time class="note__when">today</time>
+    </li>
+    <li class="note" sid="n3">
+        <input type="checkbox" class="note__done">
+        <span class="note__title" contenteditable>Untitled</span>
+        <time class="note__when">today</time>
+    </li>
+    <li class="note" sid="n4">
+        <input type="checkbox" class="note__done">
+        <span class="note__title" contenteditable>Untitled</span>
+        <time class="note__when">today</time>
+    </li>
+    <li class="note" sid="n5">
+        <input type="checkbox" class="note__done">
+        <span class="note__title" contenteditable>Untitled</span>
+        <time class="note__when">today</time>
+    </li>
+    <li class="note" sid="n6">
+        <input type="checkbox" class="note__done">
+        <span class="note__title" contenteditable>Untitled</span>
+        <time class="note__when">today</time>
+    </li>
+    <li class="note" sid="n7">
+        <input type="checkbox" class="note__done">
+        <span class="note__title" contenteditable>Untitled</span>
+        <time class="note__when">today</time>
+    </li>
+    <li class="note" sid="n8">
+        <input type="checkbox" class="note__done">
+        <span class="note__title" contenteditable>Untitled</span>
+        <time class="note__when">today</time>
+    </li>
+    <li class="note" sid="n9">
+        <input type="checkbox" class="note__done">
+        <span class="note__title" contenteditable>Untitled</span>
+        <time class="note__when">today</time>
+    </li>
+    <li class="note" sid="n10">
+        <input type="checkbox" class="note__done">
+        <span class="note__title" contenteditable>Untitled</span>
+        <time class="note__when">today</time>
+    </li>
+</ol>
+
+--- edit: editor-pastes-two-copies
+kind: duplicate
+actor: editor
+note: Someone copies the fifth note line and pastes it twice below itself.
+---
+<ul class="notes" sortable>
+  <li class="note" sid="n1"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n2"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n3"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n4"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n5"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n5b"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n5c"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n6"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n7"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n8"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n9"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n10"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+</ul>
+
+--- both: user-names-third-note + user-deletes-eighth-note
+<ul class="notes" sortable>
+  <li class="note" sid="n1"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n2"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n3"><span class="note__title" contenteditable>Call the plumber about the boiler</span><time class="note__when">today</time></li>
+  <li class="note" sid="n4"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n5"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n6"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n7"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n9"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+  <li class="note" sid="n10"><span class="note__title" contenteditable>Untitled</span><time class="note__when">today</time></li>
+</ul>
+
+=== base: timesheet-grid-of-empty-cells
+context: A weekly timesheet table where all twenty hour cells are still empty contenteditable cells.
+tags: tables, identical-siblings, contenteditable, compact
+
+--- before
+<table class="timesheet"><thead><tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr></thead><tbody><tr sid="aisha"><th>Aisha</th><td contenteditable sid="aisha-mon"></td><td contenteditable sid="aisha-tue"></td><td contenteditable sid="aisha-wed"></td><td contenteditable sid="aisha-thu"></td><td contenteditable sid="aisha-fri"></td></tr><tr sid="bram"><th>Bram</th><td contenteditable sid="bram-mon"></td><td contenteditable sid="bram-tue"></td><td contenteditable sid="bram-wed"></td><td contenteditable sid="bram-thu"></td><td contenteditable sid="bram-fri"></td></tr><tr sid="chen"><th>Chen</th><td contenteditable sid="chen-mon"></td><td contenteditable sid="chen-tue"></td><td contenteditable sid="chen-wed"></td><td contenteditable sid="chen-thu"></td><td contenteditable sid="chen-fri"></td></tr><tr sid="dolores"><th>Dolores</th><td contenteditable sid="dolores-mon"></td><td contenteditable sid="dolores-tue"></td><td contenteditable sid="dolores-wed"></td><td contenteditable sid="dolores-thu"></td><td contenteditable sid="dolores-fri"></td></tr></tbody></table>
+
+--- edit: user-types-bram-wednesday
+kind: text-insert
+actor: user
+note: The manager types 7.5 into Bram's empty Wednesday cell.
+---
+<table class="timesheet"><thead><tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr></thead><tbody><tr sid="aisha"><th>Aisha</th><td contenteditable sid="aisha-mon"></td><td contenteditable sid="aisha-tue"></td><td contenteditable sid="aisha-wed"></td><td contenteditable sid="aisha-thu"></td><td contenteditable sid="aisha-fri"></td></tr><tr sid="bram"><th>Bram</th><td contenteditable sid="bram-mon"></td><td contenteditable sid="bram-tue"></td><td contenteditable sid="bram-wed">7.5</td><td contenteditable sid="bram-thu"></td><td contenteditable sid="bram-fri"></td></tr><tr sid="chen"><th>Chen</th><td contenteditable sid="chen-mon"></td><td contenteditable sid="chen-tue"></td><td contenteditable sid="chen-wed"></td><td contenteditable sid="chen-thu"></td><td contenteditable sid="chen-fri"></td></tr><tr sid="dolores"><th>Dolores</th><td contenteditable sid="dolores-mon"></td><td contenteditable sid="dolores-tue"></td><td contenteditable sid="dolores-wed"></td><td contenteditable sid="dolores-thu"></td><td contenteditable sid="dolores-fri"></td></tr></tbody></table>
+
+--- edit: user-types-chen-friday
+kind: text-insert
+actor: user
+note: The manager types 4 into Chen's empty Friday cell.
+---
+<table class="timesheet"><thead><tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr></thead><tbody><tr sid="aisha"><th>Aisha</th><td contenteditable sid="aisha-mon"></td><td contenteditable sid="aisha-tue"></td><td contenteditable sid="aisha-wed"></td><td contenteditable sid="aisha-thu"></td><td contenteditable sid="aisha-fri"></td></tr><tr sid="bram"><th>Bram</th><td contenteditable sid="bram-mon"></td><td contenteditable sid="bram-tue"></td><td contenteditable sid="bram-wed"></td><td contenteditable sid="bram-thu"></td><td contenteditable sid="bram-fri"></td></tr><tr sid="chen"><th>Chen</th><td contenteditable sid="chen-mon"></td><td contenteditable sid="chen-tue"></td><td contenteditable sid="chen-wed"></td><td contenteditable sid="chen-thu"></td><td contenteditable sid="chen-fri">4</td></tr><tr sid="dolores"><th>Dolores</th><td contenteditable sid="dolores-mon"></td><td contenteditable sid="dolores-tue"></td><td contenteditable sid="dolores-wed"></td><td contenteditable sid="dolores-thu"></td><td contenteditable sid="dolores-fri"></td></tr></tbody></table>
+
+--- edit: app-adds-ewa-row
+kind: insert-element
+actor: app
+note: A new starter is added and the app appends a row of five empty cells for her.
+---
+<table class="timesheet"><thead><tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr></thead><tbody><tr sid="aisha"><th>Aisha</th><td contenteditable sid="aisha-mon"></td><td contenteditable sid="aisha-tue"></td><td contenteditable sid="aisha-wed"></td><td contenteditable sid="aisha-thu"></td><td contenteditable sid="aisha-fri"></td></tr><tr sid="bram"><th>Bram</th><td contenteditable sid="bram-mon"></td><td contenteditable sid="bram-tue"></td><td contenteditable sid="bram-wed"></td><td contenteditable sid="bram-thu"></td><td contenteditable sid="bram-fri"></td></tr><tr sid="chen"><th>Chen</th><td contenteditable sid="chen-mon"></td><td contenteditable sid="chen-tue"></td><td contenteditable sid="chen-wed"></td><td contenteditable sid="chen-thu"></td><td contenteditable sid="chen-fri"></td></tr><tr sid="dolores"><th>Dolores</th><td contenteditable sid="dolores-mon"></td><td contenteditable sid="dolores-tue"></td><td contenteditable sid="dolores-wed"></td><td contenteditable sid="dolores-thu"></td><td contenteditable sid="dolores-fri"></td></tr><tr sid="ewa"><th>Ewa</th><td contenteditable sid="ewa-mon"></td><td contenteditable sid="ewa-tue"></td><td contenteditable sid="ewa-wed"></td><td contenteditable sid="ewa-thu"></td><td contenteditable sid="ewa-fri"></td></tr></tbody></table>
+
+--- edit: editor-drops-friday-column
+kind: delete-element, restructure
+actor: editor
+note: The office closes on Fridays, so someone deletes the Fri header and the empty Friday cell in every row.
+---
+<table class="timesheet"><thead><tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th></tr></thead><tbody><tr sid="aisha"><th>Aisha</th><td contenteditable sid="aisha-mon"></td><td contenteditable sid="aisha-tue"></td><td contenteditable sid="aisha-wed"></td><td contenteditable sid="aisha-thu"></td></tr><tr sid="bram"><th>Bram</th><td contenteditable sid="bram-mon"></td><td contenteditable sid="bram-tue"></td><td contenteditable sid="bram-wed"></td><td contenteditable sid="bram-thu"></td></tr><tr sid="chen"><th>Chen</th><td contenteditable sid="chen-mon"></td><td contenteditable sid="chen-tue"></td><td contenteditable sid="chen-wed"></td><td contenteditable sid="chen-thu"></td></tr><tr sid="dolores"><th>Dolores</th><td contenteditable sid="dolores-mon"></td><td contenteditable sid="dolores-tue"></td><td contenteditable sid="dolores-wed"></td><td contenteditable sid="dolores-thu"></td></tr></tbody></table>
+
+--- edit: agent-rebuilds-cells-as-inputs
+kind: replace-subtree, reformat
+actor: agent
+note: An agent replaces every contenteditable cell with a cell holding a number input and pretty-prints the table.
+---
+<table class="timesheet">
+  <thead>
+    <tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+  </thead>
+  <tbody>
+    <tr sid="aisha">
+      <th>Aisha</th>
+      <td sid="aisha-mon"><input class="hours" inputmode="decimal"></td>
+      <td sid="aisha-tue"><input class="hours" inputmode="decimal"></td>
+      <td sid="aisha-wed"><input class="hours" inputmode="decimal"></td>
+      <td sid="aisha-thu"><input class="hours" inputmode="decimal"></td>
+      <td sid="aisha-fri"><input class="hours" inputmode="decimal"></td>
+    </tr>
+    <tr sid="bram">
+      <th>Bram</th>
+      <td sid="bram-mon"><input class="hours" inputmode="decimal"></td>
+      <td sid="bram-tue"><input class="hours" inputmode="decimal"></td>
+      <td sid="bram-wed"><input class="hours" inputmode="decimal"></td>
+      <td sid="bram-thu"><input class="hours" inputmode="decimal"></td>
+      <td sid="bram-fri"><input class="hours" inputmode="decimal"></td>
+    </tr>
+    <tr sid="chen">
+      <th>Chen</th>
+      <td sid="chen-mon"><input class="hours" inputmode="decimal"></td>
+      <td sid="chen-tue"><input class="hours" inputmode="decimal"></td>
+      <td sid="chen-wed"><input class="hours" inputmode="decimal"></td>
+      <td sid="chen-thu"><input class="hours" inputmode="decimal"></td>
+      <td sid="chen-fri"><input class="hours" inputmode="decimal"></td>
+    </tr>
+    <tr sid="dolores">
+      <th>Dolores</th>
+      <td sid="dolores-mon"><input class="hours" inputmode="decimal"></td>
+      <td sid="dolores-tue"><input class="hours" inputmode="decimal"></td>
+      <td sid="dolores-wed"><input class="hours" inputmode="decimal"></td>
+      <td sid="dolores-thu"><input class="hours" inputmode="decimal"></td>
+      <td sid="dolores-fri"><input class="hours" inputmode="decimal"></td>
+    </tr>
+  </tbody>
+</table>
+
+--- edit: user-moves-dolores-first
+kind: reorder
+actor: user
+note: The manager drags Dolores's row to the top.
+---
+<table class="timesheet"><thead><tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr></thead><tbody><tr sid="dolores"><th>Dolores</th><td contenteditable sid="dolores-mon"></td><td contenteditable sid="dolores-tue"></td><td contenteditable sid="dolores-wed"></td><td contenteditable sid="dolores-thu"></td><td contenteditable sid="dolores-fri"></td></tr><tr sid="aisha"><th>Aisha</th><td contenteditable sid="aisha-mon"></td><td contenteditable sid="aisha-tue"></td><td contenteditable sid="aisha-wed"></td><td contenteditable sid="aisha-thu"></td><td contenteditable sid="aisha-fri"></td></tr><tr sid="bram"><th>Bram</th><td contenteditable sid="bram-mon"></td><td contenteditable sid="bram-tue"></td><td contenteditable sid="bram-wed"></td><td contenteditable sid="bram-thu"></td><td contenteditable sid="bram-fri"></td></tr><tr sid="chen"><th>Chen</th><td contenteditable sid="chen-mon"></td><td contenteditable sid="chen-tue"></td><td contenteditable sid="chen-wed"></td><td contenteditable sid="chen-thu"></td><td contenteditable sid="chen-fri"></td></tr></tbody></table>
+
+--- both: user-types-bram-wednesday + user-moves-dolores-first
+<table class="timesheet"><thead><tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr></thead><tbody><tr sid="dolores"><th>Dolores</th><td contenteditable sid="dolores-mon"></td><td contenteditable sid="dolores-tue"></td><td contenteditable sid="dolores-wed"></td><td contenteditable sid="dolores-thu"></td><td contenteditable sid="dolores-fri"></td></tr><tr sid="aisha"><th>Aisha</th><td contenteditable sid="aisha-mon"></td><td contenteditable sid="aisha-tue"></td><td contenteditable sid="aisha-wed"></td><td contenteditable sid="aisha-thu"></td><td contenteditable sid="aisha-fri"></td></tr><tr sid="bram"><th>Bram</th><td contenteditable sid="bram-mon"></td><td contenteditable sid="bram-tue"></td><td contenteditable sid="bram-wed">7.5</td><td contenteditable sid="bram-thu"></td><td contenteditable sid="bram-fri"></td></tr><tr sid="chen"><th>Chen</th><td contenteditable sid="chen-mon"></td><td contenteditable sid="chen-tue"></td><td contenteditable sid="chen-wed"></td><td contenteditable sid="chen-thu"></td><td contenteditable sid="chen-fri"></td></tr></tbody></table>
+
+=== base: allotment-email-spacer-rows
+context: An allotment society email newsletter built from table rows, with five identical spacer rows between the blocks.
+tags: tables, identical-siblings, email-html, pretty-printed
+
+--- before
+<table class="email" role="presentation" width="600" cellpadding="0" cellspacing="0">
+    <tbody>
+      <tr sid="sp1"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="masthead"><td class="masthead"><img src="https://cdn.elmroad.org.uk/logo.png" width="140" alt="Elm Road Allotments"></td></tr>
+      <tr sid="sp2"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="water"><td class="block"><h2>Water troughs are back on</h2><p>The mains supply to plots 1 to 40 was restored on Saturday.</p></td></tr>
+      <tr sid="sp3"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="seeds"><td class="block"><h2>Seed swap, 12 April</h2><p>Bring seeds in labelled envelopes. Tea from 10.</p></td></tr>
+      <tr sid="sp4"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="footer"><td class="footer"><p>You get this because you rent a plot. <a href="https://elmroad.org.uk/unsubscribe">Unsubscribe</a></p></td></tr>
+      <tr sid="sp5"><td class="spacer" height="24">&nbsp;</td></tr>
+    </tbody>
+</table>
+
+--- edit: user-deletes-middle-spacer
+kind: delete-element
+actor: user
+note: In the email builder the user deletes the spacer between the two news blocks.
+---
+<table class="email" role="presentation" width="600" cellpadding="0" cellspacing="0">
+    <tbody>
+      <tr sid="sp1"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="masthead"><td class="masthead"><img src="https://cdn.elmroad.org.uk/logo.png" width="140" alt="Elm Road Allotments"></td></tr>
+      <tr sid="sp2"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="water"><td class="block"><h2>Water troughs are back on</h2><p>The mains supply to plots 1 to 40 was restored on Saturday.</p></td></tr>
+      <tr sid="seeds"><td class="block"><h2>Seed swap, 12 April</h2><p>Bring seeds in labelled envelopes. Tea from 10.</p></td></tr>
+      <tr sid="sp4"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="footer"><td class="footer"><p>You get this because you rent a plot. <a href="https://elmroad.org.uk/unsubscribe">Unsubscribe</a></p></td></tr>
+      <tr sid="sp5"><td class="spacer" height="24">&nbsp;</td></tr>
+    </tbody>
+</table>
+
+--- edit: user-drags-seed-swap-up
+kind: reorder
+actor: user
+note: The user drags the seed swap block above the water block; the spacers stay where they were, so two spacers end up next to each other.
+---
+<table class="email" role="presentation" width="600" cellpadding="0" cellspacing="0">
+    <tbody>
+      <tr sid="sp1"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="masthead"><td class="masthead"><img src="https://cdn.elmroad.org.uk/logo.png" width="140" alt="Elm Road Allotments"></td></tr>
+      <tr sid="sp2"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="seeds"><td class="block"><h2>Seed swap, 12 April</h2><p>Bring seeds in labelled envelopes. Tea from 10.</p></td></tr>
+      <tr sid="water"><td class="block"><h2>Water troughs are back on</h2><p>The mains supply to plots 1 to 40 was restored on Saturday.</p></td></tr>
+      <tr sid="sp3"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="sp4"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="footer"><td class="footer"><p>You get this because you rent a plot. <a href="https://elmroad.org.uk/unsubscribe">Unsubscribe</a></p></td></tr>
+      <tr sid="sp5"><td class="spacer" height="24">&nbsp;</td></tr>
+    </tbody>
+</table>
+
+--- edit: agent-swaps-spacers-for-padding
+kind: delete-element, style-change, reformat
+actor: agent
+note: An agent deletes all five identical spacer rows, puts padding on each content cell instead and re-indents.
+---
+<table class="email" role="presentation" width="600" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr sid="masthead"><td class="masthead" style="padding: 24px 0;"><img src="https://cdn.elmroad.org.uk/logo.png" width="140" alt="Elm Road Allotments"></td></tr>
+    <tr sid="water"><td class="block" style="padding: 24px 0;"><h2>Water troughs are back on</h2><p>The mains supply to plots 1 to 40 was restored on Saturday.</p></td></tr>
+    <tr sid="seeds"><td class="block" style="padding: 24px 0;"><h2>Seed swap, 12 April</h2><p>Bring seeds in labelled envelopes. Tea from 10.</p></td></tr>
+    <tr sid="footer"><td class="footer" style="padding: 24px 0;"><p>You get this because you rent a plot. <a href="https://elmroad.org.uk/unsubscribe">Unsubscribe</a></p></td></tr>
+  </tbody>
+</table>
+
+--- edit: editor-duplicates-news-block
+kind: duplicate, text-edit
+actor: editor
+note: Someone copies the seed swap row with the spacer under it, pastes the pair below, and rewrites the copy as a new item.
+---
+<table class="email" role="presentation" width="600" cellpadding="0" cellspacing="0">
+    <tbody>
+      <tr sid="sp1"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="masthead"><td class="masthead"><img src="https://cdn.elmroad.org.uk/logo.png" width="140" alt="Elm Road Allotments"></td></tr>
+      <tr sid="sp2"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="water"><td class="block"><h2>Water troughs are back on</h2><p>The mains supply to plots 1 to 40 was restored on Saturday.</p></td></tr>
+      <tr sid="sp3"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="seeds"><td class="block"><h2>Seed swap, 12 April</h2><p>Bring seeds in labelled envelopes. Tea from 10.</p></td></tr>
+      <tr sid="sp4"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="shed"><td class="block"><h2>Shed key deposit is now £10</h2><p>Bring seeds in labelled envelopes. Tea from 10.</p></td></tr>
+      <tr sid="sp6"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="footer"><td class="footer"><p>You get this because you rent a plot. <a href="https://elmroad.org.uk/unsubscribe">Unsubscribe</a></p></td></tr>
+      <tr sid="sp5"><td class="spacer" height="24">&nbsp;</td></tr>
+    </tbody>
+</table>
+
+--- edit: app-adds-unsubscribe-token
+kind: attr-change
+actor: app
+note: The mailing tool adds the member token to the unsubscribe link.
+---
+<table class="email" role="presentation" width="600" cellpadding="0" cellspacing="0">
+    <tbody>
+      <tr sid="sp1"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="masthead"><td class="masthead"><img src="https://cdn.elmroad.org.uk/logo.png" width="140" alt="Elm Road Allotments"></td></tr>
+      <tr sid="sp2"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="water"><td class="block"><h2>Water troughs are back on</h2><p>The mains supply to plots 1 to 40 was restored on Saturday.</p></td></tr>
+      <tr sid="sp3"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="seeds"><td class="block"><h2>Seed swap, 12 April</h2><p>Bring seeds in labelled envelopes. Tea from 10.</p></td></tr>
+      <tr sid="sp4"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="footer"><td class="footer"><p>You get this because you rent a plot. <a href="https://elmroad.org.uk/unsubscribe?m=8812&amp;list=plots">Unsubscribe</a></p></td></tr>
+      <tr sid="sp5"><td class="spacer" height="24">&nbsp;</td></tr>
+    </tbody>
+</table>
+
+--- edit: user-fixes-plot-range
+kind: text-edit
+actor: user
+note: The user corrects the plot range in the water news from 40 to 46.
+---
+<table class="email" role="presentation" width="600" cellpadding="0" cellspacing="0">
+    <tbody>
+      <tr sid="sp1"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="masthead"><td class="masthead"><img src="https://cdn.elmroad.org.uk/logo.png" width="140" alt="Elm Road Allotments"></td></tr>
+      <tr sid="sp2"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="water"><td class="block"><h2>Water troughs are back on</h2><p>The mains supply to plots 1 to 46 was restored on Saturday.</p></td></tr>
+      <tr sid="sp3"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="seeds"><td class="block"><h2>Seed swap, 12 April</h2><p>Bring seeds in labelled envelopes. Tea from 10.</p></td></tr>
+      <tr sid="sp4"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="footer"><td class="footer"><p>You get this because you rent a plot. <a href="https://elmroad.org.uk/unsubscribe">Unsubscribe</a></p></td></tr>
+      <tr sid="sp5"><td class="spacer" height="24">&nbsp;</td></tr>
+    </tbody>
+</table>
+
+--- both: user-drags-seed-swap-up + app-adds-unsubscribe-token
+<table class="email" role="presentation" width="600" cellpadding="0" cellspacing="0">
+    <tbody>
+      <tr sid="sp1"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="masthead"><td class="masthead"><img src="https://cdn.elmroad.org.uk/logo.png" width="140" alt="Elm Road Allotments"></td></tr>
+      <tr sid="sp2"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="seeds"><td class="block"><h2>Seed swap, 12 April</h2><p>Bring seeds in labelled envelopes. Tea from 10.</p></td></tr>
+      <tr sid="water"><td class="block"><h2>Water troughs are back on</h2><p>The mains supply to plots 1 to 40 was restored on Saturday.</p></td></tr>
+      <tr sid="sp3"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="sp4"><td class="spacer" height="24">&nbsp;</td></tr>
+      <tr sid="footer"><td class="footer"><p>You get this because you rent a plot. <a href="https://elmroad.org.uk/unsubscribe?m=8812&amp;list=plots">Unsubscribe</a></p></td></tr>
+      <tr sid="sp5"><td class="spacer" height="24">&nbsp;</td></tr>
+    </tbody>
+</table>
+
+=== base: habit-tracker-28-checkboxes
+context: A habit tracker with two rows of fourteen bare checkboxes, a few of them already ticked.
+tags: minimal, identical-siblings, form-state, compact
+
+--- before
+<section class="habits"><h3>Fortnight from 3 March</h3><div class="habit" sid="walk"><span class="habit__name">Walk 30 min</span><input type="checkbox" checked sid="w1"><input type="checkbox" checked sid="w2"><input type="checkbox" sid="w3"><input type="checkbox" checked sid="w4"><input type="checkbox" sid="w5"><input type="checkbox" sid="w6"><input type="checkbox" sid="w7"><input type="checkbox" sid="w8"><input type="checkbox" sid="w9"><input type="checkbox" sid="w10"><input type="checkbox" sid="w11"><input type="checkbox" sid="w12"><input type="checkbox" sid="w13"><input type="checkbox" sid="w14"></div><div class="habit" sid="read"><span class="habit__name">Read 20 pages</span><input type="checkbox" checked sid="r1"><input type="checkbox" sid="r2"><input type="checkbox" checked sid="r3"><input type="checkbox" sid="r4"><input type="checkbox" sid="r5"><input type="checkbox" sid="r6"><input type="checkbox" sid="r7"><input type="checkbox" sid="r8"><input type="checkbox" sid="r9"><input type="checkbox" sid="r10"><input type="checkbox" sid="r11"><input type="checkbox" sid="r12"><input type="checkbox" sid="r13"><input type="checkbox" sid="r14"></div></section>
+
+--- edit: user-ticks-walk-day-9
+kind: form-state
+actor: user
+note: The user ticks day 9 of the walking habit and the app writes the checked attribute.
+---
+<section class="habits"><h3>Fortnight from 3 March</h3><div class="habit" sid="walk"><span class="habit__name">Walk 30 min</span><input type="checkbox" checked sid="w1"><input type="checkbox" checked sid="w2"><input type="checkbox" sid="w3"><input type="checkbox" checked sid="w4"><input type="checkbox" sid="w5"><input type="checkbox" sid="w6"><input type="checkbox" sid="w7"><input type="checkbox" sid="w8"><input type="checkbox" checked sid="w9"><input type="checkbox" sid="w10"><input type="checkbox" sid="w11"><input type="checkbox" sid="w12"><input type="checkbox" sid="w13"><input type="checkbox" sid="w14"></div><div class="habit" sid="read"><span class="habit__name">Read 20 pages</span><input type="checkbox" checked sid="r1"><input type="checkbox" sid="r2"><input type="checkbox" checked sid="r3"><input type="checkbox" sid="r4"><input type="checkbox" sid="r5"><input type="checkbox" sid="r6"><input type="checkbox" sid="r7"><input type="checkbox" sid="r8"><input type="checkbox" sid="r9"><input type="checkbox" sid="r10"><input type="checkbox" sid="r11"><input type="checkbox" sid="r12"><input type="checkbox" sid="r13"><input type="checkbox" sid="r14"></div></section>
+
+--- edit: user-ticks-read-day-9
+kind: form-state
+actor: user
+note: The user ticks day 9 of the reading habit, the same position in the other row.
+---
+<section class="habits"><h3>Fortnight from 3 March</h3><div class="habit" sid="walk"><span class="habit__name">Walk 30 min</span><input type="checkbox" checked sid="w1"><input type="checkbox" checked sid="w2"><input type="checkbox" sid="w3"><input type="checkbox" checked sid="w4"><input type="checkbox" sid="w5"><input type="checkbox" sid="w6"><input type="checkbox" sid="w7"><input type="checkbox" sid="w8"><input type="checkbox" sid="w9"><input type="checkbox" sid="w10"><input type="checkbox" sid="w11"><input type="checkbox" sid="w12"><input type="checkbox" sid="w13"><input type="checkbox" sid="w14"></div><div class="habit" sid="read"><span class="habit__name">Read 20 pages</span><input type="checkbox" checked sid="r1"><input type="checkbox" sid="r2"><input type="checkbox" checked sid="r3"><input type="checkbox" sid="r4"><input type="checkbox" sid="r5"><input type="checkbox" sid="r6"><input type="checkbox" sid="r7"><input type="checkbox" sid="r8"><input type="checkbox" checked sid="r9"><input type="checkbox" sid="r10"><input type="checkbox" sid="r11"><input type="checkbox" sid="r12"><input type="checkbox" sid="r13"><input type="checkbox" sid="r14"></div></section>
+
+--- edit: user-deletes-reading-habit
+kind: delete-element
+actor: user
+note: The user deletes the reading habit row.
+---
+<section class="habits"><h3>Fortnight from 3 March</h3><div class="habit" sid="walk"><span class="habit__name">Walk 30 min</span><input type="checkbox" checked sid="w1"><input type="checkbox" checked sid="w2"><input type="checkbox" sid="w3"><input type="checkbox" checked sid="w4"><input type="checkbox" sid="w5"><input type="checkbox" sid="w6"><input type="checkbox" sid="w7"><input type="checkbox" sid="w8"><input type="checkbox" sid="w9"><input type="checkbox" sid="w10"><input type="checkbox" sid="w11"><input type="checkbox" sid="w12"><input type="checkbox" sid="w13"><input type="checkbox" sid="w14"></div></section>
+
+--- edit: editor-copies-habit-row
+kind: duplicate, text-edit, form-state
+actor: editor
+note: Someone copies the reading row, renames it No phone after 22:00 and clears its ticks.
+---
+<section class="habits"><h3>Fortnight from 3 March</h3><div class="habit" sid="walk"><span class="habit__name">Walk 30 min</span><input type="checkbox" checked sid="w1"><input type="checkbox" checked sid="w2"><input type="checkbox" sid="w3"><input type="checkbox" checked sid="w4"><input type="checkbox" sid="w5"><input type="checkbox" sid="w6"><input type="checkbox" sid="w7"><input type="checkbox" sid="w8"><input type="checkbox" sid="w9"><input type="checkbox" sid="w10"><input type="checkbox" sid="w11"><input type="checkbox" sid="w12"><input type="checkbox" sid="w13"><input type="checkbox" sid="w14"></div><div class="habit" sid="read"><span class="habit__name">Read 20 pages</span><input type="checkbox" checked sid="r1"><input type="checkbox" sid="r2"><input type="checkbox" checked sid="r3"><input type="checkbox" sid="r4"><input type="checkbox" sid="r5"><input type="checkbox" sid="r6"><input type="checkbox" sid="r7"><input type="checkbox" sid="r8"><input type="checkbox" sid="r9"><input type="checkbox" sid="r10"><input type="checkbox" sid="r11"><input type="checkbox" sid="r12"><input type="checkbox" sid="r13"><input type="checkbox" sid="r14"></div><div class="habit" sid="phone"><span class="habit__name">No phone after 22:00</span><input type="checkbox" sid="p1"><input type="checkbox" sid="p2"><input type="checkbox" sid="p3"><input type="checkbox" sid="p4"><input type="checkbox" sid="p5"><input type="checkbox" sid="p6"><input type="checkbox" sid="p7"><input type="checkbox" sid="p8"><input type="checkbox" sid="p9"><input type="checkbox" sid="p10"><input type="checkbox" sid="p11"><input type="checkbox" sid="p12"><input type="checkbox" sid="p13"><input type="checkbox" sid="p14"></div></section>
+
+--- edit: agent-rewrites-as-table
+kind: restructure, retag, wrap
+actor: agent
+note: An agent rewrites the tracker as a table with one row per habit and one cell per day.
+---
+<table class="habits">
+  <caption>Fortnight from 3 March</caption>
+  <tbody>
+    <tr class="habit" sid="walk">
+      <th scope="row">Walk 30 min</th>
+      <td><input type="checkbox" checked sid="w1"></td><td><input type="checkbox" checked sid="w2"></td><td><input type="checkbox" sid="w3"></td><td><input type="checkbox" checked sid="w4"></td><td><input type="checkbox" sid="w5"></td><td><input type="checkbox" sid="w6"></td><td><input type="checkbox" sid="w7"></td><td><input type="checkbox" sid="w8"></td><td><input type="checkbox" sid="w9"></td><td><input type="checkbox" sid="w10"></td><td><input type="checkbox" sid="w11"></td><td><input type="checkbox" sid="w12"></td><td><input type="checkbox" sid="w13"></td><td><input type="checkbox" sid="w14"></td>
+    </tr>
+    <tr class="habit" sid="read">
+      <th scope="row">Read 20 pages</th>
+      <td><input type="checkbox" checked sid="r1"></td><td><input type="checkbox" sid="r2"></td><td><input type="checkbox" checked sid="r3"></td><td><input type="checkbox" sid="r4"></td><td><input type="checkbox" sid="r5"></td><td><input type="checkbox" sid="r6"></td><td><input type="checkbox" sid="r7"></td><td><input type="checkbox" sid="r8"></td><td><input type="checkbox" sid="r9"></td><td><input type="checkbox" sid="r10"></td><td><input type="checkbox" sid="r11"></td><td><input type="checkbox" sid="r12"></td><td><input type="checkbox" sid="r13"></td><td><input type="checkbox" sid="r14"></td>
+    </tr>
+  </tbody>
+</table>
+
+--- edit: user-unticks-walk-day-2
+kind: form-state
+actor: user
+note: The user unticks day 2 of the walking habit.
+---
+<section class="habits"><h3>Fortnight from 3 March</h3><div class="habit" sid="walk"><span class="habit__name">Walk 30 min</span><input type="checkbox" checked sid="w1"><input type="checkbox" sid="w2"><input type="checkbox" sid="w3"><input type="checkbox" checked sid="w4"><input type="checkbox" sid="w5"><input type="checkbox" sid="w6"><input type="checkbox" sid="w7"><input type="checkbox" sid="w8"><input type="checkbox" sid="w9"><input type="checkbox" sid="w10"><input type="checkbox" sid="w11"><input type="checkbox" sid="w12"><input type="checkbox" sid="w13"><input type="checkbox" sid="w14"></div><div class="habit" sid="read"><span class="habit__name">Read 20 pages</span><input type="checkbox" checked sid="r1"><input type="checkbox" sid="r2"><input type="checkbox" checked sid="r3"><input type="checkbox" sid="r4"><input type="checkbox" sid="r5"><input type="checkbox" sid="r6"><input type="checkbox" sid="r7"><input type="checkbox" sid="r8"><input type="checkbox" sid="r9"><input type="checkbox" sid="r10"><input type="checkbox" sid="r11"><input type="checkbox" sid="r12"><input type="checkbox" sid="r13"><input type="checkbox" sid="r14"></div></section>
+
+--- both: user-ticks-walk-day-9 + user-ticks-read-day-9
+<section class="habits"><h3>Fortnight from 3 March</h3><div class="habit" sid="walk"><span class="habit__name">Walk 30 min</span><input type="checkbox" checked sid="w1"><input type="checkbox" checked sid="w2"><input type="checkbox" sid="w3"><input type="checkbox" checked sid="w4"><input type="checkbox" sid="w5"><input type="checkbox" sid="w6"><input type="checkbox" sid="w7"><input type="checkbox" sid="w8"><input type="checkbox" checked sid="w9"><input type="checkbox" sid="w10"><input type="checkbox" sid="w11"><input type="checkbox" sid="w12"><input type="checkbox" sid="w13"><input type="checkbox" sid="w14"></div><div class="habit" sid="read"><span class="habit__name">Read 20 pages</span><input type="checkbox" checked sid="r1"><input type="checkbox" sid="r2"><input type="checkbox" checked sid="r3"><input type="checkbox" sid="r4"><input type="checkbox" sid="r5"><input type="checkbox" sid="r6"><input type="checkbox" sid="r7"><input type="checkbox" sid="r8"><input type="checkbox" checked sid="r9"><input type="checkbox" sid="r10"><input type="checkbox" sid="r11"><input type="checkbox" sid="r12"><input type="checkbox" sid="r13"><input type="checkbox" sid="r14"></div></section>

@@ -1,0 +1,947 @@
+=== base: repo-activity-feed
+context: Recent-activity feed on a code hosting dashboard: events with avatar, text and a relative time, two of them identical comments a minute apart, and an unread counter.
+tags: feed, relative-times, identical-siblings, derived-counts, pretty-printed
+
+--- before
+<section class="activity">
+  <h3>Recent activity <span class="activity__unread">3 new</span></h3>
+  <ul class="activity__list">
+    <li class="event is-unread" sid="a-merge">
+      <img class="avatar" src="/u/ines.png" alt="">
+      <p class="event__text"><b>ines</b> merged <a href="/pulls/482">#482 Fix rounding in tax totals</a></p>
+      <time class="event__time" datetime="2026-12-11T15:58Z">2 min ago</time>
+    </li>
+    <li class="event is-unread" sid="a-comment-1">
+      <img class="avatar" src="/u/ines.png" alt="">
+      <p class="event__text"><b>ines</b> commented on <a href="/pulls/479">#479 Cache exchange rates</a></p>
+      <time class="event__time" datetime="2026-12-11T15:55Z">5 min ago</time>
+    </li>
+    <li class="event is-unread" sid="a-comment-2">
+      <img class="avatar" src="/u/ines.png" alt="">
+      <p class="event__text"><b>ines</b> commented on <a href="/pulls/479">#479 Cache exchange rates</a></p>
+      <time class="event__time" datetime="2026-12-11T15:54Z">6 min ago</time>
+    </li>
+    <li class="event" sid="a-push">
+      <img class="avatar" src="/u/devraj.png" alt="">
+      <p class="event__text"><b>devraj</b> pushed 3 commits to <code>main</code></p>
+      <time class="event__time" datetime="2026-12-11T15:01Z">59 min ago</time>
+    </li>
+    <li class="event" sid="a-open">
+      <img class="avatar" src="/u/sol.png" alt="">
+      <p class="event__text"><b>sol</b> opened <a href="/pulls/481">#481 Add Swedish locale</a></p>
+      <time class="event__time" datetime="2026-12-11T13:00Z">3 hours ago</time>
+    </li>
+  </ul>
+</section>
+
+--- edit: new-approval-on-top
+kind: insert-element, text-edit
+actor: app
+note: A new "devraj approved #482" event arrives and is added at the top as unread; the counter says 4 new.
+---
+<section class="activity">
+  <h3>Recent activity <span class="activity__unread">4 new</span></h3>
+  <ul class="activity__list">
+    <li class="event is-unread" sid="a-approve">
+      <img class="avatar" src="/u/devraj.png" alt="">
+      <p class="event__text"><b>devraj</b> approved <a href="/pulls/482">#482 Fix rounding in tax totals</a></p>
+      <time class="event__time" datetime="2026-12-11T16:00Z">just now</time>
+    </li>
+    <li class="event is-unread" sid="a-merge">
+      <img class="avatar" src="/u/ines.png" alt="">
+      <p class="event__text"><b>ines</b> merged <a href="/pulls/482">#482 Fix rounding in tax totals</a></p>
+      <time class="event__time" datetime="2026-12-11T15:58Z">2 min ago</time>
+    </li>
+    <li class="event is-unread" sid="a-comment-1">
+      <img class="avatar" src="/u/ines.png" alt="">
+      <p class="event__text"><b>ines</b> commented on <a href="/pulls/479">#479 Cache exchange rates</a></p>
+      <time class="event__time" datetime="2026-12-11T15:55Z">5 min ago</time>
+    </li>
+    <li class="event is-unread" sid="a-comment-2">
+      <img class="avatar" src="/u/ines.png" alt="">
+      <p class="event__text"><b>ines</b> commented on <a href="/pulls/479">#479 Cache exchange rates</a></p>
+      <time class="event__time" datetime="2026-12-11T15:54Z">6 min ago</time>
+    </li>
+    <li class="event" sid="a-push">
+      <img class="avatar" src="/u/devraj.png" alt="">
+      <p class="event__text"><b>devraj</b> pushed 3 commits to <code>main</code></p>
+      <time class="event__time" datetime="2026-12-11T15:01Z">59 min ago</time>
+    </li>
+    <li class="event" sid="a-open">
+      <img class="avatar" src="/u/sol.png" alt="">
+      <p class="event__text"><b>sol</b> opened <a href="/pulls/481">#481 Add Swedish locale</a></p>
+      <time class="event__time" datetime="2026-12-11T13:00Z">3 hours ago</time>
+    </li>
+  </ul>
+</section>
+
+--- edit: two-new-events-other-tab
+kind: insert-element, text-edit
+actor: app
+note: The other open tab received the same approval event plus sol's comment from a minute earlier, both added at the top; its counter says 5 new.
+---
+<section class="activity">
+  <h3>Recent activity <span class="activity__unread">5 new</span></h3>
+  <ul class="activity__list">
+    <li class="event is-unread" sid="a-approve">
+      <img class="avatar" src="/u/devraj.png" alt="">
+      <p class="event__text"><b>devraj</b> approved <a href="/pulls/482">#482 Fix rounding in tax totals</a></p>
+      <time class="event__time" datetime="2026-12-11T16:00Z">just now</time>
+    </li>
+    <li class="event is-unread" sid="a-sol-comment">
+      <img class="avatar" src="/u/sol.png" alt="">
+      <p class="event__text"><b>sol</b> commented on <a href="/pulls/481">#481 Add Swedish locale</a></p>
+      <time class="event__time" datetime="2026-12-11T15:59Z">1 min ago</time>
+    </li>
+    <li class="event is-unread" sid="a-merge">
+      <img class="avatar" src="/u/ines.png" alt="">
+      <p class="event__text"><b>ines</b> merged <a href="/pulls/482">#482 Fix rounding in tax totals</a></p>
+      <time class="event__time" datetime="2026-12-11T15:58Z">2 min ago</time>
+    </li>
+    <li class="event is-unread" sid="a-comment-1">
+      <img class="avatar" src="/u/ines.png" alt="">
+      <p class="event__text"><b>ines</b> commented on <a href="/pulls/479">#479 Cache exchange rates</a></p>
+      <time class="event__time" datetime="2026-12-11T15:55Z">5 min ago</time>
+    </li>
+    <li class="event is-unread" sid="a-comment-2">
+      <img class="avatar" src="/u/ines.png" alt="">
+      <p class="event__text"><b>ines</b> commented on <a href="/pulls/479">#479 Cache exchange rates</a></p>
+      <time class="event__time" datetime="2026-12-11T15:54Z">6 min ago</time>
+    </li>
+    <li class="event" sid="a-push">
+      <img class="avatar" src="/u/devraj.png" alt="">
+      <p class="event__text"><b>devraj</b> pushed 3 commits to <code>main</code></p>
+      <time class="event__time" datetime="2026-12-11T15:01Z">59 min ago</time>
+    </li>
+    <li class="event" sid="a-open">
+      <img class="avatar" src="/u/sol.png" alt="">
+      <p class="event__text"><b>sol</b> opened <a href="/pulls/481">#481 Add Swedish locale</a></p>
+      <time class="event__time" datetime="2026-12-11T13:00Z">3 hours ago</time>
+    </li>
+  </ul>
+</section>
+
+--- edit: relative-times-tick
+kind: text-edit
+actor: app
+note: A minute passes and every relative time is rewritten; "59 min ago" rolls over to "1 hour ago".
+---
+<section class="activity">
+  <h3>Recent activity <span class="activity__unread">3 new</span></h3>
+  <ul class="activity__list">
+    <li class="event is-unread" sid="a-merge">
+      <img class="avatar" src="/u/ines.png" alt="">
+      <p class="event__text"><b>ines</b> merged <a href="/pulls/482">#482 Fix rounding in tax totals</a></p>
+      <time class="event__time" datetime="2026-12-11T15:58Z">3 min ago</time>
+    </li>
+    <li class="event is-unread" sid="a-comment-1">
+      <img class="avatar" src="/u/ines.png" alt="">
+      <p class="event__text"><b>ines</b> commented on <a href="/pulls/479">#479 Cache exchange rates</a></p>
+      <time class="event__time" datetime="2026-12-11T15:55Z">6 min ago</time>
+    </li>
+    <li class="event is-unread" sid="a-comment-2">
+      <img class="avatar" src="/u/ines.png" alt="">
+      <p class="event__text"><b>ines</b> commented on <a href="/pulls/479">#479 Cache exchange rates</a></p>
+      <time class="event__time" datetime="2026-12-11T15:54Z">7 min ago</time>
+    </li>
+    <li class="event" sid="a-push">
+      <img class="avatar" src="/u/devraj.png" alt="">
+      <p class="event__text"><b>devraj</b> pushed 3 commits to <code>main</code></p>
+      <time class="event__time" datetime="2026-12-11T15:01Z">1 hour ago</time>
+    </li>
+    <li class="event" sid="a-open">
+      <img class="avatar" src="/u/sol.png" alt="">
+      <p class="event__text"><b>sol</b> opened <a href="/pulls/481">#481 Add Swedish locale</a></p>
+      <time class="event__time" datetime="2026-12-11T13:00Z">3 hours ago</time>
+    </li>
+  </ul>
+</section>
+
+--- edit: mark-all-read
+kind: class-toggle, delete-element
+actor: user
+note: Clicks "Mark all as read"; every is-unread class goes and the counter span is removed.
+---
+<section class="activity">
+  <h3>Recent activity</h3>
+  <ul class="activity__list">
+    <li class="event" sid="a-merge">
+      <img class="avatar" src="/u/ines.png" alt="">
+      <p class="event__text"><b>ines</b> merged <a href="/pulls/482">#482 Fix rounding in tax totals</a></p>
+      <time class="event__time" datetime="2026-12-11T15:58Z">2 min ago</time>
+    </li>
+    <li class="event" sid="a-comment-1">
+      <img class="avatar" src="/u/ines.png" alt="">
+      <p class="event__text"><b>ines</b> commented on <a href="/pulls/479">#479 Cache exchange rates</a></p>
+      <time class="event__time" datetime="2026-12-11T15:55Z">5 min ago</time>
+    </li>
+    <li class="event" sid="a-comment-2">
+      <img class="avatar" src="/u/ines.png" alt="">
+      <p class="event__text"><b>ines</b> commented on <a href="/pulls/479">#479 Cache exchange rates</a></p>
+      <time class="event__time" datetime="2026-12-11T15:54Z">6 min ago</time>
+    </li>
+    <li class="event" sid="a-push">
+      <img class="avatar" src="/u/devraj.png" alt="">
+      <p class="event__text"><b>devraj</b> pushed 3 commits to <code>main</code></p>
+      <time class="event__time" datetime="2026-12-11T15:01Z">59 min ago</time>
+    </li>
+    <li class="event" sid="a-open">
+      <img class="avatar" src="/u/sol.png" alt="">
+      <p class="event__text"><b>sol</b> opened <a href="/pulls/481">#481 Add Swedish locale</a></p>
+      <time class="event__time" datetime="2026-12-11T13:00Z">3 hours ago</time>
+    </li>
+  </ul>
+</section>
+
+--- edit: hide-older-duplicate-comment
+kind: delete-element, text-edit
+actor: user
+note: Hides the older of the two identical comment events (6 min ago); since it was unread, the counter drops to 2 new.
+---
+<section class="activity">
+  <h3>Recent activity <span class="activity__unread">2 new</span></h3>
+  <ul class="activity__list">
+    <li class="event is-unread" sid="a-merge">
+      <img class="avatar" src="/u/ines.png" alt="">
+      <p class="event__text"><b>ines</b> merged <a href="/pulls/482">#482 Fix rounding in tax totals</a></p>
+      <time class="event__time" datetime="2026-12-11T15:58Z">2 min ago</time>
+    </li>
+    <li class="event is-unread" sid="a-comment-1">
+      <img class="avatar" src="/u/ines.png" alt="">
+      <p class="event__text"><b>ines</b> commented on <a href="/pulls/479">#479 Cache exchange rates</a></p>
+      <time class="event__time" datetime="2026-12-11T15:55Z">5 min ago</time>
+    </li>
+    <li class="event" sid="a-push">
+      <img class="avatar" src="/u/devraj.png" alt="">
+      <p class="event__text"><b>devraj</b> pushed 3 commits to <code>main</code></p>
+      <time class="event__time" datetime="2026-12-11T15:01Z">59 min ago</time>
+    </li>
+    <li class="event" sid="a-open">
+      <img class="avatar" src="/u/sol.png" alt="">
+      <p class="event__text"><b>sol</b> opened <a href="/pulls/481">#481 Add Swedish locale</a></p>
+      <time class="event__time" datetime="2026-12-11T13:00Z">3 hours ago</time>
+    </li>
+  </ul>
+</section>
+
+--- edit: agent-groups-by-hour
+kind: wrap, restructure
+actor: agent
+note: An agent groups the events under "Last hour" and "Earlier today" headings, wrapping each group in its own list and re-indenting.
+---
+<section class="activity">
+  <h3>Recent activity <span class="activity__unread">3 new</span></h3>
+  <ul class="activity__list">
+    <li class="activity__day" sid="grp-hour">
+      <h4>Last hour</h4>
+      <ul class="activity__group">
+        <li class="event is-unread" sid="a-merge">
+          <img class="avatar" src="/u/ines.png" alt="">
+          <p class="event__text"><b>ines</b> merged <a href="/pulls/482">#482 Fix rounding in tax totals</a></p>
+          <time class="event__time" datetime="2026-12-11T15:58Z">2 min ago</time>
+        </li>
+        <li class="event is-unread" sid="a-comment-1">
+          <img class="avatar" src="/u/ines.png" alt="">
+          <p class="event__text"><b>ines</b> commented on <a href="/pulls/479">#479 Cache exchange rates</a></p>
+          <time class="event__time" datetime="2026-12-11T15:55Z">5 min ago</time>
+        </li>
+        <li class="event is-unread" sid="a-comment-2">
+          <img class="avatar" src="/u/ines.png" alt="">
+          <p class="event__text"><b>ines</b> commented on <a href="/pulls/479">#479 Cache exchange rates</a></p>
+          <time class="event__time" datetime="2026-12-11T15:54Z">6 min ago</time>
+        </li>
+        <li class="event" sid="a-push">
+          <img class="avatar" src="/u/devraj.png" alt="">
+          <p class="event__text"><b>devraj</b> pushed 3 commits to <code>main</code></p>
+          <time class="event__time" datetime="2026-12-11T15:01Z">59 min ago</time>
+        </li>
+      </ul>
+    </li>
+    <li class="activity__day" sid="grp-earlier">
+      <h4>Earlier today</h4>
+      <ul class="activity__group">
+        <li class="event" sid="a-open">
+          <img class="avatar" src="/u/sol.png" alt="">
+          <p class="event__text"><b>sol</b> opened <a href="/pulls/481">#481 Add Swedish locale</a></p>
+          <time class="event__time" datetime="2026-12-11T13:00Z">3 hours ago</time>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+--- both: new-approval-on-top + hide-older-duplicate-comment
+<section class="activity">
+  <h3>Recent activity <span class="activity__unread">3 new</span></h3>
+  <ul class="activity__list">
+    <li class="event is-unread" sid="a-approve">
+      <img class="avatar" src="/u/devraj.png" alt="">
+      <p class="event__text"><b>devraj</b> approved <a href="/pulls/482">#482 Fix rounding in tax totals</a></p>
+      <time class="event__time" datetime="2026-12-11T16:00Z">just now</time>
+    </li>
+    <li class="event is-unread" sid="a-merge">
+      <img class="avatar" src="/u/ines.png" alt="">
+      <p class="event__text"><b>ines</b> merged <a href="/pulls/482">#482 Fix rounding in tax totals</a></p>
+      <time class="event__time" datetime="2026-12-11T15:58Z">2 min ago</time>
+    </li>
+    <li class="event is-unread" sid="a-comment-1">
+      <img class="avatar" src="/u/ines.png" alt="">
+      <p class="event__text"><b>ines</b> commented on <a href="/pulls/479">#479 Cache exchange rates</a></p>
+      <time class="event__time" datetime="2026-12-11T15:55Z">5 min ago</time>
+    </li>
+    <li class="event" sid="a-push">
+      <img class="avatar" src="/u/devraj.png" alt="">
+      <p class="event__text"><b>devraj</b> pushed 3 commits to <code>main</code></p>
+      <time class="event__time" datetime="2026-12-11T15:01Z">59 min ago</time>
+    </li>
+    <li class="event" sid="a-open">
+      <img class="avatar" src="/u/sol.png" alt="">
+      <p class="event__text"><b>sol</b> opened <a href="/pulls/481">#481 Add Swedish locale</a></p>
+      <time class="event__time" datetime="2026-12-11T13:00Z">3 hours ago</time>
+    </li>
+  </ul>
+</section>
+
+=== base: allotment-social-feed
+context: Community feed of an allotment-garden group, polled by htmx: posts with author, age in hours, text and a like button, including one post accidentally published twice.
+tags: feed, compact, htmx, identical-siblings, relative-times, emoji, echoes
+
+--- before
+<div class="feed" hx-get="/feed/new" hx-trigger="every 30s" hx-swap="afterbegin">
+<div class="post" sid="p-1"><div class="post__head"><b>Juno Park</b><span class="post__time">2h</span></div><p class="post__text">First frost on the allotment this morning ❄️</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>12</span></button><button class="reply">Reply</button></div></div>
+<div class="post" sid="p-2"><div class="post__head"><b>Kemal Aydın</b><span class="post__time">3h</span></div><p class="post__text">Garlic is in. 40 cloves, two rows.</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>4</span></button><button class="reply">Reply</button></div></div>
+<div class="post" sid="p-3"><div class="post__head"><b>Juno Park</b><span class="post__time">3h</span></div><p class="post__text">First frost on the allotment this morning ❄️</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>0</span></button><button class="reply">Reply</button></div></div>
+<div class="post" sid="p-4"><div class="post__head"><b>Ruth Adeyemi</b><span class="post__time">5h</span></div><p class="post__text">Does anyone have spare rhubarb crowns?</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>2</span></button><button class="reply">Reply</button></div></div>
+</div>
+
+--- edit: poll-adds-two-posts
+kind: insert-element
+actor: app
+note: The poll inserts two new posts at the top: Ruth's thank-you and Kemal's frost photos.
+---
+<div class="feed" hx-get="/feed/new" hx-trigger="every 30s" hx-swap="afterbegin">
+<div class="post" sid="p-5"><div class="post__head"><b>Ruth Adeyemi</b><span class="post__time">now</span></div><p class="post__text">Got two crowns from Juno, thank you!</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>0</span></button><button class="reply">Reply</button></div></div>
+<div class="post" sid="p-6"><div class="post__head"><b>Kemal Aydın</b><span class="post__time">now</span></div><p class="post__text">Frost photos from plot 14 📷</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>1</span></button><button class="reply">Reply</button></div></div>
+<div class="post" sid="p-1"><div class="post__head"><b>Juno Park</b><span class="post__time">2h</span></div><p class="post__text">First frost on the allotment this morning ❄️</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>12</span></button><button class="reply">Reply</button></div></div>
+<div class="post" sid="p-2"><div class="post__head"><b>Kemal Aydın</b><span class="post__time">3h</span></div><p class="post__text">Garlic is in. 40 cloves, two rows.</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>4</span></button><button class="reply">Reply</button></div></div>
+<div class="post" sid="p-3"><div class="post__head"><b>Juno Park</b><span class="post__time">3h</span></div><p class="post__text">First frost on the allotment this morning ❄️</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>0</span></button><button class="reply">Reply</button></div></div>
+<div class="post" sid="p-4"><div class="post__head"><b>Ruth Adeyemi</b><span class="post__time">5h</span></div><p class="post__text">Does anyone have spare rhubarb crowns?</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>2</span></button><button class="reply">Reply</button></div></div>
+</div>
+
+--- edit: other-tab-gets-one-post
+kind: insert-element
+actor: app
+note: In another tab the poll ran earlier and inserted only Ruth's post, the same post the first tab also received.
+---
+<div class="feed" hx-get="/feed/new" hx-trigger="every 30s" hx-swap="afterbegin">
+<div class="post" sid="p-5"><div class="post__head"><b>Ruth Adeyemi</b><span class="post__time">now</span></div><p class="post__text">Got two crowns from Juno, thank you!</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>0</span></button><button class="reply">Reply</button></div></div>
+<div class="post" sid="p-1"><div class="post__head"><b>Juno Park</b><span class="post__time">2h</span></div><p class="post__text">First frost on the allotment this morning ❄️</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>12</span></button><button class="reply">Reply</button></div></div>
+<div class="post" sid="p-2"><div class="post__head"><b>Kemal Aydın</b><span class="post__time">3h</span></div><p class="post__text">Garlic is in. 40 cloves, two rows.</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>4</span></button><button class="reply">Reply</button></div></div>
+<div class="post" sid="p-3"><div class="post__head"><b>Juno Park</b><span class="post__time">3h</span></div><p class="post__text">First frost on the allotment this morning ❄️</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>0</span></button><button class="reply">Reply</button></div></div>
+<div class="post" sid="p-4"><div class="post__head"><b>Ruth Adeyemi</b><span class="post__time">5h</span></div><p class="post__text">Does anyone have spare rhubarb crowns?</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>2</span></button><button class="reply">Reply</button></div></div>
+</div>
+
+--- edit: like-first-frost-post
+kind: attr-change, text-edit
+actor: user
+note: Likes the first of Juno's two identical frost posts; the heart fills and the count goes to 13.
+---
+<div class="feed" hx-get="/feed/new" hx-trigger="every 30s" hx-swap="afterbegin">
+<div class="post" sid="p-1"><div class="post__head"><b>Juno Park</b><span class="post__time">2h</span></div><p class="post__text">First frost on the allotment this morning ❄️</p><div class="post__actions"><button class="like" aria-pressed="true">♥ <span>13</span></button><button class="reply">Reply</button></div></div>
+<div class="post" sid="p-2"><div class="post__head"><b>Kemal Aydın</b><span class="post__time">3h</span></div><p class="post__text">Garlic is in. 40 cloves, two rows.</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>4</span></button><button class="reply">Reply</button></div></div>
+<div class="post" sid="p-3"><div class="post__head"><b>Juno Park</b><span class="post__time">3h</span></div><p class="post__text">First frost on the allotment this morning ❄️</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>0</span></button><button class="reply">Reply</button></div></div>
+<div class="post" sid="p-4"><div class="post__head"><b>Ruth Adeyemi</b><span class="post__time">5h</span></div><p class="post__text">Does anyone have spare rhubarb crowns?</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>2</span></button><button class="reply">Reply</button></div></div>
+</div>
+
+--- edit: juno-deletes-double-post
+kind: delete-element
+actor: user
+note: Juno deletes the second copy of her frost post, the one with no likes.
+---
+<div class="feed" hx-get="/feed/new" hx-trigger="every 30s" hx-swap="afterbegin">
+<div class="post" sid="p-1"><div class="post__head"><b>Juno Park</b><span class="post__time">2h</span></div><p class="post__text">First frost on the allotment this morning ❄️</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>12</span></button><button class="reply">Reply</button></div></div>
+<div class="post" sid="p-2"><div class="post__head"><b>Kemal Aydın</b><span class="post__time">3h</span></div><p class="post__text">Garlic is in. 40 cloves, two rows.</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>4</span></button><button class="reply">Reply</button></div></div>
+<div class="post" sid="p-4"><div class="post__head"><b>Ruth Adeyemi</b><span class="post__time">5h</span></div><p class="post__text">Does anyone have spare rhubarb crowns?</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>2</span></button><button class="reply">Reply</button></div></div>
+</div>
+
+--- edit: ages-tick-an-hour
+kind: text-edit
+actor: app
+note: An hour later every post age goes up by one.
+---
+<div class="feed" hx-get="/feed/new" hx-trigger="every 30s" hx-swap="afterbegin">
+<div class="post" sid="p-1"><div class="post__head"><b>Juno Park</b><span class="post__time">3h</span></div><p class="post__text">First frost on the allotment this morning ❄️</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>12</span></button><button class="reply">Reply</button></div></div>
+<div class="post" sid="p-2"><div class="post__head"><b>Kemal Aydın</b><span class="post__time">4h</span></div><p class="post__text">Garlic is in. 40 cloves, two rows.</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>4</span></button><button class="reply">Reply</button></div></div>
+<div class="post" sid="p-3"><div class="post__head"><b>Juno Park</b><span class="post__time">4h</span></div><p class="post__text">First frost on the allotment this morning ❄️</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>0</span></button><button class="reply">Reply</button></div></div>
+<div class="post" sid="p-4"><div class="post__head"><b>Ruth Adeyemi</b><span class="post__time">6h</span></div><p class="post__text">Does anyone have spare rhubarb crowns?</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>2</span></button><button class="reply">Reply</button></div></div>
+</div>
+
+--- edit: agent-articles-and-time
+kind: retag, restructure
+actor: agent
+note: An agent changes every post div to an article and every age span to a time element with a duration datetime.
+---
+<div class="feed" hx-get="/feed/new" hx-trigger="every 30s" hx-swap="afterbegin">
+<article class="post" sid="p-1"><div class="post__head"><b>Juno Park</b><time class="post__time" datetime="PT2H">2h</time></div><p class="post__text">First frost on the allotment this morning ❄️</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>12</span></button><button class="reply">Reply</button></div></article>
+<article class="post" sid="p-2"><div class="post__head"><b>Kemal Aydın</b><time class="post__time" datetime="PT3H">3h</time></div><p class="post__text">Garlic is in. 40 cloves, two rows.</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>4</span></button><button class="reply">Reply</button></div></article>
+<article class="post" sid="p-3"><div class="post__head"><b>Juno Park</b><time class="post__time" datetime="PT3H">3h</time></div><p class="post__text">First frost on the allotment this morning ❄️</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>0</span></button><button class="reply">Reply</button></div></article>
+<article class="post" sid="p-4"><div class="post__head"><b>Ruth Adeyemi</b><time class="post__time" datetime="PT5H">5h</time></div><p class="post__text">Does anyone have spare rhubarb crowns?</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>2</span></button><button class="reply">Reply</button></div></article>
+</div>
+
+--- both: like-first-frost-post + juno-deletes-double-post
+<div class="feed" hx-get="/feed/new" hx-trigger="every 30s" hx-swap="afterbegin">
+<div class="post" sid="p-1"><div class="post__head"><b>Juno Park</b><span class="post__time">2h</span></div><p class="post__text">First frost on the allotment this morning ❄️</p><div class="post__actions"><button class="like" aria-pressed="true">♥ <span>13</span></button><button class="reply">Reply</button></div></div>
+<div class="post" sid="p-2"><div class="post__head"><b>Kemal Aydın</b><span class="post__time">3h</span></div><p class="post__text">Garlic is in. 40 cloves, two rows.</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>4</span></button><button class="reply">Reply</button></div></div>
+<div class="post" sid="p-4"><div class="post__head"><b>Ruth Adeyemi</b><span class="post__time">5h</span></div><p class="post__text">Does anyone have spare rhubarb crowns?</p><div class="post__actions"><button class="like" aria-pressed="false">♡ <span>2</span></button><button class="reply">Reply</button></div></div>
+</div>
+
+=== base: parcel-tracking-timeline
+context: Parcel tracking page with a newest-first timeline of scan events labelled Today and Yesterday, where "Arrived at sorting hub" appears twice for different hubs.
+tags: timeline, relative-times, identical-text, pretty-printed, echoes
+
+--- before
+<div class="tracking">
+  <p class="tracking__status">In transit · <span>Expected Mon 14 Dec</span></p>
+  <ol class="timeline" reversed>
+    <li class="timeline__event" sid="t-hub-2">
+      <time datetime="2026-12-11T06:12">Today, 06:12</time>
+      <p>Arrived at sorting hub</p>
+      <p class="timeline__place">Leipzig, DE</p>
+    </li>
+    <li class="timeline__event" sid="t-depart">
+      <time datetime="2026-12-10T22:40">Yesterday, 22:40</time>
+      <p>Departed sorting hub</p>
+      <p class="timeline__place">Bratislava, SK</p>
+    </li>
+    <li class="timeline__event" sid="t-hub-1">
+      <time datetime="2026-12-10T14:05">Yesterday, 14:05</time>
+      <p>Arrived at sorting hub</p>
+      <p class="timeline__place">Bratislava, SK</p>
+    </li>
+    <li class="timeline__event" sid="t-picked">
+      <time datetime="2026-12-09T17:30">Wed 9 Dec, 17:30</time>
+      <p>Picked up by courier</p>
+      <p class="timeline__place">Vienna, AT</p>
+    </li>
+    <li class="timeline__event" sid="t-label">
+      <time datetime="2026-12-09T11:02">Wed 9 Dec, 11:02</time>
+      <p>Label created</p>
+      <p class="timeline__place">Vienna, AT</p>
+    </li>
+  </ol>
+</div>
+
+--- edit: out-for-delivery-on-top
+kind: insert-element, text-edit
+actor: app
+note: A new scan adds "Out for delivery" at the top of the timeline and the status line changes to "Out for delivery".
+---
+<div class="tracking">
+  <p class="tracking__status">Out for delivery · <span>Expected today by 18:00</span></p>
+  <ol class="timeline" reversed>
+    <li class="timeline__event" sid="t-out">
+      <time datetime="2026-12-11T07:45">Today, 07:45</time>
+      <p>Out for delivery</p>
+      <p class="timeline__place">Leipzig, DE</p>
+    </li>
+    <li class="timeline__event" sid="t-hub-2">
+      <time datetime="2026-12-11T06:12">Today, 06:12</time>
+      <p>Arrived at sorting hub</p>
+      <p class="timeline__place">Leipzig, DE</p>
+    </li>
+    <li class="timeline__event" sid="t-depart">
+      <time datetime="2026-12-10T22:40">Yesterday, 22:40</time>
+      <p>Departed sorting hub</p>
+      <p class="timeline__place">Bratislava, SK</p>
+    </li>
+    <li class="timeline__event" sid="t-hub-1">
+      <time datetime="2026-12-10T14:05">Yesterday, 14:05</time>
+      <p>Arrived at sorting hub</p>
+      <p class="timeline__place">Bratislava, SK</p>
+    </li>
+    <li class="timeline__event" sid="t-picked">
+      <time datetime="2026-12-09T17:30">Wed 9 Dec, 17:30</time>
+      <p>Picked up by courier</p>
+      <p class="timeline__place">Vienna, AT</p>
+    </li>
+    <li class="timeline__event" sid="t-label">
+      <time datetime="2026-12-09T11:02">Wed 9 Dec, 11:02</time>
+      <p>Label created</p>
+      <p class="timeline__place">Vienna, AT</p>
+    </li>
+  </ol>
+</div>
+
+--- edit: other-tab-gets-same-scan
+kind: insert-element
+actor: app
+note: A second open tab receives the same "Out for delivery" scan but has not refreshed the status line yet.
+---
+<div class="tracking">
+  <p class="tracking__status">In transit · <span>Expected Mon 14 Dec</span></p>
+  <ol class="timeline" reversed>
+    <li class="timeline__event" sid="t-out">
+      <time datetime="2026-12-11T07:45">Today, 07:45</time>
+      <p>Out for delivery</p>
+      <p class="timeline__place">Leipzig, DE</p>
+    </li>
+    <li class="timeline__event" sid="t-hub-2">
+      <time datetime="2026-12-11T06:12">Today, 06:12</time>
+      <p>Arrived at sorting hub</p>
+      <p class="timeline__place">Leipzig, DE</p>
+    </li>
+    <li class="timeline__event" sid="t-depart">
+      <time datetime="2026-12-10T22:40">Yesterday, 22:40</time>
+      <p>Departed sorting hub</p>
+      <p class="timeline__place">Bratislava, SK</p>
+    </li>
+    <li class="timeline__event" sid="t-hub-1">
+      <time datetime="2026-12-10T14:05">Yesterday, 14:05</time>
+      <p>Arrived at sorting hub</p>
+      <p class="timeline__place">Bratislava, SK</p>
+    </li>
+    <li class="timeline__event" sid="t-picked">
+      <time datetime="2026-12-09T17:30">Wed 9 Dec, 17:30</time>
+      <p>Picked up by courier</p>
+      <p class="timeline__place">Vienna, AT</p>
+    </li>
+    <li class="timeline__event" sid="t-label">
+      <time datetime="2026-12-09T11:02">Wed 9 Dec, 11:02</time>
+      <p>Label created</p>
+      <p class="timeline__place">Vienna, AT</p>
+    </li>
+  </ol>
+</div>
+
+--- edit: midnight-relabels-days
+kind: text-edit
+actor: app
+note: At midnight the script relabels every event: Today becomes Yesterday, and Yesterday becomes Thu 10 Dec.
+---
+<div class="tracking">
+  <p class="tracking__status">In transit · <span>Expected Mon 14 Dec</span></p>
+  <ol class="timeline" reversed>
+    <li class="timeline__event" sid="t-hub-2">
+      <time datetime="2026-12-11T06:12">Yesterday, 06:12</time>
+      <p>Arrived at sorting hub</p>
+      <p class="timeline__place">Leipzig, DE</p>
+    </li>
+    <li class="timeline__event" sid="t-depart">
+      <time datetime="2026-12-10T22:40">Thu 10 Dec, 22:40</time>
+      <p>Departed sorting hub</p>
+      <p class="timeline__place">Bratislava, SK</p>
+    </li>
+    <li class="timeline__event" sid="t-hub-1">
+      <time datetime="2026-12-10T14:05">Thu 10 Dec, 14:05</time>
+      <p>Arrived at sorting hub</p>
+      <p class="timeline__place">Bratislava, SK</p>
+    </li>
+    <li class="timeline__event" sid="t-picked">
+      <time datetime="2026-12-09T17:30">Wed 9 Dec, 17:30</time>
+      <p>Picked up by courier</p>
+      <p class="timeline__place">Vienna, AT</p>
+    </li>
+    <li class="timeline__event" sid="t-label">
+      <time datetime="2026-12-09T11:02">Wed 9 Dec, 11:02</time>
+      <p>Label created</p>
+      <p class="timeline__place">Vienna, AT</p>
+    </li>
+  </ol>
+</div>
+
+--- edit: add-delivery-note
+kind: insert-element
+actor: user
+note: Adds a delivery instruction, which appears as a note under the status line.
+---
+<div class="tracking">
+  <p class="tracking__status">In transit · <span>Expected Mon 14 Dec</span></p>
+  <p class="tracking__note">Leave with the neighbour at no. 12</p>
+  <ol class="timeline" reversed>
+    <li class="timeline__event" sid="t-hub-2">
+      <time datetime="2026-12-11T06:12">Today, 06:12</time>
+      <p>Arrived at sorting hub</p>
+      <p class="timeline__place">Leipzig, DE</p>
+    </li>
+    <li class="timeline__event" sid="t-depart">
+      <time datetime="2026-12-10T22:40">Yesterday, 22:40</time>
+      <p>Departed sorting hub</p>
+      <p class="timeline__place">Bratislava, SK</p>
+    </li>
+    <li class="timeline__event" sid="t-hub-1">
+      <time datetime="2026-12-10T14:05">Yesterday, 14:05</time>
+      <p>Arrived at sorting hub</p>
+      <p class="timeline__place">Bratislava, SK</p>
+    </li>
+    <li class="timeline__event" sid="t-picked">
+      <time datetime="2026-12-09T17:30">Wed 9 Dec, 17:30</time>
+      <p>Picked up by courier</p>
+      <p class="timeline__place">Vienna, AT</p>
+    </li>
+    <li class="timeline__event" sid="t-label">
+      <time datetime="2026-12-09T11:02">Wed 9 Dec, 11:02</time>
+      <p>Label created</p>
+      <p class="timeline__place">Vienna, AT</p>
+    </li>
+  </ol>
+</div>
+
+--- edit: show-fewer-events
+kind: attr-change, insert-element
+actor: user
+note: Clicks "Show fewer"; the three oldest events get hidden and a "Show 3 more" button appears below the list.
+---
+<div class="tracking">
+  <p class="tracking__status">In transit · <span>Expected Mon 14 Dec</span></p>
+  <ol class="timeline" reversed>
+    <li class="timeline__event" sid="t-hub-2">
+      <time datetime="2026-12-11T06:12">Today, 06:12</time>
+      <p>Arrived at sorting hub</p>
+      <p class="timeline__place">Leipzig, DE</p>
+    </li>
+    <li class="timeline__event" sid="t-depart">
+      <time datetime="2026-12-10T22:40">Yesterday, 22:40</time>
+      <p>Departed sorting hub</p>
+      <p class="timeline__place">Bratislava, SK</p>
+    </li>
+    <li class="timeline__event" sid="t-hub-1" hidden>
+      <time datetime="2026-12-10T14:05">Yesterday, 14:05</time>
+      <p>Arrived at sorting hub</p>
+      <p class="timeline__place">Bratislava, SK</p>
+    </li>
+    <li class="timeline__event" sid="t-picked" hidden>
+      <time datetime="2026-12-09T17:30">Wed 9 Dec, 17:30</time>
+      <p>Picked up by courier</p>
+      <p class="timeline__place">Vienna, AT</p>
+    </li>
+    <li class="timeline__event" sid="t-label" hidden>
+      <time datetime="2026-12-09T11:02">Wed 9 Dec, 11:02</time>
+      <p>Label created</p>
+      <p class="timeline__place">Vienna, AT</p>
+    </li>
+  </ol>
+  <button class="timeline__more">Show 3 more</button>
+</div>
+
+--- edit: agent-semantic-event-markup
+kind: retag
+actor: agent
+note: An agent turns each event's first paragraph into an h4 and its place paragraph into an address element.
+---
+<div class="tracking">
+  <p class="tracking__status">In transit · <span>Expected Mon 14 Dec</span></p>
+  <ol class="timeline" reversed>
+    <li class="timeline__event" sid="t-hub-2">
+      <time datetime="2026-12-11T06:12">Today, 06:12</time>
+      <h4 class="timeline__what">Arrived at sorting hub</h4>
+      <address class="timeline__place">Leipzig, DE</address>
+    </li>
+    <li class="timeline__event" sid="t-depart">
+      <time datetime="2026-12-10T22:40">Yesterday, 22:40</time>
+      <h4 class="timeline__what">Departed sorting hub</h4>
+      <address class="timeline__place">Bratislava, SK</address>
+    </li>
+    <li class="timeline__event" sid="t-hub-1">
+      <time datetime="2026-12-10T14:05">Yesterday, 14:05</time>
+      <h4 class="timeline__what">Arrived at sorting hub</h4>
+      <address class="timeline__place">Bratislava, SK</address>
+    </li>
+    <li class="timeline__event" sid="t-picked">
+      <time datetime="2026-12-09T17:30">Wed 9 Dec, 17:30</time>
+      <h4 class="timeline__what">Picked up by courier</h4>
+      <address class="timeline__place">Vienna, AT</address>
+    </li>
+    <li class="timeline__event" sid="t-label">
+      <time datetime="2026-12-09T11:02">Wed 9 Dec, 11:02</time>
+      <h4 class="timeline__what">Label created</h4>
+      <address class="timeline__place">Vienna, AT</address>
+    </li>
+  </ol>
+</div>
+
+--- both: midnight-relabels-days + add-delivery-note
+<div class="tracking">
+  <p class="tracking__status">In transit · <span>Expected Mon 14 Dec</span></p>
+  <p class="tracking__note">Leave with the neighbour at no. 12</p>
+  <ol class="timeline" reversed>
+    <li class="timeline__event" sid="t-hub-2">
+      <time datetime="2026-12-11T06:12">Yesterday, 06:12</time>
+      <p>Arrived at sorting hub</p>
+      <p class="timeline__place">Leipzig, DE</p>
+    </li>
+    <li class="timeline__event" sid="t-depart">
+      <time datetime="2026-12-10T22:40">Thu 10 Dec, 22:40</time>
+      <p>Departed sorting hub</p>
+      <p class="timeline__place">Bratislava, SK</p>
+    </li>
+    <li class="timeline__event" sid="t-hub-1">
+      <time datetime="2026-12-10T14:05">Thu 10 Dec, 14:05</time>
+      <p>Arrived at sorting hub</p>
+      <p class="timeline__place">Bratislava, SK</p>
+    </li>
+    <li class="timeline__event" sid="t-picked">
+      <time datetime="2026-12-09T17:30">Wed 9 Dec, 17:30</time>
+      <p>Picked up by courier</p>
+      <p class="timeline__place">Vienna, AT</p>
+    </li>
+    <li class="timeline__event" sid="t-label">
+      <time datetime="2026-12-09T11:02">Wed 9 Dec, 11:02</time>
+      <p>Label created</p>
+      <p class="timeline__place">Vienna, AT</p>
+    </li>
+  </ol>
+</div>
+
+=== base: admin-audit-log-table
+context: Audit log in an admin console, a table polled by htmx where each row carries a data-id and two consecutive "Login failed" rows differ only in that id.
+tags: feed, table, compact, htmx, has-ids, identical-siblings, relative-times
+
+--- before
+<table class="audit"><thead><tr><th>When</th><th>User</th><th>Event</th><th></th></tr></thead><tbody hx-get="/audit?after=evt_9013" hx-trigger="every 10s" hx-swap="afterbegin">
+<tr data-id="evt_9013" sid="ev-9013"><td><time datetime="2026-12-11T15:59Z">1 min ago</time></td><td>mfoster</td><td>Login succeeded</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9012" sid="ev-9012"><td><time datetime="2026-12-11T15:57Z">3 min ago</time></td><td>mfoster</td><td>Login failed</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9011" sid="ev-9011"><td><time datetime="2026-12-11T15:57Z">3 min ago</time></td><td>mfoster</td><td>Login failed</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9010" sid="ev-9010"><td><time datetime="2026-12-11T15:51Z">9 min ago</time></td><td>akhan</td><td>API key created</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9009" sid="ev-9009"><td><time datetime="2026-12-11T15:48Z">12 min ago</time></td><td>akhan</td><td>Login succeeded</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+</tbody></table>
+
+--- edit: poll-prepends-two-rows
+kind: insert-element, attr-change
+actor: app
+note: The poll prepends two new events and updates the hx-get cursor on the tbody to the newest id.
+---
+<table class="audit"><thead><tr><th>When</th><th>User</th><th>Event</th><th></th></tr></thead><tbody hx-get="/audit?after=evt_9015" hx-trigger="every 10s" hx-swap="afterbegin">
+<tr data-id="evt_9015" sid="ev-9015"><td><time datetime="2026-12-11T16:00Z">just now</time></td><td>akhan</td><td>Role changed: viewer to admin</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9014" sid="ev-9014"><td><time datetime="2026-12-11T16:00Z">just now</time></td><td>akhan</td><td>Login succeeded</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9013" sid="ev-9013"><td><time datetime="2026-12-11T15:59Z">1 min ago</time></td><td>mfoster</td><td>Login succeeded</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9012" sid="ev-9012"><td><time datetime="2026-12-11T15:57Z">3 min ago</time></td><td>mfoster</td><td>Login failed</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9011" sid="ev-9011"><td><time datetime="2026-12-11T15:57Z">3 min ago</time></td><td>mfoster</td><td>Login failed</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9010" sid="ev-9010"><td><time datetime="2026-12-11T15:51Z">9 min ago</time></td><td>akhan</td><td>API key created</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9009" sid="ev-9009"><td><time datetime="2026-12-11T15:48Z">12 min ago</time></td><td>akhan</td><td>Login succeeded</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+</tbody></table>
+
+--- edit: relative-times-tick
+kind: text-edit
+actor: app
+note: A minute passes and every relative time in the When column goes up by one minute.
+---
+<table class="audit"><thead><tr><th>When</th><th>User</th><th>Event</th><th></th></tr></thead><tbody hx-get="/audit?after=evt_9013" hx-trigger="every 10s" hx-swap="afterbegin">
+<tr data-id="evt_9013" sid="ev-9013"><td><time datetime="2026-12-11T15:59Z">2 min ago</time></td><td>mfoster</td><td>Login succeeded</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9012" sid="ev-9012"><td><time datetime="2026-12-11T15:57Z">4 min ago</time></td><td>mfoster</td><td>Login failed</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9011" sid="ev-9011"><td><time datetime="2026-12-11T15:57Z">4 min ago</time></td><td>mfoster</td><td>Login failed</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9010" sid="ev-9010"><td><time datetime="2026-12-11T15:51Z">10 min ago</time></td><td>akhan</td><td>API key created</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9009" sid="ev-9009"><td><time datetime="2026-12-11T15:48Z">13 min ago</time></td><td>akhan</td><td>Login succeeded</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+</tbody></table>
+
+--- edit: expand-second-login-failure
+kind: attr-change, insert-element
+actor: user
+note: Clicks Details on the second of the two identical "Login failed" rows (evt_9011); its button expands and a detail row is inserted under it.
+---
+<table class="audit"><thead><tr><th>When</th><th>User</th><th>Event</th><th></th></tr></thead><tbody hx-get="/audit?after=evt_9013" hx-trigger="every 10s" hx-swap="afterbegin">
+<tr data-id="evt_9013" sid="ev-9013"><td><time datetime="2026-12-11T15:59Z">1 min ago</time></td><td>mfoster</td><td>Login succeeded</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9012" sid="ev-9012"><td><time datetime="2026-12-11T15:57Z">3 min ago</time></td><td>mfoster</td><td>Login failed</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9011" sid="ev-9011"><td><time datetime="2026-12-11T15:57Z">3 min ago</time></td><td>mfoster</td><td>Login failed</td><td><button class="more" aria-expanded="true">Details</button></td></tr>
+<tr class="audit__detail" sid="ev-9011-detail"><td colspan="4">IP 203.0.113.7 · Firefox 133 · wrong password</td></tr>
+<tr data-id="evt_9010" sid="ev-9010"><td><time datetime="2026-12-11T15:51Z">9 min ago</time></td><td>akhan</td><td>API key created</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9009" sid="ev-9009"><td><time datetime="2026-12-11T15:48Z">12 min ago</time></td><td>akhan</td><td>Login succeeded</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+</tbody></table>
+
+--- edit: filter-to-akhan
+kind: attr-change
+actor: user
+note: Filters the log to the user akhan; the three mfoster rows get hidden.
+---
+<table class="audit"><thead><tr><th>When</th><th>User</th><th>Event</th><th></th></tr></thead><tbody hx-get="/audit?after=evt_9013" hx-trigger="every 10s" hx-swap="afterbegin">
+<tr data-id="evt_9013" sid="ev-9013" hidden><td><time datetime="2026-12-11T15:59Z">1 min ago</time></td><td>mfoster</td><td>Login succeeded</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9012" sid="ev-9012" hidden><td><time datetime="2026-12-11T15:57Z">3 min ago</time></td><td>mfoster</td><td>Login failed</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9011" sid="ev-9011" hidden><td><time datetime="2026-12-11T15:57Z">3 min ago</time></td><td>mfoster</td><td>Login failed</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9010" sid="ev-9010"><td><time datetime="2026-12-11T15:51Z">9 min ago</time></td><td>akhan</td><td>API key created</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9009" sid="ev-9009"><td><time datetime="2026-12-11T15:48Z">12 min ago</time></td><td>akhan</td><td>Login succeeded</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+</tbody></table>
+
+--- edit: agent-adds-ip-column
+kind: insert-element
+actor: agent
+note: An agent adds an IP column: a header cell and an address cell in every row.
+---
+<table class="audit"><thead><tr><th>When</th><th>User</th><th>Event</th><th>IP</th><th></th></tr></thead><tbody hx-get="/audit?after=evt_9013" hx-trigger="every 10s" hx-swap="afterbegin">
+<tr data-id="evt_9013" sid="ev-9013"><td><time datetime="2026-12-11T15:59Z">1 min ago</time></td><td>mfoster</td><td>Login succeeded</td><td>203.0.113.7</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9012" sid="ev-9012"><td><time datetime="2026-12-11T15:57Z">3 min ago</time></td><td>mfoster</td><td>Login failed</td><td>203.0.113.7</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9011" sid="ev-9011"><td><time datetime="2026-12-11T15:57Z">3 min ago</time></td><td>mfoster</td><td>Login failed</td><td>203.0.113.7</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9010" sid="ev-9010"><td><time datetime="2026-12-11T15:51Z">9 min ago</time></td><td>akhan</td><td>API key created</td><td>198.51.100.24</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9009" sid="ev-9009"><td><time datetime="2026-12-11T15:48Z">12 min ago</time></td><td>akhan</td><td>Login succeeded</td><td>198.51.100.24</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+</tbody></table>
+
+--- edit: editor-pretty-prints-fixture
+kind: reformat
+actor: editor
+note: A developer saves the log markup as a test fixture and the formatter puts every row and cell on its own line.
+---
+<table class="audit">
+  <thead>
+    <tr>
+      <th>When</th>
+      <th>User</th>
+      <th>Event</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody hx-get="/audit?after=evt_9013" hx-trigger="every 10s" hx-swap="afterbegin">
+    <tr data-id="evt_9013" sid="ev-9013">
+      <td><time datetime="2026-12-11T15:59Z">1 min ago</time></td>
+      <td>mfoster</td>
+      <td>Login succeeded</td>
+      <td><button class="more" aria-expanded="false">Details</button></td>
+    </tr>
+    <tr data-id="evt_9012" sid="ev-9012">
+      <td><time datetime="2026-12-11T15:57Z">3 min ago</time></td>
+      <td>mfoster</td>
+      <td>Login failed</td>
+      <td><button class="more" aria-expanded="false">Details</button></td>
+    </tr>
+    <tr data-id="evt_9011" sid="ev-9011">
+      <td><time datetime="2026-12-11T15:57Z">3 min ago</time></td>
+      <td>mfoster</td>
+      <td>Login failed</td>
+      <td><button class="more" aria-expanded="false">Details</button></td>
+    </tr>
+    <tr data-id="evt_9010" sid="ev-9010">
+      <td><time datetime="2026-12-11T15:51Z">9 min ago</time></td>
+      <td>akhan</td>
+      <td>API key created</td>
+      <td><button class="more" aria-expanded="false">Details</button></td>
+    </tr>
+    <tr data-id="evt_9009" sid="ev-9009">
+      <td><time datetime="2026-12-11T15:48Z">12 min ago</time></td>
+      <td>akhan</td>
+      <td>Login succeeded</td>
+      <td><button class="more" aria-expanded="false">Details</button></td>
+    </tr>
+  </tbody>
+</table>
+
+--- both: expand-second-login-failure + poll-prepends-two-rows
+<table class="audit"><thead><tr><th>When</th><th>User</th><th>Event</th><th></th></tr></thead><tbody hx-get="/audit?after=evt_9015" hx-trigger="every 10s" hx-swap="afterbegin">
+<tr data-id="evt_9015" sid="ev-9015"><td><time datetime="2026-12-11T16:00Z">just now</time></td><td>akhan</td><td>Role changed: viewer to admin</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9014" sid="ev-9014"><td><time datetime="2026-12-11T16:00Z">just now</time></td><td>akhan</td><td>Login succeeded</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9013" sid="ev-9013"><td><time datetime="2026-12-11T15:59Z">1 min ago</time></td><td>mfoster</td><td>Login succeeded</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9012" sid="ev-9012"><td><time datetime="2026-12-11T15:57Z">3 min ago</time></td><td>mfoster</td><td>Login failed</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9011" sid="ev-9011"><td><time datetime="2026-12-11T15:57Z">3 min ago</time></td><td>mfoster</td><td>Login failed</td><td><button class="more" aria-expanded="true">Details</button></td></tr>
+<tr class="audit__detail" sid="ev-9011-detail"><td colspan="4">IP 203.0.113.7 · Firefox 133 · wrong password</td></tr>
+<tr data-id="evt_9010" sid="ev-9010"><td><time datetime="2026-12-11T15:51Z">9 min ago</time></td><td>akhan</td><td>API key created</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+<tr data-id="evt_9009" sid="ev-9009"><td><time datetime="2026-12-11T15:48Z">12 min ago</time></td><td>akhan</td><td>Login succeeded</td><td><button class="more" aria-expanded="false">Details</button></td></tr>
+</tbody></table>
+
+=== base: notification-dropdown-duplicates
+context: Notification dropdown in a photo-sharing app: four identical "Ana liked your photo" lines in two pairs, plus one follow notice.
+tags: feed, minimal, identical-siblings, relative-times
+
+--- before
+<div class="notif-menu">
+  <ul class="notifs">
+    <li class="notif is-new" sid="n-1">Ana liked your photo · <span class="notif__age">1m</span></li>
+    <li class="notif is-new" sid="n-2">Ana liked your photo · <span class="notif__age">1m</span></li>
+    <li class="notif" sid="n-3">Ben started following you · <span class="notif__age">59m</span></li>
+    <li class="notif" sid="n-4">Ana liked your photo · <span class="notif__age">2h</span></li>
+    <li class="notif" sid="n-5">Ana liked your photo · <span class="notif__age">2h</span></li>
+  </ul>
+</div>
+
+--- edit: new-notification-on-top
+kind: insert-element
+actor: app
+note: A new "Ben liked your photo · now" notification arrives at the top, marked new.
+---
+<div class="notif-menu">
+  <ul class="notifs">
+    <li class="notif is-new" sid="n-6">Ben liked your photo · <span class="notif__age">now</span></li>
+    <li class="notif is-new" sid="n-1">Ana liked your photo · <span class="notif__age">1m</span></li>
+    <li class="notif is-new" sid="n-2">Ana liked your photo · <span class="notif__age">1m</span></li>
+    <li class="notif" sid="n-3">Ben started following you · <span class="notif__age">59m</span></li>
+    <li class="notif" sid="n-4">Ana liked your photo · <span class="notif__age">2h</span></li>
+    <li class="notif" sid="n-5">Ana liked your photo · <span class="notif__age">2h</span></li>
+  </ul>
+</div>
+
+--- edit: ages-tick
+kind: text-edit
+actor: app
+note: A minute later the ages update: the two 1m items become 2m and 59m becomes 1h.
+---
+<div class="notif-menu">
+  <ul class="notifs">
+    <li class="notif is-new" sid="n-1">Ana liked your photo · <span class="notif__age">2m</span></li>
+    <li class="notif is-new" sid="n-2">Ana liked your photo · <span class="notif__age">2m</span></li>
+    <li class="notif" sid="n-3">Ben started following you · <span class="notif__age">1h</span></li>
+    <li class="notif" sid="n-4">Ana liked your photo · <span class="notif__age">2h</span></li>
+    <li class="notif" sid="n-5">Ana liked your photo · <span class="notif__age">2h</span></li>
+  </ul>
+</div>
+
+--- edit: dismiss-second-like
+kind: delete-element
+actor: user
+note: Swipes away the second of the two new, identical "Ana liked your photo · 1m" items.
+---
+<div class="notif-menu">
+  <ul class="notifs">
+    <li class="notif is-new" sid="n-1">Ana liked your photo · <span class="notif__age">1m</span></li>
+    <li class="notif" sid="n-3">Ben started following you · <span class="notif__age">59m</span></li>
+    <li class="notif" sid="n-4">Ana liked your photo · <span class="notif__age">2h</span></li>
+    <li class="notif" sid="n-5">Ana liked your photo · <span class="notif__age">2h</span></li>
+  </ul>
+</div>
+
+--- edit: read-first-like
+kind: class-toggle
+actor: user
+note: Opens the first new like, which removes is-new from that item only.
+---
+<div class="notif-menu">
+  <ul class="notifs">
+    <li class="notif" sid="n-1">Ana liked your photo · <span class="notif__age">1m</span></li>
+    <li class="notif is-new" sid="n-2">Ana liked your photo · <span class="notif__age">1m</span></li>
+    <li class="notif" sid="n-3">Ben started following you · <span class="notif__age">59m</span></li>
+    <li class="notif" sid="n-4">Ana liked your photo · <span class="notif__age">2h</span></li>
+    <li class="notif" sid="n-5">Ana liked your photo · <span class="notif__age">2h</span></li>
+  </ul>
+</div>
+
+--- edit: app-collapses-duplicates
+kind: multi, text-edit, delete-element
+actor: app
+note: The app collapses each pair of identical likes into one line ("Ana liked 2 of your photos"), keeping the first item of each pair.
+---
+<div class="notif-menu">
+  <ul class="notifs">
+    <li class="notif is-new" sid="n-1">Ana liked 2 of your photos · <span class="notif__age">1m</span></li>
+    <li class="notif" sid="n-3">Ben started following you · <span class="notif__age">59m</span></li>
+    <li class="notif" sid="n-4">Ana liked 2 of your photos · <span class="notif__age">2h</span></li>
+  </ul>
+</div>
+
+--- edit: agent-adds-avatars
+kind: insert-element
+actor: agent
+note: An agent adds an avatar image at the start of every notification.
+---
+<div class="notif-menu">
+  <ul class="notifs">
+    <li class="notif is-new" sid="n-1"><img class="notif__avatar" src="/u/ana.png" alt="">Ana liked your photo · <span class="notif__age">1m</span></li>
+    <li class="notif is-new" sid="n-2"><img class="notif__avatar" src="/u/ana.png" alt="">Ana liked your photo · <span class="notif__age">1m</span></li>
+    <li class="notif" sid="n-3"><img class="notif__avatar" src="/u/ben.png" alt="">Ben started following you · <span class="notif__age">59m</span></li>
+    <li class="notif" sid="n-4"><img class="notif__avatar" src="/u/ana.png" alt="">Ana liked your photo · <span class="notif__age">2h</span></li>
+    <li class="notif" sid="n-5"><img class="notif__avatar" src="/u/ana.png" alt="">Ana liked your photo · <span class="notif__age">2h</span></li>
+  </ul>
+</div>
+
+--- both: dismiss-second-like + read-first-like
+<div class="notif-menu">
+  <ul class="notifs">
+    <li class="notif" sid="n-1">Ana liked your photo · <span class="notif__age">1m</span></li>
+    <li class="notif" sid="n-3">Ben started following you · <span class="notif__age">59m</span></li>
+    <li class="notif" sid="n-4">Ana liked your photo · <span class="notif__age">2h</span></li>
+    <li class="notif" sid="n-5">Ana liked your photo · <span class="notif__age">2h</span></li>
+  </ul>
+</div>

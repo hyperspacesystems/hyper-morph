@@ -1,0 +1,1173 @@
+=== base: form-builder-field-cards
+context: Form builder screen: a draggable card per field with a label input, a type select, a required tick, a choices list for dropdowns, and duplicate and delete buttons.
+tags: forms, form-state, repeated-siblings, nested-lists, clay-style, pretty-printed
+
+--- before
+<section class="builder" sid="builder">
+  <h2>Workshop sign-up form</h2>
+  <p class="builder__count" sid="count">3 fields</p>
+  <ol class="fields" sortable="fields" sid="fields">
+    <li class="field-card" sid="f-name">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Full name"><select name="type" class="field-card__type"><option value="text" selected>Text</option><option value="email">Email</option><option value="dropdown">Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required" checked> Required</label>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+    <li class="field-card" sid="f-email">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Email"><select name="type" class="field-card__type"><option value="text">Text</option><option value="email" selected>Email</option><option value="dropdown">Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required" checked> Required</label>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+    <li class="field-card" sid="f-role">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Role"><select name="type" class="field-card__type"><option value="text">Text</option><option value="email">Email</option><option value="dropdown" selected>Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required"> Required</label>
+        <ul class="choices">
+          <li sid="o-student"><input type="text" name="choice" value="Student"></li>
+          <li sid="o-teacher"><input type="text" name="choice" value="Teacher"></li>
+          <li sid="o-parent"><input type="text" name="choice" value="Parent"></li>
+        </ul>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+  </ol>
+</section>
+
+--- edit: email-optional
+kind: form-state
+actor: user
+note: Unticks Required on the Email card.
+---
+<section class="builder" sid="builder">
+  <h2>Workshop sign-up form</h2>
+  <p class="builder__count" sid="count">3 fields</p>
+  <ol class="fields" sortable="fields" sid="fields">
+    <li class="field-card" sid="f-name">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Full name"><select name="type" class="field-card__type"><option value="text" selected>Text</option><option value="email">Email</option><option value="dropdown">Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required" checked> Required</label>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+    <li class="field-card" sid="f-email">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Email"><select name="type" class="field-card__type"><option value="text">Text</option><option value="email" selected>Email</option><option value="dropdown">Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required"> Required</label>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+    <li class="field-card" sid="f-role">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Role"><select name="type" class="field-card__type"><option value="text">Text</option><option value="email">Email</option><option value="dropdown" selected>Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required"> Required</label>
+        <ul class="choices">
+          <li sid="o-student"><input type="text" name="choice" value="Student"></li>
+          <li sid="o-teacher"><input type="text" name="choice" value="Teacher"></li>
+          <li sid="o-parent"><input type="text" name="choice" value="Parent"></li>
+        </ul>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+  </ol>
+</section>
+
+--- edit: duplicate-name
+kind: duplicate, text-edit
+actor: user
+note: Presses Duplicate on the Full name card; the copy appears below it and the count reads 4 fields.
+---
+<section class="builder" sid="builder">
+  <h2>Workshop sign-up form</h2>
+  <p class="builder__count" sid="count">4 fields</p>
+  <ol class="fields" sortable="fields" sid="fields">
+    <li class="field-card" sid="f-name">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Full name"><select name="type" class="field-card__type"><option value="text" selected>Text</option><option value="email">Email</option><option value="dropdown">Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required" checked> Required</label>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+    <li class="field-card" sid="f-name-copy">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Full name"><select name="type" class="field-card__type"><option value="text" selected>Text</option><option value="email">Email</option><option value="dropdown">Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required" checked> Required</label>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+    <li class="field-card" sid="f-email">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Email"><select name="type" class="field-card__type"><option value="text">Text</option><option value="email" selected>Email</option><option value="dropdown">Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required" checked> Required</label>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+    <li class="field-card" sid="f-role">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Role"><select name="type" class="field-card__type"><option value="text">Text</option><option value="email">Email</option><option value="dropdown" selected>Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required"> Required</label>
+        <ul class="choices">
+          <li sid="o-student"><input type="text" name="choice" value="Student"></li>
+          <li sid="o-teacher"><input type="text" name="choice" value="Teacher"></li>
+          <li sid="o-parent"><input type="text" name="choice" value="Parent"></li>
+        </ul>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+  </ol>
+</section>
+
+--- edit: role-first
+kind: reorder
+actor: user
+note: Drags the Role card to the top of the list.
+---
+<section class="builder" sid="builder">
+  <h2>Workshop sign-up form</h2>
+  <p class="builder__count" sid="count">3 fields</p>
+  <ol class="fields" sortable="fields" sid="fields">
+    <li class="field-card" sid="f-role">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Role"><select name="type" class="field-card__type"><option value="text">Text</option><option value="email">Email</option><option value="dropdown" selected>Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required"> Required</label>
+        <ul class="choices">
+          <li sid="o-student"><input type="text" name="choice" value="Student"></li>
+          <li sid="o-teacher"><input type="text" name="choice" value="Teacher"></li>
+          <li sid="o-parent"><input type="text" name="choice" value="Parent"></li>
+        </ul>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+    <li class="field-card" sid="f-name">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Full name"><select name="type" class="field-card__type"><option value="text" selected>Text</option><option value="email">Email</option><option value="dropdown">Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required" checked> Required</label>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+    <li class="field-card" sid="f-email">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Email"><select name="type" class="field-card__type"><option value="text">Text</option><option value="email" selected>Email</option><option value="dropdown">Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required" checked> Required</label>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+  </ol>
+</section>
+
+--- edit: role-add-choice
+kind: insert-element
+actor: user
+note: Adds a blank choice at the end of the Role dropdown.
+---
+<section class="builder" sid="builder">
+  <h2>Workshop sign-up form</h2>
+  <p class="builder__count" sid="count">3 fields</p>
+  <ol class="fields" sortable="fields" sid="fields">
+    <li class="field-card" sid="f-name">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Full name"><select name="type" class="field-card__type"><option value="text" selected>Text</option><option value="email">Email</option><option value="dropdown">Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required" checked> Required</label>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+    <li class="field-card" sid="f-email">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Email"><select name="type" class="field-card__type"><option value="text">Text</option><option value="email" selected>Email</option><option value="dropdown">Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required" checked> Required</label>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+    <li class="field-card" sid="f-role">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Role"><select name="type" class="field-card__type"><option value="text">Text</option><option value="email">Email</option><option value="dropdown" selected>Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required"> Required</label>
+        <ul class="choices">
+          <li sid="o-student"><input type="text" name="choice" value="Student"></li>
+          <li sid="o-teacher"><input type="text" name="choice" value="Teacher"></li>
+          <li sid="o-parent"><input type="text" name="choice" value="Parent"></li>
+          <li sid="o-new"><input type="text" name="choice" value=""></li>
+        </ul>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+  </ol>
+</section>
+
+--- edit: agent-role-to-text
+kind: form-state, delete-element, retag
+actor: agent
+note: An agent changes the Role field into a plain text field: the type select changes and the choices list is removed.
+---
+<section class="builder" sid="builder">
+  <h2>Workshop sign-up form</h2>
+  <p class="builder__count" sid="count">3 fields</p>
+  <ol class="fields" sortable="fields" sid="fields">
+    <li class="field-card" sid="f-name">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Full name"><select name="type" class="field-card__type"><option value="text" selected>Text</option><option value="email">Email</option><option value="dropdown">Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required" checked> Required</label>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+    <li class="field-card" sid="f-email">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Email"><select name="type" class="field-card__type"><option value="text">Text</option><option value="email" selected>Email</option><option value="dropdown">Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required" checked> Required</label>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+    <li class="field-card" sid="f-role">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Role"><select name="type" class="field-card__type"><option value="text" selected>Text</option><option value="email">Email</option><option value="dropdown">Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required"> Required</label>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+  </ol>
+</section>
+
+--- edit: editor-rename-labels
+kind: text-edit
+actor: editor
+note: An editor renames the first two labels in the source: "Your full name" and "Email address".
+---
+<section class="builder" sid="builder">
+  <h2>Workshop sign-up form</h2>
+  <p class="builder__count" sid="count">3 fields</p>
+  <ol class="fields" sortable="fields" sid="fields">
+    <li class="field-card" sid="f-name">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Your full name"><select name="type" class="field-card__type"><option value="text" selected>Text</option><option value="email">Email</option><option value="dropdown">Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required" checked> Required</label>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+    <li class="field-card" sid="f-email">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Email address"><select name="type" class="field-card__type"><option value="text">Text</option><option value="email" selected>Email</option><option value="dropdown">Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required" checked> Required</label>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+    <li class="field-card" sid="f-role">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Role"><select name="type" class="field-card__type"><option value="text">Text</option><option value="email">Email</option><option value="dropdown" selected>Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required"> Required</label>
+        <ul class="choices">
+          <li sid="o-student"><input type="text" name="choice" value="Student"></li>
+          <li sid="o-teacher"><input type="text" name="choice" value="Teacher"></li>
+          <li sid="o-parent"><input type="text" name="choice" value="Parent"></li>
+        </ul>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+  </ol>
+</section>
+
+--- both: role-add-choice + email-optional
+<section class="builder" sid="builder">
+  <h2>Workshop sign-up form</h2>
+  <p class="builder__count" sid="count">3 fields</p>
+  <ol class="fields" sortable="fields" sid="fields">
+    <li class="field-card" sid="f-name">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Full name"><select name="type" class="field-card__type"><option value="text" selected>Text</option><option value="email">Email</option><option value="dropdown">Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required" checked> Required</label>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+    <li class="field-card" sid="f-email">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Email"><select name="type" class="field-card__type"><option value="text">Text</option><option value="email" selected>Email</option><option value="dropdown">Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required"> Required</label>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+    <li class="field-card" sid="f-role">
+      <div class="field-card__bar"><span class="handle" aria-hidden="true">⠿</span><input type="text" class="field-card__label" name="label" value="Role"><select name="type" class="field-card__type"><option value="text">Text</option><option value="email">Email</option><option value="dropdown" selected>Dropdown</option><option value="checkbox">Checkbox</option></select></div>
+      <div class="field-card__body">
+        <label class="req"><input type="checkbox" name="required"> Required</label>
+        <ul class="choices">
+          <li sid="o-student"><input type="text" name="choice" value="Student"></li>
+          <li sid="o-teacher"><input type="text" name="choice" value="Teacher"></li>
+          <li sid="o-parent"><input type="text" name="choice" value="Parent"></li>
+          <li sid="o-new"><input type="text" name="choice" value=""></li>
+        </ul>
+      </div>
+      <div class="field-card__actions"><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete">Delete</button></div>
+    </li>
+  </ol>
+</section>
+
+=== base: nested-fieldset-groups
+context: Form builder canvas where groups nest as fieldsets inside fieldsets three levels deep, each with an editable legend and disabled preview fields.
+tags: forms, deep-nesting, nested-lists, repeated-siblings, contenteditable, pretty-printed
+
+--- before
+<form class="builder" sid="builder">
+  <fieldset class="group group--section" sid="g-contact">
+    <legend><input type="text" name="group_title" value="Contact details"></legend>
+    <fieldset class="group group--block" sid="g-address">
+      <legend><input type="text" name="group_title" value="Postal address"></legend>
+      <fieldset class="group group--sub" sid="g-geo">
+        <legend><input type="text" name="group_title" value="Country and region"></legend>
+        <label class="fld" sid="f-country"><span contenteditable>Country</span><input type="text" name="f_country" disabled placeholder="Text answer"></label>
+        <label class="fld" sid="f-region"><span contenteditable>Region</span><input type="text" name="f_region" disabled placeholder="Text answer"></label>
+      </fieldset>
+      <label class="fld" sid="f-street"><span contenteditable>Street</span><input type="text" name="f_street" disabled placeholder="Text answer"></label>
+      <label class="fld" sid="f-postcode"><span contenteditable>Postcode</span><input type="text" name="f_postcode" disabled placeholder="Text answer"></label>
+    </fieldset>
+    <label class="fld" sid="f-phone"><span contenteditable>Phone</span><input type="text" name="f_phone" disabled placeholder="Text answer"></label>
+  </fieldset>
+  <fieldset class="group group--section" sid="g-extra">
+    <legend><input type="text" name="group_title" value="About the group"></legend>
+    <label class="fld" sid="f-size"><span contenteditable>Group size</span><input type="text" name="f_size" disabled placeholder="Text answer"></label>
+  </fieldset>
+</form>
+
+--- edit: rename-geo-group
+kind: text-edit
+actor: user
+note: Retitles the innermost group from "Country and region" to "Location".
+---
+<form class="builder" sid="builder">
+  <fieldset class="group group--section" sid="g-contact">
+    <legend><input type="text" name="group_title" value="Contact details"></legend>
+    <fieldset class="group group--block" sid="g-address">
+      <legend><input type="text" name="group_title" value="Postal address"></legend>
+      <fieldset class="group group--sub" sid="g-geo">
+        <legend><input type="text" name="group_title" value="Location"></legend>
+        <label class="fld" sid="f-country"><span contenteditable>Country</span><input type="text" name="f_country" disabled placeholder="Text answer"></label>
+        <label class="fld" sid="f-region"><span contenteditable>Region</span><input type="text" name="f_region" disabled placeholder="Text answer"></label>
+      </fieldset>
+      <label class="fld" sid="f-street"><span contenteditable>Street</span><input type="text" name="f_street" disabled placeholder="Text answer"></label>
+      <label class="fld" sid="f-postcode"><span contenteditable>Postcode</span><input type="text" name="f_postcode" disabled placeholder="Text answer"></label>
+    </fieldset>
+    <label class="fld" sid="f-phone"><span contenteditable>Phone</span><input type="text" name="f_phone" disabled placeholder="Text answer"></label>
+  </fieldset>
+  <fieldset class="group group--section" sid="g-extra">
+    <legend><input type="text" name="group_title" value="About the group"></legend>
+    <label class="fld" sid="f-size"><span contenteditable>Group size</span><input type="text" name="f_size" disabled placeholder="Text answer"></label>
+  </fieldset>
+</form>
+
+--- edit: postcode-into-geo
+kind: move-cross-parent
+actor: user
+note: Drags the Postcode field out of the address group into the innermost group.
+---
+<form class="builder" sid="builder">
+  <fieldset class="group group--section" sid="g-contact">
+    <legend><input type="text" name="group_title" value="Contact details"></legend>
+    <fieldset class="group group--block" sid="g-address">
+      <legend><input type="text" name="group_title" value="Postal address"></legend>
+      <fieldset class="group group--sub" sid="g-geo">
+        <legend><input type="text" name="group_title" value="Country and region"></legend>
+        <label class="fld" sid="f-country"><span contenteditable>Country</span><input type="text" name="f_country" disabled placeholder="Text answer"></label>
+        <label class="fld" sid="f-region"><span contenteditable>Region</span><input type="text" name="f_region" disabled placeholder="Text answer"></label>
+        <label class="fld" sid="f-postcode"><span contenteditable>Postcode</span><input type="text" name="f_postcode" disabled placeholder="Text answer"></label>
+      </fieldset>
+      <label class="fld" sid="f-street"><span contenteditable>Street</span><input type="text" name="f_street" disabled placeholder="Text answer"></label>
+    </fieldset>
+    <label class="fld" sid="f-phone"><span contenteditable>Phone</span><input type="text" name="f_phone" disabled placeholder="Text answer"></label>
+  </fieldset>
+  <fieldset class="group group--section" sid="g-extra">
+    <legend><input type="text" name="group_title" value="About the group"></legend>
+    <label class="fld" sid="f-size"><span contenteditable>Group size</span><input type="text" name="f_size" disabled placeholder="Text answer"></label>
+  </fieldset>
+</form>
+
+--- edit: add-mobile-field
+kind: insert-element
+actor: user
+note: Adds a Mobile field after Phone in the contact group.
+---
+<form class="builder" sid="builder">
+  <fieldset class="group group--section" sid="g-contact">
+    <legend><input type="text" name="group_title" value="Contact details"></legend>
+    <fieldset class="group group--block" sid="g-address">
+      <legend><input type="text" name="group_title" value="Postal address"></legend>
+      <fieldset class="group group--sub" sid="g-geo">
+        <legend><input type="text" name="group_title" value="Country and region"></legend>
+        <label class="fld" sid="f-country"><span contenteditable>Country</span><input type="text" name="f_country" disabled placeholder="Text answer"></label>
+        <label class="fld" sid="f-region"><span contenteditable>Region</span><input type="text" name="f_region" disabled placeholder="Text answer"></label>
+      </fieldset>
+      <label class="fld" sid="f-street"><span contenteditable>Street</span><input type="text" name="f_street" disabled placeholder="Text answer"></label>
+      <label class="fld" sid="f-postcode"><span contenteditable>Postcode</span><input type="text" name="f_postcode" disabled placeholder="Text answer"></label>
+    </fieldset>
+    <label class="fld" sid="f-phone"><span contenteditable>Phone</span><input type="text" name="f_phone" disabled placeholder="Text answer"></label>
+    <label class="fld" sid="f-mobile"><span contenteditable>Mobile</span><input type="text" name="f_mobile" disabled placeholder="Text answer"></label>
+  </fieldset>
+  <fieldset class="group group--section" sid="g-extra">
+    <legend><input type="text" name="group_title" value="About the group"></legend>
+    <label class="fld" sid="f-size"><span contenteditable>Group size</span><input type="text" name="f_size" disabled placeholder="Text answer"></label>
+  </fieldset>
+</form>
+
+--- edit: ungroup-geo
+kind: unwrap
+actor: user
+note: Deletes the innermost group but keeps its fields, which drop into the address group.
+---
+<form class="builder" sid="builder">
+  <fieldset class="group group--section" sid="g-contact">
+    <legend><input type="text" name="group_title" value="Contact details"></legend>
+    <fieldset class="group group--block" sid="g-address">
+      <legend><input type="text" name="group_title" value="Postal address"></legend>
+      <label class="fld" sid="f-country"><span contenteditable>Country</span><input type="text" name="f_country" disabled placeholder="Text answer"></label>
+      <label class="fld" sid="f-region"><span contenteditable>Region</span><input type="text" name="f_region" disabled placeholder="Text answer"></label>
+      <label class="fld" sid="f-street"><span contenteditable>Street</span><input type="text" name="f_street" disabled placeholder="Text answer"></label>
+      <label class="fld" sid="f-postcode"><span contenteditable>Postcode</span><input type="text" name="f_postcode" disabled placeholder="Text answer"></label>
+    </fieldset>
+    <label class="fld" sid="f-phone"><span contenteditable>Phone</span><input type="text" name="f_phone" disabled placeholder="Text answer"></label>
+  </fieldset>
+  <fieldset class="group group--section" sid="g-extra">
+    <legend><input type="text" name="group_title" value="About the group"></legend>
+    <label class="fld" sid="f-size"><span contenteditable>Group size</span><input type="text" name="f_size" disabled placeholder="Text answer"></label>
+  </fieldset>
+</form>
+
+--- edit: agent-page-wrapper
+kind: wrap, reformat
+actor: agent
+note: An agent wraps both top-level sections in a new "Page 1" fieldset and indents everything one level.
+---
+<form class="builder" sid="builder">
+  <fieldset class="group group--page" sid="g-page">
+    <legend><input type="text" name="group_title" value="Page 1"></legend>
+    <fieldset class="group group--section" sid="g-contact">
+      <legend><input type="text" name="group_title" value="Contact details"></legend>
+      <fieldset class="group group--block" sid="g-address">
+        <legend><input type="text" name="group_title" value="Postal address"></legend>
+        <fieldset class="group group--sub" sid="g-geo">
+          <legend><input type="text" name="group_title" value="Country and region"></legend>
+          <label class="fld" sid="f-country"><span contenteditable>Country</span><input type="text" name="f_country" disabled placeholder="Text answer"></label>
+          <label class="fld" sid="f-region"><span contenteditable>Region</span><input type="text" name="f_region" disabled placeholder="Text answer"></label>
+        </fieldset>
+        <label class="fld" sid="f-street"><span contenteditable>Street</span><input type="text" name="f_street" disabled placeholder="Text answer"></label>
+        <label class="fld" sid="f-postcode"><span contenteditable>Postcode</span><input type="text" name="f_postcode" disabled placeholder="Text answer"></label>
+      </fieldset>
+      <label class="fld" sid="f-phone"><span contenteditable>Phone</span><input type="text" name="f_phone" disabled placeholder="Text answer"></label>
+    </fieldset>
+    <fieldset class="group group--section" sid="g-extra">
+      <legend><input type="text" name="group_title" value="About the group"></legend>
+      <label class="fld" sid="f-size"><span contenteditable>Group size</span><input type="text" name="f_size" disabled placeholder="Text answer"></label>
+    </fieldset>
+  </fieldset>
+</form>
+
+--- edit: editor-postcode-first
+kind: reorder
+actor: editor
+note: An editor puts Postcode above Street in the address group.
+---
+<form class="builder" sid="builder">
+  <fieldset class="group group--section" sid="g-contact">
+    <legend><input type="text" name="group_title" value="Contact details"></legend>
+    <fieldset class="group group--block" sid="g-address">
+      <legend><input type="text" name="group_title" value="Postal address"></legend>
+      <fieldset class="group group--sub" sid="g-geo">
+        <legend><input type="text" name="group_title" value="Country and region"></legend>
+        <label class="fld" sid="f-country"><span contenteditable>Country</span><input type="text" name="f_country" disabled placeholder="Text answer"></label>
+        <label class="fld" sid="f-region"><span contenteditable>Region</span><input type="text" name="f_region" disabled placeholder="Text answer"></label>
+      </fieldset>
+      <label class="fld" sid="f-postcode"><span contenteditable>Postcode</span><input type="text" name="f_postcode" disabled placeholder="Text answer"></label>
+      <label class="fld" sid="f-street"><span contenteditable>Street</span><input type="text" name="f_street" disabled placeholder="Text answer"></label>
+    </fieldset>
+    <label class="fld" sid="f-phone"><span contenteditable>Phone</span><input type="text" name="f_phone" disabled placeholder="Text answer"></label>
+  </fieldset>
+  <fieldset class="group group--section" sid="g-extra">
+    <legend><input type="text" name="group_title" value="About the group"></legend>
+    <label class="fld" sid="f-size"><span contenteditable>Group size</span><input type="text" name="f_size" disabled placeholder="Text answer"></label>
+  </fieldset>
+</form>
+
+--- both: rename-geo-group + add-mobile-field
+<form class="builder" sid="builder">
+  <fieldset class="group group--section" sid="g-contact">
+    <legend><input type="text" name="group_title" value="Contact details"></legend>
+    <fieldset class="group group--block" sid="g-address">
+      <legend><input type="text" name="group_title" value="Postal address"></legend>
+      <fieldset class="group group--sub" sid="g-geo">
+        <legend><input type="text" name="group_title" value="Location"></legend>
+        <label class="fld" sid="f-country"><span contenteditable>Country</span><input type="text" name="f_country" disabled placeholder="Text answer"></label>
+        <label class="fld" sid="f-region"><span contenteditable>Region</span><input type="text" name="f_region" disabled placeholder="Text answer"></label>
+      </fieldset>
+      <label class="fld" sid="f-street"><span contenteditable>Street</span><input type="text" name="f_street" disabled placeholder="Text answer"></label>
+      <label class="fld" sid="f-postcode"><span contenteditable>Postcode</span><input type="text" name="f_postcode" disabled placeholder="Text answer"></label>
+    </fieldset>
+    <label class="fld" sid="f-phone"><span contenteditable>Phone</span><input type="text" name="f_phone" disabled placeholder="Text answer"></label>
+    <label class="fld" sid="f-mobile"><span contenteditable>Mobile</span><input type="text" name="f_mobile" disabled placeholder="Text answer"></label>
+  </fieldset>
+  <fieldset class="group group--section" sid="g-extra">
+    <legend><input type="text" name="group_title" value="About the group"></legend>
+    <label class="fld" sid="f-size"><span contenteditable>Group size</span><input type="text" name="f_size" disabled placeholder="Text answer"></label>
+  </fieldset>
+</form>
+
+=== base: builder-with-live-preview
+context: Contact form builder with a field editor on the left and a live preview on the right; every field exists twice, as a card and as a preview control. Compact markup.
+tags: forms, compact, repeated-siblings, mirrored-content, form-state
+
+--- before
+<div class="studio" sid="studio"><div class="studio__editor" sid="editor"><h3>Fields</h3><ul class="fields" sortable="fields">
+<li class="fcard" sid="c-name"><input type="text" name="label" value="Your name"><select name="type"><option value="text" selected>Text</option><option value="email">Email</option><option value="long">Long text</option></select><label><input type="checkbox" name="required" checked> Required</label></li>
+<li class="fcard" sid="c-email"><input type="text" name="label" value="Email address"><select name="type"><option value="text">Text</option><option value="email" selected>Email</option><option value="long">Long text</option></select><label><input type="checkbox" name="required" checked> Required</label></li>
+<li class="fcard" sid="c-msg"><input type="text" name="label" value="Message"><select name="type"><option value="text">Text</option><option value="email">Email</option><option value="long" selected>Long text</option></select><label><input type="checkbox" name="required"> Required</label></li>
+</ul></div><div class="studio__preview" sid="preview"><h3>Preview</h3><form class="pv"><label class="pv__field" sid="p-name"><span>Your name <i>*</i></span><input type="text" name="pv_name"></label><label class="pv__field" sid="p-email"><span>Email address <i>*</i></span><input type="email" name="pv_email"></label><label class="pv__field" sid="p-msg"><span>Message</span><textarea name="pv_msg"></textarea></label><button type="button" disabled>Send</button></form></div></div>
+
+--- edit: rename-name-field
+kind: text-edit, form-state
+actor: user
+note: Renames the first field to "Full name"; the label changes in the card and in the preview.
+---
+<div class="studio" sid="studio"><div class="studio__editor" sid="editor"><h3>Fields</h3><ul class="fields" sortable="fields">
+<li class="fcard" sid="c-name"><input type="text" name="label" value="Full name"><select name="type"><option value="text" selected>Text</option><option value="email">Email</option><option value="long">Long text</option></select><label><input type="checkbox" name="required" checked> Required</label></li>
+<li class="fcard" sid="c-email"><input type="text" name="label" value="Email address"><select name="type"><option value="text">Text</option><option value="email" selected>Email</option><option value="long">Long text</option></select><label><input type="checkbox" name="required" checked> Required</label></li>
+<li class="fcard" sid="c-msg"><input type="text" name="label" value="Message"><select name="type"><option value="text">Text</option><option value="email">Email</option><option value="long" selected>Long text</option></select><label><input type="checkbox" name="required"> Required</label></li>
+</ul></div><div class="studio__preview" sid="preview"><h3>Preview</h3><form class="pv"><label class="pv__field" sid="p-name"><span>Full name <i>*</i></span><input type="text" name="pv_name"></label><label class="pv__field" sid="p-email"><span>Email address <i>*</i></span><input type="email" name="pv_email"></label><label class="pv__field" sid="p-msg"><span>Message</span><textarea name="pv_msg"></textarea></label><button type="button" disabled>Send</button></form></div></div>
+
+--- edit: message-to-short
+kind: form-state, retag
+actor: user
+note: Changes the Message field from Long text to Text; the preview textarea becomes an input.
+---
+<div class="studio" sid="studio"><div class="studio__editor" sid="editor"><h3>Fields</h3><ul class="fields" sortable="fields">
+<li class="fcard" sid="c-name"><input type="text" name="label" value="Your name"><select name="type"><option value="text" selected>Text</option><option value="email">Email</option><option value="long">Long text</option></select><label><input type="checkbox" name="required" checked> Required</label></li>
+<li class="fcard" sid="c-email"><input type="text" name="label" value="Email address"><select name="type"><option value="text">Text</option><option value="email" selected>Email</option><option value="long">Long text</option></select><label><input type="checkbox" name="required" checked> Required</label></li>
+<li class="fcard" sid="c-msg"><input type="text" name="label" value="Message"><select name="type"><option value="text" selected>Text</option><option value="email">Email</option><option value="long">Long text</option></select><label><input type="checkbox" name="required"> Required</label></li>
+</ul></div><div class="studio__preview" sid="preview"><h3>Preview</h3><form class="pv"><label class="pv__field" sid="p-name"><span>Your name <i>*</i></span><input type="text" name="pv_name"></label><label class="pv__field" sid="p-email"><span>Email address <i>*</i></span><input type="email" name="pv_email"></label><label class="pv__field" sid="p-msg"><span>Message</span><input type="text" name="pv_msg"></label><button type="button" disabled>Send</button></form></div></div>
+
+--- edit: delete-email
+kind: delete-element
+actor: user
+note: Deletes the Email field; its card and its preview control both go.
+---
+<div class="studio" sid="studio"><div class="studio__editor" sid="editor"><h3>Fields</h3><ul class="fields" sortable="fields">
+<li class="fcard" sid="c-name"><input type="text" name="label" value="Your name"><select name="type"><option value="text" selected>Text</option><option value="email">Email</option><option value="long">Long text</option></select><label><input type="checkbox" name="required" checked> Required</label></li>
+<li class="fcard" sid="c-msg"><input type="text" name="label" value="Message"><select name="type"><option value="text">Text</option><option value="email">Email</option><option value="long" selected>Long text</option></select><label><input type="checkbox" name="required"> Required</label></li>
+</ul></div><div class="studio__preview" sid="preview"><h3>Preview</h3><form class="pv"><label class="pv__field" sid="p-name"><span>Your name <i>*</i></span><input type="text" name="pv_name"></label><label class="pv__field" sid="p-msg"><span>Message</span><textarea name="pv_msg"></textarea></label><button type="button" disabled>Send</button></form></div></div>
+
+--- edit: add-phone
+kind: insert-element
+actor: user
+note: Adds a Phone number field at the end, in the card list and in the preview.
+---
+<div class="studio" sid="studio"><div class="studio__editor" sid="editor"><h3>Fields</h3><ul class="fields" sortable="fields">
+<li class="fcard" sid="c-name"><input type="text" name="label" value="Your name"><select name="type"><option value="text" selected>Text</option><option value="email">Email</option><option value="long">Long text</option></select><label><input type="checkbox" name="required" checked> Required</label></li>
+<li class="fcard" sid="c-email"><input type="text" name="label" value="Email address"><select name="type"><option value="text">Text</option><option value="email" selected>Email</option><option value="long">Long text</option></select><label><input type="checkbox" name="required" checked> Required</label></li>
+<li class="fcard" sid="c-msg"><input type="text" name="label" value="Message"><select name="type"><option value="text">Text</option><option value="email">Email</option><option value="long" selected>Long text</option></select><label><input type="checkbox" name="required"> Required</label></li>
+<li class="fcard" sid="c-phone"><input type="text" name="label" value="Phone number"><select name="type"><option value="text" selected>Text</option><option value="email">Email</option><option value="long">Long text</option></select><label><input type="checkbox" name="required"> Required</label></li>
+</ul></div><div class="studio__preview" sid="preview"><h3>Preview</h3><form class="pv"><label class="pv__field" sid="p-name"><span>Your name <i>*</i></span><input type="text" name="pv_name"></label><label class="pv__field" sid="p-email"><span>Email address <i>*</i></span><input type="email" name="pv_email"></label><label class="pv__field" sid="p-msg"><span>Message</span><textarea name="pv_msg"></textarea></label><label class="pv__field" sid="p-phone"><span>Phone number</span><input type="text" name="pv_phone"></label><button type="button" disabled>Send</button></form></div></div>
+
+--- edit: agent-placeholders
+kind: attr-change, text-edit, multi
+actor: agent
+note: An agent renames the first field to "Name" and adds placeholders to the preview controls.
+---
+<div class="studio" sid="studio"><div class="studio__editor" sid="editor"><h3>Fields</h3><ul class="fields" sortable="fields">
+<li class="fcard" sid="c-name"><input type="text" name="label" value="Name"><select name="type"><option value="text" selected>Text</option><option value="email">Email</option><option value="long">Long text</option></select><label><input type="checkbox" name="required" checked> Required</label></li>
+<li class="fcard" sid="c-email"><input type="text" name="label" value="Email address"><select name="type"><option value="text">Text</option><option value="email" selected>Email</option><option value="long">Long text</option></select><label><input type="checkbox" name="required" checked> Required</label></li>
+<li class="fcard" sid="c-msg"><input type="text" name="label" value="Message"><select name="type"><option value="text">Text</option><option value="email">Email</option><option value="long" selected>Long text</option></select><label><input type="checkbox" name="required"> Required</label></li>
+</ul></div><div class="studio__preview" sid="preview"><h3>Preview</h3><form class="pv"><label class="pv__field" sid="p-name"><span>Name <i>*</i></span><input type="text" name="pv_name" placeholder="Jordan Lee"></label><label class="pv__field" sid="p-email"><span>Email address <i>*</i></span><input type="email" name="pv_email" placeholder="jordan@example.com"></label><label class="pv__field" sid="p-msg"><span>Message</span><textarea name="pv_msg" placeholder="How can we help?"></textarea></label><button type="button" disabled>Send</button></form></div></div>
+
+--- edit: editor-email-first
+kind: reorder
+actor: editor
+note: An editor moves the Email field above the name field in both lists.
+---
+<div class="studio" sid="studio"><div class="studio__editor" sid="editor"><h3>Fields</h3><ul class="fields" sortable="fields">
+<li class="fcard" sid="c-email"><input type="text" name="label" value="Email address"><select name="type"><option value="text">Text</option><option value="email" selected>Email</option><option value="long">Long text</option></select><label><input type="checkbox" name="required" checked> Required</label></li>
+<li class="fcard" sid="c-name"><input type="text" name="label" value="Your name"><select name="type"><option value="text" selected>Text</option><option value="email">Email</option><option value="long">Long text</option></select><label><input type="checkbox" name="required" checked> Required</label></li>
+<li class="fcard" sid="c-msg"><input type="text" name="label" value="Message"><select name="type"><option value="text">Text</option><option value="email">Email</option><option value="long" selected>Long text</option></select><label><input type="checkbox" name="required"> Required</label></li>
+</ul></div><div class="studio__preview" sid="preview"><h3>Preview</h3><form class="pv"><label class="pv__field" sid="p-email"><span>Email address <i>*</i></span><input type="email" name="pv_email"></label><label class="pv__field" sid="p-name"><span>Your name <i>*</i></span><input type="text" name="pv_name"></label><label class="pv__field" sid="p-msg"><span>Message</span><textarea name="pv_msg"></textarea></label><button type="button" disabled>Send</button></form></div></div>
+
+--- both: message-to-short + add-phone
+<div class="studio" sid="studio"><div class="studio__editor" sid="editor"><h3>Fields</h3><ul class="fields" sortable="fields">
+<li class="fcard" sid="c-name"><input type="text" name="label" value="Your name"><select name="type"><option value="text" selected>Text</option><option value="email">Email</option><option value="long">Long text</option></select><label><input type="checkbox" name="required" checked> Required</label></li>
+<li class="fcard" sid="c-email"><input type="text" name="label" value="Email address"><select name="type"><option value="text">Text</option><option value="email" selected>Email</option><option value="long">Long text</option></select><label><input type="checkbox" name="required" checked> Required</label></li>
+<li class="fcard" sid="c-msg"><input type="text" name="label" value="Message"><select name="type"><option value="text" selected>Text</option><option value="email">Email</option><option value="long">Long text</option></select><label><input type="checkbox" name="required"> Required</label></li>
+<li class="fcard" sid="c-phone"><input type="text" name="label" value="Phone number"><select name="type"><option value="text" selected>Text</option><option value="email">Email</option><option value="long">Long text</option></select><label><input type="checkbox" name="required"> Required</label></li>
+</ul></div><div class="studio__preview" sid="preview"><h3>Preview</h3><form class="pv"><label class="pv__field" sid="p-name"><span>Your name <i>*</i></span><input type="text" name="pv_name"></label><label class="pv__field" sid="p-email"><span>Email address <i>*</i></span><input type="email" name="pv_email"></label><label class="pv__field" sid="p-msg"><span>Message</span><input type="text" name="pv_msg"></label><label class="pv__field" sid="p-phone"><span>Phone number</span><input type="text" name="pv_phone"></label><button type="button" disabled>Send</button></form></div></div>
+
+=== base: question-type-switcher
+context: Survey builder where each question card has a type select (multiple choice, checkboxes, short answer, paragraph) and a disabled preview of its answer area.
+tags: forms, form-state, repeated-siblings, replace-subtree, pretty-printed
+
+--- before
+<section class="q-builder" sid="qb">
+  <article class="qcard" sid="qc-heard">
+    <header><input type="text" name="title" value="How did you hear about us?"><select name="qtype"><option value="radio" selected>Multiple choice</option><option value="checkbox">Checkboxes</option><option value="short">Short answer</option><option value="long">Paragraph</option></select></header>
+    <div class="answer" sid="qc-heard-ans">
+      <label><input type="radio" name="a1" disabled> <input type="text" name="o1" value="A friend"></label>
+      <label><input type="radio" name="a1" disabled> <input type="text" name="o1" value="Search engine"></label>
+      <label><input type="radio" name="a1" disabled> <input type="text" name="o1" value="Social media"></label>
+    </div>
+  </article>
+  <article class="qcard" sid="qc-days">
+    <header><input type="text" name="title" value="Which days can you attend?"><select name="qtype"><option value="radio">Multiple choice</option><option value="checkbox" selected>Checkboxes</option><option value="short">Short answer</option><option value="long">Paragraph</option></select></header>
+    <div class="answer" sid="qc-days-ans">
+      <label><input type="checkbox" name="a2" disabled> <input type="text" name="o2" value="Saturday"></label>
+      <label><input type="checkbox" name="a2" disabled> <input type="text" name="o2" value="Sunday"></label>
+    </div>
+  </article>
+  <article class="qcard" sid="qc-else">
+    <header><input type="text" name="title" value="Anything else we should know?"><select name="qtype"><option value="radio">Multiple choice</option><option value="checkbox">Checkboxes</option><option value="short">Short answer</option><option value="long" selected>Paragraph</option></select></header>
+    <div class="answer" sid="qc-else-ans">
+      <textarea name="long-3" rows="3" disabled placeholder="Long answer text"></textarea>
+    </div>
+  </article>
+</section>
+
+--- edit: heard-to-checkbox
+kind: form-state, attr-change
+actor: user
+note: Changes question 1 from Multiple choice to Checkboxes; the same option rows now use checkbox inputs.
+---
+<section class="q-builder" sid="qb">
+  <article class="qcard" sid="qc-heard">
+    <header><input type="text" name="title" value="How did you hear about us?"><select name="qtype"><option value="radio">Multiple choice</option><option value="checkbox" selected>Checkboxes</option><option value="short">Short answer</option><option value="long">Paragraph</option></select></header>
+    <div class="answer" sid="qc-heard-ans">
+      <label><input type="checkbox" name="a1" disabled> <input type="text" name="o1" value="A friend"></label>
+      <label><input type="checkbox" name="a1" disabled> <input type="text" name="o1" value="Search engine"></label>
+      <label><input type="checkbox" name="a1" disabled> <input type="text" name="o1" value="Social media"></label>
+    </div>
+  </article>
+  <article class="qcard" sid="qc-days">
+    <header><input type="text" name="title" value="Which days can you attend?"><select name="qtype"><option value="radio">Multiple choice</option><option value="checkbox" selected>Checkboxes</option><option value="short">Short answer</option><option value="long">Paragraph</option></select></header>
+    <div class="answer" sid="qc-days-ans">
+      <label><input type="checkbox" name="a2" disabled> <input type="text" name="o2" value="Saturday"></label>
+      <label><input type="checkbox" name="a2" disabled> <input type="text" name="o2" value="Sunday"></label>
+    </div>
+  </article>
+  <article class="qcard" sid="qc-else">
+    <header><input type="text" name="title" value="Anything else we should know?"><select name="qtype"><option value="radio">Multiple choice</option><option value="checkbox">Checkboxes</option><option value="short">Short answer</option><option value="long" selected>Paragraph</option></select></header>
+    <div class="answer" sid="qc-else-ans">
+      <textarea name="long-3" rows="3" disabled placeholder="Long answer text"></textarea>
+    </div>
+  </article>
+</section>
+
+--- edit: heard-to-short
+kind: form-state, replace-subtree
+actor: user
+note: Changes question 1 to Short answer; the option rows are replaced by one text input.
+---
+<section class="q-builder" sid="qb">
+  <article class="qcard" sid="qc-heard">
+    <header><input type="text" name="title" value="How did you hear about us?"><select name="qtype"><option value="radio">Multiple choice</option><option value="checkbox">Checkboxes</option><option value="short" selected>Short answer</option><option value="long">Paragraph</option></select></header>
+    <div class="answer" sid="qc-heard-ans">
+      <input type="text" name="short-1" disabled placeholder="Short answer text">
+    </div>
+  </article>
+  <article class="qcard" sid="qc-days">
+    <header><input type="text" name="title" value="Which days can you attend?"><select name="qtype"><option value="radio">Multiple choice</option><option value="checkbox" selected>Checkboxes</option><option value="short">Short answer</option><option value="long">Paragraph</option></select></header>
+    <div class="answer" sid="qc-days-ans">
+      <label><input type="checkbox" name="a2" disabled> <input type="text" name="o2" value="Saturday"></label>
+      <label><input type="checkbox" name="a2" disabled> <input type="text" name="o2" value="Sunday"></label>
+    </div>
+  </article>
+  <article class="qcard" sid="qc-else">
+    <header><input type="text" name="title" value="Anything else we should know?"><select name="qtype"><option value="radio">Multiple choice</option><option value="checkbox">Checkboxes</option><option value="short">Short answer</option><option value="long" selected>Paragraph</option></select></header>
+    <div class="answer" sid="qc-else-ans">
+      <textarea name="long-3" rows="3" disabled placeholder="Long answer text"></textarea>
+    </div>
+  </article>
+</section>
+
+--- edit: else-to-short
+kind: form-state, retag
+actor: user
+note: Changes question 3 from Paragraph to Short answer; the textarea becomes a text input.
+---
+<section class="q-builder" sid="qb">
+  <article class="qcard" sid="qc-heard">
+    <header><input type="text" name="title" value="How did you hear about us?"><select name="qtype"><option value="radio" selected>Multiple choice</option><option value="checkbox">Checkboxes</option><option value="short">Short answer</option><option value="long">Paragraph</option></select></header>
+    <div class="answer" sid="qc-heard-ans">
+      <label><input type="radio" name="a1" disabled> <input type="text" name="o1" value="A friend"></label>
+      <label><input type="radio" name="a1" disabled> <input type="text" name="o1" value="Search engine"></label>
+      <label><input type="radio" name="a1" disabled> <input type="text" name="o1" value="Social media"></label>
+    </div>
+  </article>
+  <article class="qcard" sid="qc-days">
+    <header><input type="text" name="title" value="Which days can you attend?"><select name="qtype"><option value="radio">Multiple choice</option><option value="checkbox" selected>Checkboxes</option><option value="short">Short answer</option><option value="long">Paragraph</option></select></header>
+    <div class="answer" sid="qc-days-ans">
+      <label><input type="checkbox" name="a2" disabled> <input type="text" name="o2" value="Saturday"></label>
+      <label><input type="checkbox" name="a2" disabled> <input type="text" name="o2" value="Sunday"></label>
+    </div>
+  </article>
+  <article class="qcard" sid="qc-else">
+    <header><input type="text" name="title" value="Anything else we should know?"><select name="qtype"><option value="radio">Multiple choice</option><option value="checkbox">Checkboxes</option><option value="short" selected>Short answer</option><option value="long">Paragraph</option></select></header>
+    <div class="answer" sid="qc-else-ans">
+      <input type="text" name="short-3" disabled placeholder="Short answer text">
+    </div>
+  </article>
+</section>
+
+--- edit: days-add-both
+kind: insert-element
+actor: user
+note: Adds a third option, "Both days", to question 2.
+---
+<section class="q-builder" sid="qb">
+  <article class="qcard" sid="qc-heard">
+    <header><input type="text" name="title" value="How did you hear about us?"><select name="qtype"><option value="radio" selected>Multiple choice</option><option value="checkbox">Checkboxes</option><option value="short">Short answer</option><option value="long">Paragraph</option></select></header>
+    <div class="answer" sid="qc-heard-ans">
+      <label><input type="radio" name="a1" disabled> <input type="text" name="o1" value="A friend"></label>
+      <label><input type="radio" name="a1" disabled> <input type="text" name="o1" value="Search engine"></label>
+      <label><input type="radio" name="a1" disabled> <input type="text" name="o1" value="Social media"></label>
+    </div>
+  </article>
+  <article class="qcard" sid="qc-days">
+    <header><input type="text" name="title" value="Which days can you attend?"><select name="qtype"><option value="radio">Multiple choice</option><option value="checkbox" selected>Checkboxes</option><option value="short">Short answer</option><option value="long">Paragraph</option></select></header>
+    <div class="answer" sid="qc-days-ans">
+      <label><input type="checkbox" name="a2" disabled> <input type="text" name="o2" value="Saturday"></label>
+      <label><input type="checkbox" name="a2" disabled> <input type="text" name="o2" value="Sunday"></label>
+      <label><input type="checkbox" name="a2" disabled> <input type="text" name="o2" value="Both days"></label>
+    </div>
+  </article>
+  <article class="qcard" sid="qc-else">
+    <header><input type="text" name="title" value="Anything else we should know?"><select name="qtype"><option value="radio">Multiple choice</option><option value="checkbox">Checkboxes</option><option value="short">Short answer</option><option value="long" selected>Paragraph</option></select></header>
+    <div class="answer" sid="qc-else-ans">
+      <textarea name="long-3" rows="3" disabled placeholder="Long answer text"></textarea>
+    </div>
+  </article>
+</section>
+
+--- edit: agent-add-other
+kind: insert-element, text-edit
+actor: agent
+note: An agent adds an "Other" option to question 1 and rewords its title.
+---
+<section class="q-builder" sid="qb">
+  <article class="qcard" sid="qc-heard">
+    <header><input type="text" name="title" value="How did you first hear about us?"><select name="qtype"><option value="radio" selected>Multiple choice</option><option value="checkbox">Checkboxes</option><option value="short">Short answer</option><option value="long">Paragraph</option></select></header>
+    <div class="answer" sid="qc-heard-ans">
+      <label><input type="radio" name="a1" disabled> <input type="text" name="o1" value="A friend"></label>
+      <label><input type="radio" name="a1" disabled> <input type="text" name="o1" value="Search engine"></label>
+      <label><input type="radio" name="a1" disabled> <input type="text" name="o1" value="Social media"></label>
+      <label><input type="radio" name="a1" disabled> <input type="text" name="o1" value="Other"></label>
+    </div>
+  </article>
+  <article class="qcard" sid="qc-days">
+    <header><input type="text" name="title" value="Which days can you attend?"><select name="qtype"><option value="radio">Multiple choice</option><option value="checkbox" selected>Checkboxes</option><option value="short">Short answer</option><option value="long">Paragraph</option></select></header>
+    <div class="answer" sid="qc-days-ans">
+      <label><input type="checkbox" name="a2" disabled> <input type="text" name="o2" value="Saturday"></label>
+      <label><input type="checkbox" name="a2" disabled> <input type="text" name="o2" value="Sunday"></label>
+    </div>
+  </article>
+  <article class="qcard" sid="qc-else">
+    <header><input type="text" name="title" value="Anything else we should know?"><select name="qtype"><option value="radio">Multiple choice</option><option value="checkbox">Checkboxes</option><option value="short">Short answer</option><option value="long" selected>Paragraph</option></select></header>
+    <div class="answer" sid="qc-else-ans">
+      <textarea name="long-3" rows="3" disabled placeholder="Long answer text"></textarea>
+    </div>
+  </article>
+</section>
+
+--- edit: editor-swap-first-two
+kind: reorder
+actor: editor
+note: An editor swaps question 1 and question 2 in the source.
+---
+<section class="q-builder" sid="qb">
+  <article class="qcard" sid="qc-days">
+    <header><input type="text" name="title" value="Which days can you attend?"><select name="qtype"><option value="radio">Multiple choice</option><option value="checkbox" selected>Checkboxes</option><option value="short">Short answer</option><option value="long">Paragraph</option></select></header>
+    <div class="answer" sid="qc-days-ans">
+      <label><input type="checkbox" name="a2" disabled> <input type="text" name="o2" value="Saturday"></label>
+      <label><input type="checkbox" name="a2" disabled> <input type="text" name="o2" value="Sunday"></label>
+    </div>
+  </article>
+  <article class="qcard" sid="qc-heard">
+    <header><input type="text" name="title" value="How did you hear about us?"><select name="qtype"><option value="radio" selected>Multiple choice</option><option value="checkbox">Checkboxes</option><option value="short">Short answer</option><option value="long">Paragraph</option></select></header>
+    <div class="answer" sid="qc-heard-ans">
+      <label><input type="radio" name="a1" disabled> <input type="text" name="o1" value="A friend"></label>
+      <label><input type="radio" name="a1" disabled> <input type="text" name="o1" value="Search engine"></label>
+      <label><input type="radio" name="a1" disabled> <input type="text" name="o1" value="Social media"></label>
+    </div>
+  </article>
+  <article class="qcard" sid="qc-else">
+    <header><input type="text" name="title" value="Anything else we should know?"><select name="qtype"><option value="radio">Multiple choice</option><option value="checkbox">Checkboxes</option><option value="short">Short answer</option><option value="long" selected>Paragraph</option></select></header>
+    <div class="answer" sid="qc-else-ans">
+      <textarea name="long-3" rows="3" disabled placeholder="Long answer text"></textarea>
+    </div>
+  </article>
+</section>
+
+--- both: days-add-both + else-to-short
+<section class="q-builder" sid="qb">
+  <article class="qcard" sid="qc-heard">
+    <header><input type="text" name="title" value="How did you hear about us?"><select name="qtype"><option value="radio" selected>Multiple choice</option><option value="checkbox">Checkboxes</option><option value="short">Short answer</option><option value="long">Paragraph</option></select></header>
+    <div class="answer" sid="qc-heard-ans">
+      <label><input type="radio" name="a1" disabled> <input type="text" name="o1" value="A friend"></label>
+      <label><input type="radio" name="a1" disabled> <input type="text" name="o1" value="Search engine"></label>
+      <label><input type="radio" name="a1" disabled> <input type="text" name="o1" value="Social media"></label>
+    </div>
+  </article>
+  <article class="qcard" sid="qc-days">
+    <header><input type="text" name="title" value="Which days can you attend?"><select name="qtype"><option value="radio">Multiple choice</option><option value="checkbox" selected>Checkboxes</option><option value="short">Short answer</option><option value="long">Paragraph</option></select></header>
+    <div class="answer" sid="qc-days-ans">
+      <label><input type="checkbox" name="a2" disabled> <input type="text" name="o2" value="Saturday"></label>
+      <label><input type="checkbox" name="a2" disabled> <input type="text" name="o2" value="Sunday"></label>
+      <label><input type="checkbox" name="a2" disabled> <input type="text" name="o2" value="Both days"></label>
+    </div>
+  </article>
+  <article class="qcard" sid="qc-else">
+    <header><input type="text" name="title" value="Anything else we should know?"><select name="qtype"><option value="radio">Multiple choice</option><option value="checkbox">Checkboxes</option><option value="short" selected>Short answer</option><option value="long">Paragraph</option></select></header>
+    <div class="answer" sid="qc-else-ans">
+      <input type="text" name="short-3" disabled placeholder="Short answer text">
+    </div>
+  </article>
+</section>
+
+=== base: conditional-rules-builder
+context: Rules editor of a form builder: each rule is a sentence made of selects and a text input, in a sortable list with a rule counter.
+tags: forms, form-state, repeated-siblings, derived-values, pretty-printed
+
+--- before
+<section class="rules" sid="rules">
+  <h3>Show or hide fields</h3>
+  <p class="rules__count" sid="count">3 rules</p>
+  <ol class="rule-list" sortable="rules" sid="list">
+    <li class="rule" sid="r-teacher">
+      <span>If</span>
+      <select name="when_field"><option selected>Role</option><option>Team size</option><option>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Teacher">
+      <span>then</span>
+      <select name="action"><option selected>show</option><option>hide</option><option>require</option></select>
+      <select name="target"><option selected>School name</option><option>Team size</option><option>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+    <li class="rule" sid="r-student">
+      <span>If</span>
+      <select name="when_field"><option selected>Role</option><option>Team size</option><option>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Student">
+      <span>then</span>
+      <select name="action"><option selected>show</option><option>hide</option><option>require</option></select>
+      <select name="target"><option selected>School name</option><option>Team size</option><option>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+    <li class="rule" sid="r-de">
+      <span>If</span>
+      <select name="when_field"><option>Role</option><option>Team size</option><option selected>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Germany">
+      <span>then</span>
+      <select name="action"><option>show</option><option>hide</option><option selected>require</option></select>
+      <select name="target"><option>School name</option><option>Team size</option><option selected>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+  </ol>
+  <button type="button" class="btn" sid="add-rule">Add rule</button>
+</section>
+
+--- edit: student-value
+kind: form-state
+actor: user
+note: Changes the value in the Student rule to "Student or intern".
+---
+<section class="rules" sid="rules">
+  <h3>Show or hide fields</h3>
+  <p class="rules__count" sid="count">3 rules</p>
+  <ol class="rule-list" sortable="rules" sid="list">
+    <li class="rule" sid="r-teacher">
+      <span>If</span>
+      <select name="when_field"><option selected>Role</option><option>Team size</option><option>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Teacher">
+      <span>then</span>
+      <select name="action"><option selected>show</option><option>hide</option><option>require</option></select>
+      <select name="target"><option selected>School name</option><option>Team size</option><option>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+    <li class="rule" sid="r-student">
+      <span>If</span>
+      <select name="when_field"><option selected>Role</option><option>Team size</option><option>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Student or intern">
+      <span>then</span>
+      <select name="action"><option selected>show</option><option>hide</option><option>require</option></select>
+      <select name="target"><option selected>School name</option><option>Team size</option><option>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+    <li class="rule" sid="r-de">
+      <span>If</span>
+      <select name="when_field"><option>Role</option><option>Team size</option><option selected>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Germany">
+      <span>then</span>
+      <select name="action"><option>show</option><option>hide</option><option selected>require</option></select>
+      <select name="target"><option>School name</option><option>Team size</option><option selected>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+  </ol>
+  <button type="button" class="btn" sid="add-rule">Add rule</button>
+</section>
+
+--- edit: add-rule
+kind: insert-element, text-edit
+actor: user
+note: Presses Add rule; a rule is cloned from the template with the first option of every select and an empty value.
+---
+<section class="rules" sid="rules">
+  <h3>Show or hide fields</h3>
+  <p class="rules__count" sid="count">4 rules</p>
+  <ol class="rule-list" sortable="rules" sid="list">
+    <li class="rule" sid="r-teacher">
+      <span>If</span>
+      <select name="when_field"><option selected>Role</option><option>Team size</option><option>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Teacher">
+      <span>then</span>
+      <select name="action"><option selected>show</option><option>hide</option><option>require</option></select>
+      <select name="target"><option selected>School name</option><option>Team size</option><option>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+    <li class="rule" sid="r-student">
+      <span>If</span>
+      <select name="when_field"><option selected>Role</option><option>Team size</option><option>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Student">
+      <span>then</span>
+      <select name="action"><option selected>show</option><option>hide</option><option>require</option></select>
+      <select name="target"><option selected>School name</option><option>Team size</option><option>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+    <li class="rule" sid="r-de">
+      <span>If</span>
+      <select name="when_field"><option>Role</option><option>Team size</option><option selected>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Germany">
+      <span>then</span>
+      <select name="action"><option>show</option><option>hide</option><option selected>require</option></select>
+      <select name="target"><option>School name</option><option>Team size</option><option selected>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+    <li class="rule" sid="r-new">
+      <span>If</span>
+      <select name="when_field"><option selected>Role</option><option>Team size</option><option>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="">
+      <span>then</span>
+      <select name="action"><option selected>show</option><option>hide</option><option>require</option></select>
+      <select name="target"><option selected>School name</option><option>Team size</option><option>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+  </ol>
+  <button type="button" class="btn" sid="add-rule">Add rule</button>
+</section>
+
+--- edit: duplicate-teacher-rule
+kind: duplicate, text-edit
+actor: user
+note: Duplicates the Teacher rule so it can be changed into a new one; the counter reads 4 rules.
+---
+<section class="rules" sid="rules">
+  <h3>Show or hide fields</h3>
+  <p class="rules__count" sid="count">4 rules</p>
+  <ol class="rule-list" sortable="rules" sid="list">
+    <li class="rule" sid="r-teacher">
+      <span>If</span>
+      <select name="when_field"><option selected>Role</option><option>Team size</option><option>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Teacher">
+      <span>then</span>
+      <select name="action"><option selected>show</option><option>hide</option><option>require</option></select>
+      <select name="target"><option selected>School name</option><option>Team size</option><option>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+    <li class="rule" sid="r-teacher-copy">
+      <span>If</span>
+      <select name="when_field"><option selected>Role</option><option>Team size</option><option>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Teacher">
+      <span>then</span>
+      <select name="action"><option selected>show</option><option>hide</option><option>require</option></select>
+      <select name="target"><option selected>School name</option><option>Team size</option><option>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+    <li class="rule" sid="r-student">
+      <span>If</span>
+      <select name="when_field"><option selected>Role</option><option>Team size</option><option>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Student">
+      <span>then</span>
+      <select name="action"><option selected>show</option><option>hide</option><option>require</option></select>
+      <select name="target"><option selected>School name</option><option>Team size</option><option>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+    <li class="rule" sid="r-de">
+      <span>If</span>
+      <select name="when_field"><option>Role</option><option>Team size</option><option selected>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Germany">
+      <span>then</span>
+      <select name="action"><option>show</option><option>hide</option><option selected>require</option></select>
+      <select name="target"><option>School name</option><option>Team size</option><option selected>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+  </ol>
+  <button type="button" class="btn" sid="add-rule">Add rule</button>
+</section>
+
+--- edit: delete-student-rule
+kind: delete-element, text-edit
+actor: user
+note: Deletes the Student rule; the counter reads 2 rules.
+---
+<section class="rules" sid="rules">
+  <h3>Show or hide fields</h3>
+  <p class="rules__count" sid="count">2 rules</p>
+  <ol class="rule-list" sortable="rules" sid="list">
+    <li class="rule" sid="r-teacher">
+      <span>If</span>
+      <select name="when_field"><option selected>Role</option><option>Team size</option><option>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Teacher">
+      <span>then</span>
+      <select name="action"><option selected>show</option><option>hide</option><option>require</option></select>
+      <select name="target"><option selected>School name</option><option>Team size</option><option>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+    <li class="rule" sid="r-de">
+      <span>If</span>
+      <select name="when_field"><option>Role</option><option>Team size</option><option selected>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Germany">
+      <span>then</span>
+      <select name="action"><option>show</option><option>hide</option><option selected>require</option></select>
+      <select name="target"><option>School name</option><option>Team size</option><option selected>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+  </ol>
+  <button type="button" class="btn" sid="add-rule">Add rule</button>
+</section>
+
+--- edit: agent-merge-roles
+kind: join-block, text-edit
+actor: agent
+note: An agent merges the Teacher and Student rules into one rule with the value "Teacher or Student".
+---
+<section class="rules" sid="rules">
+  <h3>Show or hide fields</h3>
+  <p class="rules__count" sid="count">2 rules</p>
+  <ol class="rule-list" sortable="rules" sid="list">
+    <li class="rule" sid="r-teacher">
+      <span>If</span>
+      <select name="when_field"><option selected>Role</option><option>Team size</option><option>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Teacher or Student">
+      <span>then</span>
+      <select name="action"><option selected>show</option><option>hide</option><option>require</option></select>
+      <select name="target"><option selected>School name</option><option>Team size</option><option>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+    <li class="rule" sid="r-de">
+      <span>If</span>
+      <select name="when_field"><option>Role</option><option>Team size</option><option selected>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Germany">
+      <span>then</span>
+      <select name="action"><option>show</option><option>hide</option><option selected>require</option></select>
+      <select name="target"><option>School name</option><option>Team size</option><option selected>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+  </ol>
+  <button type="button" class="btn" sid="add-rule">Add rule</button>
+</section>
+
+--- edit: germany-first
+kind: reorder
+actor: editor
+note: An editor moves the Germany rule to the top of the list.
+---
+<section class="rules" sid="rules">
+  <h3>Show or hide fields</h3>
+  <p class="rules__count" sid="count">3 rules</p>
+  <ol class="rule-list" sortable="rules" sid="list">
+    <li class="rule" sid="r-de">
+      <span>If</span>
+      <select name="when_field"><option>Role</option><option>Team size</option><option selected>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Germany">
+      <span>then</span>
+      <select name="action"><option>show</option><option>hide</option><option selected>require</option></select>
+      <select name="target"><option>School name</option><option>Team size</option><option selected>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+    <li class="rule" sid="r-teacher">
+      <span>If</span>
+      <select name="when_field"><option selected>Role</option><option>Team size</option><option>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Teacher">
+      <span>then</span>
+      <select name="action"><option selected>show</option><option>hide</option><option>require</option></select>
+      <select name="target"><option selected>School name</option><option>Team size</option><option>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+    <li class="rule" sid="r-student">
+      <span>If</span>
+      <select name="when_field"><option selected>Role</option><option>Team size</option><option>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Student">
+      <span>then</span>
+      <select name="action"><option selected>show</option><option>hide</option><option>require</option></select>
+      <select name="target"><option selected>School name</option><option>Team size</option><option>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+  </ol>
+  <button type="button" class="btn" sid="add-rule">Add rule</button>
+</section>
+
+--- both: add-rule + germany-first
+<section class="rules" sid="rules">
+  <h3>Show or hide fields</h3>
+  <p class="rules__count" sid="count">4 rules</p>
+  <ol class="rule-list" sortable="rules" sid="list">
+    <li class="rule" sid="r-de">
+      <span>If</span>
+      <select name="when_field"><option>Role</option><option>Team size</option><option selected>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Germany">
+      <span>then</span>
+      <select name="action"><option>show</option><option>hide</option><option selected>require</option></select>
+      <select name="target"><option>School name</option><option>Team size</option><option selected>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+    <li class="rule" sid="r-teacher">
+      <span>If</span>
+      <select name="when_field"><option selected>Role</option><option>Team size</option><option>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Teacher">
+      <span>then</span>
+      <select name="action"><option selected>show</option><option>hide</option><option>require</option></select>
+      <select name="target"><option selected>School name</option><option>Team size</option><option>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+    <li class="rule" sid="r-student">
+      <span>If</span>
+      <select name="when_field"><option selected>Role</option><option>Team size</option><option>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="Student">
+      <span>then</span>
+      <select name="action"><option selected>show</option><option>hide</option><option>require</option></select>
+      <select name="target"><option selected>School name</option><option>Team size</option><option>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+    <li class="rule" sid="r-new">
+      <span>If</span>
+      <select name="when_field"><option selected>Role</option><option>Team size</option><option>Country</option></select>
+      <select name="op"><option selected>is</option><option>is not</option><option>contains</option></select>
+      <input type="text" name="val" value="">
+      <span>then</span>
+      <select name="action"><option selected>show</option><option>hide</option><option>require</option></select>
+      <select name="target"><option selected>School name</option><option>Team size</option><option>Phone</option></select>
+      <button type="button" aria-label="Delete rule">&times;</button>
+    </li>
+  </ol>
+  <button type="button" class="btn" sid="add-rule">Add rule</button>
+</section>

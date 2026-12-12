@@ -6,7 +6,9 @@
 //       string is a word of base, local or remote, or a fusion of such words
 //       at touching edits (decision 2 accepts `thenupon`; nothing else is
 //       invented). The fusions are counted as `joins`.
-//   I4 no conflicts => |out| == |L| + |R| - |B| - collapsed (no duplication, no loss)
+//   I4 no conflicts => |out| == |L| + |R| - |B| - collapsed + separators (no
+//      duplication, no loss; a separator is the space put between two texts
+//      typed at one point)
 //   I5 separated edits (>= one untouched non-space token between them on
 //      the base) both land, no conflict, output == both applied to base
 //   I6 mapLocalOffset is monotonic and within [0, out.length]
@@ -273,14 +275,18 @@ function runFuzz(seed, N) {
         const lb = textTokens(base, fast).length,
           ll = textTokens(local, fast).length,
           lr = textTokens(remote, fast).length;
-        check("I4", d.tokens.length === ll + lr - lb - d.collapsedDelta, {
-          ...info,
-          lo: d.tokens.length,
-          ll,
-          lr,
-          lb,
-          collapsed: d.collapsedDelta,
-        });
+        check(
+          "I4",
+          d.tokens.length === ll + lr - lb - d.collapsedDelta + d.separators,
+          {
+            ...info,
+            lo: d.tokens.length,
+            ll,
+            lr,
+            lb,
+            collapsed: d.collapsedDelta,
+          },
+        );
       }
     }
 

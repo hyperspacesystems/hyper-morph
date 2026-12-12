@@ -1,0 +1,831 @@
+=== base: bike-parts-inventory-table
+context: Parts inventory table in a bike shop's back office, sortable by column, with three inner-tube rows that differ only by one digit in the size.
+tags: table, near-identical-siblings, sortable, pretty-printed, derived-counts
+
+--- before
+<table class="inventory">
+  <thead>
+    <tr>
+      <th aria-sort="none"><button class="sort">SKU</button></th>
+      <th aria-sort="ascending"><button class="sort">Part</button></th>
+      <th aria-sort="none"><button class="sort">In stock</button></th>
+      <th>Bin</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr sid="p-pads"><td>BP-0410</td><td>Brake pads, resin</td><td class="num">22</td><td>C4</td></tr>
+    <tr sid="p-chain"><td>CH-1112</td><td>Chain, 11-speed</td><td class="num">14</td><td>B2</td></tr>
+    <tr sid="p-tube-25"><td>TB-7025</td><td>Inner tube 700×25c</td><td class="num">40</td><td>A1</td></tr>
+    <tr sid="p-tube-28"><td>TB-7028</td><td>Inner tube 700×28c</td><td class="num">40</td><td>A1</td></tr>
+    <tr sid="p-tube-32"><td>TB-7032</td><td>Inner tube 700×32c</td><td class="num">6</td><td>A2</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="4">5 parts · 122 units in stock</td></tr>
+  </tfoot>
+</table>
+
+--- edit: sort-by-stock
+kind: reorder, attr-change
+actor: user
+note: Clicks the "In stock" header; the app sorts the rows by stock, lowest first (the two 40s keep their order), and moves aria-sort to that header.
+---
+<table class="inventory">
+  <thead>
+    <tr>
+      <th aria-sort="none"><button class="sort">SKU</button></th>
+      <th aria-sort="none"><button class="sort">Part</button></th>
+      <th aria-sort="ascending"><button class="sort">In stock</button></th>
+      <th>Bin</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr sid="p-tube-32"><td>TB-7032</td><td>Inner tube 700×32c</td><td class="num">6</td><td>A2</td></tr>
+    <tr sid="p-chain"><td>CH-1112</td><td>Chain, 11-speed</td><td class="num">14</td><td>B2</td></tr>
+    <tr sid="p-pads"><td>BP-0410</td><td>Brake pads, resin</td><td class="num">22</td><td>C4</td></tr>
+    <tr sid="p-tube-25"><td>TB-7025</td><td>Inner tube 700×25c</td><td class="num">40</td><td>A1</td></tr>
+    <tr sid="p-tube-28"><td>TB-7028</td><td>Inner tube 700×28c</td><td class="num">40</td><td>A1</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="4">5 parts · 122 units in stock</td></tr>
+  </tfoot>
+</table>
+
+--- edit: sell-two-28c-tubes
+kind: text-edit
+actor: user
+note: Edits the stock of the 700×28c tubes from 40 to 38 after a sale (the 25c row also says 40 and must not change); the footer total updates.
+---
+<table class="inventory">
+  <thead>
+    <tr>
+      <th aria-sort="none"><button class="sort">SKU</button></th>
+      <th aria-sort="ascending"><button class="sort">Part</button></th>
+      <th aria-sort="none"><button class="sort">In stock</button></th>
+      <th>Bin</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr sid="p-pads"><td>BP-0410</td><td>Brake pads, resin</td><td class="num">22</td><td>C4</td></tr>
+    <tr sid="p-chain"><td>CH-1112</td><td>Chain, 11-speed</td><td class="num">14</td><td>B2</td></tr>
+    <tr sid="p-tube-25"><td>TB-7025</td><td>Inner tube 700×25c</td><td class="num">40</td><td>A1</td></tr>
+    <tr sid="p-tube-28"><td>TB-7028</td><td>Inner tube 700×28c</td><td class="num">38</td><td>A1</td></tr>
+    <tr sid="p-tube-32"><td>TB-7032</td><td>Inner tube 700×32c</td><td class="num">6</td><td>A2</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="4">5 parts · 120 units in stock</td></tr>
+  </tfoot>
+</table>
+
+--- edit: delete-32c-tubes
+kind: delete-element, text-edit
+actor: user
+note: Deletes the discontinued 700×32c tube row; the footer becomes 4 parts and 116 units.
+---
+<table class="inventory">
+  <thead>
+    <tr>
+      <th aria-sort="none"><button class="sort">SKU</button></th>
+      <th aria-sort="ascending"><button class="sort">Part</button></th>
+      <th aria-sort="none"><button class="sort">In stock</button></th>
+      <th>Bin</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr sid="p-pads"><td>BP-0410</td><td>Brake pads, resin</td><td class="num">22</td><td>C4</td></tr>
+    <tr sid="p-chain"><td>CH-1112</td><td>Chain, 11-speed</td><td class="num">14</td><td>B2</td></tr>
+    <tr sid="p-tube-25"><td>TB-7025</td><td>Inner tube 700×25c</td><td class="num">40</td><td>A1</td></tr>
+    <tr sid="p-tube-28"><td>TB-7028</td><td>Inner tube 700×28c</td><td class="num">40</td><td>A1</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="4">4 parts · 116 units in stock</td></tr>
+  </tfoot>
+</table>
+
+--- edit: filter-low-stock
+kind: attr-change
+actor: user
+note: Turns on the "under 20 in stock" filter, so the app adds hidden to the three rows with 20 or more.
+---
+<table class="inventory">
+  <thead>
+    <tr>
+      <th aria-sort="none"><button class="sort">SKU</button></th>
+      <th aria-sort="ascending"><button class="sort">Part</button></th>
+      <th aria-sort="none"><button class="sort">In stock</button></th>
+      <th>Bin</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr sid="p-pads" hidden><td>BP-0410</td><td>Brake pads, resin</td><td class="num">22</td><td>C4</td></tr>
+    <tr sid="p-chain"><td>CH-1112</td><td>Chain, 11-speed</td><td class="num">14</td><td>B2</td></tr>
+    <tr sid="p-tube-25" hidden><td>TB-7025</td><td>Inner tube 700×25c</td><td class="num">40</td><td>A1</td></tr>
+    <tr sid="p-tube-28" hidden><td>TB-7028</td><td>Inner tube 700×28c</td><td class="num">40</td><td>A1</td></tr>
+    <tr sid="p-tube-32"><td>TB-7032</td><td>Inner tube 700×32c</td><td class="num">6</td><td>A2</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="4">5 parts · 122 units in stock</td></tr>
+  </tfoot>
+</table>
+
+--- edit: agent-adds-reorder-column
+kind: insert-element, attr-change
+actor: agent
+note: An agent adds a "Reorder at" column: a new header cell, a new cell at the end of every row, and a wider footer colspan.
+---
+<table class="inventory">
+  <thead>
+    <tr>
+      <th aria-sort="none"><button class="sort">SKU</button></th>
+      <th aria-sort="ascending"><button class="sort">Part</button></th>
+      <th aria-sort="none"><button class="sort">In stock</button></th>
+      <th>Bin</th>
+      <th>Reorder at</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr sid="p-pads"><td>BP-0410</td><td>Brake pads, resin</td><td class="num">22</td><td>C4</td><td class="num">10</td></tr>
+    <tr sid="p-chain"><td>CH-1112</td><td>Chain, 11-speed</td><td class="num">14</td><td>B2</td><td class="num">6</td></tr>
+    <tr sid="p-tube-25"><td>TB-7025</td><td>Inner tube 700×25c</td><td class="num">40</td><td>A1</td><td class="num">20</td></tr>
+    <tr sid="p-tube-28"><td>TB-7028</td><td>Inner tube 700×28c</td><td class="num">40</td><td>A1</td><td class="num">20</td></tr>
+    <tr sid="p-tube-32"><td>TB-7032</td><td>Inner tube 700×32c</td><td class="num">6</td><td>A2</td><td class="num">10</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="5">5 parts · 122 units in stock</td></tr>
+  </tfoot>
+</table>
+
+--- edit: editor-four-space-indent
+kind: reformat
+actor: editor
+note: The editor's formatter re-indents the file with four spaces instead of two; nothing else changes.
+---
+<table class="inventory">
+    <thead>
+        <tr>
+            <th aria-sort="none"><button class="sort">SKU</button></th>
+            <th aria-sort="ascending"><button class="sort">Part</button></th>
+            <th aria-sort="none"><button class="sort">In stock</button></th>
+            <th>Bin</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr sid="p-pads"><td>BP-0410</td><td>Brake pads, resin</td><td class="num">22</td><td>C4</td></tr>
+        <tr sid="p-chain"><td>CH-1112</td><td>Chain, 11-speed</td><td class="num">14</td><td>B2</td></tr>
+        <tr sid="p-tube-25"><td>TB-7025</td><td>Inner tube 700×25c</td><td class="num">40</td><td>A1</td></tr>
+        <tr sid="p-tube-28"><td>TB-7028</td><td>Inner tube 700×28c</td><td class="num">40</td><td>A1</td></tr>
+        <tr sid="p-tube-32"><td>TB-7032</td><td>Inner tube 700×32c</td><td class="num">6</td><td>A2</td></tr>
+    </tbody>
+    <tfoot>
+        <tr><td colspan="4">5 parts · 122 units in stock</td></tr>
+    </tfoot>
+</table>
+
+--- both: sell-two-28c-tubes + agent-adds-reorder-column
+<table class="inventory">
+  <thead>
+    <tr>
+      <th aria-sort="none"><button class="sort">SKU</button></th>
+      <th aria-sort="ascending"><button class="sort">Part</button></th>
+      <th aria-sort="none"><button class="sort">In stock</button></th>
+      <th>Bin</th>
+      <th>Reorder at</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr sid="p-pads"><td>BP-0410</td><td>Brake pads, resin</td><td class="num">22</td><td>C4</td><td class="num">10</td></tr>
+    <tr sid="p-chain"><td>CH-1112</td><td>Chain, 11-speed</td><td class="num">14</td><td>B2</td><td class="num">6</td></tr>
+    <tr sid="p-tube-25"><td>TB-7025</td><td>Inner tube 700×25c</td><td class="num">40</td><td>A1</td><td class="num">20</td></tr>
+    <tr sid="p-tube-28"><td>TB-7028</td><td>Inner tube 700×28c</td><td class="num">38</td><td>A1</td><td class="num">20</td></tr>
+    <tr sid="p-tube-32"><td>TB-7032</td><td>Inner tube 700×32c</td><td class="num">6</td><td>A2</td><td class="num">10</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="5">5 parts · 120 units in stock</td></tr>
+  </tfoot>
+</table>
+
+=== base: clinic-staff-directory-paged
+context: Staff directory of a small clinic, a paged table driven by htmx with row checkboxes; two cardiologists share the surname Patel and the next page holds a third.
+tags: table, compact, htmx, near-identical-siblings, paging, form-state
+
+--- before
+<div class="directory"><div class="directory__bar"><input type="search" placeholder="Search staff" aria-label="Search staff"><span class="directory__page">Page 1 of 3</span><button class="next" hx-get="/staff?page=2" hx-target="closest .directory">Next</button></div><table class="directory__table"><thead><tr><th><input type="checkbox" aria-label="Select all"></th><th>Name</th><th>Role</th><th>Ext.</th></tr></thead><tbody>
+<tr sid="c-patel-a"><td><input type="checkbox"></td><td>Dr. A. Patel</td><td>Cardiology</td><td>4410</td></tr>
+<tr sid="c-patel-r"><td><input type="checkbox"></td><td>Dr. R. Patel</td><td>Cardiology</td><td>4412</td></tr>
+<tr sid="c-okafor"><td><input type="checkbox"></td><td>Nurse C. Okafor</td><td>Triage</td><td>2201</td></tr>
+<tr sid="c-lindqvist"><td><input type="checkbox"></td><td>M. Lindqvist</td><td>Front desk</td><td>1000</td></tr>
+</tbody></table></div>
+
+--- edit: select-r-patel
+kind: form-state, class-toggle
+actor: user
+note: Ticks the row checkbox for Dr. R. Patel; the script writes checked and marks the row as selected.
+---
+<div class="directory"><div class="directory__bar"><input type="search" placeholder="Search staff" aria-label="Search staff"><span class="directory__page">Page 1 of 3</span><button class="next" hx-get="/staff?page=2" hx-target="closest .directory">Next</button></div><table class="directory__table"><thead><tr><th><input type="checkbox" aria-label="Select all"></th><th>Name</th><th>Role</th><th>Ext.</th></tr></thead><tbody>
+<tr sid="c-patel-a"><td><input type="checkbox"></td><td>Dr. A. Patel</td><td>Cardiology</td><td>4410</td></tr>
+<tr class="is-selected" sid="c-patel-r"><td><input type="checkbox" checked></td><td>Dr. R. Patel</td><td>Cardiology</td><td>4412</td></tr>
+<tr sid="c-okafor"><td><input type="checkbox"></td><td>Nurse C. Okafor</td><td>Triage</td><td>2201</td></tr>
+<tr sid="c-lindqvist"><td><input type="checkbox"></td><td>M. Lindqvist</td><td>Front desk</td><td>1000</td></tr>
+</tbody></table></div>
+
+--- edit: a-patel-new-extension
+kind: text-edit
+actor: user
+note: Edits Dr. A. Patel's extension from 4410 to 4415.
+---
+<div class="directory"><div class="directory__bar"><input type="search" placeholder="Search staff" aria-label="Search staff"><span class="directory__page">Page 1 of 3</span><button class="next" hx-get="/staff?page=2" hx-target="closest .directory">Next</button></div><table class="directory__table"><thead><tr><th><input type="checkbox" aria-label="Select all"></th><th>Name</th><th>Role</th><th>Ext.</th></tr></thead><tbody>
+<tr sid="c-patel-a"><td><input type="checkbox"></td><td>Dr. A. Patel</td><td>Cardiology</td><td>4415</td></tr>
+<tr sid="c-patel-r"><td><input type="checkbox"></td><td>Dr. R. Patel</td><td>Cardiology</td><td>4412</td></tr>
+<tr sid="c-okafor"><td><input type="checkbox"></td><td>Nurse C. Okafor</td><td>Triage</td><td>2201</td></tr>
+<tr sid="c-lindqvist"><td><input type="checkbox"></td><td>M. Lindqvist</td><td>Front desk</td><td>1000</td></tr>
+</tbody></table></div>
+
+--- edit: delete-a-patel
+kind: delete-element
+actor: user
+note: In the admin tab, an office manager deletes Dr. A. Patel, who has left the clinic.
+---
+<div class="directory"><div class="directory__bar"><input type="search" placeholder="Search staff" aria-label="Search staff"><span class="directory__page">Page 1 of 3</span><button class="next" hx-get="/staff?page=2" hx-target="closest .directory">Next</button></div><table class="directory__table"><thead><tr><th><input type="checkbox" aria-label="Select all"></th><th>Name</th><th>Role</th><th>Ext.</th></tr></thead><tbody>
+<tr sid="c-patel-r"><td><input type="checkbox"></td><td>Dr. R. Patel</td><td>Cardiology</td><td>4412</td></tr>
+<tr sid="c-okafor"><td><input type="checkbox"></td><td>Nurse C. Okafor</td><td>Triage</td><td>2201</td></tr>
+<tr sid="c-lindqvist"><td><input type="checkbox"></td><td>M. Lindqvist</td><td>Front desk</td><td>1000</td></tr>
+</tbody></table></div>
+
+--- edit: next-page-of-results
+kind: replace-subtree, text-edit, attr-change
+actor: user
+note: Clicks Next; htmx swaps in page 2, whose rows are different people, one of them another Dr. Patel in Cardiology.
+---
+<div class="directory"><div class="directory__bar"><input type="search" placeholder="Search staff" aria-label="Search staff"><span class="directory__page">Page 2 of 3</span><button class="next" hx-get="/staff?page=3" hx-target="closest .directory">Next</button></div><table class="directory__table"><thead><tr><th><input type="checkbox" aria-label="Select all"></th><th>Name</th><th>Role</th><th>Ext.</th></tr></thead><tbody>
+<tr sid="c-patel-s"><td><input type="checkbox"></td><td>Dr. S. Patel</td><td>Cardiology</td><td>4414</td></tr>
+<tr sid="c-reyes"><td><input type="checkbox"></td><td>Nurse J. Reyes</td><td>Triage</td><td>2204</td></tr>
+<tr sid="c-osei"><td><input type="checkbox"></td><td>K. Osei</td><td>Front desk</td><td>1001</td></tr>
+<tr sid="c-brandt"><td><input type="checkbox"></td><td>Dr. H. Brandt</td><td>Radiology</td><td>5120</td></tr>
+</tbody></table></div>
+
+--- edit: agent-table-to-cards
+kind: restructure, retag
+actor: agent
+note: An agent replaces the table with a list of staff cards, each with a checkbox, a name heading, the role and a tel: link for the extension.
+---
+<div class="directory"><div class="directory__bar"><input type="search" placeholder="Search staff" aria-label="Search staff"><span class="directory__page">Page 1 of 3</span><button class="next" hx-get="/staff?page=2" hx-target="closest .directory">Next</button></div><ul class="staff-cards">
+<li class="staff-card" sid="c-patel-a"><input type="checkbox" aria-label="Select Dr. A. Patel"><h4 class="staff-card__name">Dr. A. Patel</h4><p class="staff-card__role">Cardiology</p><a class="staff-card__ext" href="tel:4410">Ext. 4410</a></li>
+<li class="staff-card" sid="c-patel-r"><input type="checkbox" aria-label="Select Dr. R. Patel"><h4 class="staff-card__name">Dr. R. Patel</h4><p class="staff-card__role">Cardiology</p><a class="staff-card__ext" href="tel:4412">Ext. 4412</a></li>
+<li class="staff-card" sid="c-okafor"><input type="checkbox" aria-label="Select Nurse C. Okafor"><h4 class="staff-card__name">Nurse C. Okafor</h4><p class="staff-card__role">Triage</p><a class="staff-card__ext" href="tel:2201">Ext. 2201</a></li>
+<li class="staff-card" sid="c-lindqvist"><input type="checkbox" aria-label="Select M. Lindqvist"><h4 class="staff-card__name">M. Lindqvist</h4><p class="staff-card__role">Front desk</p><a class="staff-card__ext" href="tel:1000">Ext. 1000</a></li>
+</ul></div>
+
+--- edit: add-new-hire-at-top
+kind: insert-element
+actor: user
+note: Adds a new row at the top of the table for Dr. N. Haddad in Pediatrics.
+---
+<div class="directory"><div class="directory__bar"><input type="search" placeholder="Search staff" aria-label="Search staff"><span class="directory__page">Page 1 of 3</span><button class="next" hx-get="/staff?page=2" hx-target="closest .directory">Next</button></div><table class="directory__table"><thead><tr><th><input type="checkbox" aria-label="Select all"></th><th>Name</th><th>Role</th><th>Ext.</th></tr></thead><tbody>
+<tr sid="c-haddad"><td><input type="checkbox"></td><td>Dr. N. Haddad</td><td>Pediatrics</td><td>4420</td></tr>
+<tr sid="c-patel-a"><td><input type="checkbox"></td><td>Dr. A. Patel</td><td>Cardiology</td><td>4410</td></tr>
+<tr sid="c-patel-r"><td><input type="checkbox"></td><td>Dr. R. Patel</td><td>Cardiology</td><td>4412</td></tr>
+<tr sid="c-okafor"><td><input type="checkbox"></td><td>Nurse C. Okafor</td><td>Triage</td><td>2201</td></tr>
+<tr sid="c-lindqvist"><td><input type="checkbox"></td><td>M. Lindqvist</td><td>Front desk</td><td>1000</td></tr>
+</tbody></table></div>
+
+--- both: select-r-patel + a-patel-new-extension
+<div class="directory"><div class="directory__bar"><input type="search" placeholder="Search staff" aria-label="Search staff"><span class="directory__page">Page 1 of 3</span><button class="next" hx-get="/staff?page=2" hx-target="closest .directory">Next</button></div><table class="directory__table"><thead><tr><th><input type="checkbox" aria-label="Select all"></th><th>Name</th><th>Role</th><th>Ext.</th></tr></thead><tbody>
+<tr sid="c-patel-a"><td><input type="checkbox"></td><td>Dr. A. Patel</td><td>Cardiology</td><td>4415</td></tr>
+<tr class="is-selected" sid="c-patel-r"><td><input type="checkbox" checked></td><td>Dr. R. Patel</td><td>Cardiology</td><td>4412</td></tr>
+<tr sid="c-okafor"><td><input type="checkbox"></td><td>Nurse C. Okafor</td><td>Triage</td><td>2201</td></tr>
+<tr sid="c-lindqvist"><td><input type="checkbox"></td><td>M. Lindqvist</td><td>Front desk</td><td>1000</td></tr>
+</tbody></table></div>
+
+=== base: craft-shop-orders-status-selects
+context: Orders table in a small craft shop's admin page: each row has a status select, two rows are an accidental double order that differ only by order number, and the footer sums the total.
+tags: table, form-state, near-identical-siblings, has-ids, pretty-printed, derived-counts
+
+--- before
+<section class="orders" id="orders">
+  <table class="orders__table">
+    <thead>
+      <tr><th>Order</th><th>Date</th><th>Customer</th><th>Status</th><th class="num">Total</th></tr>
+    </thead>
+    <tbody>
+      <tr data-id="1042" sid="o-1042">
+        <td>#1042</td><td><time datetime="2026-12-09">Dec 9</time></td><td>Hannah Webb</td>
+        <td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td><td class="num">$38.00</td>
+      </tr>
+      <tr data-id="1043" sid="o-1043">
+        <td>#1043</td><td><time datetime="2026-12-09">Dec 9</time></td><td>Hannah Webb</td>
+        <td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td><td class="num">$38.00</td>
+      </tr>
+      <tr data-id="1044" sid="o-1044">
+        <td>#1044</td><td><time datetime="2026-12-10">Dec 10</time></td><td>Luis Ortega</td>
+        <td><select aria-label="Status"><option>Paid</option><option selected>Shipped</option><option>Refunded</option></select></td><td class="num">$56.00</td>
+      </tr>
+      <tr data-id="1045" sid="o-1045">
+        <td>#1045</td><td><time datetime="2026-12-11">Dec 11</time></td><td>Grace Kim</td>
+        <td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td><td class="num">$39.50</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr><td colspan="4">4 orders</td><td class="num">$171.50</td></tr>
+    </tfoot>
+  </table>
+</section>
+
+--- edit: ship-order-1045
+kind: form-state
+actor: user
+note: Changes the status select of order 1045 from Paid to Shipped, which moves the selected attribute.
+---
+<section class="orders" id="orders">
+  <table class="orders__table">
+    <thead>
+      <tr><th>Order</th><th>Date</th><th>Customer</th><th>Status</th><th class="num">Total</th></tr>
+    </thead>
+    <tbody>
+      <tr data-id="1042" sid="o-1042">
+        <td>#1042</td><td><time datetime="2026-12-09">Dec 9</time></td><td>Hannah Webb</td>
+        <td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td><td class="num">$38.00</td>
+      </tr>
+      <tr data-id="1043" sid="o-1043">
+        <td>#1043</td><td><time datetime="2026-12-09">Dec 9</time></td><td>Hannah Webb</td>
+        <td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td><td class="num">$38.00</td>
+      </tr>
+      <tr data-id="1044" sid="o-1044">
+        <td>#1044</td><td><time datetime="2026-12-10">Dec 10</time></td><td>Luis Ortega</td>
+        <td><select aria-label="Status"><option>Paid</option><option selected>Shipped</option><option>Refunded</option></select></td><td class="num">$56.00</td>
+      </tr>
+      <tr data-id="1045" sid="o-1045">
+        <td>#1045</td><td><time datetime="2026-12-11">Dec 11</time></td><td>Grace Kim</td>
+        <td><select aria-label="Status"><option>Paid</option><option selected>Shipped</option><option>Refunded</option></select></td><td class="num">$39.50</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr><td colspan="4">4 orders</td><td class="num">$171.50</td></tr>
+    </tfoot>
+  </table>
+</section>
+
+--- edit: refund-double-order
+kind: form-state, class-toggle, text-edit
+actor: user
+note: Sets the duplicate order 1043 to Refunded; the row gets a refunded class and the footer total drops by $38.00.
+---
+<section class="orders" id="orders">
+  <table class="orders__table">
+    <thead>
+      <tr><th>Order</th><th>Date</th><th>Customer</th><th>Status</th><th class="num">Total</th></tr>
+    </thead>
+    <tbody>
+      <tr data-id="1042" sid="o-1042">
+        <td>#1042</td><td><time datetime="2026-12-09">Dec 9</time></td><td>Hannah Webb</td>
+        <td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td><td class="num">$38.00</td>
+      </tr>
+      <tr class="is-refunded" data-id="1043" sid="o-1043">
+        <td>#1043</td><td><time datetime="2026-12-09">Dec 9</time></td><td>Hannah Webb</td>
+        <td><select aria-label="Status"><option>Paid</option><option>Shipped</option><option selected>Refunded</option></select></td><td class="num">$38.00</td>
+      </tr>
+      <tr data-id="1044" sid="o-1044">
+        <td>#1044</td><td><time datetime="2026-12-10">Dec 10</time></td><td>Luis Ortega</td>
+        <td><select aria-label="Status"><option>Paid</option><option selected>Shipped</option><option>Refunded</option></select></td><td class="num">$56.00</td>
+      </tr>
+      <tr data-id="1045" sid="o-1045">
+        <td>#1045</td><td><time datetime="2026-12-11">Dec 11</time></td><td>Grace Kim</td>
+        <td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td><td class="num">$39.50</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr><td colspan="4">4 orders</td><td class="num">$133.50</td></tr>
+    </tfoot>
+  </table>
+</section>
+
+--- edit: webhook-adds-order-1046
+kind: insert-element, text-edit
+actor: app
+note: A payment webhook appends order 1046, which has the same date, customer, status and total as 1045; the footer becomes 5 orders.
+---
+<section class="orders" id="orders">
+  <table class="orders__table">
+    <thead>
+      <tr><th>Order</th><th>Date</th><th>Customer</th><th>Status</th><th class="num">Total</th></tr>
+    </thead>
+    <tbody>
+      <tr data-id="1042" sid="o-1042">
+        <td>#1042</td><td><time datetime="2026-12-09">Dec 9</time></td><td>Hannah Webb</td>
+        <td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td><td class="num">$38.00</td>
+      </tr>
+      <tr data-id="1043" sid="o-1043">
+        <td>#1043</td><td><time datetime="2026-12-09">Dec 9</time></td><td>Hannah Webb</td>
+        <td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td><td class="num">$38.00</td>
+      </tr>
+      <tr data-id="1044" sid="o-1044">
+        <td>#1044</td><td><time datetime="2026-12-10">Dec 10</time></td><td>Luis Ortega</td>
+        <td><select aria-label="Status"><option>Paid</option><option selected>Shipped</option><option>Refunded</option></select></td><td class="num">$56.00</td>
+      </tr>
+      <tr data-id="1045" sid="o-1045">
+        <td>#1045</td><td><time datetime="2026-12-11">Dec 11</time></td><td>Grace Kim</td>
+        <td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td><td class="num">$39.50</td>
+      </tr>
+      <tr data-id="1046" sid="o-1046">
+        <td>#1046</td><td><time datetime="2026-12-11">Dec 11</time></td><td>Grace Kim</td>
+        <td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td><td class="num">$39.50</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr><td colspan="4">5 orders</td><td class="num">$211.00</td></tr>
+    </tfoot>
+  </table>
+</section>
+
+--- edit: sort-newest-first
+kind: reorder, attr-change
+actor: user
+note: Clicks the Date header to sort newest first; the two Dec 9 rows keep their order and the header gets aria-sort.
+---
+<section class="orders" id="orders">
+  <table class="orders__table">
+    <thead>
+      <tr><th>Order</th><th aria-sort="descending">Date</th><th>Customer</th><th>Status</th><th class="num">Total</th></tr>
+    </thead>
+    <tbody>
+      <tr data-id="1045" sid="o-1045">
+        <td>#1045</td><td><time datetime="2026-12-11">Dec 11</time></td><td>Grace Kim</td>
+        <td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td><td class="num">$39.50</td>
+      </tr>
+      <tr data-id="1044" sid="o-1044">
+        <td>#1044</td><td><time datetime="2026-12-10">Dec 10</time></td><td>Luis Ortega</td>
+        <td><select aria-label="Status"><option>Paid</option><option selected>Shipped</option><option>Refunded</option></select></td><td class="num">$56.00</td>
+      </tr>
+      <tr data-id="1042" sid="o-1042">
+        <td>#1042</td><td><time datetime="2026-12-09">Dec 9</time></td><td>Hannah Webb</td>
+        <td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td><td class="num">$38.00</td>
+      </tr>
+      <tr data-id="1043" sid="o-1043">
+        <td>#1043</td><td><time datetime="2026-12-09">Dec 9</time></td><td>Hannah Webb</td>
+        <td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td><td class="num">$38.00</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr><td colspan="4">4 orders</td><td class="num">$171.50</td></tr>
+    </tfoot>
+  </table>
+</section>
+
+--- edit: agent-moves-status-column-last
+kind: reorder, restructure
+actor: agent
+note: An agent moves the Status column after Total in the header and in every row, and rebuilds the footer cells to match.
+---
+<section class="orders" id="orders">
+  <table class="orders__table">
+    <thead>
+      <tr><th>Order</th><th>Date</th><th>Customer</th><th class="num">Total</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr data-id="1042" sid="o-1042">
+        <td>#1042</td><td><time datetime="2026-12-09">Dec 9</time></td><td>Hannah Webb</td>
+        <td class="num">$38.00</td><td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td>
+      </tr>
+      <tr data-id="1043" sid="o-1043">
+        <td>#1043</td><td><time datetime="2026-12-09">Dec 9</time></td><td>Hannah Webb</td>
+        <td class="num">$38.00</td><td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td>
+      </tr>
+      <tr data-id="1044" sid="o-1044">
+        <td>#1044</td><td><time datetime="2026-12-10">Dec 10</time></td><td>Luis Ortega</td>
+        <td class="num">$56.00</td><td><select aria-label="Status"><option>Paid</option><option selected>Shipped</option><option>Refunded</option></select></td>
+      </tr>
+      <tr data-id="1045" sid="o-1045">
+        <td>#1045</td><td><time datetime="2026-12-11">Dec 11</time></td><td>Grace Kim</td>
+        <td class="num">$39.50</td><td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr><td colspan="3">4 orders</td><td class="num">$171.50</td><td></td></tr>
+    </tfoot>
+  </table>
+</section>
+
+--- edit: editor-removes-row-data-ids
+kind: id-change
+actor: editor
+note: A developer runs a regex replace that strips the data-id attribute from every order row.
+---
+<section class="orders" id="orders">
+  <table class="orders__table">
+    <thead>
+      <tr><th>Order</th><th>Date</th><th>Customer</th><th>Status</th><th class="num">Total</th></tr>
+    </thead>
+    <tbody>
+      <tr sid="o-1042">
+        <td>#1042</td><td><time datetime="2026-12-09">Dec 9</time></td><td>Hannah Webb</td>
+        <td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td><td class="num">$38.00</td>
+      </tr>
+      <tr sid="o-1043">
+        <td>#1043</td><td><time datetime="2026-12-09">Dec 9</time></td><td>Hannah Webb</td>
+        <td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td><td class="num">$38.00</td>
+      </tr>
+      <tr sid="o-1044">
+        <td>#1044</td><td><time datetime="2026-12-10">Dec 10</time></td><td>Luis Ortega</td>
+        <td><select aria-label="Status"><option>Paid</option><option selected>Shipped</option><option>Refunded</option></select></td><td class="num">$56.00</td>
+      </tr>
+      <tr sid="o-1045">
+        <td>#1045</td><td><time datetime="2026-12-11">Dec 11</time></td><td>Grace Kim</td>
+        <td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td><td class="num">$39.50</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr><td colspan="4">4 orders</td><td class="num">$171.50</td></tr>
+    </tfoot>
+  </table>
+</section>
+
+--- both: ship-order-1045 + webhook-adds-order-1046
+<section class="orders" id="orders">
+  <table class="orders__table">
+    <thead>
+      <tr><th>Order</th><th>Date</th><th>Customer</th><th>Status</th><th class="num">Total</th></tr>
+    </thead>
+    <tbody>
+      <tr data-id="1042" sid="o-1042">
+        <td>#1042</td><td><time datetime="2026-12-09">Dec 9</time></td><td>Hannah Webb</td>
+        <td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td><td class="num">$38.00</td>
+      </tr>
+      <tr data-id="1043" sid="o-1043">
+        <td>#1043</td><td><time datetime="2026-12-09">Dec 9</time></td><td>Hannah Webb</td>
+        <td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td><td class="num">$38.00</td>
+      </tr>
+      <tr data-id="1044" sid="o-1044">
+        <td>#1044</td><td><time datetime="2026-12-10">Dec 10</time></td><td>Luis Ortega</td>
+        <td><select aria-label="Status"><option>Paid</option><option selected>Shipped</option><option>Refunded</option></select></td><td class="num">$56.00</td>
+      </tr>
+      <tr data-id="1045" sid="o-1045">
+        <td>#1045</td><td><time datetime="2026-12-11">Dec 11</time></td><td>Grace Kim</td>
+        <td><select aria-label="Status"><option>Paid</option><option selected>Shipped</option><option>Refunded</option></select></td><td class="num">$39.50</td>
+      </tr>
+      <tr data-id="1046" sid="o-1046">
+        <td>#1046</td><td><time datetime="2026-12-11">Dec 11</time></td><td>Grace Kim</td>
+        <td><select aria-label="Status"><option selected>Paid</option><option>Shipped</option><option>Refunded</option></select></td><td class="num">$39.50</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr><td colspan="4">5 orders</td><td class="num">$211.00</td></tr>
+    </tfoot>
+  </table>
+</section>
+
+=== base: warehouse-timesheet-inputs
+context: Weekly payroll timesheet for a warehouse crew: one row per person with an hours input per weekday, most of them holding the same value 8, plus row totals and a crew footer.
+tags: table, form-state, identical-cells, derived-counts, pretty-printed
+
+--- before
+<table class="timesheet">
+  <caption>Week of Dec 7, warehouse crew</caption>
+  <thead>
+    <tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Total</th></tr>
+  </thead>
+  <tbody>
+    <tr sid="e-ana"><th scope="row">Ana Gómez</th><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td class="total">40</td></tr>
+    <tr sid="e-ben"><th scope="row">Ben Murray</th><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td class="total">40</td></tr>
+    <tr sid="e-chidi"><th scope="row">Chidi Obi</th><td><input value="6"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="4"></td><td class="total">34</td></tr>
+    <tr sid="e-dana"><th scope="row">Dana Kowalski</th><td><input value="8"></td><td><input value="8"></td><td><input value="0"></td><td><input value="8"></td><td><input value="8"></td><td class="total">32</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><th scope="row">Crew</th><td>30</td><td>32</td><td>24</td><td>32</td><td>28</td><td class="total">146</td></tr>
+  </tfoot>
+</table>
+
+--- edit: ben-thursday-sick
+kind: form-state, text-edit
+actor: user
+note: Changes Ben's Thursday from 8 to 0; the app rewrites the value attribute, Ben's total, the Thursday sum and the crew total.
+---
+<table class="timesheet">
+  <caption>Week of Dec 7, warehouse crew</caption>
+  <thead>
+    <tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Total</th></tr>
+  </thead>
+  <tbody>
+    <tr sid="e-ana"><th scope="row">Ana Gómez</th><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td class="total">40</td></tr>
+    <tr sid="e-ben"><th scope="row">Ben Murray</th><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="0"></td><td><input value="8"></td><td class="total">32</td></tr>
+    <tr sid="e-chidi"><th scope="row">Chidi Obi</th><td><input value="6"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="4"></td><td class="total">34</td></tr>
+    <tr sid="e-dana"><th scope="row">Dana Kowalski</th><td><input value="8"></td><td><input value="8"></td><td><input value="0"></td><td><input value="8"></td><td><input value="8"></td><td class="total">32</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><th scope="row">Crew</th><td>30</td><td>32</td><td>24</td><td>24</td><td>28</td><td class="total">138</td></tr>
+  </tfoot>
+</table>
+
+--- edit: ana-friday-short
+kind: form-state, text-edit
+actor: user
+note: In another tab the supervisor changes Ana's Friday from 8 to 5; Ana's total, the Friday sum and the crew total change too.
+---
+<table class="timesheet">
+  <caption>Week of Dec 7, warehouse crew</caption>
+  <thead>
+    <tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Total</th></tr>
+  </thead>
+  <tbody>
+    <tr sid="e-ana"><th scope="row">Ana Gómez</th><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="5"></td><td class="total">37</td></tr>
+    <tr sid="e-ben"><th scope="row">Ben Murray</th><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td class="total">40</td></tr>
+    <tr sid="e-chidi"><th scope="row">Chidi Obi</th><td><input value="6"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="4"></td><td class="total">34</td></tr>
+    <tr sid="e-dana"><th scope="row">Dana Kowalski</th><td><input value="8"></td><td><input value="8"></td><td><input value="0"></td><td><input value="8"></td><td><input value="8"></td><td class="total">32</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><th scope="row">Crew</th><td>30</td><td>32</td><td>24</td><td>32</td><td>25</td><td class="total">143</td></tr>
+  </tfoot>
+</table>
+
+--- edit: agent-adds-saturday
+kind: insert-element
+actor: agent
+note: An agent adds a Saturday column: a header cell, an input holding 0 in every row and a 0 in the footer.
+---
+<table class="timesheet">
+  <caption>Week of Dec 7, warehouse crew</caption>
+  <thead>
+    <tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Total</th></tr>
+  </thead>
+  <tbody>
+    <tr sid="e-ana"><th scope="row">Ana Gómez</th><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="0"></td><td class="total">40</td></tr>
+    <tr sid="e-ben"><th scope="row">Ben Murray</th><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="0"></td><td class="total">40</td></tr>
+    <tr sid="e-chidi"><th scope="row">Chidi Obi</th><td><input value="6"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="4"></td><td><input value="0"></td><td class="total">34</td></tr>
+    <tr sid="e-dana"><th scope="row">Dana Kowalski</th><td><input value="8"></td><td><input value="8"></td><td><input value="0"></td><td><input value="8"></td><td><input value="8"></td><td><input value="0"></td><td class="total">32</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><th scope="row">Crew</th><td>30</td><td>32</td><td>24</td><td>32</td><td>28</td><td>0</td><td class="total">146</td></tr>
+  </tfoot>
+</table>
+
+--- edit: delete-dana-row
+kind: delete-element, text-edit
+actor: user
+note: Removes Dana, who moved to another site; every footer sum is recomputed.
+---
+<table class="timesheet">
+  <caption>Week of Dec 7, warehouse crew</caption>
+  <thead>
+    <tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Total</th></tr>
+  </thead>
+  <tbody>
+    <tr sid="e-ana"><th scope="row">Ana Gómez</th><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td class="total">40</td></tr>
+    <tr sid="e-ben"><th scope="row">Ben Murray</th><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td class="total">40</td></tr>
+    <tr sid="e-chidi"><th scope="row">Chidi Obi</th><td><input value="6"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="4"></td><td class="total">34</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><th scope="row">Crew</th><td>22</td><td>24</td><td>24</td><td>24</td><td>20</td><td class="total">114</td></tr>
+  </tfoot>
+</table>
+
+--- edit: sort-by-total
+kind: reorder, attr-change
+actor: user
+note: Clicks the Total header to sort ascending: Dana, Chidi, then Ana and Ben, who both have 40 and keep their order.
+---
+<table class="timesheet">
+  <caption>Week of Dec 7, warehouse crew</caption>
+  <thead>
+    <tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th aria-sort="ascending">Total</th></tr>
+  </thead>
+  <tbody>
+    <tr sid="e-dana"><th scope="row">Dana Kowalski</th><td><input value="8"></td><td><input value="8"></td><td><input value="0"></td><td><input value="8"></td><td><input value="8"></td><td class="total">32</td></tr>
+    <tr sid="e-chidi"><th scope="row">Chidi Obi</th><td><input value="6"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="4"></td><td class="total">34</td></tr>
+    <tr sid="e-ana"><th scope="row">Ana Gómez</th><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td class="total">40</td></tr>
+    <tr sid="e-ben"><th scope="row">Ben Murray</th><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td class="total">40</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><th scope="row">Crew</th><td>30</td><td>32</td><td>24</td><td>32</td><td>28</td><td class="total">146</td></tr>
+  </tfoot>
+</table>
+
+--- edit: app-locks-week
+kind: attr-change, class-toggle
+actor: app
+note: When payroll closes, the app adds readonly to all twenty identical-looking inputs and a locked class to the table.
+---
+<table class="timesheet is-locked">
+  <caption>Week of Dec 7, warehouse crew</caption>
+  <thead>
+    <tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Total</th></tr>
+  </thead>
+  <tbody>
+    <tr sid="e-ana"><th scope="row">Ana Gómez</th><td><input value="8" readonly></td><td><input value="8" readonly></td><td><input value="8" readonly></td><td><input value="8" readonly></td><td><input value="8" readonly></td><td class="total">40</td></tr>
+    <tr sid="e-ben"><th scope="row">Ben Murray</th><td><input value="8" readonly></td><td><input value="8" readonly></td><td><input value="8" readonly></td><td><input value="8" readonly></td><td><input value="8" readonly></td><td class="total">40</td></tr>
+    <tr sid="e-chidi"><th scope="row">Chidi Obi</th><td><input value="6" readonly></td><td><input value="8" readonly></td><td><input value="8" readonly></td><td><input value="8" readonly></td><td><input value="4" readonly></td><td class="total">34</td></tr>
+    <tr sid="e-dana"><th scope="row">Dana Kowalski</th><td><input value="8" readonly></td><td><input value="8" readonly></td><td><input value="0" readonly></td><td><input value="8" readonly></td><td><input value="8" readonly></td><td class="total">32</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><th scope="row">Crew</th><td>30</td><td>32</td><td>24</td><td>32</td><td>28</td><td class="total">146</td></tr>
+  </tfoot>
+</table>
+
+--- both: ben-thursday-sick + ana-friday-short
+<table class="timesheet">
+  <caption>Week of Dec 7, warehouse crew</caption>
+  <thead>
+    <tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Total</th></tr>
+  </thead>
+  <tbody>
+    <tr sid="e-ana"><th scope="row">Ana Gómez</th><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="5"></td><td class="total">37</td></tr>
+    <tr sid="e-ben"><th scope="row">Ben Murray</th><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="0"></td><td><input value="8"></td><td class="total">32</td></tr>
+    <tr sid="e-chidi"><th scope="row">Chidi Obi</th><td><input value="6"></td><td><input value="8"></td><td><input value="8"></td><td><input value="8"></td><td><input value="4"></td><td class="total">34</td></tr>
+    <tr sid="e-dana"><th scope="row">Dana Kowalski</th><td><input value="8"></td><td><input value="8"></td><td><input value="0"></td><td><input value="8"></td><td><input value="8"></td><td class="total">32</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><th scope="row">Crew</th><td>30</td><td>32</td><td>24</td><td>24</td><td>25</td><td class="total">135</td></tr>
+  </tfoot>
+</table>
+
+=== base: wine-cellar-aria-grid
+context: Home wine-cellar list drawn as an ARIA grid of divs and spans, where two rows are the same wine in consecutive vintages and each row has a drink-one button.
+tags: table, compact, aria-grid, near-identical-siblings, derived-counts
+
+--- before
+<section class="cellar-wrap"><div role="table" class="cellar" aria-label="Wine cellar"><div role="rowgroup" class="cellar__head"><div role="row" class="cellar__row"><span role="columnheader">Wine</span><span role="columnheader">Vintage</span><span role="columnheader">Bottles</span><span role="columnheader">Rack</span></div></div><div role="rowgroup" class="cellar__body"><div role="row" class="cellar__row" sid="w-musar-15"><span role="cell" class="cellar__wine">Château Musar</span><span role="cell">2015</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>3</output></span><span role="cell">R2-04</span></div><div role="row" class="cellar__row" sid="w-musar-16"><span role="cell" class="cellar__wine">Château Musar</span><span role="cell">2016</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>3</output></span><span role="cell">R2-05</span></div><div role="row" class="cellar__row" sid="w-ardanza"><span role="cell" class="cellar__wine">La Rioja Alta Viña Ardanza</span><span role="cell">2016</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>6</output></span><span role="cell">R1-01</span></div><div role="row" class="cellar__row" sid="w-barolo"><span role="cell" class="cellar__wine">Bartolo Mascarello Barolo</span><span role="cell">2017</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>1</output></span><span role="cell">R3-02</span></div><div role="row" class="cellar__row" sid="w-riesling"><span role="cell" class="cellar__wine">Dönnhoff Riesling Trocken</span><span role="cell">2021</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>12</output></span><span role="cell">R1-07</span></div></div></div><p class="cellar__sum">25 bottles in 5 rows</p></section>
+
+--- edit: drink-musar-2016
+kind: text-edit
+actor: user
+note: Clicks "drink one" on the 2016 Musar; its bottle count goes from 3 to 2 and the summary to 24.
+---
+<section class="cellar-wrap"><div role="table" class="cellar" aria-label="Wine cellar"><div role="rowgroup" class="cellar__head"><div role="row" class="cellar__row"><span role="columnheader">Wine</span><span role="columnheader">Vintage</span><span role="columnheader">Bottles</span><span role="columnheader">Rack</span></div></div><div role="rowgroup" class="cellar__body"><div role="row" class="cellar__row" sid="w-musar-15"><span role="cell" class="cellar__wine">Château Musar</span><span role="cell">2015</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>3</output></span><span role="cell">R2-04</span></div><div role="row" class="cellar__row" sid="w-musar-16"><span role="cell" class="cellar__wine">Château Musar</span><span role="cell">2016</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>2</output></span><span role="cell">R2-05</span></div><div role="row" class="cellar__row" sid="w-ardanza"><span role="cell" class="cellar__wine">La Rioja Alta Viña Ardanza</span><span role="cell">2016</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>6</output></span><span role="cell">R1-01</span></div><div role="row" class="cellar__row" sid="w-barolo"><span role="cell" class="cellar__wine">Bartolo Mascarello Barolo</span><span role="cell">2017</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>1</output></span><span role="cell">R3-02</span></div><div role="row" class="cellar__row" sid="w-riesling"><span role="cell" class="cellar__wine">Dönnhoff Riesling Trocken</span><span role="cell">2021</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>12</output></span><span role="cell">R1-07</span></div></div></div><p class="cellar__sum">24 bottles in 5 rows</p></section>
+
+--- edit: drink-musar-2015
+kind: text-edit
+actor: user
+note: On a phone at the same dinner, the other host clicks "drink one" on the 2015 Musar, giving the same 2 and 24 on a different row.
+---
+<section class="cellar-wrap"><div role="table" class="cellar" aria-label="Wine cellar"><div role="rowgroup" class="cellar__head"><div role="row" class="cellar__row"><span role="columnheader">Wine</span><span role="columnheader">Vintage</span><span role="columnheader">Bottles</span><span role="columnheader">Rack</span></div></div><div role="rowgroup" class="cellar__body"><div role="row" class="cellar__row" sid="w-musar-15"><span role="cell" class="cellar__wine">Château Musar</span><span role="cell">2015</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>2</output></span><span role="cell">R2-04</span></div><div role="row" class="cellar__row" sid="w-musar-16"><span role="cell" class="cellar__wine">Château Musar</span><span role="cell">2016</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>3</output></span><span role="cell">R2-05</span></div><div role="row" class="cellar__row" sid="w-ardanza"><span role="cell" class="cellar__wine">La Rioja Alta Viña Ardanza</span><span role="cell">2016</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>6</output></span><span role="cell">R1-01</span></div><div role="row" class="cellar__row" sid="w-barolo"><span role="cell" class="cellar__wine">Bartolo Mascarello Barolo</span><span role="cell">2017</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>1</output></span><span role="cell">R3-02</span></div><div role="row" class="cellar__row" sid="w-riesling"><span role="cell" class="cellar__wine">Dönnhoff Riesling Trocken</span><span role="cell">2021</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>12</output></span><span role="cell">R1-07</span></div></div></div><p class="cellar__sum">24 bottles in 5 rows</p></section>
+
+--- edit: sort-by-vintage-newest
+kind: reorder
+actor: user
+note: Sorts by vintage, newest first; the two 2016 wines keep their order.
+---
+<section class="cellar-wrap"><div role="table" class="cellar" aria-label="Wine cellar"><div role="rowgroup" class="cellar__head"><div role="row" class="cellar__row"><span role="columnheader">Wine</span><span role="columnheader">Vintage</span><span role="columnheader">Bottles</span><span role="columnheader">Rack</span></div></div><div role="rowgroup" class="cellar__body"><div role="row" class="cellar__row" sid="w-riesling"><span role="cell" class="cellar__wine">Dönnhoff Riesling Trocken</span><span role="cell">2021</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>12</output></span><span role="cell">R1-07</span></div><div role="row" class="cellar__row" sid="w-barolo"><span role="cell" class="cellar__wine">Bartolo Mascarello Barolo</span><span role="cell">2017</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>1</output></span><span role="cell">R3-02</span></div><div role="row" class="cellar__row" sid="w-musar-16"><span role="cell" class="cellar__wine">Château Musar</span><span role="cell">2016</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>3</output></span><span role="cell">R2-05</span></div><div role="row" class="cellar__row" sid="w-ardanza"><span role="cell" class="cellar__wine">La Rioja Alta Viña Ardanza</span><span role="cell">2016</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>6</output></span><span role="cell">R1-01</span></div><div role="row" class="cellar__row" sid="w-musar-15"><span role="cell" class="cellar__wine">Château Musar</span><span role="cell">2015</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>3</output></span><span role="cell">R2-04</span></div></div></div><p class="cellar__sum">25 bottles in 5 rows</p></section>
+
+--- edit: last-barolo-drunk
+kind: delete-element, text-edit
+actor: user
+note: Drinks the last Barolo; the app removes rows that reach zero and the summary becomes 24 bottles in 4 rows.
+---
+<section class="cellar-wrap"><div role="table" class="cellar" aria-label="Wine cellar"><div role="rowgroup" class="cellar__head"><div role="row" class="cellar__row"><span role="columnheader">Wine</span><span role="columnheader">Vintage</span><span role="columnheader">Bottles</span><span role="columnheader">Rack</span></div></div><div role="rowgroup" class="cellar__body"><div role="row" class="cellar__row" sid="w-musar-15"><span role="cell" class="cellar__wine">Château Musar</span><span role="cell">2015</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>3</output></span><span role="cell">R2-04</span></div><div role="row" class="cellar__row" sid="w-musar-16"><span role="cell" class="cellar__wine">Château Musar</span><span role="cell">2016</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>3</output></span><span role="cell">R2-05</span></div><div role="row" class="cellar__row" sid="w-ardanza"><span role="cell" class="cellar__wine">La Rioja Alta Viña Ardanza</span><span role="cell">2016</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>6</output></span><span role="cell">R1-01</span></div><div role="row" class="cellar__row" sid="w-riesling"><span role="cell" class="cellar__wine">Dönnhoff Riesling Trocken</span><span role="cell">2021</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>12</output></span><span role="cell">R1-07</span></div></div></div><p class="cellar__sum">24 bottles in 4 rows</p></section>
+
+--- edit: agent-real-table
+kind: restructure, retag, reformat
+actor: agent
+note: An agent rewrites the ARIA grid as a real indented table with thead and tbody, keeping the classes and buttons.
+---
+<section class="cellar-wrap">
+  <table class="cellar" aria-label="Wine cellar">
+    <thead>
+      <tr>
+        <th>Wine</th>
+        <th>Vintage</th>
+        <th>Bottles</th>
+        <th>Rack</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr sid="w-musar-15">
+        <td class="cellar__wine">Château Musar</td>
+        <td>2015</td>
+        <td class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>3</output></td>
+        <td>R2-04</td>
+      </tr>
+      <tr sid="w-musar-16">
+        <td class="cellar__wine">Château Musar</td>
+        <td>2016</td>
+        <td class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>3</output></td>
+        <td>R2-05</td>
+      </tr>
+      <tr sid="w-ardanza">
+        <td class="cellar__wine">La Rioja Alta Viña Ardanza</td>
+        <td>2016</td>
+        <td class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>6</output></td>
+        <td>R1-01</td>
+      </tr>
+      <tr sid="w-barolo">
+        <td class="cellar__wine">Bartolo Mascarello Barolo</td>
+        <td>2017</td>
+        <td class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>1</output></td>
+        <td>R3-02</td>
+      </tr>
+      <tr sid="w-riesling">
+        <td class="cellar__wine">Dönnhoff Riesling Trocken</td>
+        <td>2021</td>
+        <td class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>12</output></td>
+        <td>R1-07</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="cellar__sum">25 bottles in 5 rows</p>
+</section>
+
+--- edit: add-musar-2017
+kind: duplicate, text-edit
+actor: user
+note: Duplicates the 2016 Musar row and edits the copy to 2017, 6 bottles, rack R2-06; the summary updates.
+---
+<section class="cellar-wrap"><div role="table" class="cellar" aria-label="Wine cellar"><div role="rowgroup" class="cellar__head"><div role="row" class="cellar__row"><span role="columnheader">Wine</span><span role="columnheader">Vintage</span><span role="columnheader">Bottles</span><span role="columnheader">Rack</span></div></div><div role="rowgroup" class="cellar__body"><div role="row" class="cellar__row" sid="w-musar-15"><span role="cell" class="cellar__wine">Château Musar</span><span role="cell">2015</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>3</output></span><span role="cell">R2-04</span></div><div role="row" class="cellar__row" sid="w-musar-16"><span role="cell" class="cellar__wine">Château Musar</span><span role="cell">2016</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>3</output></span><span role="cell">R2-05</span></div><div role="row" class="cellar__row" sid="w-musar-17"><span role="cell" class="cellar__wine">Château Musar</span><span role="cell">2017</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>6</output></span><span role="cell">R2-06</span></div><div role="row" class="cellar__row" sid="w-ardanza"><span role="cell" class="cellar__wine">La Rioja Alta Viña Ardanza</span><span role="cell">2016</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>6</output></span><span role="cell">R1-01</span></div><div role="row" class="cellar__row" sid="w-barolo"><span role="cell" class="cellar__wine">Bartolo Mascarello Barolo</span><span role="cell">2017</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>1</output></span><span role="cell">R3-02</span></div><div role="row" class="cellar__row" sid="w-riesling"><span role="cell" class="cellar__wine">Dönnhoff Riesling Trocken</span><span role="cell">2021</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>12</output></span><span role="cell">R1-07</span></div></div></div><p class="cellar__sum">31 bottles in 6 rows</p></section>
+
+--- both: drink-musar-2016 + last-barolo-drunk
+<section class="cellar-wrap"><div role="table" class="cellar" aria-label="Wine cellar"><div role="rowgroup" class="cellar__head"><div role="row" class="cellar__row"><span role="columnheader">Wine</span><span role="columnheader">Vintage</span><span role="columnheader">Bottles</span><span role="columnheader">Rack</span></div></div><div role="rowgroup" class="cellar__body"><div role="row" class="cellar__row" sid="w-musar-15"><span role="cell" class="cellar__wine">Château Musar</span><span role="cell">2015</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>3</output></span><span role="cell">R2-04</span></div><div role="row" class="cellar__row" sid="w-musar-16"><span role="cell" class="cellar__wine">Château Musar</span><span role="cell">2016</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>2</output></span><span role="cell">R2-05</span></div><div role="row" class="cellar__row" sid="w-ardanza"><span role="cell" class="cellar__wine">La Rioja Alta Viña Ardanza</span><span role="cell">2016</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>6</output></span><span role="cell">R1-01</span></div><div role="row" class="cellar__row" sid="w-riesling"><span role="cell" class="cellar__wine">Dönnhoff Riesling Trocken</span><span role="cell">2021</span><span role="cell" class="cellar__qty"><button type="button" aria-label="Drink one">−</button><output>12</output></span><span role="cell">R1-07</span></div></div></div><p class="cellar__sum">23 bottles in 4 rows</p></section>

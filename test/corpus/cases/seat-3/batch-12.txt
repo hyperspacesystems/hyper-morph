@@ -1,0 +1,863 @@
+=== base: contact-fields-edit-in-place
+context: Contact list where each field is plain text with an Edit button, and the field being edited swaps its span for an input with Save and Cancel (the Chen phone number is already in edit mode).
+tags: forms, form-state, replace-subtree, repeated-siblings, cjk-text, pretty-printed
+
+--- before
+<section class="contacts" sid="contacts">
+  <h2>Team contacts</h2>
+  <ul class="contact-list" sid="list">
+    <li class="contact" sid="c-ana">
+      <div class="contact__field" sid="ana-name"><span class="value">Ana Duarte</span><button type="button" class="edit" aria-label="Edit name">Edit</button></div>
+      <div class="contact__field" sid="ana-phone"><span class="value">+351 912 345 678</span><button type="button" class="edit" aria-label="Edit phone">Edit</button></div>
+    </li>
+    <li class="contact" sid="c-bilal">
+      <div class="contact__field" sid="bilal-name"><span class="value">Bilal Haddad</span><button type="button" class="edit" aria-label="Edit name">Edit</button></div>
+      <div class="contact__field" sid="bilal-phone"><span class="value">+44 7700 900123</span><button type="button" class="edit" aria-label="Edit phone">Edit</button></div>
+    </li>
+    <li class="contact" sid="c-chen">
+      <div class="contact__field" sid="chen-name"><span class="value">陈伟</span><button type="button" class="edit" aria-label="Edit name">Edit</button></div>
+      <div class="contact__field contact__field--editing" sid="chen-phone"><input type="text" name="phone" value="+86 138 0013 8000"><button type="button" class="save">Save</button><button type="button" class="cancel">Cancel</button></div>
+    </li>
+  </ul>
+</section>
+
+--- edit: type-chen-phone
+kind: form-state
+actor: user
+note: Types a new number into the phone input that is already in edit mode.
+---
+<section class="contacts" sid="contacts">
+  <h2>Team contacts</h2>
+  <ul class="contact-list" sid="list">
+    <li class="contact" sid="c-ana">
+      <div class="contact__field" sid="ana-name"><span class="value">Ana Duarte</span><button type="button" class="edit" aria-label="Edit name">Edit</button></div>
+      <div class="contact__field" sid="ana-phone"><span class="value">+351 912 345 678</span><button type="button" class="edit" aria-label="Edit phone">Edit</button></div>
+    </li>
+    <li class="contact" sid="c-bilal">
+      <div class="contact__field" sid="bilal-name"><span class="value">Bilal Haddad</span><button type="button" class="edit" aria-label="Edit name">Edit</button></div>
+      <div class="contact__field" sid="bilal-phone"><span class="value">+44 7700 900123</span><button type="button" class="edit" aria-label="Edit phone">Edit</button></div>
+    </li>
+    <li class="contact" sid="c-chen">
+      <div class="contact__field" sid="chen-name"><span class="value">陈伟</span><button type="button" class="edit" aria-label="Edit name">Edit</button></div>
+      <div class="contact__field contact__field--editing" sid="chen-phone"><input type="text" name="phone" value="+86 139 0014 9000"><button type="button" class="save">Save</button><button type="button" class="cancel">Cancel</button></div>
+    </li>
+  </ul>
+</section>
+
+--- edit: save-chen-phone
+kind: replace-subtree, text-edit, class-toggle
+actor: user
+note: Types a new number and presses Save; the input is replaced by a span with the new number and the field leaves edit mode.
+---
+<section class="contacts" sid="contacts">
+  <h2>Team contacts</h2>
+  <ul class="contact-list" sid="list">
+    <li class="contact" sid="c-ana">
+      <div class="contact__field" sid="ana-name"><span class="value">Ana Duarte</span><button type="button" class="edit" aria-label="Edit name">Edit</button></div>
+      <div class="contact__field" sid="ana-phone"><span class="value">+351 912 345 678</span><button type="button" class="edit" aria-label="Edit phone">Edit</button></div>
+    </li>
+    <li class="contact" sid="c-bilal">
+      <div class="contact__field" sid="bilal-name"><span class="value">Bilal Haddad</span><button type="button" class="edit" aria-label="Edit name">Edit</button></div>
+      <div class="contact__field" sid="bilal-phone"><span class="value">+44 7700 900123</span><button type="button" class="edit" aria-label="Edit phone">Edit</button></div>
+    </li>
+    <li class="contact" sid="c-chen">
+      <div class="contact__field" sid="chen-name"><span class="value">陈伟</span><button type="button" class="edit" aria-label="Edit name">Edit</button></div>
+      <div class="contact__field" sid="chen-phone"><span class="value">+86 139 0014 9000</span><button type="button" class="edit" aria-label="Edit phone">Edit</button></div>
+    </li>
+  </ul>
+</section>
+
+--- edit: cancel-chen-phone
+kind: replace-subtree, class-toggle
+actor: user
+note: Presses Cancel; the input is replaced by the original number in a span.
+---
+<section class="contacts" sid="contacts">
+  <h2>Team contacts</h2>
+  <ul class="contact-list" sid="list">
+    <li class="contact" sid="c-ana">
+      <div class="contact__field" sid="ana-name"><span class="value">Ana Duarte</span><button type="button" class="edit" aria-label="Edit name">Edit</button></div>
+      <div class="contact__field" sid="ana-phone"><span class="value">+351 912 345 678</span><button type="button" class="edit" aria-label="Edit phone">Edit</button></div>
+    </li>
+    <li class="contact" sid="c-bilal">
+      <div class="contact__field" sid="bilal-name"><span class="value">Bilal Haddad</span><button type="button" class="edit" aria-label="Edit name">Edit</button></div>
+      <div class="contact__field" sid="bilal-phone"><span class="value">+44 7700 900123</span><button type="button" class="edit" aria-label="Edit phone">Edit</button></div>
+    </li>
+    <li class="contact" sid="c-chen">
+      <div class="contact__field" sid="chen-name"><span class="value">陈伟</span><button type="button" class="edit" aria-label="Edit name">Edit</button></div>
+      <div class="contact__field" sid="chen-phone"><span class="value">+86 138 0013 8000</span><button type="button" class="edit" aria-label="Edit phone">Edit</button></div>
+    </li>
+  </ul>
+</section>
+
+--- edit: edit-ana-name
+kind: replace-subtree, class-toggle
+actor: user
+note: Presses Edit on Ana's name; the span becomes an input and the buttons become Save and Cancel, while the Chen field is still in edit mode.
+---
+<section class="contacts" sid="contacts">
+  <h2>Team contacts</h2>
+  <ul class="contact-list" sid="list">
+    <li class="contact" sid="c-ana">
+      <div class="contact__field contact__field--editing" sid="ana-name"><input type="text" name="name" value="Ana Duarte"><button type="button" class="save">Save</button><button type="button" class="cancel">Cancel</button></div>
+      <div class="contact__field" sid="ana-phone"><span class="value">+351 912 345 678</span><button type="button" class="edit" aria-label="Edit phone">Edit</button></div>
+    </li>
+    <li class="contact" sid="c-bilal">
+      <div class="contact__field" sid="bilal-name"><span class="value">Bilal Haddad</span><button type="button" class="edit" aria-label="Edit name">Edit</button></div>
+      <div class="contact__field" sid="bilal-phone"><span class="value">+44 7700 900123</span><button type="button" class="edit" aria-label="Edit phone">Edit</button></div>
+    </li>
+    <li class="contact" sid="c-chen">
+      <div class="contact__field" sid="chen-name"><span class="value">陈伟</span><button type="button" class="edit" aria-label="Edit name">Edit</button></div>
+      <div class="contact__field contact__field--editing" sid="chen-phone"><input type="text" name="phone" value="+86 138 0013 8000"><button type="button" class="save">Save</button><button type="button" class="cancel">Cancel</button></div>
+    </li>
+  </ul>
+</section>
+
+--- edit: agent-field-labels
+kind: insert-element, restructure
+actor: agent
+note: An agent adds a visible label span (Name or Phone) at the start of every field.
+---
+<section class="contacts" sid="contacts">
+  <h2>Team contacts</h2>
+  <ul class="contact-list" sid="list">
+    <li class="contact" sid="c-ana">
+      <div class="contact__field" sid="ana-name"><span class="label">Name</span><span class="value">Ana Duarte</span><button type="button" class="edit" aria-label="Edit name">Edit</button></div>
+      <div class="contact__field" sid="ana-phone"><span class="label">Phone</span><span class="value">+351 912 345 678</span><button type="button" class="edit" aria-label="Edit phone">Edit</button></div>
+    </li>
+    <li class="contact" sid="c-bilal">
+      <div class="contact__field" sid="bilal-name"><span class="label">Name</span><span class="value">Bilal Haddad</span><button type="button" class="edit" aria-label="Edit name">Edit</button></div>
+      <div class="contact__field" sid="bilal-phone"><span class="label">Phone</span><span class="value">+44 7700 900123</span><button type="button" class="edit" aria-label="Edit phone">Edit</button></div>
+    </li>
+    <li class="contact" sid="c-chen">
+      <div class="contact__field" sid="chen-name"><span class="label">Name</span><span class="value">陈伟</span><button type="button" class="edit" aria-label="Edit name">Edit</button></div>
+      <div class="contact__field contact__field--editing" sid="chen-phone"><span class="label">Phone</span><input type="text" name="phone" value="+86 138 0013 8000"><button type="button" class="save">Save</button><button type="button" class="cancel">Cancel</button></div>
+    </li>
+  </ul>
+</section>
+
+--- edit: editor-chen-first
+kind: reorder
+actor: editor
+note: An editor moves the Chen contact to the top of the list.
+---
+<section class="contacts" sid="contacts">
+  <h2>Team contacts</h2>
+  <ul class="contact-list" sid="list">
+    <li class="contact" sid="c-chen">
+      <div class="contact__field" sid="chen-name"><span class="value">陈伟</span><button type="button" class="edit" aria-label="Edit name">Edit</button></div>
+      <div class="contact__field contact__field--editing" sid="chen-phone"><input type="text" name="phone" value="+86 138 0013 8000"><button type="button" class="save">Save</button><button type="button" class="cancel">Cancel</button></div>
+    </li>
+    <li class="contact" sid="c-ana">
+      <div class="contact__field" sid="ana-name"><span class="value">Ana Duarte</span><button type="button" class="edit" aria-label="Edit name">Edit</button></div>
+      <div class="contact__field" sid="ana-phone"><span class="value">+351 912 345 678</span><button type="button" class="edit" aria-label="Edit phone">Edit</button></div>
+    </li>
+    <li class="contact" sid="c-bilal">
+      <div class="contact__field" sid="bilal-name"><span class="value">Bilal Haddad</span><button type="button" class="edit" aria-label="Edit name">Edit</button></div>
+      <div class="contact__field" sid="bilal-phone"><span class="value">+44 7700 900123</span><button type="button" class="edit" aria-label="Edit phone">Edit</button></div>
+    </li>
+  </ul>
+</section>
+
+--- both: edit-ana-name + save-chen-phone
+<section class="contacts" sid="contacts">
+  <h2>Team contacts</h2>
+  <ul class="contact-list" sid="list">
+    <li class="contact" sid="c-ana">
+      <div class="contact__field contact__field--editing" sid="ana-name"><input type="text" name="name" value="Ana Duarte"><button type="button" class="save">Save</button><button type="button" class="cancel">Cancel</button></div>
+      <div class="contact__field" sid="ana-phone"><span class="value">+351 912 345 678</span><button type="button" class="edit" aria-label="Edit phone">Edit</button></div>
+    </li>
+    <li class="contact" sid="c-bilal">
+      <div class="contact__field" sid="bilal-name"><span class="value">Bilal Haddad</span><button type="button" class="edit" aria-label="Edit name">Edit</button></div>
+      <div class="contact__field" sid="bilal-phone"><span class="value">+44 7700 900123</span><button type="button" class="edit" aria-label="Edit phone">Edit</button></div>
+    </li>
+    <li class="contact" sid="c-chen">
+      <div class="contact__field" sid="chen-name"><span class="value">陈伟</span><button type="button" class="edit" aria-label="Edit name">Edit</button></div>
+      <div class="contact__field" sid="chen-phone"><span class="value">+86 139 0014 9000</span><button type="button" class="edit" aria-label="Edit phone">Edit</button></div>
+    </li>
+  </ul>
+</section>
+
+=== base: delete-project-dialog
+context: Projects list with a modal dialog (a form inside a dialog element) that asks the user to type the project name before the delete button unlocks. The dialog is closed in the starting state.
+tags: forms, form-state, dialog, hidden-state, repeated-siblings, pretty-printed
+
+--- before
+<div class="projects" sid="projects">
+  <h2>Projects</h2>
+  <ul class="project-list" sid="list">
+    <li class="project" sid="p-harbour"><span class="project__name">Harbour redesign</span><button type="button" class="danger" data-delete="harbour">Delete</button></li>
+    <li class="project" sid="p-newsletter"><span class="project__name">Newsletter migration</span><button type="button" class="danger" data-delete="newsletter">Delete</button></li>
+    <li class="project" sid="p-archive"><span class="project__name">Archive cleanup</span><button type="button" class="danger" data-delete="archive">Delete</button></li>
+  </ul>
+  <dialog class="confirm" sid="dlg">
+    <form method="dialog" sid="dlg-form">
+      <h3>Delete this project?</h3>
+      <p class="confirm__text" sid="dlg-text">Type the project name to confirm.</p>
+      <label class="field" sid="dlg-field"><span>Project name</span><input type="text" name="confirm" value="" autocomplete="off"></label>
+      <div class="confirm__buttons" sid="dlg-buttons"><button type="submit" value="cancel" class="btn">Cancel</button><button type="submit" value="delete" class="btn btn--danger" disabled>Delete project</button></div>
+    </form>
+  </dialog>
+</div>
+
+--- edit: open-for-harbour
+kind: attr-change, text-edit
+actor: user
+note: Clicks Delete on Harbour redesign; the dialog gets the open attribute and its title and text name the project.
+---
+<div class="projects" sid="projects">
+  <h2>Projects</h2>
+  <ul class="project-list" sid="list">
+    <li class="project" sid="p-harbour"><span class="project__name">Harbour redesign</span><button type="button" class="danger" data-delete="harbour">Delete</button></li>
+    <li class="project" sid="p-newsletter"><span class="project__name">Newsletter migration</span><button type="button" class="danger" data-delete="newsletter">Delete</button></li>
+    <li class="project" sid="p-archive"><span class="project__name">Archive cleanup</span><button type="button" class="danger" data-delete="archive">Delete</button></li>
+  </ul>
+  <dialog class="confirm" open sid="dlg">
+    <form method="dialog" sid="dlg-form">
+      <h3>Delete “Harbour redesign”?</h3>
+      <p class="confirm__text" sid="dlg-text">Type Harbour redesign to confirm.</p>
+      <label class="field" sid="dlg-field"><span>Project name</span><input type="text" name="confirm" value="" autocomplete="off"></label>
+      <div class="confirm__buttons" sid="dlg-buttons"><button type="submit" value="cancel" class="btn">Cancel</button><button type="submit" value="delete" class="btn btn--danger" disabled>Delete project</button></div>
+    </form>
+  </dialog>
+</div>
+
+--- edit: open-and-type-archive
+kind: attr-change, text-edit, form-state, multi
+actor: user
+note: Opens the dialog for Archive cleanup and types the full name; the delete button is enabled.
+---
+<div class="projects" sid="projects">
+  <h2>Projects</h2>
+  <ul class="project-list" sid="list">
+    <li class="project" sid="p-harbour"><span class="project__name">Harbour redesign</span><button type="button" class="danger" data-delete="harbour">Delete</button></li>
+    <li class="project" sid="p-newsletter"><span class="project__name">Newsletter migration</span><button type="button" class="danger" data-delete="newsletter">Delete</button></li>
+    <li class="project" sid="p-archive"><span class="project__name">Archive cleanup</span><button type="button" class="danger" data-delete="archive">Delete</button></li>
+  </ul>
+  <dialog class="confirm" open sid="dlg">
+    <form method="dialog" sid="dlg-form">
+      <h3>Delete “Archive cleanup”?</h3>
+      <p class="confirm__text" sid="dlg-text">Type Archive cleanup to confirm.</p>
+      <label class="field" sid="dlg-field"><span>Project name</span><input type="text" name="confirm" value="Archive cleanup" autocomplete="off"></label>
+      <div class="confirm__buttons" sid="dlg-buttons"><button type="submit" value="cancel" class="btn">Cancel</button><button type="submit" value="delete" class="btn btn--danger">Delete project</button></div>
+    </form>
+  </dialog>
+</div>
+
+--- edit: confirm-delete-archive
+kind: delete-element
+actor: user
+note: Confirms the deletion; the Archive cleanup project disappears and the dialog stays closed.
+---
+<div class="projects" sid="projects">
+  <h2>Projects</h2>
+  <ul class="project-list" sid="list">
+    <li class="project" sid="p-harbour"><span class="project__name">Harbour redesign</span><button type="button" class="danger" data-delete="harbour">Delete</button></li>
+    <li class="project" sid="p-newsletter"><span class="project__name">Newsletter migration</span><button type="button" class="danger" data-delete="newsletter">Delete</button></li>
+  </ul>
+  <dialog class="confirm" sid="dlg">
+    <form method="dialog" sid="dlg-form">
+      <h3>Delete this project?</h3>
+      <p class="confirm__text" sid="dlg-text">Type the project name to confirm.</p>
+      <label class="field" sid="dlg-field"><span>Project name</span><input type="text" name="confirm" value="" autocomplete="off"></label>
+      <div class="confirm__buttons" sid="dlg-buttons"><button type="submit" value="cancel" class="btn">Cancel</button><button type="submit" value="delete" class="btn btn--danger" disabled>Delete project</button></div>
+    </form>
+  </dialog>
+</div>
+
+--- edit: drag-newsletter-first
+kind: reorder
+actor: user
+note: Drags Newsletter migration to the top of the list.
+---
+<div class="projects" sid="projects">
+  <h2>Projects</h2>
+  <ul class="project-list" sid="list">
+    <li class="project" sid="p-newsletter"><span class="project__name">Newsletter migration</span><button type="button" class="danger" data-delete="newsletter">Delete</button></li>
+    <li class="project" sid="p-harbour"><span class="project__name">Harbour redesign</span><button type="button" class="danger" data-delete="harbour">Delete</button></li>
+    <li class="project" sid="p-archive"><span class="project__name">Archive cleanup</span><button type="button" class="danger" data-delete="archive">Delete</button></li>
+  </ul>
+  <dialog class="confirm" sid="dlg">
+    <form method="dialog" sid="dlg-form">
+      <h3>Delete this project?</h3>
+      <p class="confirm__text" sid="dlg-text">Type the project name to confirm.</p>
+      <label class="field" sid="dlg-field"><span>Project name</span><input type="text" name="confirm" value="" autocomplete="off"></label>
+      <div class="confirm__buttons" sid="dlg-buttons"><button type="submit" value="cancel" class="btn">Cancel</button><button type="submit" value="delete" class="btn btn--danger" disabled>Delete project</button></div>
+    </form>
+  </dialog>
+</div>
+
+--- edit: agent-add-project
+kind: insert-element
+actor: agent
+note: An agent adds a project, Pricing experiment, at the end of the list.
+---
+<div class="projects" sid="projects">
+  <h2>Projects</h2>
+  <ul class="project-list" sid="list">
+    <li class="project" sid="p-harbour"><span class="project__name">Harbour redesign</span><button type="button" class="danger" data-delete="harbour">Delete</button></li>
+    <li class="project" sid="p-newsletter"><span class="project__name">Newsletter migration</span><button type="button" class="danger" data-delete="newsletter">Delete</button></li>
+    <li class="project" sid="p-archive"><span class="project__name">Archive cleanup</span><button type="button" class="danger" data-delete="archive">Delete</button></li>
+    <li class="project" sid="p-pricing"><span class="project__name">Pricing experiment</span><button type="button" class="danger" data-delete="pricing">Delete</button></li>
+  </ul>
+  <dialog class="confirm" sid="dlg">
+    <form method="dialog" sid="dlg-form">
+      <h3>Delete this project?</h3>
+      <p class="confirm__text" sid="dlg-text">Type the project name to confirm.</p>
+      <label class="field" sid="dlg-field"><span>Project name</span><input type="text" name="confirm" value="" autocomplete="off"></label>
+      <div class="confirm__buttons" sid="dlg-buttons"><button type="submit" value="cancel" class="btn">Cancel</button><button type="submit" value="delete" class="btn btn--danger" disabled>Delete project</button></div>
+    </form>
+  </dialog>
+</div>
+
+--- edit: editor-forever-button
+kind: text-edit
+actor: editor
+note: An editor changes the dialog button text from "Delete project" to "Delete forever".
+---
+<div class="projects" sid="projects">
+  <h2>Projects</h2>
+  <ul class="project-list" sid="list">
+    <li class="project" sid="p-harbour"><span class="project__name">Harbour redesign</span><button type="button" class="danger" data-delete="harbour">Delete</button></li>
+    <li class="project" sid="p-newsletter"><span class="project__name">Newsletter migration</span><button type="button" class="danger" data-delete="newsletter">Delete</button></li>
+    <li class="project" sid="p-archive"><span class="project__name">Archive cleanup</span><button type="button" class="danger" data-delete="archive">Delete</button></li>
+  </ul>
+  <dialog class="confirm" sid="dlg">
+    <form method="dialog" sid="dlg-form">
+      <h3>Delete this project?</h3>
+      <p class="confirm__text" sid="dlg-text">Type the project name to confirm.</p>
+      <label class="field" sid="dlg-field"><span>Project name</span><input type="text" name="confirm" value="" autocomplete="off"></label>
+      <div class="confirm__buttons" sid="dlg-buttons"><button type="submit" value="cancel" class="btn">Cancel</button><button type="submit" value="delete" class="btn btn--danger" disabled>Delete forever</button></div>
+    </form>
+  </dialog>
+</div>
+
+--- both: open-for-harbour + editor-forever-button
+<div class="projects" sid="projects">
+  <h2>Projects</h2>
+  <ul class="project-list" sid="list">
+    <li class="project" sid="p-harbour"><span class="project__name">Harbour redesign</span><button type="button" class="danger" data-delete="harbour">Delete</button></li>
+    <li class="project" sid="p-newsletter"><span class="project__name">Newsletter migration</span><button type="button" class="danger" data-delete="newsletter">Delete</button></li>
+    <li class="project" sid="p-archive"><span class="project__name">Archive cleanup</span><button type="button" class="danger" data-delete="archive">Delete</button></li>
+  </ul>
+  <dialog class="confirm" open sid="dlg">
+    <form method="dialog" sid="dlg-form">
+      <h3>Delete “Harbour redesign”?</h3>
+      <p class="confirm__text" sid="dlg-text">Type Harbour redesign to confirm.</p>
+      <label class="field" sid="dlg-field"><span>Project name</span><input type="text" name="confirm" value="" autocomplete="off"></label>
+      <div class="confirm__buttons" sid="dlg-buttons"><button type="submit" value="cancel" class="btn">Cancel</button><button type="submit" value="delete" class="btn btn--danger" disabled>Delete forever</button></div>
+    </form>
+  </dialog>
+</div>
+
+=== base: garden-tasks-inline-due-dates
+context: Task list where the title is contenteditable and the due date is a text span that swaps for a date input while being edited (the compost bin task is mid-edit). Compact markup.
+tags: forms, compact, contenteditable, form-state, replace-subtree, repeated-siblings
+
+--- before
+<ul class="tasks" sid="tasks">
+<li class="task" sid="t-1"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Order lemon trees</span><span class="task__due">Fri 12 Mar</span></li>
+<li class="task" sid="t-2"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Repot the fig</span><span class="task__due">Sat 13 Mar</span></li>
+<li class="task" sid="t-3"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Build compost bin</span><input type="date" class="task__due-input" name="due" value="2027-03-14"></li>
+<li class="task" sid="t-4"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Buy seed potatoes</span><span class="task__due">Mon 15 Mar</span></li>
+</ul>
+
+--- edit: tick-order-trees
+kind: form-state, class-toggle
+actor: user
+note: Ticks the first task; the box is checked and the item gets a done class.
+---
+<ul class="tasks" sid="tasks">
+<li class="task task--done" sid="t-1"><label class="task__check"><input type="checkbox" name="done" checked></label><span class="task__title" contenteditable>Order lemon trees</span><span class="task__due">Fri 12 Mar</span></li>
+<li class="task" sid="t-2"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Repot the fig</span><span class="task__due">Sat 13 Mar</span></li>
+<li class="task" sid="t-3"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Build compost bin</span><input type="date" class="task__due-input" name="due" value="2027-03-14"></li>
+<li class="task" sid="t-4"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Buy seed potatoes</span><span class="task__due">Mon 15 Mar</span></li>
+</ul>
+
+--- edit: edit-fig-due
+kind: replace-subtree
+actor: user
+note: Clicks the due date of the fig task; its span becomes a date input, so two tasks are being edited.
+---
+<ul class="tasks" sid="tasks">
+<li class="task" sid="t-1"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Order lemon trees</span><span class="task__due">Fri 12 Mar</span></li>
+<li class="task" sid="t-2"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Repot the fig</span><input type="date" class="task__due-input" name="due" value="2027-03-13"></li>
+<li class="task" sid="t-3"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Build compost bin</span><input type="date" class="task__due-input" name="due" value="2027-03-14"></li>
+<li class="task" sid="t-4"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Buy seed potatoes</span><span class="task__due">Mon 15 Mar</span></li>
+</ul>
+
+--- edit: pick-compost-date
+kind: form-state
+actor: user
+note: Picks 20 March in the open date input of the compost bin task.
+---
+<ul class="tasks" sid="tasks">
+<li class="task" sid="t-1"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Order lemon trees</span><span class="task__due">Fri 12 Mar</span></li>
+<li class="task" sid="t-2"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Repot the fig</span><span class="task__due">Sat 13 Mar</span></li>
+<li class="task" sid="t-3"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Build compost bin</span><input type="date" class="task__due-input" name="due" value="2027-03-20"></li>
+<li class="task" sid="t-4"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Buy seed potatoes</span><span class="task__due">Mon 15 Mar</span></li>
+</ul>
+
+--- edit: commit-compost-date
+kind: replace-subtree, text-edit
+actor: user
+note: Picks 20 March and confirms; the input is replaced by a span reading Sat 20 Mar.
+---
+<ul class="tasks" sid="tasks">
+<li class="task" sid="t-1"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Order lemon trees</span><span class="task__due">Fri 12 Mar</span></li>
+<li class="task" sid="t-2"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Repot the fig</span><span class="task__due">Sat 13 Mar</span></li>
+<li class="task" sid="t-3"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Build compost bin</span><span class="task__due">Sat 20 Mar</span></li>
+<li class="task" sid="t-4"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Buy seed potatoes</span><span class="task__due">Mon 15 Mar</span></li>
+</ul>
+
+--- edit: rename-potatoes
+kind: text-insert
+actor: user
+note: Types "(Charlotte)" at the end of the potatoes task title.
+---
+<ul class="tasks" sid="tasks">
+<li class="task" sid="t-1"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Order lemon trees</span><span class="task__due">Fri 12 Mar</span></li>
+<li class="task" sid="t-2"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Repot the fig</span><span class="task__due">Sat 13 Mar</span></li>
+<li class="task" sid="t-3"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Build compost bin</span><input type="date" class="task__due-input" name="due" value="2027-03-14"></li>
+<li class="task" sid="t-4"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Buy seed potatoes (Charlotte)</span><span class="task__due">Mon 15 Mar</span></li>
+</ul>
+
+--- edit: agent-add-priority
+kind: insert-element, multi
+actor: agent
+note: An agent adds a priority select to every task, between the title and the due date.
+---
+<ul class="tasks" sid="tasks">
+<li class="task" sid="t-1"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Order lemon trees</span><select name="prio" class="task__prio"><option>Low</option><option selected>Normal</option><option>High</option></select><span class="task__due">Fri 12 Mar</span></li>
+<li class="task" sid="t-2"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Repot the fig</span><select name="prio" class="task__prio"><option>Low</option><option selected>Normal</option><option>High</option></select><span class="task__due">Sat 13 Mar</span></li>
+<li class="task" sid="t-3"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Build compost bin</span><select name="prio" class="task__prio"><option>Low</option><option selected>Normal</option><option>High</option></select><input type="date" class="task__due-input" name="due" value="2027-03-14"></li>
+<li class="task" sid="t-4"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Buy seed potatoes</span><select name="prio" class="task__prio"><option>Low</option><option selected>Normal</option><option>High</option></select><span class="task__due">Mon 15 Mar</span></li>
+</ul>
+
+--- both: tick-order-trees + rename-potatoes
+<ul class="tasks" sid="tasks">
+<li class="task task--done" sid="t-1"><label class="task__check"><input type="checkbox" name="done" checked></label><span class="task__title" contenteditable>Order lemon trees</span><span class="task__due">Fri 12 Mar</span></li>
+<li class="task" sid="t-2"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Repot the fig</span><span class="task__due">Sat 13 Mar</span></li>
+<li class="task" sid="t-3"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Build compost bin</span><input type="date" class="task__due-input" name="due" value="2027-03-14"></li>
+<li class="task" sid="t-4"><label class="task__check"><input type="checkbox" name="done"></label><span class="task__title" contenteditable>Buy seed potatoes (Charlotte)</span><span class="task__due">Mon 15 Mar</span></li>
+</ul>
+
+=== base: invite-teammate-dialog
+context: Team page with a members table and an open modal dialog holding an invite form (email, role select, note textarea) whose Send button is disabled until an email is typed.
+tags: forms, form-state, dialog, hidden-state, disabled-state, pretty-printed
+
+--- before
+<div class="team" sid="team">
+  <div class="team__head"><h2>Team</h2><button type="button" class="btn" data-open="invite" sid="open-invite">Invite teammate</button></div>
+  <table class="members" sid="members">
+    <thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr sid="m-ines"><td>Inés Marín</td><td>Owner</td><td>Active</td></tr>
+      <tr sid="m-kofi"><td>Kofi Mensah</td><td>Editor</td><td>Active</td></tr>
+    </tbody>
+  </table>
+  <dialog class="modal" open sid="invite-dlg">
+    <form method="dialog" class="invite" sid="invite-form">
+      <h3>Invite a teammate</h3>
+      <label class="field" sid="in-email"><span>Email</span><input type="email" name="email" value="" placeholder="name@company.example"></label>
+      <label class="field" sid="in-role"><span>Role</span><select name="role"><option>Viewer</option><option selected>Editor</option><option>Admin</option></select></label>
+      <label class="field" sid="in-note"><span>Personal note</span><textarea name="note" rows="3"></textarea></label>
+      <div class="modal__buttons" sid="btns"><button type="submit" value="cancel" class="btn">Cancel</button><button type="submit" value="send" class="btn btn--primary" disabled>Send invite</button></div>
+    </form>
+  </dialog>
+</div>
+
+--- edit: type-email
+kind: form-state, attr-change
+actor: user
+note: Types an email address; the Send invite button loses its disabled attribute.
+---
+<div class="team" sid="team">
+  <div class="team__head"><h2>Team</h2><button type="button" class="btn" data-open="invite" sid="open-invite">Invite teammate</button></div>
+  <table class="members" sid="members">
+    <thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr sid="m-ines"><td>Inés Marín</td><td>Owner</td><td>Active</td></tr>
+      <tr sid="m-kofi"><td>Kofi Mensah</td><td>Editor</td><td>Active</td></tr>
+    </tbody>
+  </table>
+  <dialog class="modal" open sid="invite-dlg">
+    <form method="dialog" class="invite" sid="invite-form">
+      <h3>Invite a teammate</h3>
+      <label class="field" sid="in-email"><span>Email</span><input type="email" name="email" value="dara@company.example" placeholder="name@company.example"></label>
+      <label class="field" sid="in-role"><span>Role</span><select name="role"><option>Viewer</option><option selected>Editor</option><option>Admin</option></select></label>
+      <label class="field" sid="in-note"><span>Personal note</span><textarea name="note" rows="3"></textarea></label>
+      <div class="modal__buttons" sid="btns"><button type="submit" value="cancel" class="btn">Cancel</button><button type="submit" value="send" class="btn btn--primary">Send invite</button></div>
+    </form>
+  </dialog>
+</div>
+
+--- edit: role-admin
+kind: form-state
+actor: user
+note: Changes the role select from Editor to Admin.
+---
+<div class="team" sid="team">
+  <div class="team__head"><h2>Team</h2><button type="button" class="btn" data-open="invite" sid="open-invite">Invite teammate</button></div>
+  <table class="members" sid="members">
+    <thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr sid="m-ines"><td>Inés Marín</td><td>Owner</td><td>Active</td></tr>
+      <tr sid="m-kofi"><td>Kofi Mensah</td><td>Editor</td><td>Active</td></tr>
+    </tbody>
+  </table>
+  <dialog class="modal" open sid="invite-dlg">
+    <form method="dialog" class="invite" sid="invite-form">
+      <h3>Invite a teammate</h3>
+      <label class="field" sid="in-email"><span>Email</span><input type="email" name="email" value="" placeholder="name@company.example"></label>
+      <label class="field" sid="in-role"><span>Role</span><select name="role"><option>Viewer</option><option>Editor</option><option selected>Admin</option></select></label>
+      <label class="field" sid="in-note"><span>Personal note</span><textarea name="note" rows="3"></textarea></label>
+      <div class="modal__buttons" sid="btns"><button type="submit" value="cancel" class="btn">Cancel</button><button type="submit" value="send" class="btn btn--primary" disabled>Send invite</button></div>
+    </form>
+  </dialog>
+</div>
+
+--- edit: type-note
+kind: text-insert
+actor: user
+note: Types a welcome note into the textarea.
+---
+<div class="team" sid="team">
+  <div class="team__head"><h2>Team</h2><button type="button" class="btn" data-open="invite" sid="open-invite">Invite teammate</button></div>
+  <table class="members" sid="members">
+    <thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr sid="m-ines"><td>Inés Marín</td><td>Owner</td><td>Active</td></tr>
+      <tr sid="m-kofi"><td>Kofi Mensah</td><td>Editor</td><td>Active</td></tr>
+    </tbody>
+  </table>
+  <dialog class="modal" open sid="invite-dlg">
+    <form method="dialog" class="invite" sid="invite-form">
+      <h3>Invite a teammate</h3>
+      <label class="field" sid="in-email"><span>Email</span><input type="email" name="email" value="" placeholder="name@company.example"></label>
+      <label class="field" sid="in-role"><span>Role</span><select name="role"><option>Viewer</option><option selected>Editor</option><option>Admin</option></select></label>
+      <label class="field" sid="in-note"><span>Personal note</span><textarea name="note" rows="3">Welcome aboard! The kickoff is Monday at 10.</textarea></label>
+      <div class="modal__buttons" sid="btns"><button type="submit" value="cancel" class="btn">Cancel</button><button type="submit" value="send" class="btn btn--primary" disabled>Send invite</button></div>
+    </form>
+  </dialog>
+</div>
+
+--- edit: cancel-close
+kind: attr-change
+actor: user
+note: Presses Cancel; the dialog loses its open attribute and nothing else changes.
+---
+<div class="team" sid="team">
+  <div class="team__head"><h2>Team</h2><button type="button" class="btn" data-open="invite" sid="open-invite">Invite teammate</button></div>
+  <table class="members" sid="members">
+    <thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr sid="m-ines"><td>Inés Marín</td><td>Owner</td><td>Active</td></tr>
+      <tr sid="m-kofi"><td>Kofi Mensah</td><td>Editor</td><td>Active</td></tr>
+    </tbody>
+  </table>
+  <dialog class="modal" sid="invite-dlg">
+    <form method="dialog" class="invite" sid="invite-form">
+      <h3>Invite a teammate</h3>
+      <label class="field" sid="in-email"><span>Email</span><input type="email" name="email" value="" placeholder="name@company.example"></label>
+      <label class="field" sid="in-role"><span>Role</span><select name="role"><option>Viewer</option><option selected>Editor</option><option>Admin</option></select></label>
+      <label class="field" sid="in-note"><span>Personal note</span><textarea name="note" rows="3"></textarea></label>
+      <div class="modal__buttons" sid="btns"><button type="submit" value="cancel" class="btn">Cancel</button><button type="submit" value="send" class="btn btn--primary" disabled>Send invite</button></div>
+    </form>
+  </dialog>
+</div>
+
+--- edit: send-invite
+kind: attr-change, insert-element, form-state, multi
+actor: user
+note: Presses Send invite; the dialog closes, the form is reset and a Pending row appears in the table.
+---
+<div class="team" sid="team">
+  <div class="team__head"><h2>Team</h2><button type="button" class="btn" data-open="invite" sid="open-invite">Invite teammate</button></div>
+  <table class="members" sid="members">
+    <thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr sid="m-ines"><td>Inés Marín</td><td>Owner</td><td>Active</td></tr>
+      <tr sid="m-kofi"><td>Kofi Mensah</td><td>Editor</td><td>Active</td></tr>
+      <tr sid="m-dara"><td>dara@company.example</td><td>Editor</td><td>Pending</td></tr>
+    </tbody>
+  </table>
+  <dialog class="modal" sid="invite-dlg">
+    <form method="dialog" class="invite" sid="invite-form">
+      <h3>Invite a teammate</h3>
+      <label class="field" sid="in-email"><span>Email</span><input type="email" name="email" value="" placeholder="name@company.example"></label>
+      <label class="field" sid="in-role"><span>Role</span><select name="role"><option>Viewer</option><option selected>Editor</option><option>Admin</option></select></label>
+      <label class="field" sid="in-note"><span>Personal note</span><textarea name="note" rows="3"></textarea></label>
+      <div class="modal__buttons" sid="btns"><button type="submit" value="cancel" class="btn">Cancel</button><button type="submit" value="send" class="btn btn--primary" disabled>Send invite</button></div>
+    </form>
+  </dialog>
+</div>
+
+--- edit: agent-add-hint
+kind: insert-element, attr-change
+actor: agent
+note: An agent makes the email field required and adds a hint line below it.
+---
+<div class="team" sid="team">
+  <div class="team__head"><h2>Team</h2><button type="button" class="btn" data-open="invite" sid="open-invite">Invite teammate</button></div>
+  <table class="members" sid="members">
+    <thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr sid="m-ines"><td>Inés Marín</td><td>Owner</td><td>Active</td></tr>
+      <tr sid="m-kofi"><td>Kofi Mensah</td><td>Editor</td><td>Active</td></tr>
+    </tbody>
+  </table>
+  <dialog class="modal" open sid="invite-dlg">
+    <form method="dialog" class="invite" sid="invite-form">
+      <h3>Invite a teammate</h3>
+      <label class="field" sid="in-email"><span>Email</span><input type="email" name="email" value="" placeholder="name@company.example" required></label>
+      <p class="field__hint" sid="in-hint">We will email them a link that works for 7 days.</p>
+      <label class="field" sid="in-role"><span>Role</span><select name="role"><option>Viewer</option><option selected>Editor</option><option>Admin</option></select></label>
+      <label class="field" sid="in-note"><span>Personal note</span><textarea name="note" rows="3"></textarea></label>
+      <div class="modal__buttons" sid="btns"><button type="submit" value="cancel" class="btn">Cancel</button><button type="submit" value="send" class="btn btn--primary" disabled>Send invite</button></div>
+    </form>
+  </dialog>
+</div>
+
+--- both: role-admin + type-note
+<div class="team" sid="team">
+  <div class="team__head"><h2>Team</h2><button type="button" class="btn" data-open="invite" sid="open-invite">Invite teammate</button></div>
+  <table class="members" sid="members">
+    <thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr sid="m-ines"><td>Inés Marín</td><td>Owner</td><td>Active</td></tr>
+      <tr sid="m-kofi"><td>Kofi Mensah</td><td>Editor</td><td>Active</td></tr>
+    </tbody>
+  </table>
+  <dialog class="modal" open sid="invite-dlg">
+    <form method="dialog" class="invite" sid="invite-form">
+      <h3>Invite a teammate</h3>
+      <label class="field" sid="in-email"><span>Email</span><input type="email" name="email" value="" placeholder="name@company.example"></label>
+      <label class="field" sid="in-role"><span>Role</span><select name="role"><option>Viewer</option><option>Editor</option><option selected>Admin</option></select></label>
+      <label class="field" sid="in-note"><span>Personal note</span><textarea name="note" rows="3">Welcome aboard! The kickoff is Monday at 10.</textarea></label>
+      <div class="modal__buttons" sid="btns"><button type="submit" value="cancel" class="btn">Cancel</button><button type="submit" value="send" class="btn btn--primary" disabled>Send invite</button></div>
+    </form>
+  </dialog>
+</div>
+
+=== base: file-tree-rename-in-place
+context: File tree built from nested lists and details elements (some open, some closed) where a name can be renamed in place by swapping its span for an input.
+tags: forms, deep-nesting, nested-lists, hidden-state, replace-subtree, pretty-printed
+
+--- before
+<nav class="tree" aria-label="Files" sid="tree">
+  <ul class="tree__root" sid="root">
+    <li class="node node--folder" sid="n-invoices"><details open><summary><span class="name">Invoices</span></summary>
+      <ul>
+        <li class="node node--folder" sid="n-2026"><details><summary><span class="name">2026</span></summary>
+          <ul>
+            <li class="node" sid="n-jan"><span class="name">january.pdf</span></li>
+            <li class="node" sid="n-feb"><span class="name">february.pdf</span></li>
+          </ul></details></li>
+        <li class="node node--folder" sid="n-2027"><details open><summary><span class="name">2027</span></summary>
+          <ul>
+            <li class="node" sid="n-q1"><span class="name">q1-summary.xlsx</span></li>
+            <li class="node" sid="n-march"><span class="name">march.pdf</span></li>
+          </ul></details></li>
+      </ul></details></li>
+    <li class="node node--folder" sid="n-receipts"><details><summary><span class="name">Receipts</span></summary>
+      <ul>
+        <li class="node" sid="n-taxi"><span class="name">taxi-0312.jpg</span></li>
+      </ul></details></li>
+    <li class="node" sid="n-readme"><span class="name">README.txt</span></li>
+  </ul>
+</nav>
+
+--- edit: start-rename-2026
+kind: replace-subtree
+actor: user
+note: Starts renaming the 2026 folder; its name span is replaced by a text input holding the same name.
+---
+<nav class="tree" aria-label="Files" sid="tree">
+  <ul class="tree__root" sid="root">
+    <li class="node node--folder" sid="n-invoices"><details open><summary><span class="name">Invoices</span></summary>
+      <ul>
+        <li class="node node--folder" sid="n-2026"><details><summary><input type="text" class="rename" value="2026"></summary>
+          <ul>
+            <li class="node" sid="n-jan"><span class="name">january.pdf</span></li>
+            <li class="node" sid="n-feb"><span class="name">february.pdf</span></li>
+          </ul></details></li>
+        <li class="node node--folder" sid="n-2027"><details open><summary><span class="name">2027</span></summary>
+          <ul>
+            <li class="node" sid="n-q1"><span class="name">q1-summary.xlsx</span></li>
+            <li class="node" sid="n-march"><span class="name">march.pdf</span></li>
+          </ul></details></li>
+      </ul></details></li>
+    <li class="node node--folder" sid="n-receipts"><details><summary><span class="name">Receipts</span></summary>
+      <ul>
+        <li class="node" sid="n-taxi"><span class="name">taxi-0312.jpg</span></li>
+      </ul></details></li>
+    <li class="node" sid="n-readme"><span class="name">README.txt</span></li>
+  </ul>
+</nav>
+
+--- edit: rename-receipts
+kind: text-edit
+actor: user
+note: Finishes renaming the Receipts folder to "Receipts and tickets".
+---
+<nav class="tree" aria-label="Files" sid="tree">
+  <ul class="tree__root" sid="root">
+    <li class="node node--folder" sid="n-invoices"><details open><summary><span class="name">Invoices</span></summary>
+      <ul>
+        <li class="node node--folder" sid="n-2026"><details><summary><span class="name">2026</span></summary>
+          <ul>
+            <li class="node" sid="n-jan"><span class="name">january.pdf</span></li>
+            <li class="node" sid="n-feb"><span class="name">february.pdf</span></li>
+          </ul></details></li>
+        <li class="node node--folder" sid="n-2027"><details open><summary><span class="name">2027</span></summary>
+          <ul>
+            <li class="node" sid="n-q1"><span class="name">q1-summary.xlsx</span></li>
+            <li class="node" sid="n-march"><span class="name">march.pdf</span></li>
+          </ul></details></li>
+      </ul></details></li>
+    <li class="node node--folder" sid="n-receipts"><details><summary><span class="name">Receipts and tickets</span></summary>
+      <ul>
+        <li class="node" sid="n-taxi"><span class="name">taxi-0312.jpg</span></li>
+      </ul></details></li>
+    <li class="node" sid="n-readme"><span class="name">README.txt</span></li>
+  </ul>
+</nav>
+
+--- edit: open-receipts
+kind: attr-change
+actor: user
+note: Clicks the Receipts folder open; its details element gains the open attribute.
+---
+<nav class="tree" aria-label="Files" sid="tree">
+  <ul class="tree__root" sid="root">
+    <li class="node node--folder" sid="n-invoices"><details open><summary><span class="name">Invoices</span></summary>
+      <ul>
+        <li class="node node--folder" sid="n-2026"><details><summary><span class="name">2026</span></summary>
+          <ul>
+            <li class="node" sid="n-jan"><span class="name">january.pdf</span></li>
+            <li class="node" sid="n-feb"><span class="name">february.pdf</span></li>
+          </ul></details></li>
+        <li class="node node--folder" sid="n-2027"><details open><summary><span class="name">2027</span></summary>
+          <ul>
+            <li class="node" sid="n-q1"><span class="name">q1-summary.xlsx</span></li>
+            <li class="node" sid="n-march"><span class="name">march.pdf</span></li>
+          </ul></details></li>
+      </ul></details></li>
+    <li class="node node--folder" sid="n-receipts"><details open><summary><span class="name">Receipts</span></summary>
+      <ul>
+        <li class="node" sid="n-taxi"><span class="name">taxi-0312.jpg</span></li>
+      </ul></details></li>
+    <li class="node" sid="n-readme"><span class="name">README.txt</span></li>
+  </ul>
+</nav>
+
+--- edit: new-folder-in-2027
+kind: insert-element
+actor: user
+note: Creates a new folder inside 2027; it appears at the end of that folder in rename mode with the default name.
+---
+<nav class="tree" aria-label="Files" sid="tree">
+  <ul class="tree__root" sid="root">
+    <li class="node node--folder" sid="n-invoices"><details open><summary><span class="name">Invoices</span></summary>
+      <ul>
+        <li class="node node--folder" sid="n-2026"><details><summary><span class="name">2026</span></summary>
+          <ul>
+            <li class="node" sid="n-jan"><span class="name">january.pdf</span></li>
+            <li class="node" sid="n-feb"><span class="name">february.pdf</span></li>
+          </ul></details></li>
+        <li class="node node--folder" sid="n-2027"><details open><summary><span class="name">2027</span></summary>
+          <ul>
+            <li class="node" sid="n-q1"><span class="name">q1-summary.xlsx</span></li>
+            <li class="node" sid="n-march"><span class="name">march.pdf</span></li>
+            <li class="node node--folder" sid="n-new"><details open><summary><input type="text" class="rename" value="untitled folder"></summary><ul></ul></details></li>
+          </ul></details></li>
+      </ul></details></li>
+    <li class="node node--folder" sid="n-receipts"><details><summary><span class="name">Receipts</span></summary>
+      <ul>
+        <li class="node" sid="n-taxi"><span class="name">taxi-0312.jpg</span></li>
+      </ul></details></li>
+    <li class="node" sid="n-readme"><span class="name">README.txt</span></li>
+  </ul>
+</nav>
+
+--- edit: agent-move-march
+kind: move-cross-parent, text-edit
+actor: agent
+note: An agent moves march.pdf from 2027 into Receipts and renames it march-receipt.pdf.
+---
+<nav class="tree" aria-label="Files" sid="tree">
+  <ul class="tree__root" sid="root">
+    <li class="node node--folder" sid="n-invoices"><details open><summary><span class="name">Invoices</span></summary>
+      <ul>
+        <li class="node node--folder" sid="n-2026"><details><summary><span class="name">2026</span></summary>
+          <ul>
+            <li class="node" sid="n-jan"><span class="name">january.pdf</span></li>
+            <li class="node" sid="n-feb"><span class="name">february.pdf</span></li>
+          </ul></details></li>
+        <li class="node node--folder" sid="n-2027"><details open><summary><span class="name">2027</span></summary>
+          <ul>
+            <li class="node" sid="n-q1"><span class="name">q1-summary.xlsx</span></li>
+          </ul></details></li>
+      </ul></details></li>
+    <li class="node node--folder" sid="n-receipts"><details><summary><span class="name">Receipts</span></summary>
+      <ul>
+        <li class="node" sid="n-taxi"><span class="name">taxi-0312.jpg</span></li>
+        <li class="node" sid="n-march"><span class="name">march-receipt.pdf</span></li>
+      </ul></details></li>
+    <li class="node" sid="n-readme"><span class="name">README.txt</span></li>
+  </ul>
+</nav>
+
+--- edit: editor-sort-2027
+kind: reorder
+actor: editor
+note: An editor swaps the two files in 2027 so march.pdf comes first.
+---
+<nav class="tree" aria-label="Files" sid="tree">
+  <ul class="tree__root" sid="root">
+    <li class="node node--folder" sid="n-invoices"><details open><summary><span class="name">Invoices</span></summary>
+      <ul>
+        <li class="node node--folder" sid="n-2026"><details><summary><span class="name">2026</span></summary>
+          <ul>
+            <li class="node" sid="n-jan"><span class="name">january.pdf</span></li>
+            <li class="node" sid="n-feb"><span class="name">february.pdf</span></li>
+          </ul></details></li>
+        <li class="node node--folder" sid="n-2027"><details open><summary><span class="name">2027</span></summary>
+          <ul>
+            <li class="node" sid="n-march"><span class="name">march.pdf</span></li>
+            <li class="node" sid="n-q1"><span class="name">q1-summary.xlsx</span></li>
+          </ul></details></li>
+      </ul></details></li>
+    <li class="node node--folder" sid="n-receipts"><details><summary><span class="name">Receipts</span></summary>
+      <ul>
+        <li class="node" sid="n-taxi"><span class="name">taxi-0312.jpg</span></li>
+      </ul></details></li>
+    <li class="node" sid="n-readme"><span class="name">README.txt</span></li>
+  </ul>
+</nav>
+
+--- both: rename-receipts + new-folder-in-2027
+<nav class="tree" aria-label="Files" sid="tree">
+  <ul class="tree__root" sid="root">
+    <li class="node node--folder" sid="n-invoices"><details open><summary><span class="name">Invoices</span></summary>
+      <ul>
+        <li class="node node--folder" sid="n-2026"><details><summary><span class="name">2026</span></summary>
+          <ul>
+            <li class="node" sid="n-jan"><span class="name">january.pdf</span></li>
+            <li class="node" sid="n-feb"><span class="name">february.pdf</span></li>
+          </ul></details></li>
+        <li class="node node--folder" sid="n-2027"><details open><summary><span class="name">2027</span></summary>
+          <ul>
+            <li class="node" sid="n-q1"><span class="name">q1-summary.xlsx</span></li>
+            <li class="node" sid="n-march"><span class="name">march.pdf</span></li>
+            <li class="node node--folder" sid="n-new"><details open><summary><input type="text" class="rename" value="untitled folder"></summary><ul></ul></details></li>
+          </ul></details></li>
+      </ul></details></li>
+    <li class="node node--folder" sid="n-receipts"><details><summary><span class="name">Receipts and tickets</span></summary>
+      <ul>
+        <li class="node" sid="n-taxi"><span class="name">taxi-0312.jpg</span></li>
+      </ul></details></li>
+    <li class="node" sid="n-readme"><span class="name">README.txt</span></li>
+  </ul>
+</nav>

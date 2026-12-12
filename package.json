@@ -69,6 +69,8 @@
     "test": "npm run test:node && npm run test:chrome",
     "test:node": "node --test \"test/node/**/*.test.js\" test/counterexamples/corpus.test.js test/counterexamples/oracle-checks/oracle.test.js",
     "test:node:coverage": "node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/node.lcov.info \"test/node/**/*.test.js\"",
+    "test:reproductions": "node --test test/node/reproductions.test.js",
+    "test:laws": "node --test test/node/merge-laws.test.js",
     "test:fuzz": "node --test test/fuzz/structure-fuzz-5000.test.js",
     "test:diff": "node --test test/fuzz/differential.test.js",
     "test:identity:cost": "node test/perf/identity-cost.mjs",

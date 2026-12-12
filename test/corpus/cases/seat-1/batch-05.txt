@@ -1,0 +1,779 @@
+=== base: garden-diary-entries
+context: A personal garden diary: dated entries, each with a mood chip, one or two paragraphs and a tag list, plus an entry counter in the header. No ids.
+tags: journal, repeated-siblings, derived-values, emoji, pretty-printed
+
+--- before
+<main class="journal" sid="journal">
+  <header class="journal-head" sid="head">
+    <h1>Garden diary</h1>
+    <p class="stats" sid="stats"><span class="entry-count">3</span> entries this month</p>
+  </header>
+  <article class="entry" sid="e-oct21">
+    <header><time datetime="2026-10-21">Wed 21 Oct</time><span class="mood" data-mood="happy">😊 Happy</span></header>
+    <p sid="e21-p">Finally lifted the dahlia tubers before the first frost. Washed them in the yard and left them to dry on newspaper in the shed.</p>
+    <ul class="tags" sid="e21-tags"><li>dahlias</li><li>frost</li></ul>
+  </article>
+  <article class="entry" sid="e-oct18">
+    <header><time datetime="2026-10-18">Sun 18 Oct</time><span class="mood" data-mood="tired">😴 Tired</span></header>
+    <p sid="e18-p1">Raked leaves all afternoon. Added two full barrows to the compost bay and covered the rest with cardboard.</p>
+    <p sid="e18-p2">The neighbour's apple tree is dropping fruit over the fence again.</p>
+    <ul class="tags" sid="e18-tags"><li>compost</li><li>leaves</li></ul>
+  </article>
+  <article class="entry" sid="e-oct14">
+    <header><time datetime="2026-10-14">Wed 14 Oct</time><span class="mood" data-mood="happy">😊 Happy</span></header>
+    <p sid="e14-p">Picked the last tomatoes, green ones mostly. Wrapped them in paper and put them in the airing cupboard to ripen.</p>
+    <ul class="tags" sid="e14-tags"><li>tomatoes</li><li>harvest</li></ul>
+  </article>
+</main>
+
+--- edit: new-entry-on-top
+kind: insert-element, text-edit
+actor: user
+note: Writes a new entry for 23 October. The app puts it above the others and raises the counter to 4.
+---
+<main class="journal" sid="journal">
+  <header class="journal-head" sid="head">
+    <h1>Garden diary</h1>
+    <p class="stats" sid="stats"><span class="entry-count">4</span> entries this month</p>
+  </header>
+  <article class="entry" sid="e-oct23">
+    <header><time datetime="2026-10-23">Fri 23 Oct</time><span class="mood" data-mood="calm">😌 Calm</span></header>
+    <p sid="e23-p">First frost overnight. The nasturtiums have gone black but the kale looks smug.</p>
+    <ul class="tags" sid="e23-tags"><li>frost</li><li>kale</li></ul>
+  </article>
+  <article class="entry" sid="e-oct21">
+    <header><time datetime="2026-10-21">Wed 21 Oct</time><span class="mood" data-mood="happy">😊 Happy</span></header>
+    <p sid="e21-p">Finally lifted the dahlia tubers before the first frost. Washed them in the yard and left them to dry on newspaper in the shed.</p>
+    <ul class="tags" sid="e21-tags"><li>dahlias</li><li>frost</li></ul>
+  </article>
+  <article class="entry" sid="e-oct18">
+    <header><time datetime="2026-10-18">Sun 18 Oct</time><span class="mood" data-mood="tired">😴 Tired</span></header>
+    <p sid="e18-p1">Raked leaves all afternoon. Added two full barrows to the compost bay and covered the rest with cardboard.</p>
+    <p sid="e18-p2">The neighbour's apple tree is dropping fruit over the fence again.</p>
+    <ul class="tags" sid="e18-tags"><li>compost</li><li>leaves</li></ul>
+  </article>
+  <article class="entry" sid="e-oct14">
+    <header><time datetime="2026-10-14">Wed 14 Oct</time><span class="mood" data-mood="happy">😊 Happy</span></header>
+    <p sid="e14-p">Picked the last tomatoes, green ones mostly. Wrapped them in paper and put them in the airing cupboard to ripen.</p>
+    <ul class="tags" sid="e14-tags"><li>tomatoes</li><li>harvest</li></ul>
+  </article>
+</main>
+
+--- edit: merge-oct14-into-oct18
+kind: restructure, move-cross-parent, delete-element, text-edit
+actor: user
+note: Uses "Merge into the entry above" on the 14 October entry. Its paragraph and tags move into the 18 October entry, the old entry disappears and the counter drops to 2.
+---
+<main class="journal" sid="journal">
+  <header class="journal-head" sid="head">
+    <h1>Garden diary</h1>
+    <p class="stats" sid="stats"><span class="entry-count">2</span> entries this month</p>
+  </header>
+  <article class="entry" sid="e-oct21">
+    <header><time datetime="2026-10-21">Wed 21 Oct</time><span class="mood" data-mood="happy">😊 Happy</span></header>
+    <p sid="e21-p">Finally lifted the dahlia tubers before the first frost. Washed them in the yard and left them to dry on newspaper in the shed.</p>
+    <ul class="tags" sid="e21-tags"><li>dahlias</li><li>frost</li></ul>
+  </article>
+  <article class="entry" sid="e-oct18">
+    <header><time datetime="2026-10-18">Sun 18 Oct</time><span class="mood" data-mood="tired">😴 Tired</span></header>
+    <p sid="e18-p1">Raked leaves all afternoon. Added two full barrows to the compost bay and covered the rest with cardboard.</p>
+    <p sid="e18-p2">The neighbour's apple tree is dropping fruit over the fence again.</p>
+    <p sid="e14-p">Picked the last tomatoes, green ones mostly. Wrapped them in paper and put them in the airing cupboard to ripen.</p>
+    <ul class="tags" sid="e18-tags"><li>compost</li><li>leaves</li><li>tomatoes</li><li>harvest</li></ul>
+  </article>
+</main>
+
+--- edit: change-mood-to-content
+kind: attr-change, text-edit
+actor: user
+note: Picks a different mood for the 18 October entry: from Tired to Content.
+---
+<main class="journal" sid="journal">
+  <header class="journal-head" sid="head">
+    <h1>Garden diary</h1>
+    <p class="stats" sid="stats"><span class="entry-count">3</span> entries this month</p>
+  </header>
+  <article class="entry" sid="e-oct21">
+    <header><time datetime="2026-10-21">Wed 21 Oct</time><span class="mood" data-mood="happy">😊 Happy</span></header>
+    <p sid="e21-p">Finally lifted the dahlia tubers before the first frost. Washed them in the yard and left them to dry on newspaper in the shed.</p>
+    <ul class="tags" sid="e21-tags"><li>dahlias</li><li>frost</li></ul>
+  </article>
+  <article class="entry" sid="e-oct18">
+    <header><time datetime="2026-10-18">Sun 18 Oct</time><span class="mood" data-mood="content">🙂 Content</span></header>
+    <p sid="e18-p1">Raked leaves all afternoon. Added two full barrows to the compost bay and covered the rest with cardboard.</p>
+    <p sid="e18-p2">The neighbour's apple tree is dropping fruit over the fence again.</p>
+    <ul class="tags" sid="e18-tags"><li>compost</li><li>leaves</li></ul>
+  </article>
+  <article class="entry" sid="e-oct14">
+    <header><time datetime="2026-10-14">Wed 14 Oct</time><span class="mood" data-mood="happy">😊 Happy</span></header>
+    <p sid="e14-p">Picked the last tomatoes, green ones mostly. Wrapped them in paper and put them in the airing cupboard to ripen.</p>
+    <ul class="tags" sid="e14-tags"><li>tomatoes</li><li>harvest</li></ul>
+  </article>
+</main>
+
+--- edit: sort-oldest-first
+kind: reorder
+actor: user
+note: Clicks "Oldest first". The app reverses the order of the three entries.
+---
+<main class="journal" sid="journal">
+  <header class="journal-head" sid="head">
+    <h1>Garden diary</h1>
+    <p class="stats" sid="stats"><span class="entry-count">3</span> entries this month</p>
+  </header>
+  <article class="entry" sid="e-oct14">
+    <header><time datetime="2026-10-14">Wed 14 Oct</time><span class="mood" data-mood="happy">😊 Happy</span></header>
+    <p sid="e14-p">Picked the last tomatoes, green ones mostly. Wrapped them in paper and put them in the airing cupboard to ripen.</p>
+    <ul class="tags" sid="e14-tags"><li>tomatoes</li><li>harvest</li></ul>
+  </article>
+  <article class="entry" sid="e-oct18">
+    <header><time datetime="2026-10-18">Sun 18 Oct</time><span class="mood" data-mood="tired">😴 Tired</span></header>
+    <p sid="e18-p1">Raked leaves all afternoon. Added two full barrows to the compost bay and covered the rest with cardboard.</p>
+    <p sid="e18-p2">The neighbour's apple tree is dropping fruit over the fence again.</p>
+    <ul class="tags" sid="e18-tags"><li>compost</li><li>leaves</li></ul>
+  </article>
+  <article class="entry" sid="e-oct21">
+    <header><time datetime="2026-10-21">Wed 21 Oct</time><span class="mood" data-mood="happy">😊 Happy</span></header>
+    <p sid="e21-p">Finally lifted the dahlia tubers before the first frost. Washed them in the yard and left them to dry on newspaper in the shed.</p>
+    <ul class="tags" sid="e21-tags"><li>dahlias</li><li>frost</li></ul>
+  </article>
+</main>
+
+--- edit: agent-tags-as-links
+kind: retag, restructure, insert-element
+actor: agent
+note: An AI agent turns each tag list into a paragraph of links to tag pages.
+---
+<main class="journal" sid="journal">
+  <header class="journal-head" sid="head">
+    <h1>Garden diary</h1>
+    <p class="stats" sid="stats"><span class="entry-count">3</span> entries this month</p>
+  </header>
+  <article class="entry" sid="e-oct21">
+    <header><time datetime="2026-10-21">Wed 21 Oct</time><span class="mood" data-mood="happy">😊 Happy</span></header>
+    <p sid="e21-p">Finally lifted the dahlia tubers before the first frost. Washed them in the yard and left them to dry on newspaper in the shed.</p>
+    <p class="tags" sid="e21-tags"><a class="tag" href="/tags/dahlias">dahlias</a> <a class="tag" href="/tags/frost">frost</a></p>
+  </article>
+  <article class="entry" sid="e-oct18">
+    <header><time datetime="2026-10-18">Sun 18 Oct</time><span class="mood" data-mood="tired">😴 Tired</span></header>
+    <p sid="e18-p1">Raked leaves all afternoon. Added two full barrows to the compost bay and covered the rest with cardboard.</p>
+    <p sid="e18-p2">The neighbour's apple tree is dropping fruit over the fence again.</p>
+    <p class="tags" sid="e18-tags"><a class="tag" href="/tags/compost">compost</a> <a class="tag" href="/tags/leaves">leaves</a></p>
+  </article>
+  <article class="entry" sid="e-oct14">
+    <header><time datetime="2026-10-14">Wed 14 Oct</time><span class="mood" data-mood="happy">😊 Happy</span></header>
+    <p sid="e14-p">Picked the last tomatoes, green ones mostly. Wrapped them in paper and put them in the airing cupboard to ripen.</p>
+    <p class="tags" sid="e14-tags"><a class="tag" href="/tags/tomatoes">tomatoes</a> <a class="tag" href="/tags/harvest">harvest</a></p>
+  </article>
+</main>
+
+--- edit: editor-long-dates
+kind: text-edit
+actor: editor
+note: A person spells out the weekdays and months in the three date labels.
+---
+<main class="journal" sid="journal">
+  <header class="journal-head" sid="head">
+    <h1>Garden diary</h1>
+    <p class="stats" sid="stats"><span class="entry-count">3</span> entries this month</p>
+  </header>
+  <article class="entry" sid="e-oct21">
+    <header><time datetime="2026-10-21">Wednesday 21 October</time><span class="mood" data-mood="happy">😊 Happy</span></header>
+    <p sid="e21-p">Finally lifted the dahlia tubers before the first frost. Washed them in the yard and left them to dry on newspaper in the shed.</p>
+    <ul class="tags" sid="e21-tags"><li>dahlias</li><li>frost</li></ul>
+  </article>
+  <article class="entry" sid="e-oct18">
+    <header><time datetime="2026-10-18">Sunday 18 October</time><span class="mood" data-mood="tired">😴 Tired</span></header>
+    <p sid="e18-p1">Raked leaves all afternoon. Added two full barrows to the compost bay and covered the rest with cardboard.</p>
+    <p sid="e18-p2">The neighbour's apple tree is dropping fruit over the fence again.</p>
+    <ul class="tags" sid="e18-tags"><li>compost</li><li>leaves</li></ul>
+  </article>
+  <article class="entry" sid="e-oct14">
+    <header><time datetime="2026-10-14">Wednesday 14 October</time><span class="mood" data-mood="happy">😊 Happy</span></header>
+    <p sid="e14-p">Picked the last tomatoes, green ones mostly. Wrapped them in paper and put them in the airing cupboard to ripen.</p>
+    <ul class="tags" sid="e14-tags"><li>tomatoes</li><li>harvest</li></ul>
+  </article>
+</main>
+
+--- both: change-mood-to-content + editor-long-dates
+<main class="journal" sid="journal">
+  <header class="journal-head" sid="head">
+    <h1>Garden diary</h1>
+    <p class="stats" sid="stats"><span class="entry-count">3</span> entries this month</p>
+  </header>
+  <article class="entry" sid="e-oct21">
+    <header><time datetime="2026-10-21">Wednesday 21 October</time><span class="mood" data-mood="happy">😊 Happy</span></header>
+    <p sid="e21-p">Finally lifted the dahlia tubers before the first frost. Washed them in the yard and left them to dry on newspaper in the shed.</p>
+    <ul class="tags" sid="e21-tags"><li>dahlias</li><li>frost</li></ul>
+  </article>
+  <article class="entry" sid="e-oct18">
+    <header><time datetime="2026-10-18">Sunday 18 October</time><span class="mood" data-mood="content">🙂 Content</span></header>
+    <p sid="e18-p1">Raked leaves all afternoon. Added two full barrows to the compost bay and covered the rest with cardboard.</p>
+    <p sid="e18-p2">The neighbour's apple tree is dropping fruit over the fence again.</p>
+    <ul class="tags" sid="e18-tags"><li>compost</li><li>leaves</li></ul>
+  </article>
+  <article class="entry" sid="e-oct14">
+    <header><time datetime="2026-10-14">Wednesday 14 October</time><span class="mood" data-mood="happy">😊 Happy</span></header>
+    <p sid="e14-p">Picked the last tomatoes, green ones mostly. Wrapped them in paper and put them in the airing cupboard to ripen.</p>
+    <ul class="tags" sid="e14-tags"><li>tomatoes</li><li>harvest</li></ul>
+  </article>
+</main>
+
+=== base: gratitude-week-notes
+context: A weekly gratitude list saved as compact markup: three days, three items each, and the word "Coffee" repeated as an item on every day. No ids.
+tags: journal, compact, identical-siblings, repeated-text, derived-values, no-whitespace
+
+--- before
+<section class="week" sid="week"><h2 sid="title">Gratitude, week of 5 October</h2><div class="day" sid="d-mon"><h3>Monday</h3><ol><li sid="mon-1">Coffee with Lena</li><li sid="mon-2">The 7:40 train was on time</li><li sid="mon-3">Coffee</li></ol></div><div class="day" sid="d-tue"><h3>Tuesday</h3><ol><li sid="tue-1">Coffee</li><li sid="tue-2">A long bath</li><li sid="tue-3">Finished chapter nine</li></ol></div><div class="day" sid="d-wed"><h3>Wednesday</h3><ol><li sid="wed-1">Coffee</li><li sid="wed-2">Sunshine on the balcony</li><li sid="wed-3">Mum called</li></ol></div><p class="streak" sid="streak">Streak: <span class="n">3</span> days</p></section>
+
+--- edit: delete-tuesday-coffee
+kind: delete-element
+actor: user
+note: Deletes the "Coffee" item from Tuesday. Three days have an item with exactly that text.
+---
+<section class="week" sid="week"><h2 sid="title">Gratitude, week of 5 October</h2><div class="day" sid="d-mon"><h3>Monday</h3><ol><li sid="mon-1">Coffee with Lena</li><li sid="mon-2">The 7:40 train was on time</li><li sid="mon-3">Coffee</li></ol></div><div class="day" sid="d-tue"><h3>Tuesday</h3><ol><li sid="tue-2">A long bath</li><li sid="tue-3">Finished chapter nine</li></ol></div><div class="day" sid="d-wed"><h3>Wednesday</h3><ol><li sid="wed-1">Coffee</li><li sid="wed-2">Sunshine on the balcony</li><li sid="wed-3">Mum called</li></ol></div><p class="streak" sid="streak">Streak: <span class="n">3</span> days</p></section>
+
+--- edit: add-thursday
+kind: insert-element, text-edit
+actor: user
+note: Starts Thursday with three new items. The streak counter goes from 3 to 4.
+---
+<section class="week" sid="week"><h2 sid="title">Gratitude, week of 5 October</h2><div class="day" sid="d-mon"><h3>Monday</h3><ol><li sid="mon-1">Coffee with Lena</li><li sid="mon-2">The 7:40 train was on time</li><li sid="mon-3">Coffee</li></ol></div><div class="day" sid="d-tue"><h3>Tuesday</h3><ol><li sid="tue-1">Coffee</li><li sid="tue-2">A long bath</li><li sid="tue-3">Finished chapter nine</li></ol></div><div class="day" sid="d-wed"><h3>Wednesday</h3><ol><li sid="wed-1">Coffee</li><li sid="wed-2">Sunshine on the balcony</li><li sid="wed-3">Mum called</li></ol></div><div class="day" sid="d-thu"><h3>Thursday</h3><ol><li sid="thu-1">Coffee</li><li sid="thu-2">Fresh bread from the corner bakery</li><li sid="thu-3">An early night</li></ol></div><p class="streak" sid="streak">Streak: <span class="n">4</span> days</p></section>
+
+--- edit: wednesday-coffee-longer
+kind: text-edit
+actor: user
+note: Extends Wednesday's "Coffee" to "Coffee and the crossword".
+---
+<section class="week" sid="week"><h2 sid="title">Gratitude, week of 5 October</h2><div class="day" sid="d-mon"><h3>Monday</h3><ol><li sid="mon-1">Coffee with Lena</li><li sid="mon-2">The 7:40 train was on time</li><li sid="mon-3">Coffee</li></ol></div><div class="day" sid="d-tue"><h3>Tuesday</h3><ol><li sid="tue-1">Coffee</li><li sid="tue-2">A long bath</li><li sid="tue-3">Finished chapter nine</li></ol></div><div class="day" sid="d-wed"><h3>Wednesday</h3><ol><li sid="wed-1">Coffee and the crossword</li><li sid="wed-2">Sunshine on the balcony</li><li sid="wed-3">Mum called</li></ol></div><p class="streak" sid="streak">Streak: <span class="n">3</span> days</p></section>
+
+--- edit: drag-monday-coffee-up
+kind: reorder
+actor: user
+note: Drags the bare "Coffee" item to the top of Monday.
+---
+<section class="week" sid="week"><h2 sid="title">Gratitude, week of 5 October</h2><div class="day" sid="d-mon"><h3>Monday</h3><ol><li sid="mon-3">Coffee</li><li sid="mon-1">Coffee with Lena</li><li sid="mon-2">The 7:40 train was on time</li></ol></div><div class="day" sid="d-tue"><h3>Tuesday</h3><ol><li sid="tue-1">Coffee</li><li sid="tue-2">A long bath</li><li sid="tue-3">Finished chapter nine</li></ol></div><div class="day" sid="d-wed"><h3>Wednesday</h3><ol><li sid="wed-1">Coffee</li><li sid="wed-2">Sunshine on the balcony</li><li sid="wed-3">Mum called</li></ol></div><p class="streak" sid="streak">Streak: <span class="n">3</span> days</p></section>
+
+--- edit: agent-full-sentences
+kind: multi, text-edit
+actor: agent
+note: An AI agent rewrites every item as a full first-person sentence, so every bare "Coffee" becomes the same new sentence.
+---
+<section class="week" sid="week"><h2 sid="title">Gratitude, week of 5 October</h2><div class="day" sid="d-mon"><h3>Monday</h3><ol><li sid="mon-1">I had coffee with Lena before work.</li><li sid="mon-2">The 7:40 train arrived on time for once.</li><li sid="mon-3">I made a good pot of coffee.</li></ol></div><div class="day" sid="d-tue"><h3>Tuesday</h3><ol><li sid="tue-1">I made a good pot of coffee.</li><li sid="tue-2">I took a long bath.</li><li sid="tue-3">I finished chapter nine.</li></ol></div><div class="day" sid="d-wed"><h3>Wednesday</h3><ol><li sid="wed-1">I made a good pot of coffee.</li><li sid="wed-2">There was sunshine on the balcony.</li><li sid="wed-3">Mum called me in the evening.</li></ol></div><p class="streak" sid="streak">Streak: <span class="n">3</span> days</p></section>
+
+--- edit: editor-format-source
+kind: reformat
+actor: editor
+note: A person runs a formatter over the one-line file. It adds line breaks and indentation between the blocks and nothing else.
+---
+<section class="week" sid="week">
+  <h2 sid="title">Gratitude, week of 5 October</h2>
+  <div class="day" sid="d-mon">
+    <h3>Monday</h3>
+    <ol>
+      <li sid="mon-1">Coffee with Lena</li>
+      <li sid="mon-2">The 7:40 train was on time</li>
+      <li sid="mon-3">Coffee</li></ol></div>
+  <div class="day" sid="d-tue">
+    <h3>Tuesday</h3>
+    <ol>
+      <li sid="tue-1">Coffee</li>
+      <li sid="tue-2">A long bath</li>
+      <li sid="tue-3">Finished chapter nine</li></ol></div>
+  <div class="day" sid="d-wed">
+    <h3>Wednesday</h3>
+    <ol>
+      <li sid="wed-1">Coffee</li>
+      <li sid="wed-2">Sunshine on the balcony</li>
+      <li sid="wed-3">Mum called</li></ol></div>
+  <p class="streak" sid="streak">Streak: <span class="n">3</span> days</p></section>
+
+--- both: delete-tuesday-coffee + add-thursday
+<section class="week" sid="week"><h2 sid="title">Gratitude, week of 5 October</h2><div class="day" sid="d-mon"><h3>Monday</h3><ol><li sid="mon-1">Coffee with Lena</li><li sid="mon-2">The 7:40 train was on time</li><li sid="mon-3">Coffee</li></ol></div><div class="day" sid="d-tue"><h3>Tuesday</h3><ol><li sid="tue-2">A long bath</li><li sid="tue-3">Finished chapter nine</li></ol></div><div class="day" sid="d-wed"><h3>Wednesday</h3><ol><li sid="wed-1">Coffee</li><li sid="wed-2">Sunshine on the balcony</li><li sid="wed-3">Mum called</li></ol></div><div class="day" sid="d-thu"><h3>Thursday</h3><ol><li sid="thu-1">Coffee</li><li sid="thu-2">Fresh bread from the corner bakery</li><li sid="thu-3">An early night</li></ol></div><p class="streak" sid="streak">Streak: <span class="n">4</span> days</p></section>
+
+=== base: skerry-maid-ship-log
+context: A sailing boat log with timed entries, weather and sea-state chips, and a collapsed "Earlier entries" disclosure holding the older ones. No ids.
+tags: journal, repeated-siblings, hidden-state, derived-values, pretty-printed, chips
+
+--- before
+<section class="log" sid="log">
+  <h2 sid="title">Ship's log: Skerry Maid</h2>
+  <div class="entry" sid="en-5">
+    <div class="entry-head"><time datetime="2026-07-05T05:10Z">05:10 UTC</time> <span class="chip weather">Wind NW 4</span> <span class="chip sea">Slight</span></div>
+    <p sid="p-5">Left Lerwick under clear skies. Engine on until the headland, then set the genoa.</p>
+  </div>
+  <div class="entry" sid="en-6">
+    <div class="entry-head"><time datetime="2026-07-05T11:40Z">11:40 UTC</time> <span class="chip weather">Wind NW 5</span> <span class="chip sea">Moderate</span></div>
+    <p sid="p-6">Reefed the main at noon. Crew fed on soup. Sighted Fair Isle to port.</p>
+  </div>
+  <div class="entry" sid="en-7">
+    <div class="entry-head"><time datetime="2026-07-05T17:25Z">17:25 UTC</time> <span class="chip weather">Wind N 5</span> <span class="chip sea">Moderate</span></div>
+    <p sid="p-7">Wind backing north. Dropped the genoa and ran under staysail. Barometer steady at 1004.</p>
+  </div>
+  <details class="older" sid="older">
+    <summary>Earlier entries (2)</summary>
+    <div class="entry" sid="en-3">
+      <div class="entry-head"><time datetime="2026-07-04T08:00Z">08:00 UTC</time> <span class="chip weather">Wind SW 3</span> <span class="chip sea">Slight</span></div>
+      <p sid="p-3">Provisioned at Lerwick. Checked the rig and the liferaft service date.</p>
+    </div>
+    <div class="entry" sid="en-4">
+      <div class="entry-head"><time datetime="2026-07-04T19:30Z">19:30 UTC</time> <span class="chip weather">Wind SW 4</span> <span class="chip sea">Slight</span></div>
+      <p sid="p-4">Crew briefing. Watch rota agreed: three on, six off.</p>
+    </div>
+  </details>
+</section>
+
+--- edit: open-older-entries
+kind: attr-change
+actor: user
+note: Clicks the "Earlier entries" summary. The browser adds the open attribute to the details element.
+---
+<section class="log" sid="log">
+  <h2 sid="title">Ship's log: Skerry Maid</h2>
+  <div class="entry" sid="en-5">
+    <div class="entry-head"><time datetime="2026-07-05T05:10Z">05:10 UTC</time> <span class="chip weather">Wind NW 4</span> <span class="chip sea">Slight</span></div>
+    <p sid="p-5">Left Lerwick under clear skies. Engine on until the headland, then set the genoa.</p>
+  </div>
+  <div class="entry" sid="en-6">
+    <div class="entry-head"><time datetime="2026-07-05T11:40Z">11:40 UTC</time> <span class="chip weather">Wind NW 5</span> <span class="chip sea">Moderate</span></div>
+    <p sid="p-6">Reefed the main at noon. Crew fed on soup. Sighted Fair Isle to port.</p>
+  </div>
+  <div class="entry" sid="en-7">
+    <div class="entry-head"><time datetime="2026-07-05T17:25Z">17:25 UTC</time> <span class="chip weather">Wind N 5</span> <span class="chip sea">Moderate</span></div>
+    <p sid="p-7">Wind backing north. Dropped the genoa and ran under staysail. Barometer steady at 1004.</p>
+  </div>
+  <details class="older" open sid="older">
+    <summary>Earlier entries (2)</summary>
+    <div class="entry" sid="en-3">
+      <div class="entry-head"><time datetime="2026-07-04T08:00Z">08:00 UTC</time> <span class="chip weather">Wind SW 3</span> <span class="chip sea">Slight</span></div>
+      <p sid="p-3">Provisioned at Lerwick. Checked the rig and the liferaft service date.</p>
+    </div>
+    <div class="entry" sid="en-4">
+      <div class="entry-head"><time datetime="2026-07-04T19:30Z">19:30 UTC</time> <span class="chip weather">Wind SW 4</span> <span class="chip sea">Slight</span></div>
+      <p sid="p-4">Crew briefing. Watch rota agreed: three on, six off.</p>
+    </div>
+  </details>
+</section>
+
+--- edit: merge-evening-into-noon
+kind: join-block, delete-element, text-edit
+actor: user
+note: Merges the 17:25 entry into the 11:40 entry: its sentences join the noon paragraph and the evening entry disappears.
+---
+<section class="log" sid="log">
+  <h2 sid="title">Ship's log: Skerry Maid</h2>
+  <div class="entry" sid="en-5">
+    <div class="entry-head"><time datetime="2026-07-05T05:10Z">05:10 UTC</time> <span class="chip weather">Wind NW 4</span> <span class="chip sea">Slight</span></div>
+    <p sid="p-5">Left Lerwick under clear skies. Engine on until the headland, then set the genoa.</p>
+  </div>
+  <div class="entry" sid="en-6">
+    <div class="entry-head"><time datetime="2026-07-05T11:40Z">11:40 UTC</time> <span class="chip weather">Wind NW 5</span> <span class="chip sea">Moderate</span></div>
+    <p sid="p-6">Reefed the main at noon. Crew fed on soup. Sighted Fair Isle to port. Wind backing north. Dropped the genoa and ran under staysail. Barometer steady at 1004.</p>
+  </div>
+  <details class="older" sid="older">
+    <summary>Earlier entries (2)</summary>
+    <div class="entry" sid="en-3">
+      <div class="entry-head"><time datetime="2026-07-04T08:00Z">08:00 UTC</time> <span class="chip weather">Wind SW 3</span> <span class="chip sea">Slight</span></div>
+      <p sid="p-3">Provisioned at Lerwick. Checked the rig and the liferaft service date.</p>
+    </div>
+    <div class="entry" sid="en-4">
+      <div class="entry-head"><time datetime="2026-07-04T19:30Z">19:30 UTC</time> <span class="chip weather">Wind SW 4</span> <span class="chip sea">Slight</span></div>
+      <p sid="p-4">Crew briefing. Watch rota agreed: three on, six off.</p>
+    </div>
+  </details>
+</section>
+
+--- edit: raise-noon-wind
+kind: text-edit
+actor: user
+note: Corrects the noon wind from force 5 to force 6.
+---
+<section class="log" sid="log">
+  <h2 sid="title">Ship's log: Skerry Maid</h2>
+  <div class="entry" sid="en-5">
+    <div class="entry-head"><time datetime="2026-07-05T05:10Z">05:10 UTC</time> <span class="chip weather">Wind NW 4</span> <span class="chip sea">Slight</span></div>
+    <p sid="p-5">Left Lerwick under clear skies. Engine on until the headland, then set the genoa.</p>
+  </div>
+  <div class="entry" sid="en-6">
+    <div class="entry-head"><time datetime="2026-07-05T11:40Z">11:40 UTC</time> <span class="chip weather">Wind NW 6</span> <span class="chip sea">Moderate</span></div>
+    <p sid="p-6">Reefed the main at noon. Crew fed on soup. Sighted Fair Isle to port.</p>
+  </div>
+  <div class="entry" sid="en-7">
+    <div class="entry-head"><time datetime="2026-07-05T17:25Z">17:25 UTC</time> <span class="chip weather">Wind N 5</span> <span class="chip sea">Moderate</span></div>
+    <p sid="p-7">Wind backing north. Dropped the genoa and ran under staysail. Barometer steady at 1004.</p>
+  </div>
+  <details class="older" sid="older">
+    <summary>Earlier entries (2)</summary>
+    <div class="entry" sid="en-3">
+      <div class="entry-head"><time datetime="2026-07-04T08:00Z">08:00 UTC</time> <span class="chip weather">Wind SW 3</span> <span class="chip sea">Slight</span></div>
+      <p sid="p-3">Provisioned at Lerwick. Checked the rig and the liferaft service date.</p>
+    </div>
+    <div class="entry" sid="en-4">
+      <div class="entry-head"><time datetime="2026-07-04T19:30Z">19:30 UTC</time> <span class="chip weather">Wind SW 4</span> <span class="chip sea">Slight</span></div>
+      <p sid="p-4">Crew briefing. Watch rota agreed: three on, six off.</p>
+    </div>
+  </details>
+</section>
+
+--- edit: archive-first-entry
+kind: move-cross-parent, text-edit
+actor: user
+note: Drags the 05:10 entry into the earlier entries disclosure, below the others. The summary count goes from 2 to 3.
+---
+<section class="log" sid="log">
+  <h2 sid="title">Ship's log: Skerry Maid</h2>
+  <div class="entry" sid="en-6">
+    <div class="entry-head"><time datetime="2026-07-05T11:40Z">11:40 UTC</time> <span class="chip weather">Wind NW 5</span> <span class="chip sea">Moderate</span></div>
+    <p sid="p-6">Reefed the main at noon. Crew fed on soup. Sighted Fair Isle to port.</p>
+  </div>
+  <div class="entry" sid="en-7">
+    <div class="entry-head"><time datetime="2026-07-05T17:25Z">17:25 UTC</time> <span class="chip weather">Wind N 5</span> <span class="chip sea">Moderate</span></div>
+    <p sid="p-7">Wind backing north. Dropped the genoa and ran under staysail. Barometer steady at 1004.</p>
+  </div>
+  <details class="older" sid="older">
+    <summary>Earlier entries (3)</summary>
+    <div class="entry" sid="en-3">
+      <div class="entry-head"><time datetime="2026-07-04T08:00Z">08:00 UTC</time> <span class="chip weather">Wind SW 3</span> <span class="chip sea">Slight</span></div>
+      <p sid="p-3">Provisioned at Lerwick. Checked the rig and the liferaft service date.</p>
+    </div>
+    <div class="entry" sid="en-4">
+      <div class="entry-head"><time datetime="2026-07-04T19:30Z">19:30 UTC</time> <span class="chip weather">Wind SW 4</span> <span class="chip sea">Slight</span></div>
+      <p sid="p-4">Crew briefing. Watch rota agreed: three on, six off.</p>
+    </div>
+    <div class="entry" sid="en-5">
+      <div class="entry-head"><time datetime="2026-07-05T05:10Z">05:10 UTC</time> <span class="chip weather">Wind NW 4</span> <span class="chip sea">Slight</span></div>
+      <p sid="p-5">Left Lerwick under clear skies. Engine on until the headland, then set the genoa.</p>
+    </div>
+  </details>
+</section>
+
+--- edit: agent-chip-lists
+kind: restructure, retag, attr-change
+actor: agent
+note: An AI agent turns each entry head into a header element and the two chips into a list of chips with a data attribute.
+---
+<section class="log" sid="log">
+  <h2 sid="title">Ship's log: Skerry Maid</h2>
+  <div class="entry" sid="en-5">
+    <header class="entry-head"><time datetime="2026-07-05T05:10Z">05:10 UTC</time><ul class="chips"><li class="chip" data-kind="weather">Wind NW 4</li><li class="chip" data-kind="sea">Slight</li></ul></header>
+    <p sid="p-5">Left Lerwick under clear skies. Engine on until the headland, then set the genoa.</p>
+  </div>
+  <div class="entry" sid="en-6">
+    <header class="entry-head"><time datetime="2026-07-05T11:40Z">11:40 UTC</time><ul class="chips"><li class="chip" data-kind="weather">Wind NW 5</li><li class="chip" data-kind="sea">Moderate</li></ul></header>
+    <p sid="p-6">Reefed the main at noon. Crew fed on soup. Sighted Fair Isle to port.</p>
+  </div>
+  <div class="entry" sid="en-7">
+    <header class="entry-head"><time datetime="2026-07-05T17:25Z">17:25 UTC</time><ul class="chips"><li class="chip" data-kind="weather">Wind N 5</li><li class="chip" data-kind="sea">Moderate</li></ul></header>
+    <p sid="p-7">Wind backing north. Dropped the genoa and ran under staysail. Barometer steady at 1004.</p>
+  </div>
+  <details class="older" sid="older">
+    <summary>Earlier entries (2)</summary>
+    <div class="entry" sid="en-3">
+      <header class="entry-head"><time datetime="2026-07-04T08:00Z">08:00 UTC</time><ul class="chips"><li class="chip" data-kind="weather">Wind SW 3</li><li class="chip" data-kind="sea">Slight</li></ul></header>
+      <p sid="p-3">Provisioned at Lerwick. Checked the rig and the liferaft service date.</p>
+    </div>
+    <div class="entry" sid="en-4">
+      <header class="entry-head"><time datetime="2026-07-04T19:30Z">19:30 UTC</time><ul class="chips"><li class="chip" data-kind="weather">Wind SW 4</li><li class="chip" data-kind="sea">Slight</li></ul></header>
+      <p sid="p-4">Crew briefing. Watch rota agreed: three on, six off.</p>
+    </div>
+  </details>
+</section>
+
+--- edit: editor-zulu-times
+kind: text-edit
+actor: editor
+note: A person rewrites every visible time from "05:10 UTC" to "0510Z" with a regular expression.
+---
+<section class="log" sid="log">
+  <h2 sid="title">Ship's log: Skerry Maid</h2>
+  <div class="entry" sid="en-5">
+    <div class="entry-head"><time datetime="2026-07-05T05:10Z">0510Z</time> <span class="chip weather">Wind NW 4</span> <span class="chip sea">Slight</span></div>
+    <p sid="p-5">Left Lerwick under clear skies. Engine on until the headland, then set the genoa.</p>
+  </div>
+  <div class="entry" sid="en-6">
+    <div class="entry-head"><time datetime="2026-07-05T11:40Z">1140Z</time> <span class="chip weather">Wind NW 5</span> <span class="chip sea">Moderate</span></div>
+    <p sid="p-6">Reefed the main at noon. Crew fed on soup. Sighted Fair Isle to port.</p>
+  </div>
+  <div class="entry" sid="en-7">
+    <div class="entry-head"><time datetime="2026-07-05T17:25Z">1725Z</time> <span class="chip weather">Wind N 5</span> <span class="chip sea">Moderate</span></div>
+    <p sid="p-7">Wind backing north. Dropped the genoa and ran under staysail. Barometer steady at 1004.</p>
+  </div>
+  <details class="older" sid="older">
+    <summary>Earlier entries (2)</summary>
+    <div class="entry" sid="en-3">
+      <div class="entry-head"><time datetime="2026-07-04T08:00Z">0800Z</time> <span class="chip weather">Wind SW 3</span> <span class="chip sea">Slight</span></div>
+      <p sid="p-3">Provisioned at Lerwick. Checked the rig and the liferaft service date.</p>
+    </div>
+    <div class="entry" sid="en-4">
+      <div class="entry-head"><time datetime="2026-07-04T19:30Z">1930Z</time> <span class="chip weather">Wind SW 4</span> <span class="chip sea">Slight</span></div>
+      <p sid="p-4">Crew briefing. Watch rota agreed: three on, six off.</p>
+    </div>
+  </details>
+</section>
+
+--- both: open-older-entries + raise-noon-wind
+<section class="log" sid="log">
+  <h2 sid="title">Ship's log: Skerry Maid</h2>
+  <div class="entry" sid="en-5">
+    <div class="entry-head"><time datetime="2026-07-05T05:10Z">05:10 UTC</time> <span class="chip weather">Wind NW 4</span> <span class="chip sea">Slight</span></div>
+    <p sid="p-5">Left Lerwick under clear skies. Engine on until the headland, then set the genoa.</p>
+  </div>
+  <div class="entry" sid="en-6">
+    <div class="entry-head"><time datetime="2026-07-05T11:40Z">11:40 UTC</time> <span class="chip weather">Wind NW 6</span> <span class="chip sea">Moderate</span></div>
+    <p sid="p-6">Reefed the main at noon. Crew fed on soup. Sighted Fair Isle to port.</p>
+  </div>
+  <div class="entry" sid="en-7">
+    <div class="entry-head"><time datetime="2026-07-05T17:25Z">17:25 UTC</time> <span class="chip weather">Wind N 5</span> <span class="chip sea">Moderate</span></div>
+    <p sid="p-7">Wind backing north. Dropped the genoa and ran under staysail. Barometer steady at 1004.</p>
+  </div>
+  <details class="older" open sid="older">
+    <summary>Earlier entries (2)</summary>
+    <div class="entry" sid="en-3">
+      <div class="entry-head"><time datetime="2026-07-04T08:00Z">08:00 UTC</time> <span class="chip weather">Wind SW 3</span> <span class="chip sea">Slight</span></div>
+      <p sid="p-3">Provisioned at Lerwick. Checked the rig and the liferaft service date.</p>
+    </div>
+    <div class="entry" sid="en-4">
+      <div class="entry-head"><time datetime="2026-07-04T19:30Z">19:30 UTC</time> <span class="chip weather">Wind SW 4</span> <span class="chip sea">Slight</span></div>
+      <p sid="p-4">Crew briefing. Watch rota agreed: three on, six off.</p>
+    </div>
+  </details>
+</section>
+
+=== base: week-45-running-log
+context: A running log for one week: four runs as list items with distance, time and feel in a definition list, and a week total that is the sum of the distances. No ids.
+tags: journal, derived-values, definition-list, repeated-siblings, pretty-printed
+
+--- before
+<section class="runlog" sid="runlog">
+  <header sid="head">
+    <h2>Running log</h2>
+    <p class="totals" sid="totals">Week total: <strong class="km">31.4</strong> km in <span class="runs">4</span> runs</p>
+  </header>
+  <ul class="runs-list" sid="list">
+    <li class="run" sid="r-mon"><time datetime="2026-11-02">Mon</time><dl><dt>Distance</dt><dd class="dist">6.2 km</dd><dt>Time</dt><dd class="time">34:10</dd><dt>Feel</dt><dd class="feel">easy</dd></dl></li>
+    <li class="run" sid="r-wed"><time datetime="2026-11-04">Wed</time><dl><dt>Distance</dt><dd class="dist">8.0 km</dd><dt>Time</dt><dd class="time">42:55</dd><dt>Feel</dt><dd class="feel">steady</dd></dl></li>
+    <li class="run" sid="r-thu"><time datetime="2026-11-05">Thu</time><dl><dt>Distance</dt><dd class="dist">5.2 km</dd><dt>Time</dt><dd class="time">30:20</dd><dt>Feel</dt><dd class="feel">easy</dd></dl></li>
+    <li class="run" sid="r-sat"><time datetime="2026-11-07">Sat</time><dl><dt>Distance</dt><dd class="dist">12.0 km</dd><dt>Time</dt><dd class="time">1:08:40</dd><dt>Feel</dt><dd class="feel">tired</dd></dl></li>
+  </ul>
+</section>
+
+--- edit: log-sunday-run
+kind: insert-element, text-edit
+actor: user
+note: Adds a Sunday run of 4.0 km. The app recomputes the total to 35.4 km in 5 runs.
+---
+<section class="runlog" sid="runlog">
+  <header sid="head">
+    <h2>Running log</h2>
+    <p class="totals" sid="totals">Week total: <strong class="km">35.4</strong> km in <span class="runs">5</span> runs</p>
+  </header>
+  <ul class="runs-list" sid="list">
+    <li class="run" sid="r-mon"><time datetime="2026-11-02">Mon</time><dl><dt>Distance</dt><dd class="dist">6.2 km</dd><dt>Time</dt><dd class="time">34:10</dd><dt>Feel</dt><dd class="feel">easy</dd></dl></li>
+    <li class="run" sid="r-wed"><time datetime="2026-11-04">Wed</time><dl><dt>Distance</dt><dd class="dist">8.0 km</dd><dt>Time</dt><dd class="time">42:55</dd><dt>Feel</dt><dd class="feel">steady</dd></dl></li>
+    <li class="run" sid="r-thu"><time datetime="2026-11-05">Thu</time><dl><dt>Distance</dt><dd class="dist">5.2 km</dd><dt>Time</dt><dd class="time">30:20</dd><dt>Feel</dt><dd class="feel">easy</dd></dl></li>
+    <li class="run" sid="r-sat"><time datetime="2026-11-07">Sat</time><dl><dt>Distance</dt><dd class="dist">12.0 km</dd><dt>Time</dt><dd class="time">1:08:40</dd><dt>Feel</dt><dd class="feel">tired</dd></dl></li>
+    <li class="run" sid="r-sun"><time datetime="2026-11-08">Sun</time><dl><dt>Distance</dt><dd class="dist">4.0 km</dd><dt>Time</dt><dd class="time">24:30</dd><dt>Feel</dt><dd class="feel">easy</dd></dl></li>
+  </ul>
+</section>
+
+--- edit: correct-wednesday-distance
+kind: text-edit
+actor: user
+note: Corrects Wednesday from 8.0 km to 8.4 km. The week total becomes 31.8 km.
+---
+<section class="runlog" sid="runlog">
+  <header sid="head">
+    <h2>Running log</h2>
+    <p class="totals" sid="totals">Week total: <strong class="km">31.8</strong> km in <span class="runs">4</span> runs</p>
+  </header>
+  <ul class="runs-list" sid="list">
+    <li class="run" sid="r-mon"><time datetime="2026-11-02">Mon</time><dl><dt>Distance</dt><dd class="dist">6.2 km</dd><dt>Time</dt><dd class="time">34:10</dd><dt>Feel</dt><dd class="feel">easy</dd></dl></li>
+    <li class="run" sid="r-wed"><time datetime="2026-11-04">Wed</time><dl><dt>Distance</dt><dd class="dist">8.4 km</dd><dt>Time</dt><dd class="time">42:55</dd><dt>Feel</dt><dd class="feel">steady</dd></dl></li>
+    <li class="run" sid="r-thu"><time datetime="2026-11-05">Thu</time><dl><dt>Distance</dt><dd class="dist">5.2 km</dd><dt>Time</dt><dd class="time">30:20</dd><dt>Feel</dt><dd class="feel">easy</dd></dl></li>
+    <li class="run" sid="r-sat"><time datetime="2026-11-07">Sat</time><dl><dt>Distance</dt><dd class="dist">12.0 km</dd><dt>Time</dt><dd class="time">1:08:40</dd><dt>Feel</dt><dd class="feel">tired</dd></dl></li>
+  </ul>
+</section>
+
+--- edit: delete-thursday-run
+kind: delete-element, text-edit
+actor: user
+note: Deletes Thursday's run. The week total drops to 26.2 km in 3 runs.
+---
+<section class="runlog" sid="runlog">
+  <header sid="head">
+    <h2>Running log</h2>
+    <p class="totals" sid="totals">Week total: <strong class="km">26.2</strong> km in <span class="runs">3</span> runs</p>
+  </header>
+  <ul class="runs-list" sid="list">
+    <li class="run" sid="r-mon"><time datetime="2026-11-02">Mon</time><dl><dt>Distance</dt><dd class="dist">6.2 km</dd><dt>Time</dt><dd class="time">34:10</dd><dt>Feel</dt><dd class="feel">easy</dd></dl></li>
+    <li class="run" sid="r-wed"><time datetime="2026-11-04">Wed</time><dl><dt>Distance</dt><dd class="dist">8.0 km</dd><dt>Time</dt><dd class="time">42:55</dd><dt>Feel</dt><dd class="feel">steady</dd></dl></li>
+    <li class="run" sid="r-sat"><time datetime="2026-11-07">Sat</time><dl><dt>Distance</dt><dd class="dist">12.0 km</dd><dt>Time</dt><dd class="time">1:08:40</dd><dt>Feel</dt><dd class="feel">tired</dd></dl></li>
+  </ul>
+</section>
+
+--- edit: newest-first
+kind: reorder
+actor: user
+note: Switches the list to newest first, which reverses the four runs.
+---
+<section class="runlog" sid="runlog">
+  <header sid="head">
+    <h2>Running log</h2>
+    <p class="totals" sid="totals">Week total: <strong class="km">31.4</strong> km in <span class="runs">4</span> runs</p>
+  </header>
+  <ul class="runs-list" sid="list">
+    <li class="run" sid="r-sat"><time datetime="2026-11-07">Sat</time><dl><dt>Distance</dt><dd class="dist">12.0 km</dd><dt>Time</dt><dd class="time">1:08:40</dd><dt>Feel</dt><dd class="feel">tired</dd></dl></li>
+    <li class="run" sid="r-thu"><time datetime="2026-11-05">Thu</time><dl><dt>Distance</dt><dd class="dist">5.2 km</dd><dt>Time</dt><dd class="time">30:20</dd><dt>Feel</dt><dd class="feel">easy</dd></dl></li>
+    <li class="run" sid="r-wed"><time datetime="2026-11-04">Wed</time><dl><dt>Distance</dt><dd class="dist">8.0 km</dd><dt>Time</dt><dd class="time">42:55</dd><dt>Feel</dt><dd class="feel">steady</dd></dl></li>
+    <li class="run" sid="r-mon"><time datetime="2026-11-02">Mon</time><dl><dt>Distance</dt><dd class="dist">6.2 km</dd><dt>Time</dt><dd class="time">34:10</dd><dt>Feel</dt><dd class="feel">easy</dd></dl></li>
+  </ul>
+</section>
+
+--- edit: agent-add-pace
+kind: multi, insert-element
+actor: agent
+note: An AI agent adds a Pace row to the definition list of every run.
+---
+<section class="runlog" sid="runlog">
+  <header sid="head">
+    <h2>Running log</h2>
+    <p class="totals" sid="totals">Week total: <strong class="km">31.4</strong> km in <span class="runs">4</span> runs</p>
+  </header>
+  <ul class="runs-list" sid="list">
+    <li class="run" sid="r-mon"><time datetime="2026-11-02">Mon</time><dl><dt>Distance</dt><dd class="dist">6.2 km</dd><dt>Time</dt><dd class="time">34:10</dd><dt>Feel</dt><dd class="feel">easy</dd><dt>Pace</dt><dd class="pace">5:31/km</dd></dl></li>
+    <li class="run" sid="r-wed"><time datetime="2026-11-04">Wed</time><dl><dt>Distance</dt><dd class="dist">8.0 km</dd><dt>Time</dt><dd class="time">42:55</dd><dt>Feel</dt><dd class="feel">steady</dd><dt>Pace</dt><dd class="pace">5:22/km</dd></dl></li>
+    <li class="run" sid="r-thu"><time datetime="2026-11-05">Thu</time><dl><dt>Distance</dt><dd class="dist">5.2 km</dd><dt>Time</dt><dd class="time">30:20</dd><dt>Feel</dt><dd class="feel">easy</dd><dt>Pace</dt><dd class="pace">5:50/km</dd></dl></li>
+    <li class="run" sid="r-sat"><time datetime="2026-11-07">Sat</time><dl><dt>Distance</dt><dd class="dist">12.0 km</dd><dt>Time</dt><dd class="time">1:08:40</dd><dt>Feel</dt><dd class="feel">tired</dd><dt>Pace</dt><dd class="pace">5:43/km</dd></dl></li>
+  </ul>
+</section>
+
+--- edit: editor-decimal-commas
+kind: text-edit
+actor: editor
+note: A person switches the decimal points to commas for a European audience, in each distance and in the week total.
+---
+<section class="runlog" sid="runlog">
+  <header sid="head">
+    <h2>Running log</h2>
+    <p class="totals" sid="totals">Week total: <strong class="km">31,4</strong> km in <span class="runs">4</span> runs</p>
+  </header>
+  <ul class="runs-list" sid="list">
+    <li class="run" sid="r-mon"><time datetime="2026-11-02">Mon</time><dl><dt>Distance</dt><dd class="dist">6,2 km</dd><dt>Time</dt><dd class="time">34:10</dd><dt>Feel</dt><dd class="feel">easy</dd></dl></li>
+    <li class="run" sid="r-wed"><time datetime="2026-11-04">Wed</time><dl><dt>Distance</dt><dd class="dist">8,0 km</dd><dt>Time</dt><dd class="time">42:55</dd><dt>Feel</dt><dd class="feel">steady</dd></dl></li>
+    <li class="run" sid="r-thu"><time datetime="2026-11-05">Thu</time><dl><dt>Distance</dt><dd class="dist">5,2 km</dd><dt>Time</dt><dd class="time">30:20</dd><dt>Feel</dt><dd class="feel">easy</dd></dl></li>
+    <li class="run" sid="r-sat"><time datetime="2026-11-07">Sat</time><dl><dt>Distance</dt><dd class="dist">12,0 km</dd><dt>Time</dt><dd class="time">1:08:40</dd><dt>Feel</dt><dd class="feel">tired</dd></dl></li>
+  </ul>
+</section>
+
+--- both: correct-wednesday-distance + agent-add-pace
+<section class="runlog" sid="runlog">
+  <header sid="head">
+    <h2>Running log</h2>
+    <p class="totals" sid="totals">Week total: <strong class="km">31.8</strong> km in <span class="runs">4</span> runs</p>
+  </header>
+  <ul class="runs-list" sid="list">
+    <li class="run" sid="r-mon"><time datetime="2026-11-02">Mon</time><dl><dt>Distance</dt><dd class="dist">6.2 km</dd><dt>Time</dt><dd class="time">34:10</dd><dt>Feel</dt><dd class="feel">easy</dd><dt>Pace</dt><dd class="pace">5:31/km</dd></dl></li>
+    <li class="run" sid="r-wed"><time datetime="2026-11-04">Wed</time><dl><dt>Distance</dt><dd class="dist">8.4 km</dd><dt>Time</dt><dd class="time">42:55</dd><dt>Feel</dt><dd class="feel">steady</dd><dt>Pace</dt><dd class="pace">5:22/km</dd></dl></li>
+    <li class="run" sid="r-thu"><time datetime="2026-11-05">Thu</time><dl><dt>Distance</dt><dd class="dist">5.2 km</dd><dt>Time</dt><dd class="time">30:20</dd><dt>Feel</dt><dd class="feel">easy</dd><dt>Pace</dt><dd class="pace">5:50/km</dd></dl></li>
+    <li class="run" sid="r-sat"><time datetime="2026-11-07">Sat</time><dl><dt>Distance</dt><dd class="dist">12.0 km</dd><dt>Time</dt><dd class="time">1:08:40</dd><dt>Feel</dt><dd class="feel">tired</dd><dt>Pace</dt><dd class="pace">5:43/km</dd></dl></li>
+  </ul>
+</section>
+
+=== base: dream-journal-tag-filter
+context: A dream journal with a tag filter bar whose chips show counts, and four dream entries tagged with chips. The counts and the tag names must stay in step. No ids.
+tags: journal, chips, derived-values, repeated-text, tag-rename, pretty-printed
+
+--- before
+<div class="dream-journal" sid="dj">
+  <nav class="tag-filter" sid="filter"><a class="chip active" href="#all" sid="f-all">All <span>4</span></a><a class="chip" href="#flying" sid="f-fly">flying <span>2</span></a><a class="chip" href="#water" sid="f-water">water <span>2</span></a><a class="chip" href="#school" sid="f-school">school <span>1</span></a></nav>
+  <article class="dream" sid="dr1"><h3>Flying over the allotments</h3><p>I could lift off by pushing against the shed roof. Everyone below was waving at me.</p><p class="tags"><a class="chip" href="#flying" sid="dr1-fly">flying</a></p></article>
+  <article class="dream" sid="dr2"><h3>The flooded corridor</h3><p>The hallway was ankle deep and the lockers floated open one by one.</p><p class="tags"><a class="chip" href="#water" sid="dr2-water">water</a> <a class="chip" href="#school" sid="dr2-school">school</a></p></article>
+  <article class="dream" sid="dr3"><h3>Swimming to work</h3><p>The river had replaced the high street, so I swam past the bank and the bakery.</p><p class="tags"><a class="chip" href="#water" sid="dr3-water">water</a></p></article>
+  <article class="dream" sid="dr4"><h3>Falling slowly</h3><p>Every step off the kerb took a full minute to land. Nobody seemed bothered.</p><p class="tags"><a class="chip" href="#flying" sid="dr4-fly">flying</a></p></article>
+</div>
+
+--- edit: editor-rename-flying-tag
+kind: text-edit, attr-change
+actor: editor
+note: A person renames the tag "flying" to "flight" with find and replace. It changes the filter chip, three hrefs and two tag chips, but not the capital F in the first title.
+---
+<div class="dream-journal" sid="dj">
+  <nav class="tag-filter" sid="filter"><a class="chip active" href="#all" sid="f-all">All <span>4</span></a><a class="chip" href="#flight" sid="f-fly">flight <span>2</span></a><a class="chip" href="#water" sid="f-water">water <span>2</span></a><a class="chip" href="#school" sid="f-school">school <span>1</span></a></nav>
+  <article class="dream" sid="dr1"><h3>Flying over the allotments</h3><p>I could lift off by pushing against the shed roof. Everyone below was waving at me.</p><p class="tags"><a class="chip" href="#flight" sid="dr1-fly">flight</a></p></article>
+  <article class="dream" sid="dr2"><h3>The flooded corridor</h3><p>The hallway was ankle deep and the lockers floated open one by one.</p><p class="tags"><a class="chip" href="#water" sid="dr2-water">water</a> <a class="chip" href="#school" sid="dr2-school">school</a></p></article>
+  <article class="dream" sid="dr3"><h3>Swimming to work</h3><p>The river had replaced the high street, so I swam past the bank and the bakery.</p><p class="tags"><a class="chip" href="#water" sid="dr3-water">water</a></p></article>
+  <article class="dream" sid="dr4"><h3>Falling slowly</h3><p>Every step off the kerb took a full minute to land. Nobody seemed bothered.</p><p class="tags"><a class="chip" href="#flight" sid="dr4-fly">flight</a></p></article>
+</div>
+
+--- edit: tag-swim-with-work
+kind: insert-element, text-edit
+actor: user
+note: Adds a new tag "work" to the swimming dream. The filter bar gets a new "work" chip with a count of 1.
+---
+<div class="dream-journal" sid="dj">
+  <nav class="tag-filter" sid="filter"><a class="chip active" href="#all" sid="f-all">All <span>4</span></a><a class="chip" href="#flying" sid="f-fly">flying <span>2</span></a><a class="chip" href="#water" sid="f-water">water <span>2</span></a><a class="chip" href="#school" sid="f-school">school <span>1</span></a><a class="chip" href="#work" sid="f-work">work <span>1</span></a></nav>
+  <article class="dream" sid="dr1"><h3>Flying over the allotments</h3><p>I could lift off by pushing against the shed roof. Everyone below was waving at me.</p><p class="tags"><a class="chip" href="#flying" sid="dr1-fly">flying</a></p></article>
+  <article class="dream" sid="dr2"><h3>The flooded corridor</h3><p>The hallway was ankle deep and the lockers floated open one by one.</p><p class="tags"><a class="chip" href="#water" sid="dr2-water">water</a> <a class="chip" href="#school" sid="dr2-school">school</a></p></article>
+  <article class="dream" sid="dr3"><h3>Swimming to work</h3><p>The river had replaced the high street, so I swam past the bank and the bakery.</p><p class="tags"><a class="chip" href="#water" sid="dr3-water">water</a> <a class="chip" href="#work" sid="dr3-work">work</a></p></article>
+  <article class="dream" sid="dr4"><h3>Falling slowly</h3><p>Every step off the kerb took a full minute to land. Nobody seemed bothered.</p><p class="tags"><a class="chip" href="#flying" sid="dr4-fly">flying</a></p></article>
+</div>
+
+--- edit: drop-school-tag
+kind: delete-element
+actor: user
+note: Removes the "school" tag from the flooded corridor dream. The filter chip for "school" goes away because its count is now 0.
+---
+<div class="dream-journal" sid="dj">
+  <nav class="tag-filter" sid="filter"><a class="chip active" href="#all" sid="f-all">All <span>4</span></a><a class="chip" href="#flying" sid="f-fly">flying <span>2</span></a><a class="chip" href="#water" sid="f-water">water <span>2</span></a></nav>
+  <article class="dream" sid="dr1"><h3>Flying over the allotments</h3><p>I could lift off by pushing against the shed roof. Everyone below was waving at me.</p><p class="tags"><a class="chip" href="#flying" sid="dr1-fly">flying</a></p></article>
+  <article class="dream" sid="dr2"><h3>The flooded corridor</h3><p>The hallway was ankle deep and the lockers floated open one by one.</p><p class="tags"><a class="chip" href="#water" sid="dr2-water">water</a></p></article>
+  <article class="dream" sid="dr3"><h3>Swimming to work</h3><p>The river had replaced the high street, so I swam past the bank and the bakery.</p><p class="tags"><a class="chip" href="#water" sid="dr3-water">water</a></p></article>
+  <article class="dream" sid="dr4"><h3>Falling slowly</h3><p>Every step off the kerb took a full minute to land. Nobody seemed bothered.</p><p class="tags"><a class="chip" href="#flying" sid="dr4-fly">flying</a></p></article>
+</div>
+
+--- edit: delete-falling-dream
+kind: delete-element, text-edit
+actor: user
+note: Deletes the "Falling slowly" dream. The counts for All and flying drop by one.
+---
+<div class="dream-journal" sid="dj">
+  <nav class="tag-filter" sid="filter"><a class="chip active" href="#all" sid="f-all">All <span>3</span></a><a class="chip" href="#flying" sid="f-fly">flying <span>1</span></a><a class="chip" href="#water" sid="f-water">water <span>2</span></a><a class="chip" href="#school" sid="f-school">school <span>1</span></a></nav>
+  <article class="dream" sid="dr1"><h3>Flying over the allotments</h3><p>I could lift off by pushing against the shed roof. Everyone below was waving at me.</p><p class="tags"><a class="chip" href="#flying" sid="dr1-fly">flying</a></p></article>
+  <article class="dream" sid="dr2"><h3>The flooded corridor</h3><p>The hallway was ankle deep and the lockers floated open one by one.</p><p class="tags"><a class="chip" href="#water" sid="dr2-water">water</a> <a class="chip" href="#school" sid="dr2-school">school</a></p></article>
+  <article class="dream" sid="dr3"><h3>Swimming to work</h3><p>The river had replaced the high street, so I swam past the bank and the bakery.</p><p class="tags"><a class="chip" href="#water" sid="dr3-water">water</a></p></article>
+</div>
+
+--- edit: retitle-flooded-corridor
+kind: text-edit
+actor: user
+note: Retypes the title of the second dream as "The flooded school corridor".
+---
+<div class="dream-journal" sid="dj">
+  <nav class="tag-filter" sid="filter"><a class="chip active" href="#all" sid="f-all">All <span>4</span></a><a class="chip" href="#flying" sid="f-fly">flying <span>2</span></a><a class="chip" href="#water" sid="f-water">water <span>2</span></a><a class="chip" href="#school" sid="f-school">school <span>1</span></a></nav>
+  <article class="dream" sid="dr1"><h3>Flying over the allotments</h3><p>I could lift off by pushing against the shed roof. Everyone below was waving at me.</p><p class="tags"><a class="chip" href="#flying" sid="dr1-fly">flying</a></p></article>
+  <article class="dream" sid="dr2"><h3>The flooded school corridor</h3><p>The hallway was ankle deep and the lockers floated open one by one.</p><p class="tags"><a class="chip" href="#water" sid="dr2-water">water</a> <a class="chip" href="#school" sid="dr2-school">school</a></p></article>
+  <article class="dream" sid="dr3"><h3>Swimming to work</h3><p>The river had replaced the high street, so I swam past the bank and the bakery.</p><p class="tags"><a class="chip" href="#water" sid="dr3-water">water</a></p></article>
+  <article class="dream" sid="dr4"><h3>Falling slowly</h3><p>Every step off the kerb took a full minute to land. Nobody seemed bothered.</p><p class="tags"><a class="chip" href="#flying" sid="dr4-fly">flying</a></p></article>
+</div>
+
+--- edit: agent-mood-footers
+kind: wrap, insert-element, multi
+actor: agent
+note: An AI agent wraps the tags of each dream in a footer and adds a "Mood on waking" line above them.
+---
+<div class="dream-journal" sid="dj">
+  <nav class="tag-filter" sid="filter"><a class="chip active" href="#all" sid="f-all">All <span>4</span></a><a class="chip" href="#flying" sid="f-fly">flying <span>2</span></a><a class="chip" href="#water" sid="f-water">water <span>2</span></a><a class="chip" href="#school" sid="f-school">school <span>1</span></a></nav>
+  <article class="dream" sid="dr1"><h3>Flying over the allotments</h3><p>I could lift off by pushing against the shed roof. Everyone below was waving at me.</p><footer><p class="mood" sid="dr1-mood">Mood on waking: elated</p><p class="tags"><a class="chip" href="#flying" sid="dr1-fly">flying</a></p></footer></article>
+  <article class="dream" sid="dr2"><h3>The flooded corridor</h3><p>The hallway was ankle deep and the lockers floated open one by one.</p><footer><p class="mood" sid="dr2-mood">Mood on waking: uneasy</p><p class="tags"><a class="chip" href="#water" sid="dr2-water">water</a> <a class="chip" href="#school" sid="dr2-school">school</a></p></footer></article>
+  <article class="dream" sid="dr3"><h3>Swimming to work</h3><p>The river had replaced the high street, so I swam past the bank and the bakery.</p><footer><p class="mood" sid="dr3-mood">Mood on waking: amused</p><p class="tags"><a class="chip" href="#water" sid="dr3-water">water</a></p></footer></article>
+  <article class="dream" sid="dr4"><h3>Falling slowly</h3><p>Every step off the kerb took a full minute to land. Nobody seemed bothered.</p><footer><p class="mood" sid="dr4-mood">Mood on waking: calm</p><p class="tags"><a class="chip" href="#flying" sid="dr4-fly">flying</a></p></footer></article>
+</div>
+
+--- both: retitle-flooded-corridor + delete-falling-dream
+<div class="dream-journal" sid="dj">
+  <nav class="tag-filter" sid="filter"><a class="chip active" href="#all" sid="f-all">All <span>3</span></a><a class="chip" href="#flying" sid="f-fly">flying <span>1</span></a><a class="chip" href="#water" sid="f-water">water <span>2</span></a><a class="chip" href="#school" sid="f-school">school <span>1</span></a></nav>
+  <article class="dream" sid="dr1"><h3>Flying over the allotments</h3><p>I could lift off by pushing against the shed roof. Everyone below was waving at me.</p><p class="tags"><a class="chip" href="#flying" sid="dr1-fly">flying</a></p></article>
+  <article class="dream" sid="dr2"><h3>The flooded school corridor</h3><p>The hallway was ankle deep and the lockers floated open one by one.</p><p class="tags"><a class="chip" href="#water" sid="dr2-water">water</a> <a class="chip" href="#school" sid="dr2-school">school</a></p></article>
+  <article class="dream" sid="dr3"><h3>Swimming to work</h3><p>The river had replaced the high street, so I swam past the bank and the bakery.</p><p class="tags"><a class="chip" href="#water" sid="dr3-water">water</a></p></article>
+</div>
+

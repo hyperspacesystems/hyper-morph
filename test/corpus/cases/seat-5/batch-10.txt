@@ -1,0 +1,624 @@
+=== base: pottery-courses-duplicated-blocks
+context: Evening course listings for a pottery studio, where the Tuesday and Thursday blocks are copies that differ only in day, date and link.
+tags: duplicates, near-identical-siblings, pretty-printed
+
+--- before
+<section class="courses">
+  <h2>Evening courses</h2>
+  <div class="course" sid="wheel-tue">
+    <h3>Wheel throwing for beginners</h3>
+    <p class="when">Tuesdays, 7 to 9 pm, six weeks from 14 April</p>
+    <p class="price"><b>£165</b> including clay and two firings</p>
+    <a class="book" href="/book/wheel-tue">Book a place</a>
+  </div>
+  <div class="course" sid="wheel-thu">
+    <h3>Wheel throwing for beginners</h3>
+    <p class="when">Thursdays, 7 to 9 pm, six weeks from 16 April</p>
+    <p class="price"><b>£165</b> including clay and two firings</p>
+    <a class="book" href="/book/wheel-thu">Book a place</a>
+  </div>
+  <div class="course" sid="handbuild">
+    <h3>Hand-building: coil and slab</h3>
+    <p class="when">Wednesdays, 6.30 to 8.30 pm, five weeks from 15 April</p>
+    <p class="price"><b>£140</b> including clay and one firing</p>
+    <a class="book" href="/book/handbuild">Book a place</a>
+  </div>
+</section>
+
+--- edit: user-duplicates-thursday-as-saturday
+kind: duplicate, text-edit, attr-change
+actor: user
+note: The studio owner presses Duplicate on the Thursday course, which puts the copy under it, and edits the copy into a Saturday morning course.
+---
+<section class="courses">
+  <h2>Evening courses</h2>
+  <div class="course" sid="wheel-tue">
+    <h3>Wheel throwing for beginners</h3>
+    <p class="when">Tuesdays, 7 to 9 pm, six weeks from 14 April</p>
+    <p class="price"><b>£165</b> including clay and two firings</p>
+    <a class="book" href="/book/wheel-tue">Book a place</a>
+  </div>
+  <div class="course" sid="wheel-thu">
+    <h3>Wheel throwing for beginners</h3>
+    <p class="when">Thursdays, 7 to 9 pm, six weeks from 16 April</p>
+    <p class="price"><b>£165</b> including clay and two firings</p>
+    <a class="book" href="/book/wheel-thu">Book a place</a>
+  </div>
+  <div class="course" sid="wheel-sat">
+    <h3>Wheel throwing for beginners</h3>
+    <p class="when">Saturdays, 10 am to 12 noon, six weeks from 18 April</p>
+    <p class="price"><b>£165</b> including clay and two firings</p>
+    <a class="book" href="/book/wheel-sat">Book a place</a>
+  </div>
+  <div class="course" sid="handbuild">
+    <h3>Hand-building: coil and slab</h3>
+    <p class="when">Wednesdays, 6.30 to 8.30 pm, five weeks from 15 April</p>
+    <p class="price"><b>£140</b> including clay and one firing</p>
+    <a class="book" href="/book/handbuild">Book a place</a>
+  </div>
+</section>
+
+--- edit: editor-pastes-tuesday-copy-at-end
+kind: duplicate
+actor: editor
+note: Someone pastes an unchanged copy of the Tuesday block at the end, meaning to edit it later.
+---
+<section class="courses">
+  <h2>Evening courses</h2>
+  <div class="course" sid="wheel-tue">
+    <h3>Wheel throwing for beginners</h3>
+    <p class="when">Tuesdays, 7 to 9 pm, six weeks from 14 April</p>
+    <p class="price"><b>£165</b> including clay and two firings</p>
+    <a class="book" href="/book/wheel-tue">Book a place</a>
+  </div>
+  <div class="course" sid="wheel-thu">
+    <h3>Wheel throwing for beginners</h3>
+    <p class="when">Thursdays, 7 to 9 pm, six weeks from 16 April</p>
+    <p class="price"><b>£165</b> including clay and two firings</p>
+    <a class="book" href="/book/wheel-thu">Book a place</a>
+  </div>
+  <div class="course" sid="handbuild">
+    <h3>Hand-building: coil and slab</h3>
+    <p class="when">Wednesdays, 6.30 to 8.30 pm, five weeks from 15 April</p>
+    <p class="price"><b>£140</b> including clay and one firing</p>
+    <a class="book" href="/book/handbuild">Book a place</a>
+  </div>
+  <div class="course" sid="wheel-tue-copy">
+    <h3>Wheel throwing for beginners</h3>
+    <p class="when">Tuesdays, 7 to 9 pm, six weeks from 14 April</p>
+    <p class="price"><b>£165</b> including clay and two firings</p>
+    <a class="book" href="/book/wheel-tue">Book a place</a>
+  </div>
+</section>
+
+--- edit: user-raises-tuesday-price
+kind: text-edit
+actor: user
+note: The owner changes the Tuesday price to £175; the Thursday block has the same £165 text and stays.
+---
+<section class="courses">
+  <h2>Evening courses</h2>
+  <div class="course" sid="wheel-tue">
+    <h3>Wheel throwing for beginners</h3>
+    <p class="when">Tuesdays, 7 to 9 pm, six weeks from 14 April</p>
+    <p class="price"><b>£175</b> including clay and two firings</p>
+    <a class="book" href="/book/wheel-tue">Book a place</a>
+  </div>
+  <div class="course" sid="wheel-thu">
+    <h3>Wheel throwing for beginners</h3>
+    <p class="when">Thursdays, 7 to 9 pm, six weeks from 16 April</p>
+    <p class="price"><b>£165</b> including clay and two firings</p>
+    <a class="book" href="/book/wheel-thu">Book a place</a>
+  </div>
+  <div class="course" sid="handbuild">
+    <h3>Hand-building: coil and slab</h3>
+    <p class="when">Wednesdays, 6.30 to 8.30 pm, five weeks from 15 April</p>
+    <p class="price"><b>£140</b> including clay and one firing</p>
+    <a class="book" href="/book/handbuild">Book a place</a>
+  </div>
+</section>
+
+--- edit: agent-merges-wheel-courses
+kind: restructure, delete-element
+actor: agent
+note: An agent merges the two identical wheel courses into one block with a list of two dates, each with its own booking link.
+---
+<section class="courses">
+  <h2>Evening courses</h2>
+  <div class="course" sid="wheel-tue">
+    <h3>Wheel throwing for beginners</h3>
+    <ul class="when">
+      <li sid="wheel-tue-when">Tuesdays, 7 to 9 pm, six weeks from 14 April <a class="book" href="/book/wheel-tue">Book Tuesday</a></li>
+      <li sid="wheel-thu-when">Thursdays, 7 to 9 pm, six weeks from 16 April <a class="book" href="/book/wheel-thu">Book Thursday</a></li>
+    </ul>
+    <p class="price"><b>£165</b> including clay and two firings</p>
+  </div>
+  <div class="course" sid="handbuild">
+    <h3>Hand-building: coil and slab</h3>
+    <p class="when">Wednesdays, 6.30 to 8.30 pm, five weeks from 15 April</p>
+    <p class="price"><b>£140</b> including clay and one firing</p>
+    <a class="book" href="/book/handbuild">Book a place</a>
+  </div>
+</section>
+
+--- edit: app-marks-tuesday-full
+kind: class-toggle, delete-element, insert-element
+actor: app
+note: The booking system marks Tuesday full: a modifier class, and the booking link replaced by a Fully booked label.
+---
+<section class="courses">
+  <h2>Evening courses</h2>
+  <div class="course course--full" sid="wheel-tue">
+    <h3>Wheel throwing for beginners</h3>
+    <p class="when">Tuesdays, 7 to 9 pm, six weeks from 14 April</p>
+    <p class="price"><b>£165</b> including clay and two firings</p>
+    <span class="full">Fully booked</span>
+  </div>
+  <div class="course" sid="wheel-thu">
+    <h3>Wheel throwing for beginners</h3>
+    <p class="when">Thursdays, 7 to 9 pm, six weeks from 16 April</p>
+    <p class="price"><b>£165</b> including clay and two firings</p>
+    <a class="book" href="/book/wheel-thu">Book a place</a>
+  </div>
+  <div class="course" sid="handbuild">
+    <h3>Hand-building: coil and slab</h3>
+    <p class="when">Wednesdays, 6.30 to 8.30 pm, five weeks from 15 April</p>
+    <p class="price"><b>£140</b> including clay and one firing</p>
+    <a class="book" href="/book/handbuild">Book a place</a>
+  </div>
+</section>
+
+--- edit: user-moves-handbuild-first
+kind: reorder
+actor: user
+note: The owner drags the hand-building course to the top.
+---
+<section class="courses">
+  <h2>Evening courses</h2>
+  <div class="course" sid="handbuild">
+    <h3>Hand-building: coil and slab</h3>
+    <p class="when">Wednesdays, 6.30 to 8.30 pm, five weeks from 15 April</p>
+    <p class="price"><b>£140</b> including clay and one firing</p>
+    <a class="book" href="/book/handbuild">Book a place</a>
+  </div>
+  <div class="course" sid="wheel-tue">
+    <h3>Wheel throwing for beginners</h3>
+    <p class="when">Tuesdays, 7 to 9 pm, six weeks from 14 April</p>
+    <p class="price"><b>£165</b> including clay and two firings</p>
+    <a class="book" href="/book/wheel-tue">Book a place</a>
+  </div>
+  <div class="course" sid="wheel-thu">
+    <h3>Wheel throwing for beginners</h3>
+    <p class="when">Thursdays, 7 to 9 pm, six weeks from 16 April</p>
+    <p class="price"><b>£165</b> including clay and two firings</p>
+    <a class="book" href="/book/wheel-thu">Book a place</a>
+  </div>
+</section>
+
+--- both: user-raises-tuesday-price + user-moves-handbuild-first
+<section class="courses">
+  <h2>Evening courses</h2>
+  <div class="course" sid="handbuild">
+    <h3>Hand-building: coil and slab</h3>
+    <p class="when">Wednesdays, 6.30 to 8.30 pm, five weeks from 15 April</p>
+    <p class="price"><b>£140</b> including clay and one firing</p>
+    <a class="book" href="/book/handbuild">Book a place</a>
+  </div>
+  <div class="course" sid="wheel-tue">
+    <h3>Wheel throwing for beginners</h3>
+    <p class="when">Tuesdays, 7 to 9 pm, six weeks from 14 April</p>
+    <p class="price"><b>£175</b> including clay and two firings</p>
+    <a class="book" href="/book/wheel-tue">Book a place</a>
+  </div>
+  <div class="course" sid="wheel-thu">
+    <h3>Wheel throwing for beginners</h3>
+    <p class="when">Thursdays, 7 to 9 pm, six weeks from 16 April</p>
+    <p class="price"><b>£165</b> including clay and two firings</p>
+    <a class="book" href="/book/wheel-thu">Book a place</a>
+  </div>
+</section>
+
+=== base: plasterer-estimate-template-rows
+context: A plasterer's estimate form whose line rows are cloned from a template row kept in a template element.
+tags: template-element, duplicates, form-state, derived-values, compact
+
+--- before
+<form class="estimate"><table class="lines"><thead><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead><tbody><tr class="line" sid="l1"><td><input name="item" value="Plasterboard 2400 × 1200 × 12.5 mm"></td><td><input name="qty" value="14"></td><td><input name="unit" value="9.80"></td><td class="t">137.20</td></tr><tr class="line" sid="l2"><td><input name="item" value="Plasterboard screws, box of 1000"></td><td><input name="qty" value="1"></td><td><input name="unit" value="11.50"></td><td class="t">11.50</td></tr><tr class="line" sid="l3"><td><input name="item" value="Labour, boarding (per day)"></td><td><input name="qty" value="2"></td><td><input name="unit" value="220.00"></td><td class="t">440.00</td></tr></tbody><tfoot><tr sid="sum"><td colspan="3">Total</td><td class="t">588.70</td></tr></tfoot></table><template class="line-tpl"><tr class="line"><td><input name="item" value=""></td><td><input name="qty" value="1"></td><td><input name="unit" value=""></td><td class="t">0.00</td></tr></template><button type="button" class="add-line" sid="add">Add line</button></form>
+
+--- edit: user-adds-skimming-line
+kind: duplicate, form-state, text-edit
+actor: user
+note: The plasterer clicks Add line, which clones the template row into the table, fills it in as a day of skimming, and the total updates.
+---
+<form class="estimate"><table class="lines"><thead><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead><tbody><tr class="line" sid="l1"><td><input name="item" value="Plasterboard 2400 × 1200 × 12.5 mm"></td><td><input name="qty" value="14"></td><td><input name="unit" value="9.80"></td><td class="t">137.20</td></tr><tr class="line" sid="l2"><td><input name="item" value="Plasterboard screws, box of 1000"></td><td><input name="qty" value="1"></td><td><input name="unit" value="11.50"></td><td class="t">11.50</td></tr><tr class="line" sid="l3"><td><input name="item" value="Labour, boarding (per day)"></td><td><input name="qty" value="2"></td><td><input name="unit" value="220.00"></td><td class="t">440.00</td></tr><tr class="line" sid="l4"><td><input name="item" value="Labour, skimming (per day)"></td><td><input name="qty" value="1"></td><td><input name="unit" value="240.00"></td><td class="t">240.00</td></tr></tbody><tfoot><tr sid="sum"><td colspan="3">Total</td><td class="t">828.70</td></tr></tfoot></table><template class="line-tpl"><tr class="line"><td><input name="item" value=""></td><td><input name="qty" value="1"></td><td><input name="unit" value=""></td><td class="t">0.00</td></tr></template><button type="button" class="add-line" sid="add">Add line</button></form>
+
+--- edit: user-adds-blank-line
+kind: insert-element
+actor: user
+note: In another tab the plasterer clicks Add line and leaves the cloned row empty, so it matches the template exactly.
+---
+<form class="estimate"><table class="lines"><thead><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead><tbody><tr class="line" sid="l1"><td><input name="item" value="Plasterboard 2400 × 1200 × 12.5 mm"></td><td><input name="qty" value="14"></td><td><input name="unit" value="9.80"></td><td class="t">137.20</td></tr><tr class="line" sid="l2"><td><input name="item" value="Plasterboard screws, box of 1000"></td><td><input name="qty" value="1"></td><td><input name="unit" value="11.50"></td><td class="t">11.50</td></tr><tr class="line" sid="l3"><td><input name="item" value="Labour, boarding (per day)"></td><td><input name="qty" value="2"></td><td><input name="unit" value="220.00"></td><td class="t">440.00</td></tr><tr class="line" sid="l5"><td><input name="item" value=""></td><td><input name="qty" value="1"></td><td><input name="unit" value=""></td><td class="t">0.00</td></tr></tbody><tfoot><tr sid="sum"><td colspan="3">Total</td><td class="t">588.70</td></tr></tfoot></table><template class="line-tpl"><tr class="line"><td><input name="item" value=""></td><td><input name="qty" value="1"></td><td><input name="unit" value=""></td><td class="t">0.00</td></tr></template><button type="button" class="add-line" sid="add">Add line</button></form>
+
+--- edit: editor-pastes-labour-row
+kind: duplicate
+actor: editor
+note: Someone pastes a byte-identical copy of the labour row under it; the stored total is not recalculated.
+---
+<form class="estimate"><table class="lines"><thead><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead><tbody><tr class="line" sid="l1"><td><input name="item" value="Plasterboard 2400 × 1200 × 12.5 mm"></td><td><input name="qty" value="14"></td><td><input name="unit" value="9.80"></td><td class="t">137.20</td></tr><tr class="line" sid="l2"><td><input name="item" value="Plasterboard screws, box of 1000"></td><td><input name="qty" value="1"></td><td><input name="unit" value="11.50"></td><td class="t">11.50</td></tr><tr class="line" sid="l3"><td><input name="item" value="Labour, boarding (per day)"></td><td><input name="qty" value="2"></td><td><input name="unit" value="220.00"></td><td class="t">440.00</td></tr><tr class="line" sid="l3b"><td><input name="item" value="Labour, boarding (per day)"></td><td><input name="qty" value="2"></td><td><input name="unit" value="220.00"></td><td class="t">440.00</td></tr></tbody><tfoot><tr sid="sum"><td colspan="3">Total</td><td class="t">588.70</td></tr></tfoot></table><template class="line-tpl"><tr class="line"><td><input name="item" value=""></td><td><input name="qty" value="1"></td><td><input name="unit" value=""></td><td class="t">0.00</td></tr></template><button type="button" class="add-line" sid="add">Add line</button></form>
+
+--- edit: app-adds-vat-rows
+kind: insert-element
+actor: app
+note: The estimate app appends VAT and gross total rows to the footer.
+---
+<form class="estimate"><table class="lines"><thead><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead><tbody><tr class="line" sid="l1"><td><input name="item" value="Plasterboard 2400 × 1200 × 12.5 mm"></td><td><input name="qty" value="14"></td><td><input name="unit" value="9.80"></td><td class="t">137.20</td></tr><tr class="line" sid="l2"><td><input name="item" value="Plasterboard screws, box of 1000"></td><td><input name="qty" value="1"></td><td><input name="unit" value="11.50"></td><td class="t">11.50</td></tr><tr class="line" sid="l3"><td><input name="item" value="Labour, boarding (per day)"></td><td><input name="qty" value="2"></td><td><input name="unit" value="220.00"></td><td class="t">440.00</td></tr></tbody><tfoot><tr sid="sum"><td colspan="3">Total</td><td class="t">588.70</td></tr><tr sid="vat"><td colspan="3">VAT 20%</td><td class="t">117.74</td></tr><tr sid="gross"><td colspan="3">Total inc. VAT</td><td class="t">706.44</td></tr></tfoot></table><template class="line-tpl"><tr class="line"><td><input name="item" value=""></td><td><input name="qty" value="1"></td><td><input name="unit" value=""></td><td class="t">0.00</td></tr></template><button type="button" class="add-line" sid="add">Add line</button></form>
+
+--- edit: agent-renames-input-names
+kind: attr-change, multi
+actor: agent
+note: An agent renames every input to the line[field] form in the three rows and in the template row.
+---
+<form class="estimate"><table class="lines"><thead><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead><tbody><tr class="line" sid="l1"><td><input name="line[item]" value="Plasterboard 2400 × 1200 × 12.5 mm"></td><td><input name="line[qty]" value="14"></td><td><input name="line[unit]" value="9.80"></td><td class="t">137.20</td></tr><tr class="line" sid="l2"><td><input name="line[item]" value="Plasterboard screws, box of 1000"></td><td><input name="line[qty]" value="1"></td><td><input name="line[unit]" value="11.50"></td><td class="t">11.50</td></tr><tr class="line" sid="l3"><td><input name="line[item]" value="Labour, boarding (per day)"></td><td><input name="line[qty]" value="2"></td><td><input name="line[unit]" value="220.00"></td><td class="t">440.00</td></tr></tbody><tfoot><tr sid="sum"><td colspan="3">Total</td><td class="t">588.70</td></tr></tfoot></table><template class="line-tpl"><tr class="line"><td><input name="line[item]" value=""></td><td><input name="line[qty]" value="1"></td><td><input name="line[unit]" value=""></td><td class="t">0.00</td></tr></template><button type="button" class="add-line" sid="add">Add line</button></form>
+
+--- edit: user-changes-board-quantity
+kind: form-state, text-edit
+actor: user
+note: The plasterer changes the plasterboard quantity from 14 to 16; the line total and the estimate total update.
+---
+<form class="estimate"><table class="lines"><thead><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead><tbody><tr class="line" sid="l1"><td><input name="item" value="Plasterboard 2400 × 1200 × 12.5 mm"></td><td><input name="qty" value="16"></td><td><input name="unit" value="9.80"></td><td class="t">156.80</td></tr><tr class="line" sid="l2"><td><input name="item" value="Plasterboard screws, box of 1000"></td><td><input name="qty" value="1"></td><td><input name="unit" value="11.50"></td><td class="t">11.50</td></tr><tr class="line" sid="l3"><td><input name="item" value="Labour, boarding (per day)"></td><td><input name="qty" value="2"></td><td><input name="unit" value="220.00"></td><td class="t">440.00</td></tr></tbody><tfoot><tr sid="sum"><td colspan="3">Total</td><td class="t">608.30</td></tr></tfoot></table><template class="line-tpl"><tr class="line"><td><input name="item" value=""></td><td><input name="qty" value="1"></td><td><input name="unit" value=""></td><td class="t">0.00</td></tr></template><button type="button" class="add-line" sid="add">Add line</button></form>
+
+--- both: user-changes-board-quantity + agent-renames-input-names
+<form class="estimate"><table class="lines"><thead><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead><tbody><tr class="line" sid="l1"><td><input name="line[item]" value="Plasterboard 2400 × 1200 × 12.5 mm"></td><td><input name="line[qty]" value="16"></td><td><input name="line[unit]" value="9.80"></td><td class="t">156.80</td></tr><tr class="line" sid="l2"><td><input name="line[item]" value="Plasterboard screws, box of 1000"></td><td><input name="line[qty]" value="1"></td><td><input name="line[unit]" value="11.50"></td><td class="t">11.50</td></tr><tr class="line" sid="l3"><td><input name="line[item]" value="Labour, boarding (per day)"></td><td><input name="line[qty]" value="2"></td><td><input name="line[unit]" value="220.00"></td><td class="t">440.00</td></tr></tbody><tfoot><tr sid="sum"><td colspan="3">Total</td><td class="t">608.30</td></tr></tfoot></table><template class="line-tpl"><tr class="line"><td><input name="line[item]" value=""></td><td><input name="line[qty]" value="1"></td><td><input name="line[unit]" value=""></td><td class="t">0.00</td></tr></template><button type="button" class="add-line" sid="add">Add line</button></form>
+
+=== base: tenancy-clauses-one-word-apart
+context: Clauses from a tenancy agreement where pairs of clauses repeat the same sentence with Landlord and Tenant swapped.
+tags: boilerplate, near-identical-siblings, pretty-printed
+
+--- before
+<ol class="clauses">
+  <li class="clause" sid="c1"><p><b>Repairs.</b> The Landlord must repair the structure and exterior of the property within a reasonable time of being told about a problem.</p></li>
+  <li class="clause" sid="c2"><p><b>Repairs.</b> The Tenant must repair any damage caused by the Tenant or their visitors within a reasonable time of being told about a problem.</p></li>
+  <li class="clause" sid="c3"><p><b>Notice.</b> The Landlord must give the Tenant at least two months' written notice to end the tenancy.</p></li>
+  <li class="clause" sid="c4"><p><b>Notice.</b> The Tenant must give the Landlord at least one month's written notice to end the tenancy.</p></li>
+  <li class="clause" sid="c5"><p><b>Access.</b> The Landlord must give the Tenant at least 24 hours' notice before visiting, except in an emergency.</p></li>
+</ol>
+
+--- edit: user-extends-landlord-notice
+kind: text-edit
+actor: user
+note: The letting agent changes two months to three months in the landlord notice clause; the tenant clause next to it reads almost the same.
+---
+<ol class="clauses">
+  <li class="clause" sid="c1"><p><b>Repairs.</b> The Landlord must repair the structure and exterior of the property within a reasonable time of being told about a problem.</p></li>
+  <li class="clause" sid="c2"><p><b>Repairs.</b> The Tenant must repair any damage caused by the Tenant or their visitors within a reasonable time of being told about a problem.</p></li>
+  <li class="clause" sid="c3"><p><b>Notice.</b> The Landlord must give the Tenant at least three months' written notice to end the tenancy.</p></li>
+  <li class="clause" sid="c4"><p><b>Notice.</b> The Tenant must give the Landlord at least one month's written notice to end the tenancy.</p></li>
+  <li class="clause" sid="c5"><p><b>Access.</b> The Landlord must give the Tenant at least 24 hours' notice before visiting, except in an emergency.</p></li>
+</ol>
+
+--- edit: agent-renames-landlord-owner
+kind: text-edit, multi
+actor: agent
+note: An agent rewrites the clauses in plainer words, replacing Landlord with Owner everywhere.
+---
+<ol class="clauses">
+  <li class="clause" sid="c1"><p><b>Repairs.</b> The Owner must repair the structure and exterior of the property within a reasonable time of being told about a problem.</p></li>
+  <li class="clause" sid="c2"><p><b>Repairs.</b> The Tenant must repair any damage caused by the Tenant or their visitors within a reasonable time of being told about a problem.</p></li>
+  <li class="clause" sid="c3"><p><b>Notice.</b> The Owner must give the Tenant at least two months' written notice to end the tenancy.</p></li>
+  <li class="clause" sid="c4"><p><b>Notice.</b> The Tenant must give the Owner at least one month's written notice to end the tenancy.</p></li>
+  <li class="clause" sid="c5"><p><b>Access.</b> The Owner must give the Tenant at least 24 hours' notice before visiting, except in an emergency.</p></li>
+</ol>
+
+--- edit: editor-copies-access-clause
+kind: duplicate, text-edit
+actor: editor
+note: Someone copies the access clause, pastes it below and rewrites the copy as a tenant duty.
+---
+<ol class="clauses">
+  <li class="clause" sid="c1"><p><b>Repairs.</b> The Landlord must repair the structure and exterior of the property within a reasonable time of being told about a problem.</p></li>
+  <li class="clause" sid="c2"><p><b>Repairs.</b> The Tenant must repair any damage caused by the Tenant or their visitors within a reasonable time of being told about a problem.</p></li>
+  <li class="clause" sid="c3"><p><b>Notice.</b> The Landlord must give the Tenant at least two months' written notice to end the tenancy.</p></li>
+  <li class="clause" sid="c4"><p><b>Notice.</b> The Tenant must give the Landlord at least one month's written notice to end the tenancy.</p></li>
+  <li class="clause" sid="c5"><p><b>Access.</b> The Landlord must give the Tenant at least 24 hours' notice before visiting, except in an emergency.</p></li>
+  <li class="clause" sid="c6"><p><b>Access.</b> The Tenant must let the Landlord in for a gas safety check once a year.</p></li>
+</ol>
+
+--- edit: user-joins-repairs-clauses
+kind: join-block
+actor: user
+note: The agent presses Backspace at the start of the second repairs clause, which joins its paragraph onto the end of the first.
+---
+<ol class="clauses">
+  <li class="clause" sid="c1"><p><b>Repairs.</b> The Landlord must repair the structure and exterior of the property within a reasonable time of being told about a problem.<b>Repairs.</b> The Tenant must repair any damage caused by the Tenant or their visitors within a reasonable time of being told about a problem.</p></li>
+  <li class="clause" sid="c3"><p><b>Notice.</b> The Landlord must give the Tenant at least two months' written notice to end the tenancy.</p></li>
+  <li class="clause" sid="c4"><p><b>Notice.</b> The Tenant must give the Landlord at least one month's written notice to end the tenancy.</p></li>
+  <li class="clause" sid="c5"><p><b>Access.</b> The Landlord must give the Tenant at least 24 hours' notice before visiting, except in an emergency.</p></li>
+</ol>
+
+--- edit: app-renders-clause-numbers
+kind: text-insert, insert-element
+actor: app
+note: The contract app puts a clause number span at the start of each paragraph.
+---
+<ol class="clauses">
+  <li class="clause" sid="c1"><p><span class="num">4.1</span> <b>Repairs.</b> The Landlord must repair the structure and exterior of the property within a reasonable time of being told about a problem.</p></li>
+  <li class="clause" sid="c2"><p><span class="num">4.2</span> <b>Repairs.</b> The Tenant must repair any damage caused by the Tenant or their visitors within a reasonable time of being told about a problem.</p></li>
+  <li class="clause" sid="c3"><p><span class="num">4.3</span> <b>Notice.</b> The Landlord must give the Tenant at least two months' written notice to end the tenancy.</p></li>
+  <li class="clause" sid="c4"><p><span class="num">4.4</span> <b>Notice.</b> The Tenant must give the Landlord at least one month's written notice to end the tenancy.</p></li>
+  <li class="clause" sid="c5"><p><span class="num">4.5</span> <b>Access.</b> The Landlord must give the Tenant at least 24 hours' notice before visiting, except in an emergency.</p></li>
+</ol>
+
+--- edit: user-deletes-tenant-notice
+kind: delete-element
+actor: user
+note: The agent deletes the tenant notice clause.
+---
+<ol class="clauses">
+  <li class="clause" sid="c1"><p><b>Repairs.</b> The Landlord must repair the structure and exterior of the property within a reasonable time of being told about a problem.</p></li>
+  <li class="clause" sid="c2"><p><b>Repairs.</b> The Tenant must repair any damage caused by the Tenant or their visitors within a reasonable time of being told about a problem.</p></li>
+  <li class="clause" sid="c3"><p><b>Notice.</b> The Landlord must give the Tenant at least two months' written notice to end the tenancy.</p></li>
+  <li class="clause" sid="c5"><p><b>Access.</b> The Landlord must give the Tenant at least 24 hours' notice before visiting, except in an emergency.</p></li>
+</ol>
+
+--- both: user-extends-landlord-notice + editor-copies-access-clause
+<ol class="clauses">
+  <li class="clause" sid="c1"><p><b>Repairs.</b> The Landlord must repair the structure and exterior of the property within a reasonable time of being told about a problem.</p></li>
+  <li class="clause" sid="c2"><p><b>Repairs.</b> The Tenant must repair any damage caused by the Tenant or their visitors within a reasonable time of being told about a problem.</p></li>
+  <li class="clause" sid="c3"><p><b>Notice.</b> The Landlord must give the Tenant at least three months' written notice to end the tenancy.</p></li>
+  <li class="clause" sid="c4"><p><b>Notice.</b> The Tenant must give the Landlord at least one month's written notice to end the tenancy.</p></li>
+  <li class="clause" sid="c5"><p><b>Access.</b> The Landlord must give the Tenant at least 24 hours' notice before visiting, except in an emergency.</p></li>
+  <li class="clause" sid="c6"><p><b>Access.</b> The Tenant must let the Landlord in for a gas safety check once a year.</p></li>
+</ol>
+
+=== base: holiday-cottages-partial-duplicate
+context: Two holiday cottage cards that share facts, where one edit duplicates a card and only half updates the copy.
+tags: duplicates, partial-duplicate, repeated-siblings, compact
+
+--- before
+<div class="listings"><article class="listing" sid="curlew"><img class="listing__img" src="/img/curlew.jpg" alt="Curlew Cottage"><div class="listing__body"><h3 class="listing__name">Curlew Cottage</h3><ul class="listing__facts"><li sid="curlew-f0">Sleeps 4</li><li sid="curlew-f1">2 bedrooms</li><li sid="curlew-f2">Dogs welcome</li></ul><p class="listing__price">From <b>£640</b> a week</p></div></article><article class="listing" sid="lapwing"><img class="listing__img" src="/img/lapwing.jpg" alt="Lapwing Barn"><div class="listing__body"><h3 class="listing__name">Lapwing Barn</h3><ul class="listing__facts"><li sid="lapwing-f0">Sleeps 6</li><li sid="lapwing-f1">3 bedrooms</li><li sid="lapwing-f2">Dogs welcome</li></ul><p class="listing__price">From <b>£890</b> a week</p></div></article></div>
+
+--- edit: user-duplicates-curlew-as-plover
+kind: duplicate, text-edit
+actor: user
+note: The owner duplicates the Curlew card, which lands under it, and changes only the name and price; the photo and alt text still say Curlew.
+---
+<div class="listings"><article class="listing" sid="curlew"><img class="listing__img" src="/img/curlew.jpg" alt="Curlew Cottage"><div class="listing__body"><h3 class="listing__name">Curlew Cottage</h3><ul class="listing__facts"><li sid="curlew-f0">Sleeps 4</li><li sid="curlew-f1">2 bedrooms</li><li sid="curlew-f2">Dogs welcome</li></ul><p class="listing__price">From <b>£640</b> a week</p></div></article><article class="listing" sid="plover"><img class="listing__img" src="/img/curlew.jpg" alt="Curlew Cottage"><div class="listing__body"><h3 class="listing__name">Plover Cottage</h3><ul class="listing__facts"><li sid="plover-f0">Sleeps 4</li><li sid="plover-f1">2 bedrooms</li><li sid="plover-f2">Dogs welcome</li></ul><p class="listing__price">From <b>£610</b> a week</p></div></article><article class="listing" sid="lapwing"><img class="listing__img" src="/img/lapwing.jpg" alt="Lapwing Barn"><div class="listing__body"><h3 class="listing__name">Lapwing Barn</h3><ul class="listing__facts"><li sid="lapwing-f0">Sleeps 6</li><li sid="lapwing-f1">3 bedrooms</li><li sid="lapwing-f2">Dogs welcome</li></ul><p class="listing__price">From <b>£890</b> a week</p></div></article></div>
+
+--- edit: editor-writes-plover-card
+kind: insert-element
+actor: editor
+note: Someone else writes a complete Plover Cottage card by hand and adds it at the end.
+---
+<div class="listings"><article class="listing" sid="curlew"><img class="listing__img" src="/img/curlew.jpg" alt="Curlew Cottage"><div class="listing__body"><h3 class="listing__name">Curlew Cottage</h3><ul class="listing__facts"><li sid="curlew-f0">Sleeps 4</li><li sid="curlew-f1">2 bedrooms</li><li sid="curlew-f2">Dogs welcome</li></ul><p class="listing__price">From <b>£640</b> a week</p></div></article><article class="listing" sid="lapwing"><img class="listing__img" src="/img/lapwing.jpg" alt="Lapwing Barn"><div class="listing__body"><h3 class="listing__name">Lapwing Barn</h3><ul class="listing__facts"><li sid="lapwing-f0">Sleeps 6</li><li sid="lapwing-f1">3 bedrooms</li><li sid="lapwing-f2">Dogs welcome</li></ul><p class="listing__price">From <b>£890</b> a week</p></div></article><article class="listing" sid="plover2"><img class="listing__img" src="/img/plover.jpg" alt="Plover Cottage"><div class="listing__body"><h3 class="listing__name">Plover Cottage</h3><ul class="listing__facts"><li sid="plover2-f0">Sleeps 2</li><li sid="plover2-f1">1 bedroom</li><li sid="plover2-f2">No dogs</li></ul><p class="listing__price">From <b>£520</b> a week</p></div></article></div>
+
+--- edit: app-adds-easter-badge
+kind: insert-element
+actor: app
+note: The booking system adds an availability badge to Lapwing Barn.
+---
+<div class="listings"><article class="listing" sid="curlew"><img class="listing__img" src="/img/curlew.jpg" alt="Curlew Cottage"><div class="listing__body"><h3 class="listing__name">Curlew Cottage</h3><ul class="listing__facts"><li sid="curlew-f0">Sleeps 4</li><li sid="curlew-f1">2 bedrooms</li><li sid="curlew-f2">Dogs welcome</li></ul><p class="listing__price">From <b>£640</b> a week</p></div></article><article class="listing" sid="lapwing"><img class="listing__img" src="/img/lapwing.jpg" alt="Lapwing Barn"><div class="listing__body"><h3 class="listing__name">Lapwing Barn</h3><ul class="listing__facts"><li sid="lapwing-f0">Sleeps 6</li><li sid="lapwing-f1">3 bedrooms</li><li sid="lapwing-f2">Dogs welcome</li></ul><p class="listing__price">From <b>£890</b> a week</p><span class="badge">Free over Easter</span></div></article></div>
+
+--- edit: user-raises-lapwing-price
+kind: text-edit
+actor: user
+note: The owner changes the Lapwing price from £890 to £920.
+---
+<div class="listings"><article class="listing" sid="curlew"><img class="listing__img" src="/img/curlew.jpg" alt="Curlew Cottage"><div class="listing__body"><h3 class="listing__name">Curlew Cottage</h3><ul class="listing__facts"><li sid="curlew-f0">Sleeps 4</li><li sid="curlew-f1">2 bedrooms</li><li sid="curlew-f2">Dogs welcome</li></ul><p class="listing__price">From <b>£640</b> a week</p></div></article><article class="listing" sid="lapwing"><img class="listing__img" src="/img/lapwing.jpg" alt="Lapwing Barn"><div class="listing__body"><h3 class="listing__name">Lapwing Barn</h3><ul class="listing__facts"><li sid="lapwing-f0">Sleeps 6</li><li sid="lapwing-f1">3 bedrooms</li><li sid="lapwing-f2">Dogs welcome</li></ul><p class="listing__price">From <b>£920</b> a week</p></div></article></div>
+
+--- edit: agent-pretty-prints-adds-schema
+kind: reformat, attr-change
+actor: agent
+note: An agent pretty-prints the cards and adds schema.org microdata attributes.
+---
+<div class="listings">
+  <article class="listing" sid="curlew" itemscope itemtype="https://schema.org/LodgingBusiness">
+    <img class="listing__img" src="/img/curlew.jpg" alt="Curlew Cottage" itemprop="image">
+    <div class="listing__body">
+      <h3 class="listing__name" itemprop="name">Curlew Cottage</h3>
+      <ul class="listing__facts">
+        <li sid="curlew-f0">Sleeps 4</li>
+        <li sid="curlew-f1">2 bedrooms</li>
+        <li sid="curlew-f2">Dogs welcome</li>
+      </ul>
+      <p class="listing__price">From <b itemprop="priceRange">£640</b> a week</p>
+    </div>
+  </article>
+  <article class="listing" sid="lapwing" itemscope itemtype="https://schema.org/LodgingBusiness">
+    <img class="listing__img" src="/img/lapwing.jpg" alt="Lapwing Barn" itemprop="image">
+    <div class="listing__body">
+      <h3 class="listing__name" itemprop="name">Lapwing Barn</h3>
+      <ul class="listing__facts">
+        <li sid="lapwing-f0">Sleeps 6</li>
+        <li sid="lapwing-f1">3 bedrooms</li>
+        <li sid="lapwing-f2">Dogs welcome</li>
+      </ul>
+      <p class="listing__price">From <b itemprop="priceRange">£890</b> a week</p>
+    </div>
+  </article>
+</div>
+
+--- edit: user-removes-dogs-from-curlew
+kind: delete-element
+actor: user
+note: The owner removes Dogs welcome from Curlew; Lapwing has the same line and keeps it.
+---
+<div class="listings"><article class="listing" sid="curlew"><img class="listing__img" src="/img/curlew.jpg" alt="Curlew Cottage"><div class="listing__body"><h3 class="listing__name">Curlew Cottage</h3><ul class="listing__facts"><li sid="curlew-f0">Sleeps 4</li><li sid="curlew-f1">2 bedrooms</li></ul><p class="listing__price">From <b>£640</b> a week</p></div></article><article class="listing" sid="lapwing"><img class="listing__img" src="/img/lapwing.jpg" alt="Lapwing Barn"><div class="listing__body"><h3 class="listing__name">Lapwing Barn</h3><ul class="listing__facts"><li sid="lapwing-f0">Sleeps 6</li><li sid="lapwing-f1">3 bedrooms</li><li sid="lapwing-f2">Dogs welcome</li></ul><p class="listing__price">From <b>£890</b> a week</p></div></article></div>
+
+--- both: app-adds-easter-badge + user-removes-dogs-from-curlew
+<div class="listings"><article class="listing" sid="curlew"><img class="listing__img" src="/img/curlew.jpg" alt="Curlew Cottage"><div class="listing__body"><h3 class="listing__name">Curlew Cottage</h3><ul class="listing__facts"><li sid="curlew-f0">Sleeps 4</li><li sid="curlew-f1">2 bedrooms</li></ul><p class="listing__price">From <b>£640</b> a week</p></div></article><article class="listing" sid="lapwing"><img class="listing__img" src="/img/lapwing.jpg" alt="Lapwing Barn"><div class="listing__body"><h3 class="listing__name">Lapwing Barn</h3><ul class="listing__facts"><li sid="lapwing-f0">Sleeps 6</li><li sid="lapwing-f1">3 bedrooms</li><li sid="lapwing-f2">Dogs welcome</li></ul><p class="listing__price">From <b>£890</b> a week</p><span class="badge">Free over Easter</span></div></article></div>
+
+=== base: yoga-timetable-repeated-days
+context: A yoga studio timetable where the Monday and Friday blocks are identical apart from the day name.
+tags: boilerplate, identical-siblings, pretty-printed
+
+--- before
+<div class="timetable">
+  <div class="day" sid="mon">
+    <h4>Monday</h4>
+    <div class="slot" sid="mon-am"><span class="time">07:00</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+    <div class="slot" sid="mon-pm"><span class="time">18:30</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+  </div>
+  <div class="day" sid="wed">
+    <h4>Wednesday</h4>
+    <div class="slot" sid="wed-am"><span class="time">07:00</span> <span class="class">Slow flow</span> <span class="teacher">with Sanjay</span></div>
+    <div class="slot" sid="wed-pm"><span class="time">18:30</span> <span class="class">Slow flow</span> <span class="teacher">with Sanjay</span></div>
+  </div>
+  <div class="day" sid="fri">
+    <h4>Friday</h4>
+    <div class="slot" sid="fri-am"><span class="time">07:00</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+    <div class="slot" sid="fri-pm"><span class="time">18:30</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+  </div>
+</div>
+
+--- edit: editor-copies-monday-as-saturday
+kind: duplicate, text-edit
+actor: editor
+note: Someone copies the Monday block, pastes it at the end, renames it Saturday and moves the morning class to 09:00.
+---
+<div class="timetable">
+  <div class="day" sid="mon">
+    <h4>Monday</h4>
+    <div class="slot" sid="mon-am"><span class="time">07:00</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+    <div class="slot" sid="mon-pm"><span class="time">18:30</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+  </div>
+  <div class="day" sid="wed">
+    <h4>Wednesday</h4>
+    <div class="slot" sid="wed-am"><span class="time">07:00</span> <span class="class">Slow flow</span> <span class="teacher">with Sanjay</span></div>
+    <div class="slot" sid="wed-pm"><span class="time">18:30</span> <span class="class">Slow flow</span> <span class="teacher">with Sanjay</span></div>
+  </div>
+  <div class="day" sid="fri">
+    <h4>Friday</h4>
+    <div class="slot" sid="fri-am"><span class="time">07:00</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+    <div class="slot" sid="fri-pm"><span class="time">18:30</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+  </div>
+  <div class="day" sid="sat">
+    <h4>Saturday</h4>
+    <div class="slot" sid="sat-am"><span class="time">09:00</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+    <div class="slot" sid="sat-pm"><span class="time">18:30</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+  </div>
+</div>
+
+--- edit: user-cancels-friday-evening
+kind: class-toggle, text-edit
+actor: user
+note: The studio manager cancels the Friday evening class, which is identical to the Monday one.
+---
+<div class="timetable">
+  <div class="day" sid="mon">
+    <h4>Monday</h4>
+    <div class="slot" sid="mon-am"><span class="time">07:00</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+    <div class="slot" sid="mon-pm"><span class="time">18:30</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+  </div>
+  <div class="day" sid="wed">
+    <h4>Wednesday</h4>
+    <div class="slot" sid="wed-am"><span class="time">07:00</span> <span class="class">Slow flow</span> <span class="teacher">with Sanjay</span></div>
+    <div class="slot" sid="wed-pm"><span class="time">18:30</span> <span class="class">Slow flow</span> <span class="teacher">with Sanjay</span></div>
+  </div>
+  <div class="day" sid="fri">
+    <h4>Friday</h4>
+    <div class="slot" sid="fri-am"><span class="time">07:00</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+    <div class="slot slot--cancelled" sid="fri-pm"><span class="time">18:30</span> <span class="class">Cancelled</span> <span class="teacher">with Ruth</span></div>
+  </div>
+</div>
+
+--- edit: agent-rebuilds-as-table
+kind: replace-subtree, retag
+actor: agent
+note: An agent rebuilds the timetable as a table with one row per day and one cell per class.
+---
+<table class="timetable">
+  <thead><tr><th>Day</th><th>Morning</th><th>Evening</th></tr></thead>
+  <tbody>
+    <tr sid="mon"><th>Monday</th><td sid="mon-am">07:00 Slow flow, Ruth</td><td sid="mon-pm">18:30 Slow flow, Ruth</td></tr>
+    <tr sid="wed"><th>Wednesday</th><td sid="wed-am">07:00 Slow flow, Sanjay</td><td sid="wed-pm">18:30 Slow flow, Sanjay</td></tr>
+    <tr sid="fri"><th>Friday</th><td sid="fri-am">07:00 Slow flow, Ruth</td><td sid="fri-pm">18:30 Slow flow, Ruth</td></tr>
+  </tbody>
+</table>
+
+--- edit: user-swaps-wednesday-teacher
+kind: text-edit
+actor: user
+note: Ruth covers Wednesday, which makes the Wednesday block identical to Monday and Friday apart from its heading.
+---
+<div class="timetable">
+  <div class="day" sid="mon">
+    <h4>Monday</h4>
+    <div class="slot" sid="mon-am"><span class="time">07:00</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+    <div class="slot" sid="mon-pm"><span class="time">18:30</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+  </div>
+  <div class="day" sid="wed">
+    <h4>Wednesday</h4>
+    <div class="slot" sid="wed-am"><span class="time">07:00</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+    <div class="slot" sid="wed-pm"><span class="time">18:30</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+  </div>
+  <div class="day" sid="fri">
+    <h4>Friday</h4>
+    <div class="slot" sid="fri-am"><span class="time">07:00</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+    <div class="slot" sid="fri-pm"><span class="time">18:30</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+  </div>
+</div>
+
+--- edit: app-highlights-today
+kind: class-toggle
+actor: app
+note: The site script marks Wednesday as today.
+---
+<div class="timetable">
+  <div class="day" sid="mon">
+    <h4>Monday</h4>
+    <div class="slot" sid="mon-am"><span class="time">07:00</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+    <div class="slot" sid="mon-pm"><span class="time">18:30</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+  </div>
+  <div class="day day--today" sid="wed">
+    <h4>Wednesday</h4>
+    <div class="slot" sid="wed-am"><span class="time">07:00</span> <span class="class">Slow flow</span> <span class="teacher">with Sanjay</span></div>
+    <div class="slot" sid="wed-pm"><span class="time">18:30</span> <span class="class">Slow flow</span> <span class="teacher">with Sanjay</span></div>
+  </div>
+  <div class="day" sid="fri">
+    <h4>Friday</h4>
+    <div class="slot" sid="fri-am"><span class="time">07:00</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+    <div class="slot" sid="fri-pm"><span class="time">18:30</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+  </div>
+</div>
+
+--- edit: user-drags-friday-evening-to-wednesday
+kind: move-cross-parent
+actor: user
+note: The manager drags the Friday evening slot to the end of Wednesday.
+---
+<div class="timetable">
+  <div class="day" sid="mon">
+    <h4>Monday</h4>
+    <div class="slot" sid="mon-am"><span class="time">07:00</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+    <div class="slot" sid="mon-pm"><span class="time">18:30</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+  </div>
+  <div class="day" sid="wed">
+    <h4>Wednesday</h4>
+    <div class="slot" sid="wed-am"><span class="time">07:00</span> <span class="class">Slow flow</span> <span class="teacher">with Sanjay</span></div>
+    <div class="slot" sid="wed-pm"><span class="time">18:30</span> <span class="class">Slow flow</span> <span class="teacher">with Sanjay</span></div>
+    <div class="slot" sid="fri-pm"><span class="time">18:30</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+  </div>
+  <div class="day" sid="fri">
+    <h4>Friday</h4>
+    <div class="slot" sid="fri-am"><span class="time">07:00</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+  </div>
+</div>
+
+--- both: user-cancels-friday-evening + app-highlights-today
+<div class="timetable">
+  <div class="day" sid="mon">
+    <h4>Monday</h4>
+    <div class="slot" sid="mon-am"><span class="time">07:00</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+    <div class="slot" sid="mon-pm"><span class="time">18:30</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+  </div>
+  <div class="day day--today" sid="wed">
+    <h4>Wednesday</h4>
+    <div class="slot" sid="wed-am"><span class="time">07:00</span> <span class="class">Slow flow</span> <span class="teacher">with Sanjay</span></div>
+    <div class="slot" sid="wed-pm"><span class="time">18:30</span> <span class="class">Slow flow</span> <span class="teacher">with Sanjay</span></div>
+  </div>
+  <div class="day" sid="fri">
+    <h4>Friday</h4>
+    <div class="slot" sid="fri-am"><span class="time">07:00</span> <span class="class">Slow flow</span> <span class="teacher">with Ruth</span></div>
+    <div class="slot slot--cancelled" sid="fri-pm"><span class="time">18:30</span> <span class="class">Cancelled</span> <span class="teacher">with Ruth</span></div>
+  </div>
+</div>

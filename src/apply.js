@@ -9,6 +9,7 @@
  */
 
 import { makeInertScript, isHtmlScript } from "./scripts.js";
+import { setAttr } from "./set-attr.js";
 import { merge3Text, diff } from "./text-merge.js";
 import { MARK_TAGS } from "./inline-merge.js";
 
@@ -89,7 +90,14 @@ export function apply(liveRoot, mergedRoot, result, o) {
     if (p) {
       if (m.nodeType === 1) {
         const lv = p.local ? o.toLive(p.local) : null;
-        if (lv && inRoot(lv) && lv.nodeType === 1) {
+        // A retagged element is a new node that takes the live children;
+        // the root keeps its live twin whatever wrapper the merge used.
+        if (
+          lv &&
+          inRoot(lv) &&
+          lv.nodeType === 1 &&
+          (lv === liveRoot || lv.tagName === m.tagName)
+        ) {
           liveOf.set(m, lv);
           mergedOf.set(lv, m);
         }
@@ -838,9 +846,7 @@ export function apply(liveRoot, mergedRoot, result, o) {
         if (track) attrVeto(mergedEl, attr.name);
         continue;
       }
-      if (attr.namespaceURI)
-        liveEl.setAttributeNS(attr.namespaceURI, attr.name, value);
-      else liveEl.setAttribute(attr.name, value);
+      setAttr(liveEl, attr, value);
       applied.push({
         kind: "attr",
         el: liveEl,

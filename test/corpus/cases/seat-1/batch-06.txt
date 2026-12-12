@@ -1,0 +1,817 @@
+=== base: lemon-tart-recipe
+context: A recipe page with a servings figure, an ingredient list with separate quantity and unit spans, nested numbered steps, a tip and a warning. BEM class names, no ids.
+tags: recipe, derived-values, nested-lists, repeated-siblings, pretty-printed, bem
+
+--- before
+<article class="recipe" sid="recipe">
+  <header class="recipe__head" sid="head">
+    <h1 class="recipe__title">Lemon tart with a salted crust</h1>
+    <p class="recipe__meta" sid="meta">Serves <span class="servings">6</span> · Prep 40 min · Bake 35 min</p>
+  </header>
+  <section class="recipe__ingredients" sid="ingredients">
+    <h2>Ingredients</h2>
+    <ul class="ingredient-list">
+      <li class="ingredient" sid="i-flour"><span class="qty">200</span> <span class="unit">g</span> plain flour</li>
+      <li class="ingredient" sid="i-butter"><span class="qty">100</span> <span class="unit">g</span> cold butter, cubed</li>
+      <li class="ingredient" sid="i-icing"><span class="qty">50</span> <span class="unit">g</span> icing sugar</li>
+      <li class="ingredient" sid="i-eggs"><span class="qty">4</span> <span class="unit"></span> eggs</li>
+      <li class="ingredient" sid="i-lemons"><span class="qty">3</span> <span class="unit"></span> lemons, zest and juice</li>
+      <li class="ingredient" sid="i-caster"><span class="qty">150</span> <span class="unit">g</span> caster sugar</li>
+      <li class="ingredient" sid="i-cream"><span class="qty">150</span> <span class="unit">ml</span> double cream</li>
+    </ul>
+  </section>
+  <section class="recipe__method" sid="method">
+    <h2>Method</h2>
+    <ol class="steps">
+      <li class="step" sid="s-crust">Rub the butter into the flour and icing sugar until it looks like crumbs, then bind with a little cold water.
+        <ol class="substeps"><li sid="s-crust-a">Chill the dough for 30 minutes.</li><li sid="s-crust-b">Roll it out and line a 23 cm tin.</li></ol>
+      </li>
+      <li class="step" sid="s-blind">Blind bake at 180°C for 15 minutes, then remove the paper and bake for 5 more.</li>
+      <li class="step" sid="s-filling">Whisk the eggs, both sugars, zest, juice and cream. Pour into the warm case.</li>
+      <li class="step" sid="s-bake">Bake for 20 minutes until the filling just wobbles in the centre.</li>
+    </ol>
+    <aside class="tip" sid="tip"><strong>Tip:</strong> Strain the filling through a sieve for a glassy finish.</aside>
+    <aside class="warning" sid="warn"><strong>Warning:</strong> The tin is hot. Rest the tart on a rack before slicing.</aside>
+  </section>
+</article>
+
+--- edit: double-the-batch
+kind: text-edit
+actor: user
+note: Clicks "double". The app changes servings from 6 to 12 and doubles every quantity in the ingredient list.
+---
+<article class="recipe" sid="recipe">
+  <header class="recipe__head" sid="head">
+    <h1 class="recipe__title">Lemon tart with a salted crust</h1>
+    <p class="recipe__meta" sid="meta">Serves <span class="servings">12</span> · Prep 40 min · Bake 35 min</p>
+  </header>
+  <section class="recipe__ingredients" sid="ingredients">
+    <h2>Ingredients</h2>
+    <ul class="ingredient-list">
+      <li class="ingredient" sid="i-flour"><span class="qty">400</span> <span class="unit">g</span> plain flour</li>
+      <li class="ingredient" sid="i-butter"><span class="qty">200</span> <span class="unit">g</span> cold butter, cubed</li>
+      <li class="ingredient" sid="i-icing"><span class="qty">100</span> <span class="unit">g</span> icing sugar</li>
+      <li class="ingredient" sid="i-eggs"><span class="qty">8</span> <span class="unit"></span> eggs</li>
+      <li class="ingredient" sid="i-lemons"><span class="qty">6</span> <span class="unit"></span> lemons, zest and juice</li>
+      <li class="ingredient" sid="i-caster"><span class="qty">300</span> <span class="unit">g</span> caster sugar</li>
+      <li class="ingredient" sid="i-cream"><span class="qty">300</span> <span class="unit">ml</span> double cream</li>
+    </ul>
+  </section>
+  <section class="recipe__method" sid="method">
+    <h2>Method</h2>
+    <ol class="steps">
+      <li class="step" sid="s-crust">Rub the butter into the flour and icing sugar until it looks like crumbs, then bind with a little cold water.
+        <ol class="substeps"><li sid="s-crust-a">Chill the dough for 30 minutes.</li><li sid="s-crust-b">Roll it out and line a 23 cm tin.</li></ol>
+      </li>
+      <li class="step" sid="s-blind">Blind bake at 180°C for 15 minutes, then remove the paper and bake for 5 more.</li>
+      <li class="step" sid="s-filling">Whisk the eggs, both sugars, zest, juice and cream. Pour into the warm case.</li>
+      <li class="step" sid="s-bake">Bake for 20 minutes until the filling just wobbles in the centre.</li>
+    </ol>
+    <aside class="tip" sid="tip"><strong>Tip:</strong> Strain the filling through a sieve for a glassy finish.</aside>
+    <aside class="warning" sid="warn"><strong>Warning:</strong> The tin is hot. Rest the tart on a rack before slicing.</aside>
+  </section>
+</article>
+
+--- edit: add-prick-substep
+kind: insert-element
+actor: user
+note: Adds a third sub-step "Prick the base with a fork." after the tin sub-step.
+---
+<article class="recipe" sid="recipe">
+  <header class="recipe__head" sid="head">
+    <h1 class="recipe__title">Lemon tart with a salted crust</h1>
+    <p class="recipe__meta" sid="meta">Serves <span class="servings">6</span> · Prep 40 min · Bake 35 min</p>
+  </header>
+  <section class="recipe__ingredients" sid="ingredients">
+    <h2>Ingredients</h2>
+    <ul class="ingredient-list">
+      <li class="ingredient" sid="i-flour"><span class="qty">200</span> <span class="unit">g</span> plain flour</li>
+      <li class="ingredient" sid="i-butter"><span class="qty">100</span> <span class="unit">g</span> cold butter, cubed</li>
+      <li class="ingredient" sid="i-icing"><span class="qty">50</span> <span class="unit">g</span> icing sugar</li>
+      <li class="ingredient" sid="i-eggs"><span class="qty">4</span> <span class="unit"></span> eggs</li>
+      <li class="ingredient" sid="i-lemons"><span class="qty">3</span> <span class="unit"></span> lemons, zest and juice</li>
+      <li class="ingredient" sid="i-caster"><span class="qty">150</span> <span class="unit">g</span> caster sugar</li>
+      <li class="ingredient" sid="i-cream"><span class="qty">150</span> <span class="unit">ml</span> double cream</li>
+    </ul>
+  </section>
+  <section class="recipe__method" sid="method">
+    <h2>Method</h2>
+    <ol class="steps">
+      <li class="step" sid="s-crust">Rub the butter into the flour and icing sugar until it looks like crumbs, then bind with a little cold water.
+        <ol class="substeps"><li sid="s-crust-a">Chill the dough for 30 minutes.</li><li sid="s-crust-b">Roll it out and line a 23 cm tin.</li><li sid="s-crust-c">Prick the base with a fork.</li></ol>
+      </li>
+      <li class="step" sid="s-blind">Blind bake at 180°C for 15 minutes, then remove the paper and bake for 5 more.</li>
+      <li class="step" sid="s-filling">Whisk the eggs, both sugars, zest, juice and cream. Pour into the warm case.</li>
+      <li class="step" sid="s-bake">Bake for 20 minutes until the filling just wobbles in the centre.</li>
+    </ol>
+    <aside class="tip" sid="tip"><strong>Tip:</strong> Strain the filling through a sieve for a glassy finish.</aside>
+    <aside class="warning" sid="warn"><strong>Warning:</strong> The tin is hot. Rest the tart on a rack before slicing.</aside>
+  </section>
+</article>
+
+--- edit: agent-clarify-method
+kind: multi, retag, attr-change, text-edit
+actor: agent
+note: An AI agent rewrites the blind-bake step with more detail, adds ARIA roles to the tip and warning, and wraps each quantity number in a data element.
+---
+<article class="recipe" sid="recipe">
+  <header class="recipe__head" sid="head">
+    <h1 class="recipe__title">Lemon tart with a salted crust</h1>
+    <p class="recipe__meta" sid="meta">Serves <span class="servings">6</span> · Prep 40 min · Bake 35 min</p>
+  </header>
+  <section class="recipe__ingredients" sid="ingredients">
+    <h2>Ingredients</h2>
+    <ul class="ingredient-list">
+      <li class="ingredient" sid="i-flour"><data class="qty" value="200">200</data> <span class="unit">g</span> plain flour</li>
+      <li class="ingredient" sid="i-butter"><data class="qty" value="100">100</data> <span class="unit">g</span> cold butter, cubed</li>
+      <li class="ingredient" sid="i-icing"><data class="qty" value="50">50</data> <span class="unit">g</span> icing sugar</li>
+      <li class="ingredient" sid="i-eggs"><data class="qty" value="4">4</data> <span class="unit"></span> eggs</li>
+      <li class="ingredient" sid="i-lemons"><data class="qty" value="3">3</data> <span class="unit"></span> lemons, zest and juice</li>
+      <li class="ingredient" sid="i-caster"><data class="qty" value="150">150</data> <span class="unit">g</span> caster sugar</li>
+      <li class="ingredient" sid="i-cream"><data class="qty" value="150">150</data> <span class="unit">ml</span> double cream</li>
+    </ul>
+  </section>
+  <section class="recipe__method" sid="method">
+    <h2>Method</h2>
+    <ol class="steps">
+      <li class="step" sid="s-crust">Rub the butter into the flour and icing sugar until it looks like crumbs, then bind with a little cold water.
+        <ol class="substeps"><li sid="s-crust-a">Chill the dough for 30 minutes.</li><li sid="s-crust-b">Roll it out and line a 23 cm tin.</li></ol>
+      </li>
+      <li class="step" sid="s-blind">Line the case with baking paper and beans, then blind bake at 180°C (160°C fan) for 15 minutes. Remove the paper and beans and bake for 5 more minutes until pale gold.</li>
+      <li class="step" sid="s-filling">Whisk the eggs, both sugars, zest, juice and cream. Pour into the warm case.</li>
+      <li class="step" sid="s-bake">Bake for 20 minutes until the filling just wobbles in the centre.</li>
+    </ol>
+    <aside class="tip" role="note" sid="tip"><strong>Tip:</strong> Strain the filling through a sieve for a glassy finish.</aside>
+    <aside class="warning" role="alert" sid="warn"><strong>Warning:</strong> The tin is hot. Rest the tart on a rack before slicing.</aside>
+  </section>
+</article>
+
+--- edit: enter-after-cream
+kind: split-block
+actor: user
+note: Presses Enter after "cream." so the sentence about pouring becomes its own step.
+---
+<article class="recipe" sid="recipe">
+  <header class="recipe__head" sid="head">
+    <h1 class="recipe__title">Lemon tart with a salted crust</h1>
+    <p class="recipe__meta" sid="meta">Serves <span class="servings">6</span> · Prep 40 min · Bake 35 min</p>
+  </header>
+  <section class="recipe__ingredients" sid="ingredients">
+    <h2>Ingredients</h2>
+    <ul class="ingredient-list">
+      <li class="ingredient" sid="i-flour"><span class="qty">200</span> <span class="unit">g</span> plain flour</li>
+      <li class="ingredient" sid="i-butter"><span class="qty">100</span> <span class="unit">g</span> cold butter, cubed</li>
+      <li class="ingredient" sid="i-icing"><span class="qty">50</span> <span class="unit">g</span> icing sugar</li>
+      <li class="ingredient" sid="i-eggs"><span class="qty">4</span> <span class="unit"></span> eggs</li>
+      <li class="ingredient" sid="i-lemons"><span class="qty">3</span> <span class="unit"></span> lemons, zest and juice</li>
+      <li class="ingredient" sid="i-caster"><span class="qty">150</span> <span class="unit">g</span> caster sugar</li>
+      <li class="ingredient" sid="i-cream"><span class="qty">150</span> <span class="unit">ml</span> double cream</li>
+    </ul>
+  </section>
+  <section class="recipe__method" sid="method">
+    <h2>Method</h2>
+    <ol class="steps">
+      <li class="step" sid="s-crust">Rub the butter into the flour and icing sugar until it looks like crumbs, then bind with a little cold water.
+        <ol class="substeps"><li sid="s-crust-a">Chill the dough for 30 minutes.</li><li sid="s-crust-b">Roll it out and line a 23 cm tin.</li></ol>
+      </li>
+      <li class="step" sid="s-blind">Blind bake at 180°C for 15 minutes, then remove the paper and bake for 5 more.</li>
+      <li class="step" sid="s-filling">Whisk the eggs, both sugars, zest, juice and cream.</li>
+      <li class="step" sid="s-pour">Pour into the warm case.</li>
+      <li class="step" sid="s-bake">Bake for 20 minutes until the filling just wobbles in the centre.</li>
+    </ol>
+    <aside class="tip" sid="tip"><strong>Tip:</strong> Strain the filling through a sieve for a glassy finish.</aside>
+    <aside class="warning" sid="warn"><strong>Warning:</strong> The tin is hot. Rest the tart on a rack before slicing.</aside>
+  </section>
+</article>
+
+--- edit: backspace-bake-into-filling
+kind: join-block
+actor: user
+note: Presses Backspace at the start of the last step, which joins the bake step onto the filling step.
+---
+<article class="recipe" sid="recipe">
+  <header class="recipe__head" sid="head">
+    <h1 class="recipe__title">Lemon tart with a salted crust</h1>
+    <p class="recipe__meta" sid="meta">Serves <span class="servings">6</span> · Prep 40 min · Bake 35 min</p>
+  </header>
+  <section class="recipe__ingredients" sid="ingredients">
+    <h2>Ingredients</h2>
+    <ul class="ingredient-list">
+      <li class="ingredient" sid="i-flour"><span class="qty">200</span> <span class="unit">g</span> plain flour</li>
+      <li class="ingredient" sid="i-butter"><span class="qty">100</span> <span class="unit">g</span> cold butter, cubed</li>
+      <li class="ingredient" sid="i-icing"><span class="qty">50</span> <span class="unit">g</span> icing sugar</li>
+      <li class="ingredient" sid="i-eggs"><span class="qty">4</span> <span class="unit"></span> eggs</li>
+      <li class="ingredient" sid="i-lemons"><span class="qty">3</span> <span class="unit"></span> lemons, zest and juice</li>
+      <li class="ingredient" sid="i-caster"><span class="qty">150</span> <span class="unit">g</span> caster sugar</li>
+      <li class="ingredient" sid="i-cream"><span class="qty">150</span> <span class="unit">ml</span> double cream</li>
+    </ul>
+  </section>
+  <section class="recipe__method" sid="method">
+    <h2>Method</h2>
+    <ol class="steps">
+      <li class="step" sid="s-crust">Rub the butter into the flour and icing sugar until it looks like crumbs, then bind with a little cold water.
+        <ol class="substeps"><li sid="s-crust-a">Chill the dough for 30 minutes.</li><li sid="s-crust-b">Roll it out and line a 23 cm tin.</li></ol>
+      </li>
+      <li class="step" sid="s-blind">Blind bake at 180°C for 15 minutes, then remove the paper and bake for 5 more.</li>
+      <li class="step" sid="s-filling">Whisk the eggs, both sugars, zest, juice and cream. Pour into the warm case.Bake for 20 minutes until the filling just wobbles in the centre.</li>
+    </ol>
+    <aside class="tip" sid="tip"><strong>Tip:</strong> Strain the filling through a sieve for a glassy finish.</aside>
+    <aside class="warning" sid="warn"><strong>Warning:</strong> The tin is hot. Rest the tart on a rack before slicing.</aside>
+  </section>
+</article>
+
+--- edit: editor-tin-to-pan
+kind: text-edit
+actor: editor
+note: Find and replace turns the whole word "tin" into "pan", in the crust sub-step and in the warning.
+---
+<article class="recipe" sid="recipe">
+  <header class="recipe__head" sid="head">
+    <h1 class="recipe__title">Lemon tart with a salted crust</h1>
+    <p class="recipe__meta" sid="meta">Serves <span class="servings">6</span> · Prep 40 min · Bake 35 min</p>
+  </header>
+  <section class="recipe__ingredients" sid="ingredients">
+    <h2>Ingredients</h2>
+    <ul class="ingredient-list">
+      <li class="ingredient" sid="i-flour"><span class="qty">200</span> <span class="unit">g</span> plain flour</li>
+      <li class="ingredient" sid="i-butter"><span class="qty">100</span> <span class="unit">g</span> cold butter, cubed</li>
+      <li class="ingredient" sid="i-icing"><span class="qty">50</span> <span class="unit">g</span> icing sugar</li>
+      <li class="ingredient" sid="i-eggs"><span class="qty">4</span> <span class="unit"></span> eggs</li>
+      <li class="ingredient" sid="i-lemons"><span class="qty">3</span> <span class="unit"></span> lemons, zest and juice</li>
+      <li class="ingredient" sid="i-caster"><span class="qty">150</span> <span class="unit">g</span> caster sugar</li>
+      <li class="ingredient" sid="i-cream"><span class="qty">150</span> <span class="unit">ml</span> double cream</li>
+    </ul>
+  </section>
+  <section class="recipe__method" sid="method">
+    <h2>Method</h2>
+    <ol class="steps">
+      <li class="step" sid="s-crust">Rub the butter into the flour and icing sugar until it looks like crumbs, then bind with a little cold water.
+        <ol class="substeps"><li sid="s-crust-a">Chill the dough for 30 minutes.</li><li sid="s-crust-b">Roll it out and line a 23 cm pan.</li></ol>
+      </li>
+      <li class="step" sid="s-blind">Blind bake at 180°C for 15 minutes, then remove the paper and bake for 5 more.</li>
+      <li class="step" sid="s-filling">Whisk the eggs, both sugars, zest, juice and cream. Pour into the warm case.</li>
+      <li class="step" sid="s-bake">Bake for 20 minutes until the filling just wobbles in the centre.</li>
+    </ol>
+    <aside class="tip" sid="tip"><strong>Tip:</strong> Strain the filling through a sieve for a glassy finish.</aside>
+    <aside class="warning" sid="warn"><strong>Warning:</strong> The pan is hot. Rest the tart on a rack before slicing.</aside>
+  </section>
+</article>
+
+--- both: double-the-batch + add-prick-substep
+<article class="recipe" sid="recipe">
+  <header class="recipe__head" sid="head">
+    <h1 class="recipe__title">Lemon tart with a salted crust</h1>
+    <p class="recipe__meta" sid="meta">Serves <span class="servings">12</span> · Prep 40 min · Bake 35 min</p>
+  </header>
+  <section class="recipe__ingredients" sid="ingredients">
+    <h2>Ingredients</h2>
+    <ul class="ingredient-list">
+      <li class="ingredient" sid="i-flour"><span class="qty">400</span> <span class="unit">g</span> plain flour</li>
+      <li class="ingredient" sid="i-butter"><span class="qty">200</span> <span class="unit">g</span> cold butter, cubed</li>
+      <li class="ingredient" sid="i-icing"><span class="qty">100</span> <span class="unit">g</span> icing sugar</li>
+      <li class="ingredient" sid="i-eggs"><span class="qty">8</span> <span class="unit"></span> eggs</li>
+      <li class="ingredient" sid="i-lemons"><span class="qty">6</span> <span class="unit"></span> lemons, zest and juice</li>
+      <li class="ingredient" sid="i-caster"><span class="qty">300</span> <span class="unit">g</span> caster sugar</li>
+      <li class="ingredient" sid="i-cream"><span class="qty">300</span> <span class="unit">ml</span> double cream</li>
+    </ul>
+  </section>
+  <section class="recipe__method" sid="method">
+    <h2>Method</h2>
+    <ol class="steps">
+      <li class="step" sid="s-crust">Rub the butter into the flour and icing sugar until it looks like crumbs, then bind with a little cold water.
+        <ol class="substeps"><li sid="s-crust-a">Chill the dough for 30 minutes.</li><li sid="s-crust-b">Roll it out and line a 23 cm tin.</li><li sid="s-crust-c">Prick the base with a fork.</li></ol>
+      </li>
+      <li class="step" sid="s-blind">Blind bake at 180°C for 15 minutes, then remove the paper and bake for 5 more.</li>
+      <li class="step" sid="s-filling">Whisk the eggs, both sugars, zest, juice and cream. Pour into the warm case.</li>
+      <li class="step" sid="s-bake">Bake for 20 minutes until the filling just wobbles in the centre.</li>
+    </ol>
+    <aside class="tip" sid="tip"><strong>Tip:</strong> Strain the filling through a sieve for a glassy finish.</aside>
+    <aside class="warning" sid="warn"><strong>Warning:</strong> The tin is hot. Rest the tart on a rack before slicing.</aside>
+  </section>
+</article>
+
+=== base: flat-tyre-roadside-guide
+context: A roadside how-to for fixing a bike puncture, written with utility classes and saved compact: a warning box, numbered steps and a nested hint list. No ids.
+tags: how-to, compact, no-whitespace, nested-lists, utility-classes, inline-formatting
+
+--- before
+<div class="max-w-prose mx-auto p-4" sid="guide"><h1 class="text-2xl font-bold" sid="title">Fix a flat bike tyre on the road</h1><p class="text-sm text-gray-600" sid="intro">Takes about 15 minutes. You need a spare tube, two tyre levers and a pump.</p><div class="rounded border p-3 bg-yellow-50" sid="warn"><strong>Warning:</strong> Never stand in the cycle lane while you work.</div><ol class="list-decimal pl-6 space-y-2" sid="steps"><li sid="st1"><strong>Remove the wheel.</strong> Open the brake quick release and undo the axle lever.</li><li sid="st2"><strong>Take off the tyre.</strong> Hook one lever under the bead and pull it round the rim.<ul class="list-disc pl-5"><li sid="st2a">Keep the valve in its hole.</li><li sid="st2b">Use the second lever if the bead is tight.</li></ul></li><li sid="st3"><strong>Check the tyre.</strong> Run your fingers around the inside to find the thorn or glass.</li><li sid="st4"><strong>Fit the new tube.</strong> Add a little air so it holds its shape, then tuck it inside the tyre.</li><li sid="st5"><strong>Refit and pump.</strong> Push the bead back on by hand and pump to 70 psi.</li></ol><p class="text-xs" sid="foot">Last checked by the Ridgeway Cycle Club, March 2026.</p></div>
+
+--- edit: italicise-thorn
+kind: format-inline
+actor: user
+note: Selects "thorn or glass" in the third step and makes it italic.
+---
+<div class="max-w-prose mx-auto p-4" sid="guide"><h1 class="text-2xl font-bold" sid="title">Fix a flat bike tyre on the road</h1><p class="text-sm text-gray-600" sid="intro">Takes about 15 minutes. You need a spare tube, two tyre levers and a pump.</p><div class="rounded border p-3 bg-yellow-50" sid="warn"><strong>Warning:</strong> Never stand in the cycle lane while you work.</div><ol class="list-decimal pl-6 space-y-2" sid="steps"><li sid="st1"><strong>Remove the wheel.</strong> Open the brake quick release and undo the axle lever.</li><li sid="st2"><strong>Take off the tyre.</strong> Hook one lever under the bead and pull it round the rim.<ul class="list-disc pl-5"><li sid="st2a">Keep the valve in its hole.</li><li sid="st2b">Use the second lever if the bead is tight.</li></ul></li><li sid="st3"><strong>Check the tyre.</strong> Run your fingers around the inside to find the <em>thorn or glass</em>.</li><li sid="st4"><strong>Fit the new tube.</strong> Add a little air so it holds its shape, then tuck it inside the tyre.</li><li sid="st5"><strong>Refit and pump.</strong> Push the bead back on by hand and pump to 70 psi.</li></ol><p class="text-xs" sid="foot">Last checked by the Ridgeway Cycle Club, March 2026.</p></div>
+
+--- edit: enter-in-valve-hint
+kind: split-block
+actor: user
+note: Presses Enter after "Keep the valve", in the middle of the first hint.
+---
+<div class="max-w-prose mx-auto p-4" sid="guide"><h1 class="text-2xl font-bold" sid="title">Fix a flat bike tyre on the road</h1><p class="text-sm text-gray-600" sid="intro">Takes about 15 minutes. You need a spare tube, two tyre levers and a pump.</p><div class="rounded border p-3 bg-yellow-50" sid="warn"><strong>Warning:</strong> Never stand in the cycle lane while you work.</div><ol class="list-decimal pl-6 space-y-2" sid="steps"><li sid="st1"><strong>Remove the wheel.</strong> Open the brake quick release and undo the axle lever.</li><li sid="st2"><strong>Take off the tyre.</strong> Hook one lever under the bead and pull it round the rim.<ul class="list-disc pl-5"><li sid="st2a">Keep the valve</li><li sid="st2a2">in its hole.</li><li sid="st2b">Use the second lever if the bead is tight.</li></ul></li><li sid="st3"><strong>Check the tyre.</strong> Run your fingers around the inside to find the thorn or glass.</li><li sid="st4"><strong>Fit the new tube.</strong> Add a little air so it holds its shape, then tuck it inside the tyre.</li><li sid="st5"><strong>Refit and pump.</strong> Push the bead back on by hand and pump to 70 psi.</li></ol><p class="text-xs" sid="foot">Last checked by the Ridgeway Cycle Club, March 2026.</p></div>
+
+--- edit: outdent-tight-bead-hint
+kind: move-cross-parent
+actor: user
+note: Presses Shift+Tab on the second hint. It leaves the hint list and becomes a numbered step after step 2, which renumbers the steps below it.
+---
+<div class="max-w-prose mx-auto p-4" sid="guide"><h1 class="text-2xl font-bold" sid="title">Fix a flat bike tyre on the road</h1><p class="text-sm text-gray-600" sid="intro">Takes about 15 minutes. You need a spare tube, two tyre levers and a pump.</p><div class="rounded border p-3 bg-yellow-50" sid="warn"><strong>Warning:</strong> Never stand in the cycle lane while you work.</div><ol class="list-decimal pl-6 space-y-2" sid="steps"><li sid="st1"><strong>Remove the wheel.</strong> Open the brake quick release and undo the axle lever.</li><li sid="st2"><strong>Take off the tyre.</strong> Hook one lever under the bead and pull it round the rim.<ul class="list-disc pl-5"><li sid="st2a">Keep the valve in its hole.</li></ul></li><li sid="st2b">Use the second lever if the bead is tight.</li><li sid="st3"><strong>Check the tyre.</strong> Run your fingers around the inside to find the thorn or glass.</li><li sid="st4"><strong>Fit the new tube.</strong> Add a little air so it holds its shape, then tuck it inside the tyre.</li><li sid="st5"><strong>Refit and pump.</strong> Push the bead back on by hand and pump to 70 psi.</li></ol><p class="text-xs" sid="foot">Last checked by the Ridgeway Cycle Club, March 2026.</p></div>
+
+--- edit: agent-bem-classes
+kind: multi, retag, attr-change
+actor: agent
+note: An AI agent replaces the utility classes with BEM class names, and turns the warning div into an aside with the alert role.
+---
+<div class="howto" sid="guide"><h1 class="howto__title" sid="title">Fix a flat bike tyre on the road</h1><p class="howto__intro" sid="intro">Takes about 15 minutes. You need a spare tube, two tyre levers and a pump.</p><aside class="howto__warning" role="alert" sid="warn"><strong>Warning:</strong> Never stand in the cycle lane while you work.</aside><ol class="howto__steps" sid="steps"><li sid="st1"><strong>Remove the wheel.</strong> Open the brake quick release and undo the axle lever.</li><li sid="st2"><strong>Take off the tyre.</strong> Hook one lever under the bead and pull it round the rim.<ul class="howto__hints"><li sid="st2a">Keep the valve in its hole.</li><li sid="st2b">Use the second lever if the bead is tight.</li></ul></li><li sid="st3"><strong>Check the tyre.</strong> Run your fingers around the inside to find the thorn or glass.</li><li sid="st4"><strong>Fit the new tube.</strong> Add a little air so it holds its shape, then tuck it inside the tyre.</li><li sid="st5"><strong>Refit and pump.</strong> Push the bead back on by hand and pump to 70 psi.</li></ol><p class="howto__foot" sid="foot">Last checked by the Ridgeway Cycle Club, March 2026.</p></div>
+
+--- edit: editor-add-bar
+kind: text-edit
+actor: editor
+note: A person adds the metric pressure: "70 psi" becomes "5 bar (70 psi)".
+---
+<div class="max-w-prose mx-auto p-4" sid="guide"><h1 class="text-2xl font-bold" sid="title">Fix a flat bike tyre on the road</h1><p class="text-sm text-gray-600" sid="intro">Takes about 15 minutes. You need a spare tube, two tyre levers and a pump.</p><div class="rounded border p-3 bg-yellow-50" sid="warn"><strong>Warning:</strong> Never stand in the cycle lane while you work.</div><ol class="list-decimal pl-6 space-y-2" sid="steps"><li sid="st1"><strong>Remove the wheel.</strong> Open the brake quick release and undo the axle lever.</li><li sid="st2"><strong>Take off the tyre.</strong> Hook one lever under the bead and pull it round the rim.<ul class="list-disc pl-5"><li sid="st2a">Keep the valve in its hole.</li><li sid="st2b">Use the second lever if the bead is tight.</li></ul></li><li sid="st3"><strong>Check the tyre.</strong> Run your fingers around the inside to find the thorn or glass.</li><li sid="st4"><strong>Fit the new tube.</strong> Add a little air so it holds its shape, then tuck it inside the tyre.</li><li sid="st5"><strong>Refit and pump.</strong> Push the bead back on by hand and pump to 5 bar (70 psi).</li></ol><p class="text-xs" sid="foot">Last checked by the Ridgeway Cycle Club, March 2026.</p></div>
+
+--- edit: script-stamp-month
+kind: text-edit
+actor: app
+note: A script that stamps the page updates the footer from "March 2026" to "December 2026".
+---
+<div class="max-w-prose mx-auto p-4" sid="guide"><h1 class="text-2xl font-bold" sid="title">Fix a flat bike tyre on the road</h1><p class="text-sm text-gray-600" sid="intro">Takes about 15 minutes. You need a spare tube, two tyre levers and a pump.</p><div class="rounded border p-3 bg-yellow-50" sid="warn"><strong>Warning:</strong> Never stand in the cycle lane while you work.</div><ol class="list-decimal pl-6 space-y-2" sid="steps"><li sid="st1"><strong>Remove the wheel.</strong> Open the brake quick release and undo the axle lever.</li><li sid="st2"><strong>Take off the tyre.</strong> Hook one lever under the bead and pull it round the rim.<ul class="list-disc pl-5"><li sid="st2a">Keep the valve in its hole.</li><li sid="st2b">Use the second lever if the bead is tight.</li></ul></li><li sid="st3"><strong>Check the tyre.</strong> Run your fingers around the inside to find the thorn or glass.</li><li sid="st4"><strong>Fit the new tube.</strong> Add a little air so it holds its shape, then tuck it inside the tyre.</li><li sid="st5"><strong>Refit and pump.</strong> Push the bead back on by hand and pump to 70 psi.</li></ol><p class="text-xs" sid="foot">Last checked by the Ridgeway Cycle Club, December 2026.</p></div>
+
+--- both: italicise-thorn + editor-add-bar
+<div class="max-w-prose mx-auto p-4" sid="guide"><h1 class="text-2xl font-bold" sid="title">Fix a flat bike tyre on the road</h1><p class="text-sm text-gray-600" sid="intro">Takes about 15 minutes. You need a spare tube, two tyre levers and a pump.</p><div class="rounded border p-3 bg-yellow-50" sid="warn"><strong>Warning:</strong> Never stand in the cycle lane while you work.</div><ol class="list-decimal pl-6 space-y-2" sid="steps"><li sid="st1"><strong>Remove the wheel.</strong> Open the brake quick release and undo the axle lever.</li><li sid="st2"><strong>Take off the tyre.</strong> Hook one lever under the bead and pull it round the rim.<ul class="list-disc pl-5"><li sid="st2a">Keep the valve in its hole.</li><li sid="st2b">Use the second lever if the bead is tight.</li></ul></li><li sid="st3"><strong>Check the tyre.</strong> Run your fingers around the inside to find the <em>thorn or glass</em>.</li><li sid="st4"><strong>Fit the new tube.</strong> Add a little air so it holds its shape, then tuck it inside the tyre.</li><li sid="st5"><strong>Refit and pump.</strong> Push the bead back on by hand and pump to 5 bar (70 psi).</li></ol><p class="text-xs" sid="foot">Last checked by the Ridgeway Cycle Club, March 2026.</p></div>
+
+=== base: sunday-sourdough-schedule
+context: A bread recipe built with Alpine-style attributes: a loaf count that scales the rendered amounts, and an hour-by-hour timeline where three steps read exactly the same. No ids.
+tags: recipe, derived-values, framework-attributes, identical-siblings, pretty-printed
+
+--- before
+<section class="bake" x-data="{ loaves: 2 }" sid="bake">
+  <h2 sid="title">Sunday sourdough, <span x-text="loaves">2</span> loaves</h2>
+  <ul class="amounts" sid="amounts">
+    <li sid="a-flour"><span x-text="loaves * 500">1000</span> g bread flour</li>
+    <li sid="a-water"><span x-text="loaves * 375">750</span> g water</li>
+    <li sid="a-starter"><span x-text="loaves * 100">200</span> g active starter</li>
+    <li sid="a-salt"><span x-text="loaves * 10">20</span> g salt</li>
+  </ul>
+  <ol class="timeline" sid="timeline">
+    <li sid="t-mix"><time>8:00</time> Mix flour, water and starter. Rest 30 minutes.</li>
+    <li sid="t-salt"><time>8:30</time> Add the salt and squeeze it in.</li>
+    <li sid="t-fold1"><time>9:00</time> Stretch and fold.</li>
+    <li sid="t-fold2"><time>9:30</time> Stretch and fold.</li>
+    <li sid="t-fold3"><time>10:00</time> Stretch and fold.</li>
+    <li sid="t-shape"><time>12:30</time> Shape, then rest the loaves in the fridge overnight.</li>
+  </ol>
+  <p class="note" sid="note">Cold dough is easier to score. Do not skip the fridge.</p>
+</section>
+
+--- edit: scale-to-three-loaves
+kind: text-edit, attr-change
+actor: user
+note: Changes the loaf count from 2 to 3. The app updates the title and all four amounts.
+---
+<section class="bake" x-data="{ loaves: 3 }" sid="bake">
+  <h2 sid="title">Sunday sourdough, <span x-text="loaves">3</span> loaves</h2>
+  <ul class="amounts" sid="amounts">
+    <li sid="a-flour"><span x-text="loaves * 500">1500</span> g bread flour</li>
+    <li sid="a-water"><span x-text="loaves * 375">1125</span> g water</li>
+    <li sid="a-starter"><span x-text="loaves * 100">300</span> g active starter</li>
+    <li sid="a-salt"><span x-text="loaves * 10">30</span> g salt</li>
+  </ul>
+  <ol class="timeline" sid="timeline">
+    <li sid="t-mix"><time>8:00</time> Mix flour, water and starter. Rest 30 minutes.</li>
+    <li sid="t-salt"><time>8:30</time> Add the salt and squeeze it in.</li>
+    <li sid="t-fold1"><time>9:00</time> Stretch and fold.</li>
+    <li sid="t-fold2"><time>9:30</time> Stretch and fold.</li>
+    <li sid="t-fold3"><time>10:00</time> Stretch and fold.</li>
+    <li sid="t-shape"><time>12:30</time> Shape, then rest the loaves in the fridge overnight.</li>
+  </ol>
+  <p class="note" sid="note">Cold dough is easier to score. Do not skip the fridge.</p>
+</section>
+
+--- edit: delete-second-fold
+kind: delete-element
+actor: user
+note: Deletes the 9:30 fold. The three fold steps differ only in their time.
+---
+<section class="bake" x-data="{ loaves: 2 }" sid="bake">
+  <h2 sid="title">Sunday sourdough, <span x-text="loaves">2</span> loaves</h2>
+  <ul class="amounts" sid="amounts">
+    <li sid="a-flour"><span x-text="loaves * 500">1000</span> g bread flour</li>
+    <li sid="a-water"><span x-text="loaves * 375">750</span> g water</li>
+    <li sid="a-starter"><span x-text="loaves * 100">200</span> g active starter</li>
+    <li sid="a-salt"><span x-text="loaves * 10">20</span> g salt</li>
+  </ul>
+  <ol class="timeline" sid="timeline">
+    <li sid="t-mix"><time>8:00</time> Mix flour, water and starter. Rest 30 minutes.</li>
+    <li sid="t-salt"><time>8:30</time> Add the salt and squeeze it in.</li>
+    <li sid="t-fold1"><time>9:00</time> Stretch and fold.</li>
+    <li sid="t-fold3"><time>10:00</time> Stretch and fold.</li>
+    <li sid="t-shape"><time>12:30</time> Shape, then rest the loaves in the fridge overnight.</li>
+  </ol>
+  <p class="note" sid="note">Cold dough is easier to score. Do not skip the fridge.</p>
+</section>
+
+--- edit: add-fourth-fold
+kind: insert-element
+actor: user
+note: Adds a fourth fold at 10:30, after the 10:00 one.
+---
+<section class="bake" x-data="{ loaves: 2 }" sid="bake">
+  <h2 sid="title">Sunday sourdough, <span x-text="loaves">2</span> loaves</h2>
+  <ul class="amounts" sid="amounts">
+    <li sid="a-flour"><span x-text="loaves * 500">1000</span> g bread flour</li>
+    <li sid="a-water"><span x-text="loaves * 375">750</span> g water</li>
+    <li sid="a-starter"><span x-text="loaves * 100">200</span> g active starter</li>
+    <li sid="a-salt"><span x-text="loaves * 10">20</span> g salt</li>
+  </ul>
+  <ol class="timeline" sid="timeline">
+    <li sid="t-mix"><time>8:00</time> Mix flour, water and starter. Rest 30 minutes.</li>
+    <li sid="t-salt"><time>8:30</time> Add the salt and squeeze it in.</li>
+    <li sid="t-fold1"><time>9:00</time> Stretch and fold.</li>
+    <li sid="t-fold2"><time>9:30</time> Stretch and fold.</li>
+    <li sid="t-fold3"><time>10:00</time> Stretch and fold.</li>
+    <li sid="t-fold4"><time>10:30</time> Stretch and fold.</li>
+    <li sid="t-shape"><time>12:30</time> Shape, then rest the loaves in the fridge overnight.</li>
+  </ol>
+  <p class="note" sid="note">Cold dough is easier to score. Do not skip the fridge.</p>
+</section>
+
+--- edit: start-half-hour-earlier
+kind: text-edit
+actor: user
+note: Moves the whole timeline half an hour earlier, so every time label changes.
+---
+<section class="bake" x-data="{ loaves: 2 }" sid="bake">
+  <h2 sid="title">Sunday sourdough, <span x-text="loaves">2</span> loaves</h2>
+  <ul class="amounts" sid="amounts">
+    <li sid="a-flour"><span x-text="loaves * 500">1000</span> g bread flour</li>
+    <li sid="a-water"><span x-text="loaves * 375">750</span> g water</li>
+    <li sid="a-starter"><span x-text="loaves * 100">200</span> g active starter</li>
+    <li sid="a-salt"><span x-text="loaves * 10">20</span> g salt</li>
+  </ul>
+  <ol class="timeline" sid="timeline">
+    <li sid="t-mix"><time>7:30</time> Mix flour, water and starter. Rest 30 minutes.</li>
+    <li sid="t-salt"><time>8:00</time> Add the salt and squeeze it in.</li>
+    <li sid="t-fold1"><time>8:30</time> Stretch and fold.</li>
+    <li sid="t-fold2"><time>9:00</time> Stretch and fold.</li>
+    <li sid="t-fold3"><time>9:30</time> Stretch and fold.</li>
+    <li sid="t-shape"><time>12:00</time> Shape, then rest the loaves in the fridge overnight.</li>
+  </ol>
+  <p class="note" sid="note">Cold dough is easier to score. Do not skip the fridge.</p>
+</section>
+
+--- edit: agent-drop-alpine
+kind: restructure, attr-change, insert-element
+actor: agent
+note: An AI agent removes the Alpine attributes, keeps the numbers as plain text and adds a number input for the loaf count.
+---
+<section class="bake" data-loaves="2" sid="bake">
+  <h2 sid="title">Sunday sourdough, <span>2</span> loaves</h2>
+  <label class="loaves" sid="loaves-label">Loaves <input type="number" min="1" value="2"></label>
+  <ul class="amounts" sid="amounts">
+    <li sid="a-flour"><span>1000</span> g bread flour</li>
+    <li sid="a-water"><span>750</span> g water</li>
+    <li sid="a-starter"><span>200</span> g active starter</li>
+    <li sid="a-salt"><span>20</span> g salt</li>
+  </ul>
+  <ol class="timeline" sid="timeline">
+    <li sid="t-mix"><time>8:00</time> Mix flour, water and starter. Rest 30 minutes.</li>
+    <li sid="t-salt"><time>8:30</time> Add the salt and squeeze it in.</li>
+    <li sid="t-fold1"><time>9:00</time> Stretch and fold.</li>
+    <li sid="t-fold2"><time>9:30</time> Stretch and fold.</li>
+    <li sid="t-fold3"><time>10:00</time> Stretch and fold.</li>
+    <li sid="t-shape"><time>12:30</time> Shape, then rest the loaves in the fridge overnight.</li>
+  </ol>
+  <p class="note" sid="note">Cold dough is easier to score. Do not skip the fridge.</p>
+</section>
+
+--- edit: editor-fridge-word
+kind: text-edit
+actor: editor
+note: Find and replace turns "fridge" into "refrigerator" in the last step and in the note.
+---
+<section class="bake" x-data="{ loaves: 2 }" sid="bake">
+  <h2 sid="title">Sunday sourdough, <span x-text="loaves">2</span> loaves</h2>
+  <ul class="amounts" sid="amounts">
+    <li sid="a-flour"><span x-text="loaves * 500">1000</span> g bread flour</li>
+    <li sid="a-water"><span x-text="loaves * 375">750</span> g water</li>
+    <li sid="a-starter"><span x-text="loaves * 100">200</span> g active starter</li>
+    <li sid="a-salt"><span x-text="loaves * 10">20</span> g salt</li>
+  </ul>
+  <ol class="timeline" sid="timeline">
+    <li sid="t-mix"><time>8:00</time> Mix flour, water and starter. Rest 30 minutes.</li>
+    <li sid="t-salt"><time>8:30</time> Add the salt and squeeze it in.</li>
+    <li sid="t-fold1"><time>9:00</time> Stretch and fold.</li>
+    <li sid="t-fold2"><time>9:30</time> Stretch and fold.</li>
+    <li sid="t-fold3"><time>10:00</time> Stretch and fold.</li>
+    <li sid="t-shape"><time>12:30</time> Shape, then rest the loaves in the refrigerator overnight.</li>
+  </ol>
+  <p class="note" sid="note">Cold dough is easier to score. Do not skip the refrigerator.</p>
+</section>
+
+--- both: scale-to-three-loaves + start-half-hour-earlier
+<section class="bake" x-data="{ loaves: 3 }" sid="bake">
+  <h2 sid="title">Sunday sourdough, <span x-text="loaves">3</span> loaves</h2>
+  <ul class="amounts" sid="amounts">
+    <li sid="a-flour"><span x-text="loaves * 500">1500</span> g bread flour</li>
+    <li sid="a-water"><span x-text="loaves * 375">1125</span> g water</li>
+    <li sid="a-starter"><span x-text="loaves * 100">300</span> g active starter</li>
+    <li sid="a-salt"><span x-text="loaves * 10">30</span> g salt</li>
+  </ul>
+  <ol class="timeline" sid="timeline">
+    <li sid="t-mix"><time>7:30</time> Mix flour, water and starter. Rest 30 minutes.</li>
+    <li sid="t-salt"><time>8:00</time> Add the salt and squeeze it in.</li>
+    <li sid="t-fold1"><time>8:30</time> Stretch and fold.</li>
+    <li sid="t-fold2"><time>9:00</time> Stretch and fold.</li>
+    <li sid="t-fold3"><time>9:30</time> Stretch and fold.</li>
+    <li sid="t-shape"><time>12:00</time> Shape, then rest the loaves in the fridge overnight.</li>
+  </ol>
+  <p class="note" sid="note">Cold dough is easier to score. Do not skip the fridge.</p>
+</section>
+
+=== base: chana-masala-ingredient-groups
+context: A recipe card whose ingredients are split into three groups, where "1 tsp salt" appears in two groups. Compact markup with data attributes. No ids.
+tags: recipe, compact, no-whitespace, identical-siblings, repeated-text, data-attributes
+
+--- before
+<div class="recipe-card" data-recipe="chana-masala" sid="card"><h2 sid="title">Chana masala</h2><div class="group" data-group="paste" sid="g-paste"><h3>For the paste</h3><ul><li data-item sid="p-onion">1 large onion, roughly chopped</li><li data-item sid="p-garlic">4 garlic cloves</li><li data-item sid="p-ginger">2 cm fresh ginger</li><li data-item sid="p-salt">1 tsp salt</li></ul></div><div class="group" data-group="curry" sid="g-curry"><h3>For the curry</h3><ul><li data-item sid="c-oil">2 tbsp neutral oil</li><li data-item sid="c-cumin">1 tsp cumin seeds</li><li data-item sid="c-chickpeas">2 tins chickpeas, drained</li><li data-item sid="c-tomato">400 g chopped tomatoes</li><li data-item sid="c-salt">1 tsp salt</li><li data-item sid="c-garam">1 tsp garam masala</li></ul></div><div class="group" data-group="finish" sid="g-finish"><h3>To finish</h3><ul><li data-item sid="f-lemon">Juice of half a lemon</li><li data-item sid="f-coriander">A handful of coriander</li></ul></div></div>
+
+--- edit: drag-garam-to-finish
+kind: move-cross-parent
+actor: user
+note: Drags "1 tsp garam masala" from the curry group to the end of "To finish".
+---
+<div class="recipe-card" data-recipe="chana-masala" sid="card"><h2 sid="title">Chana masala</h2><div class="group" data-group="paste" sid="g-paste"><h3>For the paste</h3><ul><li data-item sid="p-onion">1 large onion, roughly chopped</li><li data-item sid="p-garlic">4 garlic cloves</li><li data-item sid="p-ginger">2 cm fresh ginger</li><li data-item sid="p-salt">1 tsp salt</li></ul></div><div class="group" data-group="curry" sid="g-curry"><h3>For the curry</h3><ul><li data-item sid="c-oil">2 tbsp neutral oil</li><li data-item sid="c-cumin">1 tsp cumin seeds</li><li data-item sid="c-chickpeas">2 tins chickpeas, drained</li><li data-item sid="c-tomato">400 g chopped tomatoes</li><li data-item sid="c-salt">1 tsp salt</li></ul></div><div class="group" data-group="finish" sid="g-finish"><h3>To finish</h3><ul><li data-item sid="f-lemon">Juice of half a lemon</li><li data-item sid="f-coriander">A handful of coriander</li><li data-item sid="c-garam">1 tsp garam masala</li></ul></div></div>
+
+--- edit: delete-curry-salt
+kind: delete-element
+actor: user
+note: Deletes the "1 tsp salt" line from the curry group, because the paste already has it.
+---
+<div class="recipe-card" data-recipe="chana-masala" sid="card"><h2 sid="title">Chana masala</h2><div class="group" data-group="paste" sid="g-paste"><h3>For the paste</h3><ul><li data-item sid="p-onion">1 large onion, roughly chopped</li><li data-item sid="p-garlic">4 garlic cloves</li><li data-item sid="p-ginger">2 cm fresh ginger</li><li data-item sid="p-salt">1 tsp salt</li></ul></div><div class="group" data-group="curry" sid="g-curry"><h3>For the curry</h3><ul><li data-item sid="c-oil">2 tbsp neutral oil</li><li data-item sid="c-cumin">1 tsp cumin seeds</li><li data-item sid="c-chickpeas">2 tins chickpeas, drained</li><li data-item sid="c-tomato">400 g chopped tomatoes</li><li data-item sid="c-garam">1 tsp garam masala</li></ul></div><div class="group" data-group="finish" sid="g-finish"><h3>To finish</h3><ul><li data-item sid="f-lemon">Juice of half a lemon</li><li data-item sid="f-coriander">A handful of coriander</li></ul></div></div>
+
+--- edit: halve-paste-salt
+kind: text-edit
+actor: user
+note: Changes the paste group's "1 tsp salt" to "½ tsp salt".
+---
+<div class="recipe-card" data-recipe="chana-masala" sid="card"><h2 sid="title">Chana masala</h2><div class="group" data-group="paste" sid="g-paste"><h3>For the paste</h3><ul><li data-item sid="p-onion">1 large onion, roughly chopped</li><li data-item sid="p-garlic">4 garlic cloves</li><li data-item sid="p-ginger">2 cm fresh ginger</li><li data-item sid="p-salt">½ tsp salt</li></ul></div><div class="group" data-group="curry" sid="g-curry"><h3>For the curry</h3><ul><li data-item sid="c-oil">2 tbsp neutral oil</li><li data-item sid="c-cumin">1 tsp cumin seeds</li><li data-item sid="c-chickpeas">2 tins chickpeas, drained</li><li data-item sid="c-tomato">400 g chopped tomatoes</li><li data-item sid="c-salt">1 tsp salt</li><li data-item sid="c-garam">1 tsp garam masala</li></ul></div><div class="group" data-group="finish" sid="g-finish"><h3>To finish</h3><ul><li data-item sid="f-lemon">Juice of half a lemon</li><li data-item sid="f-coriander">A handful of coriander</li></ul></div></div>
+
+--- edit: agent-merge-paste-into-curry
+kind: restructure, move-cross-parent, delete-element, text-edit
+actor: agent
+note: An AI agent merges the paste group into the curry group in cooking order and combines the two salt lines into "2 tsp salt".
+---
+<div class="recipe-card" data-recipe="chana-masala" sid="card"><h2 sid="title">Chana masala</h2><div class="group" data-group="curry" sid="g-curry"><h3>For the curry</h3><ul><li data-item sid="c-oil">2 tbsp neutral oil</li><li data-item sid="c-cumin">1 tsp cumin seeds</li><li data-item sid="p-onion">1 large onion, roughly chopped</li><li data-item sid="p-garlic">4 garlic cloves</li><li data-item sid="p-ginger">2 cm fresh ginger</li><li data-item sid="c-chickpeas">2 tins chickpeas, drained</li><li data-item sid="c-tomato">400 g chopped tomatoes</li><li data-item sid="c-salt">2 tsp salt</li><li data-item sid="c-garam">1 tsp garam masala</li></ul></div><div class="group" data-group="finish" sid="g-finish"><h3>To finish</h3><ul><li data-item sid="f-lemon">Juice of half a lemon</li><li data-item sid="f-coriander">A handful of coriander</li></ul></div></div>
+
+--- edit: add-turmeric
+kind: insert-element
+actor: user
+note: Adds "1 tsp turmeric" to the curry group, right after the cumin seeds.
+---
+<div class="recipe-card" data-recipe="chana-masala" sid="card"><h2 sid="title">Chana masala</h2><div class="group" data-group="paste" sid="g-paste"><h3>For the paste</h3><ul><li data-item sid="p-onion">1 large onion, roughly chopped</li><li data-item sid="p-garlic">4 garlic cloves</li><li data-item sid="p-ginger">2 cm fresh ginger</li><li data-item sid="p-salt">1 tsp salt</li></ul></div><div class="group" data-group="curry" sid="g-curry"><h3>For the curry</h3><ul><li data-item sid="c-oil">2 tbsp neutral oil</li><li data-item sid="c-cumin">1 tsp cumin seeds</li><li data-item sid="c-turmeric">1 tsp turmeric</li><li data-item sid="c-chickpeas">2 tins chickpeas, drained</li><li data-item sid="c-tomato">400 g chopped tomatoes</li><li data-item sid="c-salt">1 tsp salt</li><li data-item sid="c-garam">1 tsp garam masala</li></ul></div><div class="group" data-group="finish" sid="g-finish"><h3>To finish</h3><ul><li data-item sid="f-lemon">Juice of half a lemon</li><li data-item sid="f-coriander">A handful of coriander</li></ul></div></div>
+
+--- edit: editor-us-units
+kind: text-edit
+actor: editor
+note: A person converts two metric amounts for an American audience: 400 g of tomatoes becomes 14 oz and 2 cm of ginger becomes 1 inch.
+---
+<div class="recipe-card" data-recipe="chana-masala" sid="card"><h2 sid="title">Chana masala</h2><div class="group" data-group="paste" sid="g-paste"><h3>For the paste</h3><ul><li data-item sid="p-onion">1 large onion, roughly chopped</li><li data-item sid="p-garlic">4 garlic cloves</li><li data-item sid="p-ginger">1 inch fresh ginger</li><li data-item sid="p-salt">1 tsp salt</li></ul></div><div class="group" data-group="curry" sid="g-curry"><h3>For the curry</h3><ul><li data-item sid="c-oil">2 tbsp neutral oil</li><li data-item sid="c-cumin">1 tsp cumin seeds</li><li data-item sid="c-chickpeas">2 tins chickpeas, drained</li><li data-item sid="c-tomato">14 oz chopped tomatoes</li><li data-item sid="c-salt">1 tsp salt</li><li data-item sid="c-garam">1 tsp garam masala</li></ul></div><div class="group" data-group="finish" sid="g-finish"><h3>To finish</h3><ul><li data-item sid="f-lemon">Juice of half a lemon</li><li data-item sid="f-coriander">A handful of coriander</li></ul></div></div>
+
+--- both: add-turmeric + editor-us-units
+<div class="recipe-card" data-recipe="chana-masala" sid="card"><h2 sid="title">Chana masala</h2><div class="group" data-group="paste" sid="g-paste"><h3>For the paste</h3><ul><li data-item sid="p-onion">1 large onion, roughly chopped</li><li data-item sid="p-garlic">4 garlic cloves</li><li data-item sid="p-ginger">1 inch fresh ginger</li><li data-item sid="p-salt">1 tsp salt</li></ul></div><div class="group" data-group="curry" sid="g-curry"><h3>For the curry</h3><ul><li data-item sid="c-oil">2 tbsp neutral oil</li><li data-item sid="c-cumin">1 tsp cumin seeds</li><li data-item sid="c-turmeric">1 tsp turmeric</li><li data-item sid="c-chickpeas">2 tins chickpeas, drained</li><li data-item sid="c-tomato">14 oz chopped tomatoes</li><li data-item sid="c-salt">1 tsp salt</li><li data-item sid="c-garam">1 tsp garam masala</li></ul></div><div class="group" data-group="finish" sid="g-finish"><h3>To finish</h3><ul><li data-item sid="f-lemon">Juice of half a lemon</li><li data-item sid="f-coriander">A handful of coriander</li></ul></div></div>
+
+=== base: replace-smoke-alarm-battery
+context: A household safety how-to with a warning callout, three headed steps, an abbreviation and a collapsed troubleshooting list. No ids.
+tags: how-to, hidden-state, nested-lists, inline-formatting, pretty-printed, deep-nesting
+
+--- before
+<article class="howto" sid="howto">
+  <h1 sid="title">Replace the battery in a smoke alarm</h1>
+  <p class="time" sid="time">About <strong>5 minutes</strong>. You will need a stepladder and one 9V battery.</p>
+  <div class="callout callout--warning" role="note" sid="warn">
+    <p class="callout__title">Before you start</p>
+    <p>Do not use a chair. If the alarm is wired to the mains, switch off the circuit first.</p>
+  </div>
+  <ol class="howto__steps" sid="steps">
+    <li class="howto__step" sid="s1">
+      <h3>Open the alarm</h3>
+      <p>Twist the cover anticlockwise until it comes off. Some models have a small tab you press first.</p>
+    </li>
+    <li class="howto__step" sid="s2">
+      <h3>Swap the battery</h3>
+      <p>Pull the old battery out and snap the new one in. Check the <abbr title="positive and negative">+/−</abbr> marks match.</p>
+    </li>
+    <li class="howto__step" sid="s3">
+      <h3>Close and test</h3>
+      <p>Refit the cover, then hold the test button for five seconds. You should hear a loud beep.</p>
+      <details sid="trouble"><summary>No beep?</summary><ul><li sid="tr1">Check the battery is the right way round.</li><li sid="tr2">Try a different battery.</li><li sid="tr3">If it still stays silent, replace the whole alarm.</li></ul></details>
+    </li>
+  </ol>
+</article>
+
+--- edit: open-troubleshooting
+kind: attr-change
+actor: user
+note: Clicks "No beep?" and the browser adds the open attribute to the details element.
+---
+<article class="howto" sid="howto">
+  <h1 sid="title">Replace the battery in a smoke alarm</h1>
+  <p class="time" sid="time">About <strong>5 minutes</strong>. You will need a stepladder and one 9V battery.</p>
+  <div class="callout callout--warning" role="note" sid="warn">
+    <p class="callout__title">Before you start</p>
+    <p>Do not use a chair. If the alarm is wired to the mains, switch off the circuit first.</p>
+  </div>
+  <ol class="howto__steps" sid="steps">
+    <li class="howto__step" sid="s1">
+      <h3>Open the alarm</h3>
+      <p>Twist the cover anticlockwise until it comes off. Some models have a small tab you press first.</p>
+    </li>
+    <li class="howto__step" sid="s2">
+      <h3>Swap the battery</h3>
+      <p>Pull the old battery out and snap the new one in. Check the <abbr title="positive and negative">+/−</abbr> marks match.</p>
+    </li>
+    <li class="howto__step" sid="s3">
+      <h3>Close and test</h3>
+      <p>Refit the cover, then hold the test button for five seconds. You should hear a loud beep.</p>
+      <details open sid="trouble"><summary>No beep?</summary><ul><li sid="tr1">Check the battery is the right way round.</li><li sid="tr2">Try a different battery.</li><li sid="tr3">If it still stays silent, replace the whole alarm.</li></ul></details>
+    </li>
+  </ol>
+</article>
+
+--- edit: add-battery-type-step
+kind: insert-element
+actor: user
+note: Adds a new step between the first and second: "Note the battery type". The numbered list renumbers by itself.
+---
+<article class="howto" sid="howto">
+  <h1 sid="title">Replace the battery in a smoke alarm</h1>
+  <p class="time" sid="time">About <strong>5 minutes</strong>. You will need a stepladder and one 9V battery.</p>
+  <div class="callout callout--warning" role="note" sid="warn">
+    <p class="callout__title">Before you start</p>
+    <p>Do not use a chair. If the alarm is wired to the mains, switch off the circuit first.</p>
+  </div>
+  <ol class="howto__steps" sid="steps">
+    <li class="howto__step" sid="s1">
+      <h3>Open the alarm</h3>
+      <p>Twist the cover anticlockwise until it comes off. Some models have a small tab you press first.</p>
+    </li>
+    <li class="howto__step" sid="s1b">
+      <h3>Note the battery type</h3>
+      <p>Most alarms take a 9V battery. Read the label inside the case before you buy a new one.</p>
+    </li>
+    <li class="howto__step" sid="s2">
+      <h3>Swap the battery</h3>
+      <p>Pull the old battery out and snap the new one in. Check the <abbr title="positive and negative">+/−</abbr> marks match.</p>
+    </li>
+    <li class="howto__step" sid="s3">
+      <h3>Close and test</h3>
+      <p>Refit the cover, then hold the test button for five seconds. You should hear a loud beep.</p>
+      <details sid="trouble"><summary>No beep?</summary><ul><li sid="tr1">Check the battery is the right way round.</li><li sid="tr2">Try a different battery.</li><li sid="tr3">If it still stays silent, replace the whole alarm.</li></ul></details>
+    </li>
+  </ol>
+</article>
+
+--- edit: fix-time-estimate
+kind: text-edit
+actor: user
+note: Changes the time estimate from 5 minutes to 10 minutes.
+---
+<article class="howto" sid="howto">
+  <h1 sid="title">Replace the battery in a smoke alarm</h1>
+  <p class="time" sid="time">About <strong>10 minutes</strong>. You will need a stepladder and one 9V battery.</p>
+  <div class="callout callout--warning" role="note" sid="warn">
+    <p class="callout__title">Before you start</p>
+    <p>Do not use a chair. If the alarm is wired to the mains, switch off the circuit first.</p>
+  </div>
+  <ol class="howto__steps" sid="steps">
+    <li class="howto__step" sid="s1">
+      <h3>Open the alarm</h3>
+      <p>Twist the cover anticlockwise until it comes off. Some models have a small tab you press first.</p>
+    </li>
+    <li class="howto__step" sid="s2">
+      <h3>Swap the battery</h3>
+      <p>Pull the old battery out and snap the new one in. Check the <abbr title="positive and negative">+/−</abbr> marks match.</p>
+    </li>
+    <li class="howto__step" sid="s3">
+      <h3>Close and test</h3>
+      <p>Refit the cover, then hold the test button for five seconds. You should hear a loud beep.</p>
+      <details sid="trouble"><summary>No beep?</summary><ul><li sid="tr1">Check the battery is the right way round.</li><li sid="tr2">Try a different battery.</li><li sid="tr3">If it still stays silent, replace the whole alarm.</li></ul></details>
+    </li>
+  </ol>
+</article>
+
+--- edit: agent-label-and-reword-steps
+kind: multi, text-edit
+actor: agent
+note: An AI agent adds "Step 1:", "Step 2:" and "Step 3:" to the headings and rewrites all three step paragraphs in a more direct tone.
+---
+<article class="howto" sid="howto">
+  <h1 sid="title">Replace the battery in a smoke alarm</h1>
+  <p class="time" sid="time">About <strong>5 minutes</strong>. You will need a stepladder and one 9V battery.</p>
+  <div class="callout callout--warning" role="note" sid="warn">
+    <p class="callout__title">Before you start</p>
+    <p>Do not use a chair. If the alarm is wired to the mains, switch off the circuit first.</p>
+  </div>
+  <ol class="howto__steps" sid="steps">
+    <li class="howto__step" sid="s1">
+      <h3>Step 1: Open the alarm</h3>
+      <p>Turn the cover anticlockwise to detach it. If your model has a release tab, press it before you turn.</p>
+    </li>
+    <li class="howto__step" sid="s2">
+      <h3>Step 2: Swap the battery</h3>
+      <p>Remove the flat battery and click in the replacement, making sure the <abbr title="positive and negative">+/−</abbr> markings line up.</p>
+    </li>
+    <li class="howto__step" sid="s3">
+      <h3>Step 3: Close and test</h3>
+      <p>Put the cover back on, then press and hold the test button for five seconds. A loud beep means it works.</p>
+      <details sid="trouble"><summary>No beep?</summary><ul><li sid="tr1">Check the battery is the right way round.</li><li sid="tr2">Try a different battery.</li><li sid="tr3">If it still stays silent, replace the whole alarm.</li></ul></details>
+    </li>
+  </ol>
+</article>
+
+--- edit: swap-first-two-hints
+kind: reorder
+actor: user
+note: Drags "Try a different battery." above "Check the battery is the right way round."
+---
+<article class="howto" sid="howto">
+  <h1 sid="title">Replace the battery in a smoke alarm</h1>
+  <p class="time" sid="time">About <strong>5 minutes</strong>. You will need a stepladder and one 9V battery.</p>
+  <div class="callout callout--warning" role="note" sid="warn">
+    <p class="callout__title">Before you start</p>
+    <p>Do not use a chair. If the alarm is wired to the mains, switch off the circuit first.</p>
+  </div>
+  <ol class="howto__steps" sid="steps">
+    <li class="howto__step" sid="s1">
+      <h3>Open the alarm</h3>
+      <p>Twist the cover anticlockwise until it comes off. Some models have a small tab you press first.</p>
+    </li>
+    <li class="howto__step" sid="s2">
+      <h3>Swap the battery</h3>
+      <p>Pull the old battery out and snap the new one in. Check the <abbr title="positive and negative">+/−</abbr> marks match.</p>
+    </li>
+    <li class="howto__step" sid="s3">
+      <h3>Close and test</h3>
+      <p>Refit the cover, then hold the test button for five seconds. You should hear a loud beep.</p>
+      <details sid="trouble"><summary>No beep?</summary><ul><li sid="tr2">Try a different battery.</li><li sid="tr1">Check the battery is the right way round.</li><li sid="tr3">If it still stays silent, replace the whole alarm.</li></ul></details>
+    </li>
+  </ol>
+</article>
+
+--- edit: editor-american-spelling
+kind: text-edit
+actor: editor
+note: A person switches two words to American usage: "anticlockwise" to "counterclockwise" and "stepladder" to "step ladder".
+---
+<article class="howto" sid="howto">
+  <h1 sid="title">Replace the battery in a smoke alarm</h1>
+  <p class="time" sid="time">About <strong>5 minutes</strong>. You will need a step ladder and one 9V battery.</p>
+  <div class="callout callout--warning" role="note" sid="warn">
+    <p class="callout__title">Before you start</p>
+    <p>Do not use a chair. If the alarm is wired to the mains, switch off the circuit first.</p>
+  </div>
+  <ol class="howto__steps" sid="steps">
+    <li class="howto__step" sid="s1">
+      <h3>Open the alarm</h3>
+      <p>Twist the cover counterclockwise until it comes off. Some models have a small tab you press first.</p>
+    </li>
+    <li class="howto__step" sid="s2">
+      <h3>Swap the battery</h3>
+      <p>Pull the old battery out and snap the new one in. Check the <abbr title="positive and negative">+/−</abbr> marks match.</p>
+    </li>
+    <li class="howto__step" sid="s3">
+      <h3>Close and test</h3>
+      <p>Refit the cover, then hold the test button for five seconds. You should hear a loud beep.</p>
+      <details sid="trouble"><summary>No beep?</summary><ul><li sid="tr1">Check the battery is the right way round.</li><li sid="tr2">Try a different battery.</li><li sid="tr3">If it still stays silent, replace the whole alarm.</li></ul></details>
+    </li>
+  </ol>
+</article>
+
+--- both: fix-time-estimate + swap-first-two-hints
+<article class="howto" sid="howto">
+  <h1 sid="title">Replace the battery in a smoke alarm</h1>
+  <p class="time" sid="time">About <strong>10 minutes</strong>. You will need a stepladder and one 9V battery.</p>
+  <div class="callout callout--warning" role="note" sid="warn">
+    <p class="callout__title">Before you start</p>
+    <p>Do not use a chair. If the alarm is wired to the mains, switch off the circuit first.</p>
+  </div>
+  <ol class="howto__steps" sid="steps">
+    <li class="howto__step" sid="s1">
+      <h3>Open the alarm</h3>
+      <p>Twist the cover anticlockwise until it comes off. Some models have a small tab you press first.</p>
+    </li>
+    <li class="howto__step" sid="s2">
+      <h3>Swap the battery</h3>
+      <p>Pull the old battery out and snap the new one in. Check the <abbr title="positive and negative">+/−</abbr> marks match.</p>
+    </li>
+    <li class="howto__step" sid="s3">
+      <h3>Close and test</h3>
+      <p>Refit the cover, then hold the test button for five seconds. You should hear a loud beep.</p>
+      <details sid="trouble"><summary>No beep?</summary><ul><li sid="tr2">Try a different battery.</li><li sid="tr1">Check the battery is the right way round.</li><li sid="tr3">If it still stays silent, replace the whole alarm.</li></ul></details>
+    </li>
+  </ol>
+</article>
+

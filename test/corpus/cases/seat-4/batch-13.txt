@@ -1,0 +1,759 @@
+=== base: trailhead-directions-iframes
+context: Directions page for a hiking trailhead with a map iframe inside a figure, a short list of visitor tips and a second iframe for a walk-through video.
+tags: media, iframe, embeds, repeated-siblings, pretty-printed
+
+--- before
+<section class="visit" sid="visit">
+  <h2 sid="v-title">Getting to the trailhead</h2>
+  <p class="visit__lead" sid="lead">The car park is a ten minute walk from the village hall. Follow the signs for the lower path.</p>
+  <figure class="visit__map" sid="map">
+    <div class="visit__map-box" sid="map-box"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-3.10%2C54.40%2C-3.00%2C54.45" title="Map of the trailhead car park" width="600" height="320" loading="lazy" referrerpolicy="no-referrer" sid="frame"></iframe></div>
+    <figcaption sid="map-cap">Map data from OpenStreetMap contributors.</figcaption>
+  </figure>
+  <ul class="visit__tips" sid="tips">
+    <li sid="tip-1">Parking costs $5 for the day, paid at the machine.</li>
+    <li sid="tip-2">The path is steep after the second gate.</li>
+    <li sid="tip-3">Dogs must be kept on a lead from April to July.</li>
+  </ul>
+  <div class="visit__video" sid="video"><iframe src="https://www.youtube-nocookie.com/embed/abc123XYZ00" title="Walk through the lower path" width="560" height="315" allow="fullscreen" sid="yt"></iframe></div>
+</section>
+
+--- edit: map-zoom-in
+kind: attr-change
+actor: user
+note: Zooms the embedded map in on the car park, which changes the bounding box in the iframe src.
+---
+<section class="visit" sid="visit">
+  <h2 sid="v-title">Getting to the trailhead</h2>
+  <p class="visit__lead" sid="lead">The car park is a ten minute walk from the village hall. Follow the signs for the lower path.</p>
+  <figure class="visit__map" sid="map">
+    <div class="visit__map-box" sid="map-box"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-3.08%2C54.41%2C-3.02%2C54.44" title="Map of the trailhead car park" width="600" height="320" loading="lazy" referrerpolicy="no-referrer" sid="frame"></iframe></div>
+    <figcaption sid="map-cap">Map data from OpenStreetMap contributors.</figcaption>
+  </figure>
+  <ul class="visit__tips" sid="tips">
+    <li sid="tip-1">Parking costs $5 for the day, paid at the machine.</li>
+    <li sid="tip-2">The path is steep after the second gate.</li>
+    <li sid="tip-3">Dogs must be kept on a lead from April to July.</li>
+  </ul>
+  <div class="visit__video" sid="video"><iframe src="https://www.youtube-nocookie.com/embed/abc123XYZ00" title="Walk through the lower path" width="560" height="315" allow="fullscreen" sid="yt"></iframe></div>
+</section>
+
+--- edit: agent-sandbox-and-video-title
+kind: attr-change, multi
+actor: agent
+note: An agent adds a sandbox attribute to both iframes and gives the video iframe a clearer title.
+---
+<section class="visit" sid="visit">
+  <h2 sid="v-title">Getting to the trailhead</h2>
+  <p class="visit__lead" sid="lead">The car park is a ten minute walk from the village hall. Follow the signs for the lower path.</p>
+  <figure class="visit__map" sid="map">
+    <div class="visit__map-box" sid="map-box"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-3.10%2C54.40%2C-3.00%2C54.45" title="Map of the trailhead car park" width="600" height="320" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin" sid="frame"></iframe></div>
+    <figcaption sid="map-cap">Map data from OpenStreetMap contributors.</figcaption>
+  </figure>
+  <ul class="visit__tips" sid="tips">
+    <li sid="tip-1">Parking costs $5 for the day, paid at the machine.</li>
+    <li sid="tip-2">The path is steep after the second gate.</li>
+    <li sid="tip-3">Dogs must be kept on a lead from April to July.</li>
+  </ul>
+  <div class="visit__video" sid="video"><iframe src="https://www.youtube-nocookie.com/embed/abc123XYZ00" title="Video: a walk along the lower path" width="560" height="315" allow="fullscreen" sandbox="allow-scripts allow-same-origin allow-presentation" sid="yt"></iframe></div>
+</section>
+
+--- edit: parking-now-six-dollars
+kind: text-edit
+actor: user
+note: Changes the parking price from $5 to $6 for the day.
+---
+<section class="visit" sid="visit">
+  <h2 sid="v-title">Getting to the trailhead</h2>
+  <p class="visit__lead" sid="lead">The car park is a ten minute walk from the village hall. Follow the signs for the lower path.</p>
+  <figure class="visit__map" sid="map">
+    <div class="visit__map-box" sid="map-box"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-3.10%2C54.40%2C-3.00%2C54.45" title="Map of the trailhead car park" width="600" height="320" loading="lazy" referrerpolicy="no-referrer" sid="frame"></iframe></div>
+    <figcaption sid="map-cap">Map data from OpenStreetMap contributors.</figcaption>
+  </figure>
+  <ul class="visit__tips" sid="tips">
+    <li sid="tip-1">Parking costs $6 for the day, paid at the machine.</li>
+    <li sid="tip-2">The path is steep after the second gate.</li>
+    <li sid="tip-3">Dogs must be kept on a lead from April to July.</li>
+  </ul>
+  <div class="visit__video" sid="video"><iframe src="https://www.youtube-nocookie.com/embed/abc123XYZ00" title="Walk through the lower path" width="560" height="315" allow="fullscreen" sid="yt"></iframe></div>
+</section>
+
+--- edit: delete-dogs-tip
+kind: delete-element
+actor: user
+note: Deletes the tip about dogs on a lead.
+---
+<section class="visit" sid="visit">
+  <h2 sid="v-title">Getting to the trailhead</h2>
+  <p class="visit__lead" sid="lead">The car park is a ten minute walk from the village hall. Follow the signs for the lower path.</p>
+  <figure class="visit__map" sid="map">
+    <div class="visit__map-box" sid="map-box"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-3.10%2C54.40%2C-3.00%2C54.45" title="Map of the trailhead car park" width="600" height="320" loading="lazy" referrerpolicy="no-referrer" sid="frame"></iframe></div>
+    <figcaption sid="map-cap">Map data from OpenStreetMap contributors.</figcaption>
+  </figure>
+  <ul class="visit__tips" sid="tips">
+    <li sid="tip-1">Parking costs $5 for the day, paid at the machine.</li>
+    <li sid="tip-2">The path is steep after the second gate.</li>
+  </ul>
+  <div class="visit__video" sid="video"><iframe src="https://www.youtube-nocookie.com/embed/abc123XYZ00" title="Walk through the lower path" width="560" height="315" allow="fullscreen" sid="yt"></iframe></div>
+</section>
+
+--- edit: video-click-to-load
+kind: replace-subtree
+actor: app
+note: A click-to-load script replaces the video iframe with a Play button that stores the embed address and creates the iframe when clicked.
+---
+<section class="visit" sid="visit">
+  <h2 sid="v-title">Getting to the trailhead</h2>
+  <p class="visit__lead" sid="lead">The car park is a ten minute walk from the village hall. Follow the signs for the lower path.</p>
+  <figure class="visit__map" sid="map">
+    <div class="visit__map-box" sid="map-box"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-3.10%2C54.40%2C-3.00%2C54.45" title="Map of the trailhead car park" width="600" height="320" loading="lazy" referrerpolicy="no-referrer" sid="frame"></iframe></div>
+    <figcaption sid="map-cap">Map data from OpenStreetMap contributors.</figcaption>
+  </figure>
+  <ul class="visit__tips" sid="tips">
+    <li sid="tip-1">Parking costs $5 for the day, paid at the machine.</li>
+    <li sid="tip-2">The path is steep after the second gate.</li>
+    <li sid="tip-3">Dogs must be kept on a lead from April to July.</li>
+  </ul>
+  <div class="visit__video" sid="video"><button type="button" class="video__facade" data-embed="https://www.youtube-nocookie.com/embed/abc123XYZ00" aria-label="Play: walk through the lower path" sid="yt-facade">Play video</button></div>
+</section>
+
+--- edit: editor-iframe-title-first
+kind: reformat
+actor: editor
+note: A developer writes title before src on both iframes. Only the attribute order changes.
+---
+<section class="visit" sid="visit">
+  <h2 sid="v-title">Getting to the trailhead</h2>
+  <p class="visit__lead" sid="lead">The car park is a ten minute walk from the village hall. Follow the signs for the lower path.</p>
+  <figure class="visit__map" sid="map">
+    <div class="visit__map-box" sid="map-box"><iframe title="Map of the trailhead car park" src="https://www.openstreetmap.org/export/embed.html?bbox=-3.10%2C54.40%2C-3.00%2C54.45" width="600" height="320" loading="lazy" referrerpolicy="no-referrer" sid="frame"></iframe></div>
+    <figcaption sid="map-cap">Map data from OpenStreetMap contributors.</figcaption>
+  </figure>
+  <ul class="visit__tips" sid="tips">
+    <li sid="tip-1">Parking costs $5 for the day, paid at the machine.</li>
+    <li sid="tip-2">The path is steep after the second gate.</li>
+    <li sid="tip-3">Dogs must be kept on a lead from April to July.</li>
+  </ul>
+  <div class="visit__video" sid="video"><iframe title="Walk through the lower path" src="https://www.youtube-nocookie.com/embed/abc123XYZ00" width="560" height="315" allow="fullscreen" sid="yt"></iframe></div>
+</section>
+
+--- both: map-zoom-in + agent-sandbox-and-video-title
+<section class="visit" sid="visit">
+  <h2 sid="v-title">Getting to the trailhead</h2>
+  <p class="visit__lead" sid="lead">The car park is a ten minute walk from the village hall. Follow the signs for the lower path.</p>
+  <figure class="visit__map" sid="map">
+    <div class="visit__map-box" sid="map-box"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-3.08%2C54.41%2C-3.02%2C54.44" title="Map of the trailhead car park" width="600" height="320" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin" sid="frame"></iframe></div>
+    <figcaption sid="map-cap">Map data from OpenStreetMap contributors.</figcaption>
+  </figure>
+  <ul class="visit__tips" sid="tips">
+    <li sid="tip-1">Parking costs $5 for the day, paid at the machine.</li>
+    <li sid="tip-2">The path is steep after the second gate.</li>
+    <li sid="tip-3">Dogs must be kept on a lead from April to July.</li>
+  </ul>
+  <div class="visit__video" sid="video"><iframe src="https://www.youtube-nocookie.com/embed/abc123XYZ00" title="Video: a walk along the lower path" width="560" height="315" allow="fullscreen" sandbox="allow-scripts allow-same-origin allow-presentation" sid="yt"></iframe></div>
+</section>
+
+=== base: lighthouse-tour-video-tracks
+context: Tour page with a video element holding two source elements, two caption tracks and fallback text with a download link, plus a figcaption and a short facts list that repeats the languages.
+tags: media, video, source-track, derived-values, repeated-siblings, compact
+
+--- before
+<section class="tour" sid="tour"><h2 sid="t-title">Take the lighthouse tour</h2><figure class="tour__media" sid="media"><video class="tour__video" poster="/img/lighthouse-poster.jpg" controls preload="metadata" width="640" height="360" sid="video"><source src="/video/tour.webm" type="video/webm" sid="src-webm"><source src="/video/tour.mp4" type="video/mp4" sid="src-mp4"><track kind="captions" srclang="en" src="/video/tour.en.vtt" label="English" default sid="trk-en"><track kind="captions" srclang="es" src="/video/tour.es.vtt" label="Spanish" sid="trk-es">Your browser cannot play this video. <a href="/video/tour.mp4" sid="dl">Download the tour</a>.</video><figcaption sid="media-cap">A twelve minute walk up all 138 steps.</figcaption></figure><dl class="tour__facts" sid="facts"><dt sid="dt-1">Length</dt><dd sid="dd-1">12 minutes</dd><dt sid="dt-2">Languages</dt><dd sid="dd-2">English, Spanish</dd></dl></section>
+
+--- edit: agent-autoplay-muted-loop
+kind: attr-change
+actor: agent
+note: An agent makes the video autoplay as a muted loop by adding autoplay, muted, loop and playsinline.
+---
+<section class="tour" sid="tour"><h2 sid="t-title">Take the lighthouse tour</h2><figure class="tour__media" sid="media"><video class="tour__video" poster="/img/lighthouse-poster.jpg" controls autoplay muted loop playsinline preload="metadata" width="640" height="360" sid="video"><source src="/video/tour.webm" type="video/webm" sid="src-webm"><source src="/video/tour.mp4" type="video/mp4" sid="src-mp4"><track kind="captions" srclang="en" src="/video/tour.en.vtt" label="English" default sid="trk-en"><track kind="captions" srclang="es" src="/video/tour.es.vtt" label="Spanish" sid="trk-es">Your browser cannot play this video. <a href="/video/tour.mp4" sid="dl">Download the tour</a>.</video><figcaption sid="media-cap">A twelve minute walk up all 138 steps.</figcaption></figure><dl class="tour__facts" sid="facts"><dt sid="dt-1">Length</dt><dd sid="dd-1">12 minutes</dd><dt sid="dt-2">Languages</dt><dd sid="dd-2">English, Spanish</dd></dl></section>
+
+--- edit: prefer-mp4-first
+kind: reorder
+actor: user
+note: Moves the mp4 source in front of the webm source.
+---
+<section class="tour" sid="tour"><h2 sid="t-title">Take the lighthouse tour</h2><figure class="tour__media" sid="media"><video class="tour__video" poster="/img/lighthouse-poster.jpg" controls preload="metadata" width="640" height="360" sid="video"><source src="/video/tour.mp4" type="video/mp4" sid="src-mp4"><source src="/video/tour.webm" type="video/webm" sid="src-webm"><track kind="captions" srclang="en" src="/video/tour.en.vtt" label="English" default sid="trk-en"><track kind="captions" srclang="es" src="/video/tour.es.vtt" label="Spanish" sid="trk-es">Your browser cannot play this video. <a href="/video/tour.mp4" sid="dl">Download the tour</a>.</video><figcaption sid="media-cap">A twelve minute walk up all 138 steps.</figcaption></figure><dl class="tour__facts" sid="facts"><dt sid="dt-1">Length</dt><dd sid="dd-1">12 minutes</dd><dt sid="dt-2">Languages</dt><dd sid="dd-2">English, Spanish</dd></dl></section>
+
+--- edit: add-french-track
+kind: insert-element, text-edit
+actor: user
+note: Adds a French caption track after the Spanish one and adds French to the languages fact.
+---
+<section class="tour" sid="tour"><h2 sid="t-title">Take the lighthouse tour</h2><figure class="tour__media" sid="media"><video class="tour__video" poster="/img/lighthouse-poster.jpg" controls preload="metadata" width="640" height="360" sid="video"><source src="/video/tour.webm" type="video/webm" sid="src-webm"><source src="/video/tour.mp4" type="video/mp4" sid="src-mp4"><track kind="captions" srclang="en" src="/video/tour.en.vtt" label="English" default sid="trk-en"><track kind="captions" srclang="es" src="/video/tour.es.vtt" label="Spanish" sid="trk-es"><track kind="captions" srclang="fr" src="/video/tour.fr.vtt" label="French" sid="trk-fr">Your browser cannot play this video. <a href="/video/tour.mp4" sid="dl">Download the tour</a>.</video><figcaption sid="media-cap">A twelve minute walk up all 138 steps.</figcaption></figure><dl class="tour__facts" sid="facts"><dt sid="dt-1">Length</dt><dd sid="dd-1">12 minutes</dd><dt sid="dt-2">Languages</dt><dd sid="dd-2">English, Spanish, French</dd></dl></section>
+
+--- edit: delete-spanish-track
+kind: delete-element, text-edit
+actor: user
+note: Removes the Spanish caption track and removes Spanish from the languages fact.
+---
+<section class="tour" sid="tour"><h2 sid="t-title">Take the lighthouse tour</h2><figure class="tour__media" sid="media"><video class="tour__video" poster="/img/lighthouse-poster.jpg" controls preload="metadata" width="640" height="360" sid="video"><source src="/video/tour.webm" type="video/webm" sid="src-webm"><source src="/video/tour.mp4" type="video/mp4" sid="src-mp4"><track kind="captions" srclang="en" src="/video/tour.en.vtt" label="English" default sid="trk-en">Your browser cannot play this video. <a href="/video/tour.mp4" sid="dl">Download the tour</a>.</video><figcaption sid="media-cap">A twelve minute walk up all 138 steps.</figcaption></figure><dl class="tour__facts" sid="facts"><dt sid="dt-1">Length</dt><dd sid="dd-1">12 minutes</dd><dt sid="dt-2">Languages</dt><dd sid="dd-2">English</dd></dl></section>
+
+--- edit: poster-webp-and-no-preload
+kind: attr-change, multi
+actor: app
+note: An optimiser script points the poster at a webp file and changes preload from metadata to none.
+---
+<section class="tour" sid="tour"><h2 sid="t-title">Take the lighthouse tour</h2><figure class="tour__media" sid="media"><video class="tour__video" poster="/img/lighthouse-poster.webp" controls preload="none" width="640" height="360" sid="video"><source src="/video/tour.webm" type="video/webm" sid="src-webm"><source src="/video/tour.mp4" type="video/mp4" sid="src-mp4"><track kind="captions" srclang="en" src="/video/tour.en.vtt" label="English" default sid="trk-en"><track kind="captions" srclang="es" src="/video/tour.es.vtt" label="Spanish" sid="trk-es">Your browser cannot play this video. <a href="/video/tour.mp4" sid="dl">Download the tour</a>.</video><figcaption sid="media-cap">A twelve minute walk up all 138 steps.</figcaption></figure><dl class="tour__facts" sid="facts"><dt sid="dt-1">Length</dt><dd sid="dd-1">12 minutes</dd><dt sid="dt-2">Languages</dt><dd sid="dd-2">English, Spanish</dd></dl></section>
+
+--- edit: editor-one-child-per-line
+kind: reformat
+actor: editor
+note: A developer puts each child of the video element on its own line, which adds whitespace text nodes between the sources, tracks and fallback text.
+---
+<section class="tour" sid="tour"><h2 sid="t-title">Take the lighthouse tour</h2><figure class="tour__media" sid="media"><video class="tour__video" poster="/img/lighthouse-poster.jpg" controls preload="metadata" width="640" height="360" sid="video">
+  <source src="/video/tour.webm" type="video/webm" sid="src-webm">
+  <source src="/video/tour.mp4" type="video/mp4" sid="src-mp4">
+  <track kind="captions" srclang="en" src="/video/tour.en.vtt" label="English" default sid="trk-en">
+  <track kind="captions" srclang="es" src="/video/tour.es.vtt" label="Spanish" sid="trk-es">
+  Your browser cannot play this video. <a href="/video/tour.mp4" sid="dl">Download the tour</a>.</video><figcaption sid="media-cap">A twelve minute walk up all 138 steps.</figcaption></figure><dl class="tour__facts" sid="facts"><dt sid="dt-1">Length</dt><dd sid="dd-1">12 minutes</dd><dt sid="dt-2">Languages</dt><dd sid="dd-2">English, Spanish</dd></dl></section>
+
+--- both: prefer-mp4-first + add-french-track
+<section class="tour" sid="tour"><h2 sid="t-title">Take the lighthouse tour</h2><figure class="tour__media" sid="media"><video class="tour__video" poster="/img/lighthouse-poster.jpg" controls preload="metadata" width="640" height="360" sid="video"><source src="/video/tour.mp4" type="video/mp4" sid="src-mp4"><source src="/video/tour.webm" type="video/webm" sid="src-webm"><track kind="captions" srclang="en" src="/video/tour.en.vtt" label="English" default sid="trk-en"><track kind="captions" srclang="es" src="/video/tour.es.vtt" label="Spanish" sid="trk-es"><track kind="captions" srclang="fr" src="/video/tour.fr.vtt" label="French" sid="trk-fr">Your browser cannot play this video. <a href="/video/tour.mp4" sid="dl">Download the tour</a>.</video><figcaption sid="media-cap">A twelve minute walk up all 138 steps.</figcaption></figure><dl class="tour__facts" sid="facts"><dt sid="dt-1">Length</dt><dd sid="dd-1">12 minutes</dd><dt sid="dt-2">Languages</dt><dd sid="dd-2">English, Spanish, French</dd></dl></section>
+
+=== base: bakery-podcast-audio-episodes
+context: Podcast page with three episode articles, each with a title, date and length, show notes and an audio element with a download link as fallback; the newest episode has two note paragraphs.
+tags: media, audio, repeated-siblings, near-identical-cards, pretty-printed
+
+--- before
+<section class="episodes" sid="episodes">
+  <h2 sid="ep-title">Latest episodes</h2>
+  <article class="episode" data-ep="41" sid="ep-41">
+    <h3 sid="h-41">41. Bread before breakfast</h3>
+    <p class="episode__meta" sid="meta-41"><time datetime="2026-11-27">27 November</time>, 34 minutes</p>
+    <p class="episode__notes" sid="notes-41">Host Ruth talks with a night baker about shaping loaves at four in the morning.</p>
+    <p class="episode__notes" sid="notes2-41">Recommended listening for anyone who has ever burned a loaf.</p>
+    <audio controls preload="none" src="/audio/ep41.mp3" sid="au-41">Your browser does not support audio. <a href="/audio/ep41.mp3" sid="dl-41">Download episode 41</a>.</audio>
+  </article>
+  <article class="episode" data-ep="40" sid="ep-40">
+    <h3 sid="h-40">40. The oven that would not heat</h3>
+    <p class="episode__meta" sid="meta-40"><time datetime="2026-11-20">20 November</time>, 29 minutes</p>
+    <p class="episode__notes" sid="notes-40">A repair engineer explains why most oven faults come down to one small part.</p>
+    <audio controls preload="none" src="/audio/ep40.mp3" sid="au-40">Your browser does not support audio. <a href="/audio/ep40.mp3" sid="dl-40">Download episode 40</a>.</audio>
+  </article>
+  <article class="episode" data-ep="39" sid="ep-39">
+    <h3 sid="h-39">39. Winter markets</h3>
+    <p class="episode__meta" sid="meta-39"><time datetime="2026-11-13">13 November</time>, 31 minutes</p>
+    <p class="episode__notes" sid="notes-39">Stall holders share how they keep warm and what sells best in the cold.</p>
+    <audio controls preload="none" src="/audio/ep39.mp3" sid="au-39">Your browser does not support audio. <a href="/audio/ep39.mp3" sid="dl-39">Download episode 39</a>.</audio>
+  </article>
+</section>
+
+--- edit: agent-join-ep41-notes
+kind: join-block, delete-element
+actor: agent
+note: An agent joins the two note paragraphs of episode 41 into one paragraph.
+---
+<section class="episodes" sid="episodes">
+  <h2 sid="ep-title">Latest episodes</h2>
+  <article class="episode" data-ep="41" sid="ep-41">
+    <h3 sid="h-41">41. Bread before breakfast</h3>
+    <p class="episode__meta" sid="meta-41"><time datetime="2026-11-27">27 November</time>, 34 minutes</p>
+    <p class="episode__notes" sid="notes-41">Host Ruth talks with a night baker about shaping loaves at four in the morning. Recommended listening for anyone who has ever burned a loaf.</p>
+    <audio controls preload="none" src="/audio/ep41.mp3" sid="au-41">Your browser does not support audio. <a href="/audio/ep41.mp3" sid="dl-41">Download episode 41</a>.</audio>
+  </article>
+  <article class="episode" data-ep="40" sid="ep-40">
+    <h3 sid="h-40">40. The oven that would not heat</h3>
+    <p class="episode__meta" sid="meta-40"><time datetime="2026-11-20">20 November</time>, 29 minutes</p>
+    <p class="episode__notes" sid="notes-40">A repair engineer explains why most oven faults come down to one small part.</p>
+    <audio controls preload="none" src="/audio/ep40.mp3" sid="au-40">Your browser does not support audio. <a href="/audio/ep40.mp3" sid="dl-40">Download episode 40</a>.</audio>
+  </article>
+  <article class="episode" data-ep="39" sid="ep-39">
+    <h3 sid="h-39">39. Winter markets</h3>
+    <p class="episode__meta" sid="meta-39"><time datetime="2026-11-13">13 November</time>, 31 minutes</p>
+    <p class="episode__notes" sid="notes-39">Stall holders share how they keep warm and what sells best in the cold.</p>
+    <audio controls preload="none" src="/audio/ep39.mp3" sid="au-39">Your browser does not support audio. <a href="/audio/ep39.mp3" sid="dl-39">Download episode 39</a>.</audio>
+  </article>
+</section>
+
+--- edit: ep40-title-reworded
+kind: text-edit
+actor: user
+note: Rewords the title of episode 40 to The oven that never heated.
+---
+<section class="episodes" sid="episodes">
+  <h2 sid="ep-title">Latest episodes</h2>
+  <article class="episode" data-ep="41" sid="ep-41">
+    <h3 sid="h-41">41. Bread before breakfast</h3>
+    <p class="episode__meta" sid="meta-41"><time datetime="2026-11-27">27 November</time>, 34 minutes</p>
+    <p class="episode__notes" sid="notes-41">Host Ruth talks with a night baker about shaping loaves at four in the morning.</p>
+    <p class="episode__notes" sid="notes2-41">Recommended listening for anyone who has ever burned a loaf.</p>
+    <audio controls preload="none" src="/audio/ep41.mp3" sid="au-41">Your browser does not support audio. <a href="/audio/ep41.mp3" sid="dl-41">Download episode 41</a>.</audio>
+  </article>
+  <article class="episode" data-ep="40" sid="ep-40">
+    <h3 sid="h-40">40. The oven that never heated</h3>
+    <p class="episode__meta" sid="meta-40"><time datetime="2026-11-20">20 November</time>, 29 minutes</p>
+    <p class="episode__notes" sid="notes-40">A repair engineer explains why most oven faults come down to one small part.</p>
+    <audio controls preload="none" src="/audio/ep40.mp3" sid="au-40">Your browser does not support audio. <a href="/audio/ep40.mp3" sid="dl-40">Download episode 40</a>.</audio>
+  </article>
+  <article class="episode" data-ep="39" sid="ep-39">
+    <h3 sid="h-39">39. Winter markets</h3>
+    <p class="episode__meta" sid="meta-39"><time datetime="2026-11-13">13 November</time>, 31 minutes</p>
+    <p class="episode__notes" sid="notes-39">Stall holders share how they keep warm and what sells best in the cold.</p>
+    <audio controls preload="none" src="/audio/ep39.mp3" sid="au-39">Your browser does not support audio. <a href="/audio/ep39.mp3" sid="dl-39">Download episode 39</a>.</audio>
+  </article>
+</section>
+
+--- edit: delete-ep39
+kind: delete-element
+actor: user
+note: Deletes the whole episode 39 article.
+---
+<section class="episodes" sid="episodes">
+  <h2 sid="ep-title">Latest episodes</h2>
+  <article class="episode" data-ep="41" sid="ep-41">
+    <h3 sid="h-41">41. Bread before breakfast</h3>
+    <p class="episode__meta" sid="meta-41"><time datetime="2026-11-27">27 November</time>, 34 minutes</p>
+    <p class="episode__notes" sid="notes-41">Host Ruth talks with a night baker about shaping loaves at four in the morning.</p>
+    <p class="episode__notes" sid="notes2-41">Recommended listening for anyone who has ever burned a loaf.</p>
+    <audio controls preload="none" src="/audio/ep41.mp3" sid="au-41">Your browser does not support audio. <a href="/audio/ep41.mp3" sid="dl-41">Download episode 41</a>.</audio>
+  </article>
+  <article class="episode" data-ep="40" sid="ep-40">
+    <h3 sid="h-40">40. The oven that would not heat</h3>
+    <p class="episode__meta" sid="meta-40"><time datetime="2026-11-20">20 November</time>, 29 minutes</p>
+    <p class="episode__notes" sid="notes-40">A repair engineer explains why most oven faults come down to one small part.</p>
+    <audio controls preload="none" src="/audio/ep40.mp3" sid="au-40">Your browser does not support audio. <a href="/audio/ep40.mp3" sid="dl-40">Download episode 40</a>.</audio>
+  </article>
+</section>
+
+--- edit: feed-adds-ep42
+kind: insert-element
+actor: app
+note: The feed importer adds the new episode 42 article above episode 41.
+---
+<section class="episodes" sid="episodes">
+  <h2 sid="ep-title">Latest episodes</h2>
+  <article class="episode" data-ep="42" sid="ep-42">
+    <h3 sid="h-42">42. Sourdough starters, a field guide</h3>
+    <p class="episode__meta" sid="meta-42"><time datetime="2026-12-04">4 December</time>, 38 minutes</p>
+    <p class="episode__notes" sid="notes-42">Ruth and three listeners compare starters that are between two and nine years old.</p>
+    <audio controls preload="none" src="/audio/ep42.mp3" sid="au-42">Your browser does not support audio. <a href="/audio/ep42.mp3" sid="dl-42">Download episode 42</a>.</audio>
+  </article>
+  <article class="episode" data-ep="41" sid="ep-41">
+    <h3 sid="h-41">41. Bread before breakfast</h3>
+    <p class="episode__meta" sid="meta-41"><time datetime="2026-11-27">27 November</time>, 34 minutes</p>
+    <p class="episode__notes" sid="notes-41">Host Ruth talks with a night baker about shaping loaves at four in the morning.</p>
+    <p class="episode__notes" sid="notes2-41">Recommended listening for anyone who has ever burned a loaf.</p>
+    <audio controls preload="none" src="/audio/ep41.mp3" sid="au-41">Your browser does not support audio. <a href="/audio/ep41.mp3" sid="dl-41">Download episode 41</a>.</audio>
+  </article>
+  <article class="episode" data-ep="40" sid="ep-40">
+    <h3 sid="h-40">40. The oven that would not heat</h3>
+    <p class="episode__meta" sid="meta-40"><time datetime="2026-11-20">20 November</time>, 29 minutes</p>
+    <p class="episode__notes" sid="notes-40">A repair engineer explains why most oven faults come down to one small part.</p>
+    <audio controls preload="none" src="/audio/ep40.mp3" sid="au-40">Your browser does not support audio. <a href="/audio/ep40.mp3" sid="dl-40">Download episode 40</a>.</audio>
+  </article>
+  <article class="episode" data-ep="39" sid="ep-39">
+    <h3 sid="h-39">39. Winter markets</h3>
+    <p class="episode__meta" sid="meta-39"><time datetime="2026-11-13">13 November</time>, 31 minutes</p>
+    <p class="episode__notes" sid="notes-39">Stall holders share how they keep warm and what sells best in the cold.</p>
+    <audio controls preload="none" src="/audio/ep39.mp3" sid="au-39">Your browser does not support audio. <a href="/audio/ep39.mp3" sid="dl-39">Download episode 39</a>.</audio>
+  </article>
+</section>
+
+--- edit: agent-audio-preload-metadata
+kind: attr-change
+actor: agent
+note: An agent changes preload from none to metadata on every audio element.
+---
+<section class="episodes" sid="episodes">
+  <h2 sid="ep-title">Latest episodes</h2>
+  <article class="episode" data-ep="41" sid="ep-41">
+    <h3 sid="h-41">41. Bread before breakfast</h3>
+    <p class="episode__meta" sid="meta-41"><time datetime="2026-11-27">27 November</time>, 34 minutes</p>
+    <p class="episode__notes" sid="notes-41">Host Ruth talks with a night baker about shaping loaves at four in the morning.</p>
+    <p class="episode__notes" sid="notes2-41">Recommended listening for anyone who has ever burned a loaf.</p>
+    <audio controls preload="metadata" src="/audio/ep41.mp3" sid="au-41">Your browser does not support audio. <a href="/audio/ep41.mp3" sid="dl-41">Download episode 41</a>.</audio>
+  </article>
+  <article class="episode" data-ep="40" sid="ep-40">
+    <h3 sid="h-40">40. The oven that would not heat</h3>
+    <p class="episode__meta" sid="meta-40"><time datetime="2026-11-20">20 November</time>, 29 minutes</p>
+    <p class="episode__notes" sid="notes-40">A repair engineer explains why most oven faults come down to one small part.</p>
+    <audio controls preload="metadata" src="/audio/ep40.mp3" sid="au-40">Your browser does not support audio. <a href="/audio/ep40.mp3" sid="dl-40">Download episode 40</a>.</audio>
+  </article>
+  <article class="episode" data-ep="39" sid="ep-39">
+    <h3 sid="h-39">39. Winter markets</h3>
+    <p class="episode__meta" sid="meta-39"><time datetime="2026-11-13">13 November</time>, 31 minutes</p>
+    <p class="episode__notes" sid="notes-39">Stall holders share how they keep warm and what sells best in the cold.</p>
+    <audio controls preload="metadata" src="/audio/ep39.mp3" sid="au-39">Your browser does not support audio. <a href="/audio/ep39.mp3" sid="dl-39">Download episode 39</a>.</audio>
+  </article>
+</section>
+
+--- edit: editor-audio-source-element
+kind: insert-element, attr-change, multi
+actor: editor
+note: A developer moves the audio address from the src attribute into a source element with a type, for every episode.
+---
+<section class="episodes" sid="episodes">
+  <h2 sid="ep-title">Latest episodes</h2>
+  <article class="episode" data-ep="41" sid="ep-41">
+    <h3 sid="h-41">41. Bread before breakfast</h3>
+    <p class="episode__meta" sid="meta-41"><time datetime="2026-11-27">27 November</time>, 34 minutes</p>
+    <p class="episode__notes" sid="notes-41">Host Ruth talks with a night baker about shaping loaves at four in the morning.</p>
+    <p class="episode__notes" sid="notes2-41">Recommended listening for anyone who has ever burned a loaf.</p>
+    <audio controls preload="none" sid="au-41"><source src="/audio/ep41.mp3" type="audio/mpeg">Your browser does not support audio. <a href="/audio/ep41.mp3" sid="dl-41">Download episode 41</a>.</audio>
+  </article>
+  <article class="episode" data-ep="40" sid="ep-40">
+    <h3 sid="h-40">40. The oven that would not heat</h3>
+    <p class="episode__meta" sid="meta-40"><time datetime="2026-11-20">20 November</time>, 29 minutes</p>
+    <p class="episode__notes" sid="notes-40">A repair engineer explains why most oven faults come down to one small part.</p>
+    <audio controls preload="none" sid="au-40"><source src="/audio/ep40.mp3" type="audio/mpeg">Your browser does not support audio. <a href="/audio/ep40.mp3" sid="dl-40">Download episode 40</a>.</audio>
+  </article>
+  <article class="episode" data-ep="39" sid="ep-39">
+    <h3 sid="h-39">39. Winter markets</h3>
+    <p class="episode__meta" sid="meta-39"><time datetime="2026-11-13">13 November</time>, 31 minutes</p>
+    <p class="episode__notes" sid="notes-39">Stall holders share how they keep warm and what sells best in the cold.</p>
+    <audio controls preload="none" sid="au-39"><source src="/audio/ep39.mp3" type="audio/mpeg">Your browser does not support audio. <a href="/audio/ep39.mp3" sid="dl-39">Download episode 39</a>.</audio>
+  </article>
+</section>
+
+--- both: ep40-title-reworded + feed-adds-ep42
+<section class="episodes" sid="episodes">
+  <h2 sid="ep-title">Latest episodes</h2>
+  <article class="episode" data-ep="42" sid="ep-42">
+    <h3 sid="h-42">42. Sourdough starters, a field guide</h3>
+    <p class="episode__meta" sid="meta-42"><time datetime="2026-12-04">4 December</time>, 38 minutes</p>
+    <p class="episode__notes" sid="notes-42">Ruth and three listeners compare starters that are between two and nine years old.</p>
+    <audio controls preload="none" src="/audio/ep42.mp3" sid="au-42">Your browser does not support audio. <a href="/audio/ep42.mp3" sid="dl-42">Download episode 42</a>.</audio>
+  </article>
+  <article class="episode" data-ep="41" sid="ep-41">
+    <h3 sid="h-41">41. Bread before breakfast</h3>
+    <p class="episode__meta" sid="meta-41"><time datetime="2026-11-27">27 November</time>, 34 minutes</p>
+    <p class="episode__notes" sid="notes-41">Host Ruth talks with a night baker about shaping loaves at four in the morning.</p>
+    <p class="episode__notes" sid="notes2-41">Recommended listening for anyone who has ever burned a loaf.</p>
+    <audio controls preload="none" src="/audio/ep41.mp3" sid="au-41">Your browser does not support audio. <a href="/audio/ep41.mp3" sid="dl-41">Download episode 41</a>.</audio>
+  </article>
+  <article class="episode" data-ep="40" sid="ep-40">
+    <h3 sid="h-40">40. The oven that never heated</h3>
+    <p class="episode__meta" sid="meta-40"><time datetime="2026-11-20">20 November</time>, 29 minutes</p>
+    <p class="episode__notes" sid="notes-40">A repair engineer explains why most oven faults come down to one small part.</p>
+    <audio controls preload="none" src="/audio/ep40.mp3" sid="au-40">Your browser does not support audio. <a href="/audio/ep40.mp3" sid="dl-40">Download episode 40</a>.</audio>
+  </article>
+  <article class="episode" data-ep="39" sid="ep-39">
+    <h3 sid="h-39">39. Winter markets</h3>
+    <p class="episode__meta" sid="meta-39"><time datetime="2026-11-13">13 November</time>, 31 minutes</p>
+    <p class="episode__notes" sid="notes-39">Stall holders share how they keep warm and what sells best in the cold.</p>
+    <audio controls preload="none" src="/audio/ep39.mp3" sid="au-39">Your browser does not support audio. <a href="/audio/ep39.mp3" sid="dl-39">Download episode 39</a>.</audio>
+  </article>
+</section>
+
+=== base: weekly-visits-canvas-chart
+context: Visits chart drawn on a canvas from a data-series attribute, with an accessible fallback text, a heading and a description that the canvas points to by id, a legend, a total and an export button.
+tags: media, canvas, derived-values, aria-state, has-ids, pretty-printed
+
+--- before
+<section class="chart" sid="chart">
+  <h2 id="chart-title" sid="c-title">Visits this week</h2>
+  <p id="chart-desc" class="chart__desc" sid="c-desc">Monday 420, Tuesday 510, Wednesday 480, Thursday 630, Friday 705.</p>
+  <div class="chart__frame" sid="frame">
+    <canvas class="chart__canvas" width="600" height="300" data-type="bar" data-series="420,510,480,630,705" aria-labelledby="chart-title" aria-describedby="chart-desc" role="img" sid="cv">Bar chart of visits: Monday 420 up to Friday 705.</canvas>
+  </div>
+  <ul class="chart__legend" sid="legend">
+    <li sid="lg-1"><span class="swatch swatch--primary"></span>Visits</li>
+    <li sid="lg-2"><span class="swatch swatch--muted"></span>Last week</li>
+  </ul>
+  <p class="chart__total" sid="total">Total: 2,745</p>
+  <button type="button" class="link" data-act="export" sid="export">Export CSV</button>
+</section>
+
+--- edit: thursday-correction
+kind: attr-change, text-edit, multi
+actor: user
+note: Corrects Thursday from 630 to 660 visits: the data-series attribute, the description and the total all change.
+---
+<section class="chart" sid="chart">
+  <h2 id="chart-title" sid="c-title">Visits this week</h2>
+  <p id="chart-desc" class="chart__desc" sid="c-desc">Monday 420, Tuesday 510, Wednesday 480, Thursday 660, Friday 705.</p>
+  <div class="chart__frame" sid="frame">
+    <canvas class="chart__canvas" width="600" height="300" data-type="bar" data-series="420,510,480,660,705" aria-labelledby="chart-title" aria-describedby="chart-desc" role="img" sid="cv">Bar chart of visits: Monday 420 up to Friday 705.</canvas>
+  </div>
+  <ul class="chart__legend" sid="legend">
+    <li sid="lg-1"><span class="swatch swatch--primary"></span>Visits</li>
+    <li sid="lg-2"><span class="swatch swatch--muted"></span>Last week</li>
+  </ul>
+  <p class="chart__total" sid="total">Total: 2,775</p>
+  <button type="button" class="link" data-act="export" sid="export">Export CSV</button>
+</section>
+
+--- edit: saturday-arrives
+kind: attr-change, text-edit, multi
+actor: app
+note: Saturday data arrives: 390 is added to the end of the data-series attribute, the description and the total.
+---
+<section class="chart" sid="chart">
+  <h2 id="chart-title" sid="c-title">Visits this week</h2>
+  <p id="chart-desc" class="chart__desc" sid="c-desc">Monday 420, Tuesday 510, Wednesday 480, Thursday 630, Friday 705, Saturday 390.</p>
+  <div class="chart__frame" sid="frame">
+    <canvas class="chart__canvas" width="600" height="300" data-type="bar" data-series="420,510,480,630,705,390" aria-labelledby="chart-title" aria-describedby="chart-desc" role="img" sid="cv">Bar chart of visits: Monday 420 up to Friday 705.</canvas>
+  </div>
+  <ul class="chart__legend" sid="legend">
+    <li sid="lg-1"><span class="swatch swatch--primary"></span>Visits</li>
+    <li sid="lg-2"><span class="swatch swatch--muted"></span>Last week</li>
+  </ul>
+  <p class="chart__total" sid="total">Total: 3,135</p>
+  <button type="button" class="link" data-act="export" sid="export">Export CSV</button>
+</section>
+
+--- edit: agent-hidpi-canvas
+kind: attr-change, multi
+actor: agent
+note: An agent doubles the canvas pixel size for sharp rendering and adds an inline style that keeps its displayed size.
+---
+<section class="chart" sid="chart">
+  <h2 id="chart-title" sid="c-title">Visits this week</h2>
+  <p id="chart-desc" class="chart__desc" sid="c-desc">Monday 420, Tuesday 510, Wednesday 480, Thursday 630, Friday 705.</p>
+  <div class="chart__frame" sid="frame">
+    <canvas class="chart__canvas" width="1200" height="600" style="width: 600px; height: 300px" data-type="bar" data-series="420,510,480,630,705" aria-labelledby="chart-title" aria-describedby="chart-desc" role="img" sid="cv">Bar chart of visits: Monday 420 up to Friday 705.</canvas>
+  </div>
+  <ul class="chart__legend" sid="legend">
+    <li sid="lg-1"><span class="swatch swatch--primary"></span>Visits</li>
+    <li sid="lg-2"><span class="swatch swatch--muted"></span>Last week</li>
+  </ul>
+  <p class="chart__total" sid="total">Total: 2,745</p>
+  <button type="button" class="link" data-act="export" sid="export">Export CSV</button>
+</section>
+
+--- edit: editor-rename-chart-ids
+kind: id-change, attr-change, multi
+actor: editor
+note: A developer renames the ids chart-title and chart-desc to visits-title and visits-desc and updates the aria-labelledby and aria-describedby values that point to them.
+---
+<section class="chart" sid="chart">
+  <h2 id="visits-title" sid="c-title">Visits this week</h2>
+  <p id="visits-desc" class="chart__desc" sid="c-desc">Monday 420, Tuesday 510, Wednesday 480, Thursday 630, Friday 705.</p>
+  <div class="chart__frame" sid="frame">
+    <canvas class="chart__canvas" width="600" height="300" data-type="bar" data-series="420,510,480,630,705" aria-labelledby="visits-title" aria-describedby="visits-desc" role="img" sid="cv">Bar chart of visits: Monday 420 up to Friday 705.</canvas>
+  </div>
+  <ul class="chart__legend" sid="legend">
+    <li sid="lg-1"><span class="swatch swatch--primary"></span>Visits</li>
+    <li sid="lg-2"><span class="swatch swatch--muted"></span>Last week</li>
+  </ul>
+  <p class="chart__total" sid="total">Total: 2,745</p>
+  <button type="button" class="link" data-act="export" sid="export">Export CSV</button>
+</section>
+
+--- edit: legend-previous-week
+kind: text-edit
+actor: user
+note: Changes the second legend label from Last week to Previous week.
+---
+<section class="chart" sid="chart">
+  <h2 id="chart-title" sid="c-title">Visits this week</h2>
+  <p id="chart-desc" class="chart__desc" sid="c-desc">Monday 420, Tuesday 510, Wednesday 480, Thursday 630, Friday 705.</p>
+  <div class="chart__frame" sid="frame">
+    <canvas class="chart__canvas" width="600" height="300" data-type="bar" data-series="420,510,480,630,705" aria-labelledby="chart-title" aria-describedby="chart-desc" role="img" sid="cv">Bar chart of visits: Monday 420 up to Friday 705.</canvas>
+  </div>
+  <ul class="chart__legend" sid="legend">
+    <li sid="lg-1"><span class="swatch swatch--primary"></span>Visits</li>
+    <li sid="lg-2"><span class="swatch swatch--muted"></span>Previous week</li>
+  </ul>
+  <p class="chart__total" sid="total">Total: 2,745</p>
+  <button type="button" class="link" data-act="export" sid="export">Export CSV</button>
+</section>
+
+--- edit: delete-last-week-legend
+kind: delete-element
+actor: user
+note: Deletes the Last week legend item.
+---
+<section class="chart" sid="chart">
+  <h2 id="chart-title" sid="c-title">Visits this week</h2>
+  <p id="chart-desc" class="chart__desc" sid="c-desc">Monday 420, Tuesday 510, Wednesday 480, Thursday 630, Friday 705.</p>
+  <div class="chart__frame" sid="frame">
+    <canvas class="chart__canvas" width="600" height="300" data-type="bar" data-series="420,510,480,630,705" aria-labelledby="chart-title" aria-describedby="chart-desc" role="img" sid="cv">Bar chart of visits: Monday 420 up to Friday 705.</canvas>
+  </div>
+  <ul class="chart__legend" sid="legend">
+    <li sid="lg-1"><span class="swatch swatch--primary"></span>Visits</li>
+  </ul>
+  <p class="chart__total" sid="total">Total: 2,745</p>
+  <button type="button" class="link" data-act="export" sid="export">Export CSV</button>
+</section>
+
+--- both: thursday-correction + agent-hidpi-canvas
+<section class="chart" sid="chart">
+  <h2 id="chart-title" sid="c-title">Visits this week</h2>
+  <p id="chart-desc" class="chart__desc" sid="c-desc">Monday 420, Tuesday 510, Wednesday 480, Thursday 660, Friday 705.</p>
+  <div class="chart__frame" sid="frame">
+    <canvas class="chart__canvas" width="1200" height="600" style="width: 600px; height: 300px" data-type="bar" data-series="420,510,480,660,705" aria-labelledby="chart-title" aria-describedby="chart-desc" role="img" sid="cv">Bar chart of visits: Monday 420 up to Friday 705.</canvas>
+  </div>
+  <ul class="chart__legend" sid="legend">
+    <li sid="lg-1"><span class="swatch swatch--primary"></span>Visits</li>
+    <li sid="lg-2"><span class="swatch swatch--muted"></span>Last week</li>
+  </ul>
+  <p class="chart__total" sid="total">Total: 2,775</p>
+  <button type="button" class="link" data-act="export" sid="export">Export CSV</button>
+</section>
+
+=== base: kitchen-gallery-picture-sources
+context: Gallery of three kitchen photos, each a figure with a picture element that has a wide-screen source and a narrow img with lazy loading, plus a caption.
+tags: media, picture, srcset, repeated-siblings, near-identical-cards, pretty-printed
+
+--- before
+<section class="gallery" sid="gallery">
+  <h2 sid="g-title">Recent kitchens</h2>
+  <div class="gallery__grid" sid="grid">
+    <figure class="shot" sid="shot-1">
+      <picture sid="pic-1"><source media="(min-width: 800px)" srcset="/img/k1-wide.jpg 1x, /img/k1-wide@2x.jpg 2x" sid="src-1"><img src="/img/k1-narrow.jpg" alt="Oak kitchen with a pale green island" width="400" height="300" loading="lazy" sid="img-1"></picture>
+      <figcaption sid="cap-1">Oak and green, Harlow</figcaption>
+    </figure>
+    <figure class="shot" sid="shot-2">
+      <picture sid="pic-2"><source media="(min-width: 800px)" srcset="/img/k2-wide.jpg 1x, /img/k2-wide@2x.jpg 2x" sid="src-2"><img src="/img/k2-narrow.jpg" alt="Slate grey kitchen with brass handles" width="400" height="300" loading="lazy" sid="img-2"></picture>
+      <figcaption sid="cap-2">Slate and brass, Bury</figcaption>
+    </figure>
+    <figure class="shot" sid="shot-3">
+      <picture sid="pic-3"><source media="(min-width: 800px)" srcset="/img/k3-wide.jpg 1x, /img/k3-wide@2x.jpg 2x" sid="src-3"><img src="/img/k3-narrow.jpg" alt="White shaker kitchen with a butcher block counter" width="400" height="300" loading="lazy" sid="img-3"></picture>
+      <figcaption sid="cap-3">White shaker, Chorley</figcaption>
+    </figure>
+  </div>
+</section>
+
+--- edit: fix-third-alt-text
+kind: attr-change
+actor: user
+note: Improves the alt text of the third photo to say the counter is walnut.
+---
+<section class="gallery" sid="gallery">
+  <h2 sid="g-title">Recent kitchens</h2>
+  <div class="gallery__grid" sid="grid">
+    <figure class="shot" sid="shot-1">
+      <picture sid="pic-1"><source media="(min-width: 800px)" srcset="/img/k1-wide.jpg 1x, /img/k1-wide@2x.jpg 2x" sid="src-1"><img src="/img/k1-narrow.jpg" alt="Oak kitchen with a pale green island" width="400" height="300" loading="lazy" sid="img-1"></picture>
+      <figcaption sid="cap-1">Oak and green, Harlow</figcaption>
+    </figure>
+    <figure class="shot" sid="shot-2">
+      <picture sid="pic-2"><source media="(min-width: 800px)" srcset="/img/k2-wide.jpg 1x, /img/k2-wide@2x.jpg 2x" sid="src-2"><img src="/img/k2-narrow.jpg" alt="Slate grey kitchen with brass handles" width="400" height="300" loading="lazy" sid="img-2"></picture>
+      <figcaption sid="cap-2">Slate and brass, Bury</figcaption>
+    </figure>
+    <figure class="shot" sid="shot-3">
+      <picture sid="pic-3"><source media="(min-width: 800px)" srcset="/img/k3-wide.jpg 1x, /img/k3-wide@2x.jpg 2x" sid="src-3"><img src="/img/k3-narrow.jpg" alt="White shaker kitchen with a walnut butcher block counter" width="400" height="300" loading="lazy" sid="img-3"></picture>
+      <figcaption sid="cap-3">White shaker, Chorley</figcaption>
+    </figure>
+  </div>
+</section>
+
+--- edit: agent-add-avif-sources
+kind: insert-element, multi
+actor: agent
+note: An agent adds an avif source before the existing source in every picture element.
+---
+<section class="gallery" sid="gallery">
+  <h2 sid="g-title">Recent kitchens</h2>
+  <div class="gallery__grid" sid="grid">
+    <figure class="shot" sid="shot-1">
+      <picture sid="pic-1"><source media="(min-width: 800px)" srcset="/img/k1-wide.avif 1x, /img/k1-wide@2x.avif 2x" type="image/avif" sid="avif-1"><source media="(min-width: 800px)" srcset="/img/k1-wide.jpg 1x, /img/k1-wide@2x.jpg 2x" sid="src-1"><img src="/img/k1-narrow.jpg" alt="Oak kitchen with a pale green island" width="400" height="300" loading="lazy" sid="img-1"></picture>
+      <figcaption sid="cap-1">Oak and green, Harlow</figcaption>
+    </figure>
+    <figure class="shot" sid="shot-2">
+      <picture sid="pic-2"><source media="(min-width: 800px)" srcset="/img/k2-wide.avif 1x, /img/k2-wide@2x.avif 2x" type="image/avif" sid="avif-2"><source media="(min-width: 800px)" srcset="/img/k2-wide.jpg 1x, /img/k2-wide@2x.jpg 2x" sid="src-2"><img src="/img/k2-narrow.jpg" alt="Slate grey kitchen with brass handles" width="400" height="300" loading="lazy" sid="img-2"></picture>
+      <figcaption sid="cap-2">Slate and brass, Bury</figcaption>
+    </figure>
+    <figure class="shot" sid="shot-3">
+      <picture sid="pic-3"><source media="(min-width: 800px)" srcset="/img/k3-wide.avif 1x, /img/k3-wide@2x.avif 2x" type="image/avif" sid="avif-3"><source media="(min-width: 800px)" srcset="/img/k3-wide.jpg 1x, /img/k3-wide@2x.jpg 2x" sid="src-3"><img src="/img/k3-narrow.jpg" alt="White shaker kitchen with a butcher block counter" width="400" height="300" loading="lazy" sid="img-3"></picture>
+      <figcaption sid="cap-3">White shaker, Chorley</figcaption>
+    </figure>
+  </div>
+</section>
+
+--- edit: newest-shot-first
+kind: reorder
+actor: user
+note: Moves the third figure to the front of the gallery.
+---
+<section class="gallery" sid="gallery">
+  <h2 sid="g-title">Recent kitchens</h2>
+  <div class="gallery__grid" sid="grid">
+    <figure class="shot" sid="shot-3">
+      <picture sid="pic-3"><source media="(min-width: 800px)" srcset="/img/k3-wide.jpg 1x, /img/k3-wide@2x.jpg 2x" sid="src-3"><img src="/img/k3-narrow.jpg" alt="White shaker kitchen with a butcher block counter" width="400" height="300" loading="lazy" sid="img-3"></picture>
+      <figcaption sid="cap-3">White shaker, Chorley</figcaption>
+    </figure>
+    <figure class="shot" sid="shot-1">
+      <picture sid="pic-1"><source media="(min-width: 800px)" srcset="/img/k1-wide.jpg 1x, /img/k1-wide@2x.jpg 2x" sid="src-1"><img src="/img/k1-narrow.jpg" alt="Oak kitchen with a pale green island" width="400" height="300" loading="lazy" sid="img-1"></picture>
+      <figcaption sid="cap-1">Oak and green, Harlow</figcaption>
+    </figure>
+    <figure class="shot" sid="shot-2">
+      <picture sid="pic-2"><source media="(min-width: 800px)" srcset="/img/k2-wide.jpg 1x, /img/k2-wide@2x.jpg 2x" sid="src-2"><img src="/img/k2-narrow.jpg" alt="Slate grey kitchen with brass handles" width="400" height="300" loading="lazy" sid="img-2"></picture>
+      <figcaption sid="cap-2">Slate and brass, Bury</figcaption>
+    </figure>
+  </div>
+</section>
+
+--- edit: delete-slate-shot
+kind: delete-element
+actor: user
+note: Deletes the second figure, the slate and brass kitchen.
+---
+<section class="gallery" sid="gallery">
+  <h2 sid="g-title">Recent kitchens</h2>
+  <div class="gallery__grid" sid="grid">
+    <figure class="shot" sid="shot-1">
+      <picture sid="pic-1"><source media="(min-width: 800px)" srcset="/img/k1-wide.jpg 1x, /img/k1-wide@2x.jpg 2x" sid="src-1"><img src="/img/k1-narrow.jpg" alt="Oak kitchen with a pale green island" width="400" height="300" loading="lazy" sid="img-1"></picture>
+      <figcaption sid="cap-1">Oak and green, Harlow</figcaption>
+    </figure>
+    <figure class="shot" sid="shot-3">
+      <picture sid="pic-3"><source media="(min-width: 800px)" srcset="/img/k3-wide.jpg 1x, /img/k3-wide@2x.jpg 2x" sid="src-3"><img src="/img/k3-narrow.jpg" alt="White shaker kitchen with a butcher block counter" width="400" height="300" loading="lazy" sid="img-3"></picture>
+      <figcaption sid="cap-3">White shaker, Chorley</figcaption>
+    </figure>
+  </div>
+</section>
+
+--- edit: first-image-high-priority
+kind: attr-change
+actor: app
+note: The page script removes lazy loading from the first image and gives it high fetch priority.
+---
+<section class="gallery" sid="gallery">
+  <h2 sid="g-title">Recent kitchens</h2>
+  <div class="gallery__grid" sid="grid">
+    <figure class="shot" sid="shot-1">
+      <picture sid="pic-1"><source media="(min-width: 800px)" srcset="/img/k1-wide.jpg 1x, /img/k1-wide@2x.jpg 2x" sid="src-1"><img src="/img/k1-narrow.jpg" alt="Oak kitchen with a pale green island" width="400" height="300" fetchpriority="high" sid="img-1"></picture>
+      <figcaption sid="cap-1">Oak and green, Harlow</figcaption>
+    </figure>
+    <figure class="shot" sid="shot-2">
+      <picture sid="pic-2"><source media="(min-width: 800px)" srcset="/img/k2-wide.jpg 1x, /img/k2-wide@2x.jpg 2x" sid="src-2"><img src="/img/k2-narrow.jpg" alt="Slate grey kitchen with brass handles" width="400" height="300" loading="lazy" sid="img-2"></picture>
+      <figcaption sid="cap-2">Slate and brass, Bury</figcaption>
+    </figure>
+    <figure class="shot" sid="shot-3">
+      <picture sid="pic-3"><source media="(min-width: 800px)" srcset="/img/k3-wide.jpg 1x, /img/k3-wide@2x.jpg 2x" sid="src-3"><img src="/img/k3-narrow.jpg" alt="White shaker kitchen with a butcher block counter" width="400" height="300" loading="lazy" sid="img-3"></picture>
+      <figcaption sid="cap-3">White shaker, Chorley</figcaption>
+    </figure>
+  </div>
+</section>
+
+--- edit: editor-link-each-picture
+kind: wrap
+actor: editor
+note: A developer wraps every picture element in a link to the project page.
+---
+<section class="gallery" sid="gallery">
+  <h2 sid="g-title">Recent kitchens</h2>
+  <div class="gallery__grid" sid="grid">
+    <figure class="shot" sid="shot-1">
+      <a href="/projects/oak-green" sid="lnk-1"><picture sid="pic-1"><source media="(min-width: 800px)" srcset="/img/k1-wide.jpg 1x, /img/k1-wide@2x.jpg 2x" sid="src-1"><img src="/img/k1-narrow.jpg" alt="Oak kitchen with a pale green island" width="400" height="300" loading="lazy" sid="img-1"></picture></a>
+      <figcaption sid="cap-1">Oak and green, Harlow</figcaption>
+    </figure>
+    <figure class="shot" sid="shot-2">
+      <a href="/projects/slate-brass" sid="lnk-2"><picture sid="pic-2"><source media="(min-width: 800px)" srcset="/img/k2-wide.jpg 1x, /img/k2-wide@2x.jpg 2x" sid="src-2"><img src="/img/k2-narrow.jpg" alt="Slate grey kitchen with brass handles" width="400" height="300" loading="lazy" sid="img-2"></picture></a>
+      <figcaption sid="cap-2">Slate and brass, Bury</figcaption>
+    </figure>
+    <figure class="shot" sid="shot-3">
+      <a href="/projects/white-shaker" sid="lnk-3"><picture sid="pic-3"><source media="(min-width: 800px)" srcset="/img/k3-wide.jpg 1x, /img/k3-wide@2x.jpg 2x" sid="src-3"><img src="/img/k3-narrow.jpg" alt="White shaker kitchen with a butcher block counter" width="400" height="300" loading="lazy" sid="img-3"></picture></a>
+      <figcaption sid="cap-3">White shaker, Chorley</figcaption>
+    </figure>
+  </div>
+</section>
+
+--- both: newest-shot-first + fix-third-alt-text
+<section class="gallery" sid="gallery">
+  <h2 sid="g-title">Recent kitchens</h2>
+  <div class="gallery__grid" sid="grid">
+    <figure class="shot" sid="shot-3">
+      <picture sid="pic-3"><source media="(min-width: 800px)" srcset="/img/k3-wide.jpg 1x, /img/k3-wide@2x.jpg 2x" sid="src-3"><img src="/img/k3-narrow.jpg" alt="White shaker kitchen with a walnut butcher block counter" width="400" height="300" loading="lazy" sid="img-3"></picture>
+      <figcaption sid="cap-3">White shaker, Chorley</figcaption>
+    </figure>
+    <figure class="shot" sid="shot-1">
+      <picture sid="pic-1"><source media="(min-width: 800px)" srcset="/img/k1-wide.jpg 1x, /img/k1-wide@2x.jpg 2x" sid="src-1"><img src="/img/k1-narrow.jpg" alt="Oak kitchen with a pale green island" width="400" height="300" loading="lazy" sid="img-1"></picture>
+      <figcaption sid="cap-1">Oak and green, Harlow</figcaption>
+    </figure>
+    <figure class="shot" sid="shot-2">
+      <picture sid="pic-2"><source media="(min-width: 800px)" srcset="/img/k2-wide.jpg 1x, /img/k2-wide@2x.jpg 2x" sid="src-2"><img src="/img/k2-narrow.jpg" alt="Slate grey kitchen with brass handles" width="400" height="300" loading="lazy" sid="img-2"></picture>
+      <figcaption sid="cap-2">Slate and brass, Bury</figcaption>
+    </figure>
+  </div>
+</section>

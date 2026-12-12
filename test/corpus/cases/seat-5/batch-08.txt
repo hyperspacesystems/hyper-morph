@@ -1,0 +1,1225 @@
+=== base: crumble-html-file-whole-document
+context: A whole recipe HTML file that saves itself, with a ClayJS script in the head, a sortable ingredient list and a theme attribute on the html element.
+tags: whole-document, head-edits, pretty-printed
+
+--- before
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhubarb crumble, Gran's way</title>
+<link rel="stylesheet" href="recipe.css">
+<script src="https://clayjs.com/v1/clay.js?plugins=cms,indicator"></script>
+</head>
+<body class="recipe" editmode="false">
+<main class="card">
+  <h1 contenteditable sid="title">Rhubarb crumble, Gran's way</h1>
+  <p class="meta" sid="meta">Serves 6 · 55 minutes</p>
+  <section class="ingredients" sid="ingredients">
+    <h2>You need</h2>
+    <ul sortable persist>
+      <li sid="rhubarb">600 g rhubarb, in 3 cm pieces</li>
+      <li sid="sugar">90 g light brown sugar</li>
+      <li sid="flour">150 g plain flour</li>
+      <li sid="butter">100 g cold butter, cubed</li>
+      <li sid="oats">40 g oats</li>
+    </ul>
+  </section>
+  <section class="method" sid="method">
+    <h2>Method</h2>
+    <ol>
+      <li sid="step1">Toss the rhubarb with half the sugar and leave it for ten minutes.</li>
+      <li sid="step2">Rub the butter into the flour, then stir in the oats and the rest of the sugar.</li>
+      <li sid="step3">Scatter over the fruit and bake at 190 °C for 35 minutes.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
+
+--- edit: user-renames-recipe
+kind: text-edit
+actor: user
+note: The cook retypes the heading and the page script copies the new name into the title element in the head.
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhubarb and ginger crumble</title>
+<link rel="stylesheet" href="recipe.css">
+<script src="https://clayjs.com/v1/clay.js?plugins=cms,indicator"></script>
+</head>
+<body class="recipe" editmode="false">
+<main class="card">
+  <h1 contenteditable sid="title">Rhubarb and ginger crumble</h1>
+  <p class="meta" sid="meta">Serves 6 · 55 minutes</p>
+  <section class="ingredients" sid="ingredients">
+    <h2>You need</h2>
+    <ul sortable persist>
+      <li sid="rhubarb">600 g rhubarb, in 3 cm pieces</li>
+      <li sid="sugar">90 g light brown sugar</li>
+      <li sid="flour">150 g plain flour</li>
+      <li sid="butter">100 g cold butter, cubed</li>
+      <li sid="oats">40 g oats</li>
+    </ul>
+  </section>
+  <section class="method" sid="method">
+    <h2>Method</h2>
+    <ol>
+      <li sid="step1">Toss the rhubarb with half the sugar and leave it for ten minutes.</li>
+      <li sid="step2">Rub the butter into the flour, then stir in the oats and the rest of the sugar.</li>
+      <li sid="step3">Scatter over the fruit and bake at 190 °C for 35 minutes.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
+
+--- edit: app-dark-theme-edit-mode
+kind: attr-change
+actor: app
+note: The page script switches to dark theme on the html element and turns on edit mode on the body.
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhubarb crumble, Gran's way</title>
+<link rel="stylesheet" href="recipe.css">
+<script src="https://clayjs.com/v1/clay.js?plugins=cms,indicator"></script>
+</head>
+<body class="recipe" editmode="true">
+<main class="card">
+  <h1 contenteditable sid="title">Rhubarb crumble, Gran's way</h1>
+  <p class="meta" sid="meta">Serves 6 · 55 minutes</p>
+  <section class="ingredients" sid="ingredients">
+    <h2>You need</h2>
+    <ul sortable persist>
+      <li sid="rhubarb">600 g rhubarb, in 3 cm pieces</li>
+      <li sid="sugar">90 g light brown sugar</li>
+      <li sid="flour">150 g plain flour</li>
+      <li sid="butter">100 g cold butter, cubed</li>
+      <li sid="oats">40 g oats</li>
+    </ul>
+  </section>
+  <section class="method" sid="method">
+    <h2>Method</h2>
+    <ol>
+      <li sid="step1">Toss the rhubarb with half the sugar and leave it for ten minutes.</li>
+      <li sid="step2">Rub the butter into the flour, then stir in the oats and the rest of the sugar.</li>
+      <li sid="step3">Scatter over the fruit and bake at 190 °C for 35 minutes.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
+
+--- edit: editor-reorders-head
+kind: reorder
+actor: editor
+note: Someone moves the script above the stylesheet link and the title up under the charset meta.
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Rhubarb crumble, Gran's way</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://clayjs.com/v1/clay.js?plugins=cms,indicator"></script>
+<link rel="stylesheet" href="recipe.css">
+</head>
+<body class="recipe" editmode="false">
+<main class="card">
+  <h1 contenteditable sid="title">Rhubarb crumble, Gran's way</h1>
+  <p class="meta" sid="meta">Serves 6 · 55 minutes</p>
+  <section class="ingredients" sid="ingredients">
+    <h2>You need</h2>
+    <ul sortable persist>
+      <li sid="rhubarb">600 g rhubarb, in 3 cm pieces</li>
+      <li sid="sugar">90 g light brown sugar</li>
+      <li sid="flour">150 g plain flour</li>
+      <li sid="butter">100 g cold butter, cubed</li>
+      <li sid="oats">40 g oats</li>
+    </ul>
+  </section>
+  <section class="method" sid="method">
+    <h2>Method</h2>
+    <ol>
+      <li sid="step1">Toss the rhubarb with half the sugar and leave it for ten minutes.</li>
+      <li sid="step2">Rub the butter into the flour, then stir in the oats and the rest of the sugar.</li>
+      <li sid="step3">Scatter over the fruit and bake at 190 °C for 35 minutes.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
+
+--- edit: agent-adds-meta-and-ginger
+kind: insert-element, reformat, multi
+actor: agent
+note: An agent indents the head, adds a description and two Open Graph meta tags, and adds ground ginger to the ingredients.
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rhubarb crumble, Gran's way</title>
+  <meta name="description" content="A rhubarb crumble with an oat topping, as Gran made it. Serves 6.">
+  <meta property="og:title" content="Rhubarb crumble, Gran's way">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="recipe.css">
+  <script src="https://clayjs.com/v1/clay.js?plugins=cms,indicator"></script>
+</head>
+<body class="recipe" editmode="false">
+<main class="card">
+  <h1 contenteditable sid="title">Rhubarb crumble, Gran's way</h1>
+  <p class="meta" sid="meta">Serves 6 · 55 minutes</p>
+  <section class="ingredients" sid="ingredients">
+    <h2>You need</h2>
+    <ul sortable persist>
+      <li sid="rhubarb">600 g rhubarb, in 3 cm pieces</li>
+      <li sid="sugar">90 g light brown sugar</li>
+      <li sid="ginger">1 tsp ground ginger</li>
+      <li sid="flour">150 g plain flour</li>
+      <li sid="butter">100 g cold butter, cubed</li>
+      <li sid="oats">40 g oats</li>
+    </ul>
+  </section>
+  <section class="method" sid="method">
+    <h2>Method</h2>
+    <ol>
+      <li sid="step1">Toss the rhubarb with half the sugar and leave it for ten minutes.</li>
+      <li sid="step2">Rub the butter into the flour, then stir in the oats and the rest of the sugar.</li>
+      <li sid="step3">Scatter over the fruit and bake at 190 °C for 35 minutes.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
+
+--- edit: user-drags-oats-up
+kind: reorder
+actor: user
+note: The cook drags the oats line up under the flour.
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhubarb crumble, Gran's way</title>
+<link rel="stylesheet" href="recipe.css">
+<script src="https://clayjs.com/v1/clay.js?plugins=cms,indicator"></script>
+</head>
+<body class="recipe" editmode="false">
+<main class="card">
+  <h1 contenteditable sid="title">Rhubarb crumble, Gran's way</h1>
+  <p class="meta" sid="meta">Serves 6 · 55 minutes</p>
+  <section class="ingredients" sid="ingredients">
+    <h2>You need</h2>
+    <ul sortable persist>
+      <li sid="rhubarb">600 g rhubarb, in 3 cm pieces</li>
+      <li sid="sugar">90 g light brown sugar</li>
+      <li sid="flour">150 g plain flour</li>
+      <li sid="oats">40 g oats</li>
+      <li sid="butter">100 g cold butter, cubed</li>
+    </ul>
+  </section>
+  <section class="method" sid="method">
+    <h2>Method</h2>
+    <ol>
+      <li sid="step1">Toss the rhubarb with half the sugar and leave it for ten minutes.</li>
+      <li sid="step2">Rub the butter into the flour, then stir in the oats and the rest of the sugar.</li>
+      <li sid="step3">Scatter over the fruit and bake at 190 °C for 35 minutes.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
+
+--- edit: editor-adds-print-style
+kind: insert-element
+actor: editor
+note: Someone adds a small print style block at the end of the head.
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhubarb crumble, Gran's way</title>
+<link rel="stylesheet" href="recipe.css">
+<script src="https://clayjs.com/v1/clay.js?plugins=cms,indicator"></script>
+<style>@media print { .method { break-inside: avoid; } [contenteditable] { outline: none; } }</style>
+</head>
+<body class="recipe" editmode="false">
+<main class="card">
+  <h1 contenteditable sid="title">Rhubarb crumble, Gran's way</h1>
+  <p class="meta" sid="meta">Serves 6 · 55 minutes</p>
+  <section class="ingredients" sid="ingredients">
+    <h2>You need</h2>
+    <ul sortable persist>
+      <li sid="rhubarb">600 g rhubarb, in 3 cm pieces</li>
+      <li sid="sugar">90 g light brown sugar</li>
+      <li sid="flour">150 g plain flour</li>
+      <li sid="butter">100 g cold butter, cubed</li>
+      <li sid="oats">40 g oats</li>
+    </ul>
+  </section>
+  <section class="method" sid="method">
+    <h2>Method</h2>
+    <ol>
+      <li sid="step1">Toss the rhubarb with half the sugar and leave it for ten minutes.</li>
+      <li sid="step2">Rub the butter into the flour, then stir in the oats and the rest of the sugar.</li>
+      <li sid="step3">Scatter over the fruit and bake at 190 °C for 35 minutes.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
+
+--- both: user-renames-recipe + user-drags-oats-up
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhubarb and ginger crumble</title>
+<link rel="stylesheet" href="recipe.css">
+<script src="https://clayjs.com/v1/clay.js?plugins=cms,indicator"></script>
+</head>
+<body class="recipe" editmode="false">
+<main class="card">
+  <h1 contenteditable sid="title">Rhubarb and ginger crumble</h1>
+  <p class="meta" sid="meta">Serves 6 · 55 minutes</p>
+  <section class="ingredients" sid="ingredients">
+    <h2>You need</h2>
+    <ul sortable persist>
+      <li sid="rhubarb">600 g rhubarb, in 3 cm pieces</li>
+      <li sid="sugar">90 g light brown sugar</li>
+      <li sid="flour">150 g plain flour</li>
+      <li sid="oats">40 g oats</li>
+      <li sid="butter">100 g cold butter, cubed</li>
+    </ul>
+  </section>
+  <section class="method" sid="method">
+    <h2>Method</h2>
+    <ol>
+      <li sid="step1">Toss the rhubarb with half the sugar and leave it for ten minutes.</li>
+      <li sid="step2">Rub the butter into the flour, then stir in the oats and the rest of the sugar.</li>
+      <li sid="step3">Scatter over the fruit and bake at 190 °C for 35 minutes.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
+
+=== base: village-blog-post-meta-tags
+context: A whole blog post page whose head repeats the first sentence of the post in two meta tags, with a skip link pointing at the main id.
+tags: whole-document, head-edits, meta-tags, pretty-printed
+
+--- before
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <title>Why our village kept its phone box | Wenlock Notes</title>
+    <meta name="description" content="The parish council voted 7 to 2 to turn the red phone box on Mill Street into a book swap.">
+    <meta property="og:title" content="Why our village kept its phone box">
+    <meta property="og:description" content="The parish council voted 7 to 2 to turn the red phone box on Mill Street into a book swap.">
+    <meta property="og:image" content="https://wenlocknotes.uk/img/phone-box.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://wenlocknotes.uk/2026/phone-box">
+    <link rel="stylesheet" href="/css/notes.css">
+  </head>
+  <body class="post">
+    <a class="skip" href="#main">Skip to the post</a>
+    <main id="main">
+      <article class="post__body">
+        <h1 sid="h1">Why our village kept its phone box</h1>
+        <p class="byline" sid="byline">By Tamsin Hart · 9 March 2026</p>
+        <p sid="p1">The parish council voted 7 to 2 to turn the red phone box on Mill Street into a book swap.</p>
+        <p sid="p2">BT had offered to remove it for nothing. Instead, the Wenlock Society will paint it in May.</p>
+        <p sid="p3">Donations of paperbacks can go to the post office until the shelves are fitted.</p>
+      </article>
+    </main>
+  </body>
+</html>
+
+--- edit: user-corrects-vote-count
+kind: text-edit
+actor: user
+note: The author corrects the vote from 7 to 2 to 8 to 1 in the first paragraph; the same old words in two meta tags stay as they were.
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <title>Why our village kept its phone box | Wenlock Notes</title>
+    <meta name="description" content="The parish council voted 7 to 2 to turn the red phone box on Mill Street into a book swap.">
+    <meta property="og:title" content="Why our village kept its phone box">
+    <meta property="og:description" content="The parish council voted 7 to 2 to turn the red phone box on Mill Street into a book swap.">
+    <meta property="og:image" content="https://wenlocknotes.uk/img/phone-box.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://wenlocknotes.uk/2026/phone-box">
+    <link rel="stylesheet" href="/css/notes.css">
+  </head>
+  <body class="post">
+    <a class="skip" href="#main">Skip to the post</a>
+    <main id="main">
+      <article class="post__body">
+        <h1 sid="h1">Why our village kept its phone box</h1>
+        <p class="byline" sid="byline">By Tamsin Hart · 9 March 2026</p>
+        <p sid="p1">The parish council voted 8 to 1 to turn the red phone box on Mill Street into a book swap.</p>
+        <p sid="p2">BT had offered to remove it for nothing. Instead, the Wenlock Society will paint it in May.</p>
+        <p sid="p3">Donations of paperbacks can go to the post office until the shelves are fitted.</p>
+      </article>
+    </main>
+  </body>
+</html>
+
+--- edit: agent-rewrites-meta-summary
+kind: attr-change, text-edit
+actor: agent
+note: An agent writes a new summary into the description and og:description meta tags and changes the title format.
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <title>Wenlock Notes: why our village kept its phone box</title>
+    <meta name="description" content="Mill Street keeps its red phone box: the parish council chose a book swap over removal.">
+    <meta property="og:title" content="Why our village kept its phone box">
+    <meta property="og:description" content="Mill Street keeps its red phone box: the parish council chose a book swap over removal.">
+    <meta property="og:image" content="https://wenlocknotes.uk/img/phone-box.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://wenlocknotes.uk/2026/phone-box">
+    <link rel="stylesheet" href="/css/notes.css">
+  </head>
+  <body class="post">
+    <a class="skip" href="#main">Skip to the post</a>
+    <main id="main">
+      <article class="post__body">
+        <h1 sid="h1">Why our village kept its phone box</h1>
+        <p class="byline" sid="byline">By Tamsin Hart · 9 March 2026</p>
+        <p sid="p1">The parish council voted 7 to 2 to turn the red phone box on Mill Street into a book swap.</p>
+        <p sid="p2">BT had offered to remove it for nothing. Instead, the Wenlock Society will paint it in May.</p>
+        <p sid="p3">Donations of paperbacks can go to the post office until the shelves are fitted.</p>
+      </article>
+    </main>
+  </body>
+</html>
+
+--- edit: editor-groups-head-tags
+kind: reorder
+actor: editor
+note: Someone reorders the head so the links come first and the Open Graph tags sit together after the Twitter tag.
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <title>Why our village kept its phone box | Wenlock Notes</title>
+    <link rel="canonical" href="https://wenlocknotes.uk/2026/phone-box">
+    <link rel="stylesheet" href="/css/notes.css">
+    <meta name="description" content="The parish council voted 7 to 2 to turn the red phone box on Mill Street into a book swap.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:title" content="Why our village kept its phone box">
+    <meta property="og:description" content="The parish council voted 7 to 2 to turn the red phone box on Mill Street into a book swap.">
+    <meta property="og:image" content="https://wenlocknotes.uk/img/phone-box.jpg">
+  </head>
+  <body class="post">
+    <a class="skip" href="#main">Skip to the post</a>
+    <main id="main">
+      <article class="post__body">
+        <h1 sid="h1">Why our village kept its phone box</h1>
+        <p class="byline" sid="byline">By Tamsin Hart · 9 March 2026</p>
+        <p sid="p1">The parish council voted 7 to 2 to turn the red phone box on Mill Street into a book swap.</p>
+        <p sid="p2">BT had offered to remove it for nothing. Instead, the Wenlock Society will paint it in May.</p>
+        <p sid="p3">Donations of paperbacks can go to the post office until the shelves are fitted.</p>
+      </article>
+    </main>
+  </body>
+</html>
+
+--- edit: user-adds-paragraph
+kind: split-block, text-insert
+actor: user
+note: The author presses Enter at the end of the second paragraph and types a new one.
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <title>Why our village kept its phone box | Wenlock Notes</title>
+    <meta name="description" content="The parish council voted 7 to 2 to turn the red phone box on Mill Street into a book swap.">
+    <meta property="og:title" content="Why our village kept its phone box">
+    <meta property="og:description" content="The parish council voted 7 to 2 to turn the red phone box on Mill Street into a book swap.">
+    <meta property="og:image" content="https://wenlocknotes.uk/img/phone-box.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://wenlocknotes.uk/2026/phone-box">
+    <link rel="stylesheet" href="/css/notes.css">
+  </head>
+  <body class="post">
+    <a class="skip" href="#main">Skip to the post</a>
+    <main id="main">
+      <article class="post__body">
+        <h1 sid="h1">Why our village kept its phone box</h1>
+        <p class="byline" sid="byline">By Tamsin Hart · 9 March 2026</p>
+        <p sid="p1">The parish council voted 7 to 2 to turn the red phone box on Mill Street into a book swap.</p>
+        <p sid="p2">BT had offered to remove it for nothing. Instead, the Wenlock Society will paint it in May.</p>
+        <p sid="p2b">Paint colour: the official GPO red, of course.</p>
+        <p sid="p3">Donations of paperbacks can go to the post office until the shelves are fitted.</p>
+      </article>
+    </main>
+  </body>
+</html>
+
+--- edit: app-stamps-html-and-body
+kind: attr-change
+actor: app
+note: The site generator adds dir to the html element and a reading-time data attribute to the body.
+---
+<!doctype html>
+<html lang="en-GB" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <title>Why our village kept its phone box | Wenlock Notes</title>
+    <meta name="description" content="The parish council voted 7 to 2 to turn the red phone box on Mill Street into a book swap.">
+    <meta property="og:title" content="Why our village kept its phone box">
+    <meta property="og:description" content="The parish council voted 7 to 2 to turn the red phone box on Mill Street into a book swap.">
+    <meta property="og:image" content="https://wenlocknotes.uk/img/phone-box.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://wenlocknotes.uk/2026/phone-box">
+    <link rel="stylesheet" href="/css/notes.css">
+  </head>
+  <body class="post" data-reading-time="1">
+    <a class="skip" href="#main">Skip to the post</a>
+    <main id="main">
+      <article class="post__body">
+        <h1 sid="h1">Why our village kept its phone box</h1>
+        <p class="byline" sid="byline">By Tamsin Hart · 9 March 2026</p>
+        <p sid="p1">The parish council voted 7 to 2 to turn the red phone box on Mill Street into a book swap.</p>
+        <p sid="p2">BT had offered to remove it for nothing. Instead, the Wenlock Society will paint it in May.</p>
+        <p sid="p3">Donations of paperbacks can go to the post office until the shelves are fitted.</p>
+      </article>
+    </main>
+  </body>
+</html>
+
+--- edit: editor-renames-main-id
+kind: id-change, attr-change
+actor: editor
+note: Someone renames the main element id from main to content and updates the skip link.
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <title>Why our village kept its phone box | Wenlock Notes</title>
+    <meta name="description" content="The parish council voted 7 to 2 to turn the red phone box on Mill Street into a book swap.">
+    <meta property="og:title" content="Why our village kept its phone box">
+    <meta property="og:description" content="The parish council voted 7 to 2 to turn the red phone box on Mill Street into a book swap.">
+    <meta property="og:image" content="https://wenlocknotes.uk/img/phone-box.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://wenlocknotes.uk/2026/phone-box">
+    <link rel="stylesheet" href="/css/notes.css">
+  </head>
+  <body class="post">
+    <a class="skip" href="#content">Skip to the post</a>
+    <main id="content">
+      <article class="post__body">
+        <h1 sid="h1">Why our village kept its phone box</h1>
+        <p class="byline" sid="byline">By Tamsin Hart · 9 March 2026</p>
+        <p sid="p1">The parish council voted 7 to 2 to turn the red phone box on Mill Street into a book swap.</p>
+        <p sid="p2">BT had offered to remove it for nothing. Instead, the Wenlock Society will paint it in May.</p>
+        <p sid="p3">Donations of paperbacks can go to the post office until the shelves are fitted.</p>
+      </article>
+    </main>
+  </body>
+</html>
+
+--- both: user-adds-paragraph + editor-groups-head-tags
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <title>Why our village kept its phone box | Wenlock Notes</title>
+    <link rel="canonical" href="https://wenlocknotes.uk/2026/phone-box">
+    <link rel="stylesheet" href="/css/notes.css">
+    <meta name="description" content="The parish council voted 7 to 2 to turn the red phone box on Mill Street into a book swap.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:title" content="Why our village kept its phone box">
+    <meta property="og:description" content="The parish council voted 7 to 2 to turn the red phone box on Mill Street into a book swap.">
+    <meta property="og:image" content="https://wenlocknotes.uk/img/phone-box.jpg">
+  </head>
+  <body class="post">
+    <a class="skip" href="#main">Skip to the post</a>
+    <main id="main">
+      <article class="post__body">
+        <h1 sid="h1">Why our village kept its phone box</h1>
+        <p class="byline" sid="byline">By Tamsin Hart · 9 March 2026</p>
+        <p sid="p1">The parish council voted 7 to 2 to turn the red phone box on Mill Street into a book swap.</p>
+        <p sid="p2">BT had offered to remove it for nothing. Instead, the Wenlock Society will paint it in May.</p>
+        <p sid="p2b">Paint colour: the official GPO red, of course.</p>
+        <p sid="p3">Donations of paperbacks can go to the post office until the shelves are fitted.</p>
+      </article>
+    </main>
+  </body>
+</html>
+
+=== base: status-page-style-block
+context: A whole service status page with its CSS in a style block in the head and a class on the body that reflects overall health.
+tags: whole-document, style-block, body-attributes, compact
+
+--- before
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Larkspur status</title><style>
+body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #F5F6F8; }
+.svc { display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid #E3E6EA; }
+.svc--ok .dot { background: #2E9E5B; }
+.svc--down .dot { background: #C8402F; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+</style><script defer src="/status.js"></script></head><body class="all-ok">
+<header class="bar" sid="bar"><h1>Larkspur status</h1><p class="updated" sid="updated">Updated 14:02 UTC</p></header>
+<ul class="services">
+<li class="svc svc--ok" sid="api"><span class="name">API</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="web"><span class="name">Web app</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="sync"><span class="name">File sync</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="email"><span class="name">Email delivery</span><span class="dot"></span></li>
+</ul>
+</body></html>
+
+--- edit: app-marks-sync-down
+kind: class-toggle, text-edit, multi
+actor: app
+note: The status script marks File sync as down, changes the body class from all-ok to degraded and updates the time.
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Larkspur status</title><style>
+body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #F5F6F8; }
+.svc { display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid #E3E6EA; }
+.svc--ok .dot { background: #2E9E5B; }
+.svc--down .dot { background: #C8402F; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+</style><script defer src="/status.js"></script></head><body class="degraded">
+<header class="bar" sid="bar"><h1>Larkspur status</h1><p class="updated" sid="updated">Updated 14:07 UTC</p></header>
+<ul class="services">
+<li class="svc svc--ok" sid="api"><span class="name">API</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="web"><span class="name">Web app</span><span class="dot"></span></li>
+<li class="svc svc--down" sid="sync"><span class="name">File sync</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="email"><span class="name">Email delivery</span><span class="dot"></span></li>
+</ul>
+</body></html>
+
+--- edit: app-ticks-updated-time
+kind: text-edit
+actor: app
+note: The status script polls again and only the updated time changes.
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Larkspur status</title><style>
+body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #F5F6F8; }
+.svc { display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid #E3E6EA; }
+.svc--ok .dot { background: #2E9E5B; }
+.svc--down .dot { background: #C8402F; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+</style><script defer src="/status.js"></script></head><body class="all-ok">
+<header class="bar" sid="bar"><h1>Larkspur status</h1><p class="updated" sid="updated">Updated 14:03 UTC</p></header>
+<ul class="services">
+<li class="svc svc--ok" sid="api"><span class="name">API</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="web"><span class="name">Web app</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="sync"><span class="name">File sync</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="email"><span class="name">Email delivery</span><span class="dot"></span></li>
+</ul>
+</body></html>
+
+--- edit: editor-edits-style-rules
+kind: text-edit, text-insert
+actor: editor
+note: Someone darkens the down colour inside the style block and adds a rule for a new slow state.
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Larkspur status</title><style>
+body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #F5F6F8; }
+.svc { display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid #E3E6EA; }
+.svc--ok .dot { background: #2E9E5B; }
+.svc--down .dot { background: #B3261E; }
+.svc--slow .dot { background: #D9A21B; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+</style><script defer src="/status.js"></script></head><body class="all-ok">
+<header class="bar" sid="bar"><h1>Larkspur status</h1><p class="updated" sid="updated">Updated 14:02 UTC</p></header>
+<ul class="services">
+<li class="svc svc--ok" sid="api"><span class="name">API</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="web"><span class="name">Web app</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="sync"><span class="name">File sync</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="email"><span class="name">Email delivery</span><span class="dot"></span></li>
+</ul>
+</body></html>
+
+--- edit: agent-moves-css-to-file
+kind: delete-element, insert-element, reformat
+actor: agent
+note: An agent moves the CSS out to a file: the style block is replaced by a link, the script goes first, and the head is pretty-printed.
+---
+<!doctype html><html lang="en"><head>
+  <meta charset="utf-8">
+  <title>Larkspur status</title>
+  <script defer src="/status.js"></script>
+  <link rel="stylesheet" href="/status.css">
+</head><body class="all-ok">
+<header class="bar" sid="bar"><h1>Larkspur status</h1><p class="updated" sid="updated">Updated 14:02 UTC</p></header>
+<ul class="services">
+<li class="svc svc--ok" sid="api"><span class="name">API</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="web"><span class="name">Web app</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="sync"><span class="name">File sync</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="email"><span class="name">Email delivery</span><span class="dot"></span></li>
+</ul>
+</body></html>
+
+--- edit: user-drags-email-above-sync
+kind: reorder
+actor: user
+note: An admin drags Email delivery above File sync.
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Larkspur status</title><style>
+body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #F5F6F8; }
+.svc { display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid #E3E6EA; }
+.svc--ok .dot { background: #2E9E5B; }
+.svc--down .dot { background: #C8402F; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+</style><script defer src="/status.js"></script></head><body class="all-ok">
+<header class="bar" sid="bar"><h1>Larkspur status</h1><p class="updated" sid="updated">Updated 14:02 UTC</p></header>
+<ul class="services">
+<li class="svc svc--ok" sid="api"><span class="name">API</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="web"><span class="name">Web app</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="email"><span class="name">Email delivery</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="sync"><span class="name">File sync</span><span class="dot"></span></li>
+</ul>
+</body></html>
+
+--- edit: user-adds-sms-service
+kind: duplicate, text-edit
+actor: user
+note: An admin adds a service; the admin page clones the last row and names it SMS alerts.
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Larkspur status</title><style>
+body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #F5F6F8; }
+.svc { display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid #E3E6EA; }
+.svc--ok .dot { background: #2E9E5B; }
+.svc--down .dot { background: #C8402F; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+</style><script defer src="/status.js"></script></head><body class="all-ok">
+<header class="bar" sid="bar"><h1>Larkspur status</h1><p class="updated" sid="updated">Updated 14:02 UTC</p></header>
+<ul class="services">
+<li class="svc svc--ok" sid="api"><span class="name">API</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="web"><span class="name">Web app</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="sync"><span class="name">File sync</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="email"><span class="name">Email delivery</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="sms"><span class="name">SMS alerts</span><span class="dot"></span></li>
+</ul>
+</body></html>
+
+--- both: editor-edits-style-rules + user-drags-email-above-sync
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Larkspur status</title><style>
+body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #F5F6F8; }
+.svc { display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid #E3E6EA; }
+.svc--ok .dot { background: #2E9E5B; }
+.svc--down .dot { background: #B3261E; }
+.svc--slow .dot { background: #D9A21B; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+</style><script defer src="/status.js"></script></head><body class="all-ok">
+<header class="bar" sid="bar"><h1>Larkspur status</h1><p class="updated" sid="updated">Updated 14:02 UTC</p></header>
+<ul class="services">
+<li class="svc svc--ok" sid="api"><span class="name">API</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="web"><span class="name">Web app</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="email"><span class="name">Email delivery</span><span class="dot"></span></li>
+<li class="svc svc--ok" sid="sync"><span class="name">File sync</span><span class="dot"></span></li>
+</ul>
+</body></html>
+
+=== base: german-invoice-whole-document
+context: A whole invoice page in German with a print stylesheet, an id on the invoice number and line amounts that add up to a total.
+tags: whole-document, derived-values, tables, pretty-printed
+
+--- before
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Rechnung 2026-0147</title>
+  <link rel="stylesheet" href="invoice.css">
+  <link rel="stylesheet" href="print.css" media="print">
+</head>
+<body class="invoice">
+  <header class="invoice__head">
+    <p class="from" sid="from">Atelier Brandt · Holzmarkt 4 · 07743 Jena</p>
+    <h1 sid="number">Rechnung <span id="invoice-no">2026-0147</span></h1>
+    <p class="date" sid="date">Datum: 3. März 2026</p>
+  </header>
+  <table class="lines">
+    <thead><tr><th>Leistung</th><th>Stunden</th><th>Betrag</th></tr></thead>
+    <tbody>
+      <tr sid="l1"><td>Logo, Entwürfe</td><td>6</td><td>480,00 €</td></tr>
+      <tr sid="l2"><td>Logo, Reinzeichnung</td><td>3</td><td>240,00 €</td></tr>
+      <tr sid="l3"><td>Visitenkarten</td><td>2</td><td>160,00 €</td></tr>
+    </tbody>
+    <tfoot><tr sid="total"><th colspan="2">Summe</th><td>880,00 €</td></tr></tfoot>
+  </table>
+</body>
+</html>
+
+--- edit: user-adds-letterhead-line
+kind: insert-element, text-edit
+actor: user
+note: The designer adds a letterhead line of one and a half hours and the total updates to 1.000,00 €.
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Rechnung 2026-0147</title>
+  <link rel="stylesheet" href="invoice.css">
+  <link rel="stylesheet" href="print.css" media="print">
+</head>
+<body class="invoice">
+  <header class="invoice__head">
+    <p class="from" sid="from">Atelier Brandt · Holzmarkt 4 · 07743 Jena</p>
+    <h1 sid="number">Rechnung <span id="invoice-no">2026-0147</span></h1>
+    <p class="date" sid="date">Datum: 3. März 2026</p>
+  </header>
+  <table class="lines">
+    <thead><tr><th>Leistung</th><th>Stunden</th><th>Betrag</th></tr></thead>
+    <tbody>
+      <tr sid="l1"><td>Logo, Entwürfe</td><td>6</td><td>480,00 €</td></tr>
+      <tr sid="l2"><td>Logo, Reinzeichnung</td><td>3</td><td>240,00 €</td></tr>
+      <tr sid="l3"><td>Visitenkarten</td><td>2</td><td>160,00 €</td></tr>
+      <tr sid="l4"><td>Briefpapier</td><td>1,5</td><td>120,00 €</td></tr>
+    </tbody>
+    <tfoot><tr sid="total"><th colspan="2">Summe</th><td>1.000,00 €</td></tr></tfoot>
+  </table>
+</body>
+</html>
+
+--- edit: agent-translates-to-english
+kind: text-edit, attr-change, multi
+actor: agent
+note: An agent translates the whole invoice into English: the lang attribute, the title, every label and the number format all change, and the skeleton stays.
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Invoice 2026-0147</title>
+  <link rel="stylesheet" href="invoice.css">
+  <link rel="stylesheet" href="print.css" media="print">
+</head>
+<body class="invoice">
+  <header class="invoice__head">
+    <p class="from" sid="from">Atelier Brandt · Holzmarkt 4 · 07743 Jena · Germany</p>
+    <h1 sid="number">Invoice <span id="invoice-no">2026-0147</span></h1>
+    <p class="date" sid="date">Date: 3 March 2026</p>
+  </header>
+  <table class="lines">
+    <thead><tr><th>Service</th><th>Hours</th><th>Amount</th></tr></thead>
+    <tbody>
+      <tr sid="l1"><td>Logo, drafts</td><td>6</td><td>€480.00</td></tr>
+      <tr sid="l2"><td>Logo, final artwork</td><td>3</td><td>€240.00</td></tr>
+      <tr sid="l3"><td>Business cards</td><td>2</td><td>€160.00</td></tr>
+    </tbody>
+    <tfoot><tr sid="total"><th colspan="2">Total</th><td>€880.00</td></tr></tfoot>
+  </table>
+</body>
+</html>
+
+--- edit: user-fixes-artwork-hours
+kind: text-edit
+actor: user
+note: The designer changes the final artwork hours from 3 to 4; the line amount and the total update.
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Rechnung 2026-0147</title>
+  <link rel="stylesheet" href="invoice.css">
+  <link rel="stylesheet" href="print.css" media="print">
+</head>
+<body class="invoice">
+  <header class="invoice__head">
+    <p class="from" sid="from">Atelier Brandt · Holzmarkt 4 · 07743 Jena</p>
+    <h1 sid="number">Rechnung <span id="invoice-no">2026-0147</span></h1>
+    <p class="date" sid="date">Datum: 3. März 2026</p>
+  </header>
+  <table class="lines">
+    <thead><tr><th>Leistung</th><th>Stunden</th><th>Betrag</th></tr></thead>
+    <tbody>
+      <tr sid="l1"><td>Logo, Entwürfe</td><td>6</td><td>480,00 €</td></tr>
+      <tr sid="l2"><td>Logo, Reinzeichnung</td><td>4</td><td>320,00 €</td></tr>
+      <tr sid="l3"><td>Visitenkarten</td><td>2</td><td>160,00 €</td></tr>
+    </tbody>
+    <tfoot><tr sid="total"><th colspan="2">Summe</th><td>960,00 €</td></tr></tfoot>
+  </table>
+</body>
+</html>
+
+--- edit: editor-swaps-stylesheets
+kind: reorder
+actor: editor
+note: Someone puts the print stylesheet link above the main one.
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Rechnung 2026-0147</title>
+  <link rel="stylesheet" href="print.css" media="print">
+  <link rel="stylesheet" href="invoice.css">
+</head>
+<body class="invoice">
+  <header class="invoice__head">
+    <p class="from" sid="from">Atelier Brandt · Holzmarkt 4 · 07743 Jena</p>
+    <h1 sid="number">Rechnung <span id="invoice-no">2026-0147</span></h1>
+    <p class="date" sid="date">Datum: 3. März 2026</p>
+  </header>
+  <table class="lines">
+    <thead><tr><th>Leistung</th><th>Stunden</th><th>Betrag</th></tr></thead>
+    <tbody>
+      <tr sid="l1"><td>Logo, Entwürfe</td><td>6</td><td>480,00 €</td></tr>
+      <tr sid="l2"><td>Logo, Reinzeichnung</td><td>3</td><td>240,00 €</td></tr>
+      <tr sid="l3"><td>Visitenkarten</td><td>2</td><td>160,00 €</td></tr>
+    </tbody>
+    <tfoot><tr sid="total"><th colspan="2">Summe</th><td>880,00 €</td></tr></tfoot>
+  </table>
+</body>
+</html>
+
+--- edit: app-stamps-paid
+kind: class-toggle, insert-element
+actor: app
+note: The bookkeeping app marks the invoice paid: a body class and a stamp paragraph in the header.
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Rechnung 2026-0147</title>
+  <link rel="stylesheet" href="invoice.css">
+  <link rel="stylesheet" href="print.css" media="print">
+</head>
+<body class="invoice invoice--paid">
+  <header class="invoice__head">
+    <p class="from" sid="from">Atelier Brandt · Holzmarkt 4 · 07743 Jena</p>
+    <h1 sid="number">Rechnung <span id="invoice-no">2026-0147</span></h1>
+    <p class="date" sid="date">Datum: 3. März 2026</p>
+    <p class="stamp" sid="stamp">Bezahlt am 17. März 2026</p>
+  </header>
+  <table class="lines">
+    <thead><tr><th>Leistung</th><th>Stunden</th><th>Betrag</th></tr></thead>
+    <tbody>
+      <tr sid="l1"><td>Logo, Entwürfe</td><td>6</td><td>480,00 €</td></tr>
+      <tr sid="l2"><td>Logo, Reinzeichnung</td><td>3</td><td>240,00 €</td></tr>
+      <tr sid="l3"><td>Visitenkarten</td><td>2</td><td>160,00 €</td></tr>
+    </tbody>
+    <tfoot><tr sid="total"><th colspan="2">Summe</th><td>880,00 €</td></tr></tfoot>
+  </table>
+</body>
+</html>
+
+--- edit: editor-renumbers-invoice
+kind: id-change, text-edit
+actor: editor
+note: Someone changes the invoice number in the title and the heading and renames the span id to rechnungsnummer.
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Rechnung 2026-0148</title>
+  <link rel="stylesheet" href="invoice.css">
+  <link rel="stylesheet" href="print.css" media="print">
+</head>
+<body class="invoice">
+  <header class="invoice__head">
+    <p class="from" sid="from">Atelier Brandt · Holzmarkt 4 · 07743 Jena</p>
+    <h1 sid="number">Rechnung <span id="rechnungsnummer">2026-0148</span></h1>
+    <p class="date" sid="date">Datum: 3. März 2026</p>
+  </header>
+  <table class="lines">
+    <thead><tr><th>Leistung</th><th>Stunden</th><th>Betrag</th></tr></thead>
+    <tbody>
+      <tr sid="l1"><td>Logo, Entwürfe</td><td>6</td><td>480,00 €</td></tr>
+      <tr sid="l2"><td>Logo, Reinzeichnung</td><td>3</td><td>240,00 €</td></tr>
+      <tr sid="l3"><td>Visitenkarten</td><td>2</td><td>160,00 €</td></tr>
+    </tbody>
+    <tfoot><tr sid="total"><th colspan="2">Summe</th><td>880,00 €</td></tr></tfoot>
+  </table>
+</body>
+</html>
+
+--- both: editor-swaps-stylesheets + app-stamps-paid
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Rechnung 2026-0147</title>
+  <link rel="stylesheet" href="print.css" media="print">
+  <link rel="stylesheet" href="invoice.css">
+</head>
+<body class="invoice invoice--paid">
+  <header class="invoice__head">
+    <p class="from" sid="from">Atelier Brandt · Holzmarkt 4 · 07743 Jena</p>
+    <h1 sid="number">Rechnung <span id="invoice-no">2026-0147</span></h1>
+    <p class="date" sid="date">Datum: 3. März 2026</p>
+    <p class="stamp" sid="stamp">Bezahlt am 17. März 2026</p>
+  </header>
+  <table class="lines">
+    <thead><tr><th>Leistung</th><th>Stunden</th><th>Betrag</th></tr></thead>
+    <tbody>
+      <tr sid="l1"><td>Logo, Entwürfe</td><td>6</td><td>480,00 €</td></tr>
+      <tr sid="l2"><td>Logo, Reinzeichnung</td><td>3</td><td>240,00 €</td></tr>
+      <tr sid="l3"><td>Visitenkarten</td><td>2</td><td>160,00 €</td></tr>
+    </tbody>
+    <tfoot><tr sid="total"><th colspan="2">Summe</th><td>880,00 €</td></tr></tfoot>
+  </table>
+</body>
+</html>
+
+=== base: word-ladder-game-whole-document
+context: A whole word ladder puzzle page with inline and module scripts in the head, a noscript warning, and the move count kept both on the body and in the text.
+tags: whole-document, derived-values, form-state, body-attributes
+
+--- before
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<title>Word ladder: COLD to WARM</title>
+<script>document.documentElement.className = 'js';</script>
+<script type="module" src="ladder.js"></script>
+<link rel="stylesheet" href="ladder.css">
+</head>
+<body data-level="3" data-moves="0">
+<noscript><p class="warn">This puzzle needs JavaScript.</p></noscript>
+<main class="ladder">
+<h1 sid="title">COLD → WARM</h1>
+<ol class="rungs" sid="rungs">
+<li class="rung rung--fixed" sid="r0"><input value="COLD" maxlength="4" readonly></li>
+<li class="rung" sid="r1"><input value="" maxlength="4"></li>
+<li class="rung" sid="r2"><input value="" maxlength="4"></li>
+<li class="rung" sid="r3"><input value="" maxlength="4"></li>
+<li class="rung rung--fixed" sid="r4"><input value="WARM" maxlength="4" readonly></li>
+</ol>
+<p class="moves" sid="moves">Moves: 0</p>
+</main>
+</body>
+</html>
+
+--- edit: user-fills-first-rung
+kind: form-state, attr-change, text-edit
+actor: user
+note: The player types CORD into the first empty rung; the script writes the value and sets the move counter to 1 on the body and in the text.
+---
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<title>Word ladder: COLD to WARM</title>
+<script>document.documentElement.className = 'js';</script>
+<script type="module" src="ladder.js"></script>
+<link rel="stylesheet" href="ladder.css">
+</head>
+<body data-level="3" data-moves="1">
+<noscript><p class="warn">This puzzle needs JavaScript.</p></noscript>
+<main class="ladder">
+<h1 sid="title">COLD → WARM</h1>
+<ol class="rungs" sid="rungs">
+<li class="rung rung--fixed" sid="r0"><input value="COLD" maxlength="4" readonly></li>
+<li class="rung" sid="r1"><input value="CORD" maxlength="4"></li>
+<li class="rung" sid="r2"><input value="" maxlength="4"></li>
+<li class="rung" sid="r3"><input value="" maxlength="4"></li>
+<li class="rung rung--fixed" sid="r4"><input value="WARM" maxlength="4" readonly></li>
+</ol>
+<p class="moves" sid="moves">Moves: 1</p>
+</main>
+</body>
+</html>
+
+--- edit: user-fills-second-rung
+kind: form-state, attr-change, text-edit
+actor: user
+note: In another tab the player types WORD into the second rung; the counter also becomes 1 there.
+---
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<title>Word ladder: COLD to WARM</title>
+<script>document.documentElement.className = 'js';</script>
+<script type="module" src="ladder.js"></script>
+<link rel="stylesheet" href="ladder.css">
+</head>
+<body data-level="3" data-moves="1">
+<noscript><p class="warn">This puzzle needs JavaScript.</p></noscript>
+<main class="ladder">
+<h1 sid="title">COLD → WARM</h1>
+<ol class="rungs" sid="rungs">
+<li class="rung rung--fixed" sid="r0"><input value="COLD" maxlength="4" readonly></li>
+<li class="rung" sid="r1"><input value="" maxlength="4"></li>
+<li class="rung" sid="r2"><input value="WORD" maxlength="4"></li>
+<li class="rung" sid="r3"><input value="" maxlength="4"></li>
+<li class="rung rung--fixed" sid="r4"><input value="WARM" maxlength="4" readonly></li>
+</ol>
+<p class="moves" sid="moves">Moves: 1</p>
+</main>
+</body>
+</html>
+
+--- edit: app-loads-next-level
+kind: replace-subtree, attr-change, text-edit
+actor: app
+note: The game loads level 4: new title, new start and end words, one more empty rung, and the level attribute on the body changes.
+---
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<title>Word ladder: HEAD to TAIL</title>
+<script>document.documentElement.className = 'js';</script>
+<script type="module" src="ladder.js"></script>
+<link rel="stylesheet" href="ladder.css">
+</head>
+<body data-level="4" data-moves="0">
+<noscript><p class="warn">This puzzle needs JavaScript.</p></noscript>
+<main class="ladder">
+<h1 sid="title">HEAD → TAIL</h1>
+<ol class="rungs" sid="rungs">
+<li class="rung rung--fixed" sid="r0"><input value="HEAD" maxlength="4" readonly></li>
+<li class="rung" sid="r1"><input value="" maxlength="4"></li>
+<li class="rung" sid="r2"><input value="" maxlength="4"></li>
+<li class="rung" sid="r3"><input value="" maxlength="4"></li>
+<li class="rung" sid="r4"><input value="" maxlength="4"></li>
+<li class="rung rung--fixed" sid="r5"><input value="TAIL" maxlength="4" readonly></li>
+</ol>
+<p class="moves" sid="moves">Moves: 0</p>
+</main>
+</body>
+</html>
+
+--- edit: editor-moves-module-to-body-end
+kind: move-cross-parent
+actor: editor
+note: Someone moves the module script tag from the head to the end of the body.
+---
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<title>Word ladder: COLD to WARM</title>
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="ladder.css">
+</head>
+<body data-level="3" data-moves="0">
+<noscript><p class="warn">This puzzle needs JavaScript.</p></noscript>
+<main class="ladder">
+<h1 sid="title">COLD → WARM</h1>
+<ol class="rungs" sid="rungs">
+<li class="rung rung--fixed" sid="r0"><input value="COLD" maxlength="4" readonly></li>
+<li class="rung" sid="r1"><input value="" maxlength="4"></li>
+<li class="rung" sid="r2"><input value="" maxlength="4"></li>
+<li class="rung" sid="r3"><input value="" maxlength="4"></li>
+<li class="rung rung--fixed" sid="r4"><input value="WARM" maxlength="4" readonly></li>
+</ol>
+<p class="moves" sid="moves">Moves: 0</p>
+</main>
+<script type="module" src="ladder.js"></script>
+</body>
+</html>
+
+--- edit: agent-adds-hint-reindents
+kind: insert-element, reformat
+actor: agent
+note: An agent indents the body content and adds a details hint under the move counter.
+---
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<title>Word ladder: COLD to WARM</title>
+<script>document.documentElement.className = 'js';</script>
+<script type="module" src="ladder.js"></script>
+<link rel="stylesheet" href="ladder.css">
+</head>
+<body data-level="3" data-moves="0">
+  <noscript><p class="warn">This puzzle needs JavaScript.</p></noscript>
+  <main class="ladder">
+  <h1 sid="title">COLD → WARM</h1>
+  <ol class="rungs" sid="rungs">
+    <li class="rung rung--fixed" sid="r0"><input value="COLD" maxlength="4" readonly></li>
+    <li class="rung" sid="r1"><input value="" maxlength="4"></li>
+    <li class="rung" sid="r2"><input value="" maxlength="4"></li>
+    <li class="rung" sid="r3"><input value="" maxlength="4"></li>
+    <li class="rung rung--fixed" sid="r4"><input value="WARM" maxlength="4" readonly></li>
+  </ol>
+  <p class="moves" sid="moves">Moves: 0</p>
+  <details class="hint" sid="hint"><summary>Hint</summary><p>Change one letter at a time, starting with the L.</p></details>
+  </main>
+</body>
+</html>
+
+--- edit: app-saved-after-scripts-ran
+kind: attr-change
+actor: app
+note: The page is saved after its inline script ran, so the html element now says class js instead of no-js.
+---
+<!doctype html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<title>Word ladder: COLD to WARM</title>
+<script>document.documentElement.className = 'js';</script>
+<script type="module" src="ladder.js"></script>
+<link rel="stylesheet" href="ladder.css">
+</head>
+<body data-level="3" data-moves="0">
+<noscript><p class="warn">This puzzle needs JavaScript.</p></noscript>
+<main class="ladder">
+<h1 sid="title">COLD → WARM</h1>
+<ol class="rungs" sid="rungs">
+<li class="rung rung--fixed" sid="r0"><input value="COLD" maxlength="4" readonly></li>
+<li class="rung" sid="r1"><input value="" maxlength="4"></li>
+<li class="rung" sid="r2"><input value="" maxlength="4"></li>
+<li class="rung" sid="r3"><input value="" maxlength="4"></li>
+<li class="rung rung--fixed" sid="r4"><input value="WARM" maxlength="4" readonly></li>
+</ol>
+<p class="moves" sid="moves">Moves: 0</p>
+</main>
+</body>
+</html>
+
+--- both: user-fills-first-rung + editor-moves-module-to-body-end
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<title>Word ladder: COLD to WARM</title>
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="ladder.css">
+</head>
+<body data-level="3" data-moves="1">
+<noscript><p class="warn">This puzzle needs JavaScript.</p></noscript>
+<main class="ladder">
+<h1 sid="title">COLD → WARM</h1>
+<ol class="rungs" sid="rungs">
+<li class="rung rung--fixed" sid="r0"><input value="COLD" maxlength="4" readonly></li>
+<li class="rung" sid="r1"><input value="CORD" maxlength="4"></li>
+<li class="rung" sid="r2"><input value="" maxlength="4"></li>
+<li class="rung" sid="r3"><input value="" maxlength="4"></li>
+<li class="rung rung--fixed" sid="r4"><input value="WARM" maxlength="4" readonly></li>
+</ol>
+<p class="moves" sid="moves">Moves: 1</p>
+</main>
+<script type="module" src="ladder.js"></script>
+</body>
+</html>

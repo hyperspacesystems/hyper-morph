@@ -1,0 +1,1183 @@
+=== base: harbor-coffee-stat-dashboard
+context: Online store dashboard for a coffee roaster: four stat cards with trend badges and sparklines, and a short recent-orders table.
+tags: dashboard, repeated-siblings, inline-svg, tables, derived-values, pretty-printed
+
+--- before
+<section class="dash" sid="dash">
+  <header class="dash__head">
+    <h1 class="dash__title" contenteditable sid="title">Harbor Coffee Roasters</h1>
+    <p class="dash__range" sid="range">Last 30 days vs the 30 days before</p>
+  </header>
+  <div class="stat-grid" sid="grid">
+    <article class="stat-card" sid="revenue">
+      <h2 class="stat-card__label">Online revenue</h2>
+      <p class="stat-card__value">$48,210</p>
+      <span class="badge badge--up"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4"/></svg>12.4%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,18 10,16 20,17 30,12 40,13 50,8 60,9 70,4 80,5"/></svg>
+    </article>
+    <article class="stat-card" sid="orders">
+      <h2 class="stat-card__label">Orders</h2>
+      <p class="stat-card__value">1,386</p>
+      <span class="badge badge--up"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4"/></svg>8.1%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,14 10,15 20,12 30,13 40,10 50,11 60,7 70,8 80,6"/></svg>
+    </article>
+    <article class="stat-card" sid="refunds">
+      <h2 class="stat-card__label">Refund rate</h2>
+      <p class="stat-card__value">1.9%</p>
+      <span class="badge badge--down"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg>0.3%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,6 10,8 20,7 30,9 40,10 50,12 60,11 70,14 80,15"/></svg>
+    </article>
+    <article class="stat-card" sid="subscribers">
+      <h2 class="stat-card__label">Subscribers</h2>
+      <p class="stat-card__value">912</p>
+      <span class="badge badge--flat"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 6h8"/></svg>0.0%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,12 10,12 20,13 30,12 40,12 50,13 60,12 70,12 80,12"/></svg>
+    </article>
+  </div>
+  <section class="recent" sid="recent">
+    <h2 class="recent__title">Recent orders</h2>
+    <table class="recent__table">
+      <thead>
+        <tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr sid="row-4821"><td>#4821</td><td>Dana Whitfield</td><td>$38.00</td><td><span class="pill pill--shipped">Shipped</span></td></tr>
+        <tr sid="row-4820"><td>#4820</td><td>Miguel Ortiz</td><td>$64.50</td><td><span class="pill pill--packed">Packed</span></td></tr>
+        <tr sid="row-4819"><td>#4819</td><td>Dana Whitfield</td><td>$38.00</td><td><span class="pill pill--shipped">Shipped</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+</section>
+
+--- edit: refresh-metrics
+kind: text-edit, attr-change, class-toggle, multi
+actor: app
+note: The page refreshes its numbers: revenue and its sparkline move up, and the refund badge flips from down to up with a new arrow.
+---
+<section class="dash" sid="dash">
+  <header class="dash__head">
+    <h1 class="dash__title" contenteditable sid="title">Harbor Coffee Roasters</h1>
+    <p class="dash__range" sid="range">Last 30 days vs the 30 days before</p>
+  </header>
+  <div class="stat-grid" sid="grid">
+    <article class="stat-card" sid="revenue">
+      <h2 class="stat-card__label">Online revenue</h2>
+      <p class="stat-card__value">$48,655</p>
+      <span class="badge badge--up"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4"/></svg>13.1%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,16 10,17 20,12 30,13 40,8 50,9 60,4 70,5 80,3"/></svg>
+    </article>
+    <article class="stat-card" sid="orders">
+      <h2 class="stat-card__label">Orders</h2>
+      <p class="stat-card__value">1,386</p>
+      <span class="badge badge--up"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4"/></svg>8.1%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,14 10,15 20,12 30,13 40,10 50,11 60,7 70,8 80,6"/></svg>
+    </article>
+    <article class="stat-card" sid="refunds">
+      <h2 class="stat-card__label">Refund rate</h2>
+      <p class="stat-card__value">2.6%</p>
+      <span class="badge badge--up"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4"/></svg>0.7%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,6 10,8 20,7 30,9 40,10 50,12 60,11 70,14 80,15"/></svg>
+    </article>
+    <article class="stat-card" sid="subscribers">
+      <h2 class="stat-card__label">Subscribers</h2>
+      <p class="stat-card__value">912</p>
+      <span class="badge badge--flat"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 6h8"/></svg>0.0%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,12 10,12 20,13 30,12 40,12 50,13 60,12 70,12 80,12"/></svg>
+    </article>
+  </div>
+  <section class="recent" sid="recent">
+    <h2 class="recent__title">Recent orders</h2>
+    <table class="recent__table">
+      <thead>
+        <tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr sid="row-4821"><td>#4821</td><td>Dana Whitfield</td><td>$38.00</td><td><span class="pill pill--shipped">Shipped</span></td></tr>
+        <tr sid="row-4820"><td>#4820</td><td>Miguel Ortiz</td><td>$64.50</td><td><span class="pill pill--packed">Packed</span></td></tr>
+        <tr sid="row-4819"><td>#4819</td><td>Dana Whitfield</td><td>$38.00</td><td><span class="pill pill--shipped">Shipped</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+</section>
+
+--- edit: drag-subscribers-first
+kind: reorder
+actor: user
+note: Drags the Subscribers card to the first position in the grid.
+---
+<section class="dash" sid="dash">
+  <header class="dash__head">
+    <h1 class="dash__title" contenteditable sid="title">Harbor Coffee Roasters</h1>
+    <p class="dash__range" sid="range">Last 30 days vs the 30 days before</p>
+  </header>
+  <div class="stat-grid" sid="grid">
+    <article class="stat-card" sid="subscribers">
+      <h2 class="stat-card__label">Subscribers</h2>
+      <p class="stat-card__value">912</p>
+      <span class="badge badge--flat"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 6h8"/></svg>0.0%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,12 10,12 20,13 30,12 40,12 50,13 60,12 70,12 80,12"/></svg>
+    </article>
+    <article class="stat-card" sid="revenue">
+      <h2 class="stat-card__label">Online revenue</h2>
+      <p class="stat-card__value">$48,210</p>
+      <span class="badge badge--up"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4"/></svg>12.4%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,18 10,16 20,17 30,12 40,13 50,8 60,9 70,4 80,5"/></svg>
+    </article>
+    <article class="stat-card" sid="orders">
+      <h2 class="stat-card__label">Orders</h2>
+      <p class="stat-card__value">1,386</p>
+      <span class="badge badge--up"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4"/></svg>8.1%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,14 10,15 20,12 30,13 40,10 50,11 60,7 70,8 80,6"/></svg>
+    </article>
+    <article class="stat-card" sid="refunds">
+      <h2 class="stat-card__label">Refund rate</h2>
+      <p class="stat-card__value">1.9%</p>
+      <span class="badge badge--down"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg>0.3%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,6 10,8 20,7 30,9 40,10 50,12 60,11 70,14 80,15"/></svg>
+    </article>
+  </div>
+  <section class="recent" sid="recent">
+    <h2 class="recent__title">Recent orders</h2>
+    <table class="recent__table">
+      <thead>
+        <tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr sid="row-4821"><td>#4821</td><td>Dana Whitfield</td><td>$38.00</td><td><span class="pill pill--shipped">Shipped</span></td></tr>
+        <tr sid="row-4820"><td>#4820</td><td>Miguel Ortiz</td><td>$64.50</td><td><span class="pill pill--packed">Packed</span></td></tr>
+        <tr sid="row-4819"><td>#4819</td><td>Dana Whitfield</td><td>$38.00</td><td><span class="pill pill--shipped">Shipped</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+</section>
+
+--- edit: mark-4819-refunded
+kind: text-edit, class-toggle
+actor: user
+note: Changes the status of order #4819 from Shipped to Refunded, so its pill gets a new class and new text.
+---
+<section class="dash" sid="dash">
+  <header class="dash__head">
+    <h1 class="dash__title" contenteditable sid="title">Harbor Coffee Roasters</h1>
+    <p class="dash__range" sid="range">Last 30 days vs the 30 days before</p>
+  </header>
+  <div class="stat-grid" sid="grid">
+    <article class="stat-card" sid="revenue">
+      <h2 class="stat-card__label">Online revenue</h2>
+      <p class="stat-card__value">$48,210</p>
+      <span class="badge badge--up"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4"/></svg>12.4%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,18 10,16 20,17 30,12 40,13 50,8 60,9 70,4 80,5"/></svg>
+    </article>
+    <article class="stat-card" sid="orders">
+      <h2 class="stat-card__label">Orders</h2>
+      <p class="stat-card__value">1,386</p>
+      <span class="badge badge--up"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4"/></svg>8.1%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,14 10,15 20,12 30,13 40,10 50,11 60,7 70,8 80,6"/></svg>
+    </article>
+    <article class="stat-card" sid="refunds">
+      <h2 class="stat-card__label">Refund rate</h2>
+      <p class="stat-card__value">1.9%</p>
+      <span class="badge badge--down"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg>0.3%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,6 10,8 20,7 30,9 40,10 50,12 60,11 70,14 80,15"/></svg>
+    </article>
+    <article class="stat-card" sid="subscribers">
+      <h2 class="stat-card__label">Subscribers</h2>
+      <p class="stat-card__value">912</p>
+      <span class="badge badge--flat"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 6h8"/></svg>0.0%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,12 10,12 20,13 30,12 40,12 50,13 60,12 70,12 80,12"/></svg>
+    </article>
+  </div>
+  <section class="recent" sid="recent">
+    <h2 class="recent__title">Recent orders</h2>
+    <table class="recent__table">
+      <thead>
+        <tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr sid="row-4821"><td>#4821</td><td>Dana Whitfield</td><td>$38.00</td><td><span class="pill pill--shipped">Shipped</span></td></tr>
+        <tr sid="row-4820"><td>#4820</td><td>Miguel Ortiz</td><td>$64.50</td><td><span class="pill pill--packed">Packed</span></td></tr>
+        <tr sid="row-4819"><td>#4819</td><td>Dana Whitfield</td><td>$38.00</td><td><span class="pill pill--refunded">Refunded</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+</section>
+
+--- edit: agent-add-aov-card
+kind: insert-element, text-edit, attr-change, multi
+actor: agent
+note: An agent adds a fifth card for average order value, widens the grid class, adds an aria-label and rewrites the date range line.
+---
+<section class="dash" sid="dash">
+  <header class="dash__head">
+    <h1 class="dash__title" contenteditable sid="title">Harbor Coffee Roasters</h1>
+    <p class="dash__range" sid="range">Last 30 days compared with the previous 30 days</p>
+  </header>
+  <div class="stat-grid stat-grid--five" aria-label="Key metrics" sid="grid">
+    <article class="stat-card" sid="revenue">
+      <h2 class="stat-card__label">Online revenue</h2>
+      <p class="stat-card__value">$48,210</p>
+      <span class="badge badge--up"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4"/></svg>12.4%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,18 10,16 20,17 30,12 40,13 50,8 60,9 70,4 80,5"/></svg>
+    </article>
+    <article class="stat-card" sid="orders">
+      <h2 class="stat-card__label">Orders</h2>
+      <p class="stat-card__value">1,386</p>
+      <span class="badge badge--up"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4"/></svg>8.1%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,14 10,15 20,12 30,13 40,10 50,11 60,7 70,8 80,6"/></svg>
+    </article>
+    <article class="stat-card" sid="aov">
+      <h2 class="stat-card__label">Average order value</h2>
+      <p class="stat-card__value">$34.78</p>
+      <span class="badge badge--up"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4"/></svg>3.2%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,16 10,15 20,15 30,13 40,14 50,12 60,11 70,11 80,9"/></svg>
+    </article>
+    <article class="stat-card" sid="refunds">
+      <h2 class="stat-card__label">Refund rate</h2>
+      <p class="stat-card__value">1.9%</p>
+      <span class="badge badge--down"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg>0.3%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,6 10,8 20,7 30,9 40,10 50,12 60,11 70,14 80,15"/></svg>
+    </article>
+    <article class="stat-card" sid="subscribers">
+      <h2 class="stat-card__label">Subscribers</h2>
+      <p class="stat-card__value">912</p>
+      <span class="badge badge--flat"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 6h8"/></svg>0.0%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,12 10,12 20,13 30,12 40,12 50,13 60,12 70,12 80,12"/></svg>
+    </article>
+  </div>
+  <section class="recent" sid="recent">
+    <h2 class="recent__title">Recent orders</h2>
+    <table class="recent__table">
+      <thead>
+        <tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr sid="row-4821"><td>#4821</td><td>Dana Whitfield</td><td>$38.00</td><td><span class="pill pill--shipped">Shipped</span></td></tr>
+        <tr sid="row-4820"><td>#4820</td><td>Miguel Ortiz</td><td>$64.50</td><td><span class="pill pill--packed">Packed</span></td></tr>
+        <tr sid="row-4819"><td>#4819</td><td>Dana Whitfield</td><td>$38.00</td><td><span class="pill pill--shipped">Shipped</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+</section>
+
+--- edit: new-order-arrives
+kind: insert-element, delete-element
+actor: app
+note: A new order row appears at the top of the table and the oldest row drops off, so the table always shows three orders.
+---
+<section class="dash" sid="dash">
+  <header class="dash__head">
+    <h1 class="dash__title" contenteditable sid="title">Harbor Coffee Roasters</h1>
+    <p class="dash__range" sid="range">Last 30 days vs the 30 days before</p>
+  </header>
+  <div class="stat-grid" sid="grid">
+    <article class="stat-card" sid="revenue">
+      <h2 class="stat-card__label">Online revenue</h2>
+      <p class="stat-card__value">$48,210</p>
+      <span class="badge badge--up"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4"/></svg>12.4%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,18 10,16 20,17 30,12 40,13 50,8 60,9 70,4 80,5"/></svg>
+    </article>
+    <article class="stat-card" sid="orders">
+      <h2 class="stat-card__label">Orders</h2>
+      <p class="stat-card__value">1,386</p>
+      <span class="badge badge--up"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4"/></svg>8.1%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,14 10,15 20,12 30,13 40,10 50,11 60,7 70,8 80,6"/></svg>
+    </article>
+    <article class="stat-card" sid="refunds">
+      <h2 class="stat-card__label">Refund rate</h2>
+      <p class="stat-card__value">1.9%</p>
+      <span class="badge badge--down"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg>0.3%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,6 10,8 20,7 30,9 40,10 50,12 60,11 70,14 80,15"/></svg>
+    </article>
+    <article class="stat-card" sid="subscribers">
+      <h2 class="stat-card__label">Subscribers</h2>
+      <p class="stat-card__value">912</p>
+      <span class="badge badge--flat"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 6h8"/></svg>0.0%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,12 10,12 20,13 30,12 40,12 50,13 60,12 70,12 80,12"/></svg>
+    </article>
+  </div>
+  <section class="recent" sid="recent">
+    <h2 class="recent__title">Recent orders</h2>
+    <table class="recent__table">
+      <thead>
+        <tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr sid="row-4822"><td>#4822</td><td>Priya Raman</td><td>$112.00</td><td><span class="pill pill--packed">Packed</span></td></tr>
+        <tr sid="row-4821"><td>#4821</td><td>Dana Whitfield</td><td>$38.00</td><td><span class="pill pill--shipped">Shipped</span></td></tr>
+        <tr sid="row-4820"><td>#4820</td><td>Miguel Ortiz</td><td>$64.50</td><td><span class="pill pill--packed">Packed</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+</section>
+
+--- edit: editor-tabs-and-spread-svg
+kind: reformat
+actor: editor
+note: A formatter switches the indentation from spaces to tabs and puts the path and polyline of every inline icon on its own line.
+---
+<section class="dash" sid="dash">
+	<header class="dash__head">
+		<h1 class="dash__title" contenteditable sid="title">Harbor Coffee Roasters</h1>
+		<p class="dash__range" sid="range">Last 30 days vs the 30 days before</p>
+	</header>
+	<div class="stat-grid" sid="grid">
+		<article class="stat-card" sid="revenue">
+			<h2 class="stat-card__label">Online revenue</h2>
+			<p class="stat-card__value">$48,210</p>
+			<span class="badge badge--up"><svg class="badge__icon" viewBox="0 0 12 12">
+				<path d="M2 8l4-4 4 4"/>
+			</svg>12.4%</span>
+			<svg class="spark" viewBox="0 0 80 24">
+				<polyline points="0,18 10,16 20,17 30,12 40,13 50,8 60,9 70,4 80,5"/>
+			</svg>
+		</article>
+		<article class="stat-card" sid="orders">
+			<h2 class="stat-card__label">Orders</h2>
+			<p class="stat-card__value">1,386</p>
+			<span class="badge badge--up"><svg class="badge__icon" viewBox="0 0 12 12">
+				<path d="M2 8l4-4 4 4"/>
+			</svg>8.1%</span>
+			<svg class="spark" viewBox="0 0 80 24">
+				<polyline points="0,14 10,15 20,12 30,13 40,10 50,11 60,7 70,8 80,6"/>
+			</svg>
+		</article>
+		<article class="stat-card" sid="refunds">
+			<h2 class="stat-card__label">Refund rate</h2>
+			<p class="stat-card__value">1.9%</p>
+			<span class="badge badge--down"><svg class="badge__icon" viewBox="0 0 12 12">
+				<path d="M2 4l4 4 4-4"/>
+			</svg>0.3%</span>
+			<svg class="spark" viewBox="0 0 80 24">
+				<polyline points="0,6 10,8 20,7 30,9 40,10 50,12 60,11 70,14 80,15"/>
+			</svg>
+		</article>
+		<article class="stat-card" sid="subscribers">
+			<h2 class="stat-card__label">Subscribers</h2>
+			<p class="stat-card__value">912</p>
+			<span class="badge badge--flat"><svg class="badge__icon" viewBox="0 0 12 12">
+				<path d="M2 6h8"/>
+			</svg>0.0%</span>
+			<svg class="spark" viewBox="0 0 80 24">
+				<polyline points="0,12 10,12 20,13 30,12 40,12 50,13 60,12 70,12 80,12"/>
+			</svg>
+		</article>
+	</div>
+	<section class="recent" sid="recent">
+		<h2 class="recent__title">Recent orders</h2>
+		<table class="recent__table">
+			<thead>
+				<tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr>
+			</thead>
+			<tbody>
+				<tr sid="row-4821"><td>#4821</td><td>Dana Whitfield</td><td>$38.00</td><td><span class="pill pill--shipped">Shipped</span></td></tr>
+				<tr sid="row-4820"><td>#4820</td><td>Miguel Ortiz</td><td>$64.50</td><td><span class="pill pill--packed">Packed</span></td></tr>
+				<tr sid="row-4819"><td>#4819</td><td>Dana Whitfield</td><td>$38.00</td><td><span class="pill pill--shipped">Shipped</span></td></tr>
+			</tbody>
+		</table>
+	</section>
+</section>
+
+--- both: drag-subscribers-first + new-order-arrives
+<section class="dash" sid="dash">
+  <header class="dash__head">
+    <h1 class="dash__title" contenteditable sid="title">Harbor Coffee Roasters</h1>
+    <p class="dash__range" sid="range">Last 30 days vs the 30 days before</p>
+  </header>
+  <div class="stat-grid" sid="grid">
+    <article class="stat-card" sid="subscribers">
+      <h2 class="stat-card__label">Subscribers</h2>
+      <p class="stat-card__value">912</p>
+      <span class="badge badge--flat"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 6h8"/></svg>0.0%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,12 10,12 20,13 30,12 40,12 50,13 60,12 70,12 80,12"/></svg>
+    </article>
+    <article class="stat-card" sid="revenue">
+      <h2 class="stat-card__label">Online revenue</h2>
+      <p class="stat-card__value">$48,210</p>
+      <span class="badge badge--up"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4"/></svg>12.4%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,18 10,16 20,17 30,12 40,13 50,8 60,9 70,4 80,5"/></svg>
+    </article>
+    <article class="stat-card" sid="orders">
+      <h2 class="stat-card__label">Orders</h2>
+      <p class="stat-card__value">1,386</p>
+      <span class="badge badge--up"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4"/></svg>8.1%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,14 10,15 20,12 30,13 40,10 50,11 60,7 70,8 80,6"/></svg>
+    </article>
+    <article class="stat-card" sid="refunds">
+      <h2 class="stat-card__label">Refund rate</h2>
+      <p class="stat-card__value">1.9%</p>
+      <span class="badge badge--down"><svg class="badge__icon" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg>0.3%</span>
+      <svg class="spark" viewBox="0 0 80 24"><polyline points="0,6 10,8 20,7 30,9 40,10 50,12 60,11 70,14 80,15"/></svg>
+    </article>
+  </div>
+  <section class="recent" sid="recent">
+    <h2 class="recent__title">Recent orders</h2>
+    <table class="recent__table">
+      <thead>
+        <tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr sid="row-4822"><td>#4822</td><td>Priya Raman</td><td>$112.00</td><td><span class="pill pill--packed">Packed</span></td></tr>
+        <tr sid="row-4821"><td>#4821</td><td>Dana Whitfield</td><td>$38.00</td><td><span class="pill pill--shipped">Shipped</span></td></tr>
+        <tr sid="row-4820"><td>#4820</td><td>Miguel Ortiz</td><td>$64.50</td><td><span class="pill pill--packed">Packed</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+</section>
+
+=== base: dock-parcel-bar-chart
+context: Throughput panel for a parcel warehouse: a hand-built SVG bar chart of inbound and outbound parcels per weekday, with a legend of toggle buttons.
+tags: dashboard, inline-svg, repeated-siblings, compact, derived-values
+
+--- before
+<section class="panel chart-panel" sid="panel"><header class="panel__head"><h2 class="panel__title" sid="title">Parcels scanned</h2><span class="panel__total" sid="total">3,942 this week</span></header>
+<figure class="chart" sid="chart"><svg class="bars" viewBox="0 0 280 132" role="img" aria-label="Parcels scanned per day"><g class="grid" sid="gridlines"><line x1="0" y1="30" x2="280" y2="30"/><line x1="0" y1="60" x2="280" y2="60"/><line x1="0" y1="90" x2="280" y2="90"/></g><g class="series series--inbound" sid="inbound"><rect x="10" y="46" width="14" height="74" sid="in-mon"/><rect x="62" y="38" width="14" height="82" sid="in-tue"/><rect x="114" y="52" width="14" height="68" sid="in-wed"/><rect x="166" y="30" width="14" height="90" sid="in-thu"/><rect x="218" y="60" width="14" height="60" sid="in-fri"/></g><g class="series series--outbound" sid="outbound"><rect x="26" y="58" width="14" height="62" sid="out-mon"/><rect x="78" y="50" width="14" height="70" sid="out-tue"/><rect x="130" y="44" width="14" height="76" sid="out-wed"/><rect x="182" y="40" width="14" height="80" sid="out-thu"/><rect x="234" y="72" width="14" height="48" sid="out-fri"/></g><g class="axis"><text x="25" y="130" sid="ax-mon">Mon</text><text x="77" y="130" sid="ax-tue">Tue</text><text x="129" y="130" sid="ax-wed">Wed</text><text x="181" y="130" sid="ax-thu">Thu</text><text x="233" y="130" sid="ax-fri">Fri</text></g></svg><figcaption class="chart__caption">Parcels scanned at the dock doors, by day</figcaption></figure>
+<ul class="legend" sid="legend"><li sid="leg-in"><button type="button" class="legend__item legend__item--inbound" aria-pressed="true"><span class="swatch"></span>Inbound</button></li><li sid="leg-out"><button type="button" class="legend__item legend__item--outbound" aria-pressed="true"><span class="swatch"></span>Outbound</button></li></ul></section>
+
+--- edit: week-rolls-over
+kind: multi, delete-element, insert-element, attr-change
+actor: app
+note: The window moves forward a day: Monday bars and label are dropped, every other bar slides left by one slot, and Saturday bars are added.
+---
+<section class="panel chart-panel" sid="panel"><header class="panel__head"><h2 class="panel__title" sid="title">Parcels scanned</h2><span class="panel__total" sid="total">4,011 this week</span></header>
+<figure class="chart" sid="chart"><svg class="bars" viewBox="0 0 280 132" role="img" aria-label="Parcels scanned per day"><g class="grid" sid="gridlines"><line x1="0" y1="30" x2="280" y2="30"/><line x1="0" y1="60" x2="280" y2="60"/><line x1="0" y1="90" x2="280" y2="90"/></g><g class="series series--inbound" sid="inbound"><rect x="10" y="38" width="14" height="82" sid="in-tue"/><rect x="62" y="52" width="14" height="68" sid="in-wed"/><rect x="114" y="30" width="14" height="90" sid="in-thu"/><rect x="166" y="60" width="14" height="60" sid="in-fri"/><rect x="218" y="44" width="14" height="76" sid="in-sat"/></g><g class="series series--outbound" sid="outbound"><rect x="26" y="50" width="14" height="70" sid="out-tue"/><rect x="78" y="44" width="14" height="76" sid="out-wed"/><rect x="130" y="40" width="14" height="80" sid="out-thu"/><rect x="182" y="72" width="14" height="48" sid="out-fri"/><rect x="234" y="66" width="14" height="54" sid="out-sat"/></g><g class="axis"><text x="25" y="130" sid="ax-tue">Tue</text><text x="77" y="130" sid="ax-wed">Wed</text><text x="129" y="130" sid="ax-thu">Thu</text><text x="181" y="130" sid="ax-fri">Fri</text><text x="233" y="130" sid="ax-sat">Sat</text></g></svg><figcaption class="chart__caption">Parcels scanned at the dock doors, by day</figcaption></figure>
+<ul class="legend" sid="legend"><li sid="leg-in"><button type="button" class="legend__item legend__item--inbound" aria-pressed="true"><span class="swatch"></span>Inbound</button></li><li sid="leg-out"><button type="button" class="legend__item legend__item--outbound" aria-pressed="true"><span class="swatch"></span>Outbound</button></li></ul></section>
+
+--- edit: friday-count-update
+kind: attr-change, text-edit
+actor: app
+note: More inbound parcels are scanned on Friday, so that bar grows taller and the weekly total goes up by eight.
+---
+<section class="panel chart-panel" sid="panel"><header class="panel__head"><h2 class="panel__title" sid="title">Parcels scanned</h2><span class="panel__total" sid="total">3,950 this week</span></header>
+<figure class="chart" sid="chart"><svg class="bars" viewBox="0 0 280 132" role="img" aria-label="Parcels scanned per day"><g class="grid" sid="gridlines"><line x1="0" y1="30" x2="280" y2="30"/><line x1="0" y1="60" x2="280" y2="60"/><line x1="0" y1="90" x2="280" y2="90"/></g><g class="series series--inbound" sid="inbound"><rect x="10" y="46" width="14" height="74" sid="in-mon"/><rect x="62" y="38" width="14" height="82" sid="in-tue"/><rect x="114" y="52" width="14" height="68" sid="in-wed"/><rect x="166" y="30" width="14" height="90" sid="in-thu"/><rect x="218" y="52" width="14" height="68" sid="in-fri"/></g><g class="series series--outbound" sid="outbound"><rect x="26" y="58" width="14" height="62" sid="out-mon"/><rect x="78" y="50" width="14" height="70" sid="out-tue"/><rect x="130" y="44" width="14" height="76" sid="out-wed"/><rect x="182" y="40" width="14" height="80" sid="out-thu"/><rect x="234" y="72" width="14" height="48" sid="out-fri"/></g><g class="axis"><text x="25" y="130" sid="ax-mon">Mon</text><text x="77" y="130" sid="ax-tue">Tue</text><text x="129" y="130" sid="ax-wed">Wed</text><text x="181" y="130" sid="ax-thu">Thu</text><text x="233" y="130" sid="ax-fri">Fri</text></g></svg><figcaption class="chart__caption">Parcels scanned at the dock doors, by day</figcaption></figure>
+<ul class="legend" sid="legend"><li sid="leg-in"><button type="button" class="legend__item legend__item--inbound" aria-pressed="true"><span class="swatch"></span>Inbound</button></li><li sid="leg-out"><button type="button" class="legend__item legend__item--outbound" aria-pressed="true"><span class="swatch"></span>Outbound</button></li></ul></section>
+
+--- edit: hide-outbound-series
+kind: class-toggle, attr-change
+actor: user
+note: Clicks the Outbound legend button to hide that series: the button is no longer pressed and the outbound group gets an is-off class.
+---
+<section class="panel chart-panel" sid="panel"><header class="panel__head"><h2 class="panel__title" sid="title">Parcels scanned</h2><span class="panel__total" sid="total">3,942 this week</span></header>
+<figure class="chart" sid="chart"><svg class="bars" viewBox="0 0 280 132" role="img" aria-label="Parcels scanned per day"><g class="grid" sid="gridlines"><line x1="0" y1="30" x2="280" y2="30"/><line x1="0" y1="60" x2="280" y2="60"/><line x1="0" y1="90" x2="280" y2="90"/></g><g class="series series--inbound" sid="inbound"><rect x="10" y="46" width="14" height="74" sid="in-mon"/><rect x="62" y="38" width="14" height="82" sid="in-tue"/><rect x="114" y="52" width="14" height="68" sid="in-wed"/><rect x="166" y="30" width="14" height="90" sid="in-thu"/><rect x="218" y="60" width="14" height="60" sid="in-fri"/></g><g class="series series--outbound is-off" sid="outbound"><rect x="26" y="58" width="14" height="62" sid="out-mon"/><rect x="78" y="50" width="14" height="70" sid="out-tue"/><rect x="130" y="44" width="14" height="76" sid="out-wed"/><rect x="182" y="40" width="14" height="80" sid="out-thu"/><rect x="234" y="72" width="14" height="48" sid="out-fri"/></g><g class="axis"><text x="25" y="130" sid="ax-mon">Mon</text><text x="77" y="130" sid="ax-tue">Tue</text><text x="129" y="130" sid="ax-wed">Wed</text><text x="181" y="130" sid="ax-thu">Thu</text><text x="233" y="130" sid="ax-fri">Fri</text></g></svg><figcaption class="chart__caption">Parcels scanned at the dock doors, by day</figcaption></figure>
+<ul class="legend" sid="legend"><li sid="leg-in"><button type="button" class="legend__item legend__item--inbound" aria-pressed="true"><span class="swatch"></span>Inbound</button></li><li sid="leg-out"><button type="button" class="legend__item legend__item--outbound is-off" aria-pressed="false"><span class="swatch"></span>Outbound</button></li></ul></section>
+
+--- edit: editor-parcels-to-packages
+kind: text-edit
+actor: editor
+note: A find-and-replace in a code editor changes the word Parcels to Packages in the title, the chart label and the caption.
+---
+<section class="panel chart-panel" sid="panel"><header class="panel__head"><h2 class="panel__title" sid="title">Packages scanned</h2><span class="panel__total" sid="total">3,942 this week</span></header>
+<figure class="chart" sid="chart"><svg class="bars" viewBox="0 0 280 132" role="img" aria-label="Packages scanned per day"><g class="grid" sid="gridlines"><line x1="0" y1="30" x2="280" y2="30"/><line x1="0" y1="60" x2="280" y2="60"/><line x1="0" y1="90" x2="280" y2="90"/></g><g class="series series--inbound" sid="inbound"><rect x="10" y="46" width="14" height="74" sid="in-mon"/><rect x="62" y="38" width="14" height="82" sid="in-tue"/><rect x="114" y="52" width="14" height="68" sid="in-wed"/><rect x="166" y="30" width="14" height="90" sid="in-thu"/><rect x="218" y="60" width="14" height="60" sid="in-fri"/></g><g class="series series--outbound" sid="outbound"><rect x="26" y="58" width="14" height="62" sid="out-mon"/><rect x="78" y="50" width="14" height="70" sid="out-tue"/><rect x="130" y="44" width="14" height="76" sid="out-wed"/><rect x="182" y="40" width="14" height="80" sid="out-thu"/><rect x="234" y="72" width="14" height="48" sid="out-fri"/></g><g class="axis"><text x="25" y="130" sid="ax-mon">Mon</text><text x="77" y="130" sid="ax-tue">Tue</text><text x="129" y="130" sid="ax-wed">Wed</text><text x="181" y="130" sid="ax-thu">Thu</text><text x="233" y="130" sid="ax-fri">Fri</text></g></svg><figcaption class="chart__caption">Packages scanned at the dock doors, by day</figcaption></figure>
+<ul class="legend" sid="legend"><li sid="leg-in"><button type="button" class="legend__item legend__item--inbound" aria-pressed="true"><span class="swatch"></span>Inbound</button></li><li sid="leg-out"><button type="button" class="legend__item legend__item--outbound" aria-pressed="true"><span class="swatch"></span>Outbound</button></li></ul></section>
+
+--- edit: agent-add-target-line
+kind: insert-element, text-edit, attr-change, multi
+actor: agent
+note: An agent adds a dashed target line with a label inside the chart, rewrites the chart label and caption, and adds a modifier class on the figure.
+---
+<section class="panel chart-panel" sid="panel"><header class="panel__head"><h2 class="panel__title" sid="title">Parcels scanned</h2><span class="panel__total" sid="total">3,942 this week</span></header>
+<figure class="chart chart--target" sid="chart"><svg class="bars" viewBox="0 0 280 132" role="img" aria-label="Parcels scanned per day against a target of 90"><g class="grid" sid="gridlines"><line x1="0" y1="30" x2="280" y2="30"/><line x1="0" y1="60" x2="280" y2="60"/><line x1="0" y1="90" x2="280" y2="90"/></g><line class="target" x1="0" y1="36" x2="280" y2="36" stroke-dasharray="4 3" sid="target-line"/><text class="target__label" x="276" y="32" text-anchor="end" sid="target-label">Target 90</text><g class="series series--inbound" sid="inbound"><rect x="10" y="46" width="14" height="74" sid="in-mon"/><rect x="62" y="38" width="14" height="82" sid="in-tue"/><rect x="114" y="52" width="14" height="68" sid="in-wed"/><rect x="166" y="30" width="14" height="90" sid="in-thu"/><rect x="218" y="60" width="14" height="60" sid="in-fri"/></g><g class="series series--outbound" sid="outbound"><rect x="26" y="58" width="14" height="62" sid="out-mon"/><rect x="78" y="50" width="14" height="70" sid="out-tue"/><rect x="130" y="44" width="14" height="76" sid="out-wed"/><rect x="182" y="40" width="14" height="80" sid="out-thu"/><rect x="234" y="72" width="14" height="48" sid="out-fri"/></g><g class="axis"><text x="25" y="130" sid="ax-mon">Mon</text><text x="77" y="130" sid="ax-tue">Tue</text><text x="129" y="130" sid="ax-wed">Wed</text><text x="181" y="130" sid="ax-thu">Thu</text><text x="233" y="130" sid="ax-fri">Fri</text></g></svg><figcaption class="chart__caption">Parcels scanned at the dock doors, by day, with the dashed daily target</figcaption></figure>
+<ul class="legend" sid="legend"><li sid="leg-in"><button type="button" class="legend__item legend__item--inbound" aria-pressed="true"><span class="swatch"></span>Inbound</button></li><li sid="leg-out"><button type="button" class="legend__item legend__item--outbound" aria-pressed="true"><span class="swatch"></span>Outbound</button></li></ul></section>
+
+--- edit: swap-series-order
+kind: reorder
+actor: user
+note: Drags Outbound above Inbound in the legend, and the chart redraws the outbound series first.
+---
+<section class="panel chart-panel" sid="panel"><header class="panel__head"><h2 class="panel__title" sid="title">Parcels scanned</h2><span class="panel__total" sid="total">3,942 this week</span></header>
+<figure class="chart" sid="chart"><svg class="bars" viewBox="0 0 280 132" role="img" aria-label="Parcels scanned per day"><g class="grid" sid="gridlines"><line x1="0" y1="30" x2="280" y2="30"/><line x1="0" y1="60" x2="280" y2="60"/><line x1="0" y1="90" x2="280" y2="90"/></g><g class="series series--outbound" sid="outbound"><rect x="26" y="58" width="14" height="62" sid="out-mon"/><rect x="78" y="50" width="14" height="70" sid="out-tue"/><rect x="130" y="44" width="14" height="76" sid="out-wed"/><rect x="182" y="40" width="14" height="80" sid="out-thu"/><rect x="234" y="72" width="14" height="48" sid="out-fri"/></g><g class="series series--inbound" sid="inbound"><rect x="10" y="46" width="14" height="74" sid="in-mon"/><rect x="62" y="38" width="14" height="82" sid="in-tue"/><rect x="114" y="52" width="14" height="68" sid="in-wed"/><rect x="166" y="30" width="14" height="90" sid="in-thu"/><rect x="218" y="60" width="14" height="60" sid="in-fri"/></g><g class="axis"><text x="25" y="130" sid="ax-mon">Mon</text><text x="77" y="130" sid="ax-tue">Tue</text><text x="129" y="130" sid="ax-wed">Wed</text><text x="181" y="130" sid="ax-thu">Thu</text><text x="233" y="130" sid="ax-fri">Fri</text></g></svg><figcaption class="chart__caption">Parcels scanned at the dock doors, by day</figcaption></figure>
+<ul class="legend" sid="legend"><li sid="leg-out"><button type="button" class="legend__item legend__item--outbound" aria-pressed="true"><span class="swatch"></span>Outbound</button></li><li sid="leg-in"><button type="button" class="legend__item legend__item--inbound" aria-pressed="true"><span class="swatch"></span>Inbound</button></li></ul></section>
+
+--- both: friday-count-update + editor-parcels-to-packages
+<section class="panel chart-panel" sid="panel"><header class="panel__head"><h2 class="panel__title" sid="title">Packages scanned</h2><span class="panel__total" sid="total">3,950 this week</span></header>
+<figure class="chart" sid="chart"><svg class="bars" viewBox="0 0 280 132" role="img" aria-label="Packages scanned per day"><g class="grid" sid="gridlines"><line x1="0" y1="30" x2="280" y2="30"/><line x1="0" y1="60" x2="280" y2="60"/><line x1="0" y1="90" x2="280" y2="90"/></g><g class="series series--inbound" sid="inbound"><rect x="10" y="46" width="14" height="74" sid="in-mon"/><rect x="62" y="38" width="14" height="82" sid="in-tue"/><rect x="114" y="52" width="14" height="68" sid="in-wed"/><rect x="166" y="30" width="14" height="90" sid="in-thu"/><rect x="218" y="52" width="14" height="68" sid="in-fri"/></g><g class="series series--outbound" sid="outbound"><rect x="26" y="58" width="14" height="62" sid="out-mon"/><rect x="78" y="50" width="14" height="70" sid="out-tue"/><rect x="130" y="44" width="14" height="76" sid="out-wed"/><rect x="182" y="40" width="14" height="80" sid="out-thu"/><rect x="234" y="72" width="14" height="48" sid="out-fri"/></g><g class="axis"><text x="25" y="130" sid="ax-mon">Mon</text><text x="77" y="130" sid="ax-tue">Tue</text><text x="129" y="130" sid="ax-wed">Wed</text><text x="181" y="130" sid="ax-thu">Thu</text><text x="233" y="130" sid="ax-fri">Fri</text></g></svg><figcaption class="chart__caption">Packages scanned at the dock doors, by day</figcaption></figure>
+<ul class="legend" sid="legend"><li sid="leg-in"><button type="button" class="legend__item legend__item--inbound" aria-pressed="true"><span class="swatch"></span>Inbound</button></li><li sid="leg-out"><button type="button" class="legend__item legend__item--outbound" aria-pressed="true"><span class="swatch"></span>Outbound</button></li></ul></section>
+
+=== base: deploy-activity-table
+context: Activity card on a developer dashboard: a table of recent deployments and jobs with relative timestamps, result chips and a failures-only filter button.
+tags: dashboard, tables, repeated-siblings, near-identical-rows, pretty-printed
+
+--- before
+<div class="card activity" sid="activity">
+  <div class="card__header">
+    <h3 class="card__title">Recent activity</h3>
+    <button type="button" class="btn btn--ghost" aria-pressed="false" sid="filter-btn">Failures only</button>
+  </div>
+  <table class="table table--compact" sid="table">
+    <thead>
+      <tr><th>Who</th><th>What</th><th>When</th><th>Result</th></tr>
+    </thead>
+    <tbody>
+      <tr class="row" sid="r-api"><td>Jun Kim</td><td>Deployed <code>api</code> to production</td><td><time datetime="2026-12-11T14:58:00Z">2 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-web"><td>Jun Kim</td><td>Deployed <code>web</code> to production</td><td><time datetime="2026-12-11T14:58:00Z">2 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-pr"><td>Priya Nair</td><td>Merged pull request #482</td><td><time datetime="2026-12-11T14:19:00Z">41 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-bak1"><td>System</td><td>Ran nightly backup</td><td><time datetime="2026-12-10T03:00:00Z">1 day ago</time></td><td><span class="chip chip--bad">Failed</span> <button type="button" class="link" sid="retry">Retry</button></td></tr>
+      <tr class="row" sid="r-bak2"><td>System</td><td>Ran nightly backup</td><td><time datetime="2026-12-09T03:00:00Z">2 days ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-bak3"><td>System</td><td>Ran nightly backup</td><td><time datetime="2026-12-08T03:00:00Z">3 days ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+--- edit: timestamps-tick
+kind: text-edit
+actor: app
+note: A minute passes and the page updates the relative times: both "2 min ago" cells become "3 min ago" and "41 min ago" becomes "42 min ago".
+---
+<div class="card activity" sid="activity">
+  <div class="card__header">
+    <h3 class="card__title">Recent activity</h3>
+    <button type="button" class="btn btn--ghost" aria-pressed="false" sid="filter-btn">Failures only</button>
+  </div>
+  <table class="table table--compact" sid="table">
+    <thead>
+      <tr><th>Who</th><th>What</th><th>When</th><th>Result</th></tr>
+    </thead>
+    <tbody>
+      <tr class="row" sid="r-api"><td>Jun Kim</td><td>Deployed <code>api</code> to production</td><td><time datetime="2026-12-11T14:58:00Z">3 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-web"><td>Jun Kim</td><td>Deployed <code>web</code> to production</td><td><time datetime="2026-12-11T14:58:00Z">3 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-pr"><td>Priya Nair</td><td>Merged pull request #482</td><td><time datetime="2026-12-11T14:19:00Z">42 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-bak1"><td>System</td><td>Ran nightly backup</td><td><time datetime="2026-12-10T03:00:00Z">1 day ago</time></td><td><span class="chip chip--bad">Failed</span> <button type="button" class="link" sid="retry">Retry</button></td></tr>
+      <tr class="row" sid="r-bak2"><td>System</td><td>Ran nightly backup</td><td><time datetime="2026-12-09T03:00:00Z">2 days ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-bak3"><td>System</td><td>Ran nightly backup</td><td><time datetime="2026-12-08T03:00:00Z">3 days ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+--- edit: new-event-arrives
+kind: insert-element, delete-element
+actor: app
+note: A new sync event is added at the top of the table and the oldest backup row is removed to keep the list at six rows.
+---
+<div class="card activity" sid="activity">
+  <div class="card__header">
+    <h3 class="card__title">Recent activity</h3>
+    <button type="button" class="btn btn--ghost" aria-pressed="false" sid="filter-btn">Failures only</button>
+  </div>
+  <table class="table table--compact" sid="table">
+    <thead>
+      <tr><th>Who</th><th>What</th><th>When</th><th>Result</th></tr>
+    </thead>
+    <tbody>
+      <tr class="row" sid="r-sync"><td>Priya Nair</td><td>Synced billing data</td><td><time datetime="2026-12-11T15:00:00Z">just now</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-api"><td>Jun Kim</td><td>Deployed <code>api</code> to production</td><td><time datetime="2026-12-11T14:58:00Z">2 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-web"><td>Jun Kim</td><td>Deployed <code>web</code> to production</td><td><time datetime="2026-12-11T14:58:00Z">2 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-pr"><td>Priya Nair</td><td>Merged pull request #482</td><td><time datetime="2026-12-11T14:19:00Z">41 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-bak1"><td>System</td><td>Ran nightly backup</td><td><time datetime="2026-12-10T03:00:00Z">1 day ago</time></td><td><span class="chip chip--bad">Failed</span> <button type="button" class="link" sid="retry">Retry</button></td></tr>
+      <tr class="row" sid="r-bak2"><td>System</td><td>Ran nightly backup</td><td><time datetime="2026-12-09T03:00:00Z">2 days ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+--- edit: filter-failures-only
+kind: attr-change, class-toggle
+actor: user
+note: Presses the "Failures only" button: the button turns active and every row that did not fail gets the hidden attribute.
+---
+<div class="card activity" sid="activity">
+  <div class="card__header">
+    <h3 class="card__title">Recent activity</h3>
+    <button type="button" class="btn btn--ghost is-active" aria-pressed="true" sid="filter-btn">Failures only</button>
+  </div>
+  <table class="table table--compact" sid="table">
+    <thead>
+      <tr><th>Who</th><th>What</th><th>When</th><th>Result</th></tr>
+    </thead>
+    <tbody>
+      <tr class="row" hidden sid="r-api"><td>Jun Kim</td><td>Deployed <code>api</code> to production</td><td><time datetime="2026-12-11T14:58:00Z">2 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" hidden sid="r-web"><td>Jun Kim</td><td>Deployed <code>web</code> to production</td><td><time datetime="2026-12-11T14:58:00Z">2 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" hidden sid="r-pr"><td>Priya Nair</td><td>Merged pull request #482</td><td><time datetime="2026-12-11T14:19:00Z">41 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-bak1"><td>System</td><td>Ran nightly backup</td><td><time datetime="2026-12-10T03:00:00Z">1 day ago</time></td><td><span class="chip chip--bad">Failed</span> <button type="button" class="link" sid="retry">Retry</button></td></tr>
+      <tr class="row" hidden sid="r-bak2"><td>System</td><td>Ran nightly backup</td><td><time datetime="2026-12-09T03:00:00Z">2 days ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" hidden sid="r-bak3"><td>System</td><td>Ran nightly backup</td><td><time datetime="2026-12-08T03:00:00Z">3 days ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+--- edit: retry-failed-backup
+kind: text-edit, class-toggle, form-state
+actor: user
+note: Clicks Retry on the failed backup: the chip says Retrying with a warning class and the button is disabled.
+---
+<div class="card activity" sid="activity">
+  <div class="card__header">
+    <h3 class="card__title">Recent activity</h3>
+    <button type="button" class="btn btn--ghost" aria-pressed="false" sid="filter-btn">Failures only</button>
+  </div>
+  <table class="table table--compact" sid="table">
+    <thead>
+      <tr><th>Who</th><th>What</th><th>When</th><th>Result</th></tr>
+    </thead>
+    <tbody>
+      <tr class="row" sid="r-api"><td>Jun Kim</td><td>Deployed <code>api</code> to production</td><td><time datetime="2026-12-11T14:58:00Z">2 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-web"><td>Jun Kim</td><td>Deployed <code>web</code> to production</td><td><time datetime="2026-12-11T14:58:00Z">2 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-pr"><td>Priya Nair</td><td>Merged pull request #482</td><td><time datetime="2026-12-11T14:19:00Z">41 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-bak1"><td>System</td><td>Ran nightly backup</td><td><time datetime="2026-12-10T03:00:00Z">1 day ago</time></td><td><span class="chip chip--warn">Retrying</span> <button type="button" class="link" disabled sid="retry">Retry</button></td></tr>
+      <tr class="row" sid="r-bak2"><td>System</td><td>Ran nightly backup</td><td><time datetime="2026-12-09T03:00:00Z">2 days ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-bak3"><td>System</td><td>Ran nightly backup</td><td><time datetime="2026-12-08T03:00:00Z">3 days ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+--- edit: delete-middle-backup-row
+kind: delete-element
+actor: user
+note: Deletes the backup row from two days ago, which looks the same as the row from three days ago except for its time.
+---
+<div class="card activity" sid="activity">
+  <div class="card__header">
+    <h3 class="card__title">Recent activity</h3>
+    <button type="button" class="btn btn--ghost" aria-pressed="false" sid="filter-btn">Failures only</button>
+  </div>
+  <table class="table table--compact" sid="table">
+    <thead>
+      <tr><th>Who</th><th>What</th><th>When</th><th>Result</th></tr>
+    </thead>
+    <tbody>
+      <tr class="row" sid="r-api"><td>Jun Kim</td><td>Deployed <code>api</code> to production</td><td><time datetime="2026-12-11T14:58:00Z">2 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-web"><td>Jun Kim</td><td>Deployed <code>web</code> to production</td><td><time datetime="2026-12-11T14:58:00Z">2 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-pr"><td>Priya Nair</td><td>Merged pull request #482</td><td><time datetime="2026-12-11T14:19:00Z">41 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-bak1"><td>System</td><td>Ran nightly backup</td><td><time datetime="2026-12-10T03:00:00Z">1 day ago</time></td><td><span class="chip chip--bad">Failed</span> <button type="button" class="link" sid="retry">Retry</button></td></tr>
+      <tr class="row" sid="r-bak3"><td>System</td><td>Ran nightly backup</td><td><time datetime="2026-12-08T03:00:00Z">3 days ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+--- edit: agent-semantic-table
+kind: retag, attr-change, insert-element, multi
+actor: agent
+note: An agent turns the card div into a labelled section, adds a screen-reader caption and scope on every header cell, and renames the row class.
+---
+<section class="card activity" aria-label="Recent activity" sid="activity">
+  <div class="card__header">
+    <h3 class="card__title">Recent activity</h3>
+    <button type="button" class="btn btn--ghost" aria-pressed="false" sid="filter-btn">Failures only</button>
+  </div>
+  <table class="table table--compact" sid="table">
+    <caption class="sr-only">Latest deployments and jobs</caption>
+    <thead>
+      <tr><th scope="col">Who</th><th scope="col">What</th><th scope="col">When</th><th scope="col">Result</th></tr>
+    </thead>
+    <tbody>
+      <tr class="activity-row" sid="r-api"><td>Jun Kim</td><td>Deployed <code>api</code> to production</td><td><time datetime="2026-12-11T14:58:00Z">2 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="activity-row" sid="r-web"><td>Jun Kim</td><td>Deployed <code>web</code> to production</td><td><time datetime="2026-12-11T14:58:00Z">2 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="activity-row" sid="r-pr"><td>Priya Nair</td><td>Merged pull request #482</td><td><time datetime="2026-12-11T14:19:00Z">41 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="activity-row" sid="r-bak1"><td>System</td><td>Ran nightly backup</td><td><time datetime="2026-12-10T03:00:00Z">1 day ago</time></td><td><span class="chip chip--bad">Failed</span> <button type="button" class="link" sid="retry">Retry</button></td></tr>
+      <tr class="activity-row" sid="r-bak2"><td>System</td><td>Ran nightly backup</td><td><time datetime="2026-12-09T03:00:00Z">2 days ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="activity-row" sid="r-bak3"><td>System</td><td>Ran nightly backup</td><td><time datetime="2026-12-08T03:00:00Z">3 days ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+--- both: retry-failed-backup + delete-middle-backup-row
+<div class="card activity" sid="activity">
+  <div class="card__header">
+    <h3 class="card__title">Recent activity</h3>
+    <button type="button" class="btn btn--ghost" aria-pressed="false" sid="filter-btn">Failures only</button>
+  </div>
+  <table class="table table--compact" sid="table">
+    <thead>
+      <tr><th>Who</th><th>What</th><th>When</th><th>Result</th></tr>
+    </thead>
+    <tbody>
+      <tr class="row" sid="r-api"><td>Jun Kim</td><td>Deployed <code>api</code> to production</td><td><time datetime="2026-12-11T14:58:00Z">2 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-web"><td>Jun Kim</td><td>Deployed <code>web</code> to production</td><td><time datetime="2026-12-11T14:58:00Z">2 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-pr"><td>Priya Nair</td><td>Merged pull request #482</td><td><time datetime="2026-12-11T14:19:00Z">41 min ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+      <tr class="row" sid="r-bak1"><td>System</td><td>Ran nightly backup</td><td><time datetime="2026-12-10T03:00:00Z">1 day ago</time></td><td><span class="chip chip--warn">Retrying</span> <button type="button" class="link" disabled sid="retry">Retry</button></td></tr>
+      <tr class="row" sid="r-bak3"><td>System</td><td>Ran nightly backup</td><td><time datetime="2026-12-08T03:00:00Z">3 days ago</time></td><td><span class="chip chip--ok">Success</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+=== base: clinic-kpi-rings-waitlist
+context: Front-desk board at a family clinic: three ring gauges for check-ins, open slots and waiting time, a dark mode switch and a waitlist of patients.
+tags: dashboard, inline-svg, repeated-siblings, data-attributes, pretty-printed
+
+--- before
+<div class="kpi-board" data-theme="light" sid="board">
+  <header class="kpi-board__head">
+    <h2 class="kpi-board__title" sid="title">Eastside Family Clinic, today</h2>
+    <button type="button" class="theme-toggle" aria-label="Switch theme" sid="theme-btn">Dark mode</button>
+  </header>
+  <div class="kpi-row" sid="kpis">
+    <article class="kpi" data-kpi="checkins" sid="kpi-checkins">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" stroke-dasharray="72 100"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">18</span>
+        <span class="kpi__of">of 25</span>
+        <span class="kpi__label">Check-ins today</span>
+      </div>
+    </article>
+    <article class="kpi" data-kpi="slots" sid="kpi-slots">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" stroke-dasharray="40 100"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">6</span>
+        <span class="kpi__of">of 15</span>
+        <span class="kpi__label">Open slots</span>
+      </div>
+    </article>
+    <article class="kpi" data-kpi="wait" sid="kpi-wait">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" stroke-dasharray="60 100"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">12</span>
+        <span class="kpi__of">of 20 min</span>
+        <span class="kpi__label">Average wait</span>
+      </div>
+    </article>
+  </div>
+  <section class="waitlist" sid="waitlist">
+    <h3 class="waitlist__title">Waitlist <span class="count" sid="wait-count">3</span></h3>
+    <ol class="waitlist__list">
+      <li class="waiter" sid="w-okafor"><span class="waiter__name">Ifeanyi Okafor</span><span class="waiter__why">Follow-up, blood pressure</span><span class="waiter__min">8 min</span><button type="button" class="btn btn--small">Call in</button></li>
+      <li class="waiter" sid="w-lindqvist"><span class="waiter__name">Maja Lindqvist</span><span class="waiter__why">Flu shot</span><span class="waiter__min">14 min</span><button type="button" class="btn btn--small">Call in</button></li>
+      <li class="waiter" sid="w-reyes"><span class="waiter__name">Tomas Reyes</span><span class="waiter__why">Flu shot</span><span class="waiter__min">21 min</span><button type="button" class="btn btn--small">Call in</button></li>
+    </ol>
+  </section>
+</div>
+
+--- edit: check-in-arrives
+kind: text-edit, attr-change, multi
+actor: app
+note: A patient checks in: the check-in count and ring go up by one, and the open-slots count and ring go down by one.
+---
+<div class="kpi-board" data-theme="light" sid="board">
+  <header class="kpi-board__head">
+    <h2 class="kpi-board__title" sid="title">Eastside Family Clinic, today</h2>
+    <button type="button" class="theme-toggle" aria-label="Switch theme" sid="theme-btn">Dark mode</button>
+  </header>
+  <div class="kpi-row" sid="kpis">
+    <article class="kpi" data-kpi="checkins" sid="kpi-checkins">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" stroke-dasharray="76 100"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">19</span>
+        <span class="kpi__of">of 25</span>
+        <span class="kpi__label">Check-ins today</span>
+      </div>
+    </article>
+    <article class="kpi" data-kpi="slots" sid="kpi-slots">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" stroke-dasharray="33 100"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">5</span>
+        <span class="kpi__of">of 15</span>
+        <span class="kpi__label">Open slots</span>
+      </div>
+    </article>
+    <article class="kpi" data-kpi="wait" sid="kpi-wait">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" stroke-dasharray="60 100"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">12</span>
+        <span class="kpi__of">of 20 min</span>
+        <span class="kpi__label">Average wait</span>
+      </div>
+    </article>
+  </div>
+  <section class="waitlist" sid="waitlist">
+    <h3 class="waitlist__title">Waitlist <span class="count" sid="wait-count">3</span></h3>
+    <ol class="waitlist__list">
+      <li class="waiter" sid="w-okafor"><span class="waiter__name">Ifeanyi Okafor</span><span class="waiter__why">Follow-up, blood pressure</span><span class="waiter__min">8 min</span><button type="button" class="btn btn--small">Call in</button></li>
+      <li class="waiter" sid="w-lindqvist"><span class="waiter__name">Maja Lindqvist</span><span class="waiter__why">Flu shot</span><span class="waiter__min">14 min</span><button type="button" class="btn btn--small">Call in</button></li>
+      <li class="waiter" sid="w-reyes"><span class="waiter__name">Tomas Reyes</span><span class="waiter__why">Flu shot</span><span class="waiter__min">21 min</span><button type="button" class="btn btn--small">Call in</button></li>
+    </ol>
+  </section>
+</div>
+
+--- edit: call-in-okafor
+kind: delete-element, text-edit
+actor: user
+note: Calls in the first patient on the waitlist, so that row disappears and the waitlist count drops from 3 to 2.
+---
+<div class="kpi-board" data-theme="light" sid="board">
+  <header class="kpi-board__head">
+    <h2 class="kpi-board__title" sid="title">Eastside Family Clinic, today</h2>
+    <button type="button" class="theme-toggle" aria-label="Switch theme" sid="theme-btn">Dark mode</button>
+  </header>
+  <div class="kpi-row" sid="kpis">
+    <article class="kpi" data-kpi="checkins" sid="kpi-checkins">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" stroke-dasharray="72 100"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">18</span>
+        <span class="kpi__of">of 25</span>
+        <span class="kpi__label">Check-ins today</span>
+      </div>
+    </article>
+    <article class="kpi" data-kpi="slots" sid="kpi-slots">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" stroke-dasharray="40 100"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">6</span>
+        <span class="kpi__of">of 15</span>
+        <span class="kpi__label">Open slots</span>
+      </div>
+    </article>
+    <article class="kpi" data-kpi="wait" sid="kpi-wait">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" stroke-dasharray="60 100"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">12</span>
+        <span class="kpi__of">of 20 min</span>
+        <span class="kpi__label">Average wait</span>
+      </div>
+    </article>
+  </div>
+  <section class="waitlist" sid="waitlist">
+    <h3 class="waitlist__title">Waitlist <span class="count" sid="wait-count">2</span></h3>
+    <ol class="waitlist__list">
+      <li class="waiter" sid="w-lindqvist"><span class="waiter__name">Maja Lindqvist</span><span class="waiter__why">Flu shot</span><span class="waiter__min">14 min</span><button type="button" class="btn btn--small">Call in</button></li>
+      <li class="waiter" sid="w-reyes"><span class="waiter__name">Tomas Reyes</span><span class="waiter__why">Flu shot</span><span class="waiter__min">21 min</span><button type="button" class="btn btn--small">Call in</button></li>
+    </ol>
+  </section>
+</div>
+
+--- edit: switch-to-dark
+kind: attr-change, text-edit
+actor: user
+note: Clicks the theme button: the data-theme attribute on the board becomes dark and the button label changes to Light mode.
+---
+<div class="kpi-board" data-theme="dark" sid="board">
+  <header class="kpi-board__head">
+    <h2 class="kpi-board__title" sid="title">Eastside Family Clinic, today</h2>
+    <button type="button" class="theme-toggle" aria-label="Switch theme" sid="theme-btn">Light mode</button>
+  </header>
+  <div class="kpi-row" sid="kpis">
+    <article class="kpi" data-kpi="checkins" sid="kpi-checkins">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" stroke-dasharray="72 100"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">18</span>
+        <span class="kpi__of">of 25</span>
+        <span class="kpi__label">Check-ins today</span>
+      </div>
+    </article>
+    <article class="kpi" data-kpi="slots" sid="kpi-slots">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" stroke-dasharray="40 100"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">6</span>
+        <span class="kpi__of">of 15</span>
+        <span class="kpi__label">Open slots</span>
+      </div>
+    </article>
+    <article class="kpi" data-kpi="wait" sid="kpi-wait">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" stroke-dasharray="60 100"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">12</span>
+        <span class="kpi__of">of 20 min</span>
+        <span class="kpi__label">Average wait</span>
+      </div>
+    </article>
+  </div>
+  <section class="waitlist" sid="waitlist">
+    <h3 class="waitlist__title">Waitlist <span class="count" sid="wait-count">3</span></h3>
+    <ol class="waitlist__list">
+      <li class="waiter" sid="w-okafor"><span class="waiter__name">Ifeanyi Okafor</span><span class="waiter__why">Follow-up, blood pressure</span><span class="waiter__min">8 min</span><button type="button" class="btn btn--small">Call in</button></li>
+      <li class="waiter" sid="w-lindqvist"><span class="waiter__name">Maja Lindqvist</span><span class="waiter__why">Flu shot</span><span class="waiter__min">14 min</span><button type="button" class="btn btn--small">Call in</button></li>
+      <li class="waiter" sid="w-reyes"><span class="waiter__name">Tomas Reyes</span><span class="waiter__why">Flu shot</span><span class="waiter__min">21 min</span><button type="button" class="btn btn--small">Call in</button></li>
+    </ol>
+  </section>
+</div>
+
+--- edit: agent-rename-data-kpi
+kind: attr-change, multi
+actor: agent
+note: An agent renames the data-kpi attribute to data-metric on every gauge card and gives the row of cards a group label.
+---
+<div class="kpi-board" data-theme="light" sid="board">
+  <header class="kpi-board__head">
+    <h2 class="kpi-board__title" sid="title">Eastside Family Clinic, today</h2>
+    <button type="button" class="theme-toggle" aria-label="Switch theme" sid="theme-btn">Dark mode</button>
+  </header>
+  <div class="kpi-row" role="group" aria-label="Key numbers" sid="kpis">
+    <article class="kpi" data-metric="checkins" sid="kpi-checkins">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" stroke-dasharray="72 100"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">18</span>
+        <span class="kpi__of">of 25</span>
+        <span class="kpi__label">Check-ins today</span>
+      </div>
+    </article>
+    <article class="kpi" data-metric="slots" sid="kpi-slots">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" stroke-dasharray="40 100"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">6</span>
+        <span class="kpi__of">of 15</span>
+        <span class="kpi__label">Open slots</span>
+      </div>
+    </article>
+    <article class="kpi" data-metric="wait" sid="kpi-wait">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" stroke-dasharray="60 100"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">12</span>
+        <span class="kpi__of">of 20 min</span>
+        <span class="kpi__label">Average wait</span>
+      </div>
+    </article>
+  </div>
+  <section class="waitlist" sid="waitlist">
+    <h3 class="waitlist__title">Waitlist <span class="count" sid="wait-count">3</span></h3>
+    <ol class="waitlist__list">
+      <li class="waiter" sid="w-okafor"><span class="waiter__name">Ifeanyi Okafor</span><span class="waiter__why">Follow-up, blood pressure</span><span class="waiter__min">8 min</span><button type="button" class="btn btn--small">Call in</button></li>
+      <li class="waiter" sid="w-lindqvist"><span class="waiter__name">Maja Lindqvist</span><span class="waiter__why">Flu shot</span><span class="waiter__min">14 min</span><button type="button" class="btn btn--small">Call in</button></li>
+      <li class="waiter" sid="w-reyes"><span class="waiter__name">Tomas Reyes</span><span class="waiter__why">Flu shot</span><span class="waiter__min">21 min</span><button type="button" class="btn btn--small">Call in</button></li>
+    </ol>
+  </section>
+</div>
+
+--- edit: add-noshow-gauge
+kind: insert-element
+actor: user
+note: Adds a fourth gauge for no-shows after the average wait card, copied from the same template so it uses the data-kpi attribute.
+---
+<div class="kpi-board" data-theme="light" sid="board">
+  <header class="kpi-board__head">
+    <h2 class="kpi-board__title" sid="title">Eastside Family Clinic, today</h2>
+    <button type="button" class="theme-toggle" aria-label="Switch theme" sid="theme-btn">Dark mode</button>
+  </header>
+  <div class="kpi-row" sid="kpis">
+    <article class="kpi" data-kpi="checkins" sid="kpi-checkins">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" stroke-dasharray="72 100"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">18</span>
+        <span class="kpi__of">of 25</span>
+        <span class="kpi__label">Check-ins today</span>
+      </div>
+    </article>
+    <article class="kpi" data-kpi="slots" sid="kpi-slots">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" stroke-dasharray="40 100"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">6</span>
+        <span class="kpi__of">of 15</span>
+        <span class="kpi__label">Open slots</span>
+      </div>
+    </article>
+    <article class="kpi" data-kpi="wait" sid="kpi-wait">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" stroke-dasharray="60 100"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">12</span>
+        <span class="kpi__of">of 20 min</span>
+        <span class="kpi__label">Average wait</span>
+      </div>
+    </article>
+    <article class="kpi" data-kpi="noshows" sid="kpi-noshows">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" stroke-dasharray="8 100"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">2</span>
+        <span class="kpi__of">of 25</span>
+        <span class="kpi__label">No-shows today</span>
+      </div>
+    </article>
+  </div>
+  <section class="waitlist" sid="waitlist">
+    <h3 class="waitlist__title">Waitlist <span class="count" sid="wait-count">3</span></h3>
+    <ol class="waitlist__list">
+      <li class="waiter" sid="w-okafor"><span class="waiter__name">Ifeanyi Okafor</span><span class="waiter__why">Follow-up, blood pressure</span><span class="waiter__min">8 min</span><button type="button" class="btn btn--small">Call in</button></li>
+      <li class="waiter" sid="w-lindqvist"><span class="waiter__name">Maja Lindqvist</span><span class="waiter__why">Flu shot</span><span class="waiter__min">14 min</span><button type="button" class="btn btn--small">Call in</button></li>
+      <li class="waiter" sid="w-reyes"><span class="waiter__name">Tomas Reyes</span><span class="waiter__why">Flu shot</span><span class="waiter__min">21 min</span><button type="button" class="btn btn--small">Call in</button></li>
+    </ol>
+  </section>
+</div>
+
+--- edit: editor-ring-path-length
+kind: attr-change
+actor: editor
+note: A developer gives each ring a pathLength of 100 and rewrites its dash values as dash and gap pairs that add up to 100.
+---
+<div class="kpi-board" data-theme="light" sid="board">
+  <header class="kpi-board__head">
+    <h2 class="kpi-board__title" sid="title">Eastside Family Clinic, today</h2>
+    <button type="button" class="theme-toggle" aria-label="Switch theme" sid="theme-btn">Dark mode</button>
+  </header>
+  <div class="kpi-row" sid="kpis">
+    <article class="kpi" data-kpi="checkins" sid="kpi-checkins">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" pathLength="100" stroke-dasharray="72 28"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">18</span>
+        <span class="kpi__of">of 25</span>
+        <span class="kpi__label">Check-ins today</span>
+      </div>
+    </article>
+    <article class="kpi" data-kpi="slots" sid="kpi-slots">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" pathLength="100" stroke-dasharray="40 60"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">6</span>
+        <span class="kpi__of">of 15</span>
+        <span class="kpi__label">Open slots</span>
+      </div>
+    </article>
+    <article class="kpi" data-kpi="wait" sid="kpi-wait">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" pathLength="100" stroke-dasharray="60 40"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">12</span>
+        <span class="kpi__of">of 20 min</span>
+        <span class="kpi__label">Average wait</span>
+      </div>
+    </article>
+  </div>
+  <section class="waitlist" sid="waitlist">
+    <h3 class="waitlist__title">Waitlist <span class="count" sid="wait-count">3</span></h3>
+    <ol class="waitlist__list">
+      <li class="waiter" sid="w-okafor"><span class="waiter__name">Ifeanyi Okafor</span><span class="waiter__why">Follow-up, blood pressure</span><span class="waiter__min">8 min</span><button type="button" class="btn btn--small">Call in</button></li>
+      <li class="waiter" sid="w-lindqvist"><span class="waiter__name">Maja Lindqvist</span><span class="waiter__why">Flu shot</span><span class="waiter__min">14 min</span><button type="button" class="btn btn--small">Call in</button></li>
+      <li class="waiter" sid="w-reyes"><span class="waiter__name">Tomas Reyes</span><span class="waiter__why">Flu shot</span><span class="waiter__min">21 min</span><button type="button" class="btn btn--small">Call in</button></li>
+    </ol>
+  </section>
+</div>
+
+--- both: switch-to-dark + call-in-okafor
+<div class="kpi-board" data-theme="dark" sid="board">
+  <header class="kpi-board__head">
+    <h2 class="kpi-board__title" sid="title">Eastside Family Clinic, today</h2>
+    <button type="button" class="theme-toggle" aria-label="Switch theme" sid="theme-btn">Light mode</button>
+  </header>
+  <div class="kpi-row" sid="kpis">
+    <article class="kpi" data-kpi="checkins" sid="kpi-checkins">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" stroke-dasharray="72 100"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">18</span>
+        <span class="kpi__of">of 25</span>
+        <span class="kpi__label">Check-ins today</span>
+      </div>
+    </article>
+    <article class="kpi" data-kpi="slots" sid="kpi-slots">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" stroke-dasharray="40 100"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">6</span>
+        <span class="kpi__of">of 15</span>
+        <span class="kpi__label">Open slots</span>
+      </div>
+    </article>
+    <article class="kpi" data-kpi="wait" sid="kpi-wait">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="ring__track" cx="18" cy="18" r="15.9"/><circle class="ring__value" cx="18" cy="18" r="15.9" stroke-dasharray="60 100"/></svg>
+      <div class="kpi__body">
+        <span class="kpi__num">12</span>
+        <span class="kpi__of">of 20 min</span>
+        <span class="kpi__label">Average wait</span>
+      </div>
+    </article>
+  </div>
+  <section class="waitlist" sid="waitlist">
+    <h3 class="waitlist__title">Waitlist <span class="count" sid="wait-count">2</span></h3>
+    <ol class="waitlist__list">
+      <li class="waiter" sid="w-lindqvist"><span class="waiter__name">Maja Lindqvist</span><span class="waiter__why">Flu shot</span><span class="waiter__min">14 min</span><button type="button" class="btn btn--small">Call in</button></li>
+      <li class="waiter" sid="w-reyes"><span class="waiter__name">Tomas Reyes</span><span class="waiter__why">Flu shot</span><span class="waiter__min">21 min</span><button type="button" class="btn btn--small">Call in</button></li>
+    </ol>
+  </section>
+</div>
+
+=== base: spring-tour-ticket-dashboard
+context: Band tour dashboard built as a self-saving page: one card per city with a sold-out meter, a selling-fast tag and a running total, with cards the manager can drag.
+tags: dashboard, repeated-siblings, derived-values, clay-attributes, compact
+
+--- before
+<main class="tour" persist>
+<h2 class="tour__name" contenteditable sid="name">Spring tour 2027</h2>
+<div class="cities" sortable="cities" items="cities" sid="cities">
+<article class="city" item sid="lisbon"><h3 class="city__name" contenteditable>Lisbon</h3><p class="city__venue" contenteditable>Coliseu dos Recreios</p><div class="meter" style="--fill:82%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">1,640</b> of <span text="item.cap">2,000</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)">Selling fast</span></article>
+<article class="city" item sid="madrid"><h3 class="city__name" contenteditable>Madrid</h3><p class="city__venue" contenteditable>Sala But</p><div class="meter" style="--fill:37%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">1,290</b> of <span text="item.cap">3,500</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)" hidden="">Selling fast</span></article>
+<article class="city" item sid="barcelona"><h3 class="city__name" contenteditable>Barcelona</h3><p class="city__venue" contenteditable>Razzmatazz</p><div class="meter" style="--fill:92%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">1,832</b> of <span text="item.cap">2,000</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)">Selling fast</span></article>
+<article class="city" item sid="valencia"><h3 class="city__name" contenteditable>Valencia</h3><p class="city__venue" contenteditable>Sala Repvblicca</p><div class="meter" style="--fill:61%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">610</b> of <span text="item.cap">1,000</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)" hidden="">Selling fast</span></article>
+</div>
+<footer class="tour__totals" clay="freeze" sid="totals"><span>Total sold</span> <b text="Tour.total(state)" sid="total-sold">5,372</b> <span>of</span> <b text="Tour.cap(state)" sid="total-cap">8,500</b></footer>
+</main>
+
+--- edit: madrid-sells-more
+kind: text-edit, attr-change, multi
+actor: app
+note: Madrid sells 130 more tickets: its count and meter go up and the running total is recomputed.
+---
+<main class="tour" persist>
+<h2 class="tour__name" contenteditable sid="name">Spring tour 2027</h2>
+<div class="cities" sortable="cities" items="cities" sid="cities">
+<article class="city" item sid="lisbon"><h3 class="city__name" contenteditable>Lisbon</h3><p class="city__venue" contenteditable>Coliseu dos Recreios</p><div class="meter" style="--fill:82%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">1,640</b> of <span text="item.cap">2,000</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)">Selling fast</span></article>
+<article class="city" item sid="madrid"><h3 class="city__name" contenteditable>Madrid</h3><p class="city__venue" contenteditable>Sala But</p><div class="meter" style="--fill:41%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">1,420</b> of <span text="item.cap">3,500</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)" hidden="">Selling fast</span></article>
+<article class="city" item sid="barcelona"><h3 class="city__name" contenteditable>Barcelona</h3><p class="city__venue" contenteditable>Razzmatazz</p><div class="meter" style="--fill:92%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">1,832</b> of <span text="item.cap">2,000</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)">Selling fast</span></article>
+<article class="city" item sid="valencia"><h3 class="city__name" contenteditable>Valencia</h3><p class="city__venue" contenteditable>Sala Repvblicca</p><div class="meter" style="--fill:61%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">610</b> of <span text="item.cap">1,000</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)" hidden="">Selling fast</span></article>
+</div>
+<footer class="tour__totals" clay="freeze" sid="totals"><span>Total sold</span> <b text="Tour.total(state)" sid="total-sold">5,502</b> <span>of</span> <b text="Tour.cap(state)" sid="total-cap">8,500</b></footer>
+</main>
+
+--- edit: valencia-goes-hot
+kind: text-edit, attr-change, multi
+actor: app
+note: Valencia crosses 80 percent: its count and meter update, the Selling fast tag is shown by dropping hidden, and the running total changes.
+---
+<main class="tour" persist>
+<h2 class="tour__name" contenteditable sid="name">Spring tour 2027</h2>
+<div class="cities" sortable="cities" items="cities" sid="cities">
+<article class="city" item sid="lisbon"><h3 class="city__name" contenteditable>Lisbon</h3><p class="city__venue" contenteditable>Coliseu dos Recreios</p><div class="meter" style="--fill:82%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">1,640</b> of <span text="item.cap">2,000</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)">Selling fast</span></article>
+<article class="city" item sid="madrid"><h3 class="city__name" contenteditable>Madrid</h3><p class="city__venue" contenteditable>Sala But</p><div class="meter" style="--fill:37%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">1,290</b> of <span text="item.cap">3,500</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)" hidden="">Selling fast</span></article>
+<article class="city" item sid="barcelona"><h3 class="city__name" contenteditable>Barcelona</h3><p class="city__venue" contenteditable>Razzmatazz</p><div class="meter" style="--fill:92%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">1,832</b> of <span text="item.cap">2,000</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)">Selling fast</span></article>
+<article class="city" item sid="valencia"><h3 class="city__name" contenteditable>Valencia</h3><p class="city__venue" contenteditable>Sala Repvblicca</p><div class="meter" style="--fill:83%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">830</b> of <span text="item.cap">1,000</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)">Selling fast</span></article>
+</div>
+<footer class="tour__totals" clay="freeze" sid="totals"><span>Total sold</span> <b text="Tour.total(state)" sid="total-sold">5,592</b> <span>of</span> <b text="Tour.cap(state)" sid="total-cap">8,500</b></footer>
+</main>
+
+--- edit: drag-barcelona-first
+kind: reorder
+actor: user
+note: Drags the Barcelona card above Lisbon so it is the first city.
+---
+<main class="tour" persist>
+<h2 class="tour__name" contenteditable sid="name">Spring tour 2027</h2>
+<div class="cities" sortable="cities" items="cities" sid="cities">
+<article class="city" item sid="barcelona"><h3 class="city__name" contenteditable>Barcelona</h3><p class="city__venue" contenteditable>Razzmatazz</p><div class="meter" style="--fill:92%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">1,832</b> of <span text="item.cap">2,000</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)">Selling fast</span></article>
+<article class="city" item sid="lisbon"><h3 class="city__name" contenteditable>Lisbon</h3><p class="city__venue" contenteditable>Coliseu dos Recreios</p><div class="meter" style="--fill:82%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">1,640</b> of <span text="item.cap">2,000</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)">Selling fast</span></article>
+<article class="city" item sid="madrid"><h3 class="city__name" contenteditable>Madrid</h3><p class="city__venue" contenteditable>Sala But</p><div class="meter" style="--fill:37%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">1,290</b> of <span text="item.cap">3,500</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)" hidden="">Selling fast</span></article>
+<article class="city" item sid="valencia"><h3 class="city__name" contenteditable>Valencia</h3><p class="city__venue" contenteditable>Sala Repvblicca</p><div class="meter" style="--fill:61%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">610</b> of <span text="item.cap">1,000</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)" hidden="">Selling fast</span></article>
+</div>
+<footer class="tour__totals" clay="freeze" sid="totals"><span>Total sold</span> <b text="Tour.total(state)" sid="total-sold">5,372</b> <span>of</span> <b text="Tour.cap(state)" sid="total-cap">8,500</b></footer>
+</main>
+
+--- edit: rename-lisbon
+kind: text-edit
+actor: user
+note: Edits the Lisbon heading in place and types the local spelling Lisboa.
+---
+<main class="tour" persist>
+<h2 class="tour__name" contenteditable sid="name">Spring tour 2027</h2>
+<div class="cities" sortable="cities" items="cities" sid="cities">
+<article class="city" item sid="lisbon"><h3 class="city__name" contenteditable>Lisboa</h3><p class="city__venue" contenteditable>Coliseu dos Recreios</p><div class="meter" style="--fill:82%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">1,640</b> of <span text="item.cap">2,000</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)">Selling fast</span></article>
+<article class="city" item sid="madrid"><h3 class="city__name" contenteditable>Madrid</h3><p class="city__venue" contenteditable>Sala But</p><div class="meter" style="--fill:37%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">1,290</b> of <span text="item.cap">3,500</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)" hidden="">Selling fast</span></article>
+<article class="city" item sid="barcelona"><h3 class="city__name" contenteditable>Barcelona</h3><p class="city__venue" contenteditable>Razzmatazz</p><div class="meter" style="--fill:92%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">1,832</b> of <span text="item.cap">2,000</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)">Selling fast</span></article>
+<article class="city" item sid="valencia"><h3 class="city__name" contenteditable>Valencia</h3><p class="city__venue" contenteditable>Sala Repvblicca</p><div class="meter" style="--fill:61%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">610</b> of <span text="item.cap">1,000</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)" hidden="">Selling fast</span></article>
+</div>
+<footer class="tour__totals" clay="freeze" sid="totals"><span>Total sold</span> <b text="Tour.total(state)" sid="total-sold">5,372</b> <span>of</span> <b text="Tour.cap(state)" sid="total-cap">8,500</b></footer>
+</main>
+
+--- edit: agent-add-porto
+kind: insert-element, attr-change, class-toggle, text-edit, multi
+actor: agent
+note: An agent adds a Porto card at the end, updates both totals, renames the city__sold class to city__count everywhere and labels the main element.
+---
+<main class="tour" persist aria-label="Spring tour ticket sales">
+<h2 class="tour__name" contenteditable sid="name">Spring tour 2027</h2>
+<div class="cities" sortable="cities" items="cities" sid="cities">
+<article class="city" item sid="lisbon"><h3 class="city__name" contenteditable>Lisbon</h3><p class="city__venue" contenteditable>Coliseu dos Recreios</p><div class="meter" style="--fill:82%"><span class="meter__bar"></span></div><p class="city__count"><b text="item.sold">1,640</b> of <span text="item.cap">2,000</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)">Selling fast</span></article>
+<article class="city" item sid="madrid"><h3 class="city__name" contenteditable>Madrid</h3><p class="city__venue" contenteditable>Sala But</p><div class="meter" style="--fill:37%"><span class="meter__bar"></span></div><p class="city__count"><b text="item.sold">1,290</b> of <span text="item.cap">3,500</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)" hidden="">Selling fast</span></article>
+<article class="city" item sid="barcelona"><h3 class="city__name" contenteditable>Barcelona</h3><p class="city__venue" contenteditable>Razzmatazz</p><div class="meter" style="--fill:92%"><span class="meter__bar"></span></div><p class="city__count"><b text="item.sold">1,832</b> of <span text="item.cap">2,000</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)">Selling fast</span></article>
+<article class="city" item sid="valencia"><h3 class="city__name" contenteditable>Valencia</h3><p class="city__venue" contenteditable>Sala Repvblicca</p><div class="meter" style="--fill:61%"><span class="meter__bar"></span></div><p class="city__count"><b text="item.sold">610</b> of <span text="item.cap">1,000</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)" hidden="">Selling fast</span></article>
+<article class="city" item sid="porto"><h3 class="city__name" contenteditable>Porto</h3><p class="city__venue" contenteditable>Casa da Música</p><div class="meter" style="--fill:35%"><span class="meter__bar"></span></div><p class="city__count"><b text="item.sold">420</b> of <span text="item.cap">1,200</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)" hidden="">Selling fast</span></article>
+</div>
+<footer class="tour__totals" clay="freeze" sid="totals"><span>Total sold</span> <b text="Tour.total(state)" sid="total-sold">5,792</b> <span>of</span> <b text="Tour.cap(state)" sid="total-cap">9,700</b></footer>
+</main>
+
+--- edit: editor-tickets-sold-wording
+kind: text-edit
+actor: editor
+note: A find-and-replace changes the closing word of every count line from "sold" to "tickets sold".
+---
+<main class="tour" persist>
+<h2 class="tour__name" contenteditable sid="name">Spring tour 2027</h2>
+<div class="cities" sortable="cities" items="cities" sid="cities">
+<article class="city" item sid="lisbon"><h3 class="city__name" contenteditable>Lisbon</h3><p class="city__venue" contenteditable>Coliseu dos Recreios</p><div class="meter" style="--fill:82%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">1,640</b> of <span text="item.cap">2,000</span> tickets sold</p><span class="tag tag--hot" show="Tour.hot(item)">Selling fast</span></article>
+<article class="city" item sid="madrid"><h3 class="city__name" contenteditable>Madrid</h3><p class="city__venue" contenteditable>Sala But</p><div class="meter" style="--fill:37%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">1,290</b> of <span text="item.cap">3,500</span> tickets sold</p><span class="tag tag--hot" show="Tour.hot(item)" hidden="">Selling fast</span></article>
+<article class="city" item sid="barcelona"><h3 class="city__name" contenteditable>Barcelona</h3><p class="city__venue" contenteditable>Razzmatazz</p><div class="meter" style="--fill:92%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">1,832</b> of <span text="item.cap">2,000</span> tickets sold</p><span class="tag tag--hot" show="Tour.hot(item)">Selling fast</span></article>
+<article class="city" item sid="valencia"><h3 class="city__name" contenteditable>Valencia</h3><p class="city__venue" contenteditable>Sala Repvblicca</p><div class="meter" style="--fill:61%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">610</b> of <span text="item.cap">1,000</span> tickets sold</p><span class="tag tag--hot" show="Tour.hot(item)" hidden="">Selling fast</span></article>
+</div>
+<footer class="tour__totals" clay="freeze" sid="totals"><span>Total sold</span> <b text="Tour.total(state)" sid="total-sold">5,372</b> <span>of</span> <b text="Tour.cap(state)" sid="total-cap">8,500</b></footer>
+</main>
+
+--- both: rename-lisbon + madrid-sells-more
+<main class="tour" persist>
+<h2 class="tour__name" contenteditable sid="name">Spring tour 2027</h2>
+<div class="cities" sortable="cities" items="cities" sid="cities">
+<article class="city" item sid="lisbon"><h3 class="city__name" contenteditable>Lisboa</h3><p class="city__venue" contenteditable>Coliseu dos Recreios</p><div class="meter" style="--fill:82%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">1,640</b> of <span text="item.cap">2,000</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)">Selling fast</span></article>
+<article class="city" item sid="madrid"><h3 class="city__name" contenteditable>Madrid</h3><p class="city__venue" contenteditable>Sala But</p><div class="meter" style="--fill:41%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">1,420</b> of <span text="item.cap">3,500</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)" hidden="">Selling fast</span></article>
+<article class="city" item sid="barcelona"><h3 class="city__name" contenteditable>Barcelona</h3><p class="city__venue" contenteditable>Razzmatazz</p><div class="meter" style="--fill:92%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">1,832</b> of <span text="item.cap">2,000</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)">Selling fast</span></article>
+<article class="city" item sid="valencia"><h3 class="city__name" contenteditable>Valencia</h3><p class="city__venue" contenteditable>Sala Repvblicca</p><div class="meter" style="--fill:61%"><span class="meter__bar"></span></div><p class="city__sold"><b text="item.sold">610</b> of <span text="item.cap">1,000</span> sold</p><span class="tag tag--hot" show="Tour.hot(item)" hidden="">Selling fast</span></article>
+</div>
+<footer class="tour__totals" clay="freeze" sid="totals"><span>Total sold</span> <b text="Tour.total(state)" sid="total-sold">5,502</b> <span>of</span> <b text="Tour.cap(state)" sid="total-cap">8,500</b></footer>
+</main>

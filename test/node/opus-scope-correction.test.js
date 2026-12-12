@@ -144,7 +144,7 @@ const fixtures = [
     b: "\n<p>a1 b1</p>\n<p>c1 d1</p>\n<p>z</p>\n",
     l: "\n<p>a1 b1</p>\n<p>c1 d1</p>\n<p>NEW</p>\n<p>z</p>\n",
     r: "\n<p>a1 b1 c1 d1</p>\n<p>z</p>\n",
-    expected: "\n<p>a1 b1 c1 d1</p>\n<p>NEW</p>\n<p>z</p>\n\n",
+    expected: "\n<p>a1 b1 c1 d1</p>\n<p>NEW</p>\n<p>z</p>\n",
     conflicts: [],
   },
   {

@@ -1,0 +1,686 @@
+=== base: chinese-tea-house-menu
+context: A tea house menu in Simplified Chinese with English names and prices: a paragraph with no spaces between words, five list items whose name, English name and price are spans, and three drinks priced the same. No ids.
+tags: multilingual, chinese, no-word-breaks, repeated-text, identical-siblings, pretty-printed
+
+--- before
+<section class="menu" lang="zh-Hans" sid="menu">
+  <h2 sid="title">茶单 <small lang="en">Tea menu</small></h2>
+  <p class="intro" sid="intro">本店所有茶叶均来自浙江和福建的小农户，现点现泡，请耐心等候。</p>
+  <ul class="items" sid="items">
+    <li sid="i-longjing"><span class="zh">龙井</span> <span class="en" lang="en">Longjing green tea</span> <span class="price">¥38</span></li>
+    <li sid="i-tieguanyin"><span class="zh">铁观音</span> <span class="en" lang="en">Tieguanyin oolong</span> <span class="price">¥42</span></li>
+    <li sid="i-puer"><span class="zh">普洱</span> <span class="en" lang="en">Aged pu-erh</span> <span class="price">¥58</span></li>
+    <li sid="i-jasmine"><span class="zh">茉莉花茶</span> <span class="en" lang="en">Jasmine tea</span> <span class="price">¥38</span></li>
+    <li sid="i-house"><span class="zh">招牌茶</span> <span class="en" lang="en">House blend</span> <span class="price">¥38</span></li>
+  </ul>
+  <p class="note" sid="note">所有价格含税。<strong>每位最低消费一壶茶。</strong>儿童可免费享用白开水。</p>
+</section>
+
+--- edit: fix-one-character
+kind: text-edit
+actor: user
+note: Changes one character in the intro: "现点现泡" becomes "现点现冲". There are no spaces to anchor on.
+---
+<section class="menu" lang="zh-Hans" sid="menu">
+  <h2 sid="title">茶单 <small lang="en">Tea menu</small></h2>
+  <p class="intro" sid="intro">本店所有茶叶均来自浙江和福建的小农户，现点现冲，请耐心等候。</p>
+  <ul class="items" sid="items">
+    <li sid="i-longjing"><span class="zh">龙井</span> <span class="en" lang="en">Longjing green tea</span> <span class="price">¥38</span></li>
+    <li sid="i-tieguanyin"><span class="zh">铁观音</span> <span class="en" lang="en">Tieguanyin oolong</span> <span class="price">¥42</span></li>
+    <li sid="i-puer"><span class="zh">普洱</span> <span class="en" lang="en">Aged pu-erh</span> <span class="price">¥58</span></li>
+    <li sid="i-jasmine"><span class="zh">茉莉花茶</span> <span class="en" lang="en">Jasmine tea</span> <span class="price">¥38</span></li>
+    <li sid="i-house"><span class="zh">招牌茶</span> <span class="en" lang="en">House blend</span> <span class="price">¥38</span></li>
+  </ul>
+  <p class="note" sid="note">所有价格含税。<strong>每位最低消费一壶茶。</strong>儿童可免费享用白开水。</p>
+</section>
+
+--- edit: enter-after-tax-sentence
+kind: split-block
+actor: user
+note: Presses Enter after "所有价格含税。" so the note becomes two paragraphs. The bold sentence starts the second one.
+---
+<section class="menu" lang="zh-Hans" sid="menu">
+  <h2 sid="title">茶单 <small lang="en">Tea menu</small></h2>
+  <p class="intro" sid="intro">本店所有茶叶均来自浙江和福建的小农户，现点现泡，请耐心等候。</p>
+  <ul class="items" sid="items">
+    <li sid="i-longjing"><span class="zh">龙井</span> <span class="en" lang="en">Longjing green tea</span> <span class="price">¥38</span></li>
+    <li sid="i-tieguanyin"><span class="zh">铁观音</span> <span class="en" lang="en">Tieguanyin oolong</span> <span class="price">¥42</span></li>
+    <li sid="i-puer"><span class="zh">普洱</span> <span class="en" lang="en">Aged pu-erh</span> <span class="price">¥58</span></li>
+    <li sid="i-jasmine"><span class="zh">茉莉花茶</span> <span class="en" lang="en">Jasmine tea</span> <span class="price">¥38</span></li>
+    <li sid="i-house"><span class="zh">招牌茶</span> <span class="en" lang="en">House blend</span> <span class="price">¥38</span></li>
+  </ul>
+  <p class="note" sid="note">所有价格含税。</p>
+  <p class="note" sid="note-b"><strong>每位最低消费一壶茶。</strong>儿童可免费享用白开水。</p>
+</section>
+
+--- edit: raise-longjing-price
+kind: text-edit
+actor: user
+note: Raises the price of the Longjing tea from ¥38 to ¥42. Two other drinks are also ¥38.
+---
+<section class="menu" lang="zh-Hans" sid="menu">
+  <h2 sid="title">茶单 <small lang="en">Tea menu</small></h2>
+  <p class="intro" sid="intro">本店所有茶叶均来自浙江和福建的小农户，现点现泡，请耐心等候。</p>
+  <ul class="items" sid="items">
+    <li sid="i-longjing"><span class="zh">龙井</span> <span class="en" lang="en">Longjing green tea</span> <span class="price">¥42</span></li>
+    <li sid="i-tieguanyin"><span class="zh">铁观音</span> <span class="en" lang="en">Tieguanyin oolong</span> <span class="price">¥42</span></li>
+    <li sid="i-puer"><span class="zh">普洱</span> <span class="en" lang="en">Aged pu-erh</span> <span class="price">¥58</span></li>
+    <li sid="i-jasmine"><span class="zh">茉莉花茶</span> <span class="en" lang="en">Jasmine tea</span> <span class="price">¥38</span></li>
+    <li sid="i-house"><span class="zh">招牌茶</span> <span class="en" lang="en">House blend</span> <span class="price">¥38</span></li>
+  </ul>
+  <p class="note" sid="note">所有价格含税。<strong>每位最低消费一壶茶。</strong>儿童可免费享用白开水。</p>
+</section>
+
+--- edit: delete-house-blend
+kind: delete-element
+actor: user
+note: Deletes the house blend from the list.
+---
+<section class="menu" lang="zh-Hans" sid="menu">
+  <h2 sid="title">茶单 <small lang="en">Tea menu</small></h2>
+  <p class="intro" sid="intro">本店所有茶叶均来自浙江和福建的小农户，现点现泡，请耐心等候。</p>
+  <ul class="items" sid="items">
+    <li sid="i-longjing"><span class="zh">龙井</span> <span class="en" lang="en">Longjing green tea</span> <span class="price">¥38</span></li>
+    <li sid="i-tieguanyin"><span class="zh">铁观音</span> <span class="en" lang="en">Tieguanyin oolong</span> <span class="price">¥42</span></li>
+    <li sid="i-puer"><span class="zh">普洱</span> <span class="en" lang="en">Aged pu-erh</span> <span class="price">¥58</span></li>
+    <li sid="i-jasmine"><span class="zh">茉莉花茶</span> <span class="en" lang="en">Jasmine tea</span> <span class="price">¥38</span></li>
+  </ul>
+  <p class="note" sid="note">所有价格含税。<strong>每位最低消费一壶茶。</strong>儿童可免费享用白开水。</p>
+</section>
+
+--- edit: agent-add-pinyin-ruby
+kind: wrap, insert-element
+actor: agent
+note: An AI agent adds pinyin readings above the Chinese tea names by wrapping each name in a ruby element.
+---
+<section class="menu" lang="zh-Hans" sid="menu">
+  <h2 sid="title">茶单 <small lang="en">Tea menu</small></h2>
+  <p class="intro" sid="intro">本店所有茶叶均来自浙江和福建的小农户，现点现泡，请耐心等候。</p>
+  <ul class="items" sid="items">
+    <li sid="i-longjing"><span class="zh"><ruby>龙井<rt>lóngjǐng</rt></ruby></span> <span class="en" lang="en">Longjing green tea</span> <span class="price">¥38</span></li>
+    <li sid="i-tieguanyin"><span class="zh"><ruby>铁观音<rt>tiěguānyīn</rt></ruby></span> <span class="en" lang="en">Tieguanyin oolong</span> <span class="price">¥42</span></li>
+    <li sid="i-puer"><span class="zh"><ruby>普洱<rt>pǔěr</rt></ruby></span> <span class="en" lang="en">Aged pu-erh</span> <span class="price">¥58</span></li>
+    <li sid="i-jasmine"><span class="zh"><ruby>茉莉花茶<rt>mòlìhuāchá</rt></ruby></span> <span class="en" lang="en">Jasmine tea</span> <span class="price">¥38</span></li>
+    <li sid="i-house"><span class="zh"><ruby>招牌茶<rt>zhāopáichá</rt></ruby></span> <span class="en" lang="en">House blend</span> <span class="price">¥38</span></li>
+  </ul>
+  <p class="note" sid="note">所有价格含税。<strong>每位最低消费一壶茶。</strong>儿童可免费享用白开水。</p>
+</section>
+
+--- edit: editor-fullwidth-yen
+kind: text-edit
+actor: editor
+note: Find and replace turns every half-width yen sign "¥" into the full-width "￥".
+---
+<section class="menu" lang="zh-Hans" sid="menu">
+  <h2 sid="title">茶单 <small lang="en">Tea menu</small></h2>
+  <p class="intro" sid="intro">本店所有茶叶均来自浙江和福建的小农户，现点现泡，请耐心等候。</p>
+  <ul class="items" sid="items">
+    <li sid="i-longjing"><span class="zh">龙井</span> <span class="en" lang="en">Longjing green tea</span> <span class="price">￥38</span></li>
+    <li sid="i-tieguanyin"><span class="zh">铁观音</span> <span class="en" lang="en">Tieguanyin oolong</span> <span class="price">￥42</span></li>
+    <li sid="i-puer"><span class="zh">普洱</span> <span class="en" lang="en">Aged pu-erh</span> <span class="price">￥58</span></li>
+    <li sid="i-jasmine"><span class="zh">茉莉花茶</span> <span class="en" lang="en">Jasmine tea</span> <span class="price">￥38</span></li>
+    <li sid="i-house"><span class="zh">招牌茶</span> <span class="en" lang="en">House blend</span> <span class="price">￥38</span></li>
+  </ul>
+  <p class="note" sid="note">所有价格含税。<strong>每位最低消费一壶茶。</strong>儿童可免费享用白开水。</p>
+</section>
+
+--- both: fix-one-character + delete-house-blend
+<section class="menu" lang="zh-Hans" sid="menu">
+  <h2 sid="title">茶单 <small lang="en">Tea menu</small></h2>
+  <p class="intro" sid="intro">本店所有茶叶均来自浙江和福建的小农户，现点现冲，请耐心等候。</p>
+  <ul class="items" sid="items">
+    <li sid="i-longjing"><span class="zh">龙井</span> <span class="en" lang="en">Longjing green tea</span> <span class="price">¥38</span></li>
+    <li sid="i-tieguanyin"><span class="zh">铁观音</span> <span class="en" lang="en">Tieguanyin oolong</span> <span class="price">¥42</span></li>
+    <li sid="i-puer"><span class="zh">普洱</span> <span class="en" lang="en">Aged pu-erh</span> <span class="price">¥58</span></li>
+    <li sid="i-jasmine"><span class="zh">茉莉花茶</span> <span class="en" lang="en">Jasmine tea</span> <span class="price">¥38</span></li>
+  </ul>
+  <p class="note" sid="note">所有价格含税。<strong>每位最低消费一壶茶。</strong>儿童可免费享用白开水。</p>
+</section>
+
+=== base: oyakodon-recipe-japanese
+context: A Japanese recipe post saved on one line: a title with a ruby reading, sentences with no spaces, an ingredient list with full-width brackets, numbered steps and a highlighted tip. No ids.
+tags: multilingual, japanese, ruby, compact, no-whitespace, no-word-breaks
+
+--- before
+<article class="post" lang="ja" sid="post"><h2 sid="title">家庭で作る<ruby>親子丼<rt>おやこどん</rt></ruby></h2><p sid="p1">鶏肉と卵をだしで煮て、ご飯にのせるだけの簡単な料理です。忙しい平日の夜にもぴったりです。</p><h3 sid="h-ing">材料（2人分）</h3><ul sid="ingredients"><li sid="g-chicken">鶏もも肉 1枚</li><li sid="g-egg">卵 3個</li><li sid="g-onion">玉ねぎ 1/2個</li><li sid="g-dashi">だし汁 150ml</li><li sid="g-soy">しょうゆ 大さじ2</li><li sid="g-mirin">みりん 大さじ2</li></ul><h3 sid="h-steps">作り方</h3><ol sid="steps"><li sid="s1">鶏肉を一口大に切り、玉ねぎは薄切りにします。</li><li sid="s2">鍋にだし汁と調味料を入れて煮立て、鶏肉と玉ねぎを加えます。</li><li sid="s3">鶏肉に火が通ったら、溶き卵を回し入れて蓋をします。</li></ol><p class="tip" sid="tip"><mark>ポイント：</mark>卵は二回に分けて入れると、とろっと仕上がります。</p></article>
+
+--- edit: reword-cutting-step
+kind: text-edit
+actor: user
+note: Rewrites the start of step 1: "一口大に切り" becomes "食べやすい大きさに切り".
+---
+<article class="post" lang="ja" sid="post"><h2 sid="title">家庭で作る<ruby>親子丼<rt>おやこどん</rt></ruby></h2><p sid="p1">鶏肉と卵をだしで煮て、ご飯にのせるだけの簡単な料理です。忙しい平日の夜にもぴったりです。</p><h3 sid="h-ing">材料（2人分）</h3><ul sid="ingredients"><li sid="g-chicken">鶏もも肉 1枚</li><li sid="g-egg">卵 3個</li><li sid="g-onion">玉ねぎ 1/2個</li><li sid="g-dashi">だし汁 150ml</li><li sid="g-soy">しょうゆ 大さじ2</li><li sid="g-mirin">みりん 大さじ2</li></ul><h3 sid="h-steps">作り方</h3><ol sid="steps"><li sid="s1">鶏肉を食べやすい大きさに切り、玉ねぎは薄切りにします。</li><li sid="s2">鍋にだし汁と調味料を入れて煮立て、鶏肉と玉ねぎを加えます。</li><li sid="s3">鶏肉に火が通ったら、溶き卵を回し入れて蓋をします。</li></ol><p class="tip" sid="tip"><mark>ポイント：</mark>卵は二回に分けて入れると、とろっと仕上がります。</p></article>
+
+--- edit: enter-after-first-sentence
+kind: split-block
+actor: user
+note: Presses Enter after "簡単な料理です。" so the intro becomes two paragraphs.
+---
+<article class="post" lang="ja" sid="post"><h2 sid="title">家庭で作る<ruby>親子丼<rt>おやこどん</rt></ruby></h2><p sid="p1">鶏肉と卵をだしで煮て、ご飯にのせるだけの簡単な料理です。</p><p sid="p1b">忙しい平日の夜にもぴったりです。</p><h3 sid="h-ing">材料（2人分）</h3><ul sid="ingredients"><li sid="g-chicken">鶏もも肉 1枚</li><li sid="g-egg">卵 3個</li><li sid="g-onion">玉ねぎ 1/2個</li><li sid="g-dashi">だし汁 150ml</li><li sid="g-soy">しょうゆ 大さじ2</li><li sid="g-mirin">みりん 大さじ2</li></ul><h3 sid="h-steps">作り方</h3><ol sid="steps"><li sid="s1">鶏肉を一口大に切り、玉ねぎは薄切りにします。</li><li sid="s2">鍋にだし汁と調味料を入れて煮立て、鶏肉と玉ねぎを加えます。</li><li sid="s3">鶏肉に火が通ったら、溶き卵を回し入れて蓋をします。</li></ol><p class="tip" sid="tip"><mark>ポイント：</mark>卵は二回に分けて入れると、とろっと仕上がります。</p></article>
+
+--- edit: add-ruby-for-lid
+kind: wrap, insert-element
+actor: user
+note: Adds a reading to the word "蓋" in step 3 by wrapping it in ruby with "ふた" above it.
+---
+<article class="post" lang="ja" sid="post"><h2 sid="title">家庭で作る<ruby>親子丼<rt>おやこどん</rt></ruby></h2><p sid="p1">鶏肉と卵をだしで煮て、ご飯にのせるだけの簡単な料理です。忙しい平日の夜にもぴったりです。</p><h3 sid="h-ing">材料（2人分）</h3><ul sid="ingredients"><li sid="g-chicken">鶏もも肉 1枚</li><li sid="g-egg">卵 3個</li><li sid="g-onion">玉ねぎ 1/2個</li><li sid="g-dashi">だし汁 150ml</li><li sid="g-soy">しょうゆ 大さじ2</li><li sid="g-mirin">みりん 大さじ2</li></ul><h3 sid="h-steps">作り方</h3><ol sid="steps"><li sid="s1">鶏肉を一口大に切り、玉ねぎは薄切りにします。</li><li sid="s2">鍋にだし汁と調味料を入れて煮立て、鶏肉と玉ねぎを加えます。</li><li sid="s3">鶏肉に火が通ったら、溶き卵を回し入れて<ruby>蓋<rt>ふた</rt></ruby>をします。</li></ol><p class="tip" sid="tip"><mark>ポイント：</mark>卵は二回に分けて入れると、とろっと仕上がります。</p></article>
+
+--- edit: drag-onion-to-top
+kind: reorder
+actor: user
+note: Drags the onion to the top of the ingredient list.
+---
+<article class="post" lang="ja" sid="post"><h2 sid="title">家庭で作る<ruby>親子丼<rt>おやこどん</rt></ruby></h2><p sid="p1">鶏肉と卵をだしで煮て、ご飯にのせるだけの簡単な料理です。忙しい平日の夜にもぴったりです。</p><h3 sid="h-ing">材料（2人分）</h3><ul sid="ingredients"><li sid="g-onion">玉ねぎ 1/2個</li><li sid="g-chicken">鶏もも肉 1枚</li><li sid="g-egg">卵 3個</li><li sid="g-dashi">だし汁 150ml</li><li sid="g-soy">しょうゆ 大さじ2</li><li sid="g-mirin">みりん 大さじ2</li></ul><h3 sid="h-steps">作り方</h3><ol sid="steps"><li sid="s1">鶏肉を一口大に切り、玉ねぎは薄切りにします。</li><li sid="s2">鍋にだし汁と調味料を入れて煮立て、鶏肉と玉ねぎを加えます。</li><li sid="s3">鶏肉に火が通ったら、溶き卵を回し入れて蓋をします。</li></ol><p class="tip" sid="tip"><mark>ポイント：</mark>卵は二回に分けて入れると、とろっと仕上がります。</p></article>
+
+--- edit: agent-quantity-spans
+kind: wrap, multi
+actor: agent
+note: An AI agent wraps the quantity of every ingredient in a span with the class qty.
+---
+<article class="post" lang="ja" sid="post"><h2 sid="title">家庭で作る<ruby>親子丼<rt>おやこどん</rt></ruby></h2><p sid="p1">鶏肉と卵をだしで煮て、ご飯にのせるだけの簡単な料理です。忙しい平日の夜にもぴったりです。</p><h3 sid="h-ing">材料（2人分）</h3><ul sid="ingredients"><li sid="g-chicken">鶏もも肉 <span class="qty">1枚</span></li><li sid="g-egg">卵 <span class="qty">3個</span></li><li sid="g-onion">玉ねぎ <span class="qty">1/2個</span></li><li sid="g-dashi">だし汁 <span class="qty">150ml</span></li><li sid="g-soy">しょうゆ <span class="qty">大さじ2</span></li><li sid="g-mirin">みりん <span class="qty">大さじ2</span></li></ul><h3 sid="h-steps">作り方</h3><ol sid="steps"><li sid="s1">鶏肉を一口大に切り、玉ねぎは薄切りにします。</li><li sid="s2">鍋にだし汁と調味料を入れて煮立て、鶏肉と玉ねぎを加えます。</li><li sid="s3">鶏肉に火が通ったら、溶き卵を回し入れて蓋をします。</li></ol><p class="tip" sid="tip"><mark>ポイント：</mark>卵は二回に分けて入れると、とろっと仕上がります。</p></article>
+
+--- edit: editor-fullwidth-digits
+kind: text-edit
+actor: editor
+note: A person converts every half-width digit in the page text to a full-width digit, to match the typesetting guide.
+---
+<article class="post" lang="ja" sid="post"><h2 sid="title">家庭で作る<ruby>親子丼<rt>おやこどん</rt></ruby></h2><p sid="p1">鶏肉と卵をだしで煮て、ご飯にのせるだけの簡単な料理です。忙しい平日の夜にもぴったりです。</p><h3 sid="h-ing">材料（２人分）</h3><ul sid="ingredients"><li sid="g-chicken">鶏もも肉 １枚</li><li sid="g-egg">卵 ３個</li><li sid="g-onion">玉ねぎ １/２個</li><li sid="g-dashi">だし汁 １５０ml</li><li sid="g-soy">しょうゆ 大さじ２</li><li sid="g-mirin">みりん 大さじ２</li></ul><h3 sid="h-steps">作り方</h3><ol sid="steps"><li sid="s1">鶏肉を一口大に切り、玉ねぎは薄切りにします。</li><li sid="s2">鍋にだし汁と調味料を入れて煮立て、鶏肉と玉ねぎを加えます。</li><li sid="s3">鶏肉に火が通ったら、溶き卵を回し入れて蓋をします。</li></ol><p class="tip" sid="tip"><mark>ポイント：</mark>卵は二回に分けて入れると、とろっと仕上がります。</p></article>
+
+--- both: enter-after-first-sentence + drag-onion-to-top
+<article class="post" lang="ja" sid="post"><h2 sid="title">家庭で作る<ruby>親子丼<rt>おやこどん</rt></ruby></h2><p sid="p1">鶏肉と卵をだしで煮て、ご飯にのせるだけの簡単な料理です。</p><p sid="p1b">忙しい平日の夜にもぴったりです。</p><h3 sid="h-ing">材料（2人分）</h3><ul sid="ingredients"><li sid="g-onion">玉ねぎ 1/2個</li><li sid="g-chicken">鶏もも肉 1枚</li><li sid="g-egg">卵 3個</li><li sid="g-dashi">だし汁 150ml</li><li sid="g-soy">しょうゆ 大さじ2</li><li sid="g-mirin">みりん 大さじ2</li></ul><h3 sid="h-steps">作り方</h3><ol sid="steps"><li sid="s1">鶏肉を一口大に切り、玉ねぎは薄切りにします。</li><li sid="s2">鍋にだし汁と調味料を入れて煮立て、鶏肉と玉ねぎを加えます。</li><li sid="s3">鶏肉に火が通ったら、溶き卵を回し入れて蓋をします。</li></ol><p class="tip" sid="tip"><mark>ポイント：</mark>卵は二回に分けて入れると、とろっと仕上がります。</p></article>
+
+=== base: library-closure-notices-rtl
+context: A noticeboard section with the same closure notice in Arabic, Hebrew and English. The first two blocks are right-to-left with dir, and each has a phone number isolated with bdi. No ids.
+tags: multilingual, arabic, hebrew, rtl, bidi, repeated-siblings, pretty-printed
+
+--- before
+<section class="notices" sid="notices">
+  <h2 sid="title">Community notices · إعلانات · הודעות</h2>
+  <article class="notice" lang="ar" dir="rtl" sid="n-ar">
+    <h3>إغلاق مؤقت للمكتبة</h3>
+    <p>ستغلق المكتبة أبوابها يوم <strong>الخميس ١٤ مارس</strong> بسبب أعمال الصيانة. نعتذر عن الإزعاج.</p>
+    <p class="contact">للاستفسار: <bdi dir="ltr">+971 4 555 0142</bdi></p>
+  </article>
+  <article class="notice" lang="he" dir="rtl" sid="n-he">
+    <h3>סגירה זמנית של הספרייה</h3>
+    <p>הספרייה תהיה סגורה ביום <strong>חמישי, 14 במרץ</strong> עקב עבודות תחזוקה. אנו מתנצלים על אי הנוחות.</p>
+    <p class="contact">לבירורים: <bdi dir="ltr">03-555-0142</bdi></p>
+  </article>
+  <article class="notice" lang="en" sid="n-en">
+    <h3>Library closed temporarily</h3>
+    <p>The library will be closed on <strong>Thursday 14 March</strong> for maintenance. We apologise for the inconvenience.</p>
+    <p class="contact">Questions: <bdi dir="ltr">+971 4 555 0142</bdi></p>
+  </article>
+</section>
+
+--- edit: change-arabic-date
+kind: text-edit
+actor: user
+note: Changes the date in the Arabic notice from Thursday 14 March to Friday 15 March, in Arabic words and Arabic-Indic digits.
+---
+<section class="notices" sid="notices">
+  <h2 sid="title">Community notices · إعلانات · הודעות</h2>
+  <article class="notice" lang="ar" dir="rtl" sid="n-ar">
+    <h3>إغلاق مؤقت للمكتبة</h3>
+    <p>ستغلق المكتبة أبوابها يوم <strong>الجمعة ١٥ مارس</strong> بسبب أعمال الصيانة. نعتذر عن الإزعاج.</p>
+    <p class="contact">للاستفسار: <bdi dir="ltr">+971 4 555 0142</bdi></p>
+  </article>
+  <article class="notice" lang="he" dir="rtl" sid="n-he">
+    <h3>סגירה זמנית של הספרייה</h3>
+    <p>הספרייה תהיה סגורה ביום <strong>חמישי, 14 במרץ</strong> עקב עבודות תחזוקה. אנו מתנצלים על אי הנוחות.</p>
+    <p class="contact">לבירורים: <bdi dir="ltr">03-555-0142</bdi></p>
+  </article>
+  <article class="notice" lang="en" sid="n-en">
+    <h3>Library closed temporarily</h3>
+    <p>The library will be closed on <strong>Thursday 14 March</strong> for maintenance. We apologise for the inconvenience.</p>
+    <p class="contact">Questions: <bdi dir="ltr">+971 4 555 0142</bdi></p>
+  </article>
+</section>
+
+--- edit: change-hebrew-reason
+kind: text-edit
+actor: user
+note: Changes one phrase in the Hebrew notice: "עקב" becomes "בשל", both meaning "because of".
+---
+<section class="notices" sid="notices">
+  <h2 sid="title">Community notices · إعلانات · הודעות</h2>
+  <article class="notice" lang="ar" dir="rtl" sid="n-ar">
+    <h3>إغلاق مؤقت للمكتبة</h3>
+    <p>ستغلق المكتبة أبوابها يوم <strong>الخميس ١٤ مارس</strong> بسبب أعمال الصيانة. نعتذر عن الإزعاج.</p>
+    <p class="contact">للاستفسار: <bdi dir="ltr">+971 4 555 0142</bdi></p>
+  </article>
+  <article class="notice" lang="he" dir="rtl" sid="n-he">
+    <h3>סגירה זמנית של הספרייה</h3>
+    <p>הספרייה תהיה סגורה ביום <strong>חמישי, 14 במרץ</strong> בשל עבודות תחזוקה. אנו מתנצלים על אי הנוחות.</p>
+    <p class="contact">לבירורים: <bdi dir="ltr">03-555-0142</bdi></p>
+  </article>
+  <article class="notice" lang="en" sid="n-en">
+    <h3>Library closed temporarily</h3>
+    <p>The library will be closed on <strong>Thursday 14 March</strong> for maintenance. We apologise for the inconvenience.</p>
+    <p class="contact">Questions: <bdi dir="ltr">+971 4 555 0142</bdi></p>
+  </article>
+</section>
+
+--- edit: add-spanish-notice
+kind: insert-element
+actor: user
+note: Adds a fourth notice in Spanish at the end of the section.
+---
+<section class="notices" sid="notices">
+  <h2 sid="title">Community notices · إعلانات · הודעות</h2>
+  <article class="notice" lang="ar" dir="rtl" sid="n-ar">
+    <h3>إغلاق مؤقت للمكتبة</h3>
+    <p>ستغلق المكتبة أبوابها يوم <strong>الخميس ١٤ مارس</strong> بسبب أعمال الصيانة. نعتذر عن الإزعاج.</p>
+    <p class="contact">للاستفسار: <bdi dir="ltr">+971 4 555 0142</bdi></p>
+  </article>
+  <article class="notice" lang="he" dir="rtl" sid="n-he">
+    <h3>סגירה זמנית של הספרייה</h3>
+    <p>הספרייה תהיה סגורה ביום <strong>חמישי, 14 במרץ</strong> עקב עבודות תחזוקה. אנו מתנצלים על אי הנוחות.</p>
+    <p class="contact">לבירורים: <bdi dir="ltr">03-555-0142</bdi></p>
+  </article>
+  <article class="notice" lang="en" sid="n-en">
+    <h3>Library closed temporarily</h3>
+    <p>The library will be closed on <strong>Thursday 14 March</strong> for maintenance. We apologise for the inconvenience.</p>
+    <p class="contact">Questions: <bdi dir="ltr">+971 4 555 0142</bdi></p>
+  </article>
+  <article class="notice" lang="es" sid="n-es">
+    <h3>Biblioteca cerrada temporalmente</h3>
+    <p>La biblioteca estará cerrada el <strong>jueves 14 de marzo</strong> por obras de mantenimiento. Disculpen las molestias.</p>
+    <p class="contact">Consultas: <bdi dir="ltr">+971 4 555 0142</bdi></p>
+  </article>
+</section>
+
+--- edit: english-notice-first
+kind: reorder
+actor: user
+note: Drags the English notice to the top of the section, above the Arabic one.
+---
+<section class="notices" sid="notices">
+  <h2 sid="title">Community notices · إعلانات · הודעות</h2>
+  <article class="notice" lang="en" sid="n-en">
+    <h3>Library closed temporarily</h3>
+    <p>The library will be closed on <strong>Thursday 14 March</strong> for maintenance. We apologise for the inconvenience.</p>
+    <p class="contact">Questions: <bdi dir="ltr">+971 4 555 0142</bdi></p>
+  </article>
+  <article class="notice" lang="ar" dir="rtl" sid="n-ar">
+    <h3>إغلاق مؤقت للمكتبة</h3>
+    <p>ستغلق المكتبة أبوابها يوم <strong>الخميس ١٤ مارس</strong> بسبب أعمال الصيانة. نعتذر عن الإزعاج.</p>
+    <p class="contact">للاستفسار: <bdi dir="ltr">+971 4 555 0142</bdi></p>
+  </article>
+  <article class="notice" lang="he" dir="rtl" sid="n-he">
+    <h3>סגירה זמנית של הספרייה</h3>
+    <p>הספרייה תהיה סגורה ביום <strong>חמישי, 14 במרץ</strong> עקב עבודות תחזוקה. אנו מתנצלים על אי הנוחות.</p>
+    <p class="contact">לבירורים: <bdi dir="ltr">03-555-0142</bdi></p>
+  </article>
+</section>
+
+--- edit: agent-translations-wrapper
+kind: wrap, attr-change, reformat
+actor: agent
+note: An AI agent wraps the notices in a "translations" div, indents them one level deeper and marks the phone numbers translate="no".
+---
+<section class="notices" sid="notices">
+  <h2 sid="title">Community notices · إعلانات · הודעות</h2>
+  <div class="translations" sid="translations">
+    <article class="notice" lang="ar" dir="rtl" sid="n-ar">
+      <h3>إغلاق مؤقت للمكتبة</h3>
+      <p>ستغلق المكتبة أبوابها يوم <strong>الخميس ١٤ مارس</strong> بسبب أعمال الصيانة. نعتذر عن الإزعاج.</p>
+      <p class="contact">للاستفسار: <bdi dir="ltr" translate="no">+971 4 555 0142</bdi></p>
+    </article>
+    <article class="notice" lang="he" dir="rtl" sid="n-he">
+      <h3>סגירה זמנית של הספרייה</h3>
+      <p>הספרייה תהיה סגורה ביום <strong>חמישי, 14 במרץ</strong> עקב עבודות תחזוקה. אנו מתנצלים על אי הנוחות.</p>
+      <p class="contact">לבירורים: <bdi dir="ltr" translate="no">03-555-0142</bdi></p>
+    </article>
+    <article class="notice" lang="en" sid="n-en">
+      <h3>Library closed temporarily</h3>
+      <p>The library will be closed on <strong>Thursday 14 March</strong> for maintenance. We apologise for the inconvenience.</p>
+      <p class="contact">Questions: <bdi dir="ltr" translate="no">+971 4 555 0142</bdi></p>
+    </article>
+  </div>
+</section>
+
+--- edit: editor-western-digits
+kind: text-edit
+actor: editor
+note: A person changes the Arabic-Indic digits "١٤" to the digits "14" with find and replace.
+---
+<section class="notices" sid="notices">
+  <h2 sid="title">Community notices · إعلانات · הודעות</h2>
+  <article class="notice" lang="ar" dir="rtl" sid="n-ar">
+    <h3>إغلاق مؤقت للمكتبة</h3>
+    <p>ستغلق المكتبة أبوابها يوم <strong>الخميس 14 مارس</strong> بسبب أعمال الصيانة. نعتذر عن الإزعاج.</p>
+    <p class="contact">للاستفسار: <bdi dir="ltr">+971 4 555 0142</bdi></p>
+  </article>
+  <article class="notice" lang="he" dir="rtl" sid="n-he">
+    <h3>סגירה זמנית של הספרייה</h3>
+    <p>הספרייה תהיה סגורה ביום <strong>חמישי, 14 במרץ</strong> עקב עבודות תחזוקה. אנו מתנצלים על אי הנוחות.</p>
+    <p class="contact">לבירורים: <bdi dir="ltr">03-555-0142</bdi></p>
+  </article>
+  <article class="notice" lang="en" sid="n-en">
+    <h3>Library closed temporarily</h3>
+    <p>The library will be closed on <strong>Thursday 14 March</strong> for maintenance. We apologise for the inconvenience.</p>
+    <p class="contact">Questions: <bdi dir="ltr">+971 4 555 0142</bdi></p>
+  </article>
+</section>
+
+--- both: change-hebrew-reason + english-notice-first
+<section class="notices" sid="notices">
+  <h2 sid="title">Community notices · إعلانات · הודעות</h2>
+  <article class="notice" lang="en" sid="n-en">
+    <h3>Library closed temporarily</h3>
+    <p>The library will be closed on <strong>Thursday 14 March</strong> for maintenance. We apologise for the inconvenience.</p>
+    <p class="contact">Questions: <bdi dir="ltr">+971 4 555 0142</bdi></p>
+  </article>
+  <article class="notice" lang="ar" dir="rtl" sid="n-ar">
+    <h3>إغلاق مؤقت للمكتبة</h3>
+    <p>ستغلق المكتبة أبوابها يوم <strong>الخميس ١٤ مارس</strong> بسبب أعمال الصيانة. نعتذر عن الإزعاج.</p>
+    <p class="contact">للاستفسار: <bdi dir="ltr">+971 4 555 0142</bdi></p>
+  </article>
+  <article class="notice" lang="he" dir="rtl" sid="n-he">
+    <h3>סגירה זמנית של הספרייה</h3>
+    <p>הספרייה תהיה סגורה ביום <strong>חמישי, 14 במרץ</strong> בשל עבודות תחזוקה. אנו מתנצלים על אי הנוחות.</p>
+    <p class="contact">לבירורים: <bdi dir="ltr">03-555-0142</bdi></p>
+  </article>
+</section>
+
+=== base: orchard-release-emoji-post
+context: A product release post that uses emoji the way real posts do: a title ending in an emoji, bullets that start with emoji including a skin-tone and joiner sequence and three flags, and a thank-you line with more emoji. No ids.
+tags: multilingual, emoji, zwj-sequences, repeated-siblings, pretty-printed
+
+--- before
+<article class="post" sid="post">
+  <h2 sid="title">What's new in Orchard 2.4 🎉</h2>
+  <ul class="highlights" sid="hl">
+    <li sid="h-share">👩🏽‍💻 <strong>Share boards</strong> with a link, no sign-in needed.</li>
+    <li sid="h-flags">🇧🇷 🇯🇵 🇩🇪 Three new languages: Portuguese, Japanese and German.</li>
+    <li sid="h-dark">🌙 Dark mode follows your system setting.</li>
+    <li sid="h-fix">🐛 Fixed: cards no longer jump when you drag them past the edge.</li>
+    <li sid="h-speed">⚡ Boards with 500 cards now open in under a second.</li>
+  </ul>
+  <p sid="thanks">Thank you to everyone who sent feedback 💚 — especially the folks in <a href="/community">the forum</a> 🙏🏿.</p>
+  <p class="footer" sid="footer">Questions? Reply to this email or find us at <a href="https://orchard.example.com/help">orchard.example.com/help</a>.</p>
+</article>
+
+--- edit: swap-title-emoji
+kind: text-edit
+actor: user
+note: Replaces the party popper at the end of the title with a rocket.
+---
+<article class="post" sid="post">
+  <h2 sid="title">What's new in Orchard 2.4 🚀</h2>
+  <ul class="highlights" sid="hl">
+    <li sid="h-share">👩🏽‍💻 <strong>Share boards</strong> with a link, no sign-in needed.</li>
+    <li sid="h-flags">🇧🇷 🇯🇵 🇩🇪 Three new languages: Portuguese, Japanese and German.</li>
+    <li sid="h-dark">🌙 Dark mode follows your system setting.</li>
+    <li sid="h-fix">🐛 Fixed: cards no longer jump when you drag them past the edge.</li>
+    <li sid="h-speed">⚡ Boards with 500 cards now open in under a second.</li>
+  </ul>
+  <p sid="thanks">Thank you to everyone who sent feedback 💚 — especially the folks in <a href="/community">the forum</a> 🙏🏿.</p>
+  <p class="footer" sid="footer">Questions? Reply to this email or find us at <a href="https://orchard.example.com/help">orchard.example.com/help</a>.</p>
+</article>
+
+--- edit: add-search-bullet
+kind: insert-element
+actor: user
+note: Adds a new bullet "Search now looks inside card comments." with a magnifier emoji after the dark mode bullet.
+---
+<article class="post" sid="post">
+  <h2 sid="title">What's new in Orchard 2.4 🎉</h2>
+  <ul class="highlights" sid="hl">
+    <li sid="h-share">👩🏽‍💻 <strong>Share boards</strong> with a link, no sign-in needed.</li>
+    <li sid="h-flags">🇧🇷 🇯🇵 🇩🇪 Three new languages: Portuguese, Japanese and German.</li>
+    <li sid="h-dark">🌙 Dark mode follows your system setting.</li>
+    <li sid="h-search">🔍 Search now looks inside card comments.</li>
+    <li sid="h-fix">🐛 Fixed: cards no longer jump when you drag them past the edge.</li>
+    <li sid="h-speed">⚡ Boards with 500 cards now open in under a second.</li>
+  </ul>
+  <p sid="thanks">Thank you to everyone who sent feedback 💚 — especially the folks in <a href="/community">the forum</a> 🙏🏿.</p>
+  <p class="footer" sid="footer">Questions? Reply to this email or find us at <a href="https://orchard.example.com/help">orchard.example.com/help</a>.</p>
+</article>
+
+--- edit: drag-fix-to-end
+kind: reorder
+actor: user
+note: Drags the bug fix bullet to the end of the list.
+---
+<article class="post" sid="post">
+  <h2 sid="title">What's new in Orchard 2.4 🎉</h2>
+  <ul class="highlights" sid="hl">
+    <li sid="h-share">👩🏽‍💻 <strong>Share boards</strong> with a link, no sign-in needed.</li>
+    <li sid="h-flags">🇧🇷 🇯🇵 🇩🇪 Three new languages: Portuguese, Japanese and German.</li>
+    <li sid="h-dark">🌙 Dark mode follows your system setting.</li>
+    <li sid="h-speed">⚡ Boards with 500 cards now open in under a second.</li>
+    <li sid="h-fix">🐛 Fixed: cards no longer jump when you drag them past the edge.</li>
+  </ul>
+  <p sid="thanks">Thank you to everyone who sent feedback 💚 — especially the folks in <a href="/community">the forum</a> 🙏🏿.</p>
+  <p class="footer" sid="footer">Questions? Reply to this email or find us at <a href="https://orchard.example.com/help">orchard.example.com/help</a>.</p>
+</article>
+
+--- edit: agent-label-emoji
+kind: wrap, attr-change
+actor: agent
+note: An AI agent wraps the leading emoji of every bullet in a span with role img and an aria-label.
+---
+<article class="post" sid="post">
+  <h2 sid="title">What's new in Orchard 2.4 🎉</h2>
+  <ul class="highlights" sid="hl">
+    <li sid="h-share"><span class="emoji" role="img" aria-label="woman technologist">👩🏽‍💻</span> <strong>Share boards</strong> with a link, no sign-in needed.</li>
+    <li sid="h-flags"><span class="emoji" role="img" aria-label="flags of Brazil, Japan and Germany">🇧🇷 🇯🇵 🇩🇪</span> Three new languages: Portuguese, Japanese and German.</li>
+    <li sid="h-dark"><span class="emoji" role="img" aria-label="moon">🌙</span> Dark mode follows your system setting.</li>
+    <li sid="h-fix"><span class="emoji" role="img" aria-label="bug">🐛</span> Fixed: cards no longer jump when you drag them past the edge.</li>
+    <li sid="h-speed"><span class="emoji" role="img" aria-label="lightning">⚡</span> Boards with 500 cards now open in under a second.</li>
+  </ul>
+  <p sid="thanks">Thank you to everyone who sent feedback 💚 — especially the folks in <a href="/community">the forum</a> 🙏🏿.</p>
+  <p class="footer" sid="footer">Questions? Reply to this email or find us at <a href="https://orchard.example.com/help">orchard.example.com/help</a>.</p>
+</article>
+
+--- edit: editor-remove-decorative-emoji
+kind: text-delete
+actor: editor
+note: A person deletes the emoji at the end of the title and the two in the thank-you line, to follow the brand guide.
+---
+<article class="post" sid="post">
+  <h2 sid="title">What's new in Orchard 2.4</h2>
+  <ul class="highlights" sid="hl">
+    <li sid="h-share">👩🏽‍💻 <strong>Share boards</strong> with a link, no sign-in needed.</li>
+    <li sid="h-flags">🇧🇷 🇯🇵 🇩🇪 Three new languages: Portuguese, Japanese and German.</li>
+    <li sid="h-dark">🌙 Dark mode follows your system setting.</li>
+    <li sid="h-fix">🐛 Fixed: cards no longer jump when you drag them past the edge.</li>
+    <li sid="h-speed">⚡ Boards with 500 cards now open in under a second.</li>
+  </ul>
+  <p sid="thanks">Thank you to everyone who sent feedback — especially the folks in <a href="/community">the forum</a>.</p>
+  <p class="footer" sid="footer">Questions? Reply to this email or find us at <a href="https://orchard.example.com/help">orchard.example.com/help</a>.</p>
+</article>
+
+--- edit: extend-thanks
+kind: text-insert
+actor: user
+note: Types "or bug reports" into the thank-you sentence, right before the green heart.
+---
+<article class="post" sid="post">
+  <h2 sid="title">What's new in Orchard 2.4 🎉</h2>
+  <ul class="highlights" sid="hl">
+    <li sid="h-share">👩🏽‍💻 <strong>Share boards</strong> with a link, no sign-in needed.</li>
+    <li sid="h-flags">🇧🇷 🇯🇵 🇩🇪 Three new languages: Portuguese, Japanese and German.</li>
+    <li sid="h-dark">🌙 Dark mode follows your system setting.</li>
+    <li sid="h-fix">🐛 Fixed: cards no longer jump when you drag them past the edge.</li>
+    <li sid="h-speed">⚡ Boards with 500 cards now open in under a second.</li>
+  </ul>
+  <p sid="thanks">Thank you to everyone who sent feedback or bug reports 💚 — especially the folks in <a href="/community">the forum</a> 🙏🏿.</p>
+  <p class="footer" sid="footer">Questions? Reply to this email or find us at <a href="https://orchard.example.com/help">orchard.example.com/help</a>.</p>
+</article>
+
+--- both: add-search-bullet + extend-thanks
+<article class="post" sid="post">
+  <h2 sid="title">What's new in Orchard 2.4 🎉</h2>
+  <ul class="highlights" sid="hl">
+    <li sid="h-share">👩🏽‍💻 <strong>Share boards</strong> with a link, no sign-in needed.</li>
+    <li sid="h-flags">🇧🇷 🇯🇵 🇩🇪 Three new languages: Portuguese, Japanese and German.</li>
+    <li sid="h-dark">🌙 Dark mode follows your system setting.</li>
+    <li sid="h-search">🔍 Search now looks inside card comments.</li>
+    <li sid="h-fix">🐛 Fixed: cards no longer jump when you drag them past the edge.</li>
+    <li sid="h-speed">⚡ Boards with 500 cards now open in under a second.</li>
+  </ul>
+  <p sid="thanks">Thank you to everyone who sent feedback or bug reports 💚 — especially the folks in <a href="/community">the forum</a> 🙏🏿.</p>
+  <p class="footer" sid="footer">Questions? Reply to this email or find us at <a href="https://orchard.example.com/help">orchard.example.com/help</a>.</p>
+</article>
+
+=== base: typography-guide-de-fr
+context: A bilingual typography guide, one German and one French section, using the characters it describes: low-high quotes, guillemets, non-breaking spaces, soft hyphens inside a very long word, and en and em dashes. No ids.
+tags: multilingual, typography, nbsp, soft-hyphen, curly-quotes, german, french, pretty-printed
+
+--- before
+<article class="doc" sid="doc">
+  <h2 sid="title">Typografie-Leitfaden / Guide typographique</h2>
+  <section lang="de" sid="de">
+    <h3>Anführungszeichen und Bindestriche</h3>
+    <p sid="de-p1">Im Deutschen setzt man „Anführungszeichen“ unten beginnend. Lange Wörter wie Donau&shy;dampf&shy;schiff&shy;fahrts&shy;gesellschaft dürfen getrennt werden.</p>
+    <p sid="de-p2">Zwischen Zahl und Einheit steht ein <em>geschütztes Leerzeichen</em>: 25&nbsp;km, 3&nbsp;kg, 12&nbsp;%.</p>
+  </section>
+  <section lang="fr" sid="fr">
+    <h3>Guillemets et espaces</h3>
+    <p sid="fr-p1">En français, on écrit «&nbsp;comme ceci&nbsp;» avec des espaces insécables&nbsp;; la ponctuation double prend une espace avant&nbsp;: elle ne doit jamais passer à la ligne.</p>
+    <p sid="fr-p2">Le tiret demi-cadratin – comme ici – encadre une incise ; le tiret cadratin — plus rare — ouvre un dialogue.</p>
+  </section>
+  <p class="foot" sid="foot">Quelle : <cite>Duden, Band 1</cite> · <abbr title="Deutsches Institut für Normung">DIN</abbr> 5008</p>
+</article>
+
+--- edit: editor-straighten-quotes
+kind: text-edit
+actor: editor
+note: A person replaces the typographic quotation marks with plain straight ones: the German low-high pair and the French guillemets with their non-breaking spaces.
+---
+<article class="doc" sid="doc">
+  <h2 sid="title">Typografie-Leitfaden / Guide typographique</h2>
+  <section lang="de" sid="de">
+    <h3>Anführungszeichen und Bindestriche</h3>
+    <p sid="de-p1">Im Deutschen setzt man "Anführungszeichen" unten beginnend. Lange Wörter wie Donau&shy;dampf&shy;schiff&shy;fahrts&shy;gesellschaft dürfen getrennt werden.</p>
+    <p sid="de-p2">Zwischen Zahl und Einheit steht ein <em>geschütztes Leerzeichen</em>: 25&nbsp;km, 3&nbsp;kg, 12&nbsp;%.</p>
+  </section>
+  <section lang="fr" sid="fr">
+    <h3>Guillemets et espaces</h3>
+    <p sid="fr-p1">En français, on écrit "comme ceci" avec des espaces insécables&nbsp;; la ponctuation double prend une espace avant&nbsp;: elle ne doit jamais passer à la ligne.</p>
+    <p sid="fr-p2">Le tiret demi-cadratin – comme ici – encadre une incise ; le tiret cadratin — plus rare — ouvre un dialogue.</p>
+  </section>
+  <p class="foot" sid="foot">Quelle : <cite>Duden, Band 1</cite> · <abbr title="Deutsches Institut für Normung">DIN</abbr> 5008</p>
+</article>
+
+--- edit: editor-remove-soft-hyphens
+kind: text-delete
+actor: editor
+note: A person deletes every soft hyphen from the file, so the long German word is one unbroken string.
+---
+<article class="doc" sid="doc">
+  <h2 sid="title">Typografie-Leitfaden / Guide typographique</h2>
+  <section lang="de" sid="de">
+    <h3>Anführungszeichen und Bindestriche</h3>
+    <p sid="de-p1">Im Deutschen setzt man „Anführungszeichen“ unten beginnend. Lange Wörter wie Donaudampfschifffahrtsgesellschaft dürfen getrennt werden.</p>
+    <p sid="de-p2">Zwischen Zahl und Einheit steht ein <em>geschütztes Leerzeichen</em>: 25&nbsp;km, 3&nbsp;kg, 12&nbsp;%.</p>
+  </section>
+  <section lang="fr" sid="fr">
+    <h3>Guillemets et espaces</h3>
+    <p sid="fr-p1">En français, on écrit «&nbsp;comme ceci&nbsp;» avec des espaces insécables&nbsp;; la ponctuation double prend une espace avant&nbsp;: elle ne doit jamais passer à la ligne.</p>
+    <p sid="fr-p2">Le tiret demi-cadratin – comme ici – encadre une incise ; le tiret cadratin — plus rare — ouvre un dialogue.</p>
+  </section>
+  <p class="foot" sid="foot">Quelle : <cite>Duden, Band 1</cite> · <abbr title="Deutsches Institut für Normung">DIN</abbr> 5008</p>
+</article>
+
+--- edit: editor-nbsp-to-space
+kind: text-edit
+actor: editor
+note: A cleanup replaces every non-breaking space with a normal space in the whole snippet.
+---
+<article class="doc" sid="doc">
+  <h2 sid="title">Typografie-Leitfaden / Guide typographique</h2>
+  <section lang="de" sid="de">
+    <h3>Anführungszeichen und Bindestriche</h3>
+    <p sid="de-p1">Im Deutschen setzt man „Anführungszeichen“ unten beginnend. Lange Wörter wie Donau&shy;dampf&shy;schiff&shy;fahrts&shy;gesellschaft dürfen getrennt werden.</p>
+    <p sid="de-p2">Zwischen Zahl und Einheit steht ein <em>geschütztes Leerzeichen</em>: 25 km, 3 kg, 12 %.</p>
+  </section>
+  <section lang="fr" sid="fr">
+    <h3>Guillemets et espaces</h3>
+    <p sid="fr-p1">En français, on écrit « comme ceci » avec des espaces insécables ; la ponctuation double prend une espace avant : elle ne doit jamais passer à la ligne.</p>
+    <p sid="fr-p2">Le tiret demi-cadratin – comme ici – encadre une incise ; le tiret cadratin — plus rare — ouvre un dialogue.</p>
+  </section>
+  <p class="foot" sid="foot">Quelle : <cite>Duden, Band 1</cite> · <abbr title="Deutsches Institut für Normung">DIN</abbr> 5008</p>
+</article>
+
+--- edit: type-area-unit
+kind: text-insert
+actor: user
+note: Types ", 80 m²" after the percentage in the German example, using a non-breaking space before "m²".
+---
+<article class="doc" sid="doc">
+  <h2 sid="title">Typografie-Leitfaden / Guide typographique</h2>
+  <section lang="de" sid="de">
+    <h3>Anführungszeichen und Bindestriche</h3>
+    <p sid="de-p1">Im Deutschen setzt man „Anführungszeichen“ unten beginnend. Lange Wörter wie Donau&shy;dampf&shy;schiff&shy;fahrts&shy;gesellschaft dürfen getrennt werden.</p>
+    <p sid="de-p2">Zwischen Zahl und Einheit steht ein <em>geschütztes Leerzeichen</em>: 25&nbsp;km, 3&nbsp;kg, 12&nbsp;%, 80&nbsp;m².</p>
+  </section>
+  <section lang="fr" sid="fr">
+    <h3>Guillemets et espaces</h3>
+    <p sid="fr-p1">En français, on écrit «&nbsp;comme ceci&nbsp;» avec des espaces insécables&nbsp;; la ponctuation double prend une espace avant&nbsp;: elle ne doit jamais passer à la ligne.</p>
+    <p sid="fr-p2">Le tiret demi-cadratin – comme ici – encadre une incise ; le tiret cadratin — plus rare — ouvre un dialogue.</p>
+  </section>
+  <p class="foot" sid="foot">Quelle : <cite>Duden, Band 1</cite> · <abbr title="Deutsches Institut für Normung">DIN</abbr> 5008</p>
+</article>
+
+--- edit: enter-after-semicolon
+kind: split-block
+actor: user
+note: Presses Enter after the semicolon in the French paragraph, which starts a new paragraph with "la ponctuation double…".
+---
+<article class="doc" sid="doc">
+  <h2 sid="title">Typografie-Leitfaden / Guide typographique</h2>
+  <section lang="de" sid="de">
+    <h3>Anführungszeichen und Bindestriche</h3>
+    <p sid="de-p1">Im Deutschen setzt man „Anführungszeichen“ unten beginnend. Lange Wörter wie Donau&shy;dampf&shy;schiff&shy;fahrts&shy;gesellschaft dürfen getrennt werden.</p>
+    <p sid="de-p2">Zwischen Zahl und Einheit steht ein <em>geschütztes Leerzeichen</em>: 25&nbsp;km, 3&nbsp;kg, 12&nbsp;%.</p>
+  </section>
+  <section lang="fr" sid="fr">
+    <h3>Guillemets et espaces</h3>
+    <p sid="fr-p1">En français, on écrit «&nbsp;comme ceci&nbsp;» avec des espaces insécables&nbsp;;</p>
+    <p sid="fr-p1b">la ponctuation double prend une espace avant&nbsp;: elle ne doit jamais passer à la ligne.</p>
+    <p sid="fr-p2">Le tiret demi-cadratin – comme ici – encadre une incise ; le tiret cadratin — plus rare — ouvre un dialogue.</p>
+  </section>
+  <p class="foot" sid="foot">Quelle : <cite>Duden, Band 1</cite> · <abbr title="Deutsches Institut für Normung">DIN</abbr> 5008</p>
+</article>
+
+--- edit: agent-nobr-spans
+kind: wrap, format-inline
+actor: agent
+note: An AI agent wraps each number and unit in the German example in a nobr span, keeping the non-breaking spaces.
+---
+<article class="doc" sid="doc">
+  <h2 sid="title">Typografie-Leitfaden / Guide typographique</h2>
+  <section lang="de" sid="de">
+    <h3>Anführungszeichen und Bindestriche</h3>
+    <p sid="de-p1">Im Deutschen setzt man „Anführungszeichen“ unten beginnend. Lange Wörter wie Donau&shy;dampf&shy;schiff&shy;fahrts&shy;gesellschaft dürfen getrennt werden.</p>
+    <p sid="de-p2">Zwischen Zahl und Einheit steht ein <em>geschütztes Leerzeichen</em>: <span class="nobr">25&nbsp;km</span>, <span class="nobr">3&nbsp;kg</span>, <span class="nobr">12&nbsp;%</span>.</p>
+  </section>
+  <section lang="fr" sid="fr">
+    <h3>Guillemets et espaces</h3>
+    <p sid="fr-p1">En français, on écrit «&nbsp;comme ceci&nbsp;» avec des espaces insécables&nbsp;; la ponctuation double prend une espace avant&nbsp;: elle ne doit jamais passer à la ligne.</p>
+    <p sid="fr-p2">Le tiret demi-cadratin – comme ici – encadre une incise ; le tiret cadratin — plus rare — ouvre un dialogue.</p>
+  </section>
+  <p class="foot" sid="foot">Quelle : <cite>Duden, Band 1</cite> · <abbr title="Deutsches Institut für Normung">DIN</abbr> 5008</p>
+</article>
+
+--- both: type-area-unit + enter-after-semicolon
+<article class="doc" sid="doc">
+  <h2 sid="title">Typografie-Leitfaden / Guide typographique</h2>
+  <section lang="de" sid="de">
+    <h3>Anführungszeichen und Bindestriche</h3>
+    <p sid="de-p1">Im Deutschen setzt man „Anführungszeichen“ unten beginnend. Lange Wörter wie Donau&shy;dampf&shy;schiff&shy;fahrts&shy;gesellschaft dürfen getrennt werden.</p>
+    <p sid="de-p2">Zwischen Zahl und Einheit steht ein <em>geschütztes Leerzeichen</em>: 25&nbsp;km, 3&nbsp;kg, 12&nbsp;%, 80&nbsp;m².</p>
+  </section>
+  <section lang="fr" sid="fr">
+    <h3>Guillemets et espaces</h3>
+    <p sid="fr-p1">En français, on écrit «&nbsp;comme ceci&nbsp;» avec des espaces insécables&nbsp;;</p>
+    <p sid="fr-p1b">la ponctuation double prend une espace avant&nbsp;: elle ne doit jamais passer à la ligne.</p>
+    <p sid="fr-p2">Le tiret demi-cadratin – comme ici – encadre une incise ; le tiret cadratin — plus rare — ouvre un dialogue.</p>
+  </section>
+  <p class="foot" sid="foot">Quelle : <cite>Duden, Band 1</cite> · <abbr title="Deutsches Institut für Normung">DIN</abbr> 5008</p>
+</article>
+

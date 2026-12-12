@@ -1,0 +1,1395 @@
+=== base: platform-sync-notes
+context: Engineering team meeting notes with attendees, a nested agenda and a checklist of action items with owner names. No ids.
+tags: nested-lists, form-state, derived-values, pretty-printed, repeated-siblings
+
+--- before
+<article class="notes" sid="doc">
+  <h1 sid="title">Platform sync, 4 November</h1>
+  <section class="attendees" sid="attendees">
+    <h2>Attendees</h2>
+    <p>Priya, Marcus, Elena, Tomás, Wei (notes)</p>
+  </section>
+  <section class="agenda" sid="agenda">
+    <h2>Agenda</h2>
+    <ul>
+      <li sid="a-release">Release train
+        <ul>
+          <li sid="a-freeze">Freeze moves to Thursday noon</li>
+          <li sid="a-flags">Two flags still unflipped in staging</li>
+        </ul>
+      </li>
+      <li sid="a-oncall">On-call rota
+        <ul>
+          <li sid="a-swap">Marcus swaps with Elena for the week of the 18th</li>
+        </ul>
+      </li>
+      <li sid="a-billing">Billing migration
+        <ul>
+          <li sid="a-dryrun">Dry run passed on 3 of 4 tenants</li>
+          <li sid="a-dupes">Fourth tenant has duplicate invoice numbers</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+  <section class="actions" sid="actions">
+    <h2>Action items <span class="open-count">3 open</span></h2>
+    <ul class="todo">
+      <li sid="t-runbook"><label><input type="checkbox"> Update the on-call runbook</label> <span class="owner">Elena</span></li>
+      <li sid="t-flags"><label><input type="checkbox"> Flip the two staging flags</label> <span class="owner">Tomás</span></li>
+      <li sid="t-dupes"><label><input type="checkbox" checked> Pull the duplicate invoice numbers</label> <span class="owner">Wei</span></li>
+      <li sid="t-announce"><label><input type="checkbox"> Announce the new freeze time</label> <span class="owner">Priya</span></li>
+    </ul>
+  </section>
+</article>
+
+--- edit: tick-runbook
+kind: form-state, class-toggle, text-edit
+actor: user
+note: Ticks the first action item. The app writes checked, adds the class done to the item and lowers the open count to 2.
+---
+<article class="notes" sid="doc">
+  <h1 sid="title">Platform sync, 4 November</h1>
+  <section class="attendees" sid="attendees">
+    <h2>Attendees</h2>
+    <p>Priya, Marcus, Elena, Tomás, Wei (notes)</p>
+  </section>
+  <section class="agenda" sid="agenda">
+    <h2>Agenda</h2>
+    <ul>
+      <li sid="a-release">Release train
+        <ul>
+          <li sid="a-freeze">Freeze moves to Thursday noon</li>
+          <li sid="a-flags">Two flags still unflipped in staging</li>
+        </ul>
+      </li>
+      <li sid="a-oncall">On-call rota
+        <ul>
+          <li sid="a-swap">Marcus swaps with Elena for the week of the 18th</li>
+        </ul>
+      </li>
+      <li sid="a-billing">Billing migration
+        <ul>
+          <li sid="a-dryrun">Dry run passed on 3 of 4 tenants</li>
+          <li sid="a-dupes">Fourth tenant has duplicate invoice numbers</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+  <section class="actions" sid="actions">
+    <h2>Action items <span class="open-count">2 open</span></h2>
+    <ul class="todo">
+      <li class="done" sid="t-runbook"><label><input type="checkbox" checked> Update the on-call runbook</label> <span class="owner">Elena</span></li>
+      <li sid="t-flags"><label><input type="checkbox"> Flip the two staging flags</label> <span class="owner">Tomás</span></li>
+      <li sid="t-dupes"><label><input type="checkbox" checked> Pull the duplicate invoice numbers</label> <span class="owner">Wei</span></li>
+      <li sid="t-announce"><label><input type="checkbox"> Announce the new freeze time</label> <span class="owner">Priya</span></li>
+    </ul>
+  </section>
+</article>
+
+--- edit: split-freeze-note
+kind: split-block
+actor: user
+note: Presses Enter in the middle of the freeze note, after the word "to". The list item becomes two items.
+---
+<article class="notes" sid="doc">
+  <h1 sid="title">Platform sync, 4 November</h1>
+  <section class="attendees" sid="attendees">
+    <h2>Attendees</h2>
+    <p>Priya, Marcus, Elena, Tomás, Wei (notes)</p>
+  </section>
+  <section class="agenda" sid="agenda">
+    <h2>Agenda</h2>
+    <ul>
+      <li sid="a-release">Release train
+        <ul>
+          <li sid="a-freeze">Freeze moves to</li>
+          <li sid="a-freeze-2">Thursday noon</li>
+          <li sid="a-flags">Two flags still unflipped in staging</li>
+        </ul>
+      </li>
+      <li sid="a-oncall">On-call rota
+        <ul>
+          <li sid="a-swap">Marcus swaps with Elena for the week of the 18th</li>
+        </ul>
+      </li>
+      <li sid="a-billing">Billing migration
+        <ul>
+          <li sid="a-dryrun">Dry run passed on 3 of 4 tenants</li>
+          <li sid="a-dupes">Fourth tenant has duplicate invoice numbers</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+  <section class="actions" sid="actions">
+    <h2>Action items <span class="open-count">3 open</span></h2>
+    <ul class="todo">
+      <li sid="t-runbook"><label><input type="checkbox"> Update the on-call runbook</label> <span class="owner">Elena</span></li>
+      <li sid="t-flags"><label><input type="checkbox"> Flip the two staging flags</label> <span class="owner">Tomás</span></li>
+      <li sid="t-dupes"><label><input type="checkbox" checked> Pull the duplicate invoice numbers</label> <span class="owner">Wei</span></li>
+      <li sid="t-announce"><label><input type="checkbox"> Announce the new freeze time</label> <span class="owner">Priya</span></li>
+    </ul>
+  </section>
+</article>
+
+--- edit: outdent-flags
+kind: move-cross-parent
+actor: user
+note: Outdents "Two flags still unflipped" so it becomes a top-level agenda item right after Release train.
+---
+<article class="notes" sid="doc">
+  <h1 sid="title">Platform sync, 4 November</h1>
+  <section class="attendees" sid="attendees">
+    <h2>Attendees</h2>
+    <p>Priya, Marcus, Elena, Tomás, Wei (notes)</p>
+  </section>
+  <section class="agenda" sid="agenda">
+    <h2>Agenda</h2>
+    <ul>
+      <li sid="a-release">Release train
+        <ul>
+          <li sid="a-freeze">Freeze moves to Thursday noon</li>
+        </ul>
+      </li>
+      <li sid="a-flags">Two flags still unflipped in staging</li>
+      <li sid="a-oncall">On-call rota
+        <ul>
+          <li sid="a-swap">Marcus swaps with Elena for the week of the 18th</li>
+        </ul>
+      </li>
+      <li sid="a-billing">Billing migration
+        <ul>
+          <li sid="a-dryrun">Dry run passed on 3 of 4 tenants</li>
+          <li sid="a-dupes">Fourth tenant has duplicate invoice numbers</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+  <section class="actions" sid="actions">
+    <h2>Action items <span class="open-count">3 open</span></h2>
+    <ul class="todo">
+      <li sid="t-runbook"><label><input type="checkbox"> Update the on-call runbook</label> <span class="owner">Elena</span></li>
+      <li sid="t-flags"><label><input type="checkbox"> Flip the two staging flags</label> <span class="owner">Tomás</span></li>
+      <li sid="t-dupes"><label><input type="checkbox" checked> Pull the duplicate invoice numbers</label> <span class="owner">Wei</span></li>
+      <li sid="t-announce"><label><input type="checkbox"> Announce the new freeze time</label> <span class="owner">Priya</span></li>
+    </ul>
+  </section>
+</article>
+
+--- edit: agent-richer-actions
+kind: multi, text-edit, attr-change, insert-element
+actor: agent
+note: An AI agent tidies the action items: owners become @mentions with a data attribute, each item gets a due date, and the runbook item is reworded.
+---
+<article class="notes" sid="doc">
+  <h1 sid="title">Platform sync, 4 November</h1>
+  <section class="attendees" sid="attendees">
+    <h2>Attendees</h2>
+    <p>Priya, Marcus, Elena, Tomás, Wei (notes)</p>
+  </section>
+  <section class="agenda" sid="agenda">
+    <h2>Agenda</h2>
+    <ul>
+      <li sid="a-release">Release train
+        <ul>
+          <li sid="a-freeze">Freeze moves to Thursday noon</li>
+          <li sid="a-flags">Two flags still unflipped in staging</li>
+        </ul>
+      </li>
+      <li sid="a-oncall">On-call rota
+        <ul>
+          <li sid="a-swap">Marcus swaps with Elena for the week of the 18th</li>
+        </ul>
+      </li>
+      <li sid="a-billing">Billing migration
+        <ul>
+          <li sid="a-dryrun">Dry run passed on 3 of 4 tenants</li>
+          <li sid="a-dupes">Fourth tenant has duplicate invoice numbers</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+  <section class="actions" sid="actions">
+    <h2>Action items <span class="open-count">3 open</span></h2>
+    <ul class="todo">
+      <li sid="t-runbook"><label><input type="checkbox"> Update the on-call runbook with the new swap procedure</label> <span class="owner" data-owner="elena">@Elena</span> <time datetime="2026-11-11">Tue 11 Nov</time></li>
+      <li sid="t-flags"><label><input type="checkbox"> Flip the two staging flags</label> <span class="owner" data-owner="tomás">@Tomás</span> <time datetime="2026-11-11">Tue 11 Nov</time></li>
+      <li sid="t-dupes"><label><input type="checkbox" checked> Pull the duplicate invoice numbers</label> <span class="owner" data-owner="wei">@Wei</span> <time datetime="2026-11-11">Tue 11 Nov</time></li>
+      <li sid="t-announce"><label><input type="checkbox"> Announce the new freeze time</label> <span class="owner" data-owner="priya">@Priya</span> <time datetime="2026-11-11">Tue 11 Nov</time></li>
+    </ul>
+  </section>
+</article>
+
+--- edit: editor-full-name
+kind: text-edit
+actor: editor
+note: Find and replace turns "Marcus" into "Marcus Obi" everywhere, in the attendee line and in the on-call item.
+---
+<article class="notes" sid="doc">
+  <h1 sid="title">Platform sync, 4 November</h1>
+  <section class="attendees" sid="attendees">
+    <h2>Attendees</h2>
+    <p>Priya, Marcus Obi, Elena, Tomás, Wei (notes)</p>
+  </section>
+  <section class="agenda" sid="agenda">
+    <h2>Agenda</h2>
+    <ul>
+      <li sid="a-release">Release train
+        <ul>
+          <li sid="a-freeze">Freeze moves to Thursday noon</li>
+          <li sid="a-flags">Two flags still unflipped in staging</li>
+        </ul>
+      </li>
+      <li sid="a-oncall">On-call rota
+        <ul>
+          <li sid="a-swap">Marcus Obi swaps with Elena for the week of the 18th</li>
+        </ul>
+      </li>
+      <li sid="a-billing">Billing migration
+        <ul>
+          <li sid="a-dryrun">Dry run passed on 3 of 4 tenants</li>
+          <li sid="a-dupes">Fourth tenant has duplicate invoice numbers</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+  <section class="actions" sid="actions">
+    <h2>Action items <span class="open-count">3 open</span></h2>
+    <ul class="todo">
+      <li sid="t-runbook"><label><input type="checkbox"> Update the on-call runbook</label> <span class="owner">Elena</span></li>
+      <li sid="t-flags"><label><input type="checkbox"> Flip the two staging flags</label> <span class="owner">Tomás</span></li>
+      <li sid="t-dupes"><label><input type="checkbox" checked> Pull the duplicate invoice numbers</label> <span class="owner">Wei</span></li>
+      <li sid="t-announce"><label><input type="checkbox"> Announce the new freeze time</label> <span class="owner">Priya</span></li>
+    </ul>
+  </section>
+</article>
+
+--- edit: add-status-action
+kind: insert-element, text-edit
+actor: user
+note: Adds a new unticked action item at the end of the list. The app raises the open count to 4.
+---
+<article class="notes" sid="doc">
+  <h1 sid="title">Platform sync, 4 November</h1>
+  <section class="attendees" sid="attendees">
+    <h2>Attendees</h2>
+    <p>Priya, Marcus, Elena, Tomás, Wei (notes)</p>
+  </section>
+  <section class="agenda" sid="agenda">
+    <h2>Agenda</h2>
+    <ul>
+      <li sid="a-release">Release train
+        <ul>
+          <li sid="a-freeze">Freeze moves to Thursday noon</li>
+          <li sid="a-flags">Two flags still unflipped in staging</li>
+        </ul>
+      </li>
+      <li sid="a-oncall">On-call rota
+        <ul>
+          <li sid="a-swap">Marcus swaps with Elena for the week of the 18th</li>
+        </ul>
+      </li>
+      <li sid="a-billing">Billing migration
+        <ul>
+          <li sid="a-dryrun">Dry run passed on 3 of 4 tenants</li>
+          <li sid="a-dupes">Fourth tenant has duplicate invoice numbers</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+  <section class="actions" sid="actions">
+    <h2>Action items <span class="open-count">4 open</span></h2>
+    <ul class="todo">
+      <li sid="t-runbook"><label><input type="checkbox"> Update the on-call runbook</label> <span class="owner">Elena</span></li>
+      <li sid="t-flags"><label><input type="checkbox"> Flip the two staging flags</label> <span class="owner">Tomás</span></li>
+      <li sid="t-dupes"><label><input type="checkbox" checked> Pull the duplicate invoice numbers</label> <span class="owner">Wei</span></li>
+      <li sid="t-announce"><label><input type="checkbox"> Announce the new freeze time</label> <span class="owner">Priya</span></li>
+      <li sid="t-status"><label><input type="checkbox"> Send migration status to finance</label> <span class="owner">Wei</span></li>
+    </ul>
+  </section>
+</article>
+
+--- both: split-freeze-note + tick-runbook
+<article class="notes" sid="doc">
+  <h1 sid="title">Platform sync, 4 November</h1>
+  <section class="attendees" sid="attendees">
+    <h2>Attendees</h2>
+    <p>Priya, Marcus, Elena, Tomás, Wei (notes)</p>
+  </section>
+  <section class="agenda" sid="agenda">
+    <h2>Agenda</h2>
+    <ul>
+      <li sid="a-release">Release train
+        <ul>
+          <li sid="a-freeze">Freeze moves to</li>
+          <li sid="a-freeze-2">Thursday noon</li>
+          <li sid="a-flags">Two flags still unflipped in staging</li>
+        </ul>
+      </li>
+      <li sid="a-oncall">On-call rota
+        <ul>
+          <li sid="a-swap">Marcus swaps with Elena for the week of the 18th</li>
+        </ul>
+      </li>
+      <li sid="a-billing">Billing migration
+        <ul>
+          <li sid="a-dryrun">Dry run passed on 3 of 4 tenants</li>
+          <li sid="a-dupes">Fourth tenant has duplicate invoice numbers</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+  <section class="actions" sid="actions">
+    <h2>Action items <span class="open-count">2 open</span></h2>
+    <ul class="todo">
+      <li class="done" sid="t-runbook"><label><input type="checkbox" checked> Update the on-call runbook</label> <span class="owner">Elena</span></li>
+      <li sid="t-flags"><label><input type="checkbox"> Flip the two staging flags</label> <span class="owner">Tomás</span></li>
+      <li sid="t-dupes"><label><input type="checkbox" checked> Pull the duplicate invoice numbers</label> <span class="owner">Wei</span></li>
+      <li sid="t-announce"><label><input type="checkbox"> Announce the new freeze time</label> <span class="owner">Priya</span></li>
+    </ul>
+  </section>
+</article>
+
+=== base: co-op-board-minutes
+context: Housing co-op board minutes written as one compact block: numbered agenda items, each with a paragraph and a vote tally. No ids.
+tags: compact, repeated-siblings, nested-lists, no-whitespace
+
+--- before
+<div class="minutes" sid="minutes"><h1 sid="title">Harbor Street Co-op: board minutes</h1><p class="meta" sid="meta"><time datetime="2026-10-14">14 October</time> in the community room. Present: <b>Gwen, Dev, Ioana, Sam</b>. Absent: Raul.</p><ol class="items" sid="items"><li class="item" sid="i-approve"><h3>Approval of last month's minutes</h3><p sid="approve-p">Dev noted the roof inspection was listed as 9 September, not 19 September. Corrected and approved.</p><ul class="votes" sid="approve-votes"><li sid="ap-for">For: 4</li><li sid="ap-against">Against: 0</li><li sid="ap-abstain">Abstain: 0</li></ul></li><li class="item" sid="i-roof"><h3>Roof repair quotes</h3><p sid="roof-p">Three quotes received. Gwen recommended Alder Roofing at $14,200. Sam asked whether the price includes the gutters. It does not.</p><ul class="votes" sid="roof-votes"><li sid="rf-for">For: 3</li><li sid="rf-against">Against: 0</li><li sid="rf-abstain">Abstain: 1</li></ul></li><li class="item" sid="i-garden"><h3>Community garden lease</h3><p sid="garden-p">The city renewal arrives in November. Ioana will collect signatures from the plot holders.</p></li></ol><p class="next" sid="next">Next meeting: <time datetime="2026-11-11">11 November</time>, 7 pm.</p></div>
+
+--- edit: split-roof-paragraph
+kind: split-block
+actor: user
+note: Presses Enter after "$14,200." so the roof paragraph becomes two paragraphs.
+---
+<div class="minutes" sid="minutes"><h1 sid="title">Harbor Street Co-op: board minutes</h1><p class="meta" sid="meta"><time datetime="2026-10-14">14 October</time> in the community room. Present: <b>Gwen, Dev, Ioana, Sam</b>. Absent: Raul.</p><ol class="items" sid="items"><li class="item" sid="i-approve"><h3>Approval of last month's minutes</h3><p sid="approve-p">Dev noted the roof inspection was listed as 9 September, not 19 September. Corrected and approved.</p><ul class="votes" sid="approve-votes"><li sid="ap-for">For: 4</li><li sid="ap-against">Against: 0</li><li sid="ap-abstain">Abstain: 0</li></ul></li><li class="item" sid="i-roof"><h3>Roof repair quotes</h3><p sid="roof-p">Three quotes received. Gwen recommended Alder Roofing at $14,200.</p><p sid="roof-p2">Sam asked whether the price includes the gutters. It does not.</p><ul class="votes" sid="roof-votes"><li sid="rf-for">For: 3</li><li sid="rf-against">Against: 0</li><li sid="rf-abstain">Abstain: 1</li></ul></li><li class="item" sid="i-garden"><h3>Community garden lease</h3><p sid="garden-p">The city renewal arrives in November. Ioana will collect signatures from the plot holders.</p></li></ol><p class="next" sid="next">Next meeting: <time datetime="2026-11-11">11 November</time>, 7 pm.</p></div>
+
+--- edit: extend-gutters-question
+kind: text-edit
+actor: user
+note: Extends the second half of the roof paragraph: the gutters question now also mentions downspouts.
+---
+<div class="minutes" sid="minutes"><h1 sid="title">Harbor Street Co-op: board minutes</h1><p class="meta" sid="meta"><time datetime="2026-10-14">14 October</time> in the community room. Present: <b>Gwen, Dev, Ioana, Sam</b>. Absent: Raul.</p><ol class="items" sid="items"><li class="item" sid="i-approve"><h3>Approval of last month's minutes</h3><p sid="approve-p">Dev noted the roof inspection was listed as 9 September, not 19 September. Corrected and approved.</p><ul class="votes" sid="approve-votes"><li sid="ap-for">For: 4</li><li sid="ap-against">Against: 0</li><li sid="ap-abstain">Abstain: 0</li></ul></li><li class="item" sid="i-roof"><h3>Roof repair quotes</h3><p sid="roof-p">Three quotes received. Gwen recommended Alder Roofing at $14,200. Sam asked whether the price includes the gutters and downspouts. It does not, and the quote is silent on both.</p><ul class="votes" sid="roof-votes"><li sid="rf-for">For: 3</li><li sid="rf-against">Against: 0</li><li sid="rf-abstain">Abstain: 1</li></ul></li><li class="item" sid="i-garden"><h3>Community garden lease</h3><p sid="garden-p">The city renewal arrives in November. Ioana will collect signatures from the plot holders.</p></li></ol><p class="next" sid="next">Next meeting: <time datetime="2026-11-11">11 November</time>, 7 pm.</p></div>
+
+--- edit: recount-roof-votes
+kind: text-edit
+actor: user
+note: Sam changes his abstention into a yes, so the roof tally reads For: 4 and Abstain: 0.
+---
+<div class="minutes" sid="minutes"><h1 sid="title">Harbor Street Co-op: board minutes</h1><p class="meta" sid="meta"><time datetime="2026-10-14">14 October</time> in the community room. Present: <b>Gwen, Dev, Ioana, Sam</b>. Absent: Raul.</p><ol class="items" sid="items"><li class="item" sid="i-approve"><h3>Approval of last month's minutes</h3><p sid="approve-p">Dev noted the roof inspection was listed as 9 September, not 19 September. Corrected and approved.</p><ul class="votes" sid="approve-votes"><li sid="ap-for">For: 4</li><li sid="ap-against">Against: 0</li><li sid="ap-abstain">Abstain: 0</li></ul></li><li class="item" sid="i-roof"><h3>Roof repair quotes</h3><p sid="roof-p">Three quotes received. Gwen recommended Alder Roofing at $14,200. Sam asked whether the price includes the gutters. It does not.</p><ul class="votes" sid="roof-votes"><li sid="rf-for">For: 4</li><li sid="rf-against">Against: 0</li><li sid="rf-abstain">Abstain: 0</li></ul></li><li class="item" sid="i-garden"><h3>Community garden lease</h3><p sid="garden-p">The city renewal arrives in November. Ioana will collect signatures from the plot holders.</p></li></ol><p class="next" sid="next">Next meeting: <time datetime="2026-11-11">11 November</time>, 7 pm.</p></div>
+
+--- edit: agent-votes-to-dl
+kind: restructure, retag, text-edit
+actor: agent
+note: An AI agent turns each vote tally into a definition list, with the label as the term and the count as the definition.
+---
+<div class="minutes" sid="minutes"><h1 sid="title">Harbor Street Co-op: board minutes</h1><p class="meta" sid="meta"><time datetime="2026-10-14">14 October</time> in the community room. Present: <b>Gwen, Dev, Ioana, Sam</b>. Absent: Raul.</p><ol class="items" sid="items"><li class="item" sid="i-approve"><h3>Approval of last month's minutes</h3><p sid="approve-p">Dev noted the roof inspection was listed as 9 September, not 19 September. Corrected and approved.</p><dl class="votes" sid="approve-votes"><dt sid="ap-for">For</dt><dd>4</dd><dt sid="ap-against">Against</dt><dd>0</dd><dt sid="ap-abstain">Abstain</dt><dd>0</dd></dl></li><li class="item" sid="i-roof"><h3>Roof repair quotes</h3><p sid="roof-p">Three quotes received. Gwen recommended Alder Roofing at $14,200. Sam asked whether the price includes the gutters. It does not.</p><dl class="votes" sid="roof-votes"><dt sid="rf-for">For</dt><dd>3</dd><dt sid="rf-against">Against</dt><dd>0</dd><dt sid="rf-abstain">Abstain</dt><dd>1</dd></dl></li><li class="item" sid="i-garden"><h3>Community garden lease</h3><p sid="garden-p">The city renewal arrives in November. Ioana will collect signatures from the plot holders.</p></li></ol><p class="next" sid="next">Next meeting: <time datetime="2026-11-11">11 November</time>, 7 pm.</p></div>
+
+--- edit: drag-garden-first
+kind: reorder
+actor: user
+note: Drags "Community garden lease" above "Roof repair quotes". The ordered list renumbers by itself.
+---
+<div class="minutes" sid="minutes"><h1 sid="title">Harbor Street Co-op: board minutes</h1><p class="meta" sid="meta"><time datetime="2026-10-14">14 October</time> in the community room. Present: <b>Gwen, Dev, Ioana, Sam</b>. Absent: Raul.</p><ol class="items" sid="items"><li class="item" sid="i-approve"><h3>Approval of last month's minutes</h3><p sid="approve-p">Dev noted the roof inspection was listed as 9 September, not 19 September. Corrected and approved.</p><ul class="votes" sid="approve-votes"><li sid="ap-for">For: 4</li><li sid="ap-against">Against: 0</li><li sid="ap-abstain">Abstain: 0</li></ul></li><li class="item" sid="i-garden"><h3>Community garden lease</h3><p sid="garden-p">The city renewal arrives in November. Ioana will collect signatures from the plot holders.</p></li><li class="item" sid="i-roof"><h3>Roof repair quotes</h3><p sid="roof-p">Three quotes received. Gwen recommended Alder Roofing at $14,200. Sam asked whether the price includes the gutters. It does not.</p><ul class="votes" sid="roof-votes"><li sid="rf-for">For: 3</li><li sid="rf-against">Against: 0</li><li sid="rf-abstain">Abstain: 1</li></ul></li></ol><p class="next" sid="next">Next meeting: <time datetime="2026-11-11">11 November</time>, 7 pm.</p></div>
+
+--- edit: editor-prettier-run
+kind: reformat
+actor: editor
+note: An editor formatter spreads the one-line minutes over many indented lines. Only whitespace between tags changes.
+---
+<div class="minutes" sid="minutes">
+  <h1 sid="title">Harbor Street Co-op: board minutes</h1>
+  <p class="meta" sid="meta"><time datetime="2026-10-14">14 October</time> in the community room. Present: <b>Gwen, Dev, Ioana, Sam</b>. Absent: Raul.</p>
+  <ol class="items" sid="items">
+    <li class="item" sid="i-approve">
+      <h3>Approval of last month's minutes</h3>
+      <p sid="approve-p">Dev noted the roof inspection was listed as 9 September, not 19 September. Corrected and approved.</p>
+      <ul class="votes" sid="approve-votes">
+        <li sid="ap-for">For: 4</li>
+        <li sid="ap-against">Against: 0</li>
+        <li sid="ap-abstain">Abstain: 0</li></ul></li>
+    <li class="item" sid="i-roof">
+      <h3>Roof repair quotes</h3>
+      <p sid="roof-p">Three quotes received. Gwen recommended Alder Roofing at $14,200. Sam asked whether the price includes the gutters. It does not.</p>
+      <ul class="votes" sid="roof-votes">
+        <li sid="rf-for">For: 3</li>
+        <li sid="rf-against">Against: 0</li>
+        <li sid="rf-abstain">Abstain: 1</li></ul></li>
+    <li class="item" sid="i-garden">
+      <h3>Community garden lease</h3>
+      <p sid="garden-p">The city renewal arrives in November. Ioana will collect signatures from the plot holders.</p></li></ol>
+  <p class="next" sid="next">Next meeting: <time datetime="2026-11-11">11 November</time>, 7 pm.</p></div>
+
+--- both: recount-roof-votes + drag-garden-first
+<div class="minutes" sid="minutes"><h1 sid="title">Harbor Street Co-op: board minutes</h1><p class="meta" sid="meta"><time datetime="2026-10-14">14 October</time> in the community room. Present: <b>Gwen, Dev, Ioana, Sam</b>. Absent: Raul.</p><ol class="items" sid="items"><li class="item" sid="i-approve"><h3>Approval of last month's minutes</h3><p sid="approve-p">Dev noted the roof inspection was listed as 9 September, not 19 September. Corrected and approved.</p><ul class="votes" sid="approve-votes"><li sid="ap-for">For: 4</li><li sid="ap-against">Against: 0</li><li sid="ap-abstain">Abstain: 0</li></ul></li><li class="item" sid="i-garden"><h3>Community garden lease</h3><p sid="garden-p">The city renewal arrives in November. Ioana will collect signatures from the plot holders.</p></li><li class="item" sid="i-roof"><h3>Roof repair quotes</h3><p sid="roof-p">Three quotes received. Gwen recommended Alder Roofing at $14,200. Sam asked whether the price includes the gutters. It does not.</p><ul class="votes" sid="roof-votes"><li sid="rf-for">For: 4</li><li sid="rf-against">Against: 0</li><li sid="rf-abstain">Abstain: 0</li></ul></li></ol><p class="next" sid="next">Next meeting: <time datetime="2026-11-11">11 November</time>, 7 pm.</p></div>
+
+=== base: offline-kickoff-agenda
+context: Time-boxed agenda for a product kickoff meeting, with a pre-read disclosure and a running total of minutes. No ids.
+tags: derived-values, pretty-printed, repeated-siblings, deep-nesting, hidden-state
+
+--- before
+<section class="agenda-page" sid="page">
+  <header class="agenda-head" sid="head">
+    <h1 contenteditable sid="title">Kickoff: offline mode for field inspectors</h1>
+    <p class="when" sid="when"><time datetime="2026-11-16T10:00">Monday 16 Nov, 10:00</time>, Room Hopper, <a href="https://meet.example.com/offline-kickoff">video link</a></p>
+  </header>
+  <ol class="agenda" sid="agenda">
+    <li class="slot" sid="s-goals">
+      <span class="mins">10</span>
+      <div class="body">
+        <h3>Goals and non-goals</h3>
+        <p class="lead">Lead: Anneke</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-research">
+      <span class="mins">15</span>
+      <div class="body">
+        <h3>What we saw on the site visits</h3>
+        <p class="lead">Lead: Jonas</p>
+        <details class="preread" sid="preread">
+          <summary>Pre-read (2)</summary>
+          <ul>
+            <li><a href="https://docs.example.com/visit-rotterdam">Site visit notes, Rotterdam</a></li>
+            <li><a href="https://docs.example.com/visit-gent">Site visit notes, Ghent</a></li>
+          </ul>
+        </details>
+      </div>
+    </li>
+    <li class="slot" sid="s-sync">
+      <span class="mins">20</span>
+      <div class="body">
+        <h3>Sync design: conflicts and queues</h3>
+        <p class="lead">Lead: Maren</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-scope">
+      <span class="mins">10</span>
+      <div class="body">
+        <h3>First release scope</h3>
+        <p class="lead">Lead: Anneke</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-next">
+      <span class="mins">5</span>
+      <div class="body">
+        <h3>Next steps and owners</h3>
+        <p class="lead">Lead: everyone</p>
+      </div>
+    </li>
+  </ol>
+  <footer sid="foot">Total: <span class="total">60</span> minutes</footer>
+</section>
+
+--- edit: open-preread
+kind: attr-change
+actor: user
+note: Opens the pre-read disclosure by clicking its summary. The browser adds the open attribute.
+---
+<section class="agenda-page" sid="page">
+  <header class="agenda-head" sid="head">
+    <h1 contenteditable sid="title">Kickoff: offline mode for field inspectors</h1>
+    <p class="when" sid="when"><time datetime="2026-11-16T10:00">Monday 16 Nov, 10:00</time>, Room Hopper, <a href="https://meet.example.com/offline-kickoff">video link</a></p>
+  </header>
+  <ol class="agenda" sid="agenda">
+    <li class="slot" sid="s-goals">
+      <span class="mins">10</span>
+      <div class="body">
+        <h3>Goals and non-goals</h3>
+        <p class="lead">Lead: Anneke</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-research">
+      <span class="mins">15</span>
+      <div class="body">
+        <h3>What we saw on the site visits</h3>
+        <p class="lead">Lead: Jonas</p>
+        <details class="preread" open sid="preread">
+          <summary>Pre-read (2)</summary>
+          <ul>
+            <li><a href="https://docs.example.com/visit-rotterdam">Site visit notes, Rotterdam</a></li>
+            <li><a href="https://docs.example.com/visit-gent">Site visit notes, Ghent</a></li>
+          </ul>
+        </details>
+      </div>
+    </li>
+    <li class="slot" sid="s-sync">
+      <span class="mins">20</span>
+      <div class="body">
+        <h3>Sync design: conflicts and queues</h3>
+        <p class="lead">Lead: Maren</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-scope">
+      <span class="mins">10</span>
+      <div class="body">
+        <h3>First release scope</h3>
+        <p class="lead">Lead: Anneke</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-next">
+      <span class="mins">5</span>
+      <div class="body">
+        <h3>Next steps and owners</h3>
+        <p class="lead">Lead: everyone</p>
+      </div>
+    </li>
+  </ol>
+  <footer sid="foot">Total: <span class="total">60</span> minutes</footer>
+</section>
+
+--- edit: lengthen-research
+kind: text-edit
+actor: user
+note: Gives the site visit slot 20 minutes instead of 15. The app updates the total to 65.
+---
+<section class="agenda-page" sid="page">
+  <header class="agenda-head" sid="head">
+    <h1 contenteditable sid="title">Kickoff: offline mode for field inspectors</h1>
+    <p class="when" sid="when"><time datetime="2026-11-16T10:00">Monday 16 Nov, 10:00</time>, Room Hopper, <a href="https://meet.example.com/offline-kickoff">video link</a></p>
+  </header>
+  <ol class="agenda" sid="agenda">
+    <li class="slot" sid="s-goals">
+      <span class="mins">10</span>
+      <div class="body">
+        <h3>Goals and non-goals</h3>
+        <p class="lead">Lead: Anneke</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-research">
+      <span class="mins">20</span>
+      <div class="body">
+        <h3>What we saw on the site visits</h3>
+        <p class="lead">Lead: Jonas</p>
+        <details class="preread" sid="preread">
+          <summary>Pre-read (2)</summary>
+          <ul>
+            <li><a href="https://docs.example.com/visit-rotterdam">Site visit notes, Rotterdam</a></li>
+            <li><a href="https://docs.example.com/visit-gent">Site visit notes, Ghent</a></li>
+          </ul>
+        </details>
+      </div>
+    </li>
+    <li class="slot" sid="s-sync">
+      <span class="mins">20</span>
+      <div class="body">
+        <h3>Sync design: conflicts and queues</h3>
+        <p class="lead">Lead: Maren</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-scope">
+      <span class="mins">10</span>
+      <div class="body">
+        <h3>First release scope</h3>
+        <p class="lead">Lead: Anneke</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-next">
+      <span class="mins">5</span>
+      <div class="body">
+        <h3>Next steps and owners</h3>
+        <p class="lead">Lead: everyone</p>
+      </div>
+    </li>
+  </ol>
+  <footer sid="foot">Total: <span class="total">65</span> minutes</footer>
+</section>
+
+--- edit: swap-scope-before-sync
+kind: reorder
+actor: user
+note: Drags "First release scope" above "Sync design", so scope is discussed before the sync design.
+---
+<section class="agenda-page" sid="page">
+  <header class="agenda-head" sid="head">
+    <h1 contenteditable sid="title">Kickoff: offline mode for field inspectors</h1>
+    <p class="when" sid="when"><time datetime="2026-11-16T10:00">Monday 16 Nov, 10:00</time>, Room Hopper, <a href="https://meet.example.com/offline-kickoff">video link</a></p>
+  </header>
+  <ol class="agenda" sid="agenda">
+    <li class="slot" sid="s-goals">
+      <span class="mins">10</span>
+      <div class="body">
+        <h3>Goals and non-goals</h3>
+        <p class="lead">Lead: Anneke</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-research">
+      <span class="mins">15</span>
+      <div class="body">
+        <h3>What we saw on the site visits</h3>
+        <p class="lead">Lead: Jonas</p>
+        <details class="preread" sid="preread">
+          <summary>Pre-read (2)</summary>
+          <ul>
+            <li><a href="https://docs.example.com/visit-rotterdam">Site visit notes, Rotterdam</a></li>
+            <li><a href="https://docs.example.com/visit-gent">Site visit notes, Ghent</a></li>
+          </ul>
+        </details>
+      </div>
+    </li>
+    <li class="slot" sid="s-scope">
+      <span class="mins">10</span>
+      <div class="body">
+        <h3>First release scope</h3>
+        <p class="lead">Lead: Anneke</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-sync">
+      <span class="mins">20</span>
+      <div class="body">
+        <h3>Sync design: conflicts and queues</h3>
+        <p class="lead">Lead: Maren</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-next">
+      <span class="mins">5</span>
+      <div class="body">
+        <h3>Next steps and owners</h3>
+        <p class="lead">Lead: everyone</p>
+      </div>
+    </li>
+  </ol>
+  <footer sid="foot">Total: <span class="total">60</span> minutes</footer>
+</section>
+
+--- edit: agent-slot-markup
+kind: multi, attr-change, text-edit, insert-element
+actor: agent
+note: An AI agent adds a facilitator line to the header, renames the body wrapper class, and rewrites "Lead:" as "Led by" on every slot.
+---
+<section class="agenda-page" sid="page">
+  <header class="agenda-head" sid="head">
+    <h1 contenteditable sid="title">Kickoff: offline mode for field inspectors</h1>
+    <p class="when" sid="when"><time datetime="2026-11-16T10:00">Monday 16 Nov, 10:00</time>, Room Hopper, <a href="https://meet.example.com/offline-kickoff">video link</a></p>
+    <p class="facilitator" sid="facilitator">Facilitator: Maren</p>
+  </header>
+  <ol class="agenda" sid="agenda">
+    <li class="slot" sid="s-goals">
+      <span class="mins">10</span>
+      <div class="slot-body">
+        <h3>Goals and non-goals</h3>
+        <p class="lead">Led by Anneke</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-research">
+      <span class="mins">15</span>
+      <div class="slot-body">
+        <h3>What we saw on the site visits</h3>
+        <p class="lead">Led by Jonas</p>
+        <details class="preread" sid="preread">
+          <summary>Pre-read (2)</summary>
+          <ul>
+            <li><a href="https://docs.example.com/visit-rotterdam">Site visit notes, Rotterdam</a></li>
+            <li><a href="https://docs.example.com/visit-gent">Site visit notes, Ghent</a></li>
+          </ul>
+        </details>
+      </div>
+    </li>
+    <li class="slot" sid="s-sync">
+      <span class="mins">20</span>
+      <div class="slot-body">
+        <h3>Sync design: conflicts and queues</h3>
+        <p class="lead">Led by Maren</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-scope">
+      <span class="mins">10</span>
+      <div class="slot-body">
+        <h3>First release scope</h3>
+        <p class="lead">Led by Anneke</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-next">
+      <span class="mins">5</span>
+      <div class="slot-body">
+        <h3>Next steps and owners</h3>
+        <p class="lead">Led by everyone</p>
+      </div>
+    </li>
+  </ol>
+  <footer sid="foot">Total: <span class="total">60</span> minutes</footer>
+</section>
+
+--- edit: editor-surname
+kind: text-edit
+actor: editor
+note: Find and replace turns "Anneke" into "Anneke de Vries" in the two slots she leads.
+---
+<section class="agenda-page" sid="page">
+  <header class="agenda-head" sid="head">
+    <h1 contenteditable sid="title">Kickoff: offline mode for field inspectors</h1>
+    <p class="when" sid="when"><time datetime="2026-11-16T10:00">Monday 16 Nov, 10:00</time>, Room Hopper, <a href="https://meet.example.com/offline-kickoff">video link</a></p>
+  </header>
+  <ol class="agenda" sid="agenda">
+    <li class="slot" sid="s-goals">
+      <span class="mins">10</span>
+      <div class="body">
+        <h3>Goals and non-goals</h3>
+        <p class="lead">Lead: Anneke de Vries</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-research">
+      <span class="mins">15</span>
+      <div class="body">
+        <h3>What we saw on the site visits</h3>
+        <p class="lead">Lead: Jonas</p>
+        <details class="preread" sid="preread">
+          <summary>Pre-read (2)</summary>
+          <ul>
+            <li><a href="https://docs.example.com/visit-rotterdam">Site visit notes, Rotterdam</a></li>
+            <li><a href="https://docs.example.com/visit-gent">Site visit notes, Ghent</a></li>
+          </ul>
+        </details>
+      </div>
+    </li>
+    <li class="slot" sid="s-sync">
+      <span class="mins">20</span>
+      <div class="body">
+        <h3>Sync design: conflicts and queues</h3>
+        <p class="lead">Lead: Maren</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-scope">
+      <span class="mins">10</span>
+      <div class="body">
+        <h3>First release scope</h3>
+        <p class="lead">Lead: Anneke de Vries</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-next">
+      <span class="mins">5</span>
+      <div class="body">
+        <h3>Next steps and owners</h3>
+        <p class="lead">Lead: everyone</p>
+      </div>
+    </li>
+  </ol>
+  <footer sid="foot">Total: <span class="total">60</span> minutes</footer>
+</section>
+
+--- edit: add-break-slot
+kind: insert-element, text-edit
+actor: user
+note: Inserts a 5 minute "Break" slot after the site visit slot. The app updates the total to 65 as well.
+---
+<section class="agenda-page" sid="page">
+  <header class="agenda-head" sid="head">
+    <h1 contenteditable sid="title">Kickoff: offline mode for field inspectors</h1>
+    <p class="when" sid="when"><time datetime="2026-11-16T10:00">Monday 16 Nov, 10:00</time>, Room Hopper, <a href="https://meet.example.com/offline-kickoff">video link</a></p>
+  </header>
+  <ol class="agenda" sid="agenda">
+    <li class="slot" sid="s-goals">
+      <span class="mins">10</span>
+      <div class="body">
+        <h3>Goals and non-goals</h3>
+        <p class="lead">Lead: Anneke</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-research">
+      <span class="mins">15</span>
+      <div class="body">
+        <h3>What we saw on the site visits</h3>
+        <p class="lead">Lead: Jonas</p>
+        <details class="preread" sid="preread">
+          <summary>Pre-read (2)</summary>
+          <ul>
+            <li><a href="https://docs.example.com/visit-rotterdam">Site visit notes, Rotterdam</a></li>
+            <li><a href="https://docs.example.com/visit-gent">Site visit notes, Ghent</a></li>
+          </ul>
+        </details>
+      </div>
+    </li>
+    <li class="slot" sid="s-break">
+      <span class="mins">5</span>
+      <div class="body">
+        <h3>Break</h3>
+        <p class="lead">Lead: Maren</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-sync">
+      <span class="mins">20</span>
+      <div class="body">
+        <h3>Sync design: conflicts and queues</h3>
+        <p class="lead">Lead: Maren</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-scope">
+      <span class="mins">10</span>
+      <div class="body">
+        <h3>First release scope</h3>
+        <p class="lead">Lead: Anneke</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-next">
+      <span class="mins">5</span>
+      <div class="body">
+        <h3>Next steps and owners</h3>
+        <p class="lead">Lead: everyone</p>
+      </div>
+    </li>
+  </ol>
+  <footer sid="foot">Total: <span class="total">65</span> minutes</footer>
+</section>
+
+--- both: open-preread + editor-surname
+<section class="agenda-page" sid="page">
+  <header class="agenda-head" sid="head">
+    <h1 contenteditable sid="title">Kickoff: offline mode for field inspectors</h1>
+    <p class="when" sid="when"><time datetime="2026-11-16T10:00">Monday 16 Nov, 10:00</time>, Room Hopper, <a href="https://meet.example.com/offline-kickoff">video link</a></p>
+  </header>
+  <ol class="agenda" sid="agenda">
+    <li class="slot" sid="s-goals">
+      <span class="mins">10</span>
+      <div class="body">
+        <h3>Goals and non-goals</h3>
+        <p class="lead">Lead: Anneke de Vries</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-research">
+      <span class="mins">15</span>
+      <div class="body">
+        <h3>What we saw on the site visits</h3>
+        <p class="lead">Lead: Jonas</p>
+        <details class="preread" open sid="preread">
+          <summary>Pre-read (2)</summary>
+          <ul>
+            <li><a href="https://docs.example.com/visit-rotterdam">Site visit notes, Rotterdam</a></li>
+            <li><a href="https://docs.example.com/visit-gent">Site visit notes, Ghent</a></li>
+          </ul>
+        </details>
+      </div>
+    </li>
+    <li class="slot" sid="s-sync">
+      <span class="mins">20</span>
+      <div class="body">
+        <h3>Sync design: conflicts and queues</h3>
+        <p class="lead">Lead: Maren</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-scope">
+      <span class="mins">10</span>
+      <div class="body">
+        <h3>First release scope</h3>
+        <p class="lead">Lead: Anneke de Vries</p>
+      </div>
+    </li>
+    <li class="slot" sid="s-next">
+      <span class="mins">5</span>
+      <div class="body">
+        <h3>Next steps and owners</h3>
+        <p class="lead">Lead: everyone</p>
+      </div>
+    </li>
+  </ol>
+  <footer sid="foot">Total: <span class="total">60</span> minutes</footer>
+</section>
+
+=== base: lakeside-pta-notes
+context: Parent teacher association meeting notes with highlighted decisions and a checklist where two items have identical task text. No ids.
+tags: repeated-siblings, identical-siblings, form-state, inline-formatting, pretty-printed
+
+--- before
+<div class="notes pta" sid="notes">
+  <h2 sid="title">Lakeside Elementary PTA, 7 October</h2>
+  <div class="block decisions" sid="decisions">
+    <h3>Decisions</h3>
+    <p sid="d-fair"><mark>Fall fair moves to Saturday 25 October</mark> because the gym floor is being refinished on the 18th.</p>
+    <p sid="d-budget"><mark>Spend up to $400 on new playground balls</mark>, paid from the general fund.</p>
+  </div>
+  <div class="block actions" sid="actions">
+    <h3>Action items</h3>
+    <ul class="checklist">
+      <li sid="a-tables-ruth"><input type="checkbox"> <span class="task">Bring folding tables</span> <span class="who">Ruth</span></li>
+      <li sid="a-tables-hamid"><input type="checkbox"> <span class="task">Bring folding tables</span> <span class="who">Hamid</span></li>
+      <li sid="a-flyers"><input type="checkbox"> <span class="task">Print flyers</span> <span class="who">Ruth</span></li>
+      <li sid="a-bake"><input type="checkbox" checked> <span class="task">Bake sale sign-up sheet</span> <span class="who">Dana</span></li>
+      <li sid="a-posters"><input type="checkbox"> <span class="task">Hang fall fair posters</span> <span class="who">Dana</span></li>
+      <li sid="a-balls"><input type="checkbox"> <span class="task">Order playground balls</span> <span class="who">Hamid</span></li>
+    </ul>
+  </div>
+  <div class="block questions" sid="questions">
+    <h3>Open questions</h3>
+    <p sid="q-insurance">Does the school's insurance cover the inflatable castle? <em>Ask the office.</em></p>
+  </div>
+</div>
+
+--- edit: delete-tables-ruth
+kind: delete-element
+actor: user
+note: Deletes the first "Bring folding tables" item, the one owned by Ruth, because Hamid will bring them.
+---
+<div class="notes pta" sid="notes">
+  <h2 sid="title">Lakeside Elementary PTA, 7 October</h2>
+  <div class="block decisions" sid="decisions">
+    <h3>Decisions</h3>
+    <p sid="d-fair"><mark>Fall fair moves to Saturday 25 October</mark> because the gym floor is being refinished on the 18th.</p>
+    <p sid="d-budget"><mark>Spend up to $400 on new playground balls</mark>, paid from the general fund.</p>
+  </div>
+  <div class="block actions" sid="actions">
+    <h3>Action items</h3>
+    <ul class="checklist">
+      <li sid="a-tables-hamid"><input type="checkbox"> <span class="task">Bring folding tables</span> <span class="who">Hamid</span></li>
+      <li sid="a-flyers"><input type="checkbox"> <span class="task">Print flyers</span> <span class="who">Ruth</span></li>
+      <li sid="a-bake"><input type="checkbox" checked> <span class="task">Bake sale sign-up sheet</span> <span class="who">Dana</span></li>
+      <li sid="a-posters"><input type="checkbox"> <span class="task">Hang fall fair posters</span> <span class="who">Dana</span></li>
+      <li sid="a-balls"><input type="checkbox"> <span class="task">Order playground balls</span> <span class="who">Hamid</span></li>
+    </ul>
+  </div>
+  <div class="block questions" sid="questions">
+    <h3>Open questions</h3>
+    <p sid="q-insurance">Does the school's insurance cover the inflatable castle? <em>Ask the office.</em></p>
+  </div>
+</div>
+
+--- edit: reassign-flyers
+kind: text-edit
+actor: user
+note: Changes the owner of "Print flyers" from Ruth to Dana.
+---
+<div class="notes pta" sid="notes">
+  <h2 sid="title">Lakeside Elementary PTA, 7 October</h2>
+  <div class="block decisions" sid="decisions">
+    <h3>Decisions</h3>
+    <p sid="d-fair"><mark>Fall fair moves to Saturday 25 October</mark> because the gym floor is being refinished on the 18th.</p>
+    <p sid="d-budget"><mark>Spend up to $400 on new playground balls</mark>, paid from the general fund.</p>
+  </div>
+  <div class="block actions" sid="actions">
+    <h3>Action items</h3>
+    <ul class="checklist">
+      <li sid="a-tables-ruth"><input type="checkbox"> <span class="task">Bring folding tables</span> <span class="who">Ruth</span></li>
+      <li sid="a-tables-hamid"><input type="checkbox"> <span class="task">Bring folding tables</span> <span class="who">Hamid</span></li>
+      <li sid="a-flyers"><input type="checkbox"> <span class="task">Print flyers</span> <span class="who">Dana</span></li>
+      <li sid="a-bake"><input type="checkbox" checked> <span class="task">Bake sale sign-up sheet</span> <span class="who">Dana</span></li>
+      <li sid="a-posters"><input type="checkbox"> <span class="task">Hang fall fair posters</span> <span class="who">Dana</span></li>
+      <li sid="a-balls"><input type="checkbox"> <span class="task">Order playground balls</span> <span class="who">Hamid</span></li>
+    </ul>
+  </div>
+  <div class="block questions" sid="questions">
+    <h3>Open questions</h3>
+    <p sid="q-insurance">Does the school's insurance cover the inflatable castle? <em>Ask the office.</em></p>
+  </div>
+</div>
+
+--- edit: tick-balls
+kind: form-state
+actor: user
+note: Ticks the checkbox of "Order playground balls".
+---
+<div class="notes pta" sid="notes">
+  <h2 sid="title">Lakeside Elementary PTA, 7 October</h2>
+  <div class="block decisions" sid="decisions">
+    <h3>Decisions</h3>
+    <p sid="d-fair"><mark>Fall fair moves to Saturday 25 October</mark> because the gym floor is being refinished on the 18th.</p>
+    <p sid="d-budget"><mark>Spend up to $400 on new playground balls</mark>, paid from the general fund.</p>
+  </div>
+  <div class="block actions" sid="actions">
+    <h3>Action items</h3>
+    <ul class="checklist">
+      <li sid="a-tables-ruth"><input type="checkbox"> <span class="task">Bring folding tables</span> <span class="who">Ruth</span></li>
+      <li sid="a-tables-hamid"><input type="checkbox"> <span class="task">Bring folding tables</span> <span class="who">Hamid</span></li>
+      <li sid="a-flyers"><input type="checkbox"> <span class="task">Print flyers</span> <span class="who">Ruth</span></li>
+      <li sid="a-bake"><input type="checkbox" checked> <span class="task">Bake sale sign-up sheet</span> <span class="who">Dana</span></li>
+      <li sid="a-posters"><input type="checkbox"> <span class="task">Hang fall fair posters</span> <span class="who">Dana</span></li>
+      <li sid="a-balls"><input type="checkbox" checked> <span class="task">Order playground balls</span> <span class="who">Hamid</span></li>
+    </ul>
+  </div>
+  <div class="block questions" sid="questions">
+    <h3>Open questions</h3>
+    <p sid="q-insurance">Does the school's insurance cover the inflatable castle? <em>Ask the office.</em></p>
+  </div>
+</div>
+
+--- edit: agent-group-by-owner
+kind: restructure, move-cross-parent, delete-element
+actor: agent
+note: An AI agent regroups the checklist into one sub-list per owner, under a small heading with the owner name, and drops the owner spans.
+---
+<div class="notes pta" sid="notes">
+  <h2 sid="title">Lakeside Elementary PTA, 7 October</h2>
+  <div class="block decisions" sid="decisions">
+    <h3>Decisions</h3>
+    <p sid="d-fair"><mark>Fall fair moves to Saturday 25 October</mark> because the gym floor is being refinished on the 18th.</p>
+    <p sid="d-budget"><mark>Spend up to $400 on new playground balls</mark>, paid from the general fund.</p>
+  </div>
+  <div class="block actions" sid="actions">
+    <h3>Action items</h3>
+    <h4>Ruth</h4>
+    <ul class="checklist">
+        <li sid="a-tables-ruth"><input type="checkbox"> <span class="task">Bring folding tables</span></li>
+        <li sid="a-flyers"><input type="checkbox"> <span class="task">Print flyers</span></li>
+    </ul>
+    <h4>Hamid</h4>
+    <ul class="checklist">
+        <li sid="a-tables-hamid"><input type="checkbox"> <span class="task">Bring folding tables</span></li>
+        <li sid="a-balls"><input type="checkbox"> <span class="task">Order playground balls</span></li>
+    </ul>
+    <h4>Dana</h4>
+    <ul class="checklist">
+        <li sid="a-bake"><input type="checkbox" checked> <span class="task">Bake sale sign-up sheet</span></li>
+        <li sid="a-posters"><input type="checkbox"> <span class="task">Hang fall fair posters</span></li>
+    </ul>
+  </div>
+  <div class="block questions" sid="questions">
+    <h3>Open questions</h3>
+    <p sid="q-insurance">Does the school's insurance cover the inflatable castle? <em>Ask the office.</em></p>
+  </div>
+</div>
+
+--- edit: bold-fair-date
+kind: format-inline
+actor: user
+note: Selects "Saturday 25 October" inside the highlighted decision and makes it bold.
+---
+<div class="notes pta" sid="notes">
+  <h2 sid="title">Lakeside Elementary PTA, 7 October</h2>
+  <div class="block decisions" sid="decisions">
+    <h3>Decisions</h3>
+    <p sid="d-fair"><mark>Fall fair moves to <strong>Saturday 25 October</strong></mark> because the gym floor is being refinished on the 18th.</p>
+    <p sid="d-budget"><mark>Spend up to $400 on new playground balls</mark>, paid from the general fund.</p>
+  </div>
+  <div class="block actions" sid="actions">
+    <h3>Action items</h3>
+    <ul class="checklist">
+      <li sid="a-tables-ruth"><input type="checkbox"> <span class="task">Bring folding tables</span> <span class="who">Ruth</span></li>
+      <li sid="a-tables-hamid"><input type="checkbox"> <span class="task">Bring folding tables</span> <span class="who">Hamid</span></li>
+      <li sid="a-flyers"><input type="checkbox"> <span class="task">Print flyers</span> <span class="who">Ruth</span></li>
+      <li sid="a-bake"><input type="checkbox" checked> <span class="task">Bake sale sign-up sheet</span> <span class="who">Dana</span></li>
+      <li sid="a-posters"><input type="checkbox"> <span class="task">Hang fall fair posters</span> <span class="who">Dana</span></li>
+      <li sid="a-balls"><input type="checkbox"> <span class="task">Order playground balls</span> <span class="who">Hamid</span></li>
+    </ul>
+  </div>
+  <div class="block questions" sid="questions">
+    <h3>Open questions</h3>
+    <p sid="q-insurance">Does the school's insurance cover the inflatable castle? <em>Ask the office.</em></p>
+  </div>
+</div>
+
+--- edit: editor-rename-fair
+kind: text-edit
+actor: editor
+note: Find and replace renames the "Fall fair" to the "Harvest fair" in both places, in the decision and in the poster task.
+---
+<div class="notes pta" sid="notes">
+  <h2 sid="title">Lakeside Elementary PTA, 7 October</h2>
+  <div class="block decisions" sid="decisions">
+    <h3>Decisions</h3>
+    <p sid="d-fair"><mark>Harvest fair moves to Saturday 25 October</mark> because the gym floor is being refinished on the 18th.</p>
+    <p sid="d-budget"><mark>Spend up to $400 on new playground balls</mark>, paid from the general fund.</p>
+  </div>
+  <div class="block actions" sid="actions">
+    <h3>Action items</h3>
+    <ul class="checklist">
+      <li sid="a-tables-ruth"><input type="checkbox"> <span class="task">Bring folding tables</span> <span class="who">Ruth</span></li>
+      <li sid="a-tables-hamid"><input type="checkbox"> <span class="task">Bring folding tables</span> <span class="who">Hamid</span></li>
+      <li sid="a-flyers"><input type="checkbox"> <span class="task">Print flyers</span> <span class="who">Ruth</span></li>
+      <li sid="a-bake"><input type="checkbox" checked> <span class="task">Bake sale sign-up sheet</span> <span class="who">Dana</span></li>
+      <li sid="a-posters"><input type="checkbox"> <span class="task">Hang harvest fair posters</span> <span class="who">Dana</span></li>
+      <li sid="a-balls"><input type="checkbox"> <span class="task">Order playground balls</span> <span class="who">Hamid</span></li>
+    </ul>
+  </div>
+  <div class="block questions" sid="questions">
+    <h3>Open questions</h3>
+    <p sid="q-insurance">Does the school's insurance cover the inflatable castle? <em>Ask the office.</em></p>
+  </div>
+</div>
+
+--- both: bold-fair-date + tick-balls
+<div class="notes pta" sid="notes">
+  <h2 sid="title">Lakeside Elementary PTA, 7 October</h2>
+  <div class="block decisions" sid="decisions">
+    <h3>Decisions</h3>
+    <p sid="d-fair"><mark>Fall fair moves to <strong>Saturday 25 October</strong></mark> because the gym floor is being refinished on the 18th.</p>
+    <p sid="d-budget"><mark>Spend up to $400 on new playground balls</mark>, paid from the general fund.</p>
+  </div>
+  <div class="block actions" sid="actions">
+    <h3>Action items</h3>
+    <ul class="checklist">
+      <li sid="a-tables-ruth"><input type="checkbox"> <span class="task">Bring folding tables</span> <span class="who">Ruth</span></li>
+      <li sid="a-tables-hamid"><input type="checkbox"> <span class="task">Bring folding tables</span> <span class="who">Hamid</span></li>
+      <li sid="a-flyers"><input type="checkbox"> <span class="task">Print flyers</span> <span class="who">Ruth</span></li>
+      <li sid="a-bake"><input type="checkbox" checked> <span class="task">Bake sale sign-up sheet</span> <span class="who">Dana</span></li>
+      <li sid="a-posters"><input type="checkbox"> <span class="task">Hang fall fair posters</span> <span class="who">Dana</span></li>
+      <li sid="a-balls"><input type="checkbox" checked> <span class="task">Order playground balls</span> <span class="who">Hamid</span></li>
+    </ul>
+  </div>
+  <div class="block questions" sid="questions">
+    <h3>Open questions</h3>
+    <p sid="q-insurance">Does the school's insurance cover the inflatable castle? <em>Ask the office.</em></p>
+  </div>
+</div>
+
+=== base: sprint-41-retro-board
+context: Sprint retrospective notes: three columns of cards with vote counts, two cards that are exact duplicates, and a vote total. No ids.
+tags: identical-siblings, derived-values, repeated-siblings, pretty-printed, deep-nesting
+
+--- before
+<section class="retro" sid="retro">
+  <h2 sid="title">Sprint 41 retrospective</h2>
+  <div class="columns" sid="columns">
+    <div class="column well" sid="col-well">
+      <h3>Went well <span class="count">3</span></h3>
+      <ul class="cards">
+        <li class="card" sid="c-deploys"><p>Zero-downtime deploys finally worked</p><span class="votes">5</span></li>
+        <li class="card" sid="c-pairing"><p>Pairing on the importer bug</p><span class="votes">3</span></li>
+        <li class="card" sid="c-docs"><p>New onboarding doc</p><span class="votes">2</span></li>
+      </ul>
+    </div>
+    <div class="column bad" sid="col-bad">
+      <h3>Didn't go well <span class="count">3</span></h3>
+      <ul class="cards">
+        <li class="card" sid="c-prio-a"><p>Unclear priorities</p><span class="votes">2</span></li>
+        <li class="card" sid="c-flaky"><p>Flaky tests blocked two merges</p><span class="votes">6</span></li>
+        <li class="card" sid="c-prio-b"><p>Unclear priorities</p><span class="votes">1</span></li>
+      </ul>
+    </div>
+    <div class="column try" sid="col-try">
+      <h3>Try next <span class="count">2</span></h3>
+      <ul class="cards">
+        <li class="card" sid="c-rotate"><p>Rotate the incident lead</p><span class="votes">3</span></li>
+        <li class="card" sid="c-focus"><p>Block off focus time on Wednesdays</p><span class="votes">1</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="summary" sid="summary">Total votes: <span class="total">23</span></p>
+</section>
+
+--- edit: vote-flaky
+kind: text-edit
+actor: user
+note: Votes for "Flaky tests blocked two merges". The card shows 7 and the app raises the total to 24.
+---
+<section class="retro" sid="retro">
+  <h2 sid="title">Sprint 41 retrospective</h2>
+  <div class="columns" sid="columns">
+    <div class="column well" sid="col-well">
+      <h3>Went well <span class="count">3</span></h3>
+      <ul class="cards">
+        <li class="card" sid="c-deploys"><p>Zero-downtime deploys finally worked</p><span class="votes">5</span></li>
+        <li class="card" sid="c-pairing"><p>Pairing on the importer bug</p><span class="votes">3</span></li>
+        <li class="card" sid="c-docs"><p>New onboarding doc</p><span class="votes">2</span></li>
+      </ul>
+    </div>
+    <div class="column bad" sid="col-bad">
+      <h3>Didn't go well <span class="count">3</span></h3>
+      <ul class="cards">
+        <li class="card" sid="c-prio-a"><p>Unclear priorities</p><span class="votes">2</span></li>
+        <li class="card" sid="c-flaky"><p>Flaky tests blocked two merges</p><span class="votes">7</span></li>
+        <li class="card" sid="c-prio-b"><p>Unclear priorities</p><span class="votes">1</span></li>
+      </ul>
+    </div>
+    <div class="column try" sid="col-try">
+      <h3>Try next <span class="count">2</span></h3>
+      <ul class="cards">
+        <li class="card" sid="c-rotate"><p>Rotate the incident lead</p><span class="votes">3</span></li>
+        <li class="card" sid="c-focus"><p>Block off focus time on Wednesdays</p><span class="votes">1</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="summary" sid="summary">Total votes: <span class="total">24</span></p>
+</section>
+
+--- edit: move-prio-b-to-try
+kind: move-cross-parent, text-edit
+actor: user
+note: Drags the second "Unclear priorities" card (1 vote) into "Try next". The app updates both column counts.
+---
+<section class="retro" sid="retro">
+  <h2 sid="title">Sprint 41 retrospective</h2>
+  <div class="columns" sid="columns">
+    <div class="column well" sid="col-well">
+      <h3>Went well <span class="count">3</span></h3>
+      <ul class="cards">
+        <li class="card" sid="c-deploys"><p>Zero-downtime deploys finally worked</p><span class="votes">5</span></li>
+        <li class="card" sid="c-pairing"><p>Pairing on the importer bug</p><span class="votes">3</span></li>
+        <li class="card" sid="c-docs"><p>New onboarding doc</p><span class="votes">2</span></li>
+      </ul>
+    </div>
+    <div class="column bad" sid="col-bad">
+      <h3>Didn't go well <span class="count">2</span></h3>
+      <ul class="cards">
+        <li class="card" sid="c-prio-a"><p>Unclear priorities</p><span class="votes">2</span></li>
+        <li class="card" sid="c-flaky"><p>Flaky tests blocked two merges</p><span class="votes">6</span></li>
+      </ul>
+    </div>
+    <div class="column try" sid="col-try">
+      <h3>Try next <span class="count">3</span></h3>
+      <ul class="cards">
+        <li class="card" sid="c-rotate"><p>Rotate the incident lead</p><span class="votes">3</span></li>
+        <li class="card" sid="c-prio-b"><p>Unclear priorities</p><span class="votes">1</span></li>
+        <li class="card" sid="c-focus"><p>Block off focus time on Wednesdays</p><span class="votes">1</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="summary" sid="summary">Total votes: <span class="total">23</span></p>
+</section>
+
+--- edit: merge-prio-cards
+kind: delete-element, text-edit
+actor: user
+note: Merges the two "Unclear priorities" cards: the second is deleted and the first now shows 3 votes. The bad column count drops to 2.
+---
+<section class="retro" sid="retro">
+  <h2 sid="title">Sprint 41 retrospective</h2>
+  <div class="columns" sid="columns">
+    <div class="column well" sid="col-well">
+      <h3>Went well <span class="count">3</span></h3>
+      <ul class="cards">
+        <li class="card" sid="c-deploys"><p>Zero-downtime deploys finally worked</p><span class="votes">5</span></li>
+        <li class="card" sid="c-pairing"><p>Pairing on the importer bug</p><span class="votes">3</span></li>
+        <li class="card" sid="c-docs"><p>New onboarding doc</p><span class="votes">2</span></li>
+      </ul>
+    </div>
+    <div class="column bad" sid="col-bad">
+      <h3>Didn't go well <span class="count">2</span></h3>
+      <ul class="cards">
+        <li class="card" sid="c-prio-a"><p>Unclear priorities</p><span class="votes">3</span></li>
+        <li class="card" sid="c-flaky"><p>Flaky tests blocked two merges</p><span class="votes">6</span></li>
+      </ul>
+    </div>
+    <div class="column try" sid="col-try">
+      <h3>Try next <span class="count">2</span></h3>
+      <ul class="cards">
+        <li class="card" sid="c-rotate"><p>Rotate the incident lead</p><span class="votes">3</span></li>
+        <li class="card" sid="c-focus"><p>Block off focus time on Wednesdays</p><span class="votes">1</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="summary" sid="summary">Total votes: <span class="total">23</span></p>
+</section>
+
+--- edit: agent-semantic-columns
+kind: restructure, retag, attr-change
+actor: agent
+note: An AI agent turns the column divs into sections, the column headings into h2, and adds a votes label to every card.
+---
+<section class="retro" sid="retro">
+  <h2 sid="title">Sprint 41 retrospective</h2>
+  <div class="columns" sid="columns">
+    <section class="column well" sid="col-well">
+      <h2>Went well <span class="count">3</span></h2>
+      <ul class="cards">
+        <li class="card" sid="c-deploys"><p>Zero-downtime deploys finally worked</p><span class="votes" aria-label="5 votes">5</span></li>
+        <li class="card" sid="c-pairing"><p>Pairing on the importer bug</p><span class="votes" aria-label="3 votes">3</span></li>
+        <li class="card" sid="c-docs"><p>New onboarding doc</p><span class="votes" aria-label="2 votes">2</span></li>
+      </ul>
+    </section>
+    <section class="column bad" sid="col-bad">
+      <h2>Didn't go well <span class="count">3</span></h2>
+      <ul class="cards">
+        <li class="card" sid="c-prio-a"><p>Unclear priorities</p><span class="votes" aria-label="2 votes">2</span></li>
+        <li class="card" sid="c-flaky"><p>Flaky tests blocked two merges</p><span class="votes" aria-label="6 votes">6</span></li>
+        <li class="card" sid="c-prio-b"><p>Unclear priorities</p><span class="votes" aria-label="1 votes">1</span></li>
+      </ul>
+    </section>
+    <section class="column try" sid="col-try">
+      <h2>Try next <span class="count">2</span></h2>
+      <ul class="cards">
+        <li class="card" sid="c-rotate"><p>Rotate the incident lead</p><span class="votes" aria-label="3 votes">3</span></li>
+        <li class="card" sid="c-focus"><p>Block off focus time on Wednesdays</p><span class="votes" aria-label="1 votes">1</span></li>
+      </ul>
+    </section>
+  </div>
+  <p class="summary" sid="summary">Total votes: <span class="total">23</span></p>
+</section>
+
+--- edit: editor-sort-bad-column
+kind: reorder
+actor: editor
+note: Sorts the "Didn't go well" cards by votes, highest first, in the source file.
+---
+<section class="retro" sid="retro">
+  <h2 sid="title">Sprint 41 retrospective</h2>
+  <div class="columns" sid="columns">
+    <div class="column well" sid="col-well">
+      <h3>Went well <span class="count">3</span></h3>
+      <ul class="cards">
+        <li class="card" sid="c-deploys"><p>Zero-downtime deploys finally worked</p><span class="votes">5</span></li>
+        <li class="card" sid="c-pairing"><p>Pairing on the importer bug</p><span class="votes">3</span></li>
+        <li class="card" sid="c-docs"><p>New onboarding doc</p><span class="votes">2</span></li>
+      </ul>
+    </div>
+    <div class="column bad" sid="col-bad">
+      <h3>Didn't go well <span class="count">3</span></h3>
+      <ul class="cards">
+        <li class="card" sid="c-flaky"><p>Flaky tests blocked two merges</p><span class="votes">6</span></li>
+        <li class="card" sid="c-prio-a"><p>Unclear priorities</p><span class="votes">2</span></li>
+        <li class="card" sid="c-prio-b"><p>Unclear priorities</p><span class="votes">1</span></li>
+      </ul>
+    </div>
+    <div class="column try" sid="col-try">
+      <h3>Try next <span class="count">2</span></h3>
+      <ul class="cards">
+        <li class="card" sid="c-rotate"><p>Rotate the incident lead</p><span class="votes">3</span></li>
+        <li class="card" sid="c-focus"><p>Block off focus time on Wednesdays</p><span class="votes">1</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="summary" sid="summary">Total votes: <span class="total">23</span></p>
+</section>
+
+--- edit: add-card-try
+kind: insert-element, text-edit
+actor: user
+note: Adds a new card at the end of "Try next" with no votes yet. The app updates the column count to 3.
+---
+<section class="retro" sid="retro">
+  <h2 sid="title">Sprint 41 retrospective</h2>
+  <div class="columns" sid="columns">
+    <div class="column well" sid="col-well">
+      <h3>Went well <span class="count">3</span></h3>
+      <ul class="cards">
+        <li class="card" sid="c-deploys"><p>Zero-downtime deploys finally worked</p><span class="votes">5</span></li>
+        <li class="card" sid="c-pairing"><p>Pairing on the importer bug</p><span class="votes">3</span></li>
+        <li class="card" sid="c-docs"><p>New onboarding doc</p><span class="votes">2</span></li>
+      </ul>
+    </div>
+    <div class="column bad" sid="col-bad">
+      <h3>Didn't go well <span class="count">3</span></h3>
+      <ul class="cards">
+        <li class="card" sid="c-prio-a"><p>Unclear priorities</p><span class="votes">2</span></li>
+        <li class="card" sid="c-flaky"><p>Flaky tests blocked two merges</p><span class="votes">6</span></li>
+        <li class="card" sid="c-prio-b"><p>Unclear priorities</p><span class="votes">1</span></li>
+      </ul>
+    </div>
+    <div class="column try" sid="col-try">
+      <h3>Try next <span class="count">3</span></h3>
+      <ul class="cards">
+        <li class="card" sid="c-rotate"><p>Rotate the incident lead</p><span class="votes">3</span></li>
+        <li class="card" sid="c-focus"><p>Block off focus time on Wednesdays</p><span class="votes">1</span></li>
+        <li class="card" sid="c-runbook"><p>Write the runbook before the freeze</p><span class="votes">0</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="summary" sid="summary">Total votes: <span class="total">23</span></p>
+</section>
+
+--- both: vote-flaky + add-card-try
+<section class="retro" sid="retro">
+  <h2 sid="title">Sprint 41 retrospective</h2>
+  <div class="columns" sid="columns">
+    <div class="column well" sid="col-well">
+      <h3>Went well <span class="count">3</span></h3>
+      <ul class="cards">
+        <li class="card" sid="c-deploys"><p>Zero-downtime deploys finally worked</p><span class="votes">5</span></li>
+        <li class="card" sid="c-pairing"><p>Pairing on the importer bug</p><span class="votes">3</span></li>
+        <li class="card" sid="c-docs"><p>New onboarding doc</p><span class="votes">2</span></li>
+      </ul>
+    </div>
+    <div class="column bad" sid="col-bad">
+      <h3>Didn't go well <span class="count">3</span></h3>
+      <ul class="cards">
+        <li class="card" sid="c-prio-a"><p>Unclear priorities</p><span class="votes">2</span></li>
+        <li class="card" sid="c-flaky"><p>Flaky tests blocked two merges</p><span class="votes">7</span></li>
+        <li class="card" sid="c-prio-b"><p>Unclear priorities</p><span class="votes">1</span></li>
+      </ul>
+    </div>
+    <div class="column try" sid="col-try">
+      <h3>Try next <span class="count">3</span></h3>
+      <ul class="cards">
+        <li class="card" sid="c-rotate"><p>Rotate the incident lead</p><span class="votes">3</span></li>
+        <li class="card" sid="c-focus"><p>Block off focus time on Wednesdays</p><span class="votes">1</span></li>
+        <li class="card" sid="c-runbook"><p>Write the runbook before the freeze</p><span class="votes">0</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="summary" sid="summary">Total votes: <span class="total">24</span></p>
+</section>
+

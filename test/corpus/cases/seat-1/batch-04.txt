@@ -1,0 +1,696 @@
+=== base: spring-newsletter-brief
+context: A Notion-style project brief where every block is a div with a data-type: heading, callout, to-do blocks and a toggle with child blocks, each with an empty drag handle. No ids.
+tags: block-editor, contenteditable, form-state, repeated-siblings, nested-blocks, pretty-printed
+
+--- before
+<div class="page" sid="page">
+  <div class="block" data-type="heading_1" sid="b-title"><span class="handle"></span><h1 class="content" contenteditable>Spring newsletter relaunch</h1></div>
+  <div class="block" data-type="callout" sid="b-callout"><span class="handle"></span><div class="callout-body"><span class="icon">💡</span><div class="content" contenteditable>Goal: double the open rate by June without sending more emails.</div></div></div>
+  <div class="block" data-type="heading_2" sid="b-plan"><span class="handle"></span><h2 class="content" contenteditable>Plan</h2></div>
+  <div class="block" data-type="to_do" sid="b-t1"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Audit the last six issues</span></label></div>
+  <div class="block" data-type="to_do" sid="b-t2"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Draft three subject line variants</span></label></div>
+  <div class="block" data-type="to_do" sid="b-t3"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Set up the A/B test in Mailer</span></label></div>
+  <div class="block" data-type="toggle" sid="b-toggle"><span class="handle"></span><details><summary class="content" contenteditable>Open questions</summary><div class="block" data-type="paragraph" sid="b-q1"><span class="handle"></span><div class="content" contenteditable>Do we keep the Friday send?</div></div><div class="block" data-type="paragraph" sid="b-q2"><span class="handle"></span><div class="content" contenteditable>Who approves the new header?</div></div></details></div>
+</div>
+
+--- edit: tick-subject-lines
+kind: form-state, class-toggle
+actor: user
+note: Ticks the second to-do. The block editor writes checked on the input and adds the class done to the block.
+---
+<div class="page" sid="page">
+  <div class="block" data-type="heading_1" sid="b-title"><span class="handle"></span><h1 class="content" contenteditable>Spring newsletter relaunch</h1></div>
+  <div class="block" data-type="callout" sid="b-callout"><span class="handle"></span><div class="callout-body"><span class="icon">💡</span><div class="content" contenteditable>Goal: double the open rate by June without sending more emails.</div></div></div>
+  <div class="block" data-type="heading_2" sid="b-plan"><span class="handle"></span><h2 class="content" contenteditable>Plan</h2></div>
+  <div class="block" data-type="to_do" sid="b-t1"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Audit the last six issues</span></label></div>
+  <div class="block done" data-type="to_do" sid="b-t2"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Draft three subject line variants</span></label></div>
+  <div class="block" data-type="to_do" sid="b-t3"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Set up the A/B test in Mailer</span></label></div>
+  <div class="block" data-type="toggle" sid="b-toggle"><span class="handle"></span><details><summary class="content" contenteditable>Open questions</summary><div class="block" data-type="paragraph" sid="b-q1"><span class="handle"></span><div class="content" contenteditable>Do we keep the Friday send?</div></div><div class="block" data-type="paragraph" sid="b-q2"><span class="handle"></span><div class="content" contenteditable>Who approves the new header?</div></div></details></div>
+</div>
+
+--- edit: enter-in-approver-question
+kind: split-block
+actor: user
+note: Presses Enter after "Who approves " in the second open question. The editor creates a new paragraph block holding the rest.
+---
+<div class="page" sid="page">
+  <div class="block" data-type="heading_1" sid="b-title"><span class="handle"></span><h1 class="content" contenteditable>Spring newsletter relaunch</h1></div>
+  <div class="block" data-type="callout" sid="b-callout"><span class="handle"></span><div class="callout-body"><span class="icon">💡</span><div class="content" contenteditable>Goal: double the open rate by June without sending more emails.</div></div></div>
+  <div class="block" data-type="heading_2" sid="b-plan"><span class="handle"></span><h2 class="content" contenteditable>Plan</h2></div>
+  <div class="block" data-type="to_do" sid="b-t1"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Audit the last six issues</span></label></div>
+  <div class="block" data-type="to_do" sid="b-t2"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Draft three subject line variants</span></label></div>
+  <div class="block" data-type="to_do" sid="b-t3"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Set up the A/B test in Mailer</span></label></div>
+  <div class="block" data-type="toggle" sid="b-toggle"><span class="handle"></span><details><summary class="content" contenteditable>Open questions</summary><div class="block" data-type="paragraph" sid="b-q1"><span class="handle"></span><div class="content" contenteditable>Do we keep the Friday send?</div></div><div class="block" data-type="paragraph" sid="b-q2"><span class="handle"></span><div class="content" contenteditable>Who approves </div></div><div class="block" data-type="paragraph" sid="b-q2b"><span class="handle"></span><div class="content" contenteditable>the new header?</div></div></details></div>
+</div>
+
+--- edit: drag-ab-test-first
+kind: reorder
+actor: user
+note: Drags the A/B test to-do by its handle and drops it above the first to-do.
+---
+<div class="page" sid="page">
+  <div class="block" data-type="heading_1" sid="b-title"><span class="handle"></span><h1 class="content" contenteditable>Spring newsletter relaunch</h1></div>
+  <div class="block" data-type="callout" sid="b-callout"><span class="handle"></span><div class="callout-body"><span class="icon">💡</span><div class="content" contenteditable>Goal: double the open rate by June without sending more emails.</div></div></div>
+  <div class="block" data-type="heading_2" sid="b-plan"><span class="handle"></span><h2 class="content" contenteditable>Plan</h2></div>
+  <div class="block" data-type="to_do" sid="b-t3"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Set up the A/B test in Mailer</span></label></div>
+  <div class="block" data-type="to_do" sid="b-t1"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Audit the last six issues</span></label></div>
+  <div class="block" data-type="to_do" sid="b-t2"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Draft three subject line variants</span></label></div>
+  <div class="block" data-type="toggle" sid="b-toggle"><span class="handle"></span><details><summary class="content" contenteditable>Open questions</summary><div class="block" data-type="paragraph" sid="b-q1"><span class="handle"></span><div class="content" contenteditable>Do we keep the Friday send?</div></div><div class="block" data-type="paragraph" sid="b-q2"><span class="handle"></span><div class="content" contenteditable>Who approves the new header?</div></div></details></div>
+</div>
+
+--- edit: retarget-goal
+kind: text-edit
+actor: user
+note: Retypes the goal in the callout: "double the open rate" becomes "lift the open rate to 45%".
+---
+<div class="page" sid="page">
+  <div class="block" data-type="heading_1" sid="b-title"><span class="handle"></span><h1 class="content" contenteditable>Spring newsletter relaunch</h1></div>
+  <div class="block" data-type="callout" sid="b-callout"><span class="handle"></span><div class="callout-body"><span class="icon">💡</span><div class="content" contenteditable>Goal: lift the open rate to 45% by June without sending more emails.</div></div></div>
+  <div class="block" data-type="heading_2" sid="b-plan"><span class="handle"></span><h2 class="content" contenteditable>Plan</h2></div>
+  <div class="block" data-type="to_do" sid="b-t1"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Audit the last six issues</span></label></div>
+  <div class="block" data-type="to_do" sid="b-t2"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Draft three subject line variants</span></label></div>
+  <div class="block" data-type="to_do" sid="b-t3"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Set up the A/B test in Mailer</span></label></div>
+  <div class="block" data-type="toggle" sid="b-toggle"><span class="handle"></span><details><summary class="content" contenteditable>Open questions</summary><div class="block" data-type="paragraph" sid="b-q1"><span class="handle"></span><div class="content" contenteditable>Do we keep the Friday send?</div></div><div class="block" data-type="paragraph" sid="b-q2"><span class="handle"></span><div class="content" contenteditable>Who approves the new header?</div></div></details></div>
+</div>
+
+--- edit: agent-plan-as-toggle-heading
+kind: wrap, restructure, retag
+actor: agent
+note: An AI agent turns the "Plan" heading into a collapsible toggle heading that contains the three to-do blocks, indented one level deeper.
+---
+<div class="page" sid="page">
+  <div class="block" data-type="heading_1" sid="b-title"><span class="handle"></span><h1 class="content" contenteditable>Spring newsletter relaunch</h1></div>
+  <div class="block" data-type="callout" sid="b-callout"><span class="handle"></span><div class="callout-body"><span class="icon">💡</span><div class="content" contenteditable>Goal: double the open rate by June without sending more emails.</div></div></div>
+  <div class="block" data-type="toggle_heading_2" sid="b-plan"><span class="handle"></span><details open><summary class="content" contenteditable>Plan</summary>
+    <div class="block" data-type="to_do" sid="b-t1"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Audit the last six issues</span></label></div>
+    <div class="block" data-type="to_do" sid="b-t2"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Draft three subject line variants</span></label></div>
+    <div class="block" data-type="to_do" sid="b-t3"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Set up the A/B test in Mailer</span></label></div>
+  </details></div>
+  <div class="block" data-type="toggle" sid="b-toggle"><span class="handle"></span><details><summary class="content" contenteditable>Open questions</summary><div class="block" data-type="paragraph" sid="b-q1"><span class="handle"></span><div class="content" contenteditable>Do we keep the Friday send?</div></div><div class="block" data-type="paragraph" sid="b-q2"><span class="handle"></span><div class="content" contenteditable>Who approves the new header?</div></div></details></div>
+</div>
+
+--- edit: editor-rename-todo-type
+kind: attr-change
+actor: editor
+note: Find and replace renames the block type "to_do" to "todo" on every to-do block.
+---
+<div class="page" sid="page">
+  <div class="block" data-type="heading_1" sid="b-title"><span class="handle"></span><h1 class="content" contenteditable>Spring newsletter relaunch</h1></div>
+  <div class="block" data-type="callout" sid="b-callout"><span class="handle"></span><div class="callout-body"><span class="icon">💡</span><div class="content" contenteditable>Goal: double the open rate by June without sending more emails.</div></div></div>
+  <div class="block" data-type="heading_2" sid="b-plan"><span class="handle"></span><h2 class="content" contenteditable>Plan</h2></div>
+  <div class="block" data-type="todo" sid="b-t1"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Audit the last six issues</span></label></div>
+  <div class="block" data-type="todo" sid="b-t2"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Draft three subject line variants</span></label></div>
+  <div class="block" data-type="todo" sid="b-t3"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Set up the A/B test in Mailer</span></label></div>
+  <div class="block" data-type="toggle" sid="b-toggle"><span class="handle"></span><details><summary class="content" contenteditable>Open questions</summary><div class="block" data-type="paragraph" sid="b-q1"><span class="handle"></span><div class="content" contenteditable>Do we keep the Friday send?</div></div><div class="block" data-type="paragraph" sid="b-q2"><span class="handle"></span><div class="content" contenteditable>Who approves the new header?</div></div></details></div>
+</div>
+
+--- both: retarget-goal + tick-subject-lines
+<div class="page" sid="page">
+  <div class="block" data-type="heading_1" sid="b-title"><span class="handle"></span><h1 class="content" contenteditable>Spring newsletter relaunch</h1></div>
+  <div class="block" data-type="callout" sid="b-callout"><span class="handle"></span><div class="callout-body"><span class="icon">💡</span><div class="content" contenteditable>Goal: lift the open rate to 45% by June without sending more emails.</div></div></div>
+  <div class="block" data-type="heading_2" sid="b-plan"><span class="handle"></span><h2 class="content" contenteditable>Plan</h2></div>
+  <div class="block" data-type="to_do" sid="b-t1"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Audit the last six issues</span></label></div>
+  <div class="block done" data-type="to_do" sid="b-t2"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Draft three subject line variants</span></label></div>
+  <div class="block" data-type="to_do" sid="b-t3"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Set up the A/B test in Mailer</span></label></div>
+  <div class="block" data-type="toggle" sid="b-toggle"><span class="handle"></span><details><summary class="content" contenteditable>Open questions</summary><div class="block" data-type="paragraph" sid="b-q1"><span class="handle"></span><div class="content" contenteditable>Do we keep the Friday send?</div></div><div class="block" data-type="paragraph" sid="b-q2"><span class="handle"></span><div class="content" contenteditable>Who approves the new header?</div></div></details></div>
+</div>
+
+=== base: dockside-kitchen-onboarding
+context: A kitchen onboarding wiki page in block form: two side-by-side columns of list-item blocks, and a toggle that contains another toggle. No ids.
+tags: block-editor, contenteditable, nested-blocks, columns, repeated-siblings, pretty-printed
+
+--- before
+<div class="page" sid="page">
+  <div class="block" data-type="heading_1" sid="h1"><span class="handle"></span><h1 class="content" contenteditable>Welcome to the Dockside kitchen</h1></div>
+  <div class="block" data-type="column_list" sid="cols">
+    <div class="column" sid="col-a">
+      <div class="block" data-type="heading_3" sid="a-h"><span class="handle"></span><h3 class="content" contenteditable>Before your first shift</h3></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-1"><span class="handle"></span><div class="content" contenteditable>Collect your whites from the office</div></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-2"><span class="handle"></span><div class="content" contenteditable>Read the allergen matrix</div></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-3"><span class="handle"></span><div class="content" contenteditable>Book your food hygiene course</div></div>
+    </div>
+    <div class="column" sid="col-b">
+      <div class="block" data-type="heading_3" sid="b-h"><span class="handle"></span><h3 class="content" contenteditable>On the day</h3></div>
+      <div class="block" data-type="numbered_list_item" sid="b-1"><span class="handle"></span><div class="content" contenteditable>Arrive 20 minutes before service</div></div>
+      <div class="block" data-type="numbered_list_item" sid="b-2"><span class="handle"></span><div class="content" contenteditable>Sign in at the pass</div></div>
+      <div class="block" data-type="numbered_list_item" sid="b-3"><span class="handle"></span><div class="content" contenteditable>Shadow Marisol on the cold section</div></div>
+    </div>
+  </div>
+  <div class="block" data-type="toggle" sid="tg"><span class="handle"></span><details><summary class="content" contenteditable>Who to ask</summary>
+    <div class="block" data-type="toggle" sid="tg-rota"><span class="handle"></span><details><summary class="content" contenteditable>Rota</summary><div class="block" data-type="paragraph" sid="rota"><span class="handle"></span><div class="content" contenteditable>Rota changes go to Dev, at least a week ahead.</div></div></details></div>
+    <div class="block" data-type="paragraph" sid="who-knife"><span class="handle"></span><div class="content" contenteditable>Knives and equipment: Marisol.</div></div>
+  </details></div>
+</div>
+
+--- edit: drag-allergen-to-day-column
+kind: move-cross-parent
+actor: user
+note: Drags "Read the allergen matrix" out of the left column and drops it at the end of the right column. It stays a bulleted block.
+---
+<div class="page" sid="page">
+  <div class="block" data-type="heading_1" sid="h1"><span class="handle"></span><h1 class="content" contenteditable>Welcome to the Dockside kitchen</h1></div>
+  <div class="block" data-type="column_list" sid="cols">
+    <div class="column" sid="col-a">
+      <div class="block" data-type="heading_3" sid="a-h"><span class="handle"></span><h3 class="content" contenteditable>Before your first shift</h3></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-1"><span class="handle"></span><div class="content" contenteditable>Collect your whites from the office</div></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-3"><span class="handle"></span><div class="content" contenteditable>Book your food hygiene course</div></div>
+    </div>
+    <div class="column" sid="col-b">
+      <div class="block" data-type="heading_3" sid="b-h"><span class="handle"></span><h3 class="content" contenteditable>On the day</h3></div>
+      <div class="block" data-type="numbered_list_item" sid="b-1"><span class="handle"></span><div class="content" contenteditable>Arrive 20 minutes before service</div></div>
+      <div class="block" data-type="numbered_list_item" sid="b-2"><span class="handle"></span><div class="content" contenteditable>Sign in at the pass</div></div>
+      <div class="block" data-type="numbered_list_item" sid="b-3"><span class="handle"></span><div class="content" contenteditable>Shadow Marisol on the cold section</div></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-2"><span class="handle"></span><div class="content" contenteditable>Read the allergen matrix</div></div>
+    </div>
+  </div>
+  <div class="block" data-type="toggle" sid="tg"><span class="handle"></span><details><summary class="content" contenteditable>Who to ask</summary>
+    <div class="block" data-type="toggle" sid="tg-rota"><span class="handle"></span><details><summary class="content" contenteditable>Rota</summary><div class="block" data-type="paragraph" sid="rota"><span class="handle"></span><div class="content" contenteditable>Rota changes go to Dev, at least a week ahead.</div></div></details></div>
+    <div class="block" data-type="paragraph" sid="who-knife"><span class="handle"></span><div class="content" contenteditable>Knives and equipment: Marisol.</div></div>
+  </details></div>
+</div>
+
+--- edit: enter-at-end-of-a2
+kind: insert-element
+actor: user
+note: Presses Enter at the end of "Read the allergen matrix". The editor adds an empty bulleted block below it.
+---
+<div class="page" sid="page">
+  <div class="block" data-type="heading_1" sid="h1"><span class="handle"></span><h1 class="content" contenteditable>Welcome to the Dockside kitchen</h1></div>
+  <div class="block" data-type="column_list" sid="cols">
+    <div class="column" sid="col-a">
+      <div class="block" data-type="heading_3" sid="a-h"><span class="handle"></span><h3 class="content" contenteditable>Before your first shift</h3></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-1"><span class="handle"></span><div class="content" contenteditable>Collect your whites from the office</div></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-2"><span class="handle"></span><div class="content" contenteditable>Read the allergen matrix</div></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-new"><span class="handle"></span><div class="content" contenteditable><br></div></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-3"><span class="handle"></span><div class="content" contenteditable>Book your food hygiene course</div></div>
+    </div>
+    <div class="column" sid="col-b">
+      <div class="block" data-type="heading_3" sid="b-h"><span class="handle"></span><h3 class="content" contenteditable>On the day</h3></div>
+      <div class="block" data-type="numbered_list_item" sid="b-1"><span class="handle"></span><div class="content" contenteditable>Arrive 20 minutes before service</div></div>
+      <div class="block" data-type="numbered_list_item" sid="b-2"><span class="handle"></span><div class="content" contenteditable>Sign in at the pass</div></div>
+      <div class="block" data-type="numbered_list_item" sid="b-3"><span class="handle"></span><div class="content" contenteditable>Shadow Marisol on the cold section</div></div>
+    </div>
+  </div>
+  <div class="block" data-type="toggle" sid="tg"><span class="handle"></span><details><summary class="content" contenteditable>Who to ask</summary>
+    <div class="block" data-type="toggle" sid="tg-rota"><span class="handle"></span><details><summary class="content" contenteditable>Rota</summary><div class="block" data-type="paragraph" sid="rota"><span class="handle"></span><div class="content" contenteditable>Rota changes go to Dev, at least a week ahead.</div></div></details></div>
+    <div class="block" data-type="paragraph" sid="who-knife"><span class="handle"></span><div class="content" contenteditable>Knives and equipment: Marisol.</div></div>
+  </details></div>
+</div>
+
+--- edit: shadow-step-to-paragraph
+kind: attr-change
+actor: user
+note: Uses the block menu to turn the third numbered step into a plain paragraph.
+---
+<div class="page" sid="page">
+  <div class="block" data-type="heading_1" sid="h1"><span class="handle"></span><h1 class="content" contenteditable>Welcome to the Dockside kitchen</h1></div>
+  <div class="block" data-type="column_list" sid="cols">
+    <div class="column" sid="col-a">
+      <div class="block" data-type="heading_3" sid="a-h"><span class="handle"></span><h3 class="content" contenteditable>Before your first shift</h3></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-1"><span class="handle"></span><div class="content" contenteditable>Collect your whites from the office</div></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-2"><span class="handle"></span><div class="content" contenteditable>Read the allergen matrix</div></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-3"><span class="handle"></span><div class="content" contenteditable>Book your food hygiene course</div></div>
+    </div>
+    <div class="column" sid="col-b">
+      <div class="block" data-type="heading_3" sid="b-h"><span class="handle"></span><h3 class="content" contenteditable>On the day</h3></div>
+      <div class="block" data-type="numbered_list_item" sid="b-1"><span class="handle"></span><div class="content" contenteditable>Arrive 20 minutes before service</div></div>
+      <div class="block" data-type="numbered_list_item" sid="b-2"><span class="handle"></span><div class="content" contenteditable>Sign in at the pass</div></div>
+      <div class="block" data-type="paragraph" sid="b-3"><span class="handle"></span><div class="content" contenteditable>Shadow Marisol on the cold section</div></div>
+    </div>
+  </div>
+  <div class="block" data-type="toggle" sid="tg"><span class="handle"></span><details><summary class="content" contenteditable>Who to ask</summary>
+    <div class="block" data-type="toggle" sid="tg-rota"><span class="handle"></span><details><summary class="content" contenteditable>Rota</summary><div class="block" data-type="paragraph" sid="rota"><span class="handle"></span><div class="content" contenteditable>Rota changes go to Dev, at least a week ahead.</div></div></details></div>
+    <div class="block" data-type="paragraph" sid="who-knife"><span class="handle"></span><div class="content" contenteditable>Knives and equipment: Marisol.</div></div>
+  </details></div>
+</div>
+
+--- edit: reword-arrival-time
+kind: text-edit
+actor: user
+note: Changes "20 minutes" to "30 minutes" in the first numbered step.
+---
+<div class="page" sid="page">
+  <div class="block" data-type="heading_1" sid="h1"><span class="handle"></span><h1 class="content" contenteditable>Welcome to the Dockside kitchen</h1></div>
+  <div class="block" data-type="column_list" sid="cols">
+    <div class="column" sid="col-a">
+      <div class="block" data-type="heading_3" sid="a-h"><span class="handle"></span><h3 class="content" contenteditable>Before your first shift</h3></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-1"><span class="handle"></span><div class="content" contenteditable>Collect your whites from the office</div></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-2"><span class="handle"></span><div class="content" contenteditable>Read the allergen matrix</div></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-3"><span class="handle"></span><div class="content" contenteditable>Book your food hygiene course</div></div>
+    </div>
+    <div class="column" sid="col-b">
+      <div class="block" data-type="heading_3" sid="b-h"><span class="handle"></span><h3 class="content" contenteditable>On the day</h3></div>
+      <div class="block" data-type="numbered_list_item" sid="b-1"><span class="handle"></span><div class="content" contenteditable>Arrive 30 minutes before service</div></div>
+      <div class="block" data-type="numbered_list_item" sid="b-2"><span class="handle"></span><div class="content" contenteditable>Sign in at the pass</div></div>
+      <div class="block" data-type="numbered_list_item" sid="b-3"><span class="handle"></span><div class="content" contenteditable>Shadow Marisol on the cold section</div></div>
+    </div>
+  </div>
+  <div class="block" data-type="toggle" sid="tg"><span class="handle"></span><details><summary class="content" contenteditable>Who to ask</summary>
+    <div class="block" data-type="toggle" sid="tg-rota"><span class="handle"></span><details><summary class="content" contenteditable>Rota</summary><div class="block" data-type="paragraph" sid="rota"><span class="handle"></span><div class="content" contenteditable>Rota changes go to Dev, at least a week ahead.</div></div></details></div>
+    <div class="block" data-type="paragraph" sid="who-knife"><span class="handle"></span><div class="content" contenteditable>Knives and equipment: Marisol.</div></div>
+  </details></div>
+</div>
+
+--- edit: agent-flatten-columns
+kind: unwrap, restructure, reformat
+actor: agent
+note: An AI agent removes the two-column layout and leaves all list blocks in one flat column, moving them one indent level out.
+---
+<div class="page" sid="page">
+  <div class="block" data-type="heading_1" sid="h1"><span class="handle"></span><h1 class="content" contenteditable>Welcome to the Dockside kitchen</h1></div>
+  <div class="block" data-type="heading_3" sid="a-h"><span class="handle"></span><h3 class="content" contenteditable>Before your first shift</h3></div>
+  <div class="block" data-type="bulleted_list_item" sid="a-1"><span class="handle"></span><div class="content" contenteditable>Collect your whites from the office</div></div>
+  <div class="block" data-type="bulleted_list_item" sid="a-2"><span class="handle"></span><div class="content" contenteditable>Read the allergen matrix</div></div>
+  <div class="block" data-type="bulleted_list_item" sid="a-3"><span class="handle"></span><div class="content" contenteditable>Book your food hygiene course</div></div>
+  <div class="block" data-type="heading_3" sid="b-h"><span class="handle"></span><h3 class="content" contenteditable>On the day</h3></div>
+  <div class="block" data-type="numbered_list_item" sid="b-1"><span class="handle"></span><div class="content" contenteditable>Arrive 20 minutes before service</div></div>
+  <div class="block" data-type="numbered_list_item" sid="b-2"><span class="handle"></span><div class="content" contenteditable>Sign in at the pass</div></div>
+  <div class="block" data-type="numbered_list_item" sid="b-3"><span class="handle"></span><div class="content" contenteditable>Shadow Marisol on the cold section</div></div>
+  <div class="block" data-type="toggle" sid="tg"><span class="handle"></span><details><summary class="content" contenteditable>Who to ask</summary>
+    <div class="block" data-type="toggle" sid="tg-rota"><span class="handle"></span><details><summary class="content" contenteditable>Rota</summary><div class="block" data-type="paragraph" sid="rota"><span class="handle"></span><div class="content" contenteditable>Rota changes go to Dev, at least a week ahead.</div></div></details></div>
+    <div class="block" data-type="paragraph" sid="who-knife"><span class="handle"></span><div class="content" contenteditable>Knives and equipment: Marisol.</div></div>
+  </details></div>
+</div>
+
+--- edit: editor-full-name
+kind: text-edit
+actor: editor
+note: Find and replace turns "Marisol" into "Marisol Vega" in the numbered step and in the knives line.
+---
+<div class="page" sid="page">
+  <div class="block" data-type="heading_1" sid="h1"><span class="handle"></span><h1 class="content" contenteditable>Welcome to the Dockside kitchen</h1></div>
+  <div class="block" data-type="column_list" sid="cols">
+    <div class="column" sid="col-a">
+      <div class="block" data-type="heading_3" sid="a-h"><span class="handle"></span><h3 class="content" contenteditable>Before your first shift</h3></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-1"><span class="handle"></span><div class="content" contenteditable>Collect your whites from the office</div></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-2"><span class="handle"></span><div class="content" contenteditable>Read the allergen matrix</div></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-3"><span class="handle"></span><div class="content" contenteditable>Book your food hygiene course</div></div>
+    </div>
+    <div class="column" sid="col-b">
+      <div class="block" data-type="heading_3" sid="b-h"><span class="handle"></span><h3 class="content" contenteditable>On the day</h3></div>
+      <div class="block" data-type="numbered_list_item" sid="b-1"><span class="handle"></span><div class="content" contenteditable>Arrive 20 minutes before service</div></div>
+      <div class="block" data-type="numbered_list_item" sid="b-2"><span class="handle"></span><div class="content" contenteditable>Sign in at the pass</div></div>
+      <div class="block" data-type="numbered_list_item" sid="b-3"><span class="handle"></span><div class="content" contenteditable>Shadow Marisol Vega on the cold section</div></div>
+    </div>
+  </div>
+  <div class="block" data-type="toggle" sid="tg"><span class="handle"></span><details><summary class="content" contenteditable>Who to ask</summary>
+    <div class="block" data-type="toggle" sid="tg-rota"><span class="handle"></span><details><summary class="content" contenteditable>Rota</summary><div class="block" data-type="paragraph" sid="rota"><span class="handle"></span><div class="content" contenteditable>Rota changes go to Dev, at least a week ahead.</div></div></details></div>
+    <div class="block" data-type="paragraph" sid="who-knife"><span class="handle"></span><div class="content" contenteditable>Knives and equipment: Marisol Vega.</div></div>
+  </details></div>
+</div>
+
+--- both: reword-arrival-time + enter-at-end-of-a2
+<div class="page" sid="page">
+  <div class="block" data-type="heading_1" sid="h1"><span class="handle"></span><h1 class="content" contenteditable>Welcome to the Dockside kitchen</h1></div>
+  <div class="block" data-type="column_list" sid="cols">
+    <div class="column" sid="col-a">
+      <div class="block" data-type="heading_3" sid="a-h"><span class="handle"></span><h3 class="content" contenteditable>Before your first shift</h3></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-1"><span class="handle"></span><div class="content" contenteditable>Collect your whites from the office</div></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-2"><span class="handle"></span><div class="content" contenteditable>Read the allergen matrix</div></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-new"><span class="handle"></span><div class="content" contenteditable><br></div></div>
+      <div class="block" data-type="bulleted_list_item" sid="a-3"><span class="handle"></span><div class="content" contenteditable>Book your food hygiene course</div></div>
+    </div>
+    <div class="column" sid="col-b">
+      <div class="block" data-type="heading_3" sid="b-h"><span class="handle"></span><h3 class="content" contenteditable>On the day</h3></div>
+      <div class="block" data-type="numbered_list_item" sid="b-1"><span class="handle"></span><div class="content" contenteditable>Arrive 30 minutes before service</div></div>
+      <div class="block" data-type="numbered_list_item" sid="b-2"><span class="handle"></span><div class="content" contenteditable>Sign in at the pass</div></div>
+      <div class="block" data-type="numbered_list_item" sid="b-3"><span class="handle"></span><div class="content" contenteditable>Shadow Marisol on the cold section</div></div>
+    </div>
+  </div>
+  <div class="block" data-type="toggle" sid="tg"><span class="handle"></span><details><summary class="content" contenteditable>Who to ask</summary>
+    <div class="block" data-type="toggle" sid="tg-rota"><span class="handle"></span><details><summary class="content" contenteditable>Rota</summary><div class="block" data-type="paragraph" sid="rota"><span class="handle"></span><div class="content" contenteditable>Rota changes go to Dev, at least a week ahead.</div></div></details></div>
+    <div class="block" data-type="paragraph" sid="who-knife"><span class="handle"></span><div class="content" contenteditable>Knives and equipment: Marisol.</div></div>
+  </details></div>
+</div>
+
+=== base: soul-of-a-new-machine-notes
+context: Reading notes in block-editor markup saved as one line: quote, paragraph, divider, code, image with caption and a bookmark block. No ids.
+tags: block-editor, contenteditable, compact, no-whitespace, figure
+
+--- before
+<div class="page" sid="page"><div class="block" data-type="heading_2" sid="h"><span class="handle"></span><h2 class="content" contenteditable>Notes on "The Soul of a New Machine"</h2></div><div class="block" data-type="quote" sid="q"><span class="handle"></span><blockquote class="content" contenteditable>Not everything worth doing is worth doing well.</blockquote></div><div class="block" data-type="paragraph" sid="p1"><span class="handle"></span><p class="content" contenteditable>Kidder's team treats the deadline as a design constraint, not an enemy. See chapter 3 for the first prototype.</p></div><div class="block" data-type="divider" sid="hr"><span class="handle"></span><hr></div><div class="block" data-type="code" sid="code"><span class="handle"></span><pre class="content" contenteditable>git log --oneline | wc -l</pre><span class="lang">shell</span></div><div class="block" data-type="image" sid="img"><span class="handle"></span><figure><img src="/uploads/data-general-eclipse.jpg" alt="Eclipse MV/8000 front panel"><figcaption class="content" contenteditable>The Eclipse MV/8000 front panel.</figcaption></figure></div><div class="block" data-type="bookmark" sid="bm"><span class="handle"></span><a class="bookmark" href="https://example.org/books/soul-of-a-new-machine"><strong>The Soul of a New Machine</strong><span>Tracy Kidder, 1981</span></a></div><div class="block" data-type="paragraph" sid="p2"><span class="handle"></span><p class="content" contenteditable>Next: compare with the Apollo guidance computer notes.</p></div></div>
+
+--- edit: soften-quote
+kind: text-edit
+actor: user
+note: Retypes the last word of the quote: "doing well" becomes "doing perfectly".
+---
+<div class="page" sid="page"><div class="block" data-type="heading_2" sid="h"><span class="handle"></span><h2 class="content" contenteditable>Notes on "The Soul of a New Machine"</h2></div><div class="block" data-type="quote" sid="q"><span class="handle"></span><blockquote class="content" contenteditable>Not everything worth doing is worth doing perfectly.</blockquote></div><div class="block" data-type="paragraph" sid="p1"><span class="handle"></span><p class="content" contenteditable>Kidder's team treats the deadline as a design constraint, not an enemy. See chapter 3 for the first prototype.</p></div><div class="block" data-type="divider" sid="hr"><span class="handle"></span><hr></div><div class="block" data-type="code" sid="code"><span class="handle"></span><pre class="content" contenteditable>git log --oneline | wc -l</pre><span class="lang">shell</span></div><div class="block" data-type="image" sid="img"><span class="handle"></span><figure><img src="/uploads/data-general-eclipse.jpg" alt="Eclipse MV/8000 front panel"><figcaption class="content" contenteditable>The Eclipse MV/8000 front panel.</figcaption></figure></div><div class="block" data-type="bookmark" sid="bm"><span class="handle"></span><a class="bookmark" href="https://example.org/books/soul-of-a-new-machine"><strong>The Soul of a New Machine</strong><span>Tracy Kidder, 1981</span></a></div><div class="block" data-type="paragraph" sid="p2"><span class="handle"></span><p class="content" contenteditable>Next: compare with the Apollo guidance computer notes.</p></div></div>
+
+--- edit: swap-image-and-bookmark
+kind: reorder
+actor: user
+note: Drags the bookmark block above the image block.
+---
+<div class="page" sid="page"><div class="block" data-type="heading_2" sid="h"><span class="handle"></span><h2 class="content" contenteditable>Notes on "The Soul of a New Machine"</h2></div><div class="block" data-type="quote" sid="q"><span class="handle"></span><blockquote class="content" contenteditable>Not everything worth doing is worth doing well.</blockquote></div><div class="block" data-type="paragraph" sid="p1"><span class="handle"></span><p class="content" contenteditable>Kidder's team treats the deadline as a design constraint, not an enemy. See chapter 3 for the first prototype.</p></div><div class="block" data-type="divider" sid="hr"><span class="handle"></span><hr></div><div class="block" data-type="code" sid="code"><span class="handle"></span><pre class="content" contenteditable>git log --oneline | wc -l</pre><span class="lang">shell</span></div><div class="block" data-type="bookmark" sid="bm"><span class="handle"></span><a class="bookmark" href="https://example.org/books/soul-of-a-new-machine"><strong>The Soul of a New Machine</strong><span>Tracy Kidder, 1981</span></a></div><div class="block" data-type="image" sid="img"><span class="handle"></span><figure><img src="/uploads/data-general-eclipse.jpg" alt="Eclipse MV/8000 front panel"><figcaption class="content" contenteditable>The Eclipse MV/8000 front panel.</figcaption></figure></div><div class="block" data-type="paragraph" sid="p2"><span class="handle"></span><p class="content" contenteditable>Next: compare with the Apollo guidance computer notes.</p></div></div>
+
+--- edit: agent-paragraph-to-callout
+kind: restructure, attr-change, insert-element
+actor: agent
+note: An AI agent turns the first paragraph into a callout block with a pin icon.
+---
+<div class="page" sid="page"><div class="block" data-type="heading_2" sid="h"><span class="handle"></span><h2 class="content" contenteditable>Notes on "The Soul of a New Machine"</h2></div><div class="block" data-type="quote" sid="q"><span class="handle"></span><blockquote class="content" contenteditable>Not everything worth doing is worth doing well.</blockquote></div><div class="block" data-type="callout" sid="p1"><span class="handle"></span><div class="callout-body"><span class="icon">📌</span><div class="content" contenteditable>Kidder's team treats the deadline as a design constraint, not an enemy. See chapter 3 for the first prototype.</div></div></div><div class="block" data-type="divider" sid="hr"><span class="handle"></span><hr></div><div class="block" data-type="code" sid="code"><span class="handle"></span><pre class="content" contenteditable>git log --oneline | wc -l</pre><span class="lang">shell</span></div><div class="block" data-type="image" sid="img"><span class="handle"></span><figure><img src="/uploads/data-general-eclipse.jpg" alt="Eclipse MV/8000 front panel"><figcaption class="content" contenteditable>The Eclipse MV/8000 front panel.</figcaption></figure></div><div class="block" data-type="bookmark" sid="bm"><span class="handle"></span><a class="bookmark" href="https://example.org/books/soul-of-a-new-machine"><strong>The Soul of a New Machine</strong><span>Tracy Kidder, 1981</span></a></div><div class="block" data-type="paragraph" sid="p2"><span class="handle"></span><p class="content" contenteditable>Next: compare with the Apollo guidance computer notes.</p></div></div>
+
+--- edit: extend-shell-command
+kind: text-edit
+actor: user
+note: Adds a pipe to the shell command in the code block.
+---
+<div class="page" sid="page"><div class="block" data-type="heading_2" sid="h"><span class="handle"></span><h2 class="content" contenteditable>Notes on "The Soul of a New Machine"</h2></div><div class="block" data-type="quote" sid="q"><span class="handle"></span><blockquote class="content" contenteditable>Not everything worth doing is worth doing well.</blockquote></div><div class="block" data-type="paragraph" sid="p1"><span class="handle"></span><p class="content" contenteditable>Kidder's team treats the deadline as a design constraint, not an enemy. See chapter 3 for the first prototype.</p></div><div class="block" data-type="divider" sid="hr"><span class="handle"></span><hr></div><div class="block" data-type="code" sid="code"><span class="handle"></span><pre class="content" contenteditable>git log --oneline | wc -l | tr -d ' '</pre><span class="lang">shell</span></div><div class="block" data-type="image" sid="img"><span class="handle"></span><figure><img src="/uploads/data-general-eclipse.jpg" alt="Eclipse MV/8000 front panel"><figcaption class="content" contenteditable>The Eclipse MV/8000 front panel.</figcaption></figure></div><div class="block" data-type="bookmark" sid="bm"><span class="handle"></span><a class="bookmark" href="https://example.org/books/soul-of-a-new-machine"><strong>The Soul of a New Machine</strong><span>Tracy Kidder, 1981</span></a></div><div class="block" data-type="paragraph" sid="p2"><span class="handle"></span><p class="content" contenteditable>Next: compare with the Apollo guidance computer notes.</p></div></div>
+
+--- edit: duplicate-divider
+kind: duplicate
+actor: user
+note: Duplicates the divider block with the block menu, so two dividers now sit next to each other.
+---
+<div class="page" sid="page"><div class="block" data-type="heading_2" sid="h"><span class="handle"></span><h2 class="content" contenteditable>Notes on "The Soul of a New Machine"</h2></div><div class="block" data-type="quote" sid="q"><span class="handle"></span><blockquote class="content" contenteditable>Not everything worth doing is worth doing well.</blockquote></div><div class="block" data-type="paragraph" sid="p1"><span class="handle"></span><p class="content" contenteditable>Kidder's team treats the deadline as a design constraint, not an enemy. See chapter 3 for the first prototype.</p></div><div class="block" data-type="divider" sid="hr"><span class="handle"></span><hr></div><div class="block" data-type="divider" sid="hr2"><span class="handle"></span><hr></div><div class="block" data-type="code" sid="code"><span class="handle"></span><pre class="content" contenteditable>git log --oneline | wc -l</pre><span class="lang">shell</span></div><div class="block" data-type="image" sid="img"><span class="handle"></span><figure><img src="/uploads/data-general-eclipse.jpg" alt="Eclipse MV/8000 front panel"><figcaption class="content" contenteditable>The Eclipse MV/8000 front panel.</figcaption></figure></div><div class="block" data-type="bookmark" sid="bm"><span class="handle"></span><a class="bookmark" href="https://example.org/books/soul-of-a-new-machine"><strong>The Soul of a New Machine</strong><span>Tracy Kidder, 1981</span></a></div><div class="block" data-type="paragraph" sid="p2"><span class="handle"></span><p class="content" contenteditable>Next: compare with the Apollo guidance computer notes.</p></div></div>
+
+--- edit: editor-smart-quotes
+kind: text-edit
+actor: editor
+note: A person turns the straight quotes and the apostrophe into curly ones.
+---
+<div class="page" sid="page"><div class="block" data-type="heading_2" sid="h"><span class="handle"></span><h2 class="content" contenteditable>Notes on “The Soul of a New Machine”</h2></div><div class="block" data-type="quote" sid="q"><span class="handle"></span><blockquote class="content" contenteditable>Not everything worth doing is worth doing well.</blockquote></div><div class="block" data-type="paragraph" sid="p1"><span class="handle"></span><p class="content" contenteditable>Kidder’s team treats the deadline as a design constraint, not an enemy. See chapter 3 for the first prototype.</p></div><div class="block" data-type="divider" sid="hr"><span class="handle"></span><hr></div><div class="block" data-type="code" sid="code"><span class="handle"></span><pre class="content" contenteditable>git log --oneline | wc -l</pre><span class="lang">shell</span></div><div class="block" data-type="image" sid="img"><span class="handle"></span><figure><img src="/uploads/data-general-eclipse.jpg" alt="Eclipse MV/8000 front panel"><figcaption class="content" contenteditable>The Eclipse MV/8000 front panel.</figcaption></figure></div><div class="block" data-type="bookmark" sid="bm"><span class="handle"></span><a class="bookmark" href="https://example.org/books/soul-of-a-new-machine"><strong>The Soul of a New Machine</strong><span>Tracy Kidder, 1981</span></a></div><div class="block" data-type="paragraph" sid="p2"><span class="handle"></span><p class="content" contenteditable>Next: compare with the Apollo guidance computer notes.</p></div></div>
+
+--- both: soften-quote + extend-shell-command
+<div class="page" sid="page"><div class="block" data-type="heading_2" sid="h"><span class="handle"></span><h2 class="content" contenteditable>Notes on "The Soul of a New Machine"</h2></div><div class="block" data-type="quote" sid="q"><span class="handle"></span><blockquote class="content" contenteditable>Not everything worth doing is worth doing perfectly.</blockquote></div><div class="block" data-type="paragraph" sid="p1"><span class="handle"></span><p class="content" contenteditable>Kidder's team treats the deadline as a design constraint, not an enemy. See chapter 3 for the first prototype.</p></div><div class="block" data-type="divider" sid="hr"><span class="handle"></span><hr></div><div class="block" data-type="code" sid="code"><span class="handle"></span><pre class="content" contenteditable>git log --oneline | wc -l | tr -d ' '</pre><span class="lang">shell</span></div><div class="block" data-type="image" sid="img"><span class="handle"></span><figure><img src="/uploads/data-general-eclipse.jpg" alt="Eclipse MV/8000 front panel"><figcaption class="content" contenteditable>The Eclipse MV/8000 front panel.</figcaption></figure></div><div class="block" data-type="bookmark" sid="bm"><span class="handle"></span><a class="bookmark" href="https://example.org/books/soul-of-a-new-machine"><strong>The Soul of a New Machine</strong><span>Tracy Kidder, 1981</span></a></div><div class="block" data-type="paragraph" sid="p2"><span class="handle"></span><p class="content" contenteditable>Next: compare with the Apollo guidance computer notes.</p></div></div>
+
+=== base: biology-lecture-flat-outline
+context: Lecture notes as flat bullet blocks: nesting is not in the markup, it is a data-indent attribute and a CSS variable on each block. No ids.
+tags: block-editor, flat-indent, outline, repeated-siblings, contenteditable
+
+--- before
+<article class="lecture" sid="lecture"><header><h1>Biology 101, week 6</h1></header><div class="page" sid="page">
+<div class="block" data-type="bullet" data-indent="0" style="--indent: 0" sid="n1"><span class="handle"></span><div class="content" contenteditable>Photosynthesis</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n2"><span class="handle"></span><div class="content" contenteditable>Light reactions</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n3"><span class="handle"></span><div class="content" contenteditable>Happen in the thylakoid membrane</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n4"><span class="handle"></span><div class="content" contenteditable>Produce ATP and NADPH</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n5"><span class="handle"></span><div class="content" contenteditable>Calvin cycle</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n6"><span class="handle"></span><div class="content" contenteditable>Happens in the stroma</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n7"><span class="handle"></span><div class="content" contenteditable>Uses ATP and NADPH to fix carbon dioxide</div></div>
+<div class="block" data-type="bullet" data-indent="0" style="--indent: 0" sid="n8"><span class="handle"></span><div class="content" contenteditable>Cellular respiration</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n9"><span class="handle"></span><div class="content" contenteditable>Glycolysis</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n10"><span class="handle"></span><div class="content" contenteditable>Krebs cycle</div></div>
+</div></article>
+
+--- edit: tab-krebs-under-glycolysis
+kind: attr-change, style-change
+actor: user
+note: Presses Tab on "Krebs cycle". Its indent goes from 1 to 2, in both the data attribute and the CSS variable.
+---
+<article class="lecture" sid="lecture"><header><h1>Biology 101, week 6</h1></header><div class="page" sid="page">
+<div class="block" data-type="bullet" data-indent="0" style="--indent: 0" sid="n1"><span class="handle"></span><div class="content" contenteditable>Photosynthesis</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n2"><span class="handle"></span><div class="content" contenteditable>Light reactions</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n3"><span class="handle"></span><div class="content" contenteditable>Happen in the thylakoid membrane</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n4"><span class="handle"></span><div class="content" contenteditable>Produce ATP and NADPH</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n5"><span class="handle"></span><div class="content" contenteditable>Calvin cycle</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n6"><span class="handle"></span><div class="content" contenteditable>Happens in the stroma</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n7"><span class="handle"></span><div class="content" contenteditable>Uses ATP and NADPH to fix carbon dioxide</div></div>
+<div class="block" data-type="bullet" data-indent="0" style="--indent: 0" sid="n8"><span class="handle"></span><div class="content" contenteditable>Cellular respiration</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n9"><span class="handle"></span><div class="content" contenteditable>Glycolysis</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n10"><span class="handle"></span><div class="content" contenteditable>Krebs cycle</div></div>
+</div></article>
+
+--- edit: shift-tab-fix-carbon
+kind: attr-change, style-change
+actor: user
+note: Presses Shift+Tab on "Uses ATP and NADPH to fix carbon dioxide", moving it from indent 2 to indent 1.
+---
+<article class="lecture" sid="lecture"><header><h1>Biology 101, week 6</h1></header><div class="page" sid="page">
+<div class="block" data-type="bullet" data-indent="0" style="--indent: 0" sid="n1"><span class="handle"></span><div class="content" contenteditable>Photosynthesis</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n2"><span class="handle"></span><div class="content" contenteditable>Light reactions</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n3"><span class="handle"></span><div class="content" contenteditable>Happen in the thylakoid membrane</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n4"><span class="handle"></span><div class="content" contenteditable>Produce ATP and NADPH</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n5"><span class="handle"></span><div class="content" contenteditable>Calvin cycle</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n6"><span class="handle"></span><div class="content" contenteditable>Happens in the stroma</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n7"><span class="handle"></span><div class="content" contenteditable>Uses ATP and NADPH to fix carbon dioxide</div></div>
+<div class="block" data-type="bullet" data-indent="0" style="--indent: 0" sid="n8"><span class="handle"></span><div class="content" contenteditable>Cellular respiration</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n9"><span class="handle"></span><div class="content" contenteditable>Glycolysis</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n10"><span class="handle"></span><div class="content" contenteditable>Krebs cycle</div></div>
+</div></article>
+
+--- edit: move-calvin-branch-up
+kind: reorder
+actor: user
+note: Drags the "Calvin cycle" block and its two children above "Light reactions".
+---
+<article class="lecture" sid="lecture"><header><h1>Biology 101, week 6</h1></header><div class="page" sid="page">
+<div class="block" data-type="bullet" data-indent="0" style="--indent: 0" sid="n1"><span class="handle"></span><div class="content" contenteditable>Photosynthesis</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n5"><span class="handle"></span><div class="content" contenteditable>Calvin cycle</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n6"><span class="handle"></span><div class="content" contenteditable>Happens in the stroma</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n7"><span class="handle"></span><div class="content" contenteditable>Uses ATP and NADPH to fix carbon dioxide</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n2"><span class="handle"></span><div class="content" contenteditable>Light reactions</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n3"><span class="handle"></span><div class="content" contenteditable>Happen in the thylakoid membrane</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n4"><span class="handle"></span><div class="content" contenteditable>Produce ATP and NADPH</div></div>
+<div class="block" data-type="bullet" data-indent="0" style="--indent: 0" sid="n8"><span class="handle"></span><div class="content" contenteditable>Cellular respiration</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n9"><span class="handle"></span><div class="content" contenteditable>Glycolysis</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n10"><span class="handle"></span><div class="content" contenteditable>Krebs cycle</div></div>
+</div></article>
+
+--- edit: enter-after-atp
+kind: split-block
+actor: user
+note: Presses Enter after "Produce ATP". The new block keeps the same indent.
+---
+<article class="lecture" sid="lecture"><header><h1>Biology 101, week 6</h1></header><div class="page" sid="page">
+<div class="block" data-type="bullet" data-indent="0" style="--indent: 0" sid="n1"><span class="handle"></span><div class="content" contenteditable>Photosynthesis</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n2"><span class="handle"></span><div class="content" contenteditable>Light reactions</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n3"><span class="handle"></span><div class="content" contenteditable>Happen in the thylakoid membrane</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n4"><span class="handle"></span><div class="content" contenteditable>Produce ATP</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n4b"><span class="handle"></span><div class="content" contenteditable>and NADPH</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n5"><span class="handle"></span><div class="content" contenteditable>Calvin cycle</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n6"><span class="handle"></span><div class="content" contenteditable>Happens in the stroma</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n7"><span class="handle"></span><div class="content" contenteditable>Uses ATP and NADPH to fix carbon dioxide</div></div>
+<div class="block" data-type="bullet" data-indent="0" style="--indent: 0" sid="n8"><span class="handle"></span><div class="content" contenteditable>Cellular respiration</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n9"><span class="handle"></span><div class="content" contenteditable>Glycolysis</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n10"><span class="handle"></span><div class="content" contenteditable>Krebs cycle</div></div>
+</div></article>
+
+--- edit: agent-real-nested-lists
+kind: restructure, replace-subtree, retag
+actor: agent
+note: An AI agent replaces the flat indent attributes with real nested bullet lists and drops the drag handles.
+---
+<article class="lecture" sid="lecture"><header><h1>Biology 101, week 6</h1></header><div class="page" sid="page"><ul class="outline"><li sid="n1">Photosynthesis<ul><li sid="n2">Light reactions<ul><li sid="n3">Happen in the thylakoid membrane</li><li sid="n4">Produce ATP and NADPH</li></ul></li><li sid="n5">Calvin cycle<ul><li sid="n6">Happens in the stroma</li><li sid="n7">Uses ATP and NADPH to fix carbon dioxide</li></ul></li></ul></li><li sid="n8">Cellular respiration<ul><li sid="n9">Glycolysis</li><li sid="n10">Krebs cycle</li></ul></li></ul></div></article>
+
+--- edit: editor-co2
+kind: text-edit
+actor: editor
+note: A person writes the chemical formula instead of the words: "carbon dioxide" becomes "CO₂".
+---
+<article class="lecture" sid="lecture"><header><h1>Biology 101, week 6</h1></header><div class="page" sid="page">
+<div class="block" data-type="bullet" data-indent="0" style="--indent: 0" sid="n1"><span class="handle"></span><div class="content" contenteditable>Photosynthesis</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n2"><span class="handle"></span><div class="content" contenteditable>Light reactions</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n3"><span class="handle"></span><div class="content" contenteditable>Happen in the thylakoid membrane</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n4"><span class="handle"></span><div class="content" contenteditable>Produce ATP and NADPH</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n5"><span class="handle"></span><div class="content" contenteditable>Calvin cycle</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n6"><span class="handle"></span><div class="content" contenteditable>Happens in the stroma</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n7"><span class="handle"></span><div class="content" contenteditable>Uses ATP and NADPH to fix CO₂</div></div>
+<div class="block" data-type="bullet" data-indent="0" style="--indent: 0" sid="n8"><span class="handle"></span><div class="content" contenteditable>Cellular respiration</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n9"><span class="handle"></span><div class="content" contenteditable>Glycolysis</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n10"><span class="handle"></span><div class="content" contenteditable>Krebs cycle</div></div>
+</div></article>
+
+--- both: tab-krebs-under-glycolysis + enter-after-atp
+<article class="lecture" sid="lecture"><header><h1>Biology 101, week 6</h1></header><div class="page" sid="page">
+<div class="block" data-type="bullet" data-indent="0" style="--indent: 0" sid="n1"><span class="handle"></span><div class="content" contenteditable>Photosynthesis</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n2"><span class="handle"></span><div class="content" contenteditable>Light reactions</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n3"><span class="handle"></span><div class="content" contenteditable>Happen in the thylakoid membrane</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n4"><span class="handle"></span><div class="content" contenteditable>Produce ATP</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n4b"><span class="handle"></span><div class="content" contenteditable>and NADPH</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n5"><span class="handle"></span><div class="content" contenteditable>Calvin cycle</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n6"><span class="handle"></span><div class="content" contenteditable>Happens in the stroma</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n7"><span class="handle"></span><div class="content" contenteditable>Uses ATP and NADPH to fix carbon dioxide</div></div>
+<div class="block" data-type="bullet" data-indent="0" style="--indent: 0" sid="n8"><span class="handle"></span><div class="content" contenteditable>Cellular respiration</div></div>
+<div class="block" data-type="bullet" data-indent="1" style="--indent: 1" sid="n9"><span class="handle"></span><div class="content" contenteditable>Glycolysis</div></div>
+<div class="block" data-type="bullet" data-indent="2" style="--indent: 2" sid="n10"><span class="handle"></span><div class="content" contenteditable>Krebs cycle</div></div>
+</div></article>
+
+=== base: pricing-launch-todo-tree
+context: A launch checklist as to-do blocks with child to-dos, a progress label in the heading that counts done items, and done blocks marked with a class. No ids.
+tags: block-editor, contenteditable, nested-blocks, derived-values, form-state, deep-nesting
+
+--- before
+<div class="page" sid="page">
+  <div class="block" data-type="heading_2" sid="title"><span class="handle"></span><h2 class="content" contenteditable>Launch checklist <span class="progress">2 of 7 done</span></h2></div>
+  <div class="block" data-type="to_do" sid="t-site">
+    <span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Publish the pricing page</span></label>
+    <div class="children">
+      <div class="block done" data-type="to_do" sid="t-copy"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Final copy approved</span></label></div>
+      <div class="block" data-type="to_do" sid="t-redirect"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>301 redirects from the old URLs</span></label></div>
+    </div>
+  </div>
+  <div class="block" data-type="to_do" sid="t-mail">
+    <span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Schedule the announcement email</span></label>
+    <div class="children">
+      <div class="block done" data-type="to_do" sid="t-seg"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Segment the list by plan</span></label></div>
+      <div class="block" data-type="to_do" sid="t-test"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Send a test to the team</span></label></div>
+    </div>
+  </div>
+  <div class="block" data-type="to_do" sid="t-support"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Brief the support team</span></label></div>
+</div>
+
+--- edit: tick-redirects
+kind: form-state, class-toggle, text-edit
+actor: user
+note: Ticks "301 redirects from the old URLs". The block gets the class done and the progress label counts 3.
+---
+<div class="page" sid="page">
+  <div class="block" data-type="heading_2" sid="title"><span class="handle"></span><h2 class="content" contenteditable>Launch checklist <span class="progress">3 of 7 done</span></h2></div>
+  <div class="block" data-type="to_do" sid="t-site">
+    <span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Publish the pricing page</span></label>
+    <div class="children">
+      <div class="block done" data-type="to_do" sid="t-copy"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Final copy approved</span></label></div>
+      <div class="block done" data-type="to_do" sid="t-redirect"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>301 redirects from the old URLs</span></label></div>
+    </div>
+  </div>
+  <div class="block" data-type="to_do" sid="t-mail">
+    <span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Schedule the announcement email</span></label>
+    <div class="children">
+      <div class="block done" data-type="to_do" sid="t-seg"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Segment the list by plan</span></label></div>
+      <div class="block" data-type="to_do" sid="t-test"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Send a test to the team</span></label></div>
+    </div>
+  </div>
+  <div class="block" data-type="to_do" sid="t-support"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Brief the support team</span></label></div>
+</div>
+
+--- edit: tick-test-email
+kind: form-state, class-toggle, text-edit
+actor: user
+note: Ticks "Send a test to the team" on the other side. The progress label also counts 3.
+---
+<div class="page" sid="page">
+  <div class="block" data-type="heading_2" sid="title"><span class="handle"></span><h2 class="content" contenteditable>Launch checklist <span class="progress">3 of 7 done</span></h2></div>
+  <div class="block" data-type="to_do" sid="t-site">
+    <span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Publish the pricing page</span></label>
+    <div class="children">
+      <div class="block done" data-type="to_do" sid="t-copy"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Final copy approved</span></label></div>
+      <div class="block" data-type="to_do" sid="t-redirect"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>301 redirects from the old URLs</span></label></div>
+    </div>
+  </div>
+  <div class="block" data-type="to_do" sid="t-mail">
+    <span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Schedule the announcement email</span></label>
+    <div class="children">
+      <div class="block done" data-type="to_do" sid="t-seg"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Segment the list by plan</span></label></div>
+      <div class="block done" data-type="to_do" sid="t-test"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Send a test to the team</span></label></div>
+    </div>
+  </div>
+  <div class="block" data-type="to_do" sid="t-support"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Brief the support team</span></label></div>
+</div>
+
+--- edit: add-faq-subtask
+kind: insert-element, text-edit
+actor: user
+note: Adds a child to-do "Update the pricing FAQ" under "Brief the support team" with Enter and Tab. The label now counts 8 items.
+---
+<div class="page" sid="page">
+  <div class="block" data-type="heading_2" sid="title"><span class="handle"></span><h2 class="content" contenteditable>Launch checklist <span class="progress">2 of 8 done</span></h2></div>
+  <div class="block" data-type="to_do" sid="t-site">
+    <span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Publish the pricing page</span></label>
+    <div class="children">
+      <div class="block done" data-type="to_do" sid="t-copy"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Final copy approved</span></label></div>
+      <div class="block" data-type="to_do" sid="t-redirect"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>301 redirects from the old URLs</span></label></div>
+    </div>
+  </div>
+  <div class="block" data-type="to_do" sid="t-mail">
+    <span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Schedule the announcement email</span></label>
+    <div class="children">
+      <div class="block done" data-type="to_do" sid="t-seg"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Segment the list by plan</span></label></div>
+      <div class="block" data-type="to_do" sid="t-test"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Send a test to the team</span></label></div>
+    </div>
+  </div>
+  <div class="block" data-type="to_do" sid="t-support"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Brief the support team</span></label><div class="children"><div class="block" data-type="to_do" sid="t-faq"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Update the pricing FAQ</span></label></div></div></div>
+</div>
+
+--- edit: agent-add-assignees
+kind: multi, insert-element, text-edit
+actor: agent
+note: An AI agent adds an @assignee chip after every to-do label and renames the checklist "Pricing launch checklist".
+---
+<div class="page" sid="page">
+  <div class="block" data-type="heading_2" sid="title"><span class="handle"></span><h2 class="content" contenteditable>Pricing launch checklist <span class="progress">2 of 7 done</span></h2></div>
+  <div class="block" data-type="to_do" sid="t-site">
+    <span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Publish the pricing page</span></label><span class="assignee">@Ioana</span>
+    <div class="children">
+      <div class="block done" data-type="to_do" sid="t-copy"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Final copy approved</span></label><span class="assignee">@Nadia</span></div>
+      <div class="block" data-type="to_do" sid="t-redirect"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>301 redirects from the old URLs</span></label><span class="assignee">@Nadia</span></div>
+    </div>
+  </div>
+  <div class="block" data-type="to_do" sid="t-mail">
+    <span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Schedule the announcement email</span></label><span class="assignee">@Dev</span>
+    <div class="children">
+      <div class="block done" data-type="to_do" sid="t-seg"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Segment the list by plan</span></label><span class="assignee">@Nadia</span></div>
+      <div class="block" data-type="to_do" sid="t-test"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Send a test to the team</span></label><span class="assignee">@Dev</span></div>
+    </div>
+  </div>
+  <div class="block" data-type="to_do" sid="t-support"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Brief the support team</span></label><span class="assignee">@Ioana</span></div>
+</div>
+
+--- edit: shift-tab-segment
+kind: move-cross-parent
+actor: user
+note: Presses Shift+Tab on "Segment the list by plan". It leaves the email block and becomes a top-level to-do after it.
+---
+<div class="page" sid="page">
+  <div class="block" data-type="heading_2" sid="title"><span class="handle"></span><h2 class="content" contenteditable>Launch checklist <span class="progress">2 of 7 done</span></h2></div>
+  <div class="block" data-type="to_do" sid="t-site">
+    <span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Publish the pricing page</span></label>
+    <div class="children">
+      <div class="block done" data-type="to_do" sid="t-copy"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Final copy approved</span></label></div>
+      <div class="block" data-type="to_do" sid="t-redirect"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>301 redirects from the old URLs</span></label></div>
+    </div>
+  </div>
+  <div class="block" data-type="to_do" sid="t-mail">
+    <span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Schedule the announcement email</span></label>
+    <div class="children">
+      <div class="block" data-type="to_do" sid="t-test"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Send a test to the team</span></label></div>
+    </div>
+  </div>
+  <div class="block done" data-type="to_do" sid="t-seg"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Segment the list by plan</span></label></div>
+  <div class="block" data-type="to_do" sid="t-support"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Brief the support team</span></label></div>
+</div>
+
+--- edit: editor-tabs-and-attribute-order
+kind: reformat
+actor: editor
+note: A person runs a formatter that indents with tabs and puts data-type before class on every block. Nothing else changes.
+---
+<div class="page" sid="page">
+	<div data-type="heading_2" class="block" sid="title"><span class="handle"></span><h2 class="content" contenteditable>Launch checklist <span class="progress">2 of 7 done</span></h2></div>
+	<div data-type="to_do" class="block" sid="t-site">
+		<span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Publish the pricing page</span></label>
+		<div class="children">
+			<div data-type="to_do" class="block done" sid="t-copy"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Final copy approved</span></label></div>
+			<div data-type="to_do" class="block" sid="t-redirect"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>301 redirects from the old URLs</span></label></div>
+		</div>
+	</div>
+	<div data-type="to_do" class="block" sid="t-mail">
+		<span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Schedule the announcement email</span></label>
+		<div class="children">
+			<div data-type="to_do" class="block done" sid="t-seg"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Segment the list by plan</span></label></div>
+			<div data-type="to_do" class="block" sid="t-test"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Send a test to the team</span></label></div>
+		</div>
+	</div>
+	<div data-type="to_do" class="block" sid="t-support"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Brief the support team</span></label></div>
+</div>
+
+--- both: tick-redirects + shift-tab-segment
+<div class="page" sid="page">
+  <div class="block" data-type="heading_2" sid="title"><span class="handle"></span><h2 class="content" contenteditable>Launch checklist <span class="progress">3 of 7 done</span></h2></div>
+  <div class="block" data-type="to_do" sid="t-site">
+    <span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Publish the pricing page</span></label>
+    <div class="children">
+      <div class="block done" data-type="to_do" sid="t-copy"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Final copy approved</span></label></div>
+      <div class="block done" data-type="to_do" sid="t-redirect"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>301 redirects from the old URLs</span></label></div>
+    </div>
+  </div>
+  <div class="block" data-type="to_do" sid="t-mail">
+    <span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Schedule the announcement email</span></label>
+    <div class="children">
+      <div class="block" data-type="to_do" sid="t-test"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Send a test to the team</span></label></div>
+    </div>
+  </div>
+  <div class="block done" data-type="to_do" sid="t-seg"><span class="handle"></span><label class="todo"><input type="checkbox" checked><span class="content" contenteditable>Segment the list by plan</span></label></div>
+  <div class="block" data-type="to_do" sid="t-support"><span class="handle"></span><label class="todo"><input type="checkbox"><span class="content" contenteditable>Brief the support team</span></label></div>
+</div>
+

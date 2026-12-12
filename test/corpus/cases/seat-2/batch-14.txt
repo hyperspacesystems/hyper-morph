@@ -1,0 +1,707 @@
+=== base: issue-tracker-label-chips
+context: Issue list in a project tracker: each row has a title, coloured label chips and an assignee avatar row; one issue carries the "bug" label twice by mistake.
+tags: chips, repeated-small-items, identical-siblings, style-attributes, pretty-printed
+
+--- before
+<ul class="issues">
+  <li class="issue" sid="is-812">
+    <a class="issue__title" href="/issues/812">Checkout button overlaps footer on iPhone SE</a>
+    <span class="labels"><span class="label" style="--c:#d73a4a" sid="lb-812-bug">bug</span><span class="label" style="--c:#0e8a16" sid="lb-812-mobile">mobile</span></span>
+    <span class="assignees"><img class="avatar" src="/a/rio.png" alt="rio" sid="as-812-rio"></span>
+  </li>
+  <li class="issue" sid="is-815">
+    <a class="issue__title" href="/issues/815">Totals rounding differs between cart and invoice</a>
+    <span class="labels"><span class="label" style="--c:#d73a4a" sid="lb-815-bug">bug</span><span class="label" style="--c:#d73a4a" sid="lb-815-bug-2">bug</span><span class="label" style="--c:#5319e7" sid="lb-815-billing">billing</span></span>
+    <span class="assignees"><img class="avatar" src="/a/rio.png" alt="rio" sid="as-815-rio"><img class="avatar" src="/a/mae.png" alt="mae" sid="as-815-mae"></span>
+  </li>
+  <li class="issue" sid="is-819">
+    <a class="issue__title" href="/issues/819">Add Swedish locale</a>
+    <span class="labels"><span class="label" style="--c:#a2eeef" sid="lb-819-enh">enhancement</span><span class="label" style="--c:#fbca04" sid="lb-819-i18n">i18n</span></span>
+    <span class="assignees"></span>
+  </li>
+  <li class="issue" sid="is-820">
+    <a class="issue__title" href="/issues/820">Crash when the coupon field is empty</a>
+    <span class="labels"><span class="label" style="--c:#d73a4a" sid="lb-820-bug">bug</span></span>
+    <span class="assignees"><img class="avatar" src="/a/mae.png" alt="mae" sid="as-820-mae"></span>
+  </li>
+</ul>
+
+--- edit: add-mobile-label-to-820
+kind: insert-element
+actor: user
+note: Adds the "mobile" label to #820; a new chip appears after its "bug" chip.
+---
+<ul class="issues">
+  <li class="issue" sid="is-812">
+    <a class="issue__title" href="/issues/812">Checkout button overlaps footer on iPhone SE</a>
+    <span class="labels"><span class="label" style="--c:#d73a4a" sid="lb-812-bug">bug</span><span class="label" style="--c:#0e8a16" sid="lb-812-mobile">mobile</span></span>
+    <span class="assignees"><img class="avatar" src="/a/rio.png" alt="rio" sid="as-812-rio"></span>
+  </li>
+  <li class="issue" sid="is-815">
+    <a class="issue__title" href="/issues/815">Totals rounding differs between cart and invoice</a>
+    <span class="labels"><span class="label" style="--c:#d73a4a" sid="lb-815-bug">bug</span><span class="label" style="--c:#d73a4a" sid="lb-815-bug-2">bug</span><span class="label" style="--c:#5319e7" sid="lb-815-billing">billing</span></span>
+    <span class="assignees"><img class="avatar" src="/a/rio.png" alt="rio" sid="as-815-rio"><img class="avatar" src="/a/mae.png" alt="mae" sid="as-815-mae"></span>
+  </li>
+  <li class="issue" sid="is-819">
+    <a class="issue__title" href="/issues/819">Add Swedish locale</a>
+    <span class="labels"><span class="label" style="--c:#a2eeef" sid="lb-819-enh">enhancement</span><span class="label" style="--c:#fbca04" sid="lb-819-i18n">i18n</span></span>
+    <span class="assignees"></span>
+  </li>
+  <li class="issue" sid="is-820">
+    <a class="issue__title" href="/issues/820">Crash when the coupon field is empty</a>
+    <span class="labels"><span class="label" style="--c:#d73a4a" sid="lb-820-bug">bug</span><span class="label" style="--c:#0e8a16" sid="lb-820-mobile">mobile</span></span>
+    <span class="assignees"><img class="avatar" src="/a/mae.png" alt="mae" sid="as-820-mae"></span>
+  </li>
+</ul>
+
+--- edit: remove-duplicate-bug-on-815
+kind: delete-element
+actor: user
+note: Clicks the × on the second of the two identical "bug" chips on #815.
+---
+<ul class="issues">
+  <li class="issue" sid="is-812">
+    <a class="issue__title" href="/issues/812">Checkout button overlaps footer on iPhone SE</a>
+    <span class="labels"><span class="label" style="--c:#d73a4a" sid="lb-812-bug">bug</span><span class="label" style="--c:#0e8a16" sid="lb-812-mobile">mobile</span></span>
+    <span class="assignees"><img class="avatar" src="/a/rio.png" alt="rio" sid="as-812-rio"></span>
+  </li>
+  <li class="issue" sid="is-815">
+    <a class="issue__title" href="/issues/815">Totals rounding differs between cart and invoice</a>
+    <span class="labels"><span class="label" style="--c:#d73a4a" sid="lb-815-bug">bug</span><span class="label" style="--c:#5319e7" sid="lb-815-billing">billing</span></span>
+    <span class="assignees"><img class="avatar" src="/a/rio.png" alt="rio" sid="as-815-rio"><img class="avatar" src="/a/mae.png" alt="mae" sid="as-815-mae"></span>
+  </li>
+  <li class="issue" sid="is-819">
+    <a class="issue__title" href="/issues/819">Add Swedish locale</a>
+    <span class="labels"><span class="label" style="--c:#a2eeef" sid="lb-819-enh">enhancement</span><span class="label" style="--c:#fbca04" sid="lb-819-i18n">i18n</span></span>
+    <span class="assignees"></span>
+  </li>
+  <li class="issue" sid="is-820">
+    <a class="issue__title" href="/issues/820">Crash when the coupon field is empty</a>
+    <span class="labels"><span class="label" style="--c:#d73a4a" sid="lb-820-bug">bug</span></span>
+    <span class="assignees"><img class="avatar" src="/a/mae.png" alt="mae" sid="as-820-mae"></span>
+  </li>
+</ul>
+
+--- edit: assign-mae-to-819
+kind: insert-element
+actor: user
+note: Assigns mae to #819, which had nobody, so an avatar appears in its empty assignee row.
+---
+<ul class="issues">
+  <li class="issue" sid="is-812">
+    <a class="issue__title" href="/issues/812">Checkout button overlaps footer on iPhone SE</a>
+    <span class="labels"><span class="label" style="--c:#d73a4a" sid="lb-812-bug">bug</span><span class="label" style="--c:#0e8a16" sid="lb-812-mobile">mobile</span></span>
+    <span class="assignees"><img class="avatar" src="/a/rio.png" alt="rio" sid="as-812-rio"></span>
+  </li>
+  <li class="issue" sid="is-815">
+    <a class="issue__title" href="/issues/815">Totals rounding differs between cart and invoice</a>
+    <span class="labels"><span class="label" style="--c:#d73a4a" sid="lb-815-bug">bug</span><span class="label" style="--c:#d73a4a" sid="lb-815-bug-2">bug</span><span class="label" style="--c:#5319e7" sid="lb-815-billing">billing</span></span>
+    <span class="assignees"><img class="avatar" src="/a/rio.png" alt="rio" sid="as-815-rio"><img class="avatar" src="/a/mae.png" alt="mae" sid="as-815-mae"></span>
+  </li>
+  <li class="issue" sid="is-819">
+    <a class="issue__title" href="/issues/819">Add Swedish locale</a>
+    <span class="labels"><span class="label" style="--c:#a2eeef" sid="lb-819-enh">enhancement</span><span class="label" style="--c:#fbca04" sid="lb-819-i18n">i18n</span></span>
+    <span class="assignees"><img class="avatar" src="/a/mae.png" alt="mae" sid="as-819-mae"></span>
+  </li>
+  <li class="issue" sid="is-820">
+    <a class="issue__title" href="/issues/820">Crash when the coupon field is empty</a>
+    <span class="labels"><span class="label" style="--c:#d73a4a" sid="lb-820-bug">bug</span></span>
+    <span class="assignees"><img class="avatar" src="/a/mae.png" alt="mae" sid="as-820-mae"></span>
+  </li>
+</ul>
+
+--- edit: app-recolors-bug-label
+kind: style-change
+actor: app
+note: Someone changes the bug label colour in settings and the app rewrites the inline colour on all four bug chips.
+---
+<ul class="issues">
+  <li class="issue" sid="is-812">
+    <a class="issue__title" href="/issues/812">Checkout button overlaps footer on iPhone SE</a>
+    <span class="labels"><span class="label" style="--c:#b60205" sid="lb-812-bug">bug</span><span class="label" style="--c:#0e8a16" sid="lb-812-mobile">mobile</span></span>
+    <span class="assignees"><img class="avatar" src="/a/rio.png" alt="rio" sid="as-812-rio"></span>
+  </li>
+  <li class="issue" sid="is-815">
+    <a class="issue__title" href="/issues/815">Totals rounding differs between cart and invoice</a>
+    <span class="labels"><span class="label" style="--c:#b60205" sid="lb-815-bug">bug</span><span class="label" style="--c:#b60205" sid="lb-815-bug-2">bug</span><span class="label" style="--c:#5319e7" sid="lb-815-billing">billing</span></span>
+    <span class="assignees"><img class="avatar" src="/a/rio.png" alt="rio" sid="as-815-rio"><img class="avatar" src="/a/mae.png" alt="mae" sid="as-815-mae"></span>
+  </li>
+  <li class="issue" sid="is-819">
+    <a class="issue__title" href="/issues/819">Add Swedish locale</a>
+    <span class="labels"><span class="label" style="--c:#a2eeef" sid="lb-819-enh">enhancement</span><span class="label" style="--c:#fbca04" sid="lb-819-i18n">i18n</span></span>
+    <span class="assignees"></span>
+  </li>
+  <li class="issue" sid="is-820">
+    <a class="issue__title" href="/issues/820">Crash when the coupon field is empty</a>
+    <span class="labels"><span class="label" style="--c:#b60205" sid="lb-820-bug">bug</span></span>
+    <span class="assignees"><img class="avatar" src="/a/mae.png" alt="mae" sid="as-820-mae"></span>
+  </li>
+</ul>
+
+--- edit: agent-renames-type-labels
+kind: text-edit
+actor: agent
+note: An agent renames the "bug" label to "type: bug" and "enhancement" to "type: feature" on every chip.
+---
+<ul class="issues">
+  <li class="issue" sid="is-812">
+    <a class="issue__title" href="/issues/812">Checkout button overlaps footer on iPhone SE</a>
+    <span class="labels"><span class="label" style="--c:#d73a4a" sid="lb-812-bug">type: bug</span><span class="label" style="--c:#0e8a16" sid="lb-812-mobile">mobile</span></span>
+    <span class="assignees"><img class="avatar" src="/a/rio.png" alt="rio" sid="as-812-rio"></span>
+  </li>
+  <li class="issue" sid="is-815">
+    <a class="issue__title" href="/issues/815">Totals rounding differs between cart and invoice</a>
+    <span class="labels"><span class="label" style="--c:#d73a4a" sid="lb-815-bug">type: bug</span><span class="label" style="--c:#d73a4a" sid="lb-815-bug-2">type: bug</span><span class="label" style="--c:#5319e7" sid="lb-815-billing">billing</span></span>
+    <span class="assignees"><img class="avatar" src="/a/rio.png" alt="rio" sid="as-815-rio"><img class="avatar" src="/a/mae.png" alt="mae" sid="as-815-mae"></span>
+  </li>
+  <li class="issue" sid="is-819">
+    <a class="issue__title" href="/issues/819">Add Swedish locale</a>
+    <span class="labels"><span class="label" style="--c:#a2eeef" sid="lb-819-enh">type: feature</span><span class="label" style="--c:#fbca04" sid="lb-819-i18n">i18n</span></span>
+    <span class="assignees"></span>
+  </li>
+  <li class="issue" sid="is-820">
+    <a class="issue__title" href="/issues/820">Crash when the coupon field is empty</a>
+    <span class="labels"><span class="label" style="--c:#d73a4a" sid="lb-820-bug">type: bug</span></span>
+    <span class="assignees"><img class="avatar" src="/a/mae.png" alt="mae" sid="as-820-mae"></span>
+  </li>
+</ul>
+
+--- edit: drag-billing-label-first
+kind: reorder
+actor: user
+note: Drags the "billing" chip on #815 in front of its two "bug" chips.
+---
+<ul class="issues">
+  <li class="issue" sid="is-812">
+    <a class="issue__title" href="/issues/812">Checkout button overlaps footer on iPhone SE</a>
+    <span class="labels"><span class="label" style="--c:#d73a4a" sid="lb-812-bug">bug</span><span class="label" style="--c:#0e8a16" sid="lb-812-mobile">mobile</span></span>
+    <span class="assignees"><img class="avatar" src="/a/rio.png" alt="rio" sid="as-812-rio"></span>
+  </li>
+  <li class="issue" sid="is-815">
+    <a class="issue__title" href="/issues/815">Totals rounding differs between cart and invoice</a>
+    <span class="labels"><span class="label" style="--c:#5319e7" sid="lb-815-billing">billing</span><span class="label" style="--c:#d73a4a" sid="lb-815-bug">bug</span><span class="label" style="--c:#d73a4a" sid="lb-815-bug-2">bug</span></span>
+    <span class="assignees"><img class="avatar" src="/a/rio.png" alt="rio" sid="as-815-rio"><img class="avatar" src="/a/mae.png" alt="mae" sid="as-815-mae"></span>
+  </li>
+  <li class="issue" sid="is-819">
+    <a class="issue__title" href="/issues/819">Add Swedish locale</a>
+    <span class="labels"><span class="label" style="--c:#a2eeef" sid="lb-819-enh">enhancement</span><span class="label" style="--c:#fbca04" sid="lb-819-i18n">i18n</span></span>
+    <span class="assignees"></span>
+  </li>
+  <li class="issue" sid="is-820">
+    <a class="issue__title" href="/issues/820">Crash when the coupon field is empty</a>
+    <span class="labels"><span class="label" style="--c:#d73a4a" sid="lb-820-bug">bug</span></span>
+    <span class="assignees"><img class="avatar" src="/a/mae.png" alt="mae" sid="as-820-mae"></span>
+  </li>
+</ul>
+
+--- both: add-mobile-label-to-820 + remove-duplicate-bug-on-815
+<ul class="issues">
+  <li class="issue" sid="is-812">
+    <a class="issue__title" href="/issues/812">Checkout button overlaps footer on iPhone SE</a>
+    <span class="labels"><span class="label" style="--c:#d73a4a" sid="lb-812-bug">bug</span><span class="label" style="--c:#0e8a16" sid="lb-812-mobile">mobile</span></span>
+    <span class="assignees"><img class="avatar" src="/a/rio.png" alt="rio" sid="as-812-rio"></span>
+  </li>
+  <li class="issue" sid="is-815">
+    <a class="issue__title" href="/issues/815">Totals rounding differs between cart and invoice</a>
+    <span class="labels"><span class="label" style="--c:#d73a4a" sid="lb-815-bug">bug</span><span class="label" style="--c:#5319e7" sid="lb-815-billing">billing</span></span>
+    <span class="assignees"><img class="avatar" src="/a/rio.png" alt="rio" sid="as-815-rio"><img class="avatar" src="/a/mae.png" alt="mae" sid="as-815-mae"></span>
+  </li>
+  <li class="issue" sid="is-819">
+    <a class="issue__title" href="/issues/819">Add Swedish locale</a>
+    <span class="labels"><span class="label" style="--c:#a2eeef" sid="lb-819-enh">enhancement</span><span class="label" style="--c:#fbca04" sid="lb-819-i18n">i18n</span></span>
+    <span class="assignees"></span>
+  </li>
+  <li class="issue" sid="is-820">
+    <a class="issue__title" href="/issues/820">Crash when the coupon field is empty</a>
+    <span class="labels"><span class="label" style="--c:#d73a4a" sid="lb-820-bug">bug</span><span class="label" style="--c:#0e8a16" sid="lb-820-mobile">mobile</span></span>
+    <span class="assignees"><img class="avatar" src="/a/mae.png" alt="mae" sid="as-820-mae"></span>
+  </li>
+</ul>
+
+=== base: chat-emoji-reaction-pills
+context: Team chat messages with emoji reaction buttons that show a count and whether the current person has reacted; the thumbs-up appears on two messages.
+tags: reactions, repeated-small-items, compact, emoji, derived-counts, echoes
+
+--- before
+<div class="messages"><div class="msg" sid="mg-1"><p class="msg__text"><b>Noor</b> Release notes are up 📝</p><div class="reactions"><button class="react" sid="rx-1-thumb" aria-pressed="false">👍 <span>3</span></button><button class="react" sid="rx-1-party" aria-pressed="false">🎉 <span>1</span></button></div></div>
+<div class="msg" sid="mg-2"><p class="msg__text"><b>Femi</b> Can someone review #482?</p><div class="reactions"><button class="react react--mine" sid="rx-2-eyes" aria-pressed="true">👀 <span>1</span></button></div></div>
+<div class="msg" sid="mg-3"><p class="msg__text"><b>Noor</b> Merged, thanks all</p><div class="reactions"><button class="react" sid="rx-3-thumb" aria-pressed="false">👍 <span>1</span></button><button class="react" sid="rx-3-pray" aria-pressed="false">🙏 <span>2</span></button></div></div></div>
+
+--- edit: my-thumb-on-merged
+kind: attr-change, class-toggle, text-edit
+actor: user
+note: Clicks 👍 on "Merged, thanks all"; the count goes from 1 to 2 and the pill is marked as mine.
+---
+<div class="messages"><div class="msg" sid="mg-1"><p class="msg__text"><b>Noor</b> Release notes are up 📝</p><div class="reactions"><button class="react" sid="rx-1-thumb" aria-pressed="false">👍 <span>3</span></button><button class="react" sid="rx-1-party" aria-pressed="false">🎉 <span>1</span></button></div></div>
+<div class="msg" sid="mg-2"><p class="msg__text"><b>Femi</b> Can someone review #482?</p><div class="reactions"><button class="react react--mine" sid="rx-2-eyes" aria-pressed="true">👀 <span>1</span></button></div></div>
+<div class="msg" sid="mg-3"><p class="msg__text"><b>Noor</b> Merged, thanks all</p><div class="reactions"><button class="react react--mine" sid="rx-3-thumb" aria-pressed="true">👍 <span>2</span></button><button class="react" sid="rx-3-pray" aria-pressed="false">🙏 <span>2</span></button></div></div></div>
+
+--- edit: someone-else-thumbs-merged
+kind: text-edit
+actor: app
+note: A live update shows another person's 👍 on the same message: the count also becomes 2, but the pill is not marked as mine.
+---
+<div class="messages"><div class="msg" sid="mg-1"><p class="msg__text"><b>Noor</b> Release notes are up 📝</p><div class="reactions"><button class="react" sid="rx-1-thumb" aria-pressed="false">👍 <span>3</span></button><button class="react" sid="rx-1-party" aria-pressed="false">🎉 <span>1</span></button></div></div>
+<div class="msg" sid="mg-2"><p class="msg__text"><b>Femi</b> Can someone review #482?</p><div class="reactions"><button class="react react--mine" sid="rx-2-eyes" aria-pressed="true">👀 <span>1</span></button></div></div>
+<div class="msg" sid="mg-3"><p class="msg__text"><b>Noor</b> Merged, thanks all</p><div class="reactions"><button class="react" sid="rx-3-thumb" aria-pressed="false">👍 <span>2</span></button><button class="react" sid="rx-3-pray" aria-pressed="false">🙏 <span>2</span></button></div></div></div>
+
+--- edit: remove-my-eyes
+kind: delete-element
+actor: user
+note: Clicks my 👀 on Femi's message again; its count drops to 0, so the pill is removed and the reactions row is left empty.
+---
+<div class="messages"><div class="msg" sid="mg-1"><p class="msg__text"><b>Noor</b> Release notes are up 📝</p><div class="reactions"><button class="react" sid="rx-1-thumb" aria-pressed="false">👍 <span>3</span></button><button class="react" sid="rx-1-party" aria-pressed="false">🎉 <span>1</span></button></div></div>
+<div class="msg" sid="mg-2"><p class="msg__text"><b>Femi</b> Can someone review #482?</p><div class="reactions"></div></div>
+<div class="msg" sid="mg-3"><p class="msg__text"><b>Noor</b> Merged, thanks all</p><div class="reactions"><button class="react" sid="rx-3-thumb" aria-pressed="false">👍 <span>1</span></button><button class="react" sid="rx-3-pray" aria-pressed="false">🙏 <span>2</span></button></div></div></div>
+
+--- edit: add-rocket-to-release-notes
+kind: insert-element
+actor: user
+note: Adds a new 🚀 reaction to the release-notes message; a new pill marked as mine appears at the end.
+---
+<div class="messages"><div class="msg" sid="mg-1"><p class="msg__text"><b>Noor</b> Release notes are up 📝</p><div class="reactions"><button class="react" sid="rx-1-thumb" aria-pressed="false">👍 <span>3</span></button><button class="react" sid="rx-1-party" aria-pressed="false">🎉 <span>1</span></button><button class="react react--mine" sid="rx-1-rocket" aria-pressed="true">🚀 <span>1</span></button></div></div>
+<div class="msg" sid="mg-2"><p class="msg__text"><b>Femi</b> Can someone review #482?</p><div class="reactions"><button class="react react--mine" sid="rx-2-eyes" aria-pressed="true">👀 <span>1</span></button></div></div>
+<div class="msg" sid="mg-3"><p class="msg__text"><b>Noor</b> Merged, thanks all</p><div class="reactions"><button class="react" sid="rx-3-thumb" aria-pressed="false">👍 <span>1</span></button><button class="react" sid="rx-3-pray" aria-pressed="false">🙏 <span>2</span></button></div></div></div>
+
+--- edit: app-sorts-pills-by-count
+kind: reorder
+actor: app
+note: The client sorts the pills on "Merged, thanks all" by count, so 🙏 2 moves before 👍 1.
+---
+<div class="messages"><div class="msg" sid="mg-1"><p class="msg__text"><b>Noor</b> Release notes are up 📝</p><div class="reactions"><button class="react" sid="rx-1-thumb" aria-pressed="false">👍 <span>3</span></button><button class="react" sid="rx-1-party" aria-pressed="false">🎉 <span>1</span></button></div></div>
+<div class="msg" sid="mg-2"><p class="msg__text"><b>Femi</b> Can someone review #482?</p><div class="reactions"><button class="react react--mine" sid="rx-2-eyes" aria-pressed="true">👀 <span>1</span></button></div></div>
+<div class="msg" sid="mg-3"><p class="msg__text"><b>Noor</b> Merged, thanks all</p><div class="reactions"><button class="react" sid="rx-3-pray" aria-pressed="false">🙏 <span>2</span></button><button class="react" sid="rx-3-thumb" aria-pressed="false">👍 <span>1</span></button></div></div></div>
+
+--- edit: agent-adds-aria-labels
+kind: attr-change
+actor: agent
+note: An agent adds a spoken aria-label with the count and emoji name to every reaction button.
+---
+<div class="messages"><div class="msg" sid="mg-1"><p class="msg__text"><b>Noor</b> Release notes are up 📝</p><div class="reactions"><button class="react" sid="rx-1-thumb" aria-pressed="false" aria-label="3 people reacted with thumbs up">👍 <span>3</span></button><button class="react" sid="rx-1-party" aria-pressed="false" aria-label="1 person reacted with party popper">🎉 <span>1</span></button></div></div>
+<div class="msg" sid="mg-2"><p class="msg__text"><b>Femi</b> Can someone review #482?</p><div class="reactions"><button class="react react--mine" sid="rx-2-eyes" aria-pressed="true" aria-label="1 person reacted with eyes">👀 <span>1</span></button></div></div>
+<div class="msg" sid="mg-3"><p class="msg__text"><b>Noor</b> Merged, thanks all</p><div class="reactions"><button class="react" sid="rx-3-thumb" aria-pressed="false" aria-label="1 person reacted with thumbs up">👍 <span>1</span></button><button class="react" sid="rx-3-pray" aria-pressed="false" aria-label="2 people reacted with folded hands">🙏 <span>2</span></button></div></div></div>
+
+--- both: add-rocket-to-release-notes + remove-my-eyes
+<div class="messages"><div class="msg" sid="mg-1"><p class="msg__text"><b>Noor</b> Release notes are up 📝</p><div class="reactions"><button class="react" sid="rx-1-thumb" aria-pressed="false">👍 <span>3</span></button><button class="react" sid="rx-1-party" aria-pressed="false">🎉 <span>1</span></button><button class="react react--mine" sid="rx-1-rocket" aria-pressed="true">🚀 <span>1</span></button></div></div>
+<div class="msg" sid="mg-2"><p class="msg__text"><b>Femi</b> Can someone review #482?</p><div class="reactions"></div></div>
+<div class="msg" sid="mg-3"><p class="msg__text"><b>Noor</b> Merged, thanks all</p><div class="reactions"><button class="react" sid="rx-3-thumb" aria-pressed="false">👍 <span>1</span></button><button class="react" sid="rx-3-pray" aria-pressed="false">🙏 <span>2</span></button></div></div></div>
+
+=== base: jacket-reviews-star-ratings
+context: Customer reviews under a winter jacket product: each review has five identical star spans with some switched on, a title, a body and a helpful counter; two reviews share a title.
+tags: ratings, repeated-small-items, identical-siblings, derived-counts, pretty-printed
+
+--- before
+<section class="reviews">
+  <header class="reviews__summary"><span class="avg">4.0</span> <span class="count">3 reviews</span></header>
+  <article class="review" sid="rv-1">
+    <div class="stars" role="img" aria-label="5 out of 5"><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span></div>
+    <h4>Kept me warm at −12 °C</h4>
+    <p>Packs small; the zip is a bit stiff.</p>
+    <button class="helpful">Helpful <span>14</span></button>
+  </article>
+  <article class="review" sid="rv-2">
+    <div class="stars" role="img" aria-label="4 out of 5"><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star"></span></div>
+    <h4>Warm, but runs small</h4>
+    <p>Order one size up if you layer.</p>
+    <button class="helpful">Helpful <span>6</span></button>
+  </article>
+  <article class="review" sid="rv-3">
+    <div class="stars" role="img" aria-label="3 out of 5"><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star"></span><span class="star"></span></div>
+    <h4>Warm, but runs small</h4>
+    <p>Same as the others said. Hood is great.</p>
+    <button class="helpful">Helpful <span>2</span></button>
+  </article>
+</section>
+
+--- edit: third-review-to-four-stars
+kind: class-toggle, attr-change, text-edit
+actor: user
+note: The author of the third review raises it from 3 to 4 stars; the fourth star gets is-on, the aria-label changes and the average becomes 4.3.
+---
+<section class="reviews">
+  <header class="reviews__summary"><span class="avg">4.3</span> <span class="count">3 reviews</span></header>
+  <article class="review" sid="rv-1">
+    <div class="stars" role="img" aria-label="5 out of 5"><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span></div>
+    <h4>Kept me warm at −12 °C</h4>
+    <p>Packs small; the zip is a bit stiff.</p>
+    <button class="helpful">Helpful <span>14</span></button>
+  </article>
+  <article class="review" sid="rv-2">
+    <div class="stars" role="img" aria-label="4 out of 5"><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star"></span></div>
+    <h4>Warm, but runs small</h4>
+    <p>Order one size up if you layer.</p>
+    <button class="helpful">Helpful <span>6</span></button>
+  </article>
+  <article class="review" sid="rv-3">
+    <div class="stars" role="img" aria-label="4 out of 5"><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star"></span></div>
+    <h4>Warm, but runs small</h4>
+    <p>Same as the others said. Hood is great.</p>
+    <button class="helpful">Helpful <span>2</span></button>
+  </article>
+</section>
+
+--- edit: helpful-on-second-review
+kind: class-toggle, text-edit
+actor: user
+note: A shopper marks the second review helpful; its count goes from 6 to 7 and the button gets is-voted.
+---
+<section class="reviews">
+  <header class="reviews__summary"><span class="avg">4.0</span> <span class="count">3 reviews</span></header>
+  <article class="review" sid="rv-1">
+    <div class="stars" role="img" aria-label="5 out of 5"><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span></div>
+    <h4>Kept me warm at −12 °C</h4>
+    <p>Packs small; the zip is a bit stiff.</p>
+    <button class="helpful">Helpful <span>14</span></button>
+  </article>
+  <article class="review" sid="rv-2">
+    <div class="stars" role="img" aria-label="4 out of 5"><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star"></span></div>
+    <h4>Warm, but runs small</h4>
+    <p>Order one size up if you layer.</p>
+    <button class="helpful is-voted">Helpful <span>7</span></button>
+  </article>
+  <article class="review" sid="rv-3">
+    <div class="stars" role="img" aria-label="3 out of 5"><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star"></span><span class="star"></span></div>
+    <h4>Warm, but runs small</h4>
+    <p>Same as the others said. Hood is great.</p>
+    <button class="helpful">Helpful <span>2</span></button>
+  </article>
+</section>
+
+--- edit: new-two-star-review
+kind: insert-element, text-edit
+actor: user
+note: A new two-star review titled "Warm, but runs small" (the third with that title) is posted at the top; the average becomes 3.5 over 4 reviews.
+---
+<section class="reviews">
+  <header class="reviews__summary"><span class="avg">3.5</span> <span class="count">4 reviews</span></header>
+  <article class="review" sid="rv-4">
+    <div class="stars" role="img" aria-label="2 out of 5"><span class="star is-on"></span><span class="star is-on"></span><span class="star"></span><span class="star"></span><span class="star"></span></div>
+    <h4>Warm, but runs small</h4>
+    <p>Returned it. Sleeves too short.</p>
+    <button class="helpful">Helpful <span>0</span></button>
+  </article>
+  <article class="review" sid="rv-1">
+    <div class="stars" role="img" aria-label="5 out of 5"><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span></div>
+    <h4>Kept me warm at −12 °C</h4>
+    <p>Packs small; the zip is a bit stiff.</p>
+    <button class="helpful">Helpful <span>14</span></button>
+  </article>
+  <article class="review" sid="rv-2">
+    <div class="stars" role="img" aria-label="4 out of 5"><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star"></span></div>
+    <h4>Warm, but runs small</h4>
+    <p>Order one size up if you layer.</p>
+    <button class="helpful">Helpful <span>6</span></button>
+  </article>
+  <article class="review" sid="rv-3">
+    <div class="stars" role="img" aria-label="3 out of 5"><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star"></span><span class="star"></span></div>
+    <h4>Warm, but runs small</h4>
+    <p>Same as the others said. Hood is great.</p>
+    <button class="helpful">Helpful <span>2</span></button>
+  </article>
+</section>
+
+--- edit: sort-lowest-first
+kind: reorder
+actor: user
+note: Sorts by rating, lowest first, which reverses the three reviews.
+---
+<section class="reviews">
+  <header class="reviews__summary"><span class="avg">4.0</span> <span class="count">3 reviews</span></header>
+  <article class="review" sid="rv-3">
+    <div class="stars" role="img" aria-label="3 out of 5"><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star"></span><span class="star"></span></div>
+    <h4>Warm, but runs small</h4>
+    <p>Same as the others said. Hood is great.</p>
+    <button class="helpful">Helpful <span>2</span></button>
+  </article>
+  <article class="review" sid="rv-2">
+    <div class="stars" role="img" aria-label="4 out of 5"><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star"></span></div>
+    <h4>Warm, but runs small</h4>
+    <p>Order one size up if you layer.</p>
+    <button class="helpful">Helpful <span>6</span></button>
+  </article>
+  <article class="review" sid="rv-1">
+    <div class="stars" role="img" aria-label="5 out of 5"><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span></div>
+    <h4>Kept me warm at −12 °C</h4>
+    <p>Packs small; the zip is a bit stiff.</p>
+    <button class="helpful">Helpful <span>14</span></button>
+  </article>
+</section>
+
+--- edit: agent-stars-to-meter
+kind: restructure, retag, delete-element
+actor: agent
+note: An agent replaces each row of five star spans with a single meter element holding the rating.
+---
+<section class="reviews">
+  <header class="reviews__summary"><span class="avg">4.0</span> <span class="count">3 reviews</span></header>
+  <article class="review" sid="rv-1">
+    <meter class="stars" min="0" max="5" value="5">5 out of 5</meter>
+    <h4>Kept me warm at −12 °C</h4>
+    <p>Packs small; the zip is a bit stiff.</p>
+    <button class="helpful">Helpful <span>14</span></button>
+  </article>
+  <article class="review" sid="rv-2">
+    <meter class="stars" min="0" max="5" value="4">4 out of 5</meter>
+    <h4>Warm, but runs small</h4>
+    <p>Order one size up if you layer.</p>
+    <button class="helpful">Helpful <span>6</span></button>
+  </article>
+  <article class="review" sid="rv-3">
+    <meter class="stars" min="0" max="5" value="3">3 out of 5</meter>
+    <h4>Warm, but runs small</h4>
+    <p>Same as the others said. Hood is great.</p>
+    <button class="helpful">Helpful <span>2</span></button>
+  </article>
+</section>
+
+--- edit: editor-summary-to-bottom
+kind: reorder
+actor: editor
+note: A developer moves the rating summary header below the reviews in the template.
+---
+<section class="reviews">
+  <article class="review" sid="rv-1">
+    <div class="stars" role="img" aria-label="5 out of 5"><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span></div>
+    <h4>Kept me warm at −12 °C</h4>
+    <p>Packs small; the zip is a bit stiff.</p>
+    <button class="helpful">Helpful <span>14</span></button>
+  </article>
+  <article class="review" sid="rv-2">
+    <div class="stars" role="img" aria-label="4 out of 5"><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star"></span></div>
+    <h4>Warm, but runs small</h4>
+    <p>Order one size up if you layer.</p>
+    <button class="helpful">Helpful <span>6</span></button>
+  </article>
+  <article class="review" sid="rv-3">
+    <div class="stars" role="img" aria-label="3 out of 5"><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star"></span><span class="star"></span></div>
+    <h4>Warm, but runs small</h4>
+    <p>Same as the others said. Hood is great.</p>
+    <button class="helpful">Helpful <span>2</span></button>
+  </article>
+  <header class="reviews__summary"><span class="avg">4.0</span> <span class="count">3 reviews</span></header>
+</section>
+
+--- both: third-review-to-four-stars + helpful-on-second-review
+<section class="reviews">
+  <header class="reviews__summary"><span class="avg">4.3</span> <span class="count">3 reviews</span></header>
+  <article class="review" sid="rv-1">
+    <div class="stars" role="img" aria-label="5 out of 5"><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span></div>
+    <h4>Kept me warm at −12 °C</h4>
+    <p>Packs small; the zip is a bit stiff.</p>
+    <button class="helpful">Helpful <span>14</span></button>
+  </article>
+  <article class="review" sid="rv-2">
+    <div class="stars" role="img" aria-label="4 out of 5"><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star"></span></div>
+    <h4>Warm, but runs small</h4>
+    <p>Order one size up if you layer.</p>
+    <button class="helpful is-voted">Helpful <span>7</span></button>
+  </article>
+  <article class="review" sid="rv-3">
+    <div class="stars" role="img" aria-label="4 out of 5"><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star is-on"></span><span class="star"></span></div>
+    <h4>Warm, but runs small</h4>
+    <p>Same as the others said. Hood is great.</p>
+    <button class="helpful">Helpful <span>2</span></button>
+  </article>
+</section>
+
+=== base: recipe-tag-input-chips
+context: Tag field on a recipe editing form: removable chips in a list, a text entry for new tags, and a hidden input whose value lists every tag.
+tags: chips, tag-input, forms, form-state, has-ids, derived-values, pretty-printed
+
+--- before
+<form class="recipe-meta">
+  <label for="tag-entry">Tags</label>
+  <div class="tag-input" data-for="tags">
+    <ul class="tag-input__chips">
+      <li class="chip" sid="tg-soup"><span>soup</span><button type="button" aria-label="Remove soup">×</button></li>
+      <li class="chip" sid="tg-vegan"><span>vegan</span><button type="button" aria-label="Remove vegan">×</button></li>
+      <li class="chip" sid="tg-quick"><span>quick</span><button type="button" aria-label="Remove quick">×</button></li>
+      <li class="chip" sid="tg-winter"><span>Winter</span><button type="button" aria-label="Remove Winter">×</button></li>
+    </ul>
+    <input id="tag-entry" type="text" placeholder="Add a tag" value="">
+  </div>
+  <input type="hidden" name="tags" id="tags" value="soup,vegan,quick,Winter">
+</form>
+
+--- edit: add-lentils-tag
+kind: insert-element, attr-change
+actor: user
+note: Types "lentils" and presses Enter; a new chip is added at the end and the hidden value gains ",lentils".
+---
+<form class="recipe-meta">
+  <label for="tag-entry">Tags</label>
+  <div class="tag-input" data-for="tags">
+    <ul class="tag-input__chips">
+      <li class="chip" sid="tg-soup"><span>soup</span><button type="button" aria-label="Remove soup">×</button></li>
+      <li class="chip" sid="tg-vegan"><span>vegan</span><button type="button" aria-label="Remove vegan">×</button></li>
+      <li class="chip" sid="tg-quick"><span>quick</span><button type="button" aria-label="Remove quick">×</button></li>
+      <li class="chip" sid="tg-winter"><span>Winter</span><button type="button" aria-label="Remove Winter">×</button></li>
+      <li class="chip" sid="tg-lentils"><span>lentils</span><button type="button" aria-label="Remove lentils">×</button></li>
+    </ul>
+    <input id="tag-entry" type="text" placeholder="Add a tag" value="">
+  </div>
+  <input type="hidden" name="tags" id="tags" value="soup,vegan,quick,Winter,lentils">
+</form>
+
+--- edit: remove-quick-tag
+kind: delete-element, attr-change
+actor: user
+note: Clicks × on the "quick" chip; the chip goes and the hidden value is rewritten without it.
+---
+<form class="recipe-meta">
+  <label for="tag-entry">Tags</label>
+  <div class="tag-input" data-for="tags">
+    <ul class="tag-input__chips">
+      <li class="chip" sid="tg-soup"><span>soup</span><button type="button" aria-label="Remove soup">×</button></li>
+      <li class="chip" sid="tg-vegan"><span>vegan</span><button type="button" aria-label="Remove vegan">×</button></li>
+      <li class="chip" sid="tg-winter"><span>Winter</span><button type="button" aria-label="Remove Winter">×</button></li>
+    </ul>
+    <input id="tag-entry" type="text" placeholder="Add a tag" value="">
+  </div>
+  <input type="hidden" name="tags" id="tags" value="soup,vegan,Winter">
+</form>
+
+--- edit: typing-in-tag-entry
+kind: form-state
+actor: user
+note: Has typed "glu" into the entry field without pressing Enter; the form writes it as the input's value.
+---
+<form class="recipe-meta">
+  <label for="tag-entry">Tags</label>
+  <div class="tag-input" data-for="tags">
+    <ul class="tag-input__chips">
+      <li class="chip" sid="tg-soup"><span>soup</span><button type="button" aria-label="Remove soup">×</button></li>
+      <li class="chip" sid="tg-vegan"><span>vegan</span><button type="button" aria-label="Remove vegan">×</button></li>
+      <li class="chip" sid="tg-quick"><span>quick</span><button type="button" aria-label="Remove quick">×</button></li>
+      <li class="chip" sid="tg-winter"><span>Winter</span><button type="button" aria-label="Remove Winter">×</button></li>
+    </ul>
+    <input id="tag-entry" type="text" placeholder="Add a tag" value="glu">
+  </div>
+  <input type="hidden" name="tags" id="tags" value="soup,vegan,quick,Winter">
+</form>
+
+--- edit: add-vegan-again-capitalised
+kind: insert-element, attr-change
+actor: user
+note: On another device, adds "Vegan" with a capital V, a near-duplicate of the existing "vegan" chip, at the end; the hidden value gains it too.
+---
+<form class="recipe-meta">
+  <label for="tag-entry">Tags</label>
+  <div class="tag-input" data-for="tags">
+    <ul class="tag-input__chips">
+      <li class="chip" sid="tg-soup"><span>soup</span><button type="button" aria-label="Remove soup">×</button></li>
+      <li class="chip" sid="tg-vegan"><span>vegan</span><button type="button" aria-label="Remove vegan">×</button></li>
+      <li class="chip" sid="tg-quick"><span>quick</span><button type="button" aria-label="Remove quick">×</button></li>
+      <li class="chip" sid="tg-winter"><span>Winter</span><button type="button" aria-label="Remove Winter">×</button></li>
+      <li class="chip" sid="tg-vegan-2"><span>Vegan</span><button type="button" aria-label="Remove Vegan">×</button></li>
+    </ul>
+    <input id="tag-entry" type="text" placeholder="Add a tag" value="">
+  </div>
+  <input type="hidden" name="tags" id="tags" value="soup,vegan,quick,Winter,Vegan">
+</form>
+
+--- edit: app-lowercases-tags
+kind: text-edit, attr-change
+actor: app
+note: On save the app normalises tags to lower case, changing "Winter" to "winter" in the chip, its remove label and the hidden value.
+---
+<form class="recipe-meta">
+  <label for="tag-entry">Tags</label>
+  <div class="tag-input" data-for="tags">
+    <ul class="tag-input__chips">
+      <li class="chip" sid="tg-soup"><span>soup</span><button type="button" aria-label="Remove soup">×</button></li>
+      <li class="chip" sid="tg-vegan"><span>vegan</span><button type="button" aria-label="Remove vegan">×</button></li>
+      <li class="chip" sid="tg-quick"><span>quick</span><button type="button" aria-label="Remove quick">×</button></li>
+      <li class="chip" sid="tg-winter"><span>winter</span><button type="button" aria-label="Remove winter">×</button></li>
+    </ul>
+    <input id="tag-entry" type="text" placeholder="Add a tag" value="">
+  </div>
+  <input type="hidden" name="tags" id="tags" value="soup,vegan,quick,winter">
+</form>
+
+--- edit: agent-chips-as-buttons
+kind: restructure, retag
+actor: agent
+note: An agent rewrites the chips as a div of buttons with list roles, each button removing its own tag.
+---
+<form class="recipe-meta">
+  <label for="tag-entry">Tags</label>
+  <div class="tag-input" data-for="tags">
+    <div class="tag-input__chips" role="list">
+      <button type="button" class="chip" role="listitem" aria-label="Remove soup" sid="tg-soup">soup <span aria-hidden="true">×</span></button>
+      <button type="button" class="chip" role="listitem" aria-label="Remove vegan" sid="tg-vegan">vegan <span aria-hidden="true">×</span></button>
+      <button type="button" class="chip" role="listitem" aria-label="Remove quick" sid="tg-quick">quick <span aria-hidden="true">×</span></button>
+      <button type="button" class="chip" role="listitem" aria-label="Remove Winter" sid="tg-winter">Winter <span aria-hidden="true">×</span></button>
+    </div>
+    <input id="tag-entry" type="text" placeholder="Add a tag" value="">
+  </div>
+  <input type="hidden" name="tags" id="tags" value="soup,vegan,quick,Winter">
+</form>
+
+--- both: add-lentils-tag + typing-in-tag-entry
+<form class="recipe-meta">
+  <label for="tag-entry">Tags</label>
+  <div class="tag-input" data-for="tags">
+    <ul class="tag-input__chips">
+      <li class="chip" sid="tg-soup"><span>soup</span><button type="button" aria-label="Remove soup">×</button></li>
+      <li class="chip" sid="tg-vegan"><span>vegan</span><button type="button" aria-label="Remove vegan">×</button></li>
+      <li class="chip" sid="tg-quick"><span>quick</span><button type="button" aria-label="Remove quick">×</button></li>
+      <li class="chip" sid="tg-winter"><span>Winter</span><button type="button" aria-label="Remove Winter">×</button></li>
+      <li class="chip" sid="tg-lentils"><span>lentils</span><button type="button" aria-label="Remove lentils">×</button></li>
+    </ul>
+    <input id="tag-entry" type="text" placeholder="Add a tag" value="glu">
+  </div>
+  <input type="hidden" name="tags" id="tags" value="soup,vegan,quick,Winter,lentils">
+</form>
+
+=== base: project-avatar-stacks
+context: Project list on a team dashboard where each project shows a member count and at most three avatars followed by a "+N" overflow marker; the same people appear on several projects.
+tags: avatars, repeated-small-items, compact, derived-counts, near-identical-siblings
+
+--- before
+<ul class="projects"><li class="project" sid="pj-atlas"><span class="project__name">Atlas redesign</span><span class="project__count">5 people</span><span class="stack"><img class="avatar" src="/a/kim.png" alt="Kim Moreau" sid="av-atlas-kim"><img class="avatar" src="/a/leo.png" alt="Leo Brandt" sid="av-atlas-leo"><img class="avatar" src="/a/ivy.png" alt="Ivy Chen" sid="av-atlas-ivy"><span class="stack__more">+2</span></span></li><li class="project" sid="pj-billing"><span class="project__name">Billing v2</span><span class="project__count">2 people</span><span class="stack"><img class="avatar" src="/a/leo.png" alt="Leo Brandt" sid="av-billing-leo"><img class="avatar" src="/a/kim.png" alt="Kim Moreau" sid="av-billing-kim"></span></li><li class="project" sid="pj-onboard"><span class="project__name">Onboarding emails</span><span class="project__count">4 people</span><span class="stack"><img class="avatar" src="/a/ivy.png" alt="Ivy Chen" sid="av-onboard-ivy"><img class="avatar" src="/a/noor.png" alt="Noor Haddad" sid="av-onboard-noor"><img class="avatar" src="/a/kim.png" alt="Kim Moreau" sid="av-onboard-kim"><span class="stack__more">+1</span></span></li></ul>
+
+--- edit: add-femi-to-billing
+kind: insert-element, text-edit
+actor: user
+note: Adds Femi to Billing v2; a third avatar appears and the count says 3 people.
+---
+<ul class="projects"><li class="project" sid="pj-atlas"><span class="project__name">Atlas redesign</span><span class="project__count">5 people</span><span class="stack"><img class="avatar" src="/a/kim.png" alt="Kim Moreau" sid="av-atlas-kim"><img class="avatar" src="/a/leo.png" alt="Leo Brandt" sid="av-atlas-leo"><img class="avatar" src="/a/ivy.png" alt="Ivy Chen" sid="av-atlas-ivy"><span class="stack__more">+2</span></span></li><li class="project" sid="pj-billing"><span class="project__name">Billing v2</span><span class="project__count">3 people</span><span class="stack"><img class="avatar" src="/a/leo.png" alt="Leo Brandt" sid="av-billing-leo"><img class="avatar" src="/a/kim.png" alt="Kim Moreau" sid="av-billing-kim"><img class="avatar" src="/a/femi.png" alt="Femi Adebayo" sid="av-billing-femi"></span></li><li class="project" sid="pj-onboard"><span class="project__name">Onboarding emails</span><span class="project__count">4 people</span><span class="stack"><img class="avatar" src="/a/ivy.png" alt="Ivy Chen" sid="av-onboard-ivy"><img class="avatar" src="/a/noor.png" alt="Noor Haddad" sid="av-onboard-noor"><img class="avatar" src="/a/kim.png" alt="Kim Moreau" sid="av-onboard-kim"><span class="stack__more">+1</span></span></li></ul>
+
+--- edit: add-ana-to-billing
+kind: insert-element, text-edit
+actor: user
+note: At the same moment a manager in another tab adds Ana to Billing v2, putting her avatar in the same third position.
+---
+<ul class="projects"><li class="project" sid="pj-atlas"><span class="project__name">Atlas redesign</span><span class="project__count">5 people</span><span class="stack"><img class="avatar" src="/a/kim.png" alt="Kim Moreau" sid="av-atlas-kim"><img class="avatar" src="/a/leo.png" alt="Leo Brandt" sid="av-atlas-leo"><img class="avatar" src="/a/ivy.png" alt="Ivy Chen" sid="av-atlas-ivy"><span class="stack__more">+2</span></span></li><li class="project" sid="pj-billing"><span class="project__name">Billing v2</span><span class="project__count">3 people</span><span class="stack"><img class="avatar" src="/a/leo.png" alt="Leo Brandt" sid="av-billing-leo"><img class="avatar" src="/a/kim.png" alt="Kim Moreau" sid="av-billing-kim"><img class="avatar" src="/a/ana.png" alt="Ana Souza" sid="av-billing-ana"></span></li><li class="project" sid="pj-onboard"><span class="project__name">Onboarding emails</span><span class="project__count">4 people</span><span class="stack"><img class="avatar" src="/a/ivy.png" alt="Ivy Chen" sid="av-onboard-ivy"><img class="avatar" src="/a/noor.png" alt="Noor Haddad" sid="av-onboard-noor"><img class="avatar" src="/a/kim.png" alt="Kim Moreau" sid="av-onboard-kim"><span class="stack__more">+1</span></span></li></ul>
+
+--- edit: remove-leo-from-atlas
+kind: delete-element, insert-element, text-edit
+actor: user
+note: Removes Leo from Atlas; Noor moves out of the overflow into the visible stack, the marker becomes +1 and the count 4 people.
+---
+<ul class="projects"><li class="project" sid="pj-atlas"><span class="project__name">Atlas redesign</span><span class="project__count">4 people</span><span class="stack"><img class="avatar" src="/a/kim.png" alt="Kim Moreau" sid="av-atlas-kim"><img class="avatar" src="/a/ivy.png" alt="Ivy Chen" sid="av-atlas-ivy"><img class="avatar" src="/a/noor.png" alt="Noor Haddad" sid="av-atlas-noor"><span class="stack__more">+1</span></span></li><li class="project" sid="pj-billing"><span class="project__name">Billing v2</span><span class="project__count">2 people</span><span class="stack"><img class="avatar" src="/a/leo.png" alt="Leo Brandt" sid="av-billing-leo"><img class="avatar" src="/a/kim.png" alt="Kim Moreau" sid="av-billing-kim"></span></li><li class="project" sid="pj-onboard"><span class="project__name">Onboarding emails</span><span class="project__count">4 people</span><span class="stack"><img class="avatar" src="/a/ivy.png" alt="Ivy Chen" sid="av-onboard-ivy"><img class="avatar" src="/a/noor.png" alt="Noor Haddad" sid="av-onboard-noor"><img class="avatar" src="/a/kim.png" alt="Kim Moreau" sid="av-onboard-kim"><span class="stack__more">+1</span></span></li></ul>
+
+--- edit: app-sorts-by-activity
+kind: reorder
+actor: app
+note: The dashboard re-sorts the Onboarding emails avatars by recent activity, putting Kim first.
+---
+<ul class="projects"><li class="project" sid="pj-atlas"><span class="project__name">Atlas redesign</span><span class="project__count">5 people</span><span class="stack"><img class="avatar" src="/a/kim.png" alt="Kim Moreau" sid="av-atlas-kim"><img class="avatar" src="/a/leo.png" alt="Leo Brandt" sid="av-atlas-leo"><img class="avatar" src="/a/ivy.png" alt="Ivy Chen" sid="av-atlas-ivy"><span class="stack__more">+2</span></span></li><li class="project" sid="pj-billing"><span class="project__name">Billing v2</span><span class="project__count">2 people</span><span class="stack"><img class="avatar" src="/a/leo.png" alt="Leo Brandt" sid="av-billing-leo"><img class="avatar" src="/a/kim.png" alt="Kim Moreau" sid="av-billing-kim"></span></li><li class="project" sid="pj-onboard"><span class="project__name">Onboarding emails</span><span class="project__count">4 people</span><span class="stack"><img class="avatar" src="/a/kim.png" alt="Kim Moreau" sid="av-onboard-kim"><img class="avatar" src="/a/ivy.png" alt="Ivy Chen" sid="av-onboard-ivy"><img class="avatar" src="/a/noor.png" alt="Noor Haddad" sid="av-onboard-noor"><span class="stack__more">+1</span></span></li></ul>
+
+--- edit: agent-adds-avatar-titles
+kind: attr-change
+actor: agent
+note: An agent adds a title tooltip with the full name to every avatar image.
+---
+<ul class="projects"><li class="project" sid="pj-atlas"><span class="project__name">Atlas redesign</span><span class="project__count">5 people</span><span class="stack"><img class="avatar" src="/a/kim.png" alt="Kim Moreau" title="Kim Moreau" sid="av-atlas-kim"><img class="avatar" src="/a/leo.png" alt="Leo Brandt" title="Leo Brandt" sid="av-atlas-leo"><img class="avatar" src="/a/ivy.png" alt="Ivy Chen" title="Ivy Chen" sid="av-atlas-ivy"><span class="stack__more">+2</span></span></li><li class="project" sid="pj-billing"><span class="project__name">Billing v2</span><span class="project__count">2 people</span><span class="stack"><img class="avatar" src="/a/leo.png" alt="Leo Brandt" title="Leo Brandt" sid="av-billing-leo"><img class="avatar" src="/a/kim.png" alt="Kim Moreau" title="Kim Moreau" sid="av-billing-kim"></span></li><li class="project" sid="pj-onboard"><span class="project__name">Onboarding emails</span><span class="project__count">4 people</span><span class="stack"><img class="avatar" src="/a/ivy.png" alt="Ivy Chen" title="Ivy Chen" sid="av-onboard-ivy"><img class="avatar" src="/a/noor.png" alt="Noor Haddad" title="Noor Haddad" sid="av-onboard-noor"><img class="avatar" src="/a/kim.png" alt="Kim Moreau" title="Kim Moreau" sid="av-onboard-kim"><span class="stack__more">+1</span></span></li></ul>
+
+--- edit: editor-avatars-to-webp
+kind: attr-change
+actor: editor
+note: A find-and-replace switches every avatar file from .png to .webp.
+---
+<ul class="projects"><li class="project" sid="pj-atlas"><span class="project__name">Atlas redesign</span><span class="project__count">5 people</span><span class="stack"><img class="avatar" src="/a/kim.webp" alt="Kim Moreau" sid="av-atlas-kim"><img class="avatar" src="/a/leo.webp" alt="Leo Brandt" sid="av-atlas-leo"><img class="avatar" src="/a/ivy.webp" alt="Ivy Chen" sid="av-atlas-ivy"><span class="stack__more">+2</span></span></li><li class="project" sid="pj-billing"><span class="project__name">Billing v2</span><span class="project__count">2 people</span><span class="stack"><img class="avatar" src="/a/leo.webp" alt="Leo Brandt" sid="av-billing-leo"><img class="avatar" src="/a/kim.webp" alt="Kim Moreau" sid="av-billing-kim"></span></li><li class="project" sid="pj-onboard"><span class="project__name">Onboarding emails</span><span class="project__count">4 people</span><span class="stack"><img class="avatar" src="/a/ivy.webp" alt="Ivy Chen" sid="av-onboard-ivy"><img class="avatar" src="/a/noor.webp" alt="Noor Haddad" sid="av-onboard-noor"><img class="avatar" src="/a/kim.webp" alt="Kim Moreau" sid="av-onboard-kim"><span class="stack__more">+1</span></span></li></ul>
+
+--- both: remove-leo-from-atlas + app-sorts-by-activity
+<ul class="projects"><li class="project" sid="pj-atlas"><span class="project__name">Atlas redesign</span><span class="project__count">4 people</span><span class="stack"><img class="avatar" src="/a/kim.png" alt="Kim Moreau" sid="av-atlas-kim"><img class="avatar" src="/a/ivy.png" alt="Ivy Chen" sid="av-atlas-ivy"><img class="avatar" src="/a/noor.png" alt="Noor Haddad" sid="av-atlas-noor"><span class="stack__more">+1</span></span></li><li class="project" sid="pj-billing"><span class="project__name">Billing v2</span><span class="project__count">2 people</span><span class="stack"><img class="avatar" src="/a/leo.png" alt="Leo Brandt" sid="av-billing-leo"><img class="avatar" src="/a/kim.png" alt="Kim Moreau" sid="av-billing-kim"></span></li><li class="project" sid="pj-onboard"><span class="project__name">Onboarding emails</span><span class="project__count">4 people</span><span class="stack"><img class="avatar" src="/a/kim.png" alt="Kim Moreau" sid="av-onboard-kim"><img class="avatar" src="/a/ivy.png" alt="Ivy Chen" sid="av-onboard-ivy"><img class="avatar" src="/a/noor.png" alt="Noor Haddad" sid="av-onboard-noor"><span class="stack__more">+1</span></span></li></ul>

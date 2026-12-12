@@ -1,0 +1,599 @@
+=== base: tea-house-menu-chinese
+context: A spring tea menu for a tea house in Chinese, with two Longjing entries whose names and descriptions differ by one or two characters.
+tags: cjk, no-word-boundaries, near-identical-siblings, compact
+
+--- before
+<section class="menu" lang="zh-Hans"><h2 class="menu__title">茶单 · 春季</h2><ul class="menu__list"><li class="tea" sid="longjing-a"><span class="tea__name">西湖龙井（明前）</span><span class="tea__price">¥68</span><p class="tea__desc">清明前采摘的嫩芽，豆香明显，宜用八十度水冲泡。</p></li><li class="tea" sid="longjing-b"><span class="tea__name">西湖龙井（雨前）</span><span class="tea__price">¥48</span><p class="tea__desc">谷雨前采摘，滋味更浓，宜用八十五度水冲泡。</p></li><li class="tea" sid="tieguanyin"><span class="tea__name">安溪铁观音</span><span class="tea__price">¥58</span><p class="tea__desc">兰花香，回甘持久，可冲泡七次以上。</p></li><li class="tea" sid="puer"><span class="tea__name">云南普洱（熟茶）</span><span class="tea__price">¥42</span><p class="tea__desc">陈放五年，汤色红浓，适合饭后饮用。</p></li></ul><p class="menu__note" sid="note">每壶可续水两次。</p></section>
+
+--- edit: user-lowers-mingqian-temperature
+kind: text-edit
+actor: user
+note: The owner changes the water temperature for the first Longjing from 八十 to 七十五 inside a sentence with no spaces; the second Longjing says 八十五 and must not change.
+---
+<section class="menu" lang="zh-Hans"><h2 class="menu__title">茶单 · 春季</h2><ul class="menu__list"><li class="tea" sid="longjing-a"><span class="tea__name">西湖龙井（明前）</span><span class="tea__price">¥68</span><p class="tea__desc">清明前采摘的嫩芽，豆香明显，宜用七十五度水冲泡。</p></li><li class="tea" sid="longjing-b"><span class="tea__name">西湖龙井（雨前）</span><span class="tea__price">¥48</span><p class="tea__desc">谷雨前采摘，滋味更浓，宜用八十五度水冲泡。</p></li><li class="tea" sid="tieguanyin"><span class="tea__name">安溪铁观音</span><span class="tea__price">¥58</span><p class="tea__desc">兰花香，回甘持久，可冲泡七次以上。</p></li><li class="tea" sid="puer"><span class="tea__name">云南普洱（熟茶）</span><span class="tea__price">¥42</span><p class="tea__desc">陈放五年，汤色红浓，适合饭后饮用。</p></li></ul><p class="menu__note" sid="note">每壶可续水两次。</p></section>
+
+--- edit: user-raises-yuqian-price
+kind: text-edit
+actor: user
+note: The owner changes the price of the second Longjing from ¥48 to ¥52.
+---
+<section class="menu" lang="zh-Hans"><h2 class="menu__title">茶单 · 春季</h2><ul class="menu__list"><li class="tea" sid="longjing-a"><span class="tea__name">西湖龙井（明前）</span><span class="tea__price">¥68</span><p class="tea__desc">清明前采摘的嫩芽，豆香明显，宜用八十度水冲泡。</p></li><li class="tea" sid="longjing-b"><span class="tea__name">西湖龙井（雨前）</span><span class="tea__price">¥52</span><p class="tea__desc">谷雨前采摘，滋味更浓，宜用八十五度水冲泡。</p></li><li class="tea" sid="tieguanyin"><span class="tea__name">安溪铁观音</span><span class="tea__price">¥58</span><p class="tea__desc">兰花香，回甘持久，可冲泡七次以上。</p></li><li class="tea" sid="puer"><span class="tea__name">云南普洱（熟茶）</span><span class="tea__price">¥42</span><p class="tea__desc">陈放五年，汤色红浓，适合饭后饮用。</p></li></ul><p class="menu__note" sid="note">每壶可续水两次。</p></section>
+
+--- edit: agent-adds-pinyin-ruby
+kind: format-inline, wrap
+actor: agent
+note: An agent wraps the Chinese part of each tea name in ruby with pinyin readings.
+---
+<section class="menu" lang="zh-Hans"><h2 class="menu__title">茶单 · 春季</h2><ul class="menu__list"><li class="tea" sid="longjing-a"><span class="tea__name"><ruby>西湖龙井<rt>xī hú lóng jǐng</rt></ruby>（明前）</span><span class="tea__price">¥68</span><p class="tea__desc">清明前采摘的嫩芽，豆香明显，宜用八十度水冲泡。</p></li><li class="tea" sid="longjing-b"><span class="tea__name"><ruby>西湖龙井<rt>xī hú lóng jǐng</rt></ruby>（雨前）</span><span class="tea__price">¥48</span><p class="tea__desc">谷雨前采摘，滋味更浓，宜用八十五度水冲泡。</p></li><li class="tea" sid="tieguanyin"><span class="tea__name"><ruby>安溪铁观音<rt>ān xī tiě guān yīn</rt></ruby></span><span class="tea__price">¥58</span><p class="tea__desc">兰花香，回甘持久，可冲泡七次以上。</p></li><li class="tea" sid="puer"><span class="tea__name"><ruby>云南普洱<rt>yún nán pǔ ěr</rt></ruby>（熟茶）</span><span class="tea__price">¥42</span><p class="tea__desc">陈放五年，汤色红浓，适合饭后饮用。</p></li></ul><p class="menu__note" sid="note">每壶可续水两次。</p></section>
+
+--- edit: editor-converts-to-traditional
+kind: text-edit, multi
+actor: editor
+note: Someone runs a simplified-to-traditional conversion over the file, changing a few characters in almost every text node and the lang attribute.
+---
+<section class="menu" lang="zh-Hant"><h2 class="menu__title">茶單 · 春季</h2><ul class="menu__list"><li class="tea" sid="longjing-a"><span class="tea__name">西湖龍井（明前）</span><span class="tea__price">¥68</span><p class="tea__desc">清明前採摘的嫩芽，豆香明顯，宜用八十度水沖泡。</p></li><li class="tea" sid="longjing-b"><span class="tea__name">西湖龍井（雨前）</span><span class="tea__price">¥48</span><p class="tea__desc">穀雨前採摘，滋味更濃，宜用八十五度水沖泡。</p></li><li class="tea" sid="tieguanyin"><span class="tea__name">安溪鐵觀音</span><span class="tea__price">¥58</span><p class="tea__desc">蘭花香，回甘持久，可沖泡七次以上。</p></li><li class="tea" sid="puer"><span class="tea__name">雲南普洱（熟茶）</span><span class="tea__price">¥42</span><p class="tea__desc">陳放五年，湯色紅濃，適合飯後飲用。</p></li></ul><p class="menu__note" sid="note">每壺可續水兩次。</p></section>
+
+--- edit: app-marks-puer-sold-out
+kind: class-toggle, insert-element
+actor: app
+note: The shop system marks the Pu'er sold out and adds a 售罄 badge.
+---
+<section class="menu" lang="zh-Hans"><h2 class="menu__title">茶单 · 春季</h2><ul class="menu__list"><li class="tea" sid="longjing-a"><span class="tea__name">西湖龙井（明前）</span><span class="tea__price">¥68</span><p class="tea__desc">清明前采摘的嫩芽，豆香明显，宜用八十度水冲泡。</p></li><li class="tea" sid="longjing-b"><span class="tea__name">西湖龙井（雨前）</span><span class="tea__price">¥48</span><p class="tea__desc">谷雨前采摘，滋味更浓，宜用八十五度水冲泡。</p></li><li class="tea" sid="tieguanyin"><span class="tea__name">安溪铁观音</span><span class="tea__price">¥58</span><p class="tea__desc">兰花香，回甘持久，可冲泡七次以上。</p></li><li class="tea tea--sold-out" sid="puer"><span class="tea__name">云南普洱（熟茶）</span><span class="tea__badge">售罄</span><span class="tea__price">¥42</span><p class="tea__desc">陈放五年，汤色红浓，适合饭后饮用。</p></li></ul><p class="menu__note" sid="note">每壶可续水两次。</p></section>
+
+--- edit: user-drags-yuqian-first
+kind: reorder
+actor: user
+note: The owner drags the second Longjing above the first.
+---
+<section class="menu" lang="zh-Hans"><h2 class="menu__title">茶单 · 春季</h2><ul class="menu__list"><li class="tea" sid="longjing-b"><span class="tea__name">西湖龙井（雨前）</span><span class="tea__price">¥48</span><p class="tea__desc">谷雨前采摘，滋味更浓，宜用八十五度水冲泡。</p></li><li class="tea" sid="longjing-a"><span class="tea__name">西湖龙井（明前）</span><span class="tea__price">¥68</span><p class="tea__desc">清明前采摘的嫩芽，豆香明显，宜用八十度水冲泡。</p></li><li class="tea" sid="tieguanyin"><span class="tea__name">安溪铁观音</span><span class="tea__price">¥58</span><p class="tea__desc">兰花香，回甘持久，可冲泡七次以上。</p></li><li class="tea" sid="puer"><span class="tea__name">云南普洱（熟茶）</span><span class="tea__price">¥42</span><p class="tea__desc">陈放五年，汤色红浓，适合饭后饮用。</p></li></ul><p class="menu__note" sid="note">每壶可续水两次。</p></section>
+
+--- both: user-raises-yuqian-price + app-marks-puer-sold-out
+<section class="menu" lang="zh-Hans"><h2 class="menu__title">茶单 · 春季</h2><ul class="menu__list"><li class="tea" sid="longjing-a"><span class="tea__name">西湖龙井（明前）</span><span class="tea__price">¥68</span><p class="tea__desc">清明前采摘的嫩芽，豆香明显，宜用八十度水冲泡。</p></li><li class="tea" sid="longjing-b"><span class="tea__name">西湖龙井（雨前）</span><span class="tea__price">¥52</span><p class="tea__desc">谷雨前采摘，滋味更浓，宜用八十五度水冲泡。</p></li><li class="tea" sid="tieguanyin"><span class="tea__name">安溪铁观音</span><span class="tea__price">¥58</span><p class="tea__desc">兰花香，回甘持久，可冲泡七次以上。</p></li><li class="tea tea--sold-out" sid="puer"><span class="tea__name">云南普洱（熟茶）</span><span class="tea__badge">售罄</span><span class="tea__price">¥42</span><p class="tea__desc">陈放五年，汤色红浓，适合饭后饮用。</p></li></ul><p class="menu__note" sid="note">每壶可续水两次。</p></section>
+
+=== base: japanese-meeting-minutes
+context: Meeting minutes in Japanese typed into a contenteditable area, with kanji numbers, full-width punctuation and an ideographic space.
+tags: cjk, contenteditable, split-join, pretty-printed
+
+--- before
+<article class="note-page">
+<header class="note-page__head"><span class="crumb">総務部</span> / <span class="crumb">議事録</span></header>
+<div class="minutes" contenteditable="true" lang="ja">
+  <h2 sid="title">定例会議メモ　2026年3月12日</h2>
+  <ul class="attendees" sid="attendees">
+    <li sid="a-sato">佐藤（司会）</li>
+    <li sid="a-suzuki">鈴木</li>
+    <li sid="a-takahashi">高橋</li>
+  </ul>
+  <ol class="items" sid="items">
+    <li sid="i1">新しい会計ソフトの導入は四月からとする。担当は鈴木さん。</li>
+    <li sid="i2">倉庫の棚卸しは三月二十日に実施する。</li>
+    <li sid="i3">次回の会議は三月二十六日、午前十時から。</li>
+  </ol>
+  <p class="todo" sid="todo">宿題：見積書を二社から取り寄せる。</p>
+</div>
+</article>
+
+--- edit: user-splits-first-item
+kind: split-block
+actor: user
+note: The note taker presses Enter after the first sentence of item 1, so the person in charge moves to a new list item.
+---
+<article class="note-page">
+<header class="note-page__head"><span class="crumb">総務部</span> / <span class="crumb">議事録</span></header>
+<div class="minutes" contenteditable="true" lang="ja">
+  <h2 sid="title">定例会議メモ　2026年3月12日</h2>
+  <ul class="attendees" sid="attendees">
+    <li sid="a-sato">佐藤（司会）</li>
+    <li sid="a-suzuki">鈴木</li>
+    <li sid="a-takahashi">高橋</li>
+  </ul>
+  <ol class="items" sid="items">
+    <li sid="i1">新しい会計ソフトの導入は四月からとする。</li>
+    <li sid="i1b">担当は鈴木さん。</li>
+    <li sid="i2">倉庫の棚卸しは三月二十日に実施する。</li>
+    <li sid="i3">次回の会議は三月二十六日、午前十時から。</li>
+  </ol>
+  <p class="todo" sid="todo">宿題：見積書を二社から取り寄せる。</p>
+</div>
+</article>
+
+--- edit: user-moves-stocktake-date
+kind: text-insert
+actor: user
+note: The note taker changes the stocktake date from 三月二十日 to 三月二十一日 by inserting one character.
+---
+<article class="note-page">
+<header class="note-page__head"><span class="crumb">総務部</span> / <span class="crumb">議事録</span></header>
+<div class="minutes" contenteditable="true" lang="ja">
+  <h2 sid="title">定例会議メモ　2026年3月12日</h2>
+  <ul class="attendees" sid="attendees">
+    <li sid="a-sato">佐藤（司会）</li>
+    <li sid="a-suzuki">鈴木</li>
+    <li sid="a-takahashi">高橋</li>
+  </ul>
+  <ol class="items" sid="items">
+    <li sid="i1">新しい会計ソフトの導入は四月からとする。担当は鈴木さん。</li>
+    <li sid="i2">倉庫の棚卸しは三月二十一日に実施する。</li>
+    <li sid="i3">次回の会議は三月二十六日、午前十時から。</li>
+  </ol>
+  <p class="todo" sid="todo">宿題：見積書を二社から取り寄せる。</p>
+</div>
+</article>
+
+--- edit: agent-arabic-numerals
+kind: text-edit, multi
+actor: agent
+note: An agent rewrites every kanji number as Arabic digits across the minutes.
+---
+<article class="note-page">
+<header class="note-page__head"><span class="crumb">総務部</span> / <span class="crumb">議事録</span></header>
+<div class="minutes" contenteditable="true" lang="ja">
+  <h2 sid="title">定例会議メモ　2026年3月12日</h2>
+  <ul class="attendees" sid="attendees">
+    <li sid="a-sato">佐藤（司会）</li>
+    <li sid="a-suzuki">鈴木</li>
+    <li sid="a-takahashi">高橋</li>
+  </ul>
+  <ol class="items" sid="items">
+    <li sid="i1">新しい会計ソフトの導入は4月からとする。担当は鈴木さん。</li>
+    <li sid="i2">倉庫の棚卸しは3月20日に実施する。</li>
+    <li sid="i3">次回の会議は3月26日、午前10時から。</li>
+  </ol>
+  <p class="todo" sid="todo">宿題：見積書を2社から取り寄せる。</p>
+</div>
+</article>
+
+--- edit: editor-adds-online-attendee
+kind: insert-element
+actor: editor
+note: Someone adds an attendee who joined online at the end of the attendee list.
+---
+<article class="note-page">
+<header class="note-page__head"><span class="crumb">総務部</span> / <span class="crumb">議事録</span></header>
+<div class="minutes" contenteditable="true" lang="ja">
+  <h2 sid="title">定例会議メモ　2026年3月12日</h2>
+  <ul class="attendees" sid="attendees">
+    <li sid="a-sato">佐藤（司会）</li>
+    <li sid="a-suzuki">鈴木</li>
+    <li sid="a-takahashi">高橋</li>
+    <li sid="a-ito">伊藤（オンライン）</li>
+  </ul>
+  <ol class="items" sid="items">
+    <li sid="i1">新しい会計ソフトの導入は四月からとする。担当は鈴木さん。</li>
+    <li sid="i2">倉庫の棚卸しは三月二十日に実施する。</li>
+    <li sid="i3">次回の会議は三月二十六日、午前十時から。</li>
+  </ol>
+  <p class="todo" sid="todo">宿題：見積書を二社から取り寄せる。</p>
+</div>
+</article>
+
+--- edit: user-joins-items-two-three
+kind: join-block
+actor: user
+note: The note taker presses Backspace at the start of item 3, which joins it onto the end of item 2.
+---
+<article class="note-page">
+<header class="note-page__head"><span class="crumb">総務部</span> / <span class="crumb">議事録</span></header>
+<div class="minutes" contenteditable="true" lang="ja">
+  <h2 sid="title">定例会議メモ　2026年3月12日</h2>
+  <ul class="attendees" sid="attendees">
+    <li sid="a-sato">佐藤（司会）</li>
+    <li sid="a-suzuki">鈴木</li>
+    <li sid="a-takahashi">高橋</li>
+  </ul>
+  <ol class="items" sid="items">
+    <li sid="i1">新しい会計ソフトの導入は四月からとする。担当は鈴木さん。</li>
+    <li sid="i2">倉庫の棚卸しは三月二十日に実施する。次回の会議は三月二十六日、午前十時から。</li>
+  </ol>
+  <p class="todo" sid="todo">宿題：見積書を二社から取り寄せる。</p>
+</div>
+</article>
+
+--- edit: app-nfkc-normalizes-width
+kind: text-edit
+actor: app
+note: A save hook applies NFKC normalization, turning the full-width space, parentheses and colon into their ASCII forms.
+---
+<article class="note-page">
+<header class="note-page__head"><span class="crumb">総務部</span> / <span class="crumb">議事録</span></header>
+<div class="minutes" contenteditable="true" lang="ja">
+  <h2 sid="title">定例会議メモ 2026年3月12日</h2>
+  <ul class="attendees" sid="attendees">
+    <li sid="a-sato">佐藤(司会)</li>
+    <li sid="a-suzuki">鈴木</li>
+    <li sid="a-takahashi">高橋</li>
+  </ul>
+  <ol class="items" sid="items">
+    <li sid="i1">新しい会計ソフトの導入は四月からとする。担当は鈴木さん。</li>
+    <li sid="i2">倉庫の棚卸しは三月二十日に実施する。</li>
+    <li sid="i3">次回の会議は三月二十六日、午前十時から。</li>
+  </ol>
+  <p class="todo" sid="todo">宿題:見積書を二社から取り寄せる。</p>
+</div>
+</article>
+
+--- both: user-splits-first-item + editor-adds-online-attendee
+<article class="note-page">
+<header class="note-page__head"><span class="crumb">総務部</span> / <span class="crumb">議事録</span></header>
+<div class="minutes" contenteditable="true" lang="ja">
+  <h2 sid="title">定例会議メモ　2026年3月12日</h2>
+  <ul class="attendees" sid="attendees">
+    <li sid="a-sato">佐藤（司会）</li>
+    <li sid="a-suzuki">鈴木</li>
+    <li sid="a-takahashi">高橋</li>
+    <li sid="a-ito">伊藤（オンライン）</li>
+  </ul>
+  <ol class="items" sid="items">
+    <li sid="i1">新しい会計ソフトの導入は四月からとする。</li>
+    <li sid="i1b">担当は鈴木さん。</li>
+    <li sid="i2">倉庫の棚卸しは三月二十日に実施する。</li>
+    <li sid="i3">次回の会議は三月二十六日、午前十時から。</li>
+  </ol>
+  <p class="todo" sid="todo">宿題：見積書を二社から取り寄せる。</p>
+</div>
+</article>
+
+=== base: guesthouse-welcome-thai-arabic-hebrew
+context: A guesthouse welcome card with Thai, Arabic and Hebrew blocks that each hold the same Wi-Fi password.
+tags: rtl, thai, no-word-boundaries, invisible-characters, pretty-printed
+
+--- before
+<section class="welcome">
+  <h2 sid="heading">Welcome to Baan Suan Guesthouse</h2>
+  <div class="lang-block" lang="th" sid="th">
+    <h3>ยินดีต้อนรับ</h3>
+    <p sid="th-wifi">รหัสไวไฟคือ <b>suan2026</b> อาหารเช้าเสิร์ฟเวลาเจ็ดโมงถึงสิบโมงเช้า</p>
+  </div>
+  <div class="lang-block" lang="ar" dir="rtl" sid="ar">
+    <h3>أهلاً وسهلاً</h3>
+    <p sid="ar-wifi">كلمة مرور الواي فاي هي <b dir="ltr">suan2026</b>. الإفطار من السابعة حتى العاشرة صباحاً.</p>
+  </div>
+  <div class="lang-block" lang="he" dir="rtl" sid="he">
+    <h3>ברוכים הבאים</h3>
+    <p sid="he-wifi">הסיסמה לוויי-פיי היא <b dir="ltr">suan2026</b>. ארוחת הבוקר מ-7:00 עד 10:00.</p>
+  </div>
+  <p class="contact" sid="contact">Front desk: <a href="tel:+6653201445">+66 53 201 445</a></p>
+</section>
+
+--- edit: app-rotates-wifi-password
+kind: text-edit
+actor: app
+note: The property system rotates the Wi-Fi password, changing one digit in the same word in all three languages.
+---
+<section class="welcome">
+  <h2 sid="heading">Welcome to Baan Suan Guesthouse</h2>
+  <div class="lang-block" lang="th" sid="th">
+    <h3>ยินดีต้อนรับ</h3>
+    <p sid="th-wifi">รหัสไวไฟคือ <b>suan2027</b> อาหารเช้าเสิร์ฟเวลาเจ็ดโมงถึงสิบโมงเช้า</p>
+  </div>
+  <div class="lang-block" lang="ar" dir="rtl" sid="ar">
+    <h3>أهلاً وسهلاً</h3>
+    <p sid="ar-wifi">كلمة مرور الواي فاي هي <b dir="ltr">suan2027</b>. الإفطار من السابعة حتى العاشرة صباحاً.</p>
+  </div>
+  <div class="lang-block" lang="he" dir="rtl" sid="he">
+    <h3>ברוכים הבאים</h3>
+    <p sid="he-wifi">הסיסמה לוויי-פיי היא <b dir="ltr">suan2027</b>. ארוחת הבוקר מ-7:00 עד 10:00.</p>
+  </div>
+  <p class="contact" sid="contact">Front desk: <a href="tel:+6653201445">+66 53 201 445</a></p>
+</section>
+
+--- edit: user-edits-thai-breakfast
+kind: text-edit
+actor: user
+note: The manager changes the Thai breakfast start from seven to half past six inside a Thai sentence with no spaces between words.
+---
+<section class="welcome">
+  <h2 sid="heading">Welcome to Baan Suan Guesthouse</h2>
+  <div class="lang-block" lang="th" sid="th">
+    <h3>ยินดีต้อนรับ</h3>
+    <p sid="th-wifi">รหัสไวไฟคือ <b>suan2026</b> อาหารเช้าเสิร์ฟเวลาหกโมงครึ่งถึงสิบโมงเช้า</p>
+  </div>
+  <div class="lang-block" lang="ar" dir="rtl" sid="ar">
+    <h3>أهلاً وسهلاً</h3>
+    <p sid="ar-wifi">كلمة مرور الواي فاي هي <b dir="ltr">suan2026</b>. الإفطار من السابعة حتى العاشرة صباحاً.</p>
+  </div>
+  <div class="lang-block" lang="he" dir="rtl" sid="he">
+    <h3>ברוכים הבאים</h3>
+    <p sid="he-wifi">הסיסמה לוויי-פיי היא <b dir="ltr">suan2026</b>. ארוחת הבוקר מ-7:00 עד 10:00.</p>
+  </div>
+  <p class="contact" sid="contact">Front desk: <a href="tel:+6653201445">+66 53 201 445</a></p>
+</section>
+
+--- edit: agent-adds-english-block-and-bdi
+kind: insert-element, wrap
+actor: agent
+note: An agent adds an English block before the Thai one and wraps each password in a bdi element.
+---
+<section class="welcome">
+  <h2 sid="heading">Welcome to Baan Suan Guesthouse</h2>
+  <div class="lang-block" lang="en" sid="en">
+    <h3>Welcome</h3>
+    <p sid="en-wifi">The Wi-Fi password is <bdi><b>suan2026</b></bdi>. Breakfast is served from 7 to 10 am.</p>
+  </div>
+  <div class="lang-block" lang="th" sid="th">
+    <h3>ยินดีต้อนรับ</h3>
+    <p sid="th-wifi">รหัสไวไฟคือ <bdi><b>suan2026</b></bdi> อาหารเช้าเสิร์ฟเวลาเจ็ดโมงถึงสิบโมงเช้า</p>
+  </div>
+  <div class="lang-block" lang="ar" dir="rtl" sid="ar">
+    <h3>أهلاً وسهلاً</h3>
+    <p sid="ar-wifi">كلمة مرور الواي فاي هي <bdi><b dir="ltr">suan2026</b></bdi>. الإفطار من السابعة حتى العاشرة صباحاً.</p>
+  </div>
+  <div class="lang-block" lang="he" dir="rtl" sid="he">
+    <h3>ברוכים הבאים</h3>
+    <p sid="he-wifi">הסיסמה לוויי-פיי היא <bdi><b dir="ltr">suan2026</b></bdi>. ארוחת הבוקר מ-7:00 עד 10:00.</p>
+  </div>
+  <p class="contact" sid="contact">Front desk: <a href="tel:+6653201445">+66 53 201 445</a></p>
+</section>
+
+--- edit: editor-puts-hebrew-before-arabic
+kind: reorder
+actor: editor
+note: Someone cuts the Hebrew block and pastes it above the Arabic one.
+---
+<section class="welcome">
+  <h2 sid="heading">Welcome to Baan Suan Guesthouse</h2>
+  <div class="lang-block" lang="th" sid="th">
+    <h3>ยินดีต้อนรับ</h3>
+    <p sid="th-wifi">รหัสไวไฟคือ <b>suan2026</b> อาหารเช้าเสิร์ฟเวลาเจ็ดโมงถึงสิบโมงเช้า</p>
+  </div>
+  <div class="lang-block" lang="he" dir="rtl" sid="he">
+    <h3>ברוכים הבאים</h3>
+    <p sid="he-wifi">הסיסמה לוויי-פיי היא <b dir="ltr">suan2026</b>. ארוחת הבוקר מ-7:00 עד 10:00.</p>
+  </div>
+  <div class="lang-block" lang="ar" dir="rtl" sid="ar">
+    <h3>أهلاً وسهلاً</h3>
+    <p sid="ar-wifi">كلمة مرور الواي فاي هي <b dir="ltr">suan2026</b>. الإفطار من السابعة حتى العاشرة صباحاً.</p>
+  </div>
+  <p class="contact" sid="contact">Front desk: <a href="tel:+6653201445">+66 53 201 445</a></p>
+</section>
+
+--- edit: user-edits-hebrew-closing-time
+kind: text-edit
+actor: user
+note: The manager changes the Hebrew breakfast end time from 10:00 to 10:30.
+---
+<section class="welcome">
+  <h2 sid="heading">Welcome to Baan Suan Guesthouse</h2>
+  <div class="lang-block" lang="th" sid="th">
+    <h3>ยินดีต้อนรับ</h3>
+    <p sid="th-wifi">รหัสไวไฟคือ <b>suan2026</b> อาหารเช้าเสิร์ฟเวลาเจ็ดโมงถึงสิบโมงเช้า</p>
+  </div>
+  <div class="lang-block" lang="ar" dir="rtl" sid="ar">
+    <h3>أهلاً وسهلاً</h3>
+    <p sid="ar-wifi">كلمة مرور الواي فاي هي <b dir="ltr">suan2026</b>. الإفطار من السابعة حتى العاشرة صباحاً.</p>
+  </div>
+  <div class="lang-block" lang="he" dir="rtl" sid="he">
+    <h3>ברוכים הבאים</h3>
+    <p sid="he-wifi">הסיסמה לוויי-פיי היא <b dir="ltr">suan2026</b>. ארוחת הבוקר מ-7:00 עד 10:30.</p>
+  </div>
+  <p class="contact" sid="contact">Front desk: <a href="tel:+6653201445">+66 53 201 445</a></p>
+</section>
+
+--- edit: agent-swaps-dir-for-isolates
+kind: attr-change, text-insert
+actor: agent
+note: An agent removes dir="ltr" from the two right-to-left passwords and puts invisible Unicode isolate characters around them instead.
+---
+<section class="welcome">
+  <h2 sid="heading">Welcome to Baan Suan Guesthouse</h2>
+  <div class="lang-block" lang="th" sid="th">
+    <h3>ยินดีต้อนรับ</h3>
+    <p sid="th-wifi">รหัสไวไฟคือ <b>suan2026</b> อาหารเช้าเสิร์ฟเวลาเจ็ดโมงถึงสิบโมงเช้า</p>
+  </div>
+  <div class="lang-block" lang="ar" dir="rtl" sid="ar">
+    <h3>أهلاً وسهلاً</h3>
+    <p sid="ar-wifi">كلمة مرور الواي فاي هي <b>⁦suan2026⁩</b>. الإفطار من السابعة حتى العاشرة صباحاً.</p>
+  </div>
+  <div class="lang-block" lang="he" dir="rtl" sid="he">
+    <h3>ברוכים הבאים</h3>
+    <p sid="he-wifi">הסיסמה לוויי-פיי היא <b>⁦suan2026⁩</b>. ארוחת הבוקר מ-7:00 עד 10:00.</p>
+  </div>
+  <p class="contact" sid="contact">Front desk: <a href="tel:+6653201445">+66 53 201 445</a></p>
+</section>
+
+--- both: user-edits-thai-breakfast + editor-puts-hebrew-before-arabic
+<section class="welcome">
+  <h2 sid="heading">Welcome to Baan Suan Guesthouse</h2>
+  <div class="lang-block" lang="th" sid="th">
+    <h3>ยินดีต้อนรับ</h3>
+    <p sid="th-wifi">รหัสไวไฟคือ <b>suan2026</b> อาหารเช้าเสิร์ฟเวลาหกโมงครึ่งถึงสิบโมงเช้า</p>
+  </div>
+  <div class="lang-block" lang="he" dir="rtl" sid="he">
+    <h3>ברוכים הבאים</h3>
+    <p sid="he-wifi">הסיסמה לוויי-פיי היא <b dir="ltr">suan2026</b>. ארוחת הבוקר מ-7:00 עד 10:00.</p>
+  </div>
+  <div class="lang-block" lang="ar" dir="rtl" sid="ar">
+    <h3>أهلاً وسهلاً</h3>
+    <p sid="ar-wifi">كلمة مرور الواي فاي هي <b dir="ltr">suan2026</b>. الإفطار من السابعة حتى العاشرة صباحاً.</p>
+  </div>
+  <p class="contact" sid="contact">Front desk: <a href="tel:+6653201445">+66 53 201 445</a></p>
+</section>
+
+=== base: team-status-emoji-sequences
+context: A team status list where avatars and reactions are emoji built from several code points, and one name uses a combining accent.
+tags: emoji, combining-characters, invisible-characters, compact
+
+--- before
+<ul class="team-status"><li class="member" sid="amara"><span class="avatar">👩🏿‍💻</span><span class="name">Amara</span><span class="status">Deploying the café app 🚀</span><span class="reacts"><button class="react" sid="amara-r1">👍🏽 3</button><button class="react" sid="amara-r2">🎉 1</button></span></li><li class="member" sid="jose"><span class="avatar">👨‍👩‍👧</span><span class="name">José</span><span class="status">Family day, back Tuesday</span><span class="reacts"><button class="react" sid="jose-r1">🌴 2</button></span></li><li class="member" sid="noa"><span class="avatar">🏳️‍🌈</span><span class="name">Noa</span><span class="status">Planning the Pride picnic</span><span class="reacts"><button class="react" sid="noa-r1">🙌🏻 4</button></span></li><li class="member" sid="kenji"><span class="avatar">🧑🏻‍🍳</span><span class="name">Kenji</span><span class="status">In Osaka this week 🇯🇵</span><span class="reacts"><button class="react" sid="kenji-r1">👋 1</button></span></li></ul>
+
+--- edit: user-adds-thumbs-up
+kind: text-edit
+actor: user
+note: A teammate clicks the thumbs-up with a skin tone on Amara's status and the count goes from 3 to 4.
+---
+<ul class="team-status"><li class="member" sid="amara"><span class="avatar">👩🏿‍💻</span><span class="name">Amara</span><span class="status">Deploying the café app 🚀</span><span class="reacts"><button class="react" sid="amara-r1">👍🏽 4</button><button class="react" sid="amara-r2">🎉 1</button></span></li><li class="member" sid="jose"><span class="avatar">👨‍👩‍👧</span><span class="name">José</span><span class="status">Family day, back Tuesday</span><span class="reacts"><button class="react" sid="jose-r1">🌴 2</button></span></li><li class="member" sid="noa"><span class="avatar">🏳️‍🌈</span><span class="name">Noa</span><span class="status">Planning the Pride picnic</span><span class="reacts"><button class="react" sid="noa-r1">🙌🏻 4</button></span></li><li class="member" sid="kenji"><span class="avatar">🧑🏻‍🍳</span><span class="name">Kenji</span><span class="status">In Osaka this week 🇯🇵</span><span class="reacts"><button class="react" sid="kenji-r1">👋 1</button></span></li></ul>
+
+--- edit: user-adds-heart-to-noa
+kind: insert-element
+actor: user
+note: A teammate adds a new red heart reaction, a two-code-point emoji, to Noa's status.
+---
+<ul class="team-status"><li class="member" sid="amara"><span class="avatar">👩🏿‍💻</span><span class="name">Amara</span><span class="status">Deploying the café app 🚀</span><span class="reacts"><button class="react" sid="amara-r1">👍🏽 3</button><button class="react" sid="amara-r2">🎉 1</button></span></li><li class="member" sid="jose"><span class="avatar">👨‍👩‍👧</span><span class="name">José</span><span class="status">Family day, back Tuesday</span><span class="reacts"><button class="react" sid="jose-r1">🌴 2</button></span></li><li class="member" sid="noa"><span class="avatar">🏳️‍🌈</span><span class="name">Noa</span><span class="status">Planning the Pride picnic</span><span class="reacts"><button class="react" sid="noa-r1">🙌🏻 4</button><button class="react" sid="noa-r2">❤️ 1</button></span></li><li class="member" sid="kenji"><span class="avatar">🧑🏻‍🍳</span><span class="name">Kenji</span><span class="status">In Osaka this week 🇯🇵</span><span class="reacts"><button class="react" sid="kenji-r1">👋 1</button></span></li></ul>
+
+--- edit: app-normalizes-jose-nfc
+kind: text-edit
+actor: app
+note: The server normalizes names to NFC, so José's e plus combining accent becomes one precomposed character; it looks the same.
+---
+<ul class="team-status"><li class="member" sid="amara"><span class="avatar">👩🏿‍💻</span><span class="name">Amara</span><span class="status">Deploying the café app 🚀</span><span class="reacts"><button class="react" sid="amara-r1">👍🏽 3</button><button class="react" sid="amara-r2">🎉 1</button></span></li><li class="member" sid="jose"><span class="avatar">👨‍👩‍👧</span><span class="name">José</span><span class="status">Family day, back Tuesday</span><span class="reacts"><button class="react" sid="jose-r1">🌴 2</button></span></li><li class="member" sid="noa"><span class="avatar">🏳️‍🌈</span><span class="name">Noa</span><span class="status">Planning the Pride picnic</span><span class="reacts"><button class="react" sid="noa-r1">🙌🏻 4</button></span></li><li class="member" sid="kenji"><span class="avatar">🧑🏻‍🍳</span><span class="name">Kenji</span><span class="status">In Osaka this week 🇯🇵</span><span class="reacts"><button class="react" sid="kenji-r1">👋 1</button></span></li></ul>
+
+--- edit: agent-labels-emoji
+kind: wrap, attr-change
+actor: agent
+note: An agent wraps the emoji inside status text in spans with role img and an aria-label, and hides the avatar emoji from screen readers.
+---
+<ul class="team-status"><li class="member" sid="amara"><span class="avatar" aria-hidden="true">👩🏿‍💻</span><span class="name">Amara</span><span class="status">Deploying the café app <span role="img" aria-label="rocket">🚀</span></span><span class="reacts"><button class="react" sid="amara-r1">👍🏽 3</button><button class="react" sid="amara-r2">🎉 1</button></span></li><li class="member" sid="jose"><span class="avatar" aria-hidden="true">👨‍👩‍👧</span><span class="name">José</span><span class="status">Family day, back Tuesday</span><span class="reacts"><button class="react" sid="jose-r1">🌴 2</button></span></li><li class="member" sid="noa"><span class="avatar" aria-hidden="true">🏳️‍🌈</span><span class="name">Noa</span><span class="status">Planning the Pride picnic</span><span class="reacts"><button class="react" sid="noa-r1">🙌🏻 4</button></span></li><li class="member" sid="kenji"><span class="avatar" aria-hidden="true">🧑🏻‍🍳</span><span class="name">Kenji</span><span class="status">In Osaka this week <span role="img" aria-label="flag: Japan">🇯🇵</span></span><span class="reacts"><button class="react" sid="kenji-r1">👋 1</button></span></li></ul>
+
+--- edit: user-changes-kenji-city
+kind: text-edit
+actor: user
+note: Kenji changes his status to Seoul, swapping both letters of the flag emoji.
+---
+<ul class="team-status"><li class="member" sid="amara"><span class="avatar">👩🏿‍💻</span><span class="name">Amara</span><span class="status">Deploying the café app 🚀</span><span class="reacts"><button class="react" sid="amara-r1">👍🏽 3</button><button class="react" sid="amara-r2">🎉 1</button></span></li><li class="member" sid="jose"><span class="avatar">👨‍👩‍👧</span><span class="name">José</span><span class="status">Family day, back Tuesday</span><span class="reacts"><button class="react" sid="jose-r1">🌴 2</button></span></li><li class="member" sid="noa"><span class="avatar">🏳️‍🌈</span><span class="name">Noa</span><span class="status">Planning the Pride picnic</span><span class="reacts"><button class="react" sid="noa-r1">🙌🏻 4</button></span></li><li class="member" sid="kenji"><span class="avatar">🧑🏻‍🍳</span><span class="name">Kenji</span><span class="status">In Seoul this week 🇰🇷</span><span class="reacts"><button class="react" sid="kenji-r1">👋 1</button></span></li></ul>
+
+--- edit: editor-lint-strips-zwj
+kind: text-delete
+actor: editor
+note: An invisible-character lint removes every zero-width joiner, so each combined emoji falls apart into separate pictures.
+---
+<ul class="team-status"><li class="member" sid="amara"><span class="avatar">👩🏿💻</span><span class="name">Amara</span><span class="status">Deploying the café app 🚀</span><span class="reacts"><button class="react" sid="amara-r1">👍🏽 3</button><button class="react" sid="amara-r2">🎉 1</button></span></li><li class="member" sid="jose"><span class="avatar">👨👩👧</span><span class="name">José</span><span class="status">Family day, back Tuesday</span><span class="reacts"><button class="react" sid="jose-r1">🌴 2</button></span></li><li class="member" sid="noa"><span class="avatar">🏳️🌈</span><span class="name">Noa</span><span class="status">Planning the Pride picnic</span><span class="reacts"><button class="react" sid="noa-r1">🙌🏻 4</button></span></li><li class="member" sid="kenji"><span class="avatar">🧑🏻🍳</span><span class="name">Kenji</span><span class="status">In Osaka this week 🇯🇵</span><span class="reacts"><button class="react" sid="kenji-r1">👋 1</button></span></li></ul>
+
+--- both: user-adds-thumbs-up + user-adds-heart-to-noa
+<ul class="team-status"><li class="member" sid="amara"><span class="avatar">👩🏿‍💻</span><span class="name">Amara</span><span class="status">Deploying the café app 🚀</span><span class="reacts"><button class="react" sid="amara-r1">👍🏽 4</button><button class="react" sid="amara-r2">🎉 1</button></span></li><li class="member" sid="jose"><span class="avatar">👨‍👩‍👧</span><span class="name">José</span><span class="status">Family day, back Tuesday</span><span class="reacts"><button class="react" sid="jose-r1">🌴 2</button></span></li><li class="member" sid="noa"><span class="avatar">🏳️‍🌈</span><span class="name">Noa</span><span class="status">Planning the Pride picnic</span><span class="reacts"><button class="react" sid="noa-r1">🙌🏻 4</button><button class="react" sid="noa-r2">❤️ 1</button></span></li><li class="member" sid="kenji"><span class="avatar">🧑🏻‍🍳</span><span class="name">Kenji</span><span class="status">In Osaka this week 🇯🇵</span><span class="reacts"><button class="react" sid="kenji-r1">👋 1</button></span></li></ul>
+
+=== base: release-notes-hashes-entities
+context: Release notes for a desktop accounting app with 64-character checksums that differ by one digit, a very long mirror URL and HTML entities.
+tags: long-tokens, entities, doubled-words, pretty-printed
+
+--- before
+<article class="release">
+  <h2 sid="title">Ledgerline 4.2.1 &mdash; security release</h2>
+  <p sid="intro">This release fixes a path traversal bug in the the CSV importer. Upgrade now &amp; rotate your API keys; it&#8217;s a drop-in&nbsp;replacement.</p>
+  <ul class="downloads">
+    <li sid="mac"><span class="file">ledgerline-4.2.1-macos.dmg</span> <code class="sha">3b8f0c2e91d4a7765f1e0c93ab27d4f8e6c1059b2d7a4e3f8c6b9a01d5e7f234</code></li>
+    <li sid="win"><span class="file">ledgerline-4.2.1-windows.msi</span> <code class="sha">c47e19a0d3b2f86e5a9c0d14b7e3f2a68d5c91e0b4f7a23c6e8d1b05f9a2c7e3</code></li>
+    <li sid="linux"><span class="file">ledgerline-4.2.1-linux-x86_64.AppImage</span> <code class="sha">c47e19a0d3b2f86e5a9c0d14b7e3f2a68d5c91e0b4f7a23c6e8d1b05f9a2c7e8</code></li>
+  </ul>
+  <p class="mirror" sid="mirror">Mirror: <a href="https://mirror.ledgerline.app/releases/4.2.1/ledgerline-4.2.1-linux-x86_64.AppImage?expires=1773964800&amp;sig=Zk9xQ2hMcVZ0R3pYbE5vY0p3dEtYa1Q">https://mirror.ledgerline.app/releases/4.2.1/ledgerline-4.2.1-linux-x86_64.AppImage?expires=1773964800&amp;sig=Zk9xQ2hMcVZ0R3pYbE5vY0p3dEtYa1Q</a></p>
+  <p class="sig" sid="sig">minisign: <code>RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3</code></p>
+</article>
+
+--- edit: editor-literal-chars-and-rewrap
+kind: reformat, text-delete
+actor: editor
+note: Someone converts the named and numeric entities to literal characters, which parse the same, re-wraps the intro onto three lines, and deletes the first of the doubled words the the.
+---
+<article class="release">
+  <h2 sid="title">Ledgerline 4.2.1 — security release</h2>
+  <p sid="intro">
+    This release fixes a path traversal bug in the CSV importer. Upgrade now &amp;
+    rotate your API keys; it’s a drop-in replacement.
+  </p>
+  <ul class="downloads">
+    <li sid="mac"><span class="file">ledgerline-4.2.1-macos.dmg</span> <code class="sha">3b8f0c2e91d4a7765f1e0c93ab27d4f8e6c1059b2d7a4e3f8c6b9a01d5e7f234</code></li>
+    <li sid="win"><span class="file">ledgerline-4.2.1-windows.msi</span> <code class="sha">c47e19a0d3b2f86e5a9c0d14b7e3f2a68d5c91e0b4f7a23c6e8d1b05f9a2c7e3</code></li>
+    <li sid="linux"><span class="file">ledgerline-4.2.1-linux-x86_64.AppImage</span> <code class="sha">c47e19a0d3b2f86e5a9c0d14b7e3f2a68d5c91e0b4f7a23c6e8d1b05f9a2c7e8</code></li>
+  </ul>
+  <p class="mirror" sid="mirror">Mirror: <a href="https://mirror.ledgerline.app/releases/4.2.1/ledgerline-4.2.1-linux-x86_64.AppImage?expires=1773964800&amp;sig=Zk9xQ2hMcVZ0R3pYbE5vY0p3dEtYa1Q">https://mirror.ledgerline.app/releases/4.2.1/ledgerline-4.2.1-linux-x86_64.AppImage?expires=1773964800&amp;sig=Zk9xQ2hMcVZ0R3pYbE5vY0p3dEtYa1Q</a></p>
+  <p class="sig" sid="sig">minisign: <code>RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3</code></p>
+</article>
+
+--- edit: user-deletes-doubled-the
+kind: text-delete
+actor: user
+note: The author deletes the second of the doubled words the the in the intro.
+---
+<article class="release">
+  <h2 sid="title">Ledgerline 4.2.1 &mdash; security release</h2>
+  <p sid="intro">This release fixes a path traversal bug in the CSV importer. Upgrade now &amp; rotate your API keys; it&#8217;s a drop-in&nbsp;replacement.</p>
+  <ul class="downloads">
+    <li sid="mac"><span class="file">ledgerline-4.2.1-macos.dmg</span> <code class="sha">3b8f0c2e91d4a7765f1e0c93ab27d4f8e6c1059b2d7a4e3f8c6b9a01d5e7f234</code></li>
+    <li sid="win"><span class="file">ledgerline-4.2.1-windows.msi</span> <code class="sha">c47e19a0d3b2f86e5a9c0d14b7e3f2a68d5c91e0b4f7a23c6e8d1b05f9a2c7e3</code></li>
+    <li sid="linux"><span class="file">ledgerline-4.2.1-linux-x86_64.AppImage</span> <code class="sha">c47e19a0d3b2f86e5a9c0d14b7e3f2a68d5c91e0b4f7a23c6e8d1b05f9a2c7e8</code></li>
+  </ul>
+  <p class="mirror" sid="mirror">Mirror: <a href="https://mirror.ledgerline.app/releases/4.2.1/ledgerline-4.2.1-linux-x86_64.AppImage?expires=1773964800&amp;sig=Zk9xQ2hMcVZ0R3pYbE5vY0p3dEtYa1Q">https://mirror.ledgerline.app/releases/4.2.1/ledgerline-4.2.1-linux-x86_64.AppImage?expires=1773964800&amp;sig=Zk9xQ2hMcVZ0R3pYbE5vY0p3dEtYa1Q</a></p>
+  <p class="sig" sid="sig">minisign: <code>RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3</code></p>
+</article>
+
+--- edit: app-corrects-windows-hash
+kind: text-edit
+actor: app
+note: The release bot corrects one hex digit in the middle of the Windows checksum, which had been copied from the Linux one.
+---
+<article class="release">
+  <h2 sid="title">Ledgerline 4.2.1 &mdash; security release</h2>
+  <p sid="intro">This release fixes a path traversal bug in the the CSV importer. Upgrade now &amp; rotate your API keys; it&#8217;s a drop-in&nbsp;replacement.</p>
+  <ul class="downloads">
+    <li sid="mac"><span class="file">ledgerline-4.2.1-macos.dmg</span> <code class="sha">3b8f0c2e91d4a7765f1e0c93ab27d4f8e6c1059b2d7a4e3f8c6b9a01d5e7f234</code></li>
+    <li sid="win"><span class="file">ledgerline-4.2.1-windows.msi</span> <code class="sha">c47e19a0d3b2f86e5a9c0d14b7e3f2a68d5c91e0b4f7a23c6e8d1b0af9a2c7e3</code></li>
+    <li sid="linux"><span class="file">ledgerline-4.2.1-linux-x86_64.AppImage</span> <code class="sha">c47e19a0d3b2f86e5a9c0d14b7e3f2a68d5c91e0b4f7a23c6e8d1b05f9a2c7e8</code></li>
+  </ul>
+  <p class="mirror" sid="mirror">Mirror: <a href="https://mirror.ledgerline.app/releases/4.2.1/ledgerline-4.2.1-linux-x86_64.AppImage?expires=1773964800&amp;sig=Zk9xQ2hMcVZ0R3pYbE5vY0p3dEtYa1Q">https://mirror.ledgerline.app/releases/4.2.1/ledgerline-4.2.1-linux-x86_64.AppImage?expires=1773964800&amp;sig=Zk9xQ2hMcVZ0R3pYbE5vY0p3dEtYa1Q</a></p>
+  <p class="sig" sid="sig">minisign: <code>RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3</code></p>
+</article>
+
+--- edit: agent-adds-wbr-to-mirror-url
+kind: insert-element, format-inline
+actor: agent
+note: An agent puts a wbr element after each slash in the visible mirror URL so the long link can wrap; the href stays the same.
+---
+<article class="release">
+  <h2 sid="title">Ledgerline 4.2.1 &mdash; security release</h2>
+  <p sid="intro">This release fixes a path traversal bug in the the CSV importer. Upgrade now &amp; rotate your API keys; it&#8217;s a drop-in&nbsp;replacement.</p>
+  <ul class="downloads">
+    <li sid="mac"><span class="file">ledgerline-4.2.1-macos.dmg</span> <code class="sha">3b8f0c2e91d4a7765f1e0c93ab27d4f8e6c1059b2d7a4e3f8c6b9a01d5e7f234</code></li>
+    <li sid="win"><span class="file">ledgerline-4.2.1-windows.msi</span> <code class="sha">c47e19a0d3b2f86e5a9c0d14b7e3f2a68d5c91e0b4f7a23c6e8d1b05f9a2c7e3</code></li>
+    <li sid="linux"><span class="file">ledgerline-4.2.1-linux-x86_64.AppImage</span> <code class="sha">c47e19a0d3b2f86e5a9c0d14b7e3f2a68d5c91e0b4f7a23c6e8d1b05f9a2c7e8</code></li>
+  </ul>
+  <p class="mirror" sid="mirror">Mirror: <a href="https://mirror.ledgerline.app/releases/4.2.1/ledgerline-4.2.1-linux-x86_64.AppImage?expires=1773964800&amp;sig=Zk9xQ2hMcVZ0R3pYbE5vY0p3dEtYa1Q">https://mirror.ledgerline.app/<wbr>releases/<wbr>4.2.1/<wbr>ledgerline-4.2.1-linux-x86_64.AppImage?expires=1773964800&amp;sig=Zk9xQ2hMcVZ0R3pYbE5vY0p3dEtYa1Q</a></p>
+  <p class="sig" sid="sig">minisign: <code>RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3</code></p>
+</article>
+
+--- edit: user-adds-arm64-download
+kind: duplicate, text-edit
+actor: user
+note: The author copies the Linux row, pastes it below and changes the file name and checksum for the arm64 build.
+---
+<article class="release">
+  <h2 sid="title">Ledgerline 4.2.1 &mdash; security release</h2>
+  <p sid="intro">This release fixes a path traversal bug in the the CSV importer. Upgrade now &amp; rotate your API keys; it&#8217;s a drop-in&nbsp;replacement.</p>
+  <ul class="downloads">
+    <li sid="mac"><span class="file">ledgerline-4.2.1-macos.dmg</span> <code class="sha">3b8f0c2e91d4a7765f1e0c93ab27d4f8e6c1059b2d7a4e3f8c6b9a01d5e7f234</code></li>
+    <li sid="win"><span class="file">ledgerline-4.2.1-windows.msi</span> <code class="sha">c47e19a0d3b2f86e5a9c0d14b7e3f2a68d5c91e0b4f7a23c6e8d1b05f9a2c7e3</code></li>
+    <li sid="linux"><span class="file">ledgerline-4.2.1-linux-x86_64.AppImage</span> <code class="sha">c47e19a0d3b2f86e5a9c0d14b7e3f2a68d5c91e0b4f7a23c6e8d1b05f9a2c7e8</code></li>
+    <li sid="linux-arm"><span class="file">ledgerline-4.2.1-linux-aarch64.AppImage</span> <code class="sha">c47e19a0d3b2f86e5a9c0d14b7e3f2a68d5c91e0b4f7a23c6e8d1b05f9a2c7f1</code></li>
+  </ul>
+  <p class="mirror" sid="mirror">Mirror: <a href="https://mirror.ledgerline.app/releases/4.2.1/ledgerline-4.2.1-linux-x86_64.AppImage?expires=1773964800&amp;sig=Zk9xQ2hMcVZ0R3pYbE5vY0p3dEtYa1Q">https://mirror.ledgerline.app/releases/4.2.1/ledgerline-4.2.1-linux-x86_64.AppImage?expires=1773964800&amp;sig=Zk9xQ2hMcVZ0R3pYbE5vY0p3dEtYa1Q</a></p>
+  <p class="sig" sid="sig">minisign: <code>RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3</code></p>
+</article>
+
+--- edit: agent-moves-signature-into-details
+kind: wrap, text-edit
+actor: agent
+note: An agent wraps the signature paragraph in a details element with a summary and relabels it.
+---
+<article class="release">
+  <h2 sid="title">Ledgerline 4.2.1 &mdash; security release</h2>
+  <p sid="intro">This release fixes a path traversal bug in the the CSV importer. Upgrade now &amp; rotate your API keys; it&#8217;s a drop-in&nbsp;replacement.</p>
+  <ul class="downloads">
+    <li sid="mac"><span class="file">ledgerline-4.2.1-macos.dmg</span> <code class="sha">3b8f0c2e91d4a7765f1e0c93ab27d4f8e6c1059b2d7a4e3f8c6b9a01d5e7f234</code></li>
+    <li sid="win"><span class="file">ledgerline-4.2.1-windows.msi</span> <code class="sha">c47e19a0d3b2f86e5a9c0d14b7e3f2a68d5c91e0b4f7a23c6e8d1b05f9a2c7e3</code></li>
+    <li sid="linux"><span class="file">ledgerline-4.2.1-linux-x86_64.AppImage</span> <code class="sha">c47e19a0d3b2f86e5a9c0d14b7e3f2a68d5c91e0b4f7a23c6e8d1b05f9a2c7e8</code></li>
+  </ul>
+  <p class="mirror" sid="mirror">Mirror: <a href="https://mirror.ledgerline.app/releases/4.2.1/ledgerline-4.2.1-linux-x86_64.AppImage?expires=1773964800&amp;sig=Zk9xQ2hMcVZ0R3pYbE5vY0p3dEtYa1Q">https://mirror.ledgerline.app/releases/4.2.1/ledgerline-4.2.1-linux-x86_64.AppImage?expires=1773964800&amp;sig=Zk9xQ2hMcVZ0R3pYbE5vY0p3dEtYa1Q</a></p>
+  <details class="verify" sid="verify"><summary>Verify the download</summary><p class="sig" sid="sig">Signature (minisign): <code>RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3</code></p></details>
+</article>
+
+--- both: app-corrects-windows-hash + user-adds-arm64-download
+<article class="release">
+  <h2 sid="title">Ledgerline 4.2.1 &mdash; security release</h2>
+  <p sid="intro">This release fixes a path traversal bug in the the CSV importer. Upgrade now &amp; rotate your API keys; it&#8217;s a drop-in&nbsp;replacement.</p>
+  <ul class="downloads">
+    <li sid="mac"><span class="file">ledgerline-4.2.1-macos.dmg</span> <code class="sha">3b8f0c2e91d4a7765f1e0c93ab27d4f8e6c1059b2d7a4e3f8c6b9a01d5e7f234</code></li>
+    <li sid="win"><span class="file">ledgerline-4.2.1-windows.msi</span> <code class="sha">c47e19a0d3b2f86e5a9c0d14b7e3f2a68d5c91e0b4f7a23c6e8d1b0af9a2c7e3</code></li>
+    <li sid="linux"><span class="file">ledgerline-4.2.1-linux-x86_64.AppImage</span> <code class="sha">c47e19a0d3b2f86e5a9c0d14b7e3f2a68d5c91e0b4f7a23c6e8d1b05f9a2c7e8</code></li>
+    <li sid="linux-arm"><span class="file">ledgerline-4.2.1-linux-aarch64.AppImage</span> <code class="sha">c47e19a0d3b2f86e5a9c0d14b7e3f2a68d5c91e0b4f7a23c6e8d1b05f9a2c7f1</code></li>
+  </ul>
+  <p class="mirror" sid="mirror">Mirror: <a href="https://mirror.ledgerline.app/releases/4.2.1/ledgerline-4.2.1-linux-x86_64.AppImage?expires=1773964800&amp;sig=Zk9xQ2hMcVZ0R3pYbE5vY0p3dEtYa1Q">https://mirror.ledgerline.app/releases/4.2.1/ledgerline-4.2.1-linux-x86_64.AppImage?expires=1773964800&amp;sig=Zk9xQ2hMcVZ0R3pYbE5vY0p3dEtYa1Q</a></p>
+  <p class="sig" sid="sig">minisign: <code>RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3</code></p>
+</article>

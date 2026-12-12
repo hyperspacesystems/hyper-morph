@@ -175,11 +175,11 @@ const cases = [
     0,
   ],
   [
-    "A12 both append at the same point: local first (rule)",
+    "A12 both append at the same point: ordered by their text, the same on every tab (rule)",
     P("Hi"),
     P("Hi there"),
     P("Hi friend"),
-    P("Hi there friend"),
+    P("Hi friend there"),
     0,
   ],
   [
@@ -408,7 +408,7 @@ const cases = [
     P("Hello"),
     P("Hello​"),
     P("Hello world"),
-    P("Hello​ world"),
+    P("Hello world​"),
     0,
   ],
   [

@@ -154,7 +154,7 @@ for (const shape of ["pure", "dirty"]) {
     );
     assert.equal(
       obs.raw.liveRoot.body.innerHTML,
-      `<div>${buttons}LOCAL  </div>`,
+      `<div>${buttons} LOCAL </div>`,
     );
     assert.equal(obs.raw.report.conflicts.length, 0);
     validRecovery(obs, shape);

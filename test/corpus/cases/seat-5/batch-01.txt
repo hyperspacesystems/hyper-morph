@@ -1,0 +1,883 @@
+=== base: bike-workshop-price-table-no-tbody
+context: A bike shop price table typed by hand with no tbody, omitted cell end tags and a note typed between two rows.
+tags: parser-hostile, tables, omitted-end-tags, foster-parenting, pretty-printed
+
+--- before
+<section class="services">
+  <h2>Workshop prices <small>from 1 March</small></h2>
+  <table class="price-list">
+    <caption>Labour only, parts extra</caption>
+    <tr class="head" sid="head-row"><th>Job<th>Time<th>Price
+    <tr sid="puncture"><td>Puncture repair<td>20 min<td>£12
+    <tr sid="brakes"><td>Brake adjust, per wheel<td>15 min<td>£10
+    <tr sid="gears"><td>Gear tune<td>30 min<td>£22</tr>
+    Winter special: bring two jobs, pay for one
+    <tr sid="wheel"><td>Wheel true<td>40 min<td>£25
+    <tr sid="service"><td>Full service<td>2 hr<td>£85
+  </table>
+  <p class="small-print" sid="vat">Prices include VAT. Ask at the counter about e-bikes.
+  <p class="small-print" sid="hours">Open Tue to Sat, 9 till 5.
+</section>
+
+--- edit: user-reprices-gears-browser-save
+kind: text-edit, reformat
+actor: user
+note: The owner changes the gear tune price from £22 to £24 in the page editor; the browser saves its own DOM, so tbody and every end tag appear and the stray winter note is written above the table where the parser put it.
+---
+<section class="services">
+  <h2>Workshop prices <small>from 1 March</small></h2>
+  
+    Winter special: bring two jobs, pay for one
+    <table class="price-list">
+    <caption>Labour only, parts extra</caption>
+    <tbody><tr class="head" sid="head-row"><th>Job</th><th>Time</th><th>Price
+    </th></tr><tr sid="puncture"><td>Puncture repair</td><td>20 min</td><td>£12
+    </td></tr><tr sid="brakes"><td>Brake adjust, per wheel</td><td>15 min</td><td>£10
+    </td></tr><tr sid="gears"><td>Gear tune</td><td>30 min</td><td>£24</td></tr><tr sid="wheel"><td>Wheel true</td><td>40 min</td><td>£25
+    </td></tr><tr sid="service"><td>Full service</td><td>2 hr</td><td>£85
+  </td></tr></tbody></table>
+  <p class="small-print" sid="vat">Prices include VAT. Ask at the counter about e-bikes.
+  </p><p class="small-print" sid="hours">Open Tue to Sat, 9 till 5.
+</p></section>
+
+--- edit: editor-adds-end-tags
+kind: reformat
+actor: editor
+note: A formatter adds every omitted </td>, </th>, </tr> and </p> but leaves the stray winter line between the rows.
+---
+<section class="services">
+  <h2>Workshop prices <small>from 1 March</small></h2>
+  <table class="price-list">
+    <caption>Labour only, parts extra</caption>
+    <tr class="head" sid="head-row"><th>Job</th><th>Time</th><th>Price</th></tr>
+    <tr sid="puncture"><td>Puncture repair</td><td>20 min</td><td>£12</td></tr>
+    <tr sid="brakes"><td>Brake adjust, per wheel</td><td>15 min</td><td>£10</td></tr>
+    <tr sid="gears"><td>Gear tune</td><td>30 min</td><td>£22</td></tr>
+    Winter special: bring two jobs, pay for one
+    <tr sid="wheel"><td>Wheel true</td><td>40 min</td><td>£25</td></tr>
+    <tr sid="service"><td>Full service</td><td>2 hr</td><td>£85</td></tr>
+  </table>
+  <p class="small-print" sid="vat">Prices include VAT. Ask at the counter about e-bikes.</p>
+  <p class="small-print" sid="hours">Open Tue to Sat, 9 till 5.</p>
+</section>
+
+--- edit: agent-moves-offer-into-tfoot
+kind: restructure, wrap, move-cross-parent
+actor: agent
+note: An agent fixes the table: thead and tbody wrappers, closed cells, and the stray winter line turned into a footer row.
+---
+<section class="services">
+  <h2>Workshop prices <small>from 1 March</small></h2>
+  <table class="price-list">
+    <caption>Labour only, parts extra</caption>
+    <thead>
+      <tr class="head" sid="head-row"><th>Job</th><th>Time</th><th>Price</th></tr>
+    </thead>
+    <tbody>
+      <tr sid="puncture"><td>Puncture repair</td><td>20 min</td><td>£12</td></tr>
+      <tr sid="brakes"><td>Brake adjust, per wheel</td><td>15 min</td><td>£10</td></tr>
+      <tr sid="gears"><td>Gear tune</td><td>30 min</td><td>£22</td></tr>
+      <tr sid="wheel"><td>Wheel true</td><td>40 min</td><td>£25</td></tr>
+      <tr sid="service"><td>Full service</td><td>2 hr</td><td>£85</td></tr>
+    </tbody>
+    <tfoot>
+      <tr class="offer" sid="offer"><td colspan="3">Winter special: bring two jobs, pay for one</td></tr>
+    </tfoot>
+  </table>
+  <p class="small-print" sid="vat">Prices include VAT. Ask at the counter about e-bikes.</p>
+  <p class="small-print" sid="hours">Open Tue to Sat, 9 till 5.</p>
+</section>
+
+--- edit: user-rewords-winter-offer
+kind: text-edit
+actor: user
+note: The owner rewrites the winter special line in place.
+---
+<section class="services">
+  <h2>Workshop prices <small>from 1 March</small></h2>
+  <table class="price-list">
+    <caption>Labour only, parts extra</caption>
+    <tr class="head" sid="head-row"><th>Job<th>Time<th>Price
+    <tr sid="puncture"><td>Puncture repair<td>20 min<td>£12
+    <tr sid="brakes"><td>Brake adjust, per wheel<td>15 min<td>£10
+    <tr sid="gears"><td>Gear tune<td>30 min<td>£22</tr>
+    Winter special until 31 March: two jobs for the price of one
+    <tr sid="wheel"><td>Wheel true<td>40 min<td>£25
+    <tr sid="service"><td>Full service<td>2 hr<td>£85
+  </table>
+  <p class="small-print" sid="vat">Prices include VAT. Ask at the counter about e-bikes.
+  <p class="small-print" sid="hours">Open Tue to Sat, 9 till 5.
+</section>
+
+--- edit: user-deletes-brakes-row
+kind: delete-element
+actor: user
+note: The owner deletes the brake adjust row.
+---
+<section class="services">
+  <h2>Workshop prices <small>from 1 March</small></h2>
+  <table class="price-list">
+    <caption>Labour only, parts extra</caption>
+    <tr class="head" sid="head-row"><th>Job<th>Time<th>Price
+    <tr sid="puncture"><td>Puncture repair<td>20 min<td>£12
+    <tr sid="gears"><td>Gear tune<td>30 min<td>£22</tr>
+    Winter special: bring two jobs, pay for one
+    <tr sid="wheel"><td>Wheel true<td>40 min<td>£25
+    <tr sid="service"><td>Full service<td>2 hr<td>£85
+  </table>
+  <p class="small-print" sid="vat">Prices include VAT. Ask at the counter about e-bikes.
+  <p class="small-print" sid="hours">Open Tue to Sat, 9 till 5.
+</section>
+
+--- edit: editor-adds-tubeless-row
+kind: insert-element
+actor: editor
+note: Someone adds a tubeless setup row at the end of the table in the same omitted-end-tag style.
+---
+<section class="services">
+  <h2>Workshop prices <small>from 1 March</small></h2>
+  <table class="price-list">
+    <caption>Labour only, parts extra</caption>
+    <tr class="head" sid="head-row"><th>Job<th>Time<th>Price
+    <tr sid="puncture"><td>Puncture repair<td>20 min<td>£12
+    <tr sid="brakes"><td>Brake adjust, per wheel<td>15 min<td>£10
+    <tr sid="gears"><td>Gear tune<td>30 min<td>£22</tr>
+    Winter special: bring two jobs, pay for one
+    <tr sid="wheel"><td>Wheel true<td>40 min<td>£25
+    <tr sid="service"><td>Full service<td>2 hr<td>£85
+    <tr sid="tubeless"><td>Tubeless setup<td>30 min<td>£20
+  </table>
+  <p class="small-print" sid="vat">Prices include VAT. Ask at the counter about e-bikes.
+  <p class="small-print" sid="hours">Open Tue to Sat, 9 till 5.
+</section>
+
+--- both: editor-adds-end-tags + user-deletes-brakes-row
+<section class="services">
+  <h2>Workshop prices <small>from 1 March</small></h2>
+  <table class="price-list">
+    <caption>Labour only, parts extra</caption>
+    <tr class="head" sid="head-row"><th>Job</th><th>Time</th><th>Price</th></tr>
+    <tr sid="puncture"><td>Puncture repair</td><td>20 min</td><td>£12</td></tr>
+    <tr sid="gears"><td>Gear tune</td><td>30 min</td><td>£22</td></tr>
+    Winter special: bring two jobs, pay for one
+    <tr sid="wheel"><td>Wheel true</td><td>40 min</td><td>£25</td></tr>
+    <tr sid="service"><td>Full service</td><td>2 hr</td><td>£85</td></tr>
+  </table>
+  <p class="small-print" sid="vat">Prices include VAT. Ask at the counter about e-bikes.</p>
+  <p class="small-print" sid="hours">Open Tue to Sat, 9 till 5.</p>
+</section>
+
+=== base: bakery-blog-cards-nested-anchors
+context: The latest-posts grid of a bakery blog, generated on one line, where each card link wraps a second link to the author.
+tags: parser-hostile, nested-anchors, repeated-siblings, compact
+
+--- before
+<section class="latest"><header class="latest__head"><h2 class="latest__title">From the bakehouse</h2><a class="latest__all" href="/journal">All posts</a></header><div class="latest__grid"><article class="tile" sid="starter"><a class="tile__link" href="/journal/starter-on-holiday"><img class="tile__img" src="/img/starter.webp" alt="" loading="lazy"><h3 class="tile__title">Keeping a starter alive on holiday</h3><span class="tile__meta">by <a class="tile__author" href="/people/ines">Inês Duarte</a> · 6 min</span></a></article><article class="tile" sid="rye"><a class="tile__link" href="/journal/rye-hydration"><img class="tile__img" src="/img/rye.webp" alt="" loading="lazy"><h3 class="tile__title">How wet should a rye dough be?</h3><span class="tile__meta">by <a class="tile__author" href="/people/tom">Tom Okafor</a> · 9 min</span></a></article><article class="tile" sid="ovens"><a class="tile__link" href="/journal/deck-oven"><img class="tile__img" src="/img/oven.webp" alt="" loading="lazy"><h3 class="tile__title">We finally bought a deck oven</h3><span class="tile__meta">by <a class="tile__author" href="/people/ines">Inês Duarte</a> · 4 min</span></a></article><article class="tile" sid="laminate"><a class="tile__link" href="/journal/lamination-temps"><img class="tile__img" src="/img/croissant.webp" alt="" loading="lazy"><h3 class="tile__title">Lamination at 18 degrees, not 22</h3><span class="tile__meta">by <a class="tile__author" href="/people/sun">Sun-hee Park</a> · 6 min</span></a></article></div></section>
+
+--- edit: user-retitles-oven-post-browser-save
+kind: text-edit, reformat
+actor: user
+note: The editor renames the deck oven post in the inline editor; the saved page is the browser DOM, where each card link was closed before the nested author link.
+---
+<section class="latest"><header class="latest__head"><h2 class="latest__title">From the bakehouse</h2><a class="latest__all" href="/journal">All posts</a></header><div class="latest__grid"><article class="tile" sid="starter"><a class="tile__link" href="/journal/starter-on-holiday"><img class="tile__img" src="/img/starter.webp" alt="" loading="lazy"><h3 class="tile__title">Keeping a starter alive on holiday</h3><span class="tile__meta">by </span></a><a class="tile__author" href="/people/ines">Inês Duarte</a> · 6 min</article><article class="tile" sid="rye"><a class="tile__link" href="/journal/rye-hydration"><img class="tile__img" src="/img/rye.webp" alt="" loading="lazy"><h3 class="tile__title">How wet should a rye dough be?</h3><span class="tile__meta">by </span></a><a class="tile__author" href="/people/tom">Tom Okafor</a> · 9 min</article><article class="tile" sid="ovens"><a class="tile__link" href="/journal/deck-oven"><img class="tile__img" src="/img/oven.webp" alt="" loading="lazy"><h3 class="tile__title">We finally bought a deck oven, and named it Brenda</h3><span class="tile__meta">by </span></a><a class="tile__author" href="/people/ines">Inês Duarte</a> · 4 min</article><article class="tile" sid="laminate"><a class="tile__link" href="/journal/lamination-temps"><img class="tile__img" src="/img/croissant.webp" alt="" loading="lazy"><h3 class="tile__title">Lamination at 18 degrees, not 22</h3><span class="tile__meta">by </span></a><a class="tile__author" href="/people/sun">Sun-hee Park</a> · 6 min</article></div></section>
+
+--- edit: agent-unnests-author-links
+kind: restructure, retag, reformat
+actor: agent
+note: An agent fixes the nested links by closing each card link after the title, turning the meta span into a paragraph and pretty-printing the grid.
+---
+<section class="latest">
+  <header class="latest__head">
+    <h2 class="latest__title">From the bakehouse</h2>
+    <a class="latest__all" href="/journal">All posts</a>
+  </header>
+  <div class="latest__grid">
+    <article class="tile" sid="starter">
+      <a class="tile__link" href="/journal/starter-on-holiday">
+        <img class="tile__img" src="/img/starter.webp" alt="" loading="lazy">
+        <h3 class="tile__title">Keeping a starter alive on holiday</h3>
+      </a>
+      <p class="tile__meta">by <a class="tile__author" href="/people/ines">Inês Duarte</a> · 6 min</p>
+    </article>
+    <article class="tile" sid="rye">
+      <a class="tile__link" href="/journal/rye-hydration">
+        <img class="tile__img" src="/img/rye.webp" alt="" loading="lazy">
+        <h3 class="tile__title">How wet should a rye dough be?</h3>
+      </a>
+      <p class="tile__meta">by <a class="tile__author" href="/people/tom">Tom Okafor</a> · 9 min</p>
+    </article>
+    <article class="tile" sid="ovens">
+      <a class="tile__link" href="/journal/deck-oven">
+        <img class="tile__img" src="/img/oven.webp" alt="" loading="lazy">
+        <h3 class="tile__title">We finally bought a deck oven</h3>
+      </a>
+      <p class="tile__meta">by <a class="tile__author" href="/people/ines">Inês Duarte</a> · 4 min</p>
+    </article>
+    <article class="tile" sid="laminate">
+      <a class="tile__link" href="/journal/lamination-temps">
+        <img class="tile__img" src="/img/croissant.webp" alt="" loading="lazy">
+        <h3 class="tile__title">Lamination at 18 degrees, not 22</h3>
+      </a>
+      <p class="tile__meta">by <a class="tile__author" href="/people/sun">Sun-hee Park</a> · 6 min</p>
+    </article>
+  </div>
+</section>
+
+--- edit: editor-moves-oven-post-first
+kind: reorder
+actor: editor
+note: Someone cuts the deck oven card and pastes it at the start of the grid.
+---
+<section class="latest"><header class="latest__head"><h2 class="latest__title">From the bakehouse</h2><a class="latest__all" href="/journal">All posts</a></header><div class="latest__grid"><article class="tile" sid="ovens"><a class="tile__link" href="/journal/deck-oven"><img class="tile__img" src="/img/oven.webp" alt="" loading="lazy"><h3 class="tile__title">We finally bought a deck oven</h3><span class="tile__meta">by <a class="tile__author" href="/people/ines">Inês Duarte</a> · 4 min</span></a></article><article class="tile" sid="starter"><a class="tile__link" href="/journal/starter-on-holiday"><img class="tile__img" src="/img/starter.webp" alt="" loading="lazy"><h3 class="tile__title">Keeping a starter alive on holiday</h3><span class="tile__meta">by <a class="tile__author" href="/people/ines">Inês Duarte</a> · 6 min</span></a></article><article class="tile" sid="rye"><a class="tile__link" href="/journal/rye-hydration"><img class="tile__img" src="/img/rye.webp" alt="" loading="lazy"><h3 class="tile__title">How wet should a rye dough be?</h3><span class="tile__meta">by <a class="tile__author" href="/people/tom">Tom Okafor</a> · 9 min</span></a></article><article class="tile" sid="laminate"><a class="tile__link" href="/journal/lamination-temps"><img class="tile__img" src="/img/croissant.webp" alt="" loading="lazy"><h3 class="tile__title">Lamination at 18 degrees, not 22</h3><span class="tile__meta">by <a class="tile__author" href="/people/sun">Sun-hee Park</a> · 6 min</span></a></article></div></section>
+
+--- edit: user-deletes-oven-post
+kind: delete-element
+actor: user
+note: The editor deletes the deck oven card.
+---
+<section class="latest"><header class="latest__head"><h2 class="latest__title">From the bakehouse</h2><a class="latest__all" href="/journal">All posts</a></header><div class="latest__grid"><article class="tile" sid="starter"><a class="tile__link" href="/journal/starter-on-holiday"><img class="tile__img" src="/img/starter.webp" alt="" loading="lazy"><h3 class="tile__title">Keeping a starter alive on holiday</h3><span class="tile__meta">by <a class="tile__author" href="/people/ines">Inês Duarte</a> · 6 min</span></a></article><article class="tile" sid="rye"><a class="tile__link" href="/journal/rye-hydration"><img class="tile__img" src="/img/rye.webp" alt="" loading="lazy"><h3 class="tile__title">How wet should a rye dough be?</h3><span class="tile__meta">by <a class="tile__author" href="/people/tom">Tom Okafor</a> · 9 min</span></a></article><article class="tile" sid="laminate"><a class="tile__link" href="/journal/lamination-temps"><img class="tile__img" src="/img/croissant.webp" alt="" loading="lazy"><h3 class="tile__title">Lamination at 18 degrees, not 22</h3><span class="tile__meta">by <a class="tile__author" href="/people/sun">Sun-hee Park</a> · 6 min</span></a></article></div></section>
+
+--- edit: app-recounts-read-times
+kind: text-edit
+actor: app
+note: The build script recounts read times; two cards change, and the numbers sit in text the parser moved outside the card link.
+---
+<section class="latest"><header class="latest__head"><h2 class="latest__title">From the bakehouse</h2><a class="latest__all" href="/journal">All posts</a></header><div class="latest__grid"><article class="tile" sid="starter"><a class="tile__link" href="/journal/starter-on-holiday"><img class="tile__img" src="/img/starter.webp" alt="" loading="lazy"><h3 class="tile__title">Keeping a starter alive on holiday</h3><span class="tile__meta">by <a class="tile__author" href="/people/ines">Inês Duarte</a> · 7 min</span></a></article><article class="tile" sid="rye"><a class="tile__link" href="/journal/rye-hydration"><img class="tile__img" src="/img/rye.webp" alt="" loading="lazy"><h3 class="tile__title">How wet should a rye dough be?</h3><span class="tile__meta">by <a class="tile__author" href="/people/tom">Tom Okafor</a> · 9 min</span></a></article><article class="tile" sid="ovens"><a class="tile__link" href="/journal/deck-oven"><img class="tile__img" src="/img/oven.webp" alt="" loading="lazy"><h3 class="tile__title">We finally bought a deck oven</h3><span class="tile__meta">by <a class="tile__author" href="/people/ines">Inês Duarte</a> · 5 min</span></a></article><article class="tile" sid="laminate"><a class="tile__link" href="/journal/lamination-temps"><img class="tile__img" src="/img/croissant.webp" alt="" loading="lazy"><h3 class="tile__title">Lamination at 18 degrees, not 22</h3><span class="tile__meta">by <a class="tile__author" href="/people/sun">Sun-hee Park</a> · 6 min</span></a></article></div></section>
+
+--- edit: app-publishes-focaccia-post
+kind: insert-element, delete-element
+actor: app
+note: A new post is published: the site adds its card first and drops the oldest card so the grid still shows four.
+---
+<section class="latest"><header class="latest__head"><h2 class="latest__title">From the bakehouse</h2><a class="latest__all" href="/journal">All posts</a></header><div class="latest__grid"><article class="tile" sid="focaccia"><a class="tile__link" href="/journal/focaccia-for-forty"><img class="tile__img" src="/img/focaccia.webp" alt="" loading="lazy"><h3 class="tile__title">Spelt focaccia for forty people</h3><span class="tile__meta">by <a class="tile__author" href="/people/tom">Tom Okafor</a> · 5 min</span></a></article><article class="tile" sid="starter"><a class="tile__link" href="/journal/starter-on-holiday"><img class="tile__img" src="/img/starter.webp" alt="" loading="lazy"><h3 class="tile__title">Keeping a starter alive on holiday</h3><span class="tile__meta">by <a class="tile__author" href="/people/ines">Inês Duarte</a> · 6 min</span></a></article><article class="tile" sid="rye"><a class="tile__link" href="/journal/rye-hydration"><img class="tile__img" src="/img/rye.webp" alt="" loading="lazy"><h3 class="tile__title">How wet should a rye dough be?</h3><span class="tile__meta">by <a class="tile__author" href="/people/tom">Tom Okafor</a> · 9 min</span></a></article><article class="tile" sid="ovens"><a class="tile__link" href="/journal/deck-oven"><img class="tile__img" src="/img/oven.webp" alt="" loading="lazy"><h3 class="tile__title">We finally bought a deck oven</h3><span class="tile__meta">by <a class="tile__author" href="/people/ines">Inês Duarte</a> · 4 min</span></a></article></div></section>
+
+--- both: editor-moves-oven-post-first + app-recounts-read-times
+<section class="latest"><header class="latest__head"><h2 class="latest__title">From the bakehouse</h2><a class="latest__all" href="/journal">All posts</a></header><div class="latest__grid"><article class="tile" sid="ovens"><a class="tile__link" href="/journal/deck-oven"><img class="tile__img" src="/img/oven.webp" alt="" loading="lazy"><h3 class="tile__title">We finally bought a deck oven</h3><span class="tile__meta">by <a class="tile__author" href="/people/ines">Inês Duarte</a> · 5 min</span></a></article><article class="tile" sid="starter"><a class="tile__link" href="/journal/starter-on-holiday"><img class="tile__img" src="/img/starter.webp" alt="" loading="lazy"><h3 class="tile__title">Keeping a starter alive on holiday</h3><span class="tile__meta">by <a class="tile__author" href="/people/ines">Inês Duarte</a> · 7 min</span></a></article><article class="tile" sid="rye"><a class="tile__link" href="/journal/rye-hydration"><img class="tile__img" src="/img/rye.webp" alt="" loading="lazy"><h3 class="tile__title">How wet should a rye dough be?</h3><span class="tile__meta">by <a class="tile__author" href="/people/tom">Tom Okafor</a> · 9 min</span></a></article><article class="tile" sid="laminate"><a class="tile__link" href="/journal/lamination-temps"><img class="tile__img" src="/img/croissant.webp" alt="" loading="lazy"><h3 class="tile__title">Lamination at 18 degrees, not 22</h3><span class="tile__meta">by <a class="tile__author" href="/people/sun">Sun-hee Park</a> · 6 min</span></a></article></div></section>
+
+=== base: chem-syllabus-blocks-inside-paragraphs
+context: One week of a chemistry course syllabus where a list and a div sit inside paragraphs and session items sit in a div with no list.
+tags: parser-hostile, block-in-p, li-outside-list, pretty-printed
+
+--- before
+<article class="syllabus">
+  <h2 sid="week-title">Week 4: Acids and bases</h2>
+  <p class="lead" sid="lead">
+    This week we move from definitions to the lab.
+    <ul class="readings" sid="readings">
+      <li sid="r1">Atkins, chapter 6, sections 6.1 to 6.4</li>
+      <li sid="r2">Lab manual, pages 41 to 48</li>
+    </ul>
+    Bring safety glasses to every session.
+  </p>
+  <div class="sessions" sid="sessions">
+    <li class="session" sid="mon"><b>Mon</b> Lecture: the pH scale</li>
+    <li class="session" sid="wed"><b>Wed</b> Lab: titration of vinegar</li>
+    <li class="session" sid="fri"><b>Fri</b> Quiz 3, twenty minutes</li>
+  </div>
+  <p class="note" sid="note">Office hours move to <div class="room">Room B214</div> for this week only.</p>
+</article>
+
+--- edit: user-adds-lab-coat-browser-save
+kind: text-insert, reformat
+actor: user
+note: The lecturer adds "and a lab coat" to the safety line in the browser; the saved DOM shows the paragraph closed before the list and empty paragraphs where the stray </p> tags were.
+---
+<article class="syllabus">
+  <h2 sid="week-title">Week 4: Acids and bases</h2>
+  <p class="lead" sid="lead">
+    This week we move from definitions to the lab.
+    </p><ul class="readings" sid="readings">
+      <li sid="r1">Atkins, chapter 6, sections 6.1 to 6.4</li>
+      <li sid="r2">Lab manual, pages 41 to 48</li>
+    </ul>
+    Bring safety glasses and a lab coat to every session.
+  <p></p>
+  <div class="sessions" sid="sessions">
+    <li class="session" sid="mon"><b>Mon</b> Lecture: the pH scale</li>
+    <li class="session" sid="wed"><b>Wed</b> Lab: titration of vinegar</li>
+    <li class="session" sid="fri"><b>Fri</b> Quiz 3, twenty minutes</li>
+  </div>
+  <p class="note" sid="note">Office hours move to </p><div class="room">Room B214</div> for this week only.<p></p>
+</article>
+
+--- edit: agent-repairs-block-markup
+kind: restructure, retag, wrap
+actor: agent
+note: An agent repairs the markup: the lead paragraph becomes a div with two inner paragraphs, the session div becomes a ul, and the room div becomes a span.
+---
+<article class="syllabus">
+  <h2 sid="week-title">Week 4: Acids and bases</h2>
+  <div class="lead" sid="lead">
+    <p>This week we move from definitions to the lab.</p>
+    <ul class="readings" sid="readings">
+      <li sid="r1">Atkins, chapter 6, sections 6.1 to 6.4</li>
+      <li sid="r2">Lab manual, pages 41 to 48</li>
+    </ul>
+    <p>Bring safety glasses to every session.</p>
+  </div>
+  <ul class="sessions" sid="sessions">
+    <li class="session" sid="mon"><b>Mon</b> Lecture: the pH scale</li>
+    <li class="session" sid="wed"><b>Wed</b> Lab: titration of vinegar</li>
+    <li class="session" sid="fri"><b>Fri</b> Quiz 3, twenty minutes</li>
+  </ul>
+  <p class="note" sid="note">Office hours move to <span class="room">Room B214</span> for this week only.</p>
+</article>
+
+--- edit: user-swaps-lab-and-quiz
+kind: reorder, text-edit
+actor: user
+note: The lecturer drags the lab below the quiz and retypes both day labels, so the quiz is now Wednesday and the lab Friday.
+---
+<article class="syllabus">
+  <h2 sid="week-title">Week 4: Acids and bases</h2>
+  <p class="lead" sid="lead">
+    This week we move from definitions to the lab.
+    <ul class="readings" sid="readings">
+      <li sid="r1">Atkins, chapter 6, sections 6.1 to 6.4</li>
+      <li sid="r2">Lab manual, pages 41 to 48</li>
+    </ul>
+    Bring safety glasses to every session.
+  </p>
+  <div class="sessions" sid="sessions">
+    <li class="session" sid="mon"><b>Mon</b> Lecture: the pH scale</li>
+    <li class="session" sid="fri"><b>Wed</b> Quiz 3, twenty minutes</li>
+    <li class="session" sid="wed"><b>Fri</b> Lab: titration of vinegar</li>
+  </div>
+  <p class="note" sid="note">Office hours move to <div class="room">Room B214</div> for this week only.</p>
+</article>
+
+--- edit: editor-adds-reading
+kind: insert-element
+actor: editor
+note: A teaching assistant adds a third reading to the list in the source.
+---
+<article class="syllabus">
+  <h2 sid="week-title">Week 4: Acids and bases</h2>
+  <p class="lead" sid="lead">
+    This week we move from definitions to the lab.
+    <ul class="readings" sid="readings">
+      <li sid="r1">Atkins, chapter 6, sections 6.1 to 6.4</li>
+      <li sid="r2">Lab manual, pages 41 to 48</li>
+      <li sid="r3">Video: buffers in twelve minutes, on the course page</li>
+    </ul>
+    Bring safety glasses to every session.
+  </p>
+  <div class="sessions" sid="sessions">
+    <li class="session" sid="mon"><b>Mon</b> Lecture: the pH scale</li>
+    <li class="session" sid="wed"><b>Wed</b> Lab: titration of vinegar</li>
+    <li class="session" sid="fri"><b>Fri</b> Quiz 3, twenty minutes</li>
+  </div>
+  <p class="note" sid="note">Office hours move to <div class="room">Room B214</div> for this week only.</p>
+</article>
+
+--- edit: user-changes-room
+kind: text-edit
+actor: user
+note: The lecturer corrects the room number from B214 to B216.
+---
+<article class="syllabus">
+  <h2 sid="week-title">Week 4: Acids and bases</h2>
+  <p class="lead" sid="lead">
+    This week we move from definitions to the lab.
+    <ul class="readings" sid="readings">
+      <li sid="r1">Atkins, chapter 6, sections 6.1 to 6.4</li>
+      <li sid="r2">Lab manual, pages 41 to 48</li>
+    </ul>
+    Bring safety glasses to every session.
+  </p>
+  <div class="sessions" sid="sessions">
+    <li class="session" sid="mon"><b>Mon</b> Lecture: the pH scale</li>
+    <li class="session" sid="wed"><b>Wed</b> Lab: titration of vinegar</li>
+    <li class="session" sid="fri"><b>Fri</b> Quiz 3, twenty minutes</li>
+  </div>
+  <p class="note" sid="note">Office hours move to <div class="room">Room B216</div> for this week only.</p>
+</article>
+
+--- edit: app-marks-today
+kind: class-toggle, attr-change
+actor: app
+note: The course page script marks Wednesday as today.
+---
+<article class="syllabus">
+  <h2 sid="week-title">Week 4: Acids and bases</h2>
+  <p class="lead" sid="lead">
+    This week we move from definitions to the lab.
+    <ul class="readings" sid="readings">
+      <li sid="r1">Atkins, chapter 6, sections 6.1 to 6.4</li>
+      <li sid="r2">Lab manual, pages 41 to 48</li>
+    </ul>
+    Bring safety glasses to every session.
+  </p>
+  <div class="sessions" sid="sessions">
+    <li class="session" sid="mon"><b>Mon</b> Lecture: the pH scale</li>
+    <li class="session session--today" sid="wed" aria-current="date"><b>Wed</b> Lab: titration of vinegar</li>
+    <li class="session" sid="fri"><b>Fri</b> Quiz 3, twenty minutes</li>
+  </div>
+  <p class="note" sid="note">Office hours move to <div class="room">Room B214</div> for this week only.</p>
+</article>
+
+--- both: user-swaps-lab-and-quiz + editor-adds-reading
+<article class="syllabus">
+  <h2 sid="week-title">Week 4: Acids and bases</h2>
+  <p class="lead" sid="lead">
+    This week we move from definitions to the lab.
+    <ul class="readings" sid="readings">
+      <li sid="r1">Atkins, chapter 6, sections 6.1 to 6.4</li>
+      <li sid="r2">Lab manual, pages 41 to 48</li>
+      <li sid="r3">Video: buffers in twelve minutes, on the course page</li>
+    </ul>
+    Bring safety glasses to every session.
+  </p>
+  <div class="sessions" sid="sessions">
+    <li class="session" sid="mon"><b>Mon</b> Lecture: the pH scale</li>
+    <li class="session" sid="fri"><b>Wed</b> Quiz 3, twenty minutes</li>
+    <li class="session" sid="wed"><b>Fri</b> Lab: titration of vinegar</li>
+  </div>
+  <p class="note" sid="note">Office hours move to <div class="room">Room B214</div> for this week only.</p>
+</article>
+
+=== base: clinic-booking-form-inside-form
+context: A clinic booking form with options that omit their end tags and a newsletter form pasted inside the booking form.
+tags: parser-hostile, forms, form-state, nested-form, omitted-end-tags, pretty-printed
+
+--- before
+<section class="panel">
+  <h2>Book a visit</h2>
+  <form class="booking" action="/book" method="post">
+    <fieldset class="booking__who" sid="who">
+      <legend>Patient</legend>
+      <label class="field" sid="name">Full name <input name="name" value="Marta Kowalczyk"></label>
+      <label class="field" sid="dob">Date of birth <input name="dob" type="date" value="1984-02-29"></label>
+    </fieldset>
+    <fieldset class="booking__when" sid="when">
+      <legend>Appointment</legend>
+      <label class="field" sid="clinic">Clinic
+        <select name="clinic">
+          <option>Harbour Road
+          <option selected>Mill Lane
+          <option>St Anne's
+        </select>
+      </label>
+      <label class="field" sid="slot">Time
+        <select name="slot">
+          <option>08:40<option>09:00<option selected>09:20<option>09:40
+        </select>
+      </label>
+    </fieldset>
+    <form class="newsletter" action="/subscribe">
+      <label class="optin" sid="optin"><input type="checkbox" name="news"> Send me clinic news</label>
+    </form>
+    <button class="booking__submit" sid="submit">Book appointment</button>
+  </form>
+</section>
+
+--- edit: user-picks-nine-oclock
+kind: form-state
+actor: user
+note: The patient picks the 09:00 slot and the page writes the selected attribute.
+---
+<section class="panel">
+  <h2>Book a visit</h2>
+  <form class="booking" action="/book" method="post">
+    <fieldset class="booking__who" sid="who">
+      <legend>Patient</legend>
+      <label class="field" sid="name">Full name <input name="name" value="Marta Kowalczyk"></label>
+      <label class="field" sid="dob">Date of birth <input name="dob" type="date" value="1984-02-29"></label>
+    </fieldset>
+    <fieldset class="booking__when" sid="when">
+      <legend>Appointment</legend>
+      <label class="field" sid="clinic">Clinic
+        <select name="clinic">
+          <option>Harbour Road
+          <option selected>Mill Lane
+          <option>St Anne's
+        </select>
+      </label>
+      <label class="field" sid="slot">Time
+        <select name="slot">
+          <option>08:40<option selected>09:00<option>09:20<option>09:40
+        </select>
+      </label>
+    </fieldset>
+    <form class="newsletter" action="/subscribe">
+      <label class="optin" sid="optin"><input type="checkbox" name="news"> Send me clinic news</label>
+    </form>
+    <button class="booking__submit" sid="submit">Book appointment</button>
+  </form>
+</section>
+
+--- edit: user-ticks-news-browser-save
+kind: form-state, reformat
+actor: user
+note: The patient ticks the news box; the saved DOM has no inner form, closed options, and the submit button outside the booking form, where the parser put it.
+---
+<section class="panel">
+  <h2>Book a visit</h2>
+  <form class="booking" action="/book" method="post">
+    <fieldset class="booking__who" sid="who">
+      <legend>Patient</legend>
+      <label class="field" sid="name">Full name <input name="name" value="Marta Kowalczyk"></label>
+      <label class="field" sid="dob">Date of birth <input name="dob" type="date" value="1984-02-29"></label>
+    </fieldset>
+    <fieldset class="booking__when" sid="when">
+      <legend>Appointment</legend>
+      <label class="field" sid="clinic">Clinic
+        <select name="clinic">
+          <option>Harbour Road
+          </option><option selected="">Mill Lane
+          </option><option>St Anne's
+        </option></select>
+      </label>
+      <label class="field" sid="slot">Time
+        <select name="slot">
+          <option>08:40</option><option>09:00</option><option selected="">09:20</option><option>09:40
+        </option></select>
+      </label>
+    </fieldset>
+    
+      <label class="optin" sid="optin"><input type="checkbox" name="news" checked=""> Send me clinic news</label>
+    </form>
+    <button class="booking__submit" sid="submit">Book appointment</button>
+  
+</section>
+
+--- edit: agent-removes-nested-form
+kind: unwrap, wrap, move-cross-parent, attr-change
+actor: agent
+note: An agent deletes the inner newsletter form, puts the opt-in and the button in an actions div inside the booking form, closes every option and marks two fields required.
+---
+<section class="panel">
+  <h2>Book a visit</h2>
+  <form class="booking" action="/book" method="post">
+    <fieldset class="booking__who" sid="who">
+      <legend>Patient</legend>
+      <label class="field" sid="name">Full name <input name="name" value="Marta Kowalczyk" required></label>
+      <label class="field" sid="dob">Date of birth <input name="dob" type="date" value="1984-02-29" required></label>
+    </fieldset>
+    <fieldset class="booking__when" sid="when">
+      <legend>Appointment</legend>
+      <label class="field" sid="clinic">Clinic
+        <select name="clinic">
+          <option>Harbour Road</option>
+          <option selected>Mill Lane</option>
+          <option>St Anne's</option>
+        </select>
+      </label>
+      <label class="field" sid="slot">Time
+        <select name="slot">
+          <option>08:40</option>
+          <option>09:00</option>
+          <option selected>09:20</option>
+          <option>09:40</option>
+        </select>
+      </label>
+    </fieldset>
+    <div class="booking__actions">
+      <label class="optin" sid="optin"><input type="checkbox" name="news"> Send me clinic news</label>
+      <button class="booking__submit" sid="submit">Book appointment</button>
+    </div>
+  </form>
+</section>
+
+--- edit: editor-adds-quayside-clinic
+kind: insert-element
+actor: editor
+note: A receptionist adds a new clinic option in the same no-end-tag style.
+---
+<section class="panel">
+  <h2>Book a visit</h2>
+  <form class="booking" action="/book" method="post">
+    <fieldset class="booking__who" sid="who">
+      <legend>Patient</legend>
+      <label class="field" sid="name">Full name <input name="name" value="Marta Kowalczyk"></label>
+      <label class="field" sid="dob">Date of birth <input name="dob" type="date" value="1984-02-29"></label>
+    </fieldset>
+    <fieldset class="booking__when" sid="when">
+      <legend>Appointment</legend>
+      <label class="field" sid="clinic">Clinic
+        <select name="clinic">
+          <option>Harbour Road
+          <option selected>Mill Lane
+          <option>St Anne's
+          <option>Quayside
+        </select>
+      </label>
+      <label class="field" sid="slot">Time
+        <select name="slot">
+          <option>08:40<option>09:00<option selected>09:20<option>09:40
+        </select>
+      </label>
+    </fieldset>
+    <form class="newsletter" action="/subscribe">
+      <label class="optin" sid="optin"><input type="checkbox" name="news"> Send me clinic news</label>
+    </form>
+    <button class="booking__submit" sid="submit">Book appointment</button>
+  </form>
+</section>
+
+--- edit: app-disables-past-slots
+kind: attr-change
+actor: app
+note: The booking script disables the two morning slots that have already passed.
+---
+<section class="panel">
+  <h2>Book a visit</h2>
+  <form class="booking" action="/book" method="post">
+    <fieldset class="booking__who" sid="who">
+      <legend>Patient</legend>
+      <label class="field" sid="name">Full name <input name="name" value="Marta Kowalczyk"></label>
+      <label class="field" sid="dob">Date of birth <input name="dob" type="date" value="1984-02-29"></label>
+    </fieldset>
+    <fieldset class="booking__when" sid="when">
+      <legend>Appointment</legend>
+      <label class="field" sid="clinic">Clinic
+        <select name="clinic">
+          <option>Harbour Road
+          <option selected>Mill Lane
+          <option>St Anne's
+        </select>
+      </label>
+      <label class="field" sid="slot">Time
+        <select name="slot">
+          <option disabled>08:40<option disabled>09:00<option selected>09:20<option>09:40
+        </select>
+      </label>
+    </fieldset>
+    <form class="newsletter" action="/subscribe">
+      <label class="optin" sid="optin"><input type="checkbox" name="news"> Send me clinic news</label>
+    </form>
+    <button class="booking__submit" sid="submit">Book appointment</button>
+  </form>
+</section>
+
+--- edit: user-retypes-surname
+kind: form-state
+actor: user
+note: The patient adds a second surname in the name field and the page writes it to the value attribute.
+---
+<section class="panel">
+  <h2>Book a visit</h2>
+  <form class="booking" action="/book" method="post">
+    <fieldset class="booking__who" sid="who">
+      <legend>Patient</legend>
+      <label class="field" sid="name">Full name <input name="name" value="Marta Kowalczyk-Nowak"></label>
+      <label class="field" sid="dob">Date of birth <input name="dob" type="date" value="1984-02-29"></label>
+    </fieldset>
+    <fieldset class="booking__when" sid="when">
+      <legend>Appointment</legend>
+      <label class="field" sid="clinic">Clinic
+        <select name="clinic">
+          <option>Harbour Road
+          <option selected>Mill Lane
+          <option>St Anne's
+        </select>
+      </label>
+      <label class="field" sid="slot">Time
+        <select name="slot">
+          <option>08:40<option>09:00<option selected>09:20<option>09:40
+        </select>
+      </label>
+    </fieldset>
+    <form class="newsletter" action="/subscribe">
+      <label class="optin" sid="optin"><input type="checkbox" name="news"> Send me clinic news</label>
+    </form>
+    <button class="booking__submit" sid="submit">Book appointment</button>
+  </form>
+</section>
+
+--- both: editor-adds-quayside-clinic + user-retypes-surname
+<section class="panel">
+  <h2>Book a visit</h2>
+  <form class="booking" action="/book" method="post">
+    <fieldset class="booking__who" sid="who">
+      <legend>Patient</legend>
+      <label class="field" sid="name">Full name <input name="name" value="Marta Kowalczyk-Nowak"></label>
+      <label class="field" sid="dob">Date of birth <input name="dob" type="date" value="1984-02-29"></label>
+    </fieldset>
+    <fieldset class="booking__when" sid="when">
+      <legend>Appointment</legend>
+      <label class="field" sid="clinic">Clinic
+        <select name="clinic">
+          <option>Harbour Road
+          <option selected>Mill Lane
+          <option>St Anne's
+          <option>Quayside
+        </select>
+      </label>
+      <label class="field" sid="slot">Time
+        <select name="slot">
+          <option>08:40<option>09:00<option selected>09:20<option>09:40
+        </select>
+      </label>
+    </fieldset>
+    <form class="newsletter" action="/subscribe">
+      <label class="optin" sid="optin"><input type="checkbox" name="news"> Send me clinic news</label>
+    </form>
+    <button class="booking__submit" sid="submit">Book appointment</button>
+  </form>
+</section>
+
+=== base: band-tour-dates-unclosed-bold
+context: A band tour page written by hand with omitted </li> and </p> tags and a <b> typed where </b> was meant.
+tags: parser-hostile, omitted-end-tags, misnested-formatting, repeated-siblings, flat-source
+
+--- before
+<div class="tour">
+<p class="tour__intro" sid="intro">The Night Ferries are back on the road this spring.
+<h3 class="leg" sid="uk-leg">UK</h3>
+<ul class="dates" sid="uk-dates">
+<li class="date" sid="leeds">Thu 3 Apr <span class="venue">Brudenell Social Club</span>, Leeds <a href="/t/leeds" class="tix">Tickets</a>
+<li class="date sold-out" sid="glasgow">Fri 4 Apr <span class="venue">King Tut's</span>, Glasgow <b>Sold out<b>
+<li class="date" sid="manchester">Sat 5 Apr <span class="venue">Band on the Wall</span>, Manchester <a href="/t/manchester" class="tix">Tickets</a>
+</ul>
+<h3 class="leg" sid="eu-leg">Europe</h3>
+<ul class="dates" sid="eu-dates">
+<li class="date" sid="paris">Tue 8 Apr <span class="venue">Le Point Éphémère</span>, Paris <a href="/t/paris" class="tix">Tickets</a>
+<li class="date" sid="berlin">Thu 10 Apr <span class="venue">Lido</span>, Berlin <a href="/t/berlin" class="tix">Tickets</a>
+</ul>
+<p class="tour__foot" sid="foot">Support on all dates from <a href="https://lowtidehymns.bandcamp.com">Low Tide Hymns</a>.
+</div>
+
+--- edit: agent-fixes-bold-typo-and-closes-tags
+kind: format-inline, reformat
+actor: agent
+note: An agent fixes the <b> typed where </b> was meant, which had made the parser carry bold into every later item, and also adds every end tag and indents the file.
+---
+<div class="tour">
+  <p class="tour__intro" sid="intro">The Night Ferries are back on the road this spring.</p>
+  <h3 class="leg" sid="uk-leg">UK</h3>
+  <ul class="dates" sid="uk-dates">
+    <li class="date" sid="leeds">Thu 3 Apr <span class="venue">Brudenell Social Club</span>, Leeds <a href="/t/leeds" class="tix">Tickets</a></li>
+    <li class="date sold-out" sid="glasgow">Fri 4 Apr <span class="venue">King Tut's</span>, Glasgow <b>Sold out</b></li>
+    <li class="date" sid="manchester">Sat 5 Apr <span class="venue">Band on the Wall</span>, Manchester <a href="/t/manchester" class="tix">Tickets</a></li>
+  </ul>
+  <h3 class="leg" sid="eu-leg">Europe</h3>
+  <ul class="dates" sid="eu-dates">
+    <li class="date" sid="paris">Tue 8 Apr <span class="venue">Le Point Éphémère</span>, Paris <a href="/t/paris" class="tix">Tickets</a></li>
+    <li class="date" sid="berlin">Thu 10 Apr <span class="venue">Lido</span>, Berlin <a href="/t/berlin" class="tix">Tickets</a></li>
+  </ul>
+  <p class="tour__foot" sid="foot">Support on all dates from <a href="https://lowtidehymns.bandcamp.com">Low Tide Hymns</a>.</p>
+</div>
+
+--- edit: user-marks-paris-sold-out
+kind: class-toggle, delete-element, insert-element
+actor: user
+note: The tour manager marks Paris sold out: the item gets the sold-out class and the tickets link is replaced by the same Sold out label as Glasgow.
+---
+<div class="tour">
+<p class="tour__intro" sid="intro">The Night Ferries are back on the road this spring.
+<h3 class="leg" sid="uk-leg">UK</h3>
+<ul class="dates" sid="uk-dates">
+<li class="date" sid="leeds">Thu 3 Apr <span class="venue">Brudenell Social Club</span>, Leeds <a href="/t/leeds" class="tix">Tickets</a>
+<li class="date sold-out" sid="glasgow">Fri 4 Apr <span class="venue">King Tut's</span>, Glasgow <b>Sold out<b>
+<li class="date" sid="manchester">Sat 5 Apr <span class="venue">Band on the Wall</span>, Manchester <a href="/t/manchester" class="tix">Tickets</a>
+</ul>
+<h3 class="leg" sid="eu-leg">Europe</h3>
+<ul class="dates" sid="eu-dates">
+<li class="date sold-out" sid="paris">Tue 8 Apr <span class="venue">Le Point Éphémère</span>, Paris <b>Sold out<b>
+<li class="date" sid="berlin">Thu 10 Apr <span class="venue">Lido</span>, Berlin <a href="/t/berlin" class="tix">Tickets</a>
+</ul>
+<p class="tour__foot" sid="foot">Support on all dates from <a href="https://lowtidehymns.bandcamp.com">Low Tide Hymns</a>.
+</div>
+
+--- edit: editor-adds-dublin
+kind: insert-element, text-edit
+actor: editor
+note: Someone adds a Dublin date after Manchester and renames the first leg to UK and Ireland.
+---
+<div class="tour">
+<p class="tour__intro" sid="intro">The Night Ferries are back on the road this spring.
+<h3 class="leg" sid="uk-leg">UK and Ireland</h3>
+<ul class="dates" sid="uk-dates">
+<li class="date" sid="leeds">Thu 3 Apr <span class="venue">Brudenell Social Club</span>, Leeds <a href="/t/leeds" class="tix">Tickets</a>
+<li class="date sold-out" sid="glasgow">Fri 4 Apr <span class="venue">King Tut's</span>, Glasgow <b>Sold out<b>
+<li class="date" sid="manchester">Sat 5 Apr <span class="venue">Band on the Wall</span>, Manchester <a href="/t/manchester" class="tix">Tickets</a>
+<li class="date" sid="dublin">Sun 6 Apr <span class="venue">Whelan's</span>, Dublin <a href="/t/dublin" class="tix">Tickets</a>
+</ul>
+<h3 class="leg" sid="eu-leg">Europe</h3>
+<ul class="dates" sid="eu-dates">
+<li class="date" sid="paris">Tue 8 Apr <span class="venue">Le Point Éphémère</span>, Paris <a href="/t/paris" class="tix">Tickets</a>
+<li class="date" sid="berlin">Thu 10 Apr <span class="venue">Lido</span>, Berlin <a href="/t/berlin" class="tix">Tickets</a>
+</ul>
+<p class="tour__foot" sid="foot">Support on all dates from <a href="https://lowtidehymns.bandcamp.com">Low Tide Hymns</a>.
+</div>
+
+--- edit: user-splits-intro
+kind: split-block, text-insert
+actor: user
+note: The manager presses Enter at the end of the intro and types a second paragraph about the album; the browser closes both paragraphs.
+---
+<div class="tour">
+<p class="tour__intro" sid="intro">The Night Ferries are back on the road this spring.</p><p class="tour__intro" sid="album">New album <i>Salt Roads</i> out 28 March.</p>
+<h3 class="leg" sid="uk-leg">UK</h3>
+<ul class="dates" sid="uk-dates">
+<li class="date" sid="leeds">Thu 3 Apr <span class="venue">Brudenell Social Club</span>, Leeds <a href="/t/leeds" class="tix">Tickets</a>
+<li class="date sold-out" sid="glasgow">Fri 4 Apr <span class="venue">King Tut's</span>, Glasgow <b>Sold out<b>
+<li class="date" sid="manchester">Sat 5 Apr <span class="venue">Band on the Wall</span>, Manchester <a href="/t/manchester" class="tix">Tickets</a>
+</ul>
+<h3 class="leg" sid="eu-leg">Europe</h3>
+<ul class="dates" sid="eu-dates">
+<li class="date" sid="paris">Tue 8 Apr <span class="venue">Le Point Éphémère</span>, Paris <a href="/t/paris" class="tix">Tickets</a>
+<li class="date" sid="berlin">Thu 10 Apr <span class="venue">Lido</span>, Berlin <a href="/t/berlin" class="tix">Tickets</a>
+</ul>
+<p class="tour__foot" sid="foot">Support on all dates from <a href="https://lowtidehymns.bandcamp.com">Low Tide Hymns</a>.
+</div>
+
+--- edit: user-moves-berlin-earlier
+kind: reorder, text-edit
+actor: user
+note: The Berlin show moves to Monday 7 April, so the manager changes its date and the list re-sorts it above Paris.
+---
+<div class="tour">
+<p class="tour__intro" sid="intro">The Night Ferries are back on the road this spring.
+<h3 class="leg" sid="uk-leg">UK</h3>
+<ul class="dates" sid="uk-dates">
+<li class="date" sid="leeds">Thu 3 Apr <span class="venue">Brudenell Social Club</span>, Leeds <a href="/t/leeds" class="tix">Tickets</a>
+<li class="date sold-out" sid="glasgow">Fri 4 Apr <span class="venue">King Tut's</span>, Glasgow <b>Sold out<b>
+<li class="date" sid="manchester">Sat 5 Apr <span class="venue">Band on the Wall</span>, Manchester <a href="/t/manchester" class="tix">Tickets</a>
+</ul>
+<h3 class="leg" sid="eu-leg">Europe</h3>
+<ul class="dates" sid="eu-dates">
+<li class="date" sid="berlin">Mon 7 Apr <span class="venue">Lido</span>, Berlin <a href="/t/berlin" class="tix">Tickets</a>
+<li class="date" sid="paris">Tue 8 Apr <span class="venue">Le Point Éphémère</span>, Paris <a href="/t/paris" class="tix">Tickets</a>
+</ul>
+<p class="tour__foot" sid="foot">Support on all dates from <a href="https://lowtidehymns.bandcamp.com">Low Tide Hymns</a>.
+</div>
+
+--- edit: app-low-stock-badge
+kind: insert-element
+actor: app
+note: The ticketing script appends a Few left badge to the Manchester date.
+---
+<div class="tour">
+<p class="tour__intro" sid="intro">The Night Ferries are back on the road this spring.
+<h3 class="leg" sid="uk-leg">UK</h3>
+<ul class="dates" sid="uk-dates">
+<li class="date" sid="leeds">Thu 3 Apr <span class="venue">Brudenell Social Club</span>, Leeds <a href="/t/leeds" class="tix">Tickets</a>
+<li class="date sold-out" sid="glasgow">Fri 4 Apr <span class="venue">King Tut's</span>, Glasgow <b>Sold out<b>
+<li class="date" sid="manchester">Sat 5 Apr <span class="venue">Band on the Wall</span>, Manchester <a href="/t/manchester" class="tix">Tickets</a> <span class="badge">Few left</span>
+</ul>
+<h3 class="leg" sid="eu-leg">Europe</h3>
+<ul class="dates" sid="eu-dates">
+<li class="date" sid="paris">Tue 8 Apr <span class="venue">Le Point Éphémère</span>, Paris <a href="/t/paris" class="tix">Tickets</a>
+<li class="date" sid="berlin">Thu 10 Apr <span class="venue">Lido</span>, Berlin <a href="/t/berlin" class="tix">Tickets</a>
+</ul>
+<p class="tour__foot" sid="foot">Support on all dates from <a href="https://lowtidehymns.bandcamp.com">Low Tide Hymns</a>.
+</div>
+
+--- both: user-marks-paris-sold-out + app-low-stock-badge
+<div class="tour">
+<p class="tour__intro" sid="intro">The Night Ferries are back on the road this spring.
+<h3 class="leg" sid="uk-leg">UK</h3>
+<ul class="dates" sid="uk-dates">
+<li class="date" sid="leeds">Thu 3 Apr <span class="venue">Brudenell Social Club</span>, Leeds <a href="/t/leeds" class="tix">Tickets</a>
+<li class="date sold-out" sid="glasgow">Fri 4 Apr <span class="venue">King Tut's</span>, Glasgow <b>Sold out<b>
+<li class="date" sid="manchester">Sat 5 Apr <span class="venue">Band on the Wall</span>, Manchester <a href="/t/manchester" class="tix">Tickets</a> <span class="badge">Few left</span>
+</ul>
+<h3 class="leg" sid="eu-leg">Europe</h3>
+<ul class="dates" sid="eu-dates">
+<li class="date sold-out" sid="paris">Tue 8 Apr <span class="venue">Le Point Éphémère</span>, Paris <b>Sold out<b>
+<li class="date" sid="berlin">Thu 10 Apr <span class="venue">Lido</span>, Berlin <a href="/t/berlin" class="tix">Tickets</a>
+</ul>
+<p class="tour__foot" sid="foot">Support on all dates from <a href="https://lowtidehymns.bandcamp.com">Low Tide Hymns</a>.
+</div>

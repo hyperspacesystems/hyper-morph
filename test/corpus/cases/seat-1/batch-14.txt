@@ -1,0 +1,719 @@
+=== base: termination-clause-redline
+context: A contract clause with tracked changes from three people: del and ins elements with author and time attributes, one fully deleted paragraph, and a list that counts each author's changes. No ids.
+tags: review-markup, ins-del, tracked-changes, derived-values, pretty-printed
+
+--- before
+<article class="doc" sid="doc">
+  <section class="redline" sid="redline">
+    <h2 sid="title">Clause 7: Termination</h2>
+    <p sid="p1">Either party may terminate this agreement by giving <del class="chg" data-author="mo" datetime="2026-11-02T10:14" sid="del-30">thirty (30)</del><ins class="chg" data-author="mo" datetime="2026-11-02T10:14" sid="ins-60">sixty (60)</ins> days' written notice to the other party.</p>
+    <p sid="p2">The Tenant shall <ins class="chg" data-author="jr" datetime="2026-11-03T09:02" sid="ins-prompt">promptly </ins>return all keys to the Landlord <del class="chg" data-author="jr" datetime="2026-11-03T09:03" sid="del-onbefore">on or before the last day of the notice period</del><ins class="chg" data-author="jr" datetime="2026-11-03T09:03" sid="ins-nolater">no later than the final day of the notice period</ins>.</p>
+    <p sid="p3"><del class="chg" data-author="mo" datetime="2026-11-02T10:20" sid="del-p3">The Landlord may retain the deposit for any reason.</del></p>
+    <ul class="changes" sid="changes">
+      <li sid="ch-mo">Mo Adeyemi: <span class="n">2</span> changes</li>
+      <li sid="ch-jr">Jess Romano: <span class="n">2</span> changes</li>
+    </ul>
+  </section>
+</article>
+
+--- edit: accept-notice-change
+kind: unwrap, delete-element, text-edit
+actor: user
+note: Accepts Mo's notice period change: the deleted "thirty (30)" goes, the inserted "sixty (60)" becomes normal text, and Mo's count drops to 1.
+---
+<article class="doc" sid="doc">
+  <section class="redline" sid="redline">
+    <h2 sid="title">Clause 7: Termination</h2>
+    <p sid="p1">Either party may terminate this agreement by giving sixty (60) days' written notice to the other party.</p>
+    <p sid="p2">The Tenant shall <ins class="chg" data-author="jr" datetime="2026-11-03T09:02" sid="ins-prompt">promptly </ins>return all keys to the Landlord <del class="chg" data-author="jr" datetime="2026-11-03T09:03" sid="del-onbefore">on or before the last day of the notice period</del><ins class="chg" data-author="jr" datetime="2026-11-03T09:03" sid="ins-nolater">no later than the final day of the notice period</ins>.</p>
+    <p sid="p3"><del class="chg" data-author="mo" datetime="2026-11-02T10:20" sid="del-p3">The Landlord may retain the deposit for any reason.</del></p>
+    <ul class="changes" sid="changes">
+      <li sid="ch-mo">Mo Adeyemi: <span class="n">1</span> change</li>
+      <li sid="ch-jr">Jess Romano: <span class="n">2</span> changes</li>
+    </ul>
+  </section>
+</article>
+
+--- edit: reject-promptly-insertion
+kind: delete-element, text-edit
+actor: user
+note: Rejects Jess's insertion of the word "promptly". The ins element goes and her count drops to 1.
+---
+<article class="doc" sid="doc">
+  <section class="redline" sid="redline">
+    <h2 sid="title">Clause 7: Termination</h2>
+    <p sid="p1">Either party may terminate this agreement by giving <del class="chg" data-author="mo" datetime="2026-11-02T10:14" sid="del-30">thirty (30)</del><ins class="chg" data-author="mo" datetime="2026-11-02T10:14" sid="ins-60">sixty (60)</ins> days' written notice to the other party.</p>
+    <p sid="p2">The Tenant shall return all keys to the Landlord <del class="chg" data-author="jr" datetime="2026-11-03T09:03" sid="del-onbefore">on or before the last day of the notice period</del><ins class="chg" data-author="jr" datetime="2026-11-03T09:03" sid="ins-nolater">no later than the final day of the notice period</ins>.</p>
+    <p sid="p3"><del class="chg" data-author="mo" datetime="2026-11-02T10:20" sid="del-p3">The Landlord may retain the deposit for any reason.</del></p>
+    <ul class="changes" sid="changes">
+      <li sid="ch-mo">Mo Adeyemi: <span class="n">2</span> changes</li>
+      <li sid="ch-jr">Jess Romano: <span class="n">1</span> change</li>
+    </ul>
+  </section>
+</article>
+
+--- edit: suggest-delivery-method
+kind: insert-element
+actor: user
+note: Types a new tracked insertion "by email or post" in the first clause. A new line for the reviewer "You" appears in the list.
+---
+<article class="doc" sid="doc">
+  <section class="redline" sid="redline">
+    <h2 sid="title">Clause 7: Termination</h2>
+    <p sid="p1">Either party may terminate this agreement by giving <del class="chg" data-author="mo" datetime="2026-11-02T10:14" sid="del-30">thirty (30)</del><ins class="chg" data-author="mo" datetime="2026-11-02T10:14" sid="ins-60">sixty (60)</ins> days' written notice to the other party<ins class="chg" data-author="me" datetime="2026-11-04T14:30" sid="ins-email"> by email or post</ins>.</p>
+    <p sid="p2">The Tenant shall <ins class="chg" data-author="jr" datetime="2026-11-03T09:02" sid="ins-prompt">promptly </ins>return all keys to the Landlord <del class="chg" data-author="jr" datetime="2026-11-03T09:03" sid="del-onbefore">on or before the last day of the notice period</del><ins class="chg" data-author="jr" datetime="2026-11-03T09:03" sid="ins-nolater">no later than the final day of the notice period</ins>.</p>
+    <p sid="p3"><del class="chg" data-author="mo" datetime="2026-11-02T10:20" sid="del-p3">The Landlord may retain the deposit for any reason.</del></p>
+    <ul class="changes" sid="changes">
+      <li sid="ch-mo">Mo Adeyemi: <span class="n">2</span> changes</li>
+      <li sid="ch-jr">Jess Romano: <span class="n">2</span> changes</li>
+      <li sid="ch-me">You: <span class="n">1</span> change</li>
+    </ul>
+  </section>
+</article>
+
+--- edit: agent-accept-everything
+kind: restructure, unwrap, delete-element
+actor: agent
+note: An AI agent accepts every tracked change: it removes all deleted text and unwraps all insertions, drops the now empty third paragraph, and removes the list of change counts.
+---
+<article class="doc" sid="doc">
+  <section class="redline" sid="redline">
+    <h2 sid="title">Clause 7: Termination</h2>
+    <p sid="p1">Either party may terminate this agreement by giving sixty (60) days' written notice to the other party.</p>
+    <p sid="p2">The Tenant shall promptly return all keys to the Landlord no later than the final day of the notice period.</p>
+  </section>
+</article>
+
+--- edit: retype-inserted-number
+kind: text-edit
+actor: user
+note: Edits inside Mo's tracked insertion: "sixty (60)" becomes "ninety (90)".
+---
+<article class="doc" sid="doc">
+  <section class="redline" sid="redline">
+    <h2 sid="title">Clause 7: Termination</h2>
+    <p sid="p1">Either party may terminate this agreement by giving <del class="chg" data-author="mo" datetime="2026-11-02T10:14" sid="del-30">thirty (30)</del><ins class="chg" data-author="mo" datetime="2026-11-02T10:14" sid="ins-60">ninety (90)</ins> days' written notice to the other party.</p>
+    <p sid="p2">The Tenant shall <ins class="chg" data-author="jr" datetime="2026-11-03T09:02" sid="ins-prompt">promptly </ins>return all keys to the Landlord <del class="chg" data-author="jr" datetime="2026-11-03T09:03" sid="del-onbefore">on or before the last day of the notice period</del><ins class="chg" data-author="jr" datetime="2026-11-03T09:03" sid="ins-nolater">no later than the final day of the notice period</ins>.</p>
+    <p sid="p3"><del class="chg" data-author="mo" datetime="2026-11-02T10:20" sid="del-p3">The Landlord may retain the deposit for any reason.</del></p>
+    <ul class="changes" sid="changes">
+      <li sid="ch-mo">Mo Adeyemi: <span class="n">2</span> changes</li>
+      <li sid="ch-jr">Jess Romano: <span class="n">2</span> changes</li>
+    </ul>
+  </section>
+</article>
+
+--- edit: editor-iso-timestamps
+kind: attr-change
+actor: editor
+note: A person rewrites every datetime attribute with seconds and a Z suffix, such as "2026-11-02T10:14:00Z".
+---
+<article class="doc" sid="doc">
+  <section class="redline" sid="redline">
+    <h2 sid="title">Clause 7: Termination</h2>
+    <p sid="p1">Either party may terminate this agreement by giving <del class="chg" data-author="mo" datetime="2026-11-02T10:14:00Z" sid="del-30">thirty (30)</del><ins class="chg" data-author="mo" datetime="2026-11-02T10:14:00Z" sid="ins-60">sixty (60)</ins> days' written notice to the other party.</p>
+    <p sid="p2">The Tenant shall <ins class="chg" data-author="jr" datetime="2026-11-03T09:02:00Z" sid="ins-prompt">promptly </ins>return all keys to the Landlord <del class="chg" data-author="jr" datetime="2026-11-03T09:03:00Z" sid="del-onbefore">on or before the last day of the notice period</del><ins class="chg" data-author="jr" datetime="2026-11-03T09:03:00Z" sid="ins-nolater">no later than the final day of the notice period</ins>.</p>
+    <p sid="p3"><del class="chg" data-author="mo" datetime="2026-11-02T10:20:00Z" sid="del-p3">The Landlord may retain the deposit for any reason.</del></p>
+    <ul class="changes" sid="changes">
+      <li sid="ch-mo">Mo Adeyemi: <span class="n">2</span> changes</li>
+      <li sid="ch-jr">Jess Romano: <span class="n">2</span> changes</li>
+    </ul>
+  </section>
+</article>
+
+--- both: reject-promptly-insertion + retype-inserted-number
+<article class="doc" sid="doc">
+  <section class="redline" sid="redline">
+    <h2 sid="title">Clause 7: Termination</h2>
+    <p sid="p1">Either party may terminate this agreement by giving <del class="chg" data-author="mo" datetime="2026-11-02T10:14" sid="del-30">thirty (30)</del><ins class="chg" data-author="mo" datetime="2026-11-02T10:14" sid="ins-60">ninety (90)</ins> days' written notice to the other party.</p>
+    <p sid="p2">The Tenant shall return all keys to the Landlord <del class="chg" data-author="jr" datetime="2026-11-03T09:03" sid="del-onbefore">on or before the last day of the notice period</del><ins class="chg" data-author="jr" datetime="2026-11-03T09:03" sid="ins-nolater">no later than the final day of the notice period</ins>.</p>
+    <p sid="p3"><del class="chg" data-author="mo" datetime="2026-11-02T10:20" sid="del-p3">The Landlord may retain the deposit for any reason.</del></p>
+    <ul class="changes" sid="changes">
+      <li sid="ch-mo">Mo Adeyemi: <span class="n">2</span> changes</li>
+      <li sid="ch-jr">Jess Romano: <span class="n">1</span> change</li>
+    </ul>
+  </section>
+</article>
+
+=== base: export-proposal-comment-threads
+context: A proposal document with comment anchors as spans around text and a side panel of comment threads linked by a data attribute. One thread is resolved and its anchor is styled differently. No ids.
+tags: review-markup, comment-threads, anchors, repeated-siblings, pretty-printed
+
+--- before
+<div class="review-doc" sid="doc">
+  <article class="text" sid="text">
+    <h2 sid="title">Proposal: move the nightly export to the queue</h2>
+    <p sid="p1">The nightly export currently runs as a cron job on the primary database host. <span class="anchor" data-thread="t1" sid="a1">It takes about 40 minutes and blocks writes to the orders table.</span> We propose moving it to the job queue.</p>
+    <p sid="p2">The queue already handles invoices and email, so <span class="anchor resolved" data-thread="t2" sid="a2">no new infrastructure is needed</span>. We estimate <span class="anchor" data-thread="t3" sid="a3">three days of work</span> including tests.</p>
+  </article>
+  <aside class="threads" sid="threads">
+    <div class="thread open" data-thread="t1" sid="th1"><p class="quote">It takes about 40 minutes and blocks…</p><p class="msg"><b>Ana:</b> Is that still true after the index change?</p><button class="resolve" type="button">Resolve</button></div>
+    <div class="thread resolved" data-thread="t2" sid="th2"><p class="quote">no new infrastructure is needed</p><p class="msg"><b>Ben:</b> Do the workers need more memory?</p><p class="msg"><b>Ana:</b> Checked, 512 MB is enough.</p></div>
+    <div class="thread open" data-thread="t3" sid="th3"><p class="quote">three days of work</p><p class="msg"><b>Ben:</b> That seems optimistic.</p><button class="resolve" type="button">Resolve</button></div>
+  </aside>
+</div>
+
+--- edit: resolve-first-thread
+kind: class-toggle, delete-element
+actor: user
+note: Clicks Resolve on the first thread. The thread gets the class resolved, its Resolve button goes, and the anchor in the text gets the class resolved too.
+---
+<div class="review-doc" sid="doc">
+  <article class="text" sid="text">
+    <h2 sid="title">Proposal: move the nightly export to the queue</h2>
+    <p sid="p1">The nightly export currently runs as a cron job on the primary database host. <span class="anchor resolved" data-thread="t1" sid="a1">It takes about 40 minutes and blocks writes to the orders table.</span> We propose moving it to the job queue.</p>
+    <p sid="p2">The queue already handles invoices and email, so <span class="anchor resolved" data-thread="t2" sid="a2">no new infrastructure is needed</span>. We estimate <span class="anchor" data-thread="t3" sid="a3">three days of work</span> including tests.</p>
+  </article>
+  <aside class="threads" sid="threads">
+    <div class="thread resolved" data-thread="t1" sid="th1"><p class="quote">It takes about 40 minutes and blocks…</p><p class="msg"><b>Ana:</b> Is that still true after the index change?</p></div>
+    <div class="thread resolved" data-thread="t2" sid="th2"><p class="quote">no new infrastructure is needed</p><p class="msg"><b>Ben:</b> Do the workers need more memory?</p><p class="msg"><b>Ana:</b> Checked, 512 MB is enough.</p></div>
+    <div class="thread open" data-thread="t3" sid="th3"><p class="quote">three days of work</p><p class="msg"><b>Ben:</b> That seems optimistic.</p><button class="resolve" type="button">Resolve</button></div>
+  </aside>
+</div>
+
+--- edit: reply-in-third-thread
+kind: insert-element
+actor: user
+note: Ana replies in the third thread: a new message appears above the Resolve button.
+---
+<div class="review-doc" sid="doc">
+  <article class="text" sid="text">
+    <h2 sid="title">Proposal: move the nightly export to the queue</h2>
+    <p sid="p1">The nightly export currently runs as a cron job on the primary database host. <span class="anchor" data-thread="t1" sid="a1">It takes about 40 minutes and blocks writes to the orders table.</span> We propose moving it to the job queue.</p>
+    <p sid="p2">The queue already handles invoices and email, so <span class="anchor resolved" data-thread="t2" sid="a2">no new infrastructure is needed</span>. We estimate <span class="anchor" data-thread="t3" sid="a3">three days of work</span> including tests.</p>
+  </article>
+  <aside class="threads" sid="threads">
+    <div class="thread open" data-thread="t1" sid="th1"><p class="quote">It takes about 40 minutes and blocks…</p><p class="msg"><b>Ana:</b> Is that still true after the index change?</p><button class="resolve" type="button">Resolve</button></div>
+    <div class="thread resolved" data-thread="t2" sid="th2"><p class="quote">no new infrastructure is needed</p><p class="msg"><b>Ben:</b> Do the workers need more memory?</p><p class="msg"><b>Ana:</b> Checked, 512 MB is enough.</p></div>
+    <div class="thread open" data-thread="t3" sid="th3"><p class="quote">three days of work</p><p class="msg"><b>Ben:</b> That seems optimistic.</p><p class="msg"><b>Ana:</b> I would say five days.</p><button class="resolve" type="button">Resolve</button></div>
+  </aside>
+</div>
+
+--- edit: change-estimate-in-text
+kind: text-edit
+actor: user
+note: Edits the commented text: "three days of work" becomes "four days of work". The quote in the thread keeps the old words.
+---
+<div class="review-doc" sid="doc">
+  <article class="text" sid="text">
+    <h2 sid="title">Proposal: move the nightly export to the queue</h2>
+    <p sid="p1">The nightly export currently runs as a cron job on the primary database host. <span class="anchor" data-thread="t1" sid="a1">It takes about 40 minutes and blocks writes to the orders table.</span> We propose moving it to the job queue.</p>
+    <p sid="p2">The queue already handles invoices and email, so <span class="anchor resolved" data-thread="t2" sid="a2">no new infrastructure is needed</span>. We estimate <span class="anchor" data-thread="t3" sid="a3">four days of work</span> including tests.</p>
+  </article>
+  <aside class="threads" sid="threads">
+    <div class="thread open" data-thread="t1" sid="th1"><p class="quote">It takes about 40 minutes and blocks…</p><p class="msg"><b>Ana:</b> Is that still true after the index change?</p><button class="resolve" type="button">Resolve</button></div>
+    <div class="thread resolved" data-thread="t2" sid="th2"><p class="quote">no new infrastructure is needed</p><p class="msg"><b>Ben:</b> Do the workers need more memory?</p><p class="msg"><b>Ana:</b> Checked, 512 MB is enough.</p></div>
+    <div class="thread open" data-thread="t3" sid="th3"><p class="quote">three days of work</p><p class="msg"><b>Ben:</b> That seems optimistic.</p><button class="resolve" type="button">Resolve</button></div>
+  </aside>
+</div>
+
+--- edit: delete-second-thread
+kind: unwrap, delete-element
+actor: user
+note: Deletes the resolved thread. Its anchor span is removed from the text but the words stay.
+---
+<div class="review-doc" sid="doc">
+  <article class="text" sid="text">
+    <h2 sid="title">Proposal: move the nightly export to the queue</h2>
+    <p sid="p1">The nightly export currently runs as a cron job on the primary database host. <span class="anchor" data-thread="t1" sid="a1">It takes about 40 minutes and blocks writes to the orders table.</span> We propose moving it to the job queue.</p>
+    <p sid="p2">The queue already handles invoices and email, so no new infrastructure is needed. We estimate <span class="anchor" data-thread="t3" sid="a3">three days of work</span> including tests.</p>
+  </article>
+  <aside class="threads" sid="threads">
+    <div class="thread open" data-thread="t1" sid="th1"><p class="quote">It takes about 40 minutes and blocks…</p><p class="msg"><b>Ana:</b> Is that still true after the index change?</p><button class="resolve" type="button">Resolve</button></div>
+    <div class="thread open" data-thread="t3" sid="th3"><p class="quote">three days of work</p><p class="msg"><b>Ben:</b> That seems optimistic.</p><button class="resolve" type="button">Resolve</button></div>
+  </aside>
+</div>
+
+--- edit: agent-reword-second-paragraph
+kind: multi, text-edit
+actor: agent
+note: An AI agent rewrites the second paragraph around the two comment anchors: the first anchor keeps its words, the second one loses "of work".
+---
+<div class="review-doc" sid="doc">
+  <article class="text" sid="text">
+    <h2 sid="title">Proposal: move the nightly export to the queue</h2>
+    <p sid="p1">The nightly export currently runs as a cron job on the primary database host. <span class="anchor" data-thread="t1" sid="a1">It takes about 40 minutes and blocks writes to the orders table.</span> We propose moving it to the job queue.</p>
+    <p sid="p2">Because the queue already handles invoices and email, <span class="anchor resolved" data-thread="t2" sid="a2">no new infrastructure is needed</span> for this. The work should take <span class="anchor" data-thread="t3" sid="a3">three days</span>, tests included.</p>
+  </article>
+  <aside class="threads" sid="threads">
+    <div class="thread open" data-thread="t1" sid="th1"><p class="quote">It takes about 40 minutes and blocks…</p><p class="msg"><b>Ana:</b> Is that still true after the index change?</p><button class="resolve" type="button">Resolve</button></div>
+    <div class="thread resolved" data-thread="t2" sid="th2"><p class="quote">no new infrastructure is needed</p><p class="msg"><b>Ben:</b> Do the workers need more memory?</p><p class="msg"><b>Ana:</b> Checked, 512 MB is enough.</p></div>
+    <div class="thread open" data-thread="t3" sid="th3"><p class="quote">three days of work</p><p class="msg"><b>Ben:</b> That seems optimistic.</p><button class="resolve" type="button">Resolve</button></div>
+  </aside>
+</div>
+
+--- edit: editor-expand-thread-panel
+kind: reformat
+actor: editor
+note: A formatter spreads the side panel over many indented lines. Only whitespace between the tags changes.
+---
+<div class="review-doc" sid="doc">
+  <article class="text" sid="text">
+    <h2 sid="title">Proposal: move the nightly export to the queue</h2>
+    <p sid="p1">The nightly export currently runs as a cron job on the primary database host. <span class="anchor" data-thread="t1" sid="a1">It takes about 40 minutes and blocks writes to the orders table.</span> We propose moving it to the job queue.</p>
+    <p sid="p2">The queue already handles invoices and email, so <span class="anchor resolved" data-thread="t2" sid="a2">no new infrastructure is needed</span>. We estimate <span class="anchor" data-thread="t3" sid="a3">three days of work</span> including tests.</p>
+  </article>
+  <aside class="threads" sid="threads">
+      
+    <div class="thread open" data-thread="t1" sid="th1">
+      <p class="quote">It takes about 40 minutes and blocks…</p>
+      <p class="msg"><b>Ana:</b> Is that still true after the index change?</p>
+      <button class="resolve" type="button">Resolve</button></div>
+      
+    <div class="thread resolved" data-thread="t2" sid="th2">
+      <p class="quote">no new infrastructure is needed</p>
+      <p class="msg"><b>Ben:</b> Do the workers need more memory?</p>
+      <p class="msg"><b>Ana:</b> Checked, 512 MB is enough.</p></div>
+      
+    <div class="thread open" data-thread="t3" sid="th3">
+      <p class="quote">three days of work</p>
+      <p class="msg"><b>Ben:</b> That seems optimistic.</p>
+      <button class="resolve" type="button">Resolve</button></div>
+    </aside>
+</div>
+
+--- both: resolve-first-thread + change-estimate-in-text
+<div class="review-doc" sid="doc">
+  <article class="text" sid="text">
+    <h2 sid="title">Proposal: move the nightly export to the queue</h2>
+    <p sid="p1">The nightly export currently runs as a cron job on the primary database host. <span class="anchor resolved" data-thread="t1" sid="a1">It takes about 40 minutes and blocks writes to the orders table.</span> We propose moving it to the job queue.</p>
+    <p sid="p2">The queue already handles invoices and email, so <span class="anchor resolved" data-thread="t2" sid="a2">no new infrastructure is needed</span>. We estimate <span class="anchor" data-thread="t3" sid="a3">four days of work</span> including tests.</p>
+  </article>
+  <aside class="threads" sid="threads">
+    <div class="thread resolved" data-thread="t1" sid="th1"><p class="quote">It takes about 40 minutes and blocks…</p><p class="msg"><b>Ana:</b> Is that still true after the index change?</p></div>
+    <div class="thread resolved" data-thread="t2" sid="th2"><p class="quote">no new infrastructure is needed</p><p class="msg"><b>Ben:</b> Do the workers need more memory?</p><p class="msg"><b>Ana:</b> Checked, 512 MB is enough.</p></div>
+    <div class="thread open" data-thread="t3" sid="th3"><p class="quote">three days of work</p><p class="msg"><b>Ben:</b> That seems optimistic.</p><button class="resolve" type="button">Resolve</button></div>
+  </aside>
+</div>
+
+=== base: city-chapter-highlights
+context: A reading app: a book chapter with coloured highlights as mark elements, and a side list that repeats every highlight in the same order with a matching colour and a count. No ids.
+tags: review-markup, highlights, derived-values, repeated-text, pretty-printed
+
+--- before
+<div class="reader" sid="reader">
+  <article class="chapter" sid="chapter">
+    <h2 sid="title">Chapter 3: How cities breathe</h2>
+    <p sid="p1">A city is not a machine. <mark class="hl yellow" data-hl="1" sid="m1">It is a negotiation between thousands of small decisions</mark>, most of them made by people who will never meet.</p>
+    <p sid="p2">Jane Jacobs called this <mark class="hl blue" data-hl="2" sid="m2">eyes on the street</mark>: the idea that <mark class="hl yellow" data-hl="3" sid="m3">safety comes from ordinary people watching</mark>, not from cameras.</p>
+    <p sid="p3">Planners who ignore it build <mark class="hl pink" data-hl="4" sid="m4">plazas that nobody uses</mark>.</p>
+  </article>
+  <aside class="highlights" sid="side">
+    <h3>Highlights <span class="count">4</span></h3>
+    <ol>
+      <li class="yellow" data-hl="1" sid="h1">It is a negotiation between thousands of small decisions</li>
+      <li class="blue" data-hl="2" sid="h2">eyes on the street</li>
+      <li class="yellow" data-hl="3" sid="h3">safety comes from ordinary people watching</li>
+      <li class="pink" data-hl="4" sid="h4">plazas that nobody uses</li>
+    </ol>
+  </aside>
+</div>
+
+--- edit: extend-first-highlight
+kind: text-edit
+actor: user
+note: Drags the edge of the first highlight to the end of the sentence. The mark and its copy in the side list both include ", most of them made by people who will never meet".
+---
+<div class="reader" sid="reader">
+  <article class="chapter" sid="chapter">
+    <h2 sid="title">Chapter 3: How cities breathe</h2>
+    <p sid="p1">A city is not a machine. <mark class="hl yellow" data-hl="1" sid="m1">It is a negotiation between thousands of small decisions, most of them made by people who will never meet</mark>.</p>
+    <p sid="p2">Jane Jacobs called this <mark class="hl blue" data-hl="2" sid="m2">eyes on the street</mark>: the idea that <mark class="hl yellow" data-hl="3" sid="m3">safety comes from ordinary people watching</mark>, not from cameras.</p>
+    <p sid="p3">Planners who ignore it build <mark class="hl pink" data-hl="4" sid="m4">plazas that nobody uses</mark>.</p>
+  </article>
+  <aside class="highlights" sid="side">
+    <h3>Highlights <span class="count">4</span></h3>
+    <ol>
+      <li class="yellow" data-hl="1" sid="h1">It is a negotiation between thousands of small decisions, most of them made by people who will never meet</li>
+      <li class="blue" data-hl="2" sid="h2">eyes on the street</li>
+      <li class="yellow" data-hl="3" sid="h3">safety comes from ordinary people watching</li>
+      <li class="pink" data-hl="4" sid="h4">plazas that nobody uses</li>
+    </ol>
+  </aside>
+</div>
+
+--- edit: remove-eyes-highlight
+kind: unwrap, delete-element, text-edit
+actor: user
+note: Removes the blue highlight "eyes on the street". The mark is unwrapped, its list item goes and the count drops to 3.
+---
+<div class="reader" sid="reader">
+  <article class="chapter" sid="chapter">
+    <h2 sid="title">Chapter 3: How cities breathe</h2>
+    <p sid="p1">A city is not a machine. <mark class="hl yellow" data-hl="1" sid="m1">It is a negotiation between thousands of small decisions</mark>, most of them made by people who will never meet.</p>
+    <p sid="p2">Jane Jacobs called this eyes on the street: the idea that <mark class="hl yellow" data-hl="3" sid="m3">safety comes from ordinary people watching</mark>, not from cameras.</p>
+    <p sid="p3">Planners who ignore it build <mark class="hl pink" data-hl="4" sid="m4">plazas that nobody uses</mark>.</p>
+  </article>
+  <aside class="highlights" sid="side">
+    <h3>Highlights <span class="count">3</span></h3>
+    <ol>
+      <li class="yellow" data-hl="1" sid="h1">It is a negotiation between thousands of small decisions</li>
+      <li class="yellow" data-hl="3" sid="h3">safety comes from ordinary people watching</li>
+      <li class="pink" data-hl="4" sid="h4">plazas that nobody uses</li>
+    </ol>
+  </aside>
+</div>
+
+--- edit: recolour-safety-highlight
+kind: class-toggle
+actor: user
+note: Changes the colour of the third highlight from yellow to green, in the text and in the side list.
+---
+<div class="reader" sid="reader">
+  <article class="chapter" sid="chapter">
+    <h2 sid="title">Chapter 3: How cities breathe</h2>
+    <p sid="p1">A city is not a machine. <mark class="hl yellow" data-hl="1" sid="m1">It is a negotiation between thousands of small decisions</mark>, most of them made by people who will never meet.</p>
+    <p sid="p2">Jane Jacobs called this <mark class="hl blue" data-hl="2" sid="m2">eyes on the street</mark>: the idea that <mark class="hl green" data-hl="3" sid="m3">safety comes from ordinary people watching</mark>, not from cameras.</p>
+    <p sid="p3">Planners who ignore it build <mark class="hl pink" data-hl="4" sid="m4">plazas that nobody uses</mark>.</p>
+  </article>
+  <aside class="highlights" sid="side">
+    <h3>Highlights <span class="count">4</span></h3>
+    <ol>
+      <li class="yellow" data-hl="1" sid="h1">It is a negotiation between thousands of small decisions</li>
+      <li class="blue" data-hl="2" sid="h2">eyes on the street</li>
+      <li class="green" data-hl="3" sid="h3">safety comes from ordinary people watching</li>
+      <li class="pink" data-hl="4" sid="h4">plazas that nobody uses</li>
+    </ol>
+  </aside>
+</div>
+
+--- edit: highlight-not-from-cameras
+kind: wrap, insert-element, text-edit
+actor: user
+note: Selects "not from cameras" and highlights it in yellow. A new list item is added at the end and the count becomes 5.
+---
+<div class="reader" sid="reader">
+  <article class="chapter" sid="chapter">
+    <h2 sid="title">Chapter 3: How cities breathe</h2>
+    <p sid="p1">A city is not a machine. <mark class="hl yellow" data-hl="1" sid="m1">It is a negotiation between thousands of small decisions</mark>, most of them made by people who will never meet.</p>
+    <p sid="p2">Jane Jacobs called this <mark class="hl blue" data-hl="2" sid="m2">eyes on the street</mark>: the idea that <mark class="hl yellow" data-hl="3" sid="m3">safety comes from ordinary people watching</mark>, <mark class="hl yellow" data-hl="5" sid="m5">not from cameras</mark>.</p>
+    <p sid="p3">Planners who ignore it build <mark class="hl pink" data-hl="4" sid="m4">plazas that nobody uses</mark>.</p>
+  </article>
+  <aside class="highlights" sid="side">
+    <h3>Highlights <span class="count">5</span></h3>
+    <ol>
+      <li class="yellow" data-hl="1" sid="h1">It is a negotiation between thousands of small decisions</li>
+      <li class="blue" data-hl="2" sid="h2">eyes on the street</li>
+      <li class="yellow" data-hl="3" sid="h3">safety comes from ordinary people watching</li>
+      <li class="pink" data-hl="4" sid="h4">plazas that nobody uses</li>
+      <li class="yellow" data-hl="5" sid="h5">not from cameras</li>
+    </ol>
+  </aside>
+</div>
+
+--- edit: agent-jump-buttons
+kind: wrap, attr-change
+actor: agent
+note: An AI agent wraps the text of every side list item in a button that jumps to the highlight.
+---
+<div class="reader" sid="reader">
+  <article class="chapter" sid="chapter">
+    <h2 sid="title">Chapter 3: How cities breathe</h2>
+    <p sid="p1">A city is not a machine. <mark class="hl yellow" data-hl="1" sid="m1">It is a negotiation between thousands of small decisions</mark>, most of them made by people who will never meet.</p>
+    <p sid="p2">Jane Jacobs called this <mark class="hl blue" data-hl="2" sid="m2">eyes on the street</mark>: the idea that <mark class="hl yellow" data-hl="3" sid="m3">safety comes from ordinary people watching</mark>, not from cameras.</p>
+    <p sid="p3">Planners who ignore it build <mark class="hl pink" data-hl="4" sid="m4">plazas that nobody uses</mark>.</p>
+  </article>
+  <aside class="highlights" sid="side">
+    <h3>Highlights <span class="count">4</span></h3>
+    <ol>
+      <li class="yellow" data-hl="1" sid="h1"><button type="button" class="jump" data-hl="1">It is a negotiation between thousands of small decisions</button></li>
+      <li class="blue" data-hl="2" sid="h2"><button type="button" class="jump" data-hl="2">eyes on the street</button></li>
+      <li class="yellow" data-hl="3" sid="h3"><button type="button" class="jump" data-hl="3">safety comes from ordinary people watching</button></li>
+      <li class="pink" data-hl="4" sid="h4"><button type="button" class="jump" data-hl="4">plazas that nobody uses</button></li>
+    </ol>
+  </aside>
+</div>
+
+--- edit: editor-rename-highlight-classes
+kind: attr-change
+actor: editor
+note: A person renames the mark classes: "hl yellow" becomes "highlight hl-yellow", and the same for the other colours.
+---
+<div class="reader" sid="reader">
+  <article class="chapter" sid="chapter">
+    <h2 sid="title">Chapter 3: How cities breathe</h2>
+    <p sid="p1">A city is not a machine. <mark class="highlight hl-yellow" data-hl="1" sid="m1">It is a negotiation between thousands of small decisions</mark>, most of them made by people who will never meet.</p>
+    <p sid="p2">Jane Jacobs called this <mark class="highlight hl-blue" data-hl="2" sid="m2">eyes on the street</mark>: the idea that <mark class="highlight hl-yellow" data-hl="3" sid="m3">safety comes from ordinary people watching</mark>, not from cameras.</p>
+    <p sid="p3">Planners who ignore it build <mark class="highlight hl-pink" data-hl="4" sid="m4">plazas that nobody uses</mark>.</p>
+  </article>
+  <aside class="highlights" sid="side">
+    <h3>Highlights <span class="count">4</span></h3>
+    <ol>
+      <li class="yellow" data-hl="1" sid="h1">It is a negotiation between thousands of small decisions</li>
+      <li class="blue" data-hl="2" sid="h2">eyes on the street</li>
+      <li class="yellow" data-hl="3" sid="h3">safety comes from ordinary people watching</li>
+      <li class="pink" data-hl="4" sid="h4">plazas that nobody uses</li>
+    </ol>
+  </aside>
+</div>
+
+--- both: recolour-safety-highlight + highlight-not-from-cameras
+<div class="reader" sid="reader">
+  <article class="chapter" sid="chapter">
+    <h2 sid="title">Chapter 3: How cities breathe</h2>
+    <p sid="p1">A city is not a machine. <mark class="hl yellow" data-hl="1" sid="m1">It is a negotiation between thousands of small decisions</mark>, most of them made by people who will never meet.</p>
+    <p sid="p2">Jane Jacobs called this <mark class="hl blue" data-hl="2" sid="m2">eyes on the street</mark>: the idea that <mark class="hl green" data-hl="3" sid="m3">safety comes from ordinary people watching</mark>, <mark class="hl yellow" data-hl="5" sid="m5">not from cameras</mark>.</p>
+    <p sid="p3">Planners who ignore it build <mark class="hl pink" data-hl="4" sid="m4">plazas that nobody uses</mark>.</p>
+  </article>
+  <aside class="highlights" sid="side">
+    <h3>Highlights <span class="count">5</span></h3>
+    <ol>
+      <li class="yellow" data-hl="1" sid="h1">It is a negotiation between thousands of small decisions</li>
+      <li class="blue" data-hl="2" sid="h2">eyes on the street</li>
+      <li class="green" data-hl="3" sid="h3">safety comes from ordinary people watching</li>
+      <li class="pink" data-hl="4" sid="h4">plazas that nobody uses</li>
+      <li class="yellow" data-hl="5" sid="h5">not from cameras</li>
+    </ol>
+  </aside>
+</div>
+
+=== base: seagrass-abstract-reviewer-notes
+context: A manuscript abstract reviewed by two people: note anchors as spans around phrases, a numbered list of reviewer comments with open and done states, and a line counting open comments. No ids.
+tags: review-markup, comment-anchors, derived-values, nested-inline, pretty-printed
+
+--- before
+<article class="manuscript" sid="ms">
+  <h2 sid="title">Abstract</h2>
+  <p sid="abs">We measured nitrogen uptake in <i>Zostera marina</i> across <span class="note" data-by="r1" data-note="n1" sid="an1">twelve sites</span> in the Baltic. Uptake was <span class="note" data-by="r2" data-note="n2" sid="an2">significantly higher</span> in sheltered bays, which we attribute to slower water exchange.</p>
+  <ol class="reviewer-notes" sid="notes">
+    <li class="rn open" data-by="r1" data-note="n1" sid="rn1"><b>R1:</b> Please state how the sites were chosen.</li>
+    <li class="rn open" data-by="r2" data-note="n2" sid="rn2"><b>R2:</b> Add the p-value and the test used.</li>
+    <li class="rn done" data-by="r2" data-note="n3" sid="rn3"><b>R2:</b> Define "uptake" in the first sentence. <span class="status">Addressed</span></li>
+  </ol>
+  <p class="decision" sid="decision">Decision pending: <span class="count">2</span> open comments.</p>
+</article>
+
+--- edit: mark-r2-note-addressed
+kind: class-toggle, insert-element, unwrap, text-edit
+actor: user
+note: Marks the second reviewer note as addressed: it gets the class done and an "Addressed" label, its anchor in the abstract is unwrapped, and the open count drops to 1.
+---
+<article class="manuscript" sid="ms">
+  <h2 sid="title">Abstract</h2>
+  <p sid="abs">We measured nitrogen uptake in <i>Zostera marina</i> across <span class="note" data-by="r1" data-note="n1" sid="an1">twelve sites</span> in the Baltic. Uptake was significantly higher in sheltered bays, which we attribute to slower water exchange.</p>
+  <ol class="reviewer-notes" sid="notes">
+    <li class="rn open" data-by="r1" data-note="n1" sid="rn1"><b>R1:</b> Please state how the sites were chosen.</li>
+    <li class="rn done" data-by="r2" data-note="n2" sid="rn2"><b>R2:</b> Add the p-value and the test used. <span class="status">Addressed</span></li>
+    <li class="rn done" data-by="r2" data-note="n3" sid="rn3"><b>R2:</b> Define "uptake" in the first sentence. <span class="status">Addressed</span></li>
+  </ol>
+  <p class="decision" sid="decision">Decision pending: <span class="count">1</span> open comment.</p>
+</article>
+
+--- edit: add-test-after-anchor
+kind: text-insert
+actor: user
+note: Types the statistics right after the commented phrase: "(p < 0.01, Welch's t-test)".
+---
+<article class="manuscript" sid="ms">
+  <h2 sid="title">Abstract</h2>
+  <p sid="abs">We measured nitrogen uptake in <i>Zostera marina</i> across <span class="note" data-by="r1" data-note="n1" sid="an1">twelve sites</span> in the Baltic. Uptake was <span class="note" data-by="r2" data-note="n2" sid="an2">significantly higher</span> (p &lt; 0.01, Welch's t-test) in sheltered bays, which we attribute to slower water exchange.</p>
+  <ol class="reviewer-notes" sid="notes">
+    <li class="rn open" data-by="r1" data-note="n1" sid="rn1"><b>R1:</b> Please state how the sites were chosen.</li>
+    <li class="rn open" data-by="r2" data-note="n2" sid="rn2"><b>R2:</b> Add the p-value and the test used.</li>
+    <li class="rn done" data-by="r2" data-note="n3" sid="rn3"><b>R2:</b> Define "uptake" in the first sentence. <span class="status">Addressed</span></li>
+  </ol>
+  <p class="decision" sid="decision">Decision pending: <span class="count">2</span> open comments.</p>
+</article>
+
+--- edit: reply-to-r1
+kind: insert-element
+actor: user
+note: Adds the author's reply under the first reviewer note as a nested list.
+---
+<article class="manuscript" sid="ms">
+  <h2 sid="title">Abstract</h2>
+  <p sid="abs">We measured nitrogen uptake in <i>Zostera marina</i> across <span class="note" data-by="r1" data-note="n1" sid="an1">twelve sites</span> in the Baltic. Uptake was <span class="note" data-by="r2" data-note="n2" sid="an2">significantly higher</span> in sheltered bays, which we attribute to slower water exchange.</p>
+  <ol class="reviewer-notes" sid="notes">
+    <li class="rn open" data-by="r1" data-note="n1" sid="rn1"><b>R1:</b> Please state how the sites were chosen.<ul class="replies"><li sid="rep1"><b>Author:</b> Sites were chosen along a depth gradient from 2 to 12 m.</li></ul></li>
+    <li class="rn open" data-by="r2" data-note="n2" sid="rn2"><b>R2:</b> Add the p-value and the test used.</li>
+    <li class="rn done" data-by="r2" data-note="n3" sid="rn3"><b>R2:</b> Define "uptake" in the first sentence. <span class="status">Addressed</span></li>
+  </ol>
+  <p class="decision" sid="decision">Decision pending: <span class="count">2</span> open comments.</p>
+</article>
+
+--- edit: agent-address-r1
+kind: multi, text-edit, class-toggle, insert-element
+actor: agent
+note: An AI agent extends the first anchor to "twelve sites chosen along a depth gradient", marks the first reviewer note as addressed and lowers the open count to 1.
+---
+<article class="manuscript" sid="ms">
+  <h2 sid="title">Abstract</h2>
+  <p sid="abs">We measured nitrogen uptake in <i>Zostera marina</i> across <span class="note" data-by="r1" data-note="n1" sid="an1">twelve sites chosen along a depth gradient</span> in the Baltic. Uptake was <span class="note" data-by="r2" data-note="n2" sid="an2">significantly higher</span> in sheltered bays, which we attribute to slower water exchange.</p>
+  <ol class="reviewer-notes" sid="notes">
+    <li class="rn done" data-by="r1" data-note="n1" sid="rn1"><b>R1:</b> Please state how the sites were chosen. <span class="status">Addressed</span></li>
+    <li class="rn open" data-by="r2" data-note="n2" sid="rn2"><b>R2:</b> Add the p-value and the test used.</li>
+    <li class="rn done" data-by="r2" data-note="n3" sid="rn3"><b>R2:</b> Define "uptake" in the first sentence. <span class="status">Addressed</span></li>
+  </ol>
+  <p class="decision" sid="decision">Decision pending: <span class="count">1</span> open comment.</p>
+</article>
+
+--- edit: delete-addressed-note
+kind: delete-element
+actor: user
+note: Deletes the third reviewer note, which is already addressed.
+---
+<article class="manuscript" sid="ms">
+  <h2 sid="title">Abstract</h2>
+  <p sid="abs">We measured nitrogen uptake in <i>Zostera marina</i> across <span class="note" data-by="r1" data-note="n1" sid="an1">twelve sites</span> in the Baltic. Uptake was <span class="note" data-by="r2" data-note="n2" sid="an2">significantly higher</span> in sheltered bays, which we attribute to slower water exchange.</p>
+  <ol class="reviewer-notes" sid="notes">
+    <li class="rn open" data-by="r1" data-note="n1" sid="rn1"><b>R1:</b> Please state how the sites were chosen.</li>
+    <li class="rn open" data-by="r2" data-note="n2" sid="rn2"><b>R2:</b> Add the p-value and the test used.</li>
+  </ol>
+  <p class="decision" sid="decision">Decision pending: <span class="count">2</span> open comments.</p>
+</article>
+
+--- edit: editor-spell-out-reviewers
+kind: text-edit
+actor: editor
+note: Find and replace spells out the reviewer labels: "R1:" becomes "Reviewer 1:" and "R2:" becomes "Reviewer 2:" in all three notes.
+---
+<article class="manuscript" sid="ms">
+  <h2 sid="title">Abstract</h2>
+  <p sid="abs">We measured nitrogen uptake in <i>Zostera marina</i> across <span class="note" data-by="r1" data-note="n1" sid="an1">twelve sites</span> in the Baltic. Uptake was <span class="note" data-by="r2" data-note="n2" sid="an2">significantly higher</span> in sheltered bays, which we attribute to slower water exchange.</p>
+  <ol class="reviewer-notes" sid="notes">
+    <li class="rn open" data-by="r1" data-note="n1" sid="rn1"><b>Reviewer 1:</b> Please state how the sites were chosen.</li>
+    <li class="rn open" data-by="r2" data-note="n2" sid="rn2"><b>Reviewer 2:</b> Add the p-value and the test used.</li>
+    <li class="rn done" data-by="r2" data-note="n3" sid="rn3"><b>Reviewer 2:</b> Define "uptake" in the first sentence. <span class="status">Addressed</span></li>
+  </ol>
+  <p class="decision" sid="decision">Decision pending: <span class="count">2</span> open comments.</p>
+</article>
+
+--- both: reply-to-r1 + add-test-after-anchor
+<article class="manuscript" sid="ms">
+  <h2 sid="title">Abstract</h2>
+  <p sid="abs">We measured nitrogen uptake in <i>Zostera marina</i> across <span class="note" data-by="r1" data-note="n1" sid="an1">twelve sites</span> in the Baltic. Uptake was <span class="note" data-by="r2" data-note="n2" sid="an2">significantly higher</span> (p &lt; 0.01, Welch's t-test) in sheltered bays, which we attribute to slower water exchange.</p>
+  <ol class="reviewer-notes" sid="notes">
+    <li class="rn open" data-by="r1" data-note="n1" sid="rn1"><b>R1:</b> Please state how the sites were chosen.<ul class="replies"><li sid="rep1"><b>Author:</b> Sites were chosen along a depth gradient from 2 to 12 m.</li></ul></li>
+    <li class="rn open" data-by="r2" data-note="n2" sid="rn2"><b>R2:</b> Add the p-value and the test used.</li>
+    <li class="rn done" data-by="r2" data-note="n3" sid="rn3"><b>R2:</b> Define "uptake" in the first sentence. <span class="status">Addressed</span></li>
+  </ol>
+  <p class="decision" sid="decision">Decision pending: <span class="count">2</span> open comments.</p>
+</article>
+
+=== base: staff-meeting-agenda-suggestions
+context: An agenda edited in suggesting mode: a deleted item wrapped in del, an inserted item and an inserted phrase wrapped in ins, and a bar that counts pending suggestions. Suggestion attributes avoid the word id. No ids.
+tags: review-markup, ins-del, suggestions, derived-values, pretty-printed
+
+--- before
+<section class="agenda" sid="agenda">
+  <h2 sid="title">Staff meeting agenda, 12 Dec</h2>
+  <ol class="items" sid="items">
+    <li sid="a1">Welcome and apologies</li>
+    <li sid="a2"><del class="sug" data-sug="s1" data-author="kim" sid="s1">Review of last month's minutes</del></li>
+    <li sid="a3">Budget update <ins class="sug" data-sug="s2" data-author="lee" sid="s2">(Q4 forecast attached)</ins></li>
+    <li class="sug-item" sid="a4"><ins class="sug" data-sug="s3" data-author="lee" sid="s3">Holiday rota for December</ins></li>
+    <li sid="a5">Any other business</li>
+  </ol>
+  <div class="suggest-bar" sid="bar"><span class="pending">3 suggestions</span> <button type="button" data-act="accept-all">Accept all</button> <button type="button" data-act="reject-all">Reject all</button></div>
+</section>
+
+--- edit: accept-deletion-s1
+kind: delete-element, text-edit
+actor: user
+note: Accepts Kim's deletion: the whole minutes item disappears and the bar counts 2 suggestions.
+---
+<section class="agenda" sid="agenda">
+  <h2 sid="title">Staff meeting agenda, 12 Dec</h2>
+  <ol class="items" sid="items">
+    <li sid="a1">Welcome and apologies</li>
+    <li sid="a3">Budget update <ins class="sug" data-sug="s2" data-author="lee" sid="s2">(Q4 forecast attached)</ins></li>
+    <li class="sug-item" sid="a4"><ins class="sug" data-sug="s3" data-author="lee" sid="s3">Holiday rota for December</ins></li>
+    <li sid="a5">Any other business</li>
+  </ol>
+  <div class="suggest-bar" sid="bar"><span class="pending">2 suggestions</span> <button type="button" data-act="accept-all">Accept all</button> <button type="button" data-act="reject-all">Reject all</button></div>
+</section>
+
+--- edit: reject-insertion-s3
+kind: delete-element, text-edit
+actor: user
+note: Rejects Lee's inserted agenda item: the whole item disappears and the bar counts 2 suggestions.
+---
+<section class="agenda" sid="agenda">
+  <h2 sid="title">Staff meeting agenda, 12 Dec</h2>
+  <ol class="items" sid="items">
+    <li sid="a1">Welcome and apologies</li>
+    <li sid="a2"><del class="sug" data-sug="s1" data-author="kim" sid="s1">Review of last month's minutes</del></li>
+    <li sid="a3">Budget update <ins class="sug" data-sug="s2" data-author="lee" sid="s2">(Q4 forecast attached)</ins></li>
+    <li sid="a5">Any other business</li>
+  </ol>
+  <div class="suggest-bar" sid="bar"><span class="pending">2 suggestions</span> <button type="button" data-act="accept-all">Accept all</button> <button type="button" data-act="reject-all">Reject all</button></div>
+</section>
+
+--- edit: accept-insertion-s2
+kind: unwrap, text-edit
+actor: user
+note: Accepts Lee's inserted phrase: the ins element is unwrapped and the budget item reads "Budget update (Q4 forecast attached)". The bar counts 2.
+---
+<section class="agenda" sid="agenda">
+  <h2 sid="title">Staff meeting agenda, 12 Dec</h2>
+  <ol class="items" sid="items">
+    <li sid="a1">Welcome and apologies</li>
+    <li sid="a2"><del class="sug" data-sug="s1" data-author="kim" sid="s1">Review of last month's minutes</del></li>
+    <li sid="a3">Budget update (Q4 forecast attached)</li>
+    <li class="sug-item" sid="a4"><ins class="sug" data-sug="s3" data-author="lee" sid="s3">Holiday rota for December</ins></li>
+    <li sid="a5">Any other business</li>
+  </ol>
+  <div class="suggest-bar" sid="bar"><span class="pending">2 suggestions</span> <button type="button" data-act="accept-all">Accept all</button> <button type="button" data-act="reject-all">Reject all</button></div>
+</section>
+
+--- edit: agent-accept-all
+kind: restructure, unwrap, delete-element, attr-change
+actor: agent
+note: An AI agent accepts all three suggestions: the deleted item goes, both insertions become normal text and the extra class is dropped, and the suggestion bar is removed.
+---
+<section class="agenda" sid="agenda">
+  <h2 sid="title">Staff meeting agenda, 12 Dec</h2>
+  <ol class="items" sid="items">
+    <li sid="a1">Welcome and apologies</li>
+    <li sid="a3">Budget update (Q4 forecast attached)</li>
+    <li sid="a4">Holiday rota for December</li>
+    <li sid="a5">Any other business</li>
+  </ol>
+</section>
+
+--- edit: suggest-next-steps
+kind: insert-element, text-edit
+actor: user
+note: Types a new suggestion "and next steps" at the end of the last item. The bar counts 4 suggestions.
+---
+<section class="agenda" sid="agenda">
+  <h2 sid="title">Staff meeting agenda, 12 Dec</h2>
+  <ol class="items" sid="items">
+    <li sid="a1">Welcome and apologies</li>
+    <li sid="a2"><del class="sug" data-sug="s1" data-author="kim" sid="s1">Review of last month's minutes</del></li>
+    <li sid="a3">Budget update <ins class="sug" data-sug="s2" data-author="lee" sid="s2">(Q4 forecast attached)</ins></li>
+    <li class="sug-item" sid="a4"><ins class="sug" data-sug="s3" data-author="lee" sid="s3">Holiday rota for December</ins></li>
+    <li sid="a5">Any other business <ins class="sug" data-sug="s4" data-author="me" sid="s4">and next steps</ins></li>
+  </ol>
+  <div class="suggest-bar" sid="bar"><span class="pending">4 suggestions</span> <button type="button" data-act="accept-all">Accept all</button> <button type="button" data-act="reject-all">Reject all</button></div>
+</section>
+
+--- edit: editor-budget-first
+kind: reorder
+actor: editor
+note: A person moves the budget item to the top of the agenda in the source file.
+---
+<section class="agenda" sid="agenda">
+  <h2 sid="title">Staff meeting agenda, 12 Dec</h2>
+  <ol class="items" sid="items">
+    <li sid="a3">Budget update <ins class="sug" data-sug="s2" data-author="lee" sid="s2">(Q4 forecast attached)</ins></li>
+    <li sid="a1">Welcome and apologies</li>
+    <li sid="a2"><del class="sug" data-sug="s1" data-author="kim" sid="s1">Review of last month's minutes</del></li>
+    <li class="sug-item" sid="a4"><ins class="sug" data-sug="s3" data-author="lee" sid="s3">Holiday rota for December</ins></li>
+    <li sid="a5">Any other business</li>
+  </ol>
+  <div class="suggest-bar" sid="bar"><span class="pending">3 suggestions</span> <button type="button" data-act="accept-all">Accept all</button> <button type="button" data-act="reject-all">Reject all</button></div>
+</section>
+
+--- both: editor-budget-first + suggest-next-steps
+<section class="agenda" sid="agenda">
+  <h2 sid="title">Staff meeting agenda, 12 Dec</h2>
+  <ol class="items" sid="items">
+    <li sid="a3">Budget update <ins class="sug" data-sug="s2" data-author="lee" sid="s2">(Q4 forecast attached)</ins></li>
+    <li sid="a1">Welcome and apologies</li>
+    <li sid="a2"><del class="sug" data-sug="s1" data-author="kim" sid="s1">Review of last month's minutes</del></li>
+    <li class="sug-item" sid="a4"><ins class="sug" data-sug="s3" data-author="lee" sid="s3">Holiday rota for December</ins></li>
+    <li sid="a5">Any other business <ins class="sug" data-sug="s4" data-author="me" sid="s4">and next steps</ins></li>
+  </ol>
+  <div class="suggest-bar" sid="bar"><span class="pending">4 suggestions</span> <button type="button" data-act="accept-all">Accept all</button> <button type="button" data-act="reject-all">Reject all</button></div>
+</section>
+

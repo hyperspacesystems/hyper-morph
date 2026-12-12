@@ -1,0 +1,1139 @@
+=== base: guest-survey-nps-followup
+context: Post-stay guest survey: a 0 to 10 recommend scale, a follow-up box that appears on a low score, and a features-used checklist.
+tags: forms, form-state, repeated-siblings, nested-followup, pretty-printed, framework-attrs
+
+--- before
+<form class="survey" sid="survey">
+  <h2 class="survey__title">How was your stay at Harbour Lodge?</h2>
+  <section class="q" sid="q-nps">
+    <h3 class="q__text">How likely are you to recommend us to a friend?</h3>
+    <div class="scale" role="radiogroup" sid="scale">
+      <label class="scale__opt" sid="n0"><input type="radio" name="nps" value="0"> 0</label>
+      <label class="scale__opt" sid="n1"><input type="radio" name="nps" value="1"> 1</label>
+      <label class="scale__opt" sid="n2"><input type="radio" name="nps" value="2"> 2</label>
+      <label class="scale__opt" sid="n3"><input type="radio" name="nps" value="3"> 3</label>
+      <label class="scale__opt" sid="n4"><input type="radio" name="nps" value="4"> 4</label>
+      <label class="scale__opt" sid="n5"><input type="radio" name="nps" value="5"> 5</label>
+      <label class="scale__opt" sid="n6"><input type="radio" name="nps" value="6"> 6</label>
+      <label class="scale__opt" sid="n7"><input type="radio" name="nps" value="7"> 7</label>
+      <label class="scale__opt" sid="n8"><input type="radio" name="nps" value="8"> 8</label>
+      <label class="scale__opt" sid="n9"><input type="radio" name="nps" value="9"> 9</label>
+      <label class="scale__opt" sid="n10"><input type="radio" name="nps" value="10"> 10</label>
+    </div>
+    <p class="scale__legend"><span>Not likely</span><span>Very likely</span></p>
+    <div class="followup" sid="fu-low" hidden>
+      <label class="field"><span>Sorry to hear that. What went wrong?</span><textarea name="why_low" rows="3"></textarea></label>
+    </div>
+  </section>
+  <section class="q" sid="q-features">
+    <h3 class="q__text">Which of these did you use? <small>Select all that apply</small></h3>
+    <label class="opt" sid="o-pool"><input type="checkbox" name="used" value="pool"> Pool</label>
+    <label class="opt" sid="o-sauna"><input type="checkbox" name="used" value="sauna"> Sauna</label>
+    <label class="opt" sid="o-gym"><input type="checkbox" name="used" value="gym"> Gym</label>
+    <label class="opt" sid="o-bar"><input type="checkbox" name="used" value="bar"> Bar</label>
+    <label class="opt" sid="o-parking"><input type="checkbox" name="used" value="parking"> Parking</label>
+  </section>
+  <button type="submit" class="btn" sid="send">Send feedback</button>
+</form>
+
+--- edit: pick-nine
+kind: form-state
+actor: user
+note: Clicks 9 on the recommend scale.
+---
+<form class="survey" sid="survey">
+  <h2 class="survey__title">How was your stay at Harbour Lodge?</h2>
+  <section class="q" sid="q-nps">
+    <h3 class="q__text">How likely are you to recommend us to a friend?</h3>
+    <div class="scale" role="radiogroup" sid="scale">
+      <label class="scale__opt" sid="n0"><input type="radio" name="nps" value="0"> 0</label>
+      <label class="scale__opt" sid="n1"><input type="radio" name="nps" value="1"> 1</label>
+      <label class="scale__opt" sid="n2"><input type="radio" name="nps" value="2"> 2</label>
+      <label class="scale__opt" sid="n3"><input type="radio" name="nps" value="3"> 3</label>
+      <label class="scale__opt" sid="n4"><input type="radio" name="nps" value="4"> 4</label>
+      <label class="scale__opt" sid="n5"><input type="radio" name="nps" value="5"> 5</label>
+      <label class="scale__opt" sid="n6"><input type="radio" name="nps" value="6"> 6</label>
+      <label class="scale__opt" sid="n7"><input type="radio" name="nps" value="7"> 7</label>
+      <label class="scale__opt" sid="n8"><input type="radio" name="nps" value="8"> 8</label>
+      <label class="scale__opt" sid="n9"><input type="radio" name="nps" value="9" checked> 9</label>
+      <label class="scale__opt" sid="n10"><input type="radio" name="nps" value="10"> 10</label>
+    </div>
+    <p class="scale__legend"><span>Not likely</span><span>Very likely</span></p>
+    <div class="followup" sid="fu-low" hidden>
+      <label class="field"><span>Sorry to hear that. What went wrong?</span><textarea name="why_low" rows="3"></textarea></label>
+    </div>
+  </section>
+  <section class="q" sid="q-features">
+    <h3 class="q__text">Which of these did you use? <small>Select all that apply</small></h3>
+    <label class="opt" sid="o-pool"><input type="checkbox" name="used" value="pool"> Pool</label>
+    <label class="opt" sid="o-sauna"><input type="checkbox" name="used" value="sauna"> Sauna</label>
+    <label class="opt" sid="o-gym"><input type="checkbox" name="used" value="gym"> Gym</label>
+    <label class="opt" sid="o-bar"><input type="checkbox" name="used" value="bar"> Bar</label>
+    <label class="opt" sid="o-parking"><input type="checkbox" name="used" value="parking"> Parking</label>
+  </section>
+  <button type="submit" class="btn" sid="send">Send feedback</button>
+</form>
+
+--- edit: pick-three-reveal
+kind: form-state, attr-change
+actor: user
+note: Clicks 3; the page removes hidden from the follow-up question.
+---
+<form class="survey" sid="survey">
+  <h2 class="survey__title">How was your stay at Harbour Lodge?</h2>
+  <section class="q" sid="q-nps">
+    <h3 class="q__text">How likely are you to recommend us to a friend?</h3>
+    <div class="scale" role="radiogroup" sid="scale">
+      <label class="scale__opt" sid="n0"><input type="radio" name="nps" value="0"> 0</label>
+      <label class="scale__opt" sid="n1"><input type="radio" name="nps" value="1"> 1</label>
+      <label class="scale__opt" sid="n2"><input type="radio" name="nps" value="2"> 2</label>
+      <label class="scale__opt" sid="n3"><input type="radio" name="nps" value="3" checked> 3</label>
+      <label class="scale__opt" sid="n4"><input type="radio" name="nps" value="4"> 4</label>
+      <label class="scale__opt" sid="n5"><input type="radio" name="nps" value="5"> 5</label>
+      <label class="scale__opt" sid="n6"><input type="radio" name="nps" value="6"> 6</label>
+      <label class="scale__opt" sid="n7"><input type="radio" name="nps" value="7"> 7</label>
+      <label class="scale__opt" sid="n8"><input type="radio" name="nps" value="8"> 8</label>
+      <label class="scale__opt" sid="n9"><input type="radio" name="nps" value="9"> 9</label>
+      <label class="scale__opt" sid="n10"><input type="radio" name="nps" value="10"> 10</label>
+    </div>
+    <p class="scale__legend"><span>Not likely</span><span>Very likely</span></p>
+    <div class="followup" sid="fu-low">
+      <label class="field"><span>Sorry to hear that. What went wrong?</span><textarea name="why_low" rows="3"></textarea></label>
+    </div>
+  </section>
+  <section class="q" sid="q-features">
+    <h3 class="q__text">Which of these did you use? <small>Select all that apply</small></h3>
+    <label class="opt" sid="o-pool"><input type="checkbox" name="used" value="pool"> Pool</label>
+    <label class="opt" sid="o-sauna"><input type="checkbox" name="used" value="sauna"> Sauna</label>
+    <label class="opt" sid="o-gym"><input type="checkbox" name="used" value="gym"> Gym</label>
+    <label class="opt" sid="o-bar"><input type="checkbox" name="used" value="bar"> Bar</label>
+    <label class="opt" sid="o-parking"><input type="checkbox" name="used" value="parking"> Parking</label>
+  </section>
+  <button type="submit" class="btn" sid="send">Send feedback</button>
+</form>
+
+--- edit: low-score-and-reason
+kind: form-state, attr-change, text-insert, multi
+actor: user
+note: Clicks 2, sees the follow-up and types a reason into it.
+---
+<form class="survey" sid="survey">
+  <h2 class="survey__title">How was your stay at Harbour Lodge?</h2>
+  <section class="q" sid="q-nps">
+    <h3 class="q__text">How likely are you to recommend us to a friend?</h3>
+    <div class="scale" role="radiogroup" sid="scale">
+      <label class="scale__opt" sid="n0"><input type="radio" name="nps" value="0"> 0</label>
+      <label class="scale__opt" sid="n1"><input type="radio" name="nps" value="1"> 1</label>
+      <label class="scale__opt" sid="n2"><input type="radio" name="nps" value="2" checked> 2</label>
+      <label class="scale__opt" sid="n3"><input type="radio" name="nps" value="3"> 3</label>
+      <label class="scale__opt" sid="n4"><input type="radio" name="nps" value="4"> 4</label>
+      <label class="scale__opt" sid="n5"><input type="radio" name="nps" value="5"> 5</label>
+      <label class="scale__opt" sid="n6"><input type="radio" name="nps" value="6"> 6</label>
+      <label class="scale__opt" sid="n7"><input type="radio" name="nps" value="7"> 7</label>
+      <label class="scale__opt" sid="n8"><input type="radio" name="nps" value="8"> 8</label>
+      <label class="scale__opt" sid="n9"><input type="radio" name="nps" value="9"> 9</label>
+      <label class="scale__opt" sid="n10"><input type="radio" name="nps" value="10"> 10</label>
+    </div>
+    <p class="scale__legend"><span>Not likely</span><span>Very likely</span></p>
+    <div class="followup" sid="fu-low">
+      <label class="field"><span>Sorry to hear that. What went wrong?</span><textarea name="why_low" rows="3">The room was cold at night and the heating did not respond.</textarea></label>
+    </div>
+  </section>
+  <section class="q" sid="q-features">
+    <h3 class="q__text">Which of these did you use? <small>Select all that apply</small></h3>
+    <label class="opt" sid="o-pool"><input type="checkbox" name="used" value="pool"> Pool</label>
+    <label class="opt" sid="o-sauna"><input type="checkbox" name="used" value="sauna"> Sauna</label>
+    <label class="opt" sid="o-gym"><input type="checkbox" name="used" value="gym"> Gym</label>
+    <label class="opt" sid="o-bar"><input type="checkbox" name="used" value="bar"> Bar</label>
+    <label class="opt" sid="o-parking"><input type="checkbox" name="used" value="parking"> Parking</label>
+  </section>
+  <button type="submit" class="btn" sid="send">Send feedback</button>
+</form>
+
+--- edit: tick-pool-sauna
+kind: form-state
+actor: user
+note: Ticks Pool and Sauna.
+---
+<form class="survey" sid="survey">
+  <h2 class="survey__title">How was your stay at Harbour Lodge?</h2>
+  <section class="q" sid="q-nps">
+    <h3 class="q__text">How likely are you to recommend us to a friend?</h3>
+    <div class="scale" role="radiogroup" sid="scale">
+      <label class="scale__opt" sid="n0"><input type="radio" name="nps" value="0"> 0</label>
+      <label class="scale__opt" sid="n1"><input type="radio" name="nps" value="1"> 1</label>
+      <label class="scale__opt" sid="n2"><input type="radio" name="nps" value="2"> 2</label>
+      <label class="scale__opt" sid="n3"><input type="radio" name="nps" value="3"> 3</label>
+      <label class="scale__opt" sid="n4"><input type="radio" name="nps" value="4"> 4</label>
+      <label class="scale__opt" sid="n5"><input type="radio" name="nps" value="5"> 5</label>
+      <label class="scale__opt" sid="n6"><input type="radio" name="nps" value="6"> 6</label>
+      <label class="scale__opt" sid="n7"><input type="radio" name="nps" value="7"> 7</label>
+      <label class="scale__opt" sid="n8"><input type="radio" name="nps" value="8"> 8</label>
+      <label class="scale__opt" sid="n9"><input type="radio" name="nps" value="9"> 9</label>
+      <label class="scale__opt" sid="n10"><input type="radio" name="nps" value="10"> 10</label>
+    </div>
+    <p class="scale__legend"><span>Not likely</span><span>Very likely</span></p>
+    <div class="followup" sid="fu-low" hidden>
+      <label class="field"><span>Sorry to hear that. What went wrong?</span><textarea name="why_low" rows="3"></textarea></label>
+    </div>
+  </section>
+  <section class="q" sid="q-features">
+    <h3 class="q__text">Which of these did you use? <small>Select all that apply</small></h3>
+    <label class="opt" sid="o-pool"><input type="checkbox" name="used" value="pool" checked> Pool</label>
+    <label class="opt" sid="o-sauna"><input type="checkbox" name="used" value="sauna" checked> Sauna</label>
+    <label class="opt" sid="o-gym"><input type="checkbox" name="used" value="gym"> Gym</label>
+    <label class="opt" sid="o-bar"><input type="checkbox" name="used" value="bar"> Bar</label>
+    <label class="opt" sid="o-parking"><input type="checkbox" name="used" value="parking"> Parking</label>
+  </section>
+  <button type="submit" class="btn" sid="send">Send feedback</button>
+</form>
+
+--- edit: agent-add-breakfast
+kind: insert-element, text-edit
+actor: agent
+note: An agent adds a breakfast question with three radio answers between the two questions and rewords the title.
+---
+<form class="survey" sid="survey">
+  <h2 class="survey__title">Tell us about your stay at Harbour Lodge</h2>
+  <section class="q" sid="q-nps">
+    <h3 class="q__text">How likely are you to recommend us to a friend?</h3>
+    <div class="scale" role="radiogroup" sid="scale">
+      <label class="scale__opt" sid="n0"><input type="radio" name="nps" value="0"> 0</label>
+      <label class="scale__opt" sid="n1"><input type="radio" name="nps" value="1"> 1</label>
+      <label class="scale__opt" sid="n2"><input type="radio" name="nps" value="2"> 2</label>
+      <label class="scale__opt" sid="n3"><input type="radio" name="nps" value="3"> 3</label>
+      <label class="scale__opt" sid="n4"><input type="radio" name="nps" value="4"> 4</label>
+      <label class="scale__opt" sid="n5"><input type="radio" name="nps" value="5"> 5</label>
+      <label class="scale__opt" sid="n6"><input type="radio" name="nps" value="6"> 6</label>
+      <label class="scale__opt" sid="n7"><input type="radio" name="nps" value="7"> 7</label>
+      <label class="scale__opt" sid="n8"><input type="radio" name="nps" value="8"> 8</label>
+      <label class="scale__opt" sid="n9"><input type="radio" name="nps" value="9"> 9</label>
+      <label class="scale__opt" sid="n10"><input type="radio" name="nps" value="10"> 10</label>
+    </div>
+    <p class="scale__legend"><span>Not likely</span><span>Very likely</span></p>
+    <div class="followup" sid="fu-low" hidden>
+      <label class="field"><span>Sorry to hear that. What went wrong?</span><textarea name="why_low" rows="3"></textarea></label>
+    </div>
+  </section>
+  <section class="q" sid="q-breakfast">
+    <h3 class="q__text">How was breakfast?</h3>
+    <label class="opt" sid="b-poor"><input type="radio" name="breakfast" value="poor"> Poor</label>
+    <label class="opt" sid="b-good"><input type="radio" name="breakfast" value="good"> Good</label>
+    <label class="opt" sid="b-great"><input type="radio" name="breakfast" value="great"> Great</label>
+  </section>
+  <section class="q" sid="q-features">
+    <h3 class="q__text">Which of these did you use? <small>Select all that apply</small></h3>
+    <label class="opt" sid="o-pool"><input type="checkbox" name="used" value="pool"> Pool</label>
+    <label class="opt" sid="o-sauna"><input type="checkbox" name="used" value="sauna"> Sauna</label>
+    <label class="opt" sid="o-gym"><input type="checkbox" name="used" value="gym"> Gym</label>
+    <label class="opt" sid="o-bar"><input type="checkbox" name="used" value="bar"> Bar</label>
+    <label class="opt" sid="o-parking"><input type="checkbox" name="used" value="parking"> Parking</label>
+  </section>
+  <button type="submit" class="btn" sid="send">Send feedback</button>
+</form>
+
+--- edit: editor-parking-first
+kind: reorder
+actor: editor
+note: An editor moves Parking to the top of the features list.
+---
+<form class="survey" sid="survey">
+  <h2 class="survey__title">How was your stay at Harbour Lodge?</h2>
+  <section class="q" sid="q-nps">
+    <h3 class="q__text">How likely are you to recommend us to a friend?</h3>
+    <div class="scale" role="radiogroup" sid="scale">
+      <label class="scale__opt" sid="n0"><input type="radio" name="nps" value="0"> 0</label>
+      <label class="scale__opt" sid="n1"><input type="radio" name="nps" value="1"> 1</label>
+      <label class="scale__opt" sid="n2"><input type="radio" name="nps" value="2"> 2</label>
+      <label class="scale__opt" sid="n3"><input type="radio" name="nps" value="3"> 3</label>
+      <label class="scale__opt" sid="n4"><input type="radio" name="nps" value="4"> 4</label>
+      <label class="scale__opt" sid="n5"><input type="radio" name="nps" value="5"> 5</label>
+      <label class="scale__opt" sid="n6"><input type="radio" name="nps" value="6"> 6</label>
+      <label class="scale__opt" sid="n7"><input type="radio" name="nps" value="7"> 7</label>
+      <label class="scale__opt" sid="n8"><input type="radio" name="nps" value="8"> 8</label>
+      <label class="scale__opt" sid="n9"><input type="radio" name="nps" value="9"> 9</label>
+      <label class="scale__opt" sid="n10"><input type="radio" name="nps" value="10"> 10</label>
+    </div>
+    <p class="scale__legend"><span>Not likely</span><span>Very likely</span></p>
+    <div class="followup" sid="fu-low" hidden>
+      <label class="field"><span>Sorry to hear that. What went wrong?</span><textarea name="why_low" rows="3"></textarea></label>
+    </div>
+  </section>
+  <section class="q" sid="q-features">
+    <h3 class="q__text">Which of these did you use? <small>Select all that apply</small></h3>
+    <label class="opt" sid="o-parking"><input type="checkbox" name="used" value="parking"> Parking</label>
+    <label class="opt" sid="o-pool"><input type="checkbox" name="used" value="pool"> Pool</label>
+    <label class="opt" sid="o-sauna"><input type="checkbox" name="used" value="sauna"> Sauna</label>
+    <label class="opt" sid="o-gym"><input type="checkbox" name="used" value="gym"> Gym</label>
+    <label class="opt" sid="o-bar"><input type="checkbox" name="used" value="bar"> Bar</label>
+  </section>
+  <button type="submit" class="btn" sid="send">Send feedback</button>
+</form>
+
+--- both: pick-nine + tick-pool-sauna
+<form class="survey" sid="survey">
+  <h2 class="survey__title">How was your stay at Harbour Lodge?</h2>
+  <section class="q" sid="q-nps">
+    <h3 class="q__text">How likely are you to recommend us to a friend?</h3>
+    <div class="scale" role="radiogroup" sid="scale">
+      <label class="scale__opt" sid="n0"><input type="radio" name="nps" value="0"> 0</label>
+      <label class="scale__opt" sid="n1"><input type="radio" name="nps" value="1"> 1</label>
+      <label class="scale__opt" sid="n2"><input type="radio" name="nps" value="2"> 2</label>
+      <label class="scale__opt" sid="n3"><input type="radio" name="nps" value="3"> 3</label>
+      <label class="scale__opt" sid="n4"><input type="radio" name="nps" value="4"> 4</label>
+      <label class="scale__opt" sid="n5"><input type="radio" name="nps" value="5"> 5</label>
+      <label class="scale__opt" sid="n6"><input type="radio" name="nps" value="6"> 6</label>
+      <label class="scale__opt" sid="n7"><input type="radio" name="nps" value="7"> 7</label>
+      <label class="scale__opt" sid="n8"><input type="radio" name="nps" value="8"> 8</label>
+      <label class="scale__opt" sid="n9"><input type="radio" name="nps" value="9" checked> 9</label>
+      <label class="scale__opt" sid="n10"><input type="radio" name="nps" value="10"> 10</label>
+    </div>
+    <p class="scale__legend"><span>Not likely</span><span>Very likely</span></p>
+    <div class="followup" sid="fu-low" hidden>
+      <label class="field"><span>Sorry to hear that. What went wrong?</span><textarea name="why_low" rows="3"></textarea></label>
+    </div>
+  </section>
+  <section class="q" sid="q-features">
+    <h3 class="q__text">Which of these did you use? <small>Select all that apply</small></h3>
+    <label class="opt" sid="o-pool"><input type="checkbox" name="used" value="pool" checked> Pool</label>
+    <label class="opt" sid="o-sauna"><input type="checkbox" name="used" value="sauna" checked> Sauna</label>
+    <label class="opt" sid="o-gym"><input type="checkbox" name="used" value="gym"> Gym</label>
+    <label class="opt" sid="o-bar"><input type="checkbox" name="used" value="bar"> Bar</label>
+    <label class="opt" sid="o-parking"><input type="checkbox" name="used" value="parking"> Parking</label>
+  </section>
+  <button type="submit" class="btn" sid="send">Send feedback</button>
+</form>
+
+=== base: quiz-builder-questions
+context: Quiz authoring screen: a draggable list of questions, each with a prompt, option rows with a "correct" radio, and add-option buttons.
+tags: forms, form-state, nested-lists, repeated-siblings, pretty-printed, clay-style
+
+--- before
+<div class="builder" sid="builder">
+  <div class="builder__head">
+    <input class="builder__title" type="text" name="title" value="European capitals" sid="title">
+    <span class="builder__count" sid="count">2 questions</span>
+  </div>
+  <ol class="questions" sortable="questions" sid="questions">
+    <li class="question" sid="q1">
+      <input type="text" class="question__prompt" name="prompt" value="Which city is the capital of Portugal?">
+      <ul class="options">
+        <li class="option" sid="q1a"><input type="radio" name="correct-1" checked><input type="text" name="opt" value="Lisbon"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q1b"><input type="radio" name="correct-1"><input type="text" name="opt" value="Porto"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q1c"><input type="radio" name="correct-1"><input type="text" name="opt" value="Madrid"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+      </ul>
+      <button type="button" class="link" sid="q1-add">Add option</button>
+    </li>
+    <li class="question" sid="q2">
+      <input type="text" class="question__prompt" name="prompt" value="Which river flows through Vienna?">
+      <ul class="options">
+        <li class="option" sid="q2a"><input type="radio" name="correct-2"><input type="text" name="opt" value="Danube"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q2b"><input type="radio" name="correct-2" checked><input type="text" name="opt" value="Rhine"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q2c"><input type="radio" name="correct-2"><input type="text" name="opt" value="Seine"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+      </ul>
+      <button type="button" class="link" sid="q2-add">Add option</button>
+    </li>
+  </ol>
+  <button type="button" class="btn" sid="add-q">Add question</button>
+</div>
+
+--- edit: fix-correct-answer
+kind: form-state
+actor: user
+note: Moves the correct-answer radio in question 2 from Rhine to Danube.
+---
+<div class="builder" sid="builder">
+  <div class="builder__head">
+    <input class="builder__title" type="text" name="title" value="European capitals" sid="title">
+    <span class="builder__count" sid="count">2 questions</span>
+  </div>
+  <ol class="questions" sortable="questions" sid="questions">
+    <li class="question" sid="q1">
+      <input type="text" class="question__prompt" name="prompt" value="Which city is the capital of Portugal?">
+      <ul class="options">
+        <li class="option" sid="q1a"><input type="radio" name="correct-1" checked><input type="text" name="opt" value="Lisbon"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q1b"><input type="radio" name="correct-1"><input type="text" name="opt" value="Porto"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q1c"><input type="radio" name="correct-1"><input type="text" name="opt" value="Madrid"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+      </ul>
+      <button type="button" class="link" sid="q1-add">Add option</button>
+    </li>
+    <li class="question" sid="q2">
+      <input type="text" class="question__prompt" name="prompt" value="Which river flows through Vienna?">
+      <ul class="options">
+        <li class="option" sid="q2a"><input type="radio" name="correct-2" checked><input type="text" name="opt" value="Danube"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q2b"><input type="radio" name="correct-2"><input type="text" name="opt" value="Rhine"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q2c"><input type="radio" name="correct-2"><input type="text" name="opt" value="Seine"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+      </ul>
+      <button type="button" class="link" sid="q2-add">Add option</button>
+    </li>
+  </ol>
+  <button type="button" class="btn" sid="add-q">Add question</button>
+</div>
+
+--- edit: add-option-q2
+kind: insert-element
+actor: user
+note: Presses Add option under question 2; a blank option row is cloned at the end.
+---
+<div class="builder" sid="builder">
+  <div class="builder__head">
+    <input class="builder__title" type="text" name="title" value="European capitals" sid="title">
+    <span class="builder__count" sid="count">2 questions</span>
+  </div>
+  <ol class="questions" sortable="questions" sid="questions">
+    <li class="question" sid="q1">
+      <input type="text" class="question__prompt" name="prompt" value="Which city is the capital of Portugal?">
+      <ul class="options">
+        <li class="option" sid="q1a"><input type="radio" name="correct-1" checked><input type="text" name="opt" value="Lisbon"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q1b"><input type="radio" name="correct-1"><input type="text" name="opt" value="Porto"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q1c"><input type="radio" name="correct-1"><input type="text" name="opt" value="Madrid"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+      </ul>
+      <button type="button" class="link" sid="q1-add">Add option</button>
+    </li>
+    <li class="question" sid="q2">
+      <input type="text" class="question__prompt" name="prompt" value="Which river flows through Vienna?">
+      <ul class="options">
+        <li class="option" sid="q2a"><input type="radio" name="correct-2"><input type="text" name="opt" value="Danube"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q2b"><input type="radio" name="correct-2" checked><input type="text" name="opt" value="Rhine"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q2c"><input type="radio" name="correct-2"><input type="text" name="opt" value="Seine"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q2d"><input type="radio" name="correct-2"><input type="text" name="opt" value=""><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+      </ul>
+      <button type="button" class="link" sid="q2-add">Add option</button>
+    </li>
+  </ol>
+  <button type="button" class="btn" sid="add-q">Add question</button>
+</div>
+
+--- edit: delete-option-q1c
+kind: delete-element
+actor: user
+note: Removes the Madrid option from question 1.
+---
+<div class="builder" sid="builder">
+  <div class="builder__head">
+    <input class="builder__title" type="text" name="title" value="European capitals" sid="title">
+    <span class="builder__count" sid="count">2 questions</span>
+  </div>
+  <ol class="questions" sortable="questions" sid="questions">
+    <li class="question" sid="q1">
+      <input type="text" class="question__prompt" name="prompt" value="Which city is the capital of Portugal?">
+      <ul class="options">
+        <li class="option" sid="q1a"><input type="radio" name="correct-1" checked><input type="text" name="opt" value="Lisbon"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q1b"><input type="radio" name="correct-1"><input type="text" name="opt" value="Porto"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+      </ul>
+      <button type="button" class="link" sid="q1-add">Add option</button>
+    </li>
+    <li class="question" sid="q2">
+      <input type="text" class="question__prompt" name="prompt" value="Which river flows through Vienna?">
+      <ul class="options">
+        <li class="option" sid="q2a"><input type="radio" name="correct-2"><input type="text" name="opt" value="Danube"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q2b"><input type="radio" name="correct-2" checked><input type="text" name="opt" value="Rhine"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q2c"><input type="radio" name="correct-2"><input type="text" name="opt" value="Seine"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+      </ul>
+      <button type="button" class="link" sid="q2-add">Add option</button>
+    </li>
+  </ol>
+  <button type="button" class="btn" sid="add-q">Add question</button>
+</div>
+
+--- edit: duplicate-q1
+kind: duplicate, text-edit
+actor: user
+note: Duplicates question 1 as a starting point for a new one; the copy gets its own radio group and the count reads 3.
+---
+<div class="builder" sid="builder">
+  <div class="builder__head">
+    <input class="builder__title" type="text" name="title" value="European capitals" sid="title">
+    <span class="builder__count" sid="count">3 questions</span>
+  </div>
+  <ol class="questions" sortable="questions" sid="questions">
+    <li class="question" sid="q1">
+      <input type="text" class="question__prompt" name="prompt" value="Which city is the capital of Portugal?">
+      <ul class="options">
+        <li class="option" sid="q1a"><input type="radio" name="correct-1" checked><input type="text" name="opt" value="Lisbon"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q1b"><input type="radio" name="correct-1"><input type="text" name="opt" value="Porto"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q1c"><input type="radio" name="correct-1"><input type="text" name="opt" value="Madrid"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+      </ul>
+      <button type="button" class="link" sid="q1-add">Add option</button>
+    </li>
+    <li class="question" sid="q1-copy">
+      <input type="text" class="question__prompt" name="prompt" value="Which city is the capital of Portugal?">
+      <ul class="options">
+        <li class="option" sid="q1a-copy"><input type="radio" name="correct-3" checked><input type="text" name="opt" value="Lisbon"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q1b-copy"><input type="radio" name="correct-3"><input type="text" name="opt" value="Porto"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q1c-copy"><input type="radio" name="correct-3"><input type="text" name="opt" value="Madrid"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+      </ul>
+      <button type="button" class="link" sid="q1-copy-add">Add option</button>
+    </li>
+    <li class="question" sid="q2">
+      <input type="text" class="question__prompt" name="prompt" value="Which river flows through Vienna?">
+      <ul class="options">
+        <li class="option" sid="q2a"><input type="radio" name="correct-2"><input type="text" name="opt" value="Danube"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q2b"><input type="radio" name="correct-2" checked><input type="text" name="opt" value="Rhine"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q2c"><input type="radio" name="correct-2"><input type="text" name="opt" value="Seine"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+      </ul>
+      <button type="button" class="link" sid="q2-add">Add option</button>
+    </li>
+  </ol>
+  <button type="button" class="btn" sid="add-q">Add question</button>
+</div>
+
+--- edit: agent-reword-prompts
+kind: text-edit, attr-change, multi
+actor: agent
+note: An agent rewords both prompts, limits their length and renames the quiz title.
+---
+<div class="builder" sid="builder">
+  <div class="builder__head">
+    <input class="builder__title" type="text" name="title" value="European capitals: easy round" sid="title">
+    <span class="builder__count" sid="count">2 questions</span>
+  </div>
+  <ol class="questions" sortable="questions" sid="questions">
+    <li class="question" sid="q1">
+      <input type="text" class="question__prompt" name="prompt" maxlength="120" value="What is the capital city of Portugal?">
+      <ul class="options">
+        <li class="option" sid="q1a"><input type="radio" name="correct-1" checked><input type="text" name="opt" value="Lisbon"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q1b"><input type="radio" name="correct-1"><input type="text" name="opt" value="Porto"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q1c"><input type="radio" name="correct-1"><input type="text" name="opt" value="Madrid"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+      </ul>
+      <button type="button" class="link" sid="q1-add">Add option</button>
+    </li>
+    <li class="question" sid="q2">
+      <input type="text" class="question__prompt" name="prompt" maxlength="120" value="Which river runs through Vienna?">
+      <ul class="options">
+        <li class="option" sid="q2a"><input type="radio" name="correct-2"><input type="text" name="opt" value="Danube"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q2b"><input type="radio" name="correct-2" checked><input type="text" name="opt" value="Rhine"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q2c"><input type="radio" name="correct-2"><input type="text" name="opt" value="Seine"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+      </ul>
+      <button type="button" class="link" sid="q2-add">Add option</button>
+    </li>
+  </ol>
+  <button type="button" class="btn" sid="add-q">Add question</button>
+</div>
+
+--- edit: editor-swap-questions
+kind: reorder
+actor: editor
+note: An editor swaps the order of the two questions in the source.
+---
+<div class="builder" sid="builder">
+  <div class="builder__head">
+    <input class="builder__title" type="text" name="title" value="European capitals" sid="title">
+    <span class="builder__count" sid="count">2 questions</span>
+  </div>
+  <ol class="questions" sortable="questions" sid="questions">
+    <li class="question" sid="q2">
+      <input type="text" class="question__prompt" name="prompt" value="Which river flows through Vienna?">
+      <ul class="options">
+        <li class="option" sid="q2a"><input type="radio" name="correct-2"><input type="text" name="opt" value="Danube"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q2b"><input type="radio" name="correct-2" checked><input type="text" name="opt" value="Rhine"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q2c"><input type="radio" name="correct-2"><input type="text" name="opt" value="Seine"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+      </ul>
+      <button type="button" class="link" sid="q2-add">Add option</button>
+    </li>
+    <li class="question" sid="q1">
+      <input type="text" class="question__prompt" name="prompt" value="Which city is the capital of Portugal?">
+      <ul class="options">
+        <li class="option" sid="q1a"><input type="radio" name="correct-1" checked><input type="text" name="opt" value="Lisbon"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q1b"><input type="radio" name="correct-1"><input type="text" name="opt" value="Porto"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q1c"><input type="radio" name="correct-1"><input type="text" name="opt" value="Madrid"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+      </ul>
+      <button type="button" class="link" sid="q1-add">Add option</button>
+    </li>
+  </ol>
+  <button type="button" class="btn" sid="add-q">Add question</button>
+</div>
+
+--- both: add-option-q2 + delete-option-q1c
+<div class="builder" sid="builder">
+  <div class="builder__head">
+    <input class="builder__title" type="text" name="title" value="European capitals" sid="title">
+    <span class="builder__count" sid="count">2 questions</span>
+  </div>
+  <ol class="questions" sortable="questions" sid="questions">
+    <li class="question" sid="q1">
+      <input type="text" class="question__prompt" name="prompt" value="Which city is the capital of Portugal?">
+      <ul class="options">
+        <li class="option" sid="q1a"><input type="radio" name="correct-1" checked><input type="text" name="opt" value="Lisbon"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q1b"><input type="radio" name="correct-1"><input type="text" name="opt" value="Porto"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+      </ul>
+      <button type="button" class="link" sid="q1-add">Add option</button>
+    </li>
+    <li class="question" sid="q2">
+      <input type="text" class="question__prompt" name="prompt" value="Which river flows through Vienna?">
+      <ul class="options">
+        <li class="option" sid="q2a"><input type="radio" name="correct-2"><input type="text" name="opt" value="Danube"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q2b"><input type="radio" name="correct-2" checked><input type="text" name="opt" value="Rhine"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q2c"><input type="radio" name="correct-2"><input type="text" name="opt" value="Seine"><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+        <li class="option" sid="q2d"><input type="radio" name="correct-2"><input type="text" name="opt" value=""><button type="button" class="x" aria-label="Remove option">&times;</button></li>
+      </ul>
+      <button type="button" class="link" sid="q2-add">Add option</button>
+    </li>
+  </ol>
+  <button type="button" class="btn" sid="add-q">Add question</button>
+</div>
+
+=== base: garden-onboarding-followups
+context: Onboarding questionnaire of a plant-subscription shop where answers reveal nested follow-up questions through show attributes.
+tags: forms, form-state, nested-followup, deep-nesting, clay-style, pretty-printed
+
+--- before
+<form class="quiz" sap sid="quiz">
+  <section class="question" sid="q-garden">
+    <h3>Do you have a garden?</h3>
+    <label><input type="radio" name="garden" value="yes" checked> Yes</label>
+    <label><input type="radio" name="garden" value="no"> No</label>
+    <div class="followup" show="garden === 'yes'" sid="fu-garden">
+      <section class="question" sid="q-size">
+        <h4>How big is it?</h4>
+        <label><input type="radio" name="size" value="small"> Under 20 square metres</label>
+        <label><input type="radio" name="size" value="medium" checked> 20 to 100 square metres</label>
+        <label><input type="radio" name="size" value="large"> Over 100 square metres</label>
+        <div class="followup" show="size === 'large'" hidden sid="fu-size">
+          <section class="question" sid="q-plan">
+            <h5>Would you like help with a layout plan?</h5>
+            <label><input type="checkbox" name="plan"> Yes, send me the planner</label>
+          </section>
+        </div>
+      </section>
+      <section class="question" sid="q-sun">
+        <h4>How many hours of sun does it get?</h4>
+        <label><input type="range" name="sun" min="0" max="12" value="6"> <output>6</output> hours</label>
+      </section>
+    </div>
+    <div class="followup" show="garden === 'no'" hidden sid="fu-nogarden">
+      <section class="question" sid="q-balcony">
+        <h4>Do you have a balcony or sunny windowsill?</h4>
+        <label><input type="radio" name="balcony" value="yes"> Yes</label>
+        <label><input type="radio" name="balcony" value="no"> No</label>
+      </section>
+    </div>
+  </section>
+  <section class="question" sid="q-notes">
+    <h3>Anything else we should know?</h3>
+    <label><textarea name="notes" rows="2"></textarea></label>
+  </section>
+</form>
+
+--- edit: size-large
+kind: form-state, attr-change
+actor: user
+note: Picks "Over 100 square metres"; the planner follow-up loses its hidden attribute.
+---
+<form class="quiz" sap sid="quiz">
+  <section class="question" sid="q-garden">
+    <h3>Do you have a garden?</h3>
+    <label><input type="radio" name="garden" value="yes" checked> Yes</label>
+    <label><input type="radio" name="garden" value="no"> No</label>
+    <div class="followup" show="garden === 'yes'" sid="fu-garden">
+      <section class="question" sid="q-size">
+        <h4>How big is it?</h4>
+        <label><input type="radio" name="size" value="small"> Under 20 square metres</label>
+        <label><input type="radio" name="size" value="medium"> 20 to 100 square metres</label>
+        <label><input type="radio" name="size" value="large" checked> Over 100 square metres</label>
+        <div class="followup" show="size === 'large'" sid="fu-size">
+          <section class="question" sid="q-plan">
+            <h5>Would you like help with a layout plan?</h5>
+            <label><input type="checkbox" name="plan"> Yes, send me the planner</label>
+          </section>
+        </div>
+      </section>
+      <section class="question" sid="q-sun">
+        <h4>How many hours of sun does it get?</h4>
+        <label><input type="range" name="sun" min="0" max="12" value="6"> <output>6</output> hours</label>
+      </section>
+    </div>
+    <div class="followup" show="garden === 'no'" hidden sid="fu-nogarden">
+      <section class="question" sid="q-balcony">
+        <h4>Do you have a balcony or sunny windowsill?</h4>
+        <label><input type="radio" name="balcony" value="yes"> Yes</label>
+        <label><input type="radio" name="balcony" value="no"> No</label>
+      </section>
+    </div>
+  </section>
+  <section class="question" sid="q-notes">
+    <h3>Anything else we should know?</h3>
+    <label><textarea name="notes" rows="2"></textarea></label>
+  </section>
+</form>
+
+--- edit: answer-no-garden
+kind: form-state, attr-change
+actor: user
+note: Answers No to the garden question; the garden follow-ups hide and the balcony follow-up shows.
+---
+<form class="quiz" sap sid="quiz">
+  <section class="question" sid="q-garden">
+    <h3>Do you have a garden?</h3>
+    <label><input type="radio" name="garden" value="yes"> Yes</label>
+    <label><input type="radio" name="garden" value="no" checked> No</label>
+    <div class="followup" show="garden === 'yes'" hidden sid="fu-garden">
+      <section class="question" sid="q-size">
+        <h4>How big is it?</h4>
+        <label><input type="radio" name="size" value="small"> Under 20 square metres</label>
+        <label><input type="radio" name="size" value="medium" checked> 20 to 100 square metres</label>
+        <label><input type="radio" name="size" value="large"> Over 100 square metres</label>
+        <div class="followup" show="size === 'large'" hidden sid="fu-size">
+          <section class="question" sid="q-plan">
+            <h5>Would you like help with a layout plan?</h5>
+            <label><input type="checkbox" name="plan"> Yes, send me the planner</label>
+          </section>
+        </div>
+      </section>
+      <section class="question" sid="q-sun">
+        <h4>How many hours of sun does it get?</h4>
+        <label><input type="range" name="sun" min="0" max="12" value="6"> <output>6</output> hours</label>
+      </section>
+    </div>
+    <div class="followup" show="garden === 'no'" sid="fu-nogarden">
+      <section class="question" sid="q-balcony">
+        <h4>Do you have a balcony or sunny windowsill?</h4>
+        <label><input type="radio" name="balcony" value="yes"> Yes</label>
+        <label><input type="radio" name="balcony" value="no"> No</label>
+      </section>
+    </div>
+  </section>
+  <section class="question" sid="q-notes">
+    <h3>Anything else we should know?</h3>
+    <label><textarea name="notes" rows="2"></textarea></label>
+  </section>
+</form>
+
+--- edit: sun-nine
+kind: form-state, text-edit
+actor: user
+note: Drags the sunlight slider from 6 to 9 hours; the output next to it updates.
+---
+<form class="quiz" sap sid="quiz">
+  <section class="question" sid="q-garden">
+    <h3>Do you have a garden?</h3>
+    <label><input type="radio" name="garden" value="yes" checked> Yes</label>
+    <label><input type="radio" name="garden" value="no"> No</label>
+    <div class="followup" show="garden === 'yes'" sid="fu-garden">
+      <section class="question" sid="q-size">
+        <h4>How big is it?</h4>
+        <label><input type="radio" name="size" value="small"> Under 20 square metres</label>
+        <label><input type="radio" name="size" value="medium" checked> 20 to 100 square metres</label>
+        <label><input type="radio" name="size" value="large"> Over 100 square metres</label>
+        <div class="followup" show="size === 'large'" hidden sid="fu-size">
+          <section class="question" sid="q-plan">
+            <h5>Would you like help with a layout plan?</h5>
+            <label><input type="checkbox" name="plan"> Yes, send me the planner</label>
+          </section>
+        </div>
+      </section>
+      <section class="question" sid="q-sun">
+        <h4>How many hours of sun does it get?</h4>
+        <label><input type="range" name="sun" min="0" max="12" value="9"> <output>9</output> hours</label>
+      </section>
+    </div>
+    <div class="followup" show="garden === 'no'" hidden sid="fu-nogarden">
+      <section class="question" sid="q-balcony">
+        <h4>Do you have a balcony or sunny windowsill?</h4>
+        <label><input type="radio" name="balcony" value="yes"> Yes</label>
+        <label><input type="radio" name="balcony" value="no"> No</label>
+      </section>
+    </div>
+  </section>
+  <section class="question" sid="q-notes">
+    <h3>Anything else we should know?</h3>
+    <label><textarea name="notes" rows="2"></textarea></label>
+  </section>
+</form>
+
+--- edit: type-notes
+kind: text-insert
+actor: user
+note: Types a note in the final textarea.
+---
+<form class="quiz" sap sid="quiz">
+  <section class="question" sid="q-garden">
+    <h3>Do you have a garden?</h3>
+    <label><input type="radio" name="garden" value="yes" checked> Yes</label>
+    <label><input type="radio" name="garden" value="no"> No</label>
+    <div class="followup" show="garden === 'yes'" sid="fu-garden">
+      <section class="question" sid="q-size">
+        <h4>How big is it?</h4>
+        <label><input type="radio" name="size" value="small"> Under 20 square metres</label>
+        <label><input type="radio" name="size" value="medium" checked> 20 to 100 square metres</label>
+        <label><input type="radio" name="size" value="large"> Over 100 square metres</label>
+        <div class="followup" show="size === 'large'" hidden sid="fu-size">
+          <section class="question" sid="q-plan">
+            <h5>Would you like help with a layout plan?</h5>
+            <label><input type="checkbox" name="plan"> Yes, send me the planner</label>
+          </section>
+        </div>
+      </section>
+      <section class="question" sid="q-sun">
+        <h4>How many hours of sun does it get?</h4>
+        <label><input type="range" name="sun" min="0" max="12" value="6"> <output>6</output> hours</label>
+      </section>
+    </div>
+    <div class="followup" show="garden === 'no'" hidden sid="fu-nogarden">
+      <section class="question" sid="q-balcony">
+        <h4>Do you have a balcony or sunny windowsill?</h4>
+        <label><input type="radio" name="balcony" value="yes"> Yes</label>
+        <label><input type="radio" name="balcony" value="no"> No</label>
+      </section>
+    </div>
+  </section>
+  <section class="question" sid="q-notes">
+    <h3>Anything else we should know?</h3>
+    <label><textarea name="notes" rows="2">We have two cats, so nothing toxic please.</textarea></label>
+  </section>
+</form>
+
+--- edit: agent-fieldsets
+kind: retag, restructure
+actor: agent
+note: An agent turns every question section into a fieldset and every question heading into a legend.
+---
+<form class="quiz" sap sid="quiz">
+  <fieldset class="question" sid="q-garden">
+    <legend>Do you have a garden?</legend>
+    <label><input type="radio" name="garden" value="yes" checked> Yes</label>
+    <label><input type="radio" name="garden" value="no"> No</label>
+    <div class="followup" show="garden === 'yes'" sid="fu-garden">
+      <fieldset class="question" sid="q-size">
+        <legend>How big is it?</legend>
+        <label><input type="radio" name="size" value="small"> Under 20 square metres</label>
+        <label><input type="radio" name="size" value="medium" checked> 20 to 100 square metres</label>
+        <label><input type="radio" name="size" value="large"> Over 100 square metres</label>
+        <div class="followup" show="size === 'large'" hidden sid="fu-size">
+          <fieldset class="question" sid="q-plan">
+            <legend>Would you like help with a layout plan?</legend>
+            <label><input type="checkbox" name="plan"> Yes, send me the planner</label>
+          </fieldset>
+        </div>
+      </fieldset>
+      <fieldset class="question" sid="q-sun">
+        <legend>How many hours of sun does it get?</legend>
+        <label><input type="range" name="sun" min="0" max="12" value="6"> <output>6</output> hours</label>
+      </fieldset>
+    </div>
+    <div class="followup" show="garden === 'no'" hidden sid="fu-nogarden">
+      <fieldset class="question" sid="q-balcony">
+        <legend>Do you have a balcony or sunny windowsill?</legend>
+        <label><input type="radio" name="balcony" value="yes"> Yes</label>
+        <label><input type="radio" name="balcony" value="no"> No</label>
+      </fieldset>
+    </div>
+  </fieldset>
+  <fieldset class="question" sid="q-notes">
+    <legend>Anything else we should know?</legend>
+    <label><textarea name="notes" rows="2"></textarea></label>
+  </fieldset>
+</form>
+
+--- edit: editor-sun-out
+kind: move-cross-parent
+actor: editor
+note: An editor cuts the sunlight question out of the garden follow-up and pastes it before the notes question, so it shows for everyone.
+---
+<form class="quiz" sap sid="quiz">
+  <section class="question" sid="q-garden">
+    <h3>Do you have a garden?</h3>
+    <label><input type="radio" name="garden" value="yes" checked> Yes</label>
+    <label><input type="radio" name="garden" value="no"> No</label>
+    <div class="followup" show="garden === 'yes'" sid="fu-garden">
+      <section class="question" sid="q-size">
+        <h4>How big is it?</h4>
+        <label><input type="radio" name="size" value="small"> Under 20 square metres</label>
+        <label><input type="radio" name="size" value="medium" checked> 20 to 100 square metres</label>
+        <label><input type="radio" name="size" value="large"> Over 100 square metres</label>
+        <div class="followup" show="size === 'large'" hidden sid="fu-size">
+          <section class="question" sid="q-plan">
+            <h5>Would you like help with a layout plan?</h5>
+            <label><input type="checkbox" name="plan"> Yes, send me the planner</label>
+          </section>
+        </div>
+      </section>
+    </div>
+    <div class="followup" show="garden === 'no'" hidden sid="fu-nogarden">
+      <section class="question" sid="q-balcony">
+        <h4>Do you have a balcony or sunny windowsill?</h4>
+        <label><input type="radio" name="balcony" value="yes"> Yes</label>
+        <label><input type="radio" name="balcony" value="no"> No</label>
+      </section>
+    </div>
+  </section>
+  <section class="question" sid="q-sun">
+    <h4>How many hours of sun does it get?</h4>
+    <label><input type="range" name="sun" min="0" max="12" value="6"> <output>6</output> hours</label>
+  </section>
+  <section class="question" sid="q-notes">
+    <h3>Anything else we should know?</h3>
+    <label><textarea name="notes" rows="2"></textarea></label>
+  </section>
+</form>
+
+--- both: sun-nine + size-large
+<form class="quiz" sap sid="quiz">
+  <section class="question" sid="q-garden">
+    <h3>Do you have a garden?</h3>
+    <label><input type="radio" name="garden" value="yes" checked> Yes</label>
+    <label><input type="radio" name="garden" value="no"> No</label>
+    <div class="followup" show="garden === 'yes'" sid="fu-garden">
+      <section class="question" sid="q-size">
+        <h4>How big is it?</h4>
+        <label><input type="radio" name="size" value="small"> Under 20 square metres</label>
+        <label><input type="radio" name="size" value="medium"> 20 to 100 square metres</label>
+        <label><input type="radio" name="size" value="large" checked> Over 100 square metres</label>
+        <div class="followup" show="size === 'large'" sid="fu-size">
+          <section class="question" sid="q-plan">
+            <h5>Would you like help with a layout plan?</h5>
+            <label><input type="checkbox" name="plan"> Yes, send me the planner</label>
+          </section>
+        </div>
+      </section>
+      <section class="question" sid="q-sun">
+        <h4>How many hours of sun does it get?</h4>
+        <label><input type="range" name="sun" min="0" max="12" value="9"> <output>9</output> hours</label>
+      </section>
+    </div>
+    <div class="followup" show="garden === 'no'" hidden sid="fu-nogarden">
+      <section class="question" sid="q-balcony">
+        <h4>Do you have a balcony or sunny windowsill?</h4>
+        <label><input type="radio" name="balcony" value="yes"> Yes</label>
+        <label><input type="radio" name="balcony" value="no"> No</label>
+      </section>
+    </div>
+  </section>
+  <section class="question" sid="q-notes">
+    <h3>Anything else we should know?</h3>
+    <label><textarea name="notes" rows="2"></textarea></label>
+  </section>
+</form>
+
+=== base: kanji-reading-quiz-graded
+context: Japanese reading quiz after grading: each question has three radio answers, a mark and a running score. Compact markup, Japanese text with no spaces.
+tags: forms, compact, form-state, derived-values, cjk-text, repeated-siblings
+
+--- before
+<div class="quiz" sid="quiz"><h2>漢字クイズ: reading practice</h2><ol class="questions">
+<li class="q" sid="q1"><p class="q__prompt">「学校」の読み方は?</p><label><input type="radio" name="q1" value="a" checked>がっこう</label><label><input type="radio" name="q1" value="b">がくこう</label><label><input type="radio" name="q1" value="c">まなびや</label><span class="mark mark--ok">○</span></li>
+<li class="q" sid="q2"><p class="q__prompt">「先生」の読み方は?</p><label><input type="radio" name="q2" value="a">せんせい</label><label><input type="radio" name="q2" value="b">さきなま</label><label><input type="radio" name="q2" value="c" checked>せんしょう</label><span class="mark mark--ng">×</span></li>
+<li class="q" sid="q3"><p class="q__prompt">「電車」の読み方は?</p><label><input type="radio" name="q3" value="a">でんぐるま</label><label><input type="radio" name="q3" value="b">でんしゃ</label><label><input type="radio" name="q3" value="c" checked>てんしゃ</label><span class="mark mark--ng">×</span></li>
+<li class="q" sid="q4"><p class="q__prompt">「図書館」の読み方は?</p><label><input type="radio" name="q4" value="a">ずしょかん</label><label><input type="radio" name="q4" value="b" checked>としょかん</label><label><input type="radio" name="q4" value="c">としょやかた</label><span class="mark mark--ok">○</span></li>
+</ol><p class="score" sid="score">Score <output>2 / 4</output></p><button type="button" class="check" sid="check">Check answers</button></div>
+
+--- edit: fix-q2-answer
+kind: form-state, class-toggle, text-edit
+actor: user
+note: Changes the answer to question 2 to the right one; the mark flips and the score becomes 3 / 4.
+---
+<div class="quiz" sid="quiz"><h2>漢字クイズ: reading practice</h2><ol class="questions">
+<li class="q" sid="q1"><p class="q__prompt">「学校」の読み方は?</p><label><input type="radio" name="q1" value="a" checked>がっこう</label><label><input type="radio" name="q1" value="b">がくこう</label><label><input type="radio" name="q1" value="c">まなびや</label><span class="mark mark--ok">○</span></li>
+<li class="q" sid="q2"><p class="q__prompt">「先生」の読み方は?</p><label><input type="radio" name="q2" value="a" checked>せんせい</label><label><input type="radio" name="q2" value="b">さきなま</label><label><input type="radio" name="q2" value="c">せんしょう</label><span class="mark mark--ok">○</span></li>
+<li class="q" sid="q3"><p class="q__prompt">「電車」の読み方は?</p><label><input type="radio" name="q3" value="a">でんぐるま</label><label><input type="radio" name="q3" value="b">でんしゃ</label><label><input type="radio" name="q3" value="c" checked>てんしゃ</label><span class="mark mark--ng">×</span></li>
+<li class="q" sid="q4"><p class="q__prompt">「図書館」の読み方は?</p><label><input type="radio" name="q4" value="a">ずしょかん</label><label><input type="radio" name="q4" value="b" checked>としょかん</label><label><input type="radio" name="q4" value="c">としょやかた</label><span class="mark mark--ok">○</span></li>
+</ol><p class="score" sid="score">Score <output>3 / 4</output></p><button type="button" class="check" sid="check">Check answers</button></div>
+
+--- edit: fix-q3-answer
+kind: form-state, class-toggle, text-edit
+actor: user
+note: Changes the answer to question 3 to the right one; the mark flips and the score becomes 3 / 4.
+---
+<div class="quiz" sid="quiz"><h2>漢字クイズ: reading practice</h2><ol class="questions">
+<li class="q" sid="q1"><p class="q__prompt">「学校」の読み方は?</p><label><input type="radio" name="q1" value="a" checked>がっこう</label><label><input type="radio" name="q1" value="b">がくこう</label><label><input type="radio" name="q1" value="c">まなびや</label><span class="mark mark--ok">○</span></li>
+<li class="q" sid="q2"><p class="q__prompt">「先生」の読み方は?</p><label><input type="radio" name="q2" value="a">せんせい</label><label><input type="radio" name="q2" value="b">さきなま</label><label><input type="radio" name="q2" value="c" checked>せんしょう</label><span class="mark mark--ng">×</span></li>
+<li class="q" sid="q3"><p class="q__prompt">「電車」の読み方は?</p><label><input type="radio" name="q3" value="a">でんぐるま</label><label><input type="radio" name="q3" value="b" checked>でんしゃ</label><label><input type="radio" name="q3" value="c">てんしゃ</label><span class="mark mark--ok">○</span></li>
+<li class="q" sid="q4"><p class="q__prompt">「図書館」の読み方は?</p><label><input type="radio" name="q4" value="a">ずしょかん</label><label><input type="radio" name="q4" value="b" checked>としょかん</label><label><input type="radio" name="q4" value="c">としょやかた</label><span class="mark mark--ok">○</span></li>
+</ol><p class="score" sid="score">Score <output>3 / 4</output></p><button type="button" class="check" sid="check">Check answers</button></div>
+
+--- edit: retry-clear-all
+kind: form-state, class-toggle, text-edit
+actor: user
+note: Presses Try again: every radio is cleared, every mark is removed and the score shows a dash.
+---
+<div class="quiz" sid="quiz"><h2>漢字クイズ: reading practice</h2><ol class="questions">
+<li class="q" sid="q1"><p class="q__prompt">「学校」の読み方は?</p><label><input type="radio" name="q1" value="a">がっこう</label><label><input type="radio" name="q1" value="b">がくこう</label><label><input type="radio" name="q1" value="c">まなびや</label></li>
+<li class="q" sid="q2"><p class="q__prompt">「先生」の読み方は?</p><label><input type="radio" name="q2" value="a">せんせい</label><label><input type="radio" name="q2" value="b">さきなま</label><label><input type="radio" name="q2" value="c">せんしょう</label></li>
+<li class="q" sid="q3"><p class="q__prompt">「電車」の読み方は?</p><label><input type="radio" name="q3" value="a">でんぐるま</label><label><input type="radio" name="q3" value="b">でんしゃ</label><label><input type="radio" name="q3" value="c">てんしゃ</label></li>
+<li class="q" sid="q4"><p class="q__prompt">「図書館」の読み方は?</p><label><input type="radio" name="q4" value="a">ずしょかん</label><label><input type="radio" name="q4" value="b">としょかん</label><label><input type="radio" name="q4" value="c">としょやかた</label></li>
+</ol><p class="score" sid="score">Score <output>– / 4</output></p><button type="button" class="check" sid="check">Check answers</button></div>
+
+--- edit: agent-add-q5
+kind: insert-element, text-edit
+actor: agent
+note: An agent appends a fifth question; the score now reads out of 5.
+---
+<div class="quiz" sid="quiz"><h2>漢字クイズ: reading practice</h2><ol class="questions">
+<li class="q" sid="q1"><p class="q__prompt">「学校」の読み方は?</p><label><input type="radio" name="q1" value="a" checked>がっこう</label><label><input type="radio" name="q1" value="b">がくこう</label><label><input type="radio" name="q1" value="c">まなびや</label><span class="mark mark--ok">○</span></li>
+<li class="q" sid="q2"><p class="q__prompt">「先生」の読み方は?</p><label><input type="radio" name="q2" value="a">せんせい</label><label><input type="radio" name="q2" value="b">さきなま</label><label><input type="radio" name="q2" value="c" checked>せんしょう</label><span class="mark mark--ng">×</span></li>
+<li class="q" sid="q3"><p class="q__prompt">「電車」の読み方は?</p><label><input type="radio" name="q3" value="a">でんぐるま</label><label><input type="radio" name="q3" value="b">でんしゃ</label><label><input type="radio" name="q3" value="c" checked>てんしゃ</label><span class="mark mark--ng">×</span></li>
+<li class="q" sid="q4"><p class="q__prompt">「図書館」の読み方は?</p><label><input type="radio" name="q4" value="a">ずしょかん</label><label><input type="radio" name="q4" value="b" checked>としょかん</label><label><input type="radio" name="q4" value="c">としょやかた</label><span class="mark mark--ok">○</span></li>
+<li class="q" sid="q5"><p class="q__prompt">「天気」の読み方は?</p><label><input type="radio" name="q5" value="a">てんき</label><label><input type="radio" name="q5" value="b">あまけ</label><label><input type="radio" name="q5" value="c">てんげ</label></li>
+</ol><p class="score" sid="score">Score <output>2 / 5</output></p><button type="button" class="check" sid="check">Check answers</button></div>
+
+--- edit: editor-furigana
+kind: format-inline
+actor: editor
+note: An editor adds ruby furigana to the kanji in the first question prompt.
+---
+<div class="quiz" sid="quiz"><h2>漢字クイズ: reading practice</h2><ol class="questions">
+<li class="q" sid="q1"><p class="q__prompt">「<ruby>学校<rt>がっこう</rt></ruby>」の読み方は?</p><label><input type="radio" name="q1" value="a" checked>がっこう</label><label><input type="radio" name="q1" value="b">がくこう</label><label><input type="radio" name="q1" value="c">まなびや</label><span class="mark mark--ok">○</span></li>
+<li class="q" sid="q2"><p class="q__prompt">「先生」の読み方は?</p><label><input type="radio" name="q2" value="a">せんせい</label><label><input type="radio" name="q2" value="b">さきなま</label><label><input type="radio" name="q2" value="c" checked>せんしょう</label><span class="mark mark--ng">×</span></li>
+<li class="q" sid="q3"><p class="q__prompt">「電車」の読み方は?</p><label><input type="radio" name="q3" value="a">でんぐるま</label><label><input type="radio" name="q3" value="b">でんしゃ</label><label><input type="radio" name="q3" value="c" checked>てんしゃ</label><span class="mark mark--ng">×</span></li>
+<li class="q" sid="q4"><p class="q__prompt">「図書館」の読み方は?</p><label><input type="radio" name="q4" value="a">ずしょかん</label><label><input type="radio" name="q4" value="b" checked>としょかん</label><label><input type="radio" name="q4" value="c">としょやかた</label><span class="mark mark--ok">○</span></li>
+</ol><p class="score" sid="score">Score <output>2 / 4</output></p><button type="button" class="check" sid="check">Check answers</button></div>
+
+--- edit: drag-q3-up
+kind: reorder
+actor: user
+note: Drags question 3 above question 2; radio names travel with their questions.
+---
+<div class="quiz" sid="quiz"><h2>漢字クイズ: reading practice</h2><ol class="questions">
+<li class="q" sid="q1"><p class="q__prompt">「学校」の読み方は?</p><label><input type="radio" name="q1" value="a" checked>がっこう</label><label><input type="radio" name="q1" value="b">がくこう</label><label><input type="radio" name="q1" value="c">まなびや</label><span class="mark mark--ok">○</span></li>
+<li class="q" sid="q3"><p class="q__prompt">「電車」の読み方は?</p><label><input type="radio" name="q3" value="a">でんぐるま</label><label><input type="radio" name="q3" value="b">でんしゃ</label><label><input type="radio" name="q3" value="c" checked>てんしゃ</label><span class="mark mark--ng">×</span></li>
+<li class="q" sid="q2"><p class="q__prompt">「先生」の読み方は?</p><label><input type="radio" name="q2" value="a">せんせい</label><label><input type="radio" name="q2" value="b">さきなま</label><label><input type="radio" name="q2" value="c" checked>せんしょう</label><span class="mark mark--ng">×</span></li>
+<li class="q" sid="q4"><p class="q__prompt">「図書館」の読み方は?</p><label><input type="radio" name="q4" value="a">ずしょかん</label><label><input type="radio" name="q4" value="b" checked>としょかん</label><label><input type="radio" name="q4" value="c">としょやかた</label><span class="mark mark--ok">○</span></li>
+</ol><p class="score" sid="score">Score <output>2 / 4</output></p><button type="button" class="check" sid="check">Check answers</button></div>
+
+--- both: editor-furigana + drag-q3-up
+<div class="quiz" sid="quiz"><h2>漢字クイズ: reading practice</h2><ol class="questions">
+<li class="q" sid="q1"><p class="q__prompt">「<ruby>学校<rt>がっこう</rt></ruby>」の読み方は?</p><label><input type="radio" name="q1" value="a" checked>がっこう</label><label><input type="radio" name="q1" value="b">がくこう</label><label><input type="radio" name="q1" value="c">まなびや</label><span class="mark mark--ok">○</span></li>
+<li class="q" sid="q3"><p class="q__prompt">「電車」の読み方は?</p><label><input type="radio" name="q3" value="a">でんぐるま</label><label><input type="radio" name="q3" value="b">でんしゃ</label><label><input type="radio" name="q3" value="c" checked>てんしゃ</label><span class="mark mark--ng">×</span></li>
+<li class="q" sid="q2"><p class="q__prompt">「先生」の読み方は?</p><label><input type="radio" name="q2" value="a">せんせい</label><label><input type="radio" name="q2" value="b">さきなま</label><label><input type="radio" name="q2" value="c" checked>せんしょう</label><span class="mark mark--ng">×</span></li>
+<li class="q" sid="q4"><p class="q__prompt">「図書館」の読み方は?</p><label><input type="radio" name="q4" value="a">ずしょかん</label><label><input type="radio" name="q4" value="b" checked>としょかん</label><label><input type="radio" name="q4" value="c">としょやかた</label><span class="mark mark--ok">○</span></li>
+</ol><p class="score" sid="score">Score <output>2 / 4</output></p><button type="button" class="check" sid="check">Check answers</button></div>
+
+=== base: team-lunch-poll
+context: Team poll widget: radio options with vote bars and counts, and a total that every vote recomputes.
+tags: forms, form-state, derived-values, repeated-siblings, pretty-printed, clay-style
+
+--- before
+<section class="poll" sid="poll">
+  <h2 class="poll__q" contenteditable>Where should we eat on Friday?</h2>
+  <form class="poll__form" sid="form">
+    <ul class="poll__options" sid="options">
+      <li class="poll__opt" sid="tacos"><label><input type="radio" name="vote" value="tacos"> <span class="poll__label">Tacos El Gordo</span></label> <span class="poll__bar" style="width: 38%"></span> <span class="poll__votes">3</span></li>
+      <li class="poll__opt" sid="ramen"><label><input type="radio" name="vote" value="ramen"> <span class="poll__label">Ramen Kuma</span></label> <span class="poll__bar" style="width: 50%"></span> <span class="poll__votes">4</span></li>
+      <li class="poll__opt" sid="salad"><label><input type="radio" name="vote" value="salad"> <span class="poll__label">The Salad Bar</span></label> <span class="poll__bar" style="width: 13%"></span> <span class="poll__votes">1</span></li>
+    </ul>
+    <p class="poll__total" sid="total"><output>8</output> votes so far</p>
+    <button type="submit" class="btn" sid="vote">Vote</button>
+  </form>
+</section>
+
+--- edit: vote-tacos
+kind: form-state, style-change, text-edit
+actor: user
+note: Votes for Tacos; its count goes to 4 and every bar and the total recompute.
+---
+<section class="poll" sid="poll">
+  <h2 class="poll__q" contenteditable>Where should we eat on Friday?</h2>
+  <form class="poll__form" sid="form">
+    <ul class="poll__options" sid="options">
+      <li class="poll__opt" sid="tacos"><label><input type="radio" name="vote" value="tacos" checked> <span class="poll__label">Tacos El Gordo</span></label> <span class="poll__bar" style="width: 44%"></span> <span class="poll__votes">4</span></li>
+      <li class="poll__opt" sid="ramen"><label><input type="radio" name="vote" value="ramen"> <span class="poll__label">Ramen Kuma</span></label> <span class="poll__bar" style="width: 44%"></span> <span class="poll__votes">4</span></li>
+      <li class="poll__opt" sid="salad"><label><input type="radio" name="vote" value="salad"> <span class="poll__label">The Salad Bar</span></label> <span class="poll__bar" style="width: 11%"></span> <span class="poll__votes">1</span></li>
+    </ul>
+    <p class="poll__total" sid="total"><output>9</output> votes so far</p>
+    <button type="submit" class="btn" sid="vote">Vote</button>
+  </form>
+</section>
+
+--- edit: vote-salad
+kind: form-state, style-change, text-edit
+actor: user
+note: Votes for the Salad Bar; its count goes to 2 and every bar and the total recompute.
+---
+<section class="poll" sid="poll">
+  <h2 class="poll__q" contenteditable>Where should we eat on Friday?</h2>
+  <form class="poll__form" sid="form">
+    <ul class="poll__options" sid="options">
+      <li class="poll__opt" sid="tacos"><label><input type="radio" name="vote" value="tacos"> <span class="poll__label">Tacos El Gordo</span></label> <span class="poll__bar" style="width: 33%"></span> <span class="poll__votes">3</span></li>
+      <li class="poll__opt" sid="ramen"><label><input type="radio" name="vote" value="ramen"> <span class="poll__label">Ramen Kuma</span></label> <span class="poll__bar" style="width: 44%"></span> <span class="poll__votes">4</span></li>
+      <li class="poll__opt" sid="salad"><label><input type="radio" name="vote" value="salad" checked> <span class="poll__label">The Salad Bar</span></label> <span class="poll__bar" style="width: 22%"></span> <span class="poll__votes">2</span></li>
+    </ul>
+    <p class="poll__total" sid="total"><output>9</output> votes so far</p>
+    <button type="submit" class="btn" sid="vote">Vote</button>
+  </form>
+</section>
+
+--- edit: add-pizza-option
+kind: insert-element
+actor: user
+note: Adds a new option, Pizza Nonna, with no votes, at the end of the list.
+---
+<section class="poll" sid="poll">
+  <h2 class="poll__q" contenteditable>Where should we eat on Friday?</h2>
+  <form class="poll__form" sid="form">
+    <ul class="poll__options" sid="options">
+      <li class="poll__opt" sid="tacos"><label><input type="radio" name="vote" value="tacos"> <span class="poll__label">Tacos El Gordo</span></label> <span class="poll__bar" style="width: 38%"></span> <span class="poll__votes">3</span></li>
+      <li class="poll__opt" sid="ramen"><label><input type="radio" name="vote" value="ramen"> <span class="poll__label">Ramen Kuma</span></label> <span class="poll__bar" style="width: 50%"></span> <span class="poll__votes">4</span></li>
+      <li class="poll__opt" sid="salad"><label><input type="radio" name="vote" value="salad"> <span class="poll__label">The Salad Bar</span></label> <span class="poll__bar" style="width: 13%"></span> <span class="poll__votes">1</span></li>
+      <li class="poll__opt" sid="pizza"><label><input type="radio" name="vote" value="pizza"> <span class="poll__label">Pizza Nonna</span></label> <span class="poll__bar" style="width: 0%"></span> <span class="poll__votes">0</span></li>
+    </ul>
+    <p class="poll__total" sid="total"><output>8</output> votes so far</p>
+    <button type="submit" class="btn" sid="vote">Vote</button>
+  </form>
+</section>
+
+--- edit: delete-salad
+kind: delete-element, style-change, text-edit
+actor: user
+note: Removes the Salad Bar option; the remaining bars and the total recompute.
+---
+<section class="poll" sid="poll">
+  <h2 class="poll__q" contenteditable>Where should we eat on Friday?</h2>
+  <form class="poll__form" sid="form">
+    <ul class="poll__options" sid="options">
+      <li class="poll__opt" sid="tacos"><label><input type="radio" name="vote" value="tacos"> <span class="poll__label">Tacos El Gordo</span></label> <span class="poll__bar" style="width: 43%"></span> <span class="poll__votes">3</span></li>
+      <li class="poll__opt" sid="ramen"><label><input type="radio" name="vote" value="ramen"> <span class="poll__label">Ramen Kuma</span></label> <span class="poll__bar" style="width: 57%"></span> <span class="poll__votes">4</span></li>
+    </ul>
+    <p class="poll__total" sid="total"><output>7</output> votes so far</p>
+    <button type="submit" class="btn" sid="vote">Vote</button>
+  </form>
+</section>
+
+--- edit: sort-by-votes
+kind: reorder
+actor: app
+note: The widget re-sorts the options by vote count, highest first.
+---
+<section class="poll" sid="poll">
+  <h2 class="poll__q" contenteditable>Where should we eat on Friday?</h2>
+  <form class="poll__form" sid="form">
+    <ul class="poll__options" sid="options">
+      <li class="poll__opt" sid="ramen"><label><input type="radio" name="vote" value="ramen"> <span class="poll__label">Ramen Kuma</span></label> <span class="poll__bar" style="width: 50%"></span> <span class="poll__votes">4</span></li>
+      <li class="poll__opt" sid="tacos"><label><input type="radio" name="vote" value="tacos"> <span class="poll__label">Tacos El Gordo</span></label> <span class="poll__bar" style="width: 38%"></span> <span class="poll__votes">3</span></li>
+      <li class="poll__opt" sid="salad"><label><input type="radio" name="vote" value="salad"> <span class="poll__label">The Salad Bar</span></label> <span class="poll__bar" style="width: 13%"></span> <span class="poll__votes">1</span></li>
+    </ul>
+    <p class="poll__total" sid="total"><output>8</output> votes so far</p>
+    <button type="submit" class="btn" sid="vote">Vote</button>
+  </form>
+</section>
+
+--- edit: agent-progress-bars
+kind: replace-subtree, attr-change
+actor: agent
+note: An agent swaps the styled span bars for progress elements.
+---
+<section class="poll" sid="poll">
+  <h2 class="poll__q" contenteditable>Where should we eat on Friday?</h2>
+  <form class="poll__form" sid="form">
+    <ul class="poll__options" sid="options">
+      <li class="poll__opt" sid="tacos"><label><input type="radio" name="vote" value="tacos"> <span class="poll__label">Tacos El Gordo</span></label> <progress class="poll__bar" value="3" max="8"></progress> <span class="poll__votes">3</span></li>
+      <li class="poll__opt" sid="ramen"><label><input type="radio" name="vote" value="ramen"> <span class="poll__label">Ramen Kuma</span></label> <progress class="poll__bar" value="4" max="8"></progress> <span class="poll__votes">4</span></li>
+      <li class="poll__opt" sid="salad"><label><input type="radio" name="vote" value="salad"> <span class="poll__label">The Salad Bar</span></label> <progress class="poll__bar" value="1" max="8"></progress> <span class="poll__votes">1</span></li>
+    </ul>
+    <p class="poll__total" sid="total"><output>8</output> votes so far</p>
+    <button type="submit" class="btn" sid="vote">Vote</button>
+  </form>
+</section>
+
+--- both: add-pizza-option + delete-salad
+<section class="poll" sid="poll">
+  <h2 class="poll__q" contenteditable>Where should we eat on Friday?</h2>
+  <form class="poll__form" sid="form">
+    <ul class="poll__options" sid="options">
+      <li class="poll__opt" sid="tacos"><label><input type="radio" name="vote" value="tacos"> <span class="poll__label">Tacos El Gordo</span></label> <span class="poll__bar" style="width: 43%"></span> <span class="poll__votes">3</span></li>
+      <li class="poll__opt" sid="ramen"><label><input type="radio" name="vote" value="ramen"> <span class="poll__label">Ramen Kuma</span></label> <span class="poll__bar" style="width: 57%"></span> <span class="poll__votes">4</span></li>
+      <li class="poll__opt" sid="pizza"><label><input type="radio" name="vote" value="pizza"> <span class="poll__label">Pizza Nonna</span></label> <span class="poll__bar" style="width: 0%"></span> <span class="poll__votes">0</span></li>
+    </ul>
+    <p class="poll__total" sid="total"><output>7</output> votes so far</p>
+    <button type="submit" class="btn" sid="vote">Vote</button>
+  </form>
+</section>

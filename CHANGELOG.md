@@ -16,6 +16,26 @@
 
 ## [Unreleased]
 
+### Added
+- `report.check`: after every merge the engine counts the words, elements, attributes and choices on each side and reports what went missing or doubled. It never changes the result. On by default; `check: false` turns it off.
+- `guess` option and the `merge-literal` page attribute: the engine now guesses one-of-many groups (radio buttons, selected options, active tabs), words in prose attributes (`alt`, `title`, `aria-label`, `placeholder`) and keys in JSON data attributes. `guess: false` or `merge-literal` on an element turns the guesses off.
+- `attributeMerge` may answer `"words"`, `"json"` or `"whole"`.
+- Decisions carry an optional `detail`: `"single-value"`, `"one-of-many"` or `"kept-beside-rebuild"`.
+
+### Fixed
+- Rows that look alike (Week 1, Week 2, ...) keep their own text when both sides move a state class such as `active` or `selected` to different rows. Before, one row's text was lost and another's was doubled.
+- Two texts typed into one empty attribute, or at one point of a text value, no longer run together: `Room 12` and `Room 15` give `Room 12 Room 15`, not `Room 12Room 15`.
+- Deleting rows while the other side changed every row alike no longer slows down with the square of the row count.
+
+### Changed
+- A pretty-printed page merges like a compact one: whitespace between tags is layout, never an edit or a moved child.
+- Two edits to one number, date, time, price, phone number, version or IP address keep one side's whole value (the same in every tab), with a decision and no conflict, instead of mixing digits.
+- Two choices in a one-of-many group end with one chosen, with no conflict: the member whose text, then markup, sorts later, so every tab ends with the same choice.
+- Two different elements inserted at one place both land, in the same order whichever side is local (elements with no text, such as two photos, order by their markup). Two texts typed at one spot between blocks or into an empty element both land too; before, only one side's text was kept. Text typed right after an inline element with no space between can still conflict.
+- A region one side rebuilt (a list turned into a table) keeps the new structure; what the other side added that could not be carried into it stays right after it.
+- Look-alike rows without ids are told apart, and a merge and its mirror give the same page.
+- A style clash over one property keeps every other property's change.
+
 ## [1.7.1] - 2026-12-07
 
 ### Added

@@ -1,0 +1,882 @@
+=== base: saas-admin-sidebar-groups
+context: Admin sidebar of a SaaS dashboard: collapsible groups Billing, Team and Integrations, each with its own "Overview" and "Settings" links, and the current page marked with aria-current.
+tags: navigation, nested-lists, identical-text, aria-current, pretty-printed
+
+--- before
+<nav class="sidebar" aria-label="Admin">
+  <ul class="sidebar__groups">
+    <li class="group" sid="g-billing">
+      <button class="group__toggle" aria-expanded="true">Billing</button>
+      <ul class="group__links">
+        <li sid="l-bill-overview"><a href="/admin/billing">Overview</a></li>
+        <li sid="l-bill-invoices"><a href="/admin/billing/invoices">Invoices</a></li>
+        <li sid="l-bill-settings"><a href="/admin/billing/settings">Settings</a></li>
+      </ul>
+    </li>
+    <li class="group" sid="g-team">
+      <button class="group__toggle" aria-expanded="true">Team</button>
+      <ul class="group__links">
+        <li sid="l-team-overview"><a href="/admin/team">Overview</a></li>
+        <li sid="l-team-members"><a href="/admin/team/members">Members</a></li>
+        <li sid="l-team-settings"><a href="/admin/team/settings" aria-current="page">Settings</a></li>
+      </ul>
+    </li>
+    <li class="group" sid="g-integrations">
+      <button class="group__toggle" aria-expanded="true">Integrations</button>
+      <ul class="group__links">
+        <li sid="l-int-overview"><a href="/admin/integrations">Overview</a></li>
+        <li sid="l-int-settings"><a href="/admin/integrations/settings">Settings</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+--- edit: navigate-to-billing-settings
+kind: attr-change
+actor: user
+note: Clicks Billing > Settings; aria-current moves there from Team > Settings, a link with the same text.
+---
+<nav class="sidebar" aria-label="Admin">
+  <ul class="sidebar__groups">
+    <li class="group" sid="g-billing">
+      <button class="group__toggle" aria-expanded="true">Billing</button>
+      <ul class="group__links">
+        <li sid="l-bill-overview"><a href="/admin/billing">Overview</a></li>
+        <li sid="l-bill-invoices"><a href="/admin/billing/invoices">Invoices</a></li>
+        <li sid="l-bill-settings"><a href="/admin/billing/settings" aria-current="page">Settings</a></li>
+      </ul>
+    </li>
+    <li class="group" sid="g-team">
+      <button class="group__toggle" aria-expanded="true">Team</button>
+      <ul class="group__links">
+        <li sid="l-team-overview"><a href="/admin/team">Overview</a></li>
+        <li sid="l-team-members"><a href="/admin/team/members">Members</a></li>
+        <li sid="l-team-settings"><a href="/admin/team/settings">Settings</a></li>
+      </ul>
+    </li>
+    <li class="group" sid="g-integrations">
+      <button class="group__toggle" aria-expanded="true">Integrations</button>
+      <ul class="group__links">
+        <li sid="l-int-overview"><a href="/admin/integrations">Overview</a></li>
+        <li sid="l-int-settings"><a href="/admin/integrations/settings">Settings</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+--- edit: collapse-team-group
+kind: attr-change
+actor: user
+note: Collapses the Team group; its toggle gets aria-expanded="false" and its links list gets hidden.
+---
+<nav class="sidebar" aria-label="Admin">
+  <ul class="sidebar__groups">
+    <li class="group" sid="g-billing">
+      <button class="group__toggle" aria-expanded="true">Billing</button>
+      <ul class="group__links">
+        <li sid="l-bill-overview"><a href="/admin/billing">Overview</a></li>
+        <li sid="l-bill-invoices"><a href="/admin/billing/invoices">Invoices</a></li>
+        <li sid="l-bill-settings"><a href="/admin/billing/settings">Settings</a></li>
+      </ul>
+    </li>
+    <li class="group" sid="g-team">
+      <button class="group__toggle" aria-expanded="false">Team</button>
+      <ul class="group__links" hidden>
+        <li sid="l-team-overview"><a href="/admin/team">Overview</a></li>
+        <li sid="l-team-members"><a href="/admin/team/members">Members</a></li>
+        <li sid="l-team-settings"><a href="/admin/team/settings" aria-current="page">Settings</a></li>
+      </ul>
+    </li>
+    <li class="group" sid="g-integrations">
+      <button class="group__toggle" aria-expanded="true">Integrations</button>
+      <ul class="group__links">
+        <li sid="l-int-overview"><a href="/admin/integrations">Overview</a></li>
+        <li sid="l-int-settings"><a href="/admin/integrations/settings">Settings</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+--- edit: integration-error-badge
+kind: insert-element
+actor: app
+note: A failed webhook check makes the app add an error badge with the number 2 to Integrations > Settings.
+---
+<nav class="sidebar" aria-label="Admin">
+  <ul class="sidebar__groups">
+    <li class="group" sid="g-billing">
+      <button class="group__toggle" aria-expanded="true">Billing</button>
+      <ul class="group__links">
+        <li sid="l-bill-overview"><a href="/admin/billing">Overview</a></li>
+        <li sid="l-bill-invoices"><a href="/admin/billing/invoices">Invoices</a></li>
+        <li sid="l-bill-settings"><a href="/admin/billing/settings">Settings</a></li>
+      </ul>
+    </li>
+    <li class="group" sid="g-team">
+      <button class="group__toggle" aria-expanded="true">Team</button>
+      <ul class="group__links">
+        <li sid="l-team-overview"><a href="/admin/team">Overview</a></li>
+        <li sid="l-team-members"><a href="/admin/team/members">Members</a></li>
+        <li sid="l-team-settings"><a href="/admin/team/settings" aria-current="page">Settings</a></li>
+      </ul>
+    </li>
+    <li class="group" sid="g-integrations">
+      <button class="group__toggle" aria-expanded="true">Integrations</button>
+      <ul class="group__links">
+        <li sid="l-int-overview"><a href="/admin/integrations">Overview</a></li>
+        <li sid="l-int-settings"><a href="/admin/integrations/settings">Settings <span class="badge badge--error">2</span></a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+--- edit: agent-renames-overview-wraps-labels
+kind: multi, text-edit, wrap
+actor: agent
+note: An agent renames all three "Overview" links to "Summary" and wraps every group toggle's text in a label span.
+---
+<nav class="sidebar" aria-label="Admin">
+  <ul class="sidebar__groups">
+    <li class="group" sid="g-billing">
+      <button class="group__toggle" aria-expanded="true"><span class="group__label">Billing</span></button>
+      <ul class="group__links">
+        <li sid="l-bill-overview"><a href="/admin/billing">Summary</a></li>
+        <li sid="l-bill-invoices"><a href="/admin/billing/invoices">Invoices</a></li>
+        <li sid="l-bill-settings"><a href="/admin/billing/settings">Settings</a></li>
+      </ul>
+    </li>
+    <li class="group" sid="g-team">
+      <button class="group__toggle" aria-expanded="true"><span class="group__label">Team</span></button>
+      <ul class="group__links">
+        <li sid="l-team-overview"><a href="/admin/team">Summary</a></li>
+        <li sid="l-team-members"><a href="/admin/team/members">Members</a></li>
+        <li sid="l-team-settings"><a href="/admin/team/settings" aria-current="page">Settings</a></li>
+      </ul>
+    </li>
+    <li class="group" sid="g-integrations">
+      <button class="group__toggle" aria-expanded="true"><span class="group__label">Integrations</span></button>
+      <ul class="group__links">
+        <li sid="l-int-overview"><a href="/admin/integrations">Summary</a></li>
+        <li sid="l-int-settings"><a href="/admin/integrations/settings">Settings</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+--- edit: editor-moves-integrations-up
+kind: reorder
+actor: editor
+note: A developer cuts the Integrations group in the source and pastes it above Team.
+---
+<nav class="sidebar" aria-label="Admin">
+  <ul class="sidebar__groups">
+    <li class="group" sid="g-billing">
+      <button class="group__toggle" aria-expanded="true">Billing</button>
+      <ul class="group__links">
+        <li sid="l-bill-overview"><a href="/admin/billing">Overview</a></li>
+        <li sid="l-bill-invoices"><a href="/admin/billing/invoices">Invoices</a></li>
+        <li sid="l-bill-settings"><a href="/admin/billing/settings">Settings</a></li>
+      </ul>
+    </li>
+    <li class="group" sid="g-integrations">
+      <button class="group__toggle" aria-expanded="true">Integrations</button>
+      <ul class="group__links">
+        <li sid="l-int-overview"><a href="/admin/integrations">Overview</a></li>
+        <li sid="l-int-settings"><a href="/admin/integrations/settings">Settings</a></li>
+      </ul>
+    </li>
+    <li class="group" sid="g-team">
+      <button class="group__toggle" aria-expanded="true">Team</button>
+      <ul class="group__links">
+        <li sid="l-team-overview"><a href="/admin/team">Overview</a></li>
+        <li sid="l-team-members"><a href="/admin/team/members">Members</a></li>
+        <li sid="l-team-settings"><a href="/admin/team/settings" aria-current="page">Settings</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+--- edit: pin-team-members
+kind: duplicate, insert-element
+actor: user
+note: Pins Team > Members; the app adds a Pinned group at the top holding a copy of that link.
+---
+<nav class="sidebar" aria-label="Admin">
+  <ul class="sidebar__groups">
+    <li class="group" sid="g-pinned">
+      <button class="group__toggle" aria-expanded="true">Pinned</button>
+      <ul class="group__links">
+        <li sid="l-pin-members"><a href="/admin/team/members">Members</a></li>
+      </ul>
+    </li>
+    <li class="group" sid="g-billing">
+      <button class="group__toggle" aria-expanded="true">Billing</button>
+      <ul class="group__links">
+        <li sid="l-bill-overview"><a href="/admin/billing">Overview</a></li>
+        <li sid="l-bill-invoices"><a href="/admin/billing/invoices">Invoices</a></li>
+        <li sid="l-bill-settings"><a href="/admin/billing/settings">Settings</a></li>
+      </ul>
+    </li>
+    <li class="group" sid="g-team">
+      <button class="group__toggle" aria-expanded="true">Team</button>
+      <ul class="group__links">
+        <li sid="l-team-overview"><a href="/admin/team">Overview</a></li>
+        <li sid="l-team-members"><a href="/admin/team/members">Members</a></li>
+        <li sid="l-team-settings"><a href="/admin/team/settings" aria-current="page">Settings</a></li>
+      </ul>
+    </li>
+    <li class="group" sid="g-integrations">
+      <button class="group__toggle" aria-expanded="true">Integrations</button>
+      <ul class="group__links">
+        <li sid="l-int-overview"><a href="/admin/integrations">Overview</a></li>
+        <li sid="l-int-settings"><a href="/admin/integrations/settings">Settings</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+--- both: navigate-to-billing-settings + integration-error-badge
+<nav class="sidebar" aria-label="Admin">
+  <ul class="sidebar__groups">
+    <li class="group" sid="g-billing">
+      <button class="group__toggle" aria-expanded="true">Billing</button>
+      <ul class="group__links">
+        <li sid="l-bill-overview"><a href="/admin/billing">Overview</a></li>
+        <li sid="l-bill-invoices"><a href="/admin/billing/invoices">Invoices</a></li>
+        <li sid="l-bill-settings"><a href="/admin/billing/settings" aria-current="page">Settings</a></li>
+      </ul>
+    </li>
+    <li class="group" sid="g-team">
+      <button class="group__toggle" aria-expanded="true">Team</button>
+      <ul class="group__links">
+        <li sid="l-team-overview"><a href="/admin/team">Overview</a></li>
+        <li sid="l-team-members"><a href="/admin/team/members">Members</a></li>
+        <li sid="l-team-settings"><a href="/admin/team/settings">Settings</a></li>
+      </ul>
+    </li>
+    <li class="group" sid="g-integrations">
+      <button class="group__toggle" aria-expanded="true">Integrations</button>
+      <ul class="group__links">
+        <li sid="l-int-overview"><a href="/admin/integrations">Overview</a></li>
+        <li sid="l-int-settings"><a href="/admin/integrations/settings">Settings <span class="badge badge--error">2</span></a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+=== base: bistro-lunch-dinner-menu
+context: A bistro's online menu with Lunch and Dinner services; "Soup of the day" appears in both with the same description and a price one pound apart.
+tags: menu, compact, identical-text, description-lists
+
+--- before
+<div class="menu"><section class="menu__service" sid="svc-lunch"><h2>Lunch</h2><dl class="menu__items"><div class="dish" sid="ln-soup"><dt>Soup of the day</dt><dd class="dish__desc">Ask your server</dd><dd class="dish__price">8</dd></div><div class="dish" sid="ln-burger"><dt>Smash burger</dt><dd class="dish__desc">Two patties, pickles, fries</dd><dd class="dish__price">16</dd></div><div class="dish" sid="ln-salad"><dt>Grain salad</dt><dd class="dish__desc">Farro, roast squash, feta</dd><dd class="dish__price">13</dd></div></dl></section><section class="menu__service" sid="svc-dinner"><h2>Dinner</h2><dl class="menu__items"><div class="dish" sid="dn-soup"><dt>Soup of the day</dt><dd class="dish__desc">Ask your server</dd><dd class="dish__price">9</dd></div><div class="dish" sid="dn-hake"><dt>Pan-fried hake</dt><dd class="dish__desc">Brown butter, capers</dd><dd class="dish__price">26</dd></div><div class="dish" sid="dn-rib"><dt>Short rib</dt><dd class="dish__desc">Polenta, gremolata</dd><dd class="dish__price">29</dd></div></dl></section></div>
+
+--- edit: dinner-soup-to-10
+kind: text-edit
+actor: user
+note: The chef changes the dinner soup price from 9 to 10; the lunch soup, otherwise identical, stays at 8.
+---
+<div class="menu"><section class="menu__service" sid="svc-lunch"><h2>Lunch</h2><dl class="menu__items"><div class="dish" sid="ln-soup"><dt>Soup of the day</dt><dd class="dish__desc">Ask your server</dd><dd class="dish__price">8</dd></div><div class="dish" sid="ln-burger"><dt>Smash burger</dt><dd class="dish__desc">Two patties, pickles, fries</dd><dd class="dish__price">16</dd></div><div class="dish" sid="ln-salad"><dt>Grain salad</dt><dd class="dish__desc">Farro, roast squash, feta</dd><dd class="dish__price">13</dd></div></dl></section><section class="menu__service" sid="svc-dinner"><h2>Dinner</h2><dl class="menu__items"><div class="dish" sid="dn-soup"><dt>Soup of the day</dt><dd class="dish__desc">Ask your server</dd><dd class="dish__price">10</dd></div><div class="dish" sid="dn-hake"><dt>Pan-fried hake</dt><dd class="dish__desc">Brown butter, capers</dd><dd class="dish__price">26</dd></div><div class="dish" sid="dn-rib"><dt>Short rib</dt><dd class="dish__desc">Polenta, gremolata</dd><dd class="dish__price">29</dd></div></dl></section></div>
+
+--- edit: hake-sold-out
+kind: class-toggle, insert-element
+actor: user
+note: Marks the hake as sold out; the dish gets an is-out class and a "Sold out" line.
+---
+<div class="menu"><section class="menu__service" sid="svc-lunch"><h2>Lunch</h2><dl class="menu__items"><div class="dish" sid="ln-soup"><dt>Soup of the day</dt><dd class="dish__desc">Ask your server</dd><dd class="dish__price">8</dd></div><div class="dish" sid="ln-burger"><dt>Smash burger</dt><dd class="dish__desc">Two patties, pickles, fries</dd><dd class="dish__price">16</dd></div><div class="dish" sid="ln-salad"><dt>Grain salad</dt><dd class="dish__desc">Farro, roast squash, feta</dd><dd class="dish__price">13</dd></div></dl></section><section class="menu__service" sid="svc-dinner"><h2>Dinner</h2><dl class="menu__items"><div class="dish" sid="dn-soup"><dt>Soup of the day</dt><dd class="dish__desc">Ask your server</dd><dd class="dish__price">9</dd></div><div class="dish is-out" sid="dn-hake"><dt>Pan-fried hake</dt><dd class="dish__desc">Brown butter, capers</dd><dd class="dish__price">26</dd><dd class="dish__flag">Sold out</dd></div><div class="dish" sid="dn-rib"><dt>Short rib</dt><dd class="dish__desc">Polenta, gremolata</dd><dd class="dish__price">29</dd></div></dl></section></div>
+
+--- edit: move-salad-to-dinner
+kind: move-cross-parent, text-edit
+actor: user
+note: Moves the grain salad from Lunch to the top of Dinner and raises its price to 15 in the same edit.
+---
+<div class="menu"><section class="menu__service" sid="svc-lunch"><h2>Lunch</h2><dl class="menu__items"><div class="dish" sid="ln-soup"><dt>Soup of the day</dt><dd class="dish__desc">Ask your server</dd><dd class="dish__price">8</dd></div><div class="dish" sid="ln-burger"><dt>Smash burger</dt><dd class="dish__desc">Two patties, pickles, fries</dd><dd class="dish__price">16</dd></div></dl></section><section class="menu__service" sid="svc-dinner"><h2>Dinner</h2><dl class="menu__items"><div class="dish" sid="ln-salad"><dt>Grain salad</dt><dd class="dish__desc">Farro, roast squash, feta</dd><dd class="dish__price">15</dd></div><div class="dish" sid="dn-soup"><dt>Soup of the day</dt><dd class="dish__desc">Ask your server</dd><dd class="dish__price">9</dd></div><div class="dish" sid="dn-hake"><dt>Pan-fried hake</dt><dd class="dish__desc">Brown butter, capers</dd><dd class="dish__price">26</dd></div><div class="dish" sid="dn-rib"><dt>Short rib</dt><dd class="dish__desc">Polenta, gremolata</dd><dd class="dish__price">29</dd></div></dl></section></div>
+
+--- edit: add-lunch-tacos
+kind: insert-element
+actor: user
+note: Adds a lunch special, fish tacos, at the top of Lunch.
+---
+<div class="menu"><section class="menu__service" sid="svc-lunch"><h2>Lunch</h2><dl class="menu__items"><div class="dish" sid="ln-tacos"><dt>Fish tacos</dt><dd class="dish__desc">Beer batter, slaw, lime</dd><dd class="dish__price">14</dd></div><div class="dish" sid="ln-soup"><dt>Soup of the day</dt><dd class="dish__desc">Ask your server</dd><dd class="dish__price">8</dd></div><div class="dish" sid="ln-burger"><dt>Smash burger</dt><dd class="dish__desc">Two patties, pickles, fries</dd><dd class="dish__price">16</dd></div><div class="dish" sid="ln-salad"><dt>Grain salad</dt><dd class="dish__desc">Farro, roast squash, feta</dd><dd class="dish__price">13</dd></div></dl></section><section class="menu__service" sid="svc-dinner"><h2>Dinner</h2><dl class="menu__items"><div class="dish" sid="dn-soup"><dt>Soup of the day</dt><dd class="dish__desc">Ask your server</dd><dd class="dish__price">9</dd></div><div class="dish" sid="dn-hake"><dt>Pan-fried hake</dt><dd class="dish__desc">Brown butter, capers</dd><dd class="dish__price">26</dd></div><div class="dish" sid="dn-rib"><dt>Short rib</dt><dd class="dish__desc">Polenta, gremolata</dd><dd class="dish__price">29</dd></div></dl></section></div>
+
+--- edit: agent-articles-and-headings
+kind: restructure, retag, reformat
+actor: agent
+note: An agent rewrites each dish as an article with an h3 and paragraphs instead of dt and dd, replaces the dl with a div, and pretty-prints the file.
+---
+<div class="menu">
+  <section class="menu__service" sid="svc-lunch">
+    <h2>Lunch</h2>
+    <div class="menu__items">
+      <article class="dish" sid="ln-soup">
+        <h3>Soup of the day</h3>
+        <p class="dish__desc">Ask your server</p>
+        <p class="dish__price">8</p>
+      </article>
+      <article class="dish" sid="ln-burger">
+        <h3>Smash burger</h3>
+        <p class="dish__desc">Two patties, pickles, fries</p>
+        <p class="dish__price">16</p>
+      </article>
+      <article class="dish" sid="ln-salad">
+        <h3>Grain salad</h3>
+        <p class="dish__desc">Farro, roast squash, feta</p>
+        <p class="dish__price">13</p>
+      </article>
+    </div>
+  </section>
+  <section class="menu__service" sid="svc-dinner">
+    <h2>Dinner</h2>
+    <div class="menu__items">
+      <article class="dish" sid="dn-soup">
+        <h3>Soup of the day</h3>
+        <p class="dish__desc">Ask your server</p>
+        <p class="dish__price">9</p>
+      </article>
+      <article class="dish" sid="dn-hake">
+        <h3>Pan-fried hake</h3>
+        <p class="dish__desc">Brown butter, capers</p>
+        <p class="dish__price">26</p>
+      </article>
+      <article class="dish" sid="dn-rib">
+        <h3>Short rib</h3>
+        <p class="dish__desc">Polenta, gremolata</p>
+        <p class="dish__price">29</p>
+      </article>
+    </div>
+  </section>
+</div>
+
+--- edit: editor-adds-pound-signs
+kind: text-insert
+actor: editor
+note: A find-and-replace puts a pound sign in front of every price.
+---
+<div class="menu"><section class="menu__service" sid="svc-lunch"><h2>Lunch</h2><dl class="menu__items"><div class="dish" sid="ln-soup"><dt>Soup of the day</dt><dd class="dish__desc">Ask your server</dd><dd class="dish__price">£8</dd></div><div class="dish" sid="ln-burger"><dt>Smash burger</dt><dd class="dish__desc">Two patties, pickles, fries</dd><dd class="dish__price">£16</dd></div><div class="dish" sid="ln-salad"><dt>Grain salad</dt><dd class="dish__desc">Farro, roast squash, feta</dd><dd class="dish__price">£13</dd></div></dl></section><section class="menu__service" sid="svc-dinner"><h2>Dinner</h2><dl class="menu__items"><div class="dish" sid="dn-soup"><dt>Soup of the day</dt><dd class="dish__desc">Ask your server</dd><dd class="dish__price">£9</dd></div><div class="dish" sid="dn-hake"><dt>Pan-fried hake</dt><dd class="dish__desc">Brown butter, capers</dd><dd class="dish__price">£26</dd></div><div class="dish" sid="dn-rib"><dt>Short rib</dt><dd class="dish__desc">Polenta, gremolata</dd><dd class="dish__price">£29</dd></div></dl></section></div>
+
+--- both: dinner-soup-to-10 + hake-sold-out
+<div class="menu"><section class="menu__service" sid="svc-lunch"><h2>Lunch</h2><dl class="menu__items"><div class="dish" sid="ln-soup"><dt>Soup of the day</dt><dd class="dish__desc">Ask your server</dd><dd class="dish__price">8</dd></div><div class="dish" sid="ln-burger"><dt>Smash burger</dt><dd class="dish__desc">Two patties, pickles, fries</dd><dd class="dish__price">16</dd></div><div class="dish" sid="ln-salad"><dt>Grain salad</dt><dd class="dish__desc">Farro, roast squash, feta</dd><dd class="dish__price">13</dd></div></dl></section><section class="menu__service" sid="svc-dinner"><h2>Dinner</h2><dl class="menu__items"><div class="dish" sid="dn-soup"><dt>Soup of the day</dt><dd class="dish__desc">Ask your server</dd><dd class="dish__price">10</dd></div><div class="dish is-out" sid="dn-hake"><dt>Pan-fried hake</dt><dd class="dish__desc">Brown butter, capers</dd><dd class="dish__price">26</dd><dd class="dish__flag">Sold out</dd></div><div class="dish" sid="dn-rib"><dt>Short rib</dt><dd class="dish__desc">Polenta, gremolata</dd><dd class="dish__price">29</dd></div></dl></section></div>
+
+=== base: docs-sidebar-two-versions
+context: Documentation sidebar with a collapsible tree per product version; v1 and v2 contain the same section and page names, and the current page is marked.
+tags: navigation, nested-lists, deep-nesting, identical-text, hidden-state, details-open, has-ids, pretty-printed
+
+--- before
+<aside class="docs-nav" id="docs-nav">
+  <details class="docs-nav__version" id="nav-v2" open sid="v2">
+    <summary>v2 (latest)</summary>
+    <ul>
+      <li class="section" sid="v2-start"><span class="section__title">Getting started</span>
+        <ul>
+          <li sid="v2-install"><a href="/v2/install" aria-current="page">Installation</a></li>
+          <li sid="v2-config"><a href="/v2/config">Configuration</a></li>
+        </ul>
+      </li>
+      <li class="section" sid="v2-api"><span class="section__title">API</span>
+        <ul>
+          <li sid="v2-api-overview"><a href="/v2/api">Overview</a></li>
+          <li sid="v2-api-auth"><a href="/v2/api/auth">Authentication</a></li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+  <details class="docs-nav__version" sid="v1">
+    <summary>v1</summary>
+    <ul>
+      <li class="section" sid="v1-start"><span class="section__title">Getting started</span>
+        <ul>
+          <li sid="v1-install"><a href="/v1/install">Installation</a></li>
+          <li sid="v1-config"><a href="/v1/config">Configuration</a></li>
+        </ul>
+      </li>
+      <li class="section" sid="v1-api"><span class="section__title">API</span>
+        <ul>
+          <li sid="v1-api-overview"><a href="/v1/api">Overview</a></li>
+          <li sid="v1-api-auth"><a href="/v1/api/auth">Authentication</a></li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+</aside>
+
+--- edit: expand-v1
+kind: attr-change
+actor: user
+note: Clicks the v1 summary, which adds open to the v1 details element.
+---
+<aside class="docs-nav" id="docs-nav">
+  <details class="docs-nav__version" id="nav-v2" open sid="v2">
+    <summary>v2 (latest)</summary>
+    <ul>
+      <li class="section" sid="v2-start"><span class="section__title">Getting started</span>
+        <ul>
+          <li sid="v2-install"><a href="/v2/install" aria-current="page">Installation</a></li>
+          <li sid="v2-config"><a href="/v2/config">Configuration</a></li>
+        </ul>
+      </li>
+      <li class="section" sid="v2-api"><span class="section__title">API</span>
+        <ul>
+          <li sid="v2-api-overview"><a href="/v2/api">Overview</a></li>
+          <li sid="v2-api-auth"><a href="/v2/api/auth">Authentication</a></li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+  <details class="docs-nav__version" open sid="v1">
+    <summary>v1</summary>
+    <ul>
+      <li class="section" sid="v1-start"><span class="section__title">Getting started</span>
+        <ul>
+          <li sid="v1-install"><a href="/v1/install">Installation</a></li>
+          <li sid="v1-config"><a href="/v1/config">Configuration</a></li>
+        </ul>
+      </li>
+      <li class="section" sid="v1-api"><span class="section__title">API</span>
+        <ul>
+          <li sid="v1-api-overview"><a href="/v1/api">Overview</a></li>
+          <li sid="v1-api-auth"><a href="/v1/api/auth">Authentication</a></li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+</aside>
+
+--- edit: go-to-v1-installation
+kind: attr-change
+actor: user
+note: Follows a link to v1 Installation in another tab; the page script opens v1 and moves aria-current from v2 Installation to v1 Installation.
+---
+<aside class="docs-nav" id="docs-nav">
+  <details class="docs-nav__version" id="nav-v2" open sid="v2">
+    <summary>v2 (latest)</summary>
+    <ul>
+      <li class="section" sid="v2-start"><span class="section__title">Getting started</span>
+        <ul>
+          <li sid="v2-install"><a href="/v2/install">Installation</a></li>
+          <li sid="v2-config"><a href="/v2/config">Configuration</a></li>
+        </ul>
+      </li>
+      <li class="section" sid="v2-api"><span class="section__title">API</span>
+        <ul>
+          <li sid="v2-api-overview"><a href="/v2/api">Overview</a></li>
+          <li sid="v2-api-auth"><a href="/v2/api/auth">Authentication</a></li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+  <details class="docs-nav__version" open sid="v1">
+    <summary>v1</summary>
+    <ul>
+      <li class="section" sid="v1-start"><span class="section__title">Getting started</span>
+        <ul>
+          <li sid="v1-install"><a href="/v1/install" aria-current="page">Installation</a></li>
+          <li sid="v1-config"><a href="/v1/config">Configuration</a></li>
+        </ul>
+      </li>
+      <li class="section" sid="v1-api"><span class="section__title">API</span>
+        <ul>
+          <li sid="v1-api-overview"><a href="/v1/api">Overview</a></li>
+          <li sid="v1-api-auth"><a href="/v1/api/auth">Authentication</a></li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+</aside>
+
+--- edit: editor-moves-v2-auth-to-start
+kind: move-cross-parent
+actor: editor
+note: A docs writer moves the v2 Authentication page from API to the end of Getting started in the sidebar source; v1 is unchanged.
+---
+<aside class="docs-nav" id="docs-nav">
+  <details class="docs-nav__version" id="nav-v2" open sid="v2">
+    <summary>v2 (latest)</summary>
+    <ul>
+      <li class="section" sid="v2-start"><span class="section__title">Getting started</span>
+        <ul>
+          <li sid="v2-install"><a href="/v2/install" aria-current="page">Installation</a></li>
+          <li sid="v2-config"><a href="/v2/config">Configuration</a></li>
+          <li sid="v2-api-auth"><a href="/v2/api/auth">Authentication</a></li>
+        </ul>
+      </li>
+      <li class="section" sid="v2-api"><span class="section__title">API</span>
+        <ul>
+          <li sid="v2-api-overview"><a href="/v2/api">Overview</a></li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+  <details class="docs-nav__version" sid="v1">
+    <summary>v1</summary>
+    <ul>
+      <li class="section" sid="v1-start"><span class="section__title">Getting started</span>
+        <ul>
+          <li sid="v1-install"><a href="/v1/install">Installation</a></li>
+          <li sid="v1-config"><a href="/v1/config">Configuration</a></li>
+        </ul>
+      </li>
+      <li class="section" sid="v1-api"><span class="section__title">API</span>
+        <ul>
+          <li sid="v1-api-overview"><a href="/v1/api">Overview</a></li>
+          <li sid="v1-api-auth"><a href="/v1/api/auth">Authentication</a></li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+</aside>
+
+--- edit: agent-marks-new-pages
+kind: insert-element
+actor: agent
+note: An agent adds a "New" badge after the v2 Configuration and v2 API Overview links.
+---
+<aside class="docs-nav" id="docs-nav">
+  <details class="docs-nav__version" id="nav-v2" open sid="v2">
+    <summary>v2 (latest)</summary>
+    <ul>
+      <li class="section" sid="v2-start"><span class="section__title">Getting started</span>
+        <ul>
+          <li sid="v2-install"><a href="/v2/install" aria-current="page">Installation</a></li>
+          <li sid="v2-config"><a href="/v2/config">Configuration</a><span class="badge">New</span></li>
+        </ul>
+      </li>
+      <li class="section" sid="v2-api"><span class="section__title">API</span>
+        <ul>
+          <li sid="v2-api-overview"><a href="/v2/api">Overview</a><span class="badge">New</span></li>
+          <li sid="v2-api-auth"><a href="/v2/api/auth">Authentication</a></li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+  <details class="docs-nav__version" sid="v1">
+    <summary>v1</summary>
+    <ul>
+      <li class="section" sid="v1-start"><span class="section__title">Getting started</span>
+        <ul>
+          <li sid="v1-install"><a href="/v1/install">Installation</a></li>
+          <li sid="v1-config"><a href="/v1/config">Configuration</a></li>
+        </ul>
+      </li>
+      <li class="section" sid="v1-api"><span class="section__title">API</span>
+        <ul>
+          <li sid="v1-api-overview"><a href="/v1/api">Overview</a></li>
+          <li sid="v1-api-auth"><a href="/v1/api/auth">Authentication</a></li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+</aside>
+
+--- edit: filter-auth
+kind: attr-change, format-inline
+actor: user
+note: Types "auth" into the sidebar filter; every non-matching page is hidden in both versions and both Authentication links get the match highlighted.
+---
+<aside class="docs-nav" id="docs-nav">
+  <details class="docs-nav__version" id="nav-v2" open sid="v2">
+    <summary>v2 (latest)</summary>
+    <ul>
+      <li class="section" sid="v2-start"><span class="section__title">Getting started</span>
+        <ul>
+          <li sid="v2-install" hidden><a href="/v2/install" aria-current="page">Installation</a></li>
+          <li sid="v2-config" hidden><a href="/v2/config">Configuration</a></li>
+        </ul>
+      </li>
+      <li class="section" sid="v2-api"><span class="section__title">API</span>
+        <ul>
+          <li sid="v2-api-overview" hidden><a href="/v2/api">Overview</a></li>
+          <li sid="v2-api-auth"><a href="/v2/api/auth"><mark>Auth</mark>entication</a></li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+  <details class="docs-nav__version" sid="v1">
+    <summary>v1</summary>
+    <ul>
+      <li class="section" sid="v1-start"><span class="section__title">Getting started</span>
+        <ul>
+          <li sid="v1-install" hidden><a href="/v1/install">Installation</a></li>
+          <li sid="v1-config" hidden><a href="/v1/config">Configuration</a></li>
+        </ul>
+      </li>
+      <li class="section" sid="v1-api"><span class="section__title">API</span>
+        <ul>
+          <li sid="v1-api-overview" hidden><a href="/v1/api">Overview</a></li>
+          <li sid="v1-api-auth"><a href="/v1/api/auth"><mark>Auth</mark>entication</a></li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+</aside>
+
+--- edit: app-marks-visited-pages
+kind: class-toggle
+actor: app
+note: The page script reads the reading history and adds is-visited to the v2 Configuration and v2 API Overview items.
+---
+<aside class="docs-nav" id="docs-nav">
+  <details class="docs-nav__version" id="nav-v2" open sid="v2">
+    <summary>v2 (latest)</summary>
+    <ul>
+      <li class="section" sid="v2-start"><span class="section__title">Getting started</span>
+        <ul>
+          <li sid="v2-install"><a href="/v2/install" aria-current="page">Installation</a></li>
+          <li class="is-visited" sid="v2-config"><a href="/v2/config">Configuration</a></li>
+        </ul>
+      </li>
+      <li class="section" sid="v2-api"><span class="section__title">API</span>
+        <ul>
+          <li class="is-visited" sid="v2-api-overview"><a href="/v2/api">Overview</a></li>
+          <li sid="v2-api-auth"><a href="/v2/api/auth">Authentication</a></li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+  <details class="docs-nav__version" sid="v1">
+    <summary>v1</summary>
+    <ul>
+      <li class="section" sid="v1-start"><span class="section__title">Getting started</span>
+        <ul>
+          <li sid="v1-install"><a href="/v1/install">Installation</a></li>
+          <li sid="v1-config"><a href="/v1/config">Configuration</a></li>
+        </ul>
+      </li>
+      <li class="section" sid="v1-api"><span class="section__title">API</span>
+        <ul>
+          <li sid="v1-api-overview"><a href="/v1/api">Overview</a></li>
+          <li sid="v1-api-auth"><a href="/v1/api/auth">Authentication</a></li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+</aside>
+
+--- both: editor-moves-v2-auth-to-start + expand-v1
+<aside class="docs-nav" id="docs-nav">
+  <details class="docs-nav__version" id="nav-v2" open sid="v2">
+    <summary>v2 (latest)</summary>
+    <ul>
+      <li class="section" sid="v2-start"><span class="section__title">Getting started</span>
+        <ul>
+          <li sid="v2-install"><a href="/v2/install" aria-current="page">Installation</a></li>
+          <li sid="v2-config"><a href="/v2/config">Configuration</a></li>
+          <li sid="v2-api-auth"><a href="/v2/api/auth">Authentication</a></li>
+        </ul>
+      </li>
+      <li class="section" sid="v2-api"><span class="section__title">API</span>
+        <ul>
+          <li sid="v2-api-overview"><a href="/v2/api">Overview</a></li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+  <details class="docs-nav__version" open sid="v1">
+    <summary>v1</summary>
+    <ul>
+      <li class="section" sid="v1-start"><span class="section__title">Getting started</span>
+        <ul>
+          <li sid="v1-install"><a href="/v1/install">Installation</a></li>
+          <li sid="v1-config"><a href="/v1/config">Configuration</a></li>
+        </ul>
+      </li>
+      <li class="section" sid="v1-api"><span class="section__title">API</span>
+        <ul>
+          <li sid="v1-api-overview"><a href="/v1/api">Overview</a></li>
+          <li sid="v1-api-auth"><a href="/v1/api/auth">Authentication</a></li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+</aside>
+
+=== base: mobile-drawer-menu
+context: Slide-out menu of a shopping app on a phone, with icon sprites, a collapsed Account group, and a "Settings" item both at the top level and inside Account.
+tags: navigation, compact, svg, identical-text, nested-lists
+
+--- before
+<div class="drawer" role="dialog" aria-label="Menu"><ul class="drawer__list"><li class="drawer__item" sid="dr-home"><a href="/home"><svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg><span>Home</span></a></li><li class="drawer__item" sid="dr-orders"><a href="/orders"><svg class="ico" aria-hidden="true"><use href="#i-box"></use></svg><span>Orders</span></a></li><li class="drawer__item" sid="dr-messages"><a href="/messages"><svg class="ico" aria-hidden="true"><use href="#i-chat"></use></svg><span>Messages</span></a></li><li class="drawer__item drawer__item--group" sid="dr-account"><button class="drawer__toggle" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg><span>Account</span></button><ul class="drawer__sub" hidden><li class="drawer__item" sid="dr-acc-profile"><a href="/account/profile"><span>Profile</span></a></li><li class="drawer__item" sid="dr-acc-settings"><a href="/account/settings"><span>Settings</span></a></li></ul></li><li class="drawer__item" sid="dr-settings"><a href="/settings"><svg class="ico" aria-hidden="true"><use href="#i-gear"></use></svg><span>Settings</span></a></li></ul></div>
+
+--- edit: open-account-group
+kind: attr-change
+actor: user
+note: Taps Account; aria-expanded becomes true and the sublist loses hidden.
+---
+<div class="drawer" role="dialog" aria-label="Menu"><ul class="drawer__list"><li class="drawer__item" sid="dr-home"><a href="/home"><svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg><span>Home</span></a></li><li class="drawer__item" sid="dr-orders"><a href="/orders"><svg class="ico" aria-hidden="true"><use href="#i-box"></use></svg><span>Orders</span></a></li><li class="drawer__item" sid="dr-messages"><a href="/messages"><svg class="ico" aria-hidden="true"><use href="#i-chat"></use></svg><span>Messages</span></a></li><li class="drawer__item drawer__item--group" sid="dr-account"><button class="drawer__toggle" aria-expanded="true"><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg><span>Account</span></button><ul class="drawer__sub"><li class="drawer__item" sid="dr-acc-profile"><a href="/account/profile"><span>Profile</span></a></li><li class="drawer__item" sid="dr-acc-settings"><a href="/account/settings"><span>Settings</span></a></li></ul></li><li class="drawer__item" sid="dr-settings"><a href="/settings"><svg class="ico" aria-hidden="true"><use href="#i-gear"></use></svg><span>Settings</span></a></li></ul></div>
+
+--- edit: app-unread-badge
+kind: insert-element
+actor: app
+note: Three new messages arrive and the app adds a badge with 3 inside the Messages link.
+---
+<div class="drawer" role="dialog" aria-label="Menu"><ul class="drawer__list"><li class="drawer__item" sid="dr-home"><a href="/home"><svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg><span>Home</span></a></li><li class="drawer__item" sid="dr-orders"><a href="/orders"><svg class="ico" aria-hidden="true"><use href="#i-box"></use></svg><span>Orders</span></a></li><li class="drawer__item" sid="dr-messages"><a href="/messages"><svg class="ico" aria-hidden="true"><use href="#i-chat"></use></svg><span>Messages</span><b class="badge">3</b></a></li><li class="drawer__item drawer__item--group" sid="dr-account"><button class="drawer__toggle" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg><span>Account</span></button><ul class="drawer__sub" hidden><li class="drawer__item" sid="dr-acc-profile"><a href="/account/profile"><span>Profile</span></a></li><li class="drawer__item" sid="dr-acc-settings"><a href="/account/settings"><span>Settings</span></a></li></ul></li><li class="drawer__item" sid="dr-settings"><a href="/settings"><svg class="ico" aria-hidden="true"><use href="#i-gear"></use></svg><span>Settings</span></a></li></ul></div>
+
+--- edit: customize-settings-to-second
+kind: reorder
+actor: user
+note: In "customize menu" mode, drags the top-level Settings item up to second place, under Home.
+---
+<div class="drawer" role="dialog" aria-label="Menu"><ul class="drawer__list"><li class="drawer__item" sid="dr-home"><a href="/home"><svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg><span>Home</span></a></li><li class="drawer__item" sid="dr-settings"><a href="/settings"><svg class="ico" aria-hidden="true"><use href="#i-gear"></use></svg><span>Settings</span></a></li><li class="drawer__item" sid="dr-orders"><a href="/orders"><svg class="ico" aria-hidden="true"><use href="#i-box"></use></svg><span>Orders</span></a></li><li class="drawer__item" sid="dr-messages"><a href="/messages"><svg class="ico" aria-hidden="true"><use href="#i-chat"></use></svg><span>Messages</span></a></li><li class="drawer__item drawer__item--group" sid="dr-account"><button class="drawer__toggle" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg><span>Account</span></button><ul class="drawer__sub" hidden><li class="drawer__item" sid="dr-acc-profile"><a href="/account/profile"><span>Profile</span></a></li><li class="drawer__item" sid="dr-acc-settings"><a href="/account/settings"><span>Settings</span></a></li></ul></li></ul></div>
+
+--- edit: hide-orders-item
+kind: attr-change
+actor: user
+note: Switches off the Orders item in the same customize mode; the app adds hidden to it.
+---
+<div class="drawer" role="dialog" aria-label="Menu"><ul class="drawer__list"><li class="drawer__item" sid="dr-home"><a href="/home"><svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg><span>Home</span></a></li><li class="drawer__item" sid="dr-orders" hidden><a href="/orders"><svg class="ico" aria-hidden="true"><use href="#i-box"></use></svg><span>Orders</span></a></li><li class="drawer__item" sid="dr-messages"><a href="/messages"><svg class="ico" aria-hidden="true"><use href="#i-chat"></use></svg><span>Messages</span></a></li><li class="drawer__item drawer__item--group" sid="dr-account"><button class="drawer__toggle" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg><span>Account</span></button><ul class="drawer__sub" hidden><li class="drawer__item" sid="dr-acc-profile"><a href="/account/profile"><span>Profile</span></a></li><li class="drawer__item" sid="dr-acc-settings"><a href="/account/settings"><span>Settings</span></a></li></ul></li><li class="drawer__item" sid="dr-settings"><a href="/settings"><svg class="ico" aria-hidden="true"><use href="#i-gear"></use></svg><span>Settings</span></a></li></ul></div>
+
+--- edit: agent-dedupes-settings
+kind: delete-element
+actor: agent
+note: An agent removes the duplicate Settings link inside Account and keeps the top-level one.
+---
+<div class="drawer" role="dialog" aria-label="Menu"><ul class="drawer__list"><li class="drawer__item" sid="dr-home"><a href="/home"><svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg><span>Home</span></a></li><li class="drawer__item" sid="dr-orders"><a href="/orders"><svg class="ico" aria-hidden="true"><use href="#i-box"></use></svg><span>Orders</span></a></li><li class="drawer__item" sid="dr-messages"><a href="/messages"><svg class="ico" aria-hidden="true"><use href="#i-chat"></use></svg><span>Messages</span></a></li><li class="drawer__item drawer__item--group" sid="dr-account"><button class="drawer__toggle" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg><span>Account</span></button><ul class="drawer__sub" hidden><li class="drawer__item" sid="dr-acc-profile"><a href="/account/profile"><span>Profile</span></a></li></ul></li><li class="drawer__item" sid="dr-settings"><a href="/settings"><svg class="ico" aria-hidden="true"><use href="#i-gear"></use></svg><span>Settings</span></a></li></ul></div>
+
+--- edit: editor-external-sprite
+kind: attr-change
+actor: editor
+note: A developer points every icon at an external sprite file by find-and-replace on the use href.
+---
+<div class="drawer" role="dialog" aria-label="Menu"><ul class="drawer__list"><li class="drawer__item" sid="dr-home"><a href="/home"><svg class="ico" aria-hidden="true"><use href="/static/icons.svg#i-home"></use></svg><span>Home</span></a></li><li class="drawer__item" sid="dr-orders"><a href="/orders"><svg class="ico" aria-hidden="true"><use href="/static/icons.svg#i-box"></use></svg><span>Orders</span></a></li><li class="drawer__item" sid="dr-messages"><a href="/messages"><svg class="ico" aria-hidden="true"><use href="/static/icons.svg#i-chat"></use></svg><span>Messages</span></a></li><li class="drawer__item drawer__item--group" sid="dr-account"><button class="drawer__toggle" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="/static/icons.svg#i-user"></use></svg><span>Account</span></button><ul class="drawer__sub" hidden><li class="drawer__item" sid="dr-acc-profile"><a href="/account/profile"><span>Profile</span></a></li><li class="drawer__item" sid="dr-acc-settings"><a href="/account/settings"><span>Settings</span></a></li></ul></li><li class="drawer__item" sid="dr-settings"><a href="/settings"><svg class="ico" aria-hidden="true"><use href="/static/icons.svg#i-gear"></use></svg><span>Settings</span></a></li></ul></div>
+
+--- both: open-account-group + app-unread-badge
+<div class="drawer" role="dialog" aria-label="Menu"><ul class="drawer__list"><li class="drawer__item" sid="dr-home"><a href="/home"><svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg><span>Home</span></a></li><li class="drawer__item" sid="dr-orders"><a href="/orders"><svg class="ico" aria-hidden="true"><use href="#i-box"></use></svg><span>Orders</span></a></li><li class="drawer__item" sid="dr-messages"><a href="/messages"><svg class="ico" aria-hidden="true"><use href="#i-chat"></use></svg><span>Messages</span><b class="badge">3</b></a></li><li class="drawer__item drawer__item--group" sid="dr-account"><button class="drawer__toggle" aria-expanded="true"><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg><span>Account</span></button><ul class="drawer__sub"><li class="drawer__item" sid="dr-acc-profile"><a href="/account/profile"><span>Profile</span></a></li><li class="drawer__item" sid="dr-acc-settings"><a href="/account/settings"><span>Settings</span></a></li></ul></li><li class="drawer__item" sid="dr-settings"><a href="/settings"><svg class="ico" aria-hidden="true"><use href="#i-gear"></use></svg><span>Settings</span></a></li></ul></div>
+
+=== base: file-context-menu
+context: Right-click menu in a web file manager: a flat menu of buttons split by three identical separator items.
+tags: menu, minimal, identical-siblings, aria-menu, flat
+
+--- before
+<menu class="ctx" role="menu">
+  <li role="none" sid="cm-open"><button role="menuitem">Open</button></li>
+  <li role="none" sid="cm-open-tab"><button role="menuitem">Open in new tab</button></li>
+  <li role="separator" sid="sep-1"></li>
+  <li role="none" sid="cm-copy"><button role="menuitem">Copy</button></li>
+  <li role="none" sid="cm-copy-link"><button role="menuitem">Copy link</button></li>
+  <li role="separator" sid="sep-2"></li>
+  <li role="none" sid="cm-rename"><button role="menuitem">Rename</button></li>
+  <li role="none" sid="cm-hidden"><button role="menuitemcheckbox" aria-checked="false">Show hidden files</button></li>
+  <li role="separator" sid="sep-3"></li>
+  <li role="none" sid="cm-delete"><button role="menuitem" class="danger">Delete</button></li>
+</menu>
+
+--- edit: hover-copy
+kind: class-toggle
+actor: user
+note: Moves the pointer over Copy; the menu script adds an is-active class to that button.
+---
+<menu class="ctx" role="menu">
+  <li role="none" sid="cm-open"><button role="menuitem">Open</button></li>
+  <li role="none" sid="cm-open-tab"><button role="menuitem">Open in new tab</button></li>
+  <li role="separator" sid="sep-1"></li>
+  <li role="none" sid="cm-copy"><button role="menuitem" class="is-active">Copy</button></li>
+  <li role="none" sid="cm-copy-link"><button role="menuitem">Copy link</button></li>
+  <li role="separator" sid="sep-2"></li>
+  <li role="none" sid="cm-rename"><button role="menuitem">Rename</button></li>
+  <li role="none" sid="cm-hidden"><button role="menuitemcheckbox" aria-checked="false">Show hidden files</button></li>
+  <li role="separator" sid="sep-3"></li>
+  <li role="none" sid="cm-delete"><button role="menuitem" class="danger">Delete</button></li>
+</menu>
+
+--- edit: toggle-show-hidden
+kind: attr-change
+actor: user
+note: Clicks "Show hidden files"; aria-checked becomes true.
+---
+<menu class="ctx" role="menu">
+  <li role="none" sid="cm-open"><button role="menuitem">Open</button></li>
+  <li role="none" sid="cm-open-tab"><button role="menuitem">Open in new tab</button></li>
+  <li role="separator" sid="sep-1"></li>
+  <li role="none" sid="cm-copy"><button role="menuitem">Copy</button></li>
+  <li role="none" sid="cm-copy-link"><button role="menuitem">Copy link</button></li>
+  <li role="separator" sid="sep-2"></li>
+  <li role="none" sid="cm-rename"><button role="menuitem">Rename</button></li>
+  <li role="none" sid="cm-hidden"><button role="menuitemcheckbox" aria-checked="true">Show hidden files</button></li>
+  <li role="separator" sid="sep-3"></li>
+  <li role="none" sid="cm-delete"><button role="menuitem" class="danger">Delete</button></li>
+</menu>
+
+--- edit: readonly-disables-items
+kind: attr-change
+actor: app
+note: The file is read-only, so the app adds disabled to Rename and Delete.
+---
+<menu class="ctx" role="menu">
+  <li role="none" sid="cm-open"><button role="menuitem">Open</button></li>
+  <li role="none" sid="cm-open-tab"><button role="menuitem">Open in new tab</button></li>
+  <li role="separator" sid="sep-1"></li>
+  <li role="none" sid="cm-copy"><button role="menuitem">Copy</button></li>
+  <li role="none" sid="cm-copy-link"><button role="menuitem">Copy link</button></li>
+  <li role="separator" sid="sep-2"></li>
+  <li role="none" sid="cm-rename"><button role="menuitem" disabled>Rename</button></li>
+  <li role="none" sid="cm-hidden"><button role="menuitemcheckbox" aria-checked="false">Show hidden files</button></li>
+  <li role="separator" sid="sep-3"></li>
+  <li role="none" sid="cm-delete"><button role="menuitem" class="danger" disabled>Delete</button></li>
+</menu>
+
+--- edit: app-adds-paste
+kind: insert-element
+actor: app
+note: The clipboard holds a file, so the app inserts a Paste item right after "Copy link".
+---
+<menu class="ctx" role="menu">
+  <li role="none" sid="cm-open"><button role="menuitem">Open</button></li>
+  <li role="none" sid="cm-open-tab"><button role="menuitem">Open in new tab</button></li>
+  <li role="separator" sid="sep-1"></li>
+  <li role="none" sid="cm-copy"><button role="menuitem">Copy</button></li>
+  <li role="none" sid="cm-copy-link"><button role="menuitem">Copy link</button></li>
+  <li role="none" sid="cm-paste"><button role="menuitem">Paste</button></li>
+  <li role="separator" sid="sep-2"></li>
+  <li role="none" sid="cm-rename"><button role="menuitem">Rename</button></li>
+  <li role="none" sid="cm-hidden"><button role="menuitemcheckbox" aria-checked="false">Show hidden files</button></li>
+  <li role="separator" sid="sep-3"></li>
+  <li role="none" sid="cm-delete"><button role="menuitem" class="danger">Delete</button></li>
+</menu>
+
+--- edit: editor-drops-rename-and-separator
+kind: delete-element
+actor: editor
+note: A developer deletes the Rename item and the second separator (the one above Rename) from the menu source; the other two identical separators stay.
+---
+<menu class="ctx" role="menu">
+  <li role="none" sid="cm-open"><button role="menuitem">Open</button></li>
+  <li role="none" sid="cm-open-tab"><button role="menuitem">Open in new tab</button></li>
+  <li role="separator" sid="sep-1"></li>
+  <li role="none" sid="cm-copy"><button role="menuitem">Copy</button></li>
+  <li role="none" sid="cm-copy-link"><button role="menuitem">Copy link</button></li>
+  <li role="none" sid="cm-hidden"><button role="menuitemcheckbox" aria-checked="false">Show hidden files</button></li>
+  <li role="separator" sid="sep-3"></li>
+  <li role="none" sid="cm-delete"><button role="menuitem" class="danger">Delete</button></li>
+</menu>
+
+--- edit: agent-adds-shortcuts
+kind: insert-element
+actor: agent
+note: An agent adds keyboard shortcut hints in kbd elements to Copy, Rename and Delete.
+---
+<menu class="ctx" role="menu">
+  <li role="none" sid="cm-open"><button role="menuitem">Open</button></li>
+  <li role="none" sid="cm-open-tab"><button role="menuitem">Open in new tab</button></li>
+  <li role="separator" sid="sep-1"></li>
+  <li role="none" sid="cm-copy"><button role="menuitem">Copy <kbd>⌘C</kbd></button></li>
+  <li role="none" sid="cm-copy-link"><button role="menuitem">Copy link</button></li>
+  <li role="separator" sid="sep-2"></li>
+  <li role="none" sid="cm-rename"><button role="menuitem">Rename <kbd>F2</kbd></button></li>
+  <li role="none" sid="cm-hidden"><button role="menuitemcheckbox" aria-checked="false">Show hidden files</button></li>
+  <li role="separator" sid="sep-3"></li>
+  <li role="none" sid="cm-delete"><button role="menuitem" class="danger">Delete <kbd>⌫</kbd></button></li>
+</menu>
+
+--- both: toggle-show-hidden + app-adds-paste
+<menu class="ctx" role="menu">
+  <li role="none" sid="cm-open"><button role="menuitem">Open</button></li>
+  <li role="none" sid="cm-open-tab"><button role="menuitem">Open in new tab</button></li>
+  <li role="separator" sid="sep-1"></li>
+  <li role="none" sid="cm-copy"><button role="menuitem">Copy</button></li>
+  <li role="none" sid="cm-copy-link"><button role="menuitem">Copy link</button></li>
+  <li role="none" sid="cm-paste"><button role="menuitem">Paste</button></li>
+  <li role="separator" sid="sep-2"></li>
+  <li role="none" sid="cm-rename"><button role="menuitem">Rename</button></li>
+  <li role="none" sid="cm-hidden"><button role="menuitemcheckbox" aria-checked="true">Show hidden files</button></li>
+  <li role="separator" sid="sep-3"></li>
+  <li role="none" sid="cm-delete"><button role="menuitem" class="danger">Delete</button></li>
+</menu>

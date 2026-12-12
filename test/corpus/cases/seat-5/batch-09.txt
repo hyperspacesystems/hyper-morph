@@ -1,0 +1,709 @@
+=== base: mapping-conference-two-rooms
+context: A one-day schedule for a mapping conference with talks in two rooms and two near-identical Vector tiles talks by the same speaker.
+tags: move-plus-edit, near-identical-siblings, pretty-printed
+
+--- before
+<div class="schedule">
+  <section class="room" sid="room-a">
+    <h3 class="room__name">Room A · Main hall</h3>
+    <article class="talk" sid="keynote"><time>09:30</time><h4>Keynote: Maps that lie</h4><p class="who">Dr. Aiyana Brooks</p></article>
+    <article class="talk" sid="tiles-1"><time>10:30</time><h4>Vector tiles, part 1</h4><p class="who">Pavel Novák</p></article>
+    <article class="talk" sid="tiles-2"><time>11:15</time><h4>Vector tiles, part 2</h4><p class="who">Pavel Novák</p></article>
+  </section>
+  <section class="room" sid="room-b">
+    <h3 class="room__name">Room B · Workshop</h3>
+    <article class="talk" sid="qgis"><time>10:30</time><h4>QGIS for newsrooms</h4><p class="who">Mei Lin Ong</p></article>
+    <article class="talk" sid="osm"><time>11:15</time><h4>Mapping parties that work</h4><p class="who">Kwame Asante</p></article>
+  </section>
+</div>
+
+--- edit: user-moves-qgis-to-main-hall
+kind: move-cross-parent, text-edit
+actor: user
+note: The organiser drags the QGIS talk from Room B to the end of Room A, and the schedule gives it the 12:00 slot.
+---
+<div class="schedule">
+  <section class="room" sid="room-a">
+    <h3 class="room__name">Room A · Main hall</h3>
+    <article class="talk" sid="keynote"><time>09:30</time><h4>Keynote: Maps that lie</h4><p class="who">Dr. Aiyana Brooks</p></article>
+    <article class="talk" sid="tiles-1"><time>10:30</time><h4>Vector tiles, part 1</h4><p class="who">Pavel Novák</p></article>
+    <article class="talk" sid="tiles-2"><time>11:15</time><h4>Vector tiles, part 2</h4><p class="who">Pavel Novák</p></article>
+    <article class="talk" sid="qgis"><time>12:00</time><h4>QGIS for newsrooms</h4><p class="who">Mei Lin Ong</p></article>
+  </section>
+  <section class="room" sid="room-b">
+    <h3 class="room__name">Room B · Workshop</h3>
+    <article class="talk" sid="osm"><time>11:15</time><h4>Mapping parties that work</h4><p class="who">Kwame Asante</p></article>
+  </section>
+</div>
+
+--- edit: user-drags-part-two-above-part-one
+kind: reorder
+actor: user
+note: The organiser drags Vector tiles part 2 above part 1 by mistake; each card keeps its own time.
+---
+<div class="schedule">
+  <section class="room" sid="room-a">
+    <h3 class="room__name">Room A · Main hall</h3>
+    <article class="talk" sid="keynote"><time>09:30</time><h4>Keynote: Maps that lie</h4><p class="who">Dr. Aiyana Brooks</p></article>
+    <article class="talk" sid="tiles-2"><time>11:15</time><h4>Vector tiles, part 2</h4><p class="who">Pavel Novák</p></article>
+    <article class="talk" sid="tiles-1"><time>10:30</time><h4>Vector tiles, part 1</h4><p class="who">Pavel Novák</p></article>
+  </section>
+  <section class="room" sid="room-b">
+    <h3 class="room__name">Room B · Workshop</h3>
+    <article class="talk" sid="qgis"><time>10:30</time><h4>QGIS for newsrooms</h4><p class="who">Mei Lin Ong</p></article>
+    <article class="talk" sid="osm"><time>11:15</time><h4>Mapping parties that work</h4><p class="who">Kwame Asante</p></article>
+  </section>
+</div>
+
+--- edit: agent-rewrites-talk-titles
+kind: text-edit, multi
+actor: agent
+note: An agent rewrites three talk titles to be more descriptive.
+---
+<div class="schedule">
+  <section class="room" sid="room-a">
+    <h3 class="room__name">Room A · Main hall</h3>
+    <article class="talk" sid="keynote"><time>09:30</time><h4>Keynote: Maps that lie</h4><p class="who">Dr. Aiyana Brooks</p></article>
+    <article class="talk" sid="tiles-1"><time>10:30</time><h4>Vector tiles I: how the format works</h4><p class="who">Pavel Novák</p></article>
+    <article class="talk" sid="tiles-2"><time>11:15</time><h4>Vector tiles II: serving them cheaply</h4><p class="who">Pavel Novák</p></article>
+  </section>
+  <section class="room" sid="room-b">
+    <h3 class="room__name">Room B · Workshop</h3>
+    <article class="talk" sid="qgis"><time>10:30</time><h4>QGIS for newsroom maps on deadline</h4><p class="who">Mei Lin Ong</p></article>
+    <article class="talk" sid="osm"><time>11:15</time><h4>Mapping parties that work</h4><p class="who">Kwame Asante</p></article>
+  </section>
+</div>
+
+--- edit: editor-puts-room-b-first
+kind: reorder
+actor: editor
+note: Someone cuts the Room B section and pastes it above Room A.
+---
+<div class="schedule">
+  <section class="room" sid="room-b">
+    <h3 class="room__name">Room B · Workshop</h3>
+    <article class="talk" sid="qgis"><time>10:30</time><h4>QGIS for newsrooms</h4><p class="who">Mei Lin Ong</p></article>
+    <article class="talk" sid="osm"><time>11:15</time><h4>Mapping parties that work</h4><p class="who">Kwame Asante</p></article>
+  </section>
+  <section class="room" sid="room-a">
+    <h3 class="room__name">Room A · Main hall</h3>
+    <article class="talk" sid="keynote"><time>09:30</time><h4>Keynote: Maps that lie</h4><p class="who">Dr. Aiyana Brooks</p></article>
+    <article class="talk" sid="tiles-1"><time>10:30</time><h4>Vector tiles, part 1</h4><p class="who">Pavel Novák</p></article>
+    <article class="talk" sid="tiles-2"><time>11:15</time><h4>Vector tiles, part 2</h4><p class="who">Pavel Novák</p></article>
+  </section>
+</div>
+
+--- edit: app-marks-live-talks
+kind: class-toggle, insert-element
+actor: app
+note: At 10:30 the schedule script marks the two talks in that slot live and appends a Live badge to each.
+---
+<div class="schedule">
+  <section class="room" sid="room-a">
+    <h3 class="room__name">Room A · Main hall</h3>
+    <article class="talk" sid="keynote"><time>09:30</time><h4>Keynote: Maps that lie</h4><p class="who">Dr. Aiyana Brooks</p></article>
+    <article class="talk talk--live" sid="tiles-1"><time>10:30</time><h4>Vector tiles, part 1</h4><p class="who">Pavel Novák</p><span class="live">Live</span></article>
+    <article class="talk" sid="tiles-2"><time>11:15</time><h4>Vector tiles, part 2</h4><p class="who">Pavel Novák</p></article>
+  </section>
+  <section class="room" sid="room-b">
+    <h3 class="room__name">Room B · Workshop</h3>
+    <article class="talk talk--live" sid="qgis"><time>10:30</time><h4>QGIS for newsrooms</h4><p class="who">Mei Lin Ong</p><span class="live">Live</span></article>
+    <article class="talk" sid="osm"><time>11:15</time><h4>Mapping parties that work</h4><p class="who">Kwame Asante</p></article>
+  </section>
+</div>
+
+--- edit: user-retitles-qgis
+kind: text-insert
+actor: user
+note: The organiser changes QGIS for newsrooms to QGIS for small newsrooms.
+---
+<div class="schedule">
+  <section class="room" sid="room-a">
+    <h3 class="room__name">Room A · Main hall</h3>
+    <article class="talk" sid="keynote"><time>09:30</time><h4>Keynote: Maps that lie</h4><p class="who">Dr. Aiyana Brooks</p></article>
+    <article class="talk" sid="tiles-1"><time>10:30</time><h4>Vector tiles, part 1</h4><p class="who">Pavel Novák</p></article>
+    <article class="talk" sid="tiles-2"><time>11:15</time><h4>Vector tiles, part 2</h4><p class="who">Pavel Novák</p></article>
+  </section>
+  <section class="room" sid="room-b">
+    <h3 class="room__name">Room B · Workshop</h3>
+    <article class="talk" sid="qgis"><time>10:30</time><h4>QGIS for small newsrooms</h4><p class="who">Mei Lin Ong</p></article>
+    <article class="talk" sid="osm"><time>11:15</time><h4>Mapping parties that work</h4><p class="who">Kwame Asante</p></article>
+  </section>
+</div>
+
+--- both: editor-puts-room-b-first + app-marks-live-talks
+<div class="schedule">
+  <section class="room" sid="room-b">
+    <h3 class="room__name">Room B · Workshop</h3>
+    <article class="talk talk--live" sid="qgis"><time>10:30</time><h4>QGIS for newsrooms</h4><p class="who">Mei Lin Ong</p><span class="live">Live</span></article>
+    <article class="talk" sid="osm"><time>11:15</time><h4>Mapping parties that work</h4><p class="who">Kwame Asante</p></article>
+  </section>
+  <section class="room" sid="room-a">
+    <h3 class="room__name">Room A · Main hall</h3>
+    <article class="talk" sid="keynote"><time>09:30</time><h4>Keynote: Maps that lie</h4><p class="who">Dr. Aiyana Brooks</p></article>
+    <article class="talk talk--live" sid="tiles-1"><time>10:30</time><h4>Vector tiles, part 1</h4><p class="who">Pavel Novák</p><span class="live">Live</span></article>
+    <article class="talk" sid="tiles-2"><time>11:15</time><h4>Vector tiles, part 2</h4><p class="who">Pavel Novák</p></article>
+  </section>
+</div>
+
+=== base: design-studio-file-tree
+context: A file tree for a small design studio with client folders nested three levels deep and two files that share the name logo-final.svg.
+tags: move-plus-edit, nested-lists, deep-nesting, pretty-printed
+
+--- before
+<nav class="tree" aria-label="Files">
+  <ul role="tree">
+    <li role="treeitem" aria-expanded="true" sid="clients"><span class="label">Clients</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="true" sid="harbour"><span class="label">Harbour Café</span>
+          <ul role="group">
+            <li role="treeitem" sid="harbour-menu"><span class="label">menu-spring.pdf</span></li>
+            <li role="treeitem" sid="harbour-logo"><span class="label">logo-final.svg</span></li>
+          </ul>
+        </li>
+        <li role="treeitem" aria-expanded="true" sid="ridge"><span class="label">Ridge Physio</span>
+          <ul role="group">
+            <li role="treeitem" sid="ridge-logo"><span class="label">logo-final.svg</span></li>
+            <li role="treeitem" sid="ridge-cards"><span class="label">cards-v2.pdf</span></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li role="treeitem" aria-expanded="true" sid="archive"><span class="label">Archive</span>
+      <ul role="group">
+        <li role="treeitem" sid="old-invoices"><span class="label">invoices-2024.zip</span></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+--- edit: user-moves-ridge-into-archive
+kind: move-cross-parent
+actor: user
+note: The designer drags the Ridge Physio folder, with its two files, to the top of Archive.
+---
+<nav class="tree" aria-label="Files">
+  <ul role="tree">
+    <li role="treeitem" aria-expanded="true" sid="clients"><span class="label">Clients</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="true" sid="harbour"><span class="label">Harbour Café</span>
+          <ul role="group">
+            <li role="treeitem" sid="harbour-menu"><span class="label">menu-spring.pdf</span></li>
+            <li role="treeitem" sid="harbour-logo"><span class="label">logo-final.svg</span></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li role="treeitem" aria-expanded="true" sid="archive"><span class="label">Archive</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="true" sid="ridge"><span class="label">Ridge Physio</span>
+          <ul role="group">
+            <li role="treeitem" sid="ridge-logo"><span class="label">logo-final.svg</span></li>
+            <li role="treeitem" sid="ridge-cards"><span class="label">cards-v2.pdf</span></li>
+          </ul>
+        </li>
+        <li role="treeitem" sid="old-invoices"><span class="label">invoices-2024.zip</span></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+--- edit: user-renames-ridge-logo
+kind: text-edit
+actor: user
+note: The designer renames logo-final.svg inside Ridge Physio; the file with the same name under Harbour Café stays.
+---
+<nav class="tree" aria-label="Files">
+  <ul role="tree">
+    <li role="treeitem" aria-expanded="true" sid="clients"><span class="label">Clients</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="true" sid="harbour"><span class="label">Harbour Café</span>
+          <ul role="group">
+            <li role="treeitem" sid="harbour-menu"><span class="label">menu-spring.pdf</span></li>
+            <li role="treeitem" sid="harbour-logo"><span class="label">logo-final.svg</span></li>
+          </ul>
+        </li>
+        <li role="treeitem" aria-expanded="true" sid="ridge"><span class="label">Ridge Physio</span>
+          <ul role="group">
+            <li role="treeitem" sid="ridge-logo"><span class="label">logo-final-v3.svg</span></li>
+            <li role="treeitem" sid="ridge-cards"><span class="label">cards-v2.pdf</span></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li role="treeitem" aria-expanded="true" sid="archive"><span class="label">Archive</span>
+      <ul role="group">
+        <li role="treeitem" sid="old-invoices"><span class="label">invoices-2024.zip</span></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+--- edit: agent-dissolves-clients-folder
+kind: unwrap, delete-element
+actor: agent
+note: An agent moves both client folders up to the top level and deletes the now empty Clients folder.
+---
+<nav class="tree" aria-label="Files">
+  <ul role="tree">
+    <li role="treeitem" aria-expanded="true" sid="harbour"><span class="label">Harbour Café</span>
+      <ul role="group">
+        <li role="treeitem" sid="harbour-menu"><span class="label">menu-spring.pdf</span></li>
+        <li role="treeitem" sid="harbour-logo"><span class="label">logo-final.svg</span></li>
+      </ul>
+    </li>
+    <li role="treeitem" aria-expanded="true" sid="ridge"><span class="label">Ridge Physio</span>
+      <ul role="group">
+        <li role="treeitem" sid="ridge-logo"><span class="label">logo-final.svg</span></li>
+        <li role="treeitem" sid="ridge-cards"><span class="label">cards-v2.pdf</span></li>
+      </ul>
+    </li>
+    <li role="treeitem" aria-expanded="true" sid="archive"><span class="label">Archive</span>
+      <ul role="group">
+        <li role="treeitem" sid="old-invoices"><span class="label">invoices-2024.zip</span></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+--- edit: user-drops-harbour-into-ridge
+kind: move-cross-parent
+actor: user
+note: The designer accidentally drops the Harbour Café folder inside its sibling Ridge Physio, at the end.
+---
+<nav class="tree" aria-label="Files">
+  <ul role="tree">
+    <li role="treeitem" aria-expanded="true" sid="clients"><span class="label">Clients</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="true" sid="ridge"><span class="label">Ridge Physio</span>
+          <ul role="group">
+            <li role="treeitem" sid="ridge-logo"><span class="label">logo-final.svg</span></li>
+            <li role="treeitem" sid="ridge-cards"><span class="label">cards-v2.pdf</span></li>
+            <li role="treeitem" aria-expanded="true" sid="harbour"><span class="label">Harbour Café</span>
+              <ul role="group">
+                <li role="treeitem" sid="harbour-menu"><span class="label">menu-spring.pdf</span></li>
+                <li role="treeitem" sid="harbour-logo"><span class="label">logo-final.svg</span></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li role="treeitem" aria-expanded="true" sid="archive"><span class="label">Archive</span>
+      <ul role="group">
+        <li role="treeitem" sid="old-invoices"><span class="label">invoices-2024.zip</span></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+--- edit: app-collapses-clients
+kind: attr-change
+actor: app
+note: The file browser collapses Clients: aria-expanded becomes false and its group gets the hidden attribute.
+---
+<nav class="tree" aria-label="Files">
+  <ul role="tree">
+    <li role="treeitem" aria-expanded="false" sid="clients"><span class="label">Clients</span>
+      <ul role="group" hidden>
+        <li role="treeitem" aria-expanded="true" sid="harbour"><span class="label">Harbour Café</span>
+          <ul role="group">
+            <li role="treeitem" sid="harbour-menu"><span class="label">menu-spring.pdf</span></li>
+            <li role="treeitem" sid="harbour-logo"><span class="label">logo-final.svg</span></li>
+          </ul>
+        </li>
+        <li role="treeitem" aria-expanded="true" sid="ridge"><span class="label">Ridge Physio</span>
+          <ul role="group">
+            <li role="treeitem" sid="ridge-logo"><span class="label">logo-final.svg</span></li>
+            <li role="treeitem" sid="ridge-cards"><span class="label">cards-v2.pdf</span></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li role="treeitem" aria-expanded="true" sid="archive"><span class="label">Archive</span>
+      <ul role="group">
+        <li role="treeitem" sid="old-invoices"><span class="label">invoices-2024.zip</span></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+--- edit: editor-adds-cards-v3
+kind: insert-element
+actor: editor
+note: Someone adds cards-v3.pdf after cards-v2.pdf in Ridge Physio.
+---
+<nav class="tree" aria-label="Files">
+  <ul role="tree">
+    <li role="treeitem" aria-expanded="true" sid="clients"><span class="label">Clients</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="true" sid="harbour"><span class="label">Harbour Café</span>
+          <ul role="group">
+            <li role="treeitem" sid="harbour-menu"><span class="label">menu-spring.pdf</span></li>
+            <li role="treeitem" sid="harbour-logo"><span class="label">logo-final.svg</span></li>
+          </ul>
+        </li>
+        <li role="treeitem" aria-expanded="true" sid="ridge"><span class="label">Ridge Physio</span>
+          <ul role="group">
+            <li role="treeitem" sid="ridge-logo"><span class="label">logo-final.svg</span></li>
+            <li role="treeitem" sid="ridge-cards"><span class="label">cards-v2.pdf</span></li>
+            <li role="treeitem" sid="ridge-cards3"><span class="label">cards-v3.pdf</span></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li role="treeitem" aria-expanded="true" sid="archive"><span class="label">Archive</span>
+      <ul role="group">
+        <li role="treeitem" sid="old-invoices"><span class="label">invoices-2024.zip</span></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+--- both: user-moves-ridge-into-archive + user-renames-ridge-logo
+<nav class="tree" aria-label="Files">
+  <ul role="tree">
+    <li role="treeitem" aria-expanded="true" sid="clients"><span class="label">Clients</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="true" sid="harbour"><span class="label">Harbour Café</span>
+          <ul role="group">
+            <li role="treeitem" sid="harbour-menu"><span class="label">menu-spring.pdf</span></li>
+            <li role="treeitem" sid="harbour-logo"><span class="label">logo-final.svg</span></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li role="treeitem" aria-expanded="true" sid="archive"><span class="label">Archive</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="true" sid="ridge"><span class="label">Ridge Physio</span>
+          <ul role="group">
+            <li role="treeitem" sid="ridge-logo"><span class="label">logo-final-v3.svg</span></li>
+            <li role="treeitem" sid="ridge-cards"><span class="label">cards-v2.pdf</span></li>
+          </ul>
+        </li>
+        <li role="treeitem" sid="old-invoices"><span class="label">invoices-2024.zip</span></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+=== base: accounts-payable-twin-cards
+context: An accounts payable board with three columns and two supplier cards whose invoice numbers and amounts differ only by swapped digits.
+tags: move-plus-edit, near-identical-siblings, derived-values, compact
+
+--- before
+<div class="ap-board"><section class="col" sid="col-todo"><h3>To chase <b class="n">3</b></h3><ul class="cards"><li class="card" sid="inv3381"><p class="card__t">Call supplier re: invoice 3381</p><p class="card__m">Brightwater Linen · £1,240.00</p></li><li class="card" sid="inv3318"><p class="card__t">Call supplier re: invoice 3318</p><p class="card__m">Brightwater Linen · £1,420.00</p></li><li class="card" sid="inv2207"><p class="card__t">Email remittance for 2207</p><p class="card__m">Corran Dairy · £312.50</p></li></ul></section><section class="col" sid="col-waiting"><h3>Waiting <b class="n">1</b></h3><ul class="cards"><li class="card" sid="inv3290"><p class="card__t">Call supplier re: invoice 3290</p><p class="card__m">Brightwater Linen · £980.00</p></li></ul></section><section class="col" sid="col-done"><h3>Paid <b class="n">0</b></h3><ul class="cards"></ul></section></div>
+
+--- edit: user-moves-3381-adds-note
+kind: move-cross-parent, insert-element, text-edit
+actor: user
+note: The clerk drags invoice 3381 to Waiting and adds a voicemail note to it; both column counts update.
+---
+<div class="ap-board"><section class="col" sid="col-todo"><h3>To chase <b class="n">2</b></h3><ul class="cards"><li class="card" sid="inv3318"><p class="card__t">Call supplier re: invoice 3318</p><p class="card__m">Brightwater Linen · £1,420.00</p></li><li class="card" sid="inv2207"><p class="card__t">Email remittance for 2207</p><p class="card__m">Corran Dairy · £312.50</p></li></ul></section><section class="col" sid="col-waiting"><h3>Waiting <b class="n">2</b></h3><ul class="cards"><li class="card" sid="inv3290"><p class="card__t">Call supplier re: invoice 3290</p><p class="card__m">Brightwater Linen · £980.00</p></li><li class="card" sid="inv3381"><p class="card__t">Call supplier re: invoice 3381</p><p class="card__m">Brightwater Linen · £1,240.00</p><p class="card__note">Left voicemail at 10:40</p></li></ul></section><section class="col" sid="col-done"><h3>Paid <b class="n">0</b></h3><ul class="cards"></ul></section></div>
+
+--- edit: user-moves-3318-to-paid
+kind: move-cross-parent, text-edit
+actor: user
+note: The clerk drags invoice 3318, the near twin of 3381, to Paid; both counts update.
+---
+<div class="ap-board"><section class="col" sid="col-todo"><h3>To chase <b class="n">2</b></h3><ul class="cards"><li class="card" sid="inv3381"><p class="card__t">Call supplier re: invoice 3381</p><p class="card__m">Brightwater Linen · £1,240.00</p></li><li class="card" sid="inv2207"><p class="card__t">Email remittance for 2207</p><p class="card__m">Corran Dairy · £312.50</p></li></ul></section><section class="col" sid="col-waiting"><h3>Waiting <b class="n">1</b></h3><ul class="cards"><li class="card" sid="inv3290"><p class="card__t">Call supplier re: invoice 3290</p><p class="card__m">Brightwater Linen · £980.00</p></li></ul></section><section class="col" sid="col-done"><h3>Paid <b class="n">1</b></h3><ul class="cards"><li class="card" sid="inv3318"><p class="card__t">Call supplier re: invoice 3318</p><p class="card__m">Brightwater Linen · £1,420.00</p></li></ul></section></div>
+
+--- edit: editor-swaps-twin-cards
+kind: reorder
+actor: editor
+note: Someone swaps the two near-identical Brightwater cards so 3318 comes first.
+---
+<div class="ap-board"><section class="col" sid="col-todo"><h3>To chase <b class="n">3</b></h3><ul class="cards"><li class="card" sid="inv3318"><p class="card__t">Call supplier re: invoice 3318</p><p class="card__m">Brightwater Linen · £1,420.00</p></li><li class="card" sid="inv3381"><p class="card__t">Call supplier re: invoice 3381</p><p class="card__m">Brightwater Linen · £1,240.00</p></li><li class="card" sid="inv2207"><p class="card__t">Email remittance for 2207</p><p class="card__m">Corran Dairy · £312.50</p></li></ul></section><section class="col" sid="col-waiting"><h3>Waiting <b class="n">1</b></h3><ul class="cards"><li class="card" sid="inv3290"><p class="card__t">Call supplier re: invoice 3290</p><p class="card__m">Brightwater Linen · £980.00</p></li></ul></section><section class="col" sid="col-done"><h3>Paid <b class="n">0</b></h3><ul class="cards"></ul></section></div>
+
+--- edit: agent-swaps-transposed-amounts
+kind: text-edit
+actor: agent
+note: An agent notices the two amounts were transposed and swaps them between the twin cards without moving either card.
+---
+<div class="ap-board"><section class="col" sid="col-todo"><h3>To chase <b class="n">3</b></h3><ul class="cards"><li class="card" sid="inv3381"><p class="card__t">Call supplier re: invoice 3381</p><p class="card__m">Brightwater Linen · £1,420.00</p></li><li class="card" sid="inv3318"><p class="card__t">Call supplier re: invoice 3318</p><p class="card__m">Brightwater Linen · £1,240.00</p></li><li class="card" sid="inv2207"><p class="card__t">Email remittance for 2207</p><p class="card__m">Corran Dairy · £312.50</p></li></ul></section><section class="col" sid="col-waiting"><h3>Waiting <b class="n">1</b></h3><ul class="cards"><li class="card" sid="inv3290"><p class="card__t">Call supplier re: invoice 3290</p><p class="card__m">Brightwater Linen · £980.00</p></li></ul></section><section class="col" sid="col-done"><h3>Paid <b class="n">0</b></h3><ul class="cards"></ul></section></div>
+
+--- edit: app-adds-due-dates
+kind: insert-element
+actor: app
+note: The finance app appends a due date to every card.
+---
+<div class="ap-board"><section class="col" sid="col-todo"><h3>To chase <b class="n">3</b></h3><ul class="cards"><li class="card" sid="inv3381"><p class="card__t">Call supplier re: invoice 3381</p><p class="card__m">Brightwater Linen · £1,240.00</p><time class="due">due 14 Mar</time></li><li class="card" sid="inv3318"><p class="card__t">Call supplier re: invoice 3318</p><p class="card__m">Brightwater Linen · £1,420.00</p><time class="due">due 14 Mar</time></li><li class="card" sid="inv2207"><p class="card__t">Email remittance for 2207</p><p class="card__m">Corran Dairy · £312.50</p><time class="due">due 11 Mar</time></li></ul></section><section class="col" sid="col-waiting"><h3>Waiting <b class="n">1</b></h3><ul class="cards"><li class="card" sid="inv3290"><p class="card__t">Call supplier re: invoice 3290</p><p class="card__m">Brightwater Linen · £980.00</p><time class="due">due 7 Mar</time></li></ul></section><section class="col" sid="col-done"><h3>Paid <b class="n">0</b></h3><ul class="cards"></ul></section></div>
+
+--- edit: user-deletes-remittance-card
+kind: delete-element, text-edit
+actor: user
+note: The clerk deletes the remittance card for 2207 and the To chase count drops to 2.
+---
+<div class="ap-board"><section class="col" sid="col-todo"><h3>To chase <b class="n">2</b></h3><ul class="cards"><li class="card" sid="inv3381"><p class="card__t">Call supplier re: invoice 3381</p><p class="card__m">Brightwater Linen · £1,240.00</p></li><li class="card" sid="inv3318"><p class="card__t">Call supplier re: invoice 3318</p><p class="card__m">Brightwater Linen · £1,420.00</p></li></ul></section><section class="col" sid="col-waiting"><h3>Waiting <b class="n">1</b></h3><ul class="cards"><li class="card" sid="inv3290"><p class="card__t">Call supplier re: invoice 3290</p><p class="card__m">Brightwater Linen · £980.00</p></li></ul></section><section class="col" sid="col-done"><h3>Paid <b class="n">0</b></h3><ul class="cards"></ul></section></div>
+
+--- both: editor-swaps-twin-cards + app-adds-due-dates
+<div class="ap-board"><section class="col" sid="col-todo"><h3>To chase <b class="n">3</b></h3><ul class="cards"><li class="card" sid="inv3318"><p class="card__t">Call supplier re: invoice 3318</p><p class="card__m">Brightwater Linen · £1,420.00</p><time class="due">due 14 Mar</time></li><li class="card" sid="inv3381"><p class="card__t">Call supplier re: invoice 3381</p><p class="card__m">Brightwater Linen · £1,240.00</p><time class="due">due 14 Mar</time></li><li class="card" sid="inv2207"><p class="card__t">Email remittance for 2207</p><p class="card__m">Corran Dairy · £312.50</p><time class="due">due 11 Mar</time></li></ul></section><section class="col" sid="col-waiting"><h3>Waiting <b class="n">1</b></h3><ul class="cards"><li class="card" sid="inv3290"><p class="card__t">Call supplier re: invoice 3290</p><p class="card__m">Brightwater Linen · £980.00</p><time class="due">due 7 Mar</time></li></ul></section><section class="col" sid="col-done"><h3>Paid <b class="n">0</b></h3><ul class="cards"></ul></section></div>
+
+=== base: grant-application-outline
+context: A grant application for a community bike repair project, written as nested sections with h2 and h3 headings.
+tags: move-plus-edit, nested-sections, parent-child-swap, pretty-printed
+
+--- before
+<article class="doc">
+  <section class="s" sid="summary">
+    <h2 sid="h-summary">Summary</h2>
+    <p sid="p-summary">We ask for £18,000 to run free bike repair sessions in three Bradford libraries.</p>
+  </section>
+  <section class="s" sid="need">
+    <h2 sid="h-need">The need</h2>
+    <p sid="p-need">Half of the bikes we see at drop-ins need under £10 of parts.</p>
+    <section class="s" sid="evidence">
+      <h3 sid="h-evidence">Evidence</h3>
+      <p sid="p-evidence">In 2025 we logged 412 repairs; 61% were brakes or punctures.</p>
+    </section>
+  </section>
+  <section class="s" sid="plan">
+    <h2 sid="h-plan">Our plan</h2>
+    <p sid="p-plan">Fortnightly sessions, two mechanics each, from April to March.</p>
+    <section class="s" sid="budget">
+      <h3 sid="h-budget">Budget</h3>
+      <ul><li sid="b1">Mechanics: £12,480</li><li sid="b2">Parts: £3,200</li><li sid="b3">Tools and stands: £2,320</li></ul>
+    </section>
+  </section>
+</article>
+
+--- edit: user-promotes-budget
+kind: move-cross-parent, retag
+actor: user
+note: The writer moves the Budget subsection out of Our plan to become its own top-level section after it, and its h3 becomes an h2.
+---
+<article class="doc">
+  <section class="s" sid="summary">
+    <h2 sid="h-summary">Summary</h2>
+    <p sid="p-summary">We ask for £18,000 to run free bike repair sessions in three Bradford libraries.</p>
+  </section>
+  <section class="s" sid="need">
+    <h2 sid="h-need">The need</h2>
+    <p sid="p-need">Half of the bikes we see at drop-ins need under £10 of parts.</p>
+    <section class="s" sid="evidence">
+      <h3 sid="h-evidence">Evidence</h3>
+      <p sid="p-evidence">In 2025 we logged 412 repairs; 61% were brakes or punctures.</p>
+    </section>
+  </section>
+  <section class="s" sid="plan">
+    <h2 sid="h-plan">Our plan</h2>
+    <p sid="p-plan">Fortnightly sessions, two mechanics each, from April to March.</p>
+  </section>
+  <section class="s" sid="budget">
+    <h2 sid="h-budget">Budget</h2>
+    <ul><li sid="b1">Mechanics: £12,480</li><li sid="b2">Parts: £3,200</li><li sid="b3">Tools and stands: £2,320</li></ul>
+  </section>
+</article>
+
+--- edit: agent-puts-evidence-first
+kind: restructure, retag, text-edit
+actor: agent
+note: An agent makes the Evidence subsection the outer section, with a new heading, and nests The need inside it as a subsection; parent and child trade places.
+---
+<article class="doc">
+  <section class="s" sid="summary">
+    <h2 sid="h-summary">Summary</h2>
+    <p sid="p-summary">We ask for £18,000 to run free bike repair sessions in three Bradford libraries.</p>
+  </section>
+  <section class="s" sid="evidence">
+    <h2 sid="h-evidence">What our repair logs show</h2>
+    <p sid="p-evidence">In 2025 we logged 412 repairs; 61% were brakes or punctures.</p>
+    <section class="s" sid="need">
+      <h3 sid="h-need">The need</h3>
+      <p sid="p-need">Half of the bikes we see at drop-ins need under £10 of parts.</p>
+    </section>
+  </section>
+  <section class="s" sid="plan">
+    <h2 sid="h-plan">Our plan</h2>
+    <p sid="p-plan">Fortnightly sessions, two mechanics each, from April to March.</p>
+    <section class="s" sid="budget">
+      <h3 sid="h-budget">Budget</h3>
+      <ul><li sid="b1">Mechanics: £12,480</li><li sid="b2">Parts: £3,200</li><li sid="b3">Tools and stands: £2,320</li></ul>
+    </section>
+  </section>
+</article>
+
+--- edit: user-rebalances-budget
+kind: text-edit
+actor: user
+note: The writer moves £250 from tools to parts; two figures change and the total stays £18,000.
+---
+<article class="doc">
+  <section class="s" sid="summary">
+    <h2 sid="h-summary">Summary</h2>
+    <p sid="p-summary">We ask for £18,000 to run free bike repair sessions in three Bradford libraries.</p>
+  </section>
+  <section class="s" sid="need">
+    <h2 sid="h-need">The need</h2>
+    <p sid="p-need">Half of the bikes we see at drop-ins need under £10 of parts.</p>
+    <section class="s" sid="evidence">
+      <h3 sid="h-evidence">Evidence</h3>
+      <p sid="p-evidence">In 2025 we logged 412 repairs; 61% were brakes or punctures.</p>
+    </section>
+  </section>
+  <section class="s" sid="plan">
+    <h2 sid="h-plan">Our plan</h2>
+    <p sid="p-plan">Fortnightly sessions, two mechanics each, from April to March.</p>
+    <section class="s" sid="budget">
+      <h3 sid="h-budget">Budget</h3>
+      <ul><li sid="b1">Mechanics: £12,480</li><li sid="b2">Parts: £3,450</li><li sid="b3">Tools and stands: £2,070</li></ul>
+    </section>
+  </section>
+</article>
+
+--- edit: editor-moves-evidence-into-summary
+kind: move-cross-parent, delete-element
+actor: editor
+note: Someone cuts the evidence paragraph into the summary and deletes the Evidence subsection, which is left with only its heading.
+---
+<article class="doc">
+  <section class="s" sid="summary">
+    <h2 sid="h-summary">Summary</h2>
+    <p sid="p-summary">We ask for £18,000 to run free bike repair sessions in three Bradford libraries.</p>
+    <p sid="p-evidence">In 2025 we logged 412 repairs; 61% were brakes or punctures.</p>
+  </section>
+  <section class="s" sid="need">
+    <h2 sid="h-need">The need</h2>
+    <p sid="p-need">Half of the bikes we see at drop-ins need under £10 of parts.</p>
+  </section>
+  <section class="s" sid="plan">
+    <h2 sid="h-plan">Our plan</h2>
+    <p sid="p-plan">Fortnightly sessions, two mechanics each, from April to March.</p>
+    <section class="s" sid="budget">
+      <h3 sid="h-budget">Budget</h3>
+      <ul><li sid="b1">Mechanics: £12,480</li><li sid="b2">Parts: £3,200</li><li sid="b3">Tools and stands: £2,320</li></ul>
+    </section>
+  </section>
+</article>
+
+--- edit: user-renames-plan-heading
+kind: text-edit
+actor: user
+note: The writer renames Our plan to What we will do.
+---
+<article class="doc">
+  <section class="s" sid="summary">
+    <h2 sid="h-summary">Summary</h2>
+    <p sid="p-summary">We ask for £18,000 to run free bike repair sessions in three Bradford libraries.</p>
+  </section>
+  <section class="s" sid="need">
+    <h2 sid="h-need">The need</h2>
+    <p sid="p-need">Half of the bikes we see at drop-ins need under £10 of parts.</p>
+    <section class="s" sid="evidence">
+      <h3 sid="h-evidence">Evidence</h3>
+      <p sid="p-evidence">In 2025 we logged 412 repairs; 61% were brakes or punctures.</p>
+    </section>
+  </section>
+  <section class="s" sid="plan">
+    <h2 sid="h-plan">What we will do</h2>
+    <p sid="p-plan">Fortnightly sessions, two mechanics each, from April to March.</p>
+    <section class="s" sid="budget">
+      <h3 sid="h-budget">Budget</h3>
+      <ul><li sid="b1">Mechanics: £12,480</li><li sid="b2">Parts: £3,200</li><li sid="b3">Tools and stands: £2,320</li></ul>
+    </section>
+  </section>
+</article>
+
+--- edit: app-numbers-headings
+kind: text-insert
+actor: app
+note: The editor app adds outline numbers to every heading.
+---
+<article class="doc">
+  <section class="s" sid="summary">
+    <h2 sid="h-summary">1. Summary</h2>
+    <p sid="p-summary">We ask for £18,000 to run free bike repair sessions in three Bradford libraries.</p>
+  </section>
+  <section class="s" sid="need">
+    <h2 sid="h-need">2. The need</h2>
+    <p sid="p-need">Half of the bikes we see at drop-ins need under £10 of parts.</p>
+    <section class="s" sid="evidence">
+      <h3 sid="h-evidence">2.1 Evidence</h3>
+      <p sid="p-evidence">In 2025 we logged 412 repairs; 61% were brakes or punctures.</p>
+    </section>
+  </section>
+  <section class="s" sid="plan">
+    <h2 sid="h-plan">3. Our plan</h2>
+    <p sid="p-plan">Fortnightly sessions, two mechanics each, from April to March.</p>
+    <section class="s" sid="budget">
+      <h3 sid="h-budget">3.1 Budget</h3>
+      <ul><li sid="b1">Mechanics: £12,480</li><li sid="b2">Parts: £3,200</li><li sid="b3">Tools and stands: £2,320</li></ul>
+    </section>
+  </section>
+</article>
+
+--- both: user-rebalances-budget + user-renames-plan-heading
+<article class="doc">
+  <section class="s" sid="summary">
+    <h2 sid="h-summary">Summary</h2>
+    <p sid="p-summary">We ask for £18,000 to run free bike repair sessions in three Bradford libraries.</p>
+  </section>
+  <section class="s" sid="need">
+    <h2 sid="h-need">The need</h2>
+    <p sid="p-need">Half of the bikes we see at drop-ins need under £10 of parts.</p>
+    <section class="s" sid="evidence">
+      <h3 sid="h-evidence">Evidence</h3>
+      <p sid="p-evidence">In 2025 we logged 412 repairs; 61% were brakes or punctures.</p>
+    </section>
+  </section>
+  <section class="s" sid="plan">
+    <h2 sid="h-plan">What we will do</h2>
+    <p sid="p-plan">Fortnightly sessions, two mechanics each, from April to March.</p>
+    <section class="s" sid="budget">
+      <h3 sid="h-budget">Budget</h3>
+      <ul><li sid="b1">Mechanics: £12,480</li><li sid="b2">Parts: £3,450</li><li sid="b3">Tools and stands: £2,070</li></ul>
+    </section>
+  </section>
+</article>
+
+=== base: walking-photo-albums
+context: Two photo albums from walking trips where three photos are still captioned Untitled and differ only by file name.
+tags: move-plus-edit, near-identical-siblings, compact
+
+--- before
+<div class="albums"><section class="album" sid="lakes"><h3>Lake District, May</h3><div class="grid"><figure sid="f1"><img src="/p/2291.jpg" alt=""><figcaption>Untitled</figcaption></figure><figure sid="f2"><img src="/p/2292.jpg" alt=""><figcaption>Untitled</figcaption></figure><figure sid="f3"><img src="/p/2295.jpg" alt=""><figcaption>Catbells at dawn</figcaption></figure></div></section><section class="album" sid="coast"><h3>Northumberland coast</h3><div class="grid"><figure sid="f4"><img src="/p/2310.jpg" alt=""><figcaption>Bamburgh from the beach</figcaption></figure><figure sid="f5"><img src="/p/2311.jpg" alt=""><figcaption>Untitled</figcaption></figure></div></section></div>
+
+--- edit: user-moves-f2-to-coast-captions
+kind: move-cross-parent, text-edit
+actor: user
+note: The photographer drags the second Untitled photo into the coast album and captions it.
+---
+<div class="albums"><section class="album" sid="lakes"><h3>Lake District, May</h3><div class="grid"><figure sid="f1"><img src="/p/2291.jpg" alt=""><figcaption>Untitled</figcaption></figure><figure sid="f3"><img src="/p/2295.jpg" alt=""><figcaption>Catbells at dawn</figcaption></figure></div></section><section class="album" sid="coast"><h3>Northumberland coast</h3><div class="grid"><figure sid="f4"><img src="/p/2310.jpg" alt=""><figcaption>Bamburgh from the beach</figcaption></figure><figure sid="f5"><img src="/p/2311.jpg" alt=""><figcaption>Untitled</figcaption></figure><figure sid="f2"><img src="/p/2292.jpg" alt=""><figcaption>Dunstanburgh in fog</figcaption></figure></div></section></div>
+
+--- edit: user-captions-f1
+kind: text-edit
+actor: user
+note: The photographer captions the first Untitled photo Buttermere.
+---
+<div class="albums"><section class="album" sid="lakes"><h3>Lake District, May</h3><div class="grid"><figure sid="f1"><img src="/p/2291.jpg" alt=""><figcaption>Buttermere</figcaption></figure><figure sid="f2"><img src="/p/2292.jpg" alt=""><figcaption>Untitled</figcaption></figure><figure sid="f3"><img src="/p/2295.jpg" alt=""><figcaption>Catbells at dawn</figcaption></figure></div></section><section class="album" sid="coast"><h3>Northumberland coast</h3><div class="grid"><figure sid="f4"><img src="/p/2310.jpg" alt=""><figcaption>Bamburgh from the beach</figcaption></figure><figure sid="f5"><img src="/p/2311.jpg" alt=""><figcaption>Untitled</figcaption></figure></div></section></div>
+
+--- edit: user-swaps-two-untitled
+kind: reorder
+actor: user
+note: The photographer swaps the first two photos, which differ only in their image file.
+---
+<div class="albums"><section class="album" sid="lakes"><h3>Lake District, May</h3><div class="grid"><figure sid="f2"><img src="/p/2292.jpg" alt=""><figcaption>Untitled</figcaption></figure><figure sid="f1"><img src="/p/2291.jpg" alt=""><figcaption>Untitled</figcaption></figure><figure sid="f3"><img src="/p/2295.jpg" alt=""><figcaption>Catbells at dawn</figcaption></figure></div></section><section class="album" sid="coast"><h3>Northumberland coast</h3><div class="grid"><figure sid="f4"><img src="/p/2310.jpg" alt=""><figcaption>Bamburgh from the beach</figcaption></figure><figure sid="f5"><img src="/p/2311.jpg" alt=""><figcaption>Untitled</figcaption></figure></div></section></div>
+
+--- edit: agent-adds-alt-and-lazy
+kind: attr-change
+actor: agent
+note: An agent fills every empty alt from the caption or the photo number and adds lazy loading.
+---
+<div class="albums"><section class="album" sid="lakes"><h3>Lake District, May</h3><div class="grid"><figure sid="f1"><img src="/p/2291.jpg" alt="Photo 2291" loading="lazy"><figcaption>Untitled</figcaption></figure><figure sid="f2"><img src="/p/2292.jpg" alt="Photo 2292" loading="lazy"><figcaption>Untitled</figcaption></figure><figure sid="f3"><img src="/p/2295.jpg" alt="Catbells at dawn" loading="lazy"><figcaption>Catbells at dawn</figcaption></figure></div></section><section class="album" sid="coast"><h3>Northumberland coast</h3><div class="grid"><figure sid="f4"><img src="/p/2310.jpg" alt="Bamburgh from the beach" loading="lazy"><figcaption>Bamburgh from the beach</figcaption></figure><figure sid="f5"><img src="/p/2311.jpg" alt="Photo 2311" loading="lazy"><figcaption>Untitled</figcaption></figure></div></section></div>
+
+--- edit: app-wraps-images-in-picture
+kind: wrap, insert-element
+actor: app
+note: The gallery script re-renders each image inside a picture element with an AVIF source.
+---
+<div class="albums"><section class="album" sid="lakes"><h3>Lake District, May</h3><div class="grid"><figure sid="f1"><picture><source srcset="/p/2291.avif" type="image/avif"><img src="/p/2291.jpg" alt=""></picture><figcaption>Untitled</figcaption></figure><figure sid="f2"><picture><source srcset="/p/2292.avif" type="image/avif"><img src="/p/2292.jpg" alt=""></picture><figcaption>Untitled</figcaption></figure><figure sid="f3"><picture><source srcset="/p/2295.avif" type="image/avif"><img src="/p/2295.jpg" alt=""></picture><figcaption>Catbells at dawn</figcaption></figure></div></section><section class="album" sid="coast"><h3>Northumberland coast</h3><div class="grid"><figure sid="f4"><picture><source srcset="/p/2310.avif" type="image/avif"><img src="/p/2310.jpg" alt=""></picture><figcaption>Bamburgh from the beach</figcaption></figure><figure sid="f5"><picture><source srcset="/p/2311.avif" type="image/avif"><img src="/p/2311.jpg" alt=""></picture><figcaption>Untitled</figcaption></figure></div></section></div>
+
+--- edit: editor-deletes-coast-untitled
+kind: delete-element
+actor: editor
+note: Someone deletes the Untitled photo from the coast album.
+---
+<div class="albums"><section class="album" sid="lakes"><h3>Lake District, May</h3><div class="grid"><figure sid="f1"><img src="/p/2291.jpg" alt=""><figcaption>Untitled</figcaption></figure><figure sid="f2"><img src="/p/2292.jpg" alt=""><figcaption>Untitled</figcaption></figure><figure sid="f3"><img src="/p/2295.jpg" alt=""><figcaption>Catbells at dawn</figcaption></figure></div></section><section class="album" sid="coast"><h3>Northumberland coast</h3><div class="grid"><figure sid="f4"><img src="/p/2310.jpg" alt=""><figcaption>Bamburgh from the beach</figcaption></figure></div></section></div>
+
+--- both: user-captions-f1 + editor-deletes-coast-untitled
+<div class="albums"><section class="album" sid="lakes"><h3>Lake District, May</h3><div class="grid"><figure sid="f1"><img src="/p/2291.jpg" alt=""><figcaption>Buttermere</figcaption></figure><figure sid="f2"><img src="/p/2292.jpg" alt=""><figcaption>Untitled</figcaption></figure><figure sid="f3"><img src="/p/2295.jpg" alt=""><figcaption>Catbells at dawn</figcaption></figure></div></section><section class="album" sid="coast"><h3>Northumberland coast</h3><div class="grid"><figure sid="f4"><img src="/p/2310.jpg" alt=""><figcaption>Bamburgh from the beach</figcaption></figure></div></section></div>

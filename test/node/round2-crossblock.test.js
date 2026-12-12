@@ -337,7 +337,7 @@ test("HG-F2 a block deleted on one side and edited on the other loses what the d
   }
 });
 
-test("HG-F2 an element wrapped in a new container moves; moved out of one beside an edit, it conflicts", () => {
+test("HG-F2 an element wrapped in a new container moves, and one moved out of its container takes the edit with it", () => {
   const wrap = mergeBodies(
     `<p>hello world foo baz</p><p>x</p>`,
     `<section><p>hello world foo baz</p></section><p>x</p>`,
@@ -353,19 +353,16 @@ test("HG-F2 an element wrapped in a new container moves; moved out of one beside
     `<p>hello world foo baz</p><p>x</p>`,
     `<div><p>hello world foo bar</p></div><p>x</p>`,
   );
-  // Known limitation (docs/api.md): the unwrap is undone, or leaves an empty container.
-  assert.equal(unwrap.html, `<div><p>hello world foo bar</p></div><p>x</p>`);
-  assert.equal(
-    detail(unwrap.res),
-    "structure:edit-beats-delete,structure:both-moved",
-  );
+  // The unwrap stands and the edit inside it comes along.
+  assert.equal(unwrap.html, `<p>hello world foo bar</p><p>x</p>`);
+  assert.equal(detail(unwrap.res), "");
   const rev = mergeBodies(
     `<div><p>hello world foo baz</p></div><p>x</p>`,
     `<div><p>hello world foo bar</p></div><p>x</p>`,
     `<p>hello world foo baz</p><p>x</p>`,
   );
-  assert.equal(rev.html, `<div></div><p>hello world foo bar</p><p>x</p>`);
-  assert.equal(detail(rev.res), "structure:edit-beats-delete");
+  assert.equal(rev.html, `<p>hello world foo bar</p><p>x</p>`);
+  assert.equal(detail(rev.res), "");
 });
 
 test("HG-F2 a slot paired by position yields to a move with content evidence", () => {

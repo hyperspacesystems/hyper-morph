@@ -8,7 +8,7 @@
  * Rules:
  *   - hunks that overlap conflict; a text insertion touching the other
  *     side's change conflicts; two replacements that only touch both land
- *   - two pure insertions at the same point both land, local first
+ *   - two pure insertions at the same point both land, in insertOrder
  *   - identical hunks on both sides land once
  *   - nbsp and space compare equal; the raw form follows the side that
  *     changed it, and the policy side when both did, with no conflict
@@ -42,12 +42,101 @@ const NO_SPACE_SCRIPTS =
 const FALLBACK_WORD = /[\p{L}\p{M}\p{N}_'’]+|\s+|[\s\S]/gu;
 const GRAPHEME = /\P{M}\p{M}*/gu;
 
+// A number, date or clock time is one token: 9:30, 2026-12-11, 1,200,
+// 31.4km, 11/12/2026, a price written 12,50 or 1.250,00, a phone number
+// 555-123-4567, a version 1.2.3, an IP address and a ratio 3:2 never merge
+// digit by digit into a value nobody typed. Only real value shapes join: a
+// list of three or more (8,10,12), a range (9:30-10:30) or a score (3-1)
+// stays in parts, so two edits to different parts both land. Two numbers
+// with two digits after a comma (8,10) read as a price and are one value.
+const VALUE_SHAPES = [
+  /^\d+(?:\.\d+)?$/,
+  /^\d{1,3}(?:,\d{3})+(?:\.\d+)?$/,
+  /^\d{1,2}:\d{2}(?::\d{2})?$/,
+  /^\d{4}-\d{2}-\d{2}$/,
+  /^\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}$/,
+  /^\d{4}[/.]\d{1,2}[/.]\d{1,2}$/,
+  /^\d+,\d{2}$/,
+  /^\d{1,3}(?:\.\d{3})+,\d{2}$/,
+  /^\d{3}[-.]\d{3}[-.]\d{4}$/,
+  /^\d+\.\d+\.\d+$/,
+  /^\d{1,3}(?:\.\d{1,3}){3}$/,
+  /^\d{1,2}:\d$/,
+];
+const UNIT_SUFFIX = /[A-Za-z%]{1,4}$/;
+/** One number, date or clock time, with an optional short unit (9:30am). */
+export function isValue(s) {
+  const core = s.replace(UNIT_SUFFIX, "");
+  return /^[0-9]/.test(core) && VALUE_SHAPES.some((r) => r.test(core));
+}
+// Two sides that each replaced one value with a different value, with the
+// same spacing around it: the value that sorts later by insertOrder lands
+// whole. Returns null for anything else.
+export function singleValue(b, l, r) {
+  const parts = (s) => /^(\s*)(\S+)(\s*)$/.exec(s);
+  const pb = parts(b),
+    pl = parts(l),
+    pr = parts(r);
+  if (!pb || !pl || !pr) return null;
+  if (pb[1] !== pl[1] || pb[1] !== pr[1] || pb[3] !== pl[3] || pb[3] !== pr[3])
+    return null;
+  const [bv, lv, rv] = [pb[2], pl[2], pr[2]];
+  if (!isValue(bv) || !isValue(lv) || !isValue(rv)) return null;
+  if (lv === bv || rv === bv || lv === rv) return null;
+  const source = insertOrder(lv, rv) > 0 ? "local" : "remote";
+  return {
+    source,
+    base: bv,
+    local: lv,
+    remote: rv,
+    resolved: source === "local" ? lv : rv,
+  };
+}
+const DIGITS = /^[0-9]+$/;
+const SUFFIXED = /^[0-9]+[A-Za-z%]{1,4}$/;
+const VALUE_SEP = /^[.,:/-]$/;
+const CHAIN = /^[0-9]+(?:[.,:/-][0-9]+)+[A-Za-z%]{0,4}$/;
+function joinValues(input) {
+  // A segmenter may return a whole digit chain as one word: take it apart
+  // first, so both tokenizers join by the same rule.
+  const ws = [];
+  for (const w of input)
+    if (CHAIN.test(w)) ws.push(...w.split(/([.,:/-])/));
+    else ws.push(w);
+  const out = [];
+  for (let i = 0; i < ws.length; i++) {
+    if (!DIGITS.test(ws[i])) {
+      out.push(ws[i]);
+      continue;
+    }
+    const parts = [ws[i]];
+    while (
+      i + 2 < ws.length &&
+      DIGITS.test(parts[parts.length - 1]) &&
+      VALUE_SEP.test(ws[i + 1]) &&
+      (DIGITS.test(ws[i + 2]) || SUFFIXED.test(ws[i + 2]))
+    ) {
+      parts.push(ws[i + 1], ws[i + 2]);
+      i += 2;
+    }
+    // Longest value shape from the left, then the separator after it.
+    for (let a = 0; a < parts.length; ) {
+      let b = parts.length - 1;
+      while (b > a && !isValue(parts.slice(a, b + 1).join(""))) b -= 2;
+      out.push(parts.slice(a, b + 1).join(""));
+      if (b + 1 < parts.length) out.push(parts[b + 1]);
+      a = b + 2;
+    }
+  }
+  return out;
+}
+
 export function words(s) {
   if (s === "") return [];
   if (segmenter) {
     const out = [];
     for (const seg of segmenter.segment(s)) out.push(seg.segment);
-    return out;
+    return joinValues(out);
   }
   const out = [];
   for (const m of s.match(FALLBACK_WORD)) {
@@ -55,7 +144,7 @@ export function words(s) {
       for (const g of m.match(GRAPHEME)) out.push(g);
     else out.push(m);
   }
-  return out;
+  return joinValues(out);
 }
 
 const SPACE_LIKE = /^[  ]+$/;
@@ -72,7 +161,7 @@ const plain = (ts) => ts.every((t) => isSpace(t) || t.k === BREAK);
 const ASCII = /^[\x00-\x7f\u00A0]*$/;
 const FAST = /[A-Za-z0-9_']+|[ \u00A0]+|\s|./g;
 export function wordsFast(s) {
-  return s === "" ? [] : s.match(FAST);
+  return s === "" ? [] : joinValues(s.match(FAST));
 }
 /** Tokenize one string; `fast` when every string of the merge is ASCII. */
 export function textTokens(s, fast = false) {
@@ -83,6 +172,11 @@ export function textTokens(s, fast = false) {
   }));
 }
 export const allAscii = (...strs) => strs.every((s) => ASCII.test(s));
+
+// Two different insertions at one point land in an order that does not
+// depend on which tab merges: by their text, compared code unit by code
+// unit so every locale agrees. Negative puts a first.
+export const insertOrder = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
 // ---------------------------------------------------------------------
 // Myers over token keys (ported from src/text-merge.js, keys compared by ===)
@@ -797,7 +891,7 @@ export function merge3Tokens(B, L, R, policy = "remote") {
         emitUnits.push({ bs: u.bs, be: u.be, kind: u.side, u });
   }
   // same-point insertions nest: the open whose close comes later goes first;
-  // the close whose open came earlier goes last; otherwise local first
+  // the close whose open came earlier goes last; otherwise by insertOrder
   const closeAt = (side, key) => {
     const hs = side === "L" ? lh : rh;
     for (const h of hs)
@@ -817,6 +911,26 @@ export function merge3Tokens(B, L, R, policy = "remote") {
     return -Infinity;
   };
   const sideOf = (e) => (e.kind === "R" ? "R" : "L");
+  // Two insertions compete for one point only when each side has exactly
+  // one there: a side's own several units at a point (an echo and what it
+  // typed after it) keep their order.
+  const insertsAt = new Map();
+  for (const e of emitUnits)
+    if (e.bs === e.be && e.kind !== "conflict") {
+      const k = e.bs + e.kind;
+      insertsAt.set(k, (insertsAt.get(k) || 0) + 1);
+    }
+  const hasWords = (e) =>
+    e.u.toks.some((t) => typeof t.k === "string" && !/^\s+$/.test(t.k));
+  const competing = (a, b) =>
+    hasWords(a) &&
+    hasWords(b) &&
+    (a.kind === "L" || a.kind === "R") &&
+    (b.kind === "L" || b.kind === "R") &&
+    a.kind !== b.kind &&
+    !insertsAt.has(a.bs + "both") &&
+    insertsAt.get(a.bs + a.kind) === 1 &&
+    insertsAt.get(b.bs + b.kind) === 1;
   const rank = (e) => (e.kind === "R" ? 1 : 0);
   emitUnits.sort((a, b) => {
     if (a.bs !== b.bs) return a.bs - b.bs;
@@ -841,7 +955,14 @@ export function merge3Tokens(B, L, R, policy = "remote") {
       }
     }
     const lead = (e) => (e.u && e.u.lead ? 1 : 0);
-    return lead(b) - lead(a) || rank(a) - rank(b) || a.be - b.be;
+    const text = (e) =>
+      e.u.toks.map((t) => (typeof t.k === "string" ? t.k : "\u0000")).join("");
+    return (
+      lead(b) - lead(a) ||
+      (ai && bi && competing(a, b) ? insertOrder(text(a), text(b)) : 0) ||
+      rank(a) - rank(b) ||
+      a.be - b.be
+    );
   });
 
   const segments = [];
@@ -858,9 +979,38 @@ export function merge3Tokens(B, L, R, policy = "remote") {
       pos = to;
     }
   };
+  // Two values over one number, date or time land whole, the same on every
+  // tab (singleValue), instead of as a conflict.
+  const picks = [];
+  const joined = (ts) =>
+    ts.every((t) => typeof t.raw === "string")
+      ? ts.map((t) => t.raw).join("")
+      : null;
+  const pickOf = (e) => {
+    if (policy === "both") return null;
+    const l = applyTok(B, e.localHunks, e.bs, e.be),
+      r = applyTok(B, e.remoteHunks, e.bs, e.be);
+    const parts = [joined(B.slice(e.bs, e.be)), joined(l), joined(r)];
+    if (parts.includes(null)) return null;
+    const pick = singleValue(...parts);
+    return pick && { pick, l, r };
+  };
+  let prevInsert = null,
+    separators = 0;
   for (const e of emitUnits) {
     pushBase(e.bs);
-    if (e.kind === "conflict") {
+    const valuePick = e.kind === "conflict" ? pickOf(e) : null;
+    if (valuePick) {
+      const { pick, l, r } = valuePick;
+      picks.push(pick);
+      segments.push({
+        bs: e.bs,
+        be: e.be,
+        toks: pick.source === "local" ? l : r,
+        source: pick.source,
+        localHunks: pick.source === "local" ? e.localHunks : [],
+      });
+    } else if (e.kind === "conflict") {
       const localToks = applyTok(B, e.localHunks, e.bs, e.be),
         remoteToks = applyTok(B, e.remoteHunks, e.bs, e.be);
       const resolvedToks =
@@ -904,6 +1054,28 @@ export function merge3Tokens(B, L, R, policy = "remote") {
         keepsLocal: policy !== "remote",
       });
     } else {
+      // Two texts typed at one point by the two sides never run together
+      // into one word or number ("12" and "15" give "12 15", never "1215").
+      const prev = segments[segments.length - 1];
+      if (
+        prevInsert &&
+        prevInsert.bs === e.bs &&
+        e.bs === e.be &&
+        prevInsert.kind !== e.kind &&
+        competing(prevInsert, e) &&
+        prev &&
+        /[\p{L}\p{N}]$/u.test(prev.toks.map((t) => t.raw ?? "").join("")) &&
+        /^[\p{L}\p{N}]/u.test(e.u.toks.map((t) => t.raw ?? "").join(""))
+      ) {
+        separators++;
+        segments.push({
+          bs: e.bs,
+          be: e.bs,
+          toks: [{ k: " ", raw: " ", len: 1 }],
+          source: "remote",
+          localHunks: [],
+        });
+      }
       segments.push({
         bs: e.bs,
         be: e.be,
@@ -912,6 +1084,7 @@ export function merge3Tokens(B, L, R, policy = "remote") {
         localHunks: e.kind === "R" ? [] : [e.u.l],
       });
     }
+    prevInsert = e.kind !== "conflict" && e.bs === e.be ? e : null;
     pos = Math.max(pos, e.be);
   }
   pushBase(B.length);
@@ -947,9 +1120,11 @@ export function merge3Tokens(B, L, R, policy = "remote") {
     tokens,
     segments,
     conflicts,
+    picks,
     localHunks: lh,
     remoteHunks: rh,
     collapsedDelta,
+    separators,
     samePoint,
     mapLocalOffset: makeMapper(B, lh, segments),
   };
@@ -1046,6 +1221,7 @@ export function merge3Text(base, local, remote, policy = "remote") {
     return {
       text: local,
       conflicts: [],
+      picks: [],
       mapLocalOffset: (n) => Math.min(n, local.length),
       granularity: "word",
     };
@@ -1085,6 +1261,7 @@ export function merge3Text(base, local, remote, policy = "remote") {
   }
   return {
     text: join(res.tokens),
+    picks: res.picks,
     conflicts: res.conflicts.map((c) => ({
       bs: off[c.bs],
       be: off[c.be],

@@ -1,0 +1,780 @@
+=== base: feature-flags-inline-script
+context: An admin panel for feature flags where an inline script holds the same flag values that the checkboxes show.
+tags: inline-script, derived-values, form-state, pretty-printed
+
+--- before
+<div class="admin-flags">
+  <script>
+    window.APP_FLAGS = {
+      newCheckout: false,
+      giftCards: true,
+      darkMode: true,
+      betaReports: false
+    };
+    window.APP_VERSION = "3.18.2";
+  </script>
+  <h2>Feature flags</h2>
+  <ul class="flags">
+    <li class="flag" sid="new-checkout"><label><input type="checkbox" onchange="toggleFlag('newCheckout', this.checked)"> New checkout</label></li>
+    <li class="flag" sid="gift-cards"><label><input type="checkbox" checked onchange="toggleFlag('giftCards', this.checked)"> Gift cards</label></li>
+    <li class="flag" sid="dark-mode"><label><input type="checkbox" checked onchange="toggleFlag('darkMode', this.checked)"> Dark mode</label></li>
+    <li class="flag" sid="beta-reports"><label><input type="checkbox" onchange="toggleFlag('betaReports', this.checked)"> Beta reports</label></li>
+  </ul>
+</div>
+
+--- edit: user-enables-new-checkout
+kind: form-state, text-edit
+actor: user
+note: The admin ticks New checkout; the page writes checked on the box and rewrites that line of the inline script to true.
+---
+<div class="admin-flags">
+  <script>
+    window.APP_FLAGS = {
+      newCheckout: true,
+      giftCards: true,
+      darkMode: true,
+      betaReports: false
+    };
+    window.APP_VERSION = "3.18.2";
+  </script>
+  <h2>Feature flags</h2>
+  <ul class="flags">
+    <li class="flag" sid="new-checkout"><label><input type="checkbox" checked onchange="toggleFlag('newCheckout', this.checked)"> New checkout</label></li>
+    <li class="flag" sid="gift-cards"><label><input type="checkbox" checked onchange="toggleFlag('giftCards', this.checked)"> Gift cards</label></li>
+    <li class="flag" sid="dark-mode"><label><input type="checkbox" checked onchange="toggleFlag('darkMode', this.checked)"> Dark mode</label></li>
+    <li class="flag" sid="beta-reports"><label><input type="checkbox" onchange="toggleFlag('betaReports', this.checked)"> Beta reports</label></li>
+  </ul>
+</div>
+
+--- edit: user-disables-dark-mode
+kind: form-state, text-edit
+actor: user
+note: The admin unticks Dark mode; the box loses checked and its line in the script becomes false.
+---
+<div class="admin-flags">
+  <script>
+    window.APP_FLAGS = {
+      newCheckout: false,
+      giftCards: true,
+      darkMode: false,
+      betaReports: false
+    };
+    window.APP_VERSION = "3.18.2";
+  </script>
+  <h2>Feature flags</h2>
+  <ul class="flags">
+    <li class="flag" sid="new-checkout"><label><input type="checkbox" onchange="toggleFlag('newCheckout', this.checked)"> New checkout</label></li>
+    <li class="flag" sid="gift-cards"><label><input type="checkbox" checked onchange="toggleFlag('giftCards', this.checked)"> Gift cards</label></li>
+    <li class="flag" sid="dark-mode"><label><input type="checkbox" onchange="toggleFlag('darkMode', this.checked)"> Dark mode</label></li>
+    <li class="flag" sid="beta-reports"><label><input type="checkbox" onchange="toggleFlag('betaReports', this.checked)"> Beta reports</label></li>
+  </ul>
+</div>
+
+--- edit: editor-bumps-version
+kind: text-edit
+actor: editor
+note: Someone bumps the version string in the inline script from 3.18.2 to 3.18.3.
+---
+<div class="admin-flags">
+  <script>
+    window.APP_FLAGS = {
+      newCheckout: false,
+      giftCards: true,
+      darkMode: true,
+      betaReports: false
+    };
+    window.APP_VERSION = "3.18.3";
+  </script>
+  <h2>Feature flags</h2>
+  <ul class="flags">
+    <li class="flag" sid="new-checkout"><label><input type="checkbox" onchange="toggleFlag('newCheckout', this.checked)"> New checkout</label></li>
+    <li class="flag" sid="gift-cards"><label><input type="checkbox" checked onchange="toggleFlag('giftCards', this.checked)"> Gift cards</label></li>
+    <li class="flag" sid="dark-mode"><label><input type="checkbox" checked onchange="toggleFlag('darkMode', this.checked)"> Dark mode</label></li>
+    <li class="flag" sid="beta-reports"><label><input type="checkbox" onchange="toggleFlag('betaReports', this.checked)"> Beta reports</label></li>
+  </ul>
+</div>
+
+--- edit: agent-minifies-script
+kind: reformat, text-edit
+actor: agent
+note: An agent minifies the inline script onto one line with !0 and !1 for the booleans; the values mean the same.
+---
+<div class="admin-flags">
+  <script>window.APP_FLAGS={newCheckout:!1,giftCards:!0,darkMode:!0,betaReports:!1};window.APP_VERSION="3.18.2";</script>
+  <h2>Feature flags</h2>
+  <ul class="flags">
+    <li class="flag" sid="new-checkout"><label><input type="checkbox" onchange="toggleFlag('newCheckout', this.checked)"> New checkout</label></li>
+    <li class="flag" sid="gift-cards"><label><input type="checkbox" checked onchange="toggleFlag('giftCards', this.checked)"> Gift cards</label></li>
+    <li class="flag" sid="dark-mode"><label><input type="checkbox" checked onchange="toggleFlag('darkMode', this.checked)"> Dark mode</label></li>
+    <li class="flag" sid="beta-reports"><label><input type="checkbox" onchange="toggleFlag('betaReports', this.checked)"> Beta reports</label></li>
+  </ul>
+</div>
+
+--- edit: editor-sorts-flags
+kind: reorder, text-edit
+actor: editor
+note: Someone sorts the flags alphabetically, both the keys inside the script and the list items.
+---
+<div class="admin-flags">
+  <script>
+    window.APP_FLAGS = {
+      betaReports: false,
+      darkMode: true,
+      giftCards: true,
+      newCheckout: false
+    };
+    window.APP_VERSION = "3.18.2";
+  </script>
+  <h2>Feature flags</h2>
+  <ul class="flags">
+    <li class="flag" sid="beta-reports"><label><input type="checkbox" onchange="toggleFlag('betaReports', this.checked)"> Beta reports</label></li>
+    <li class="flag" sid="dark-mode"><label><input type="checkbox" checked onchange="toggleFlag('darkMode', this.checked)"> Dark mode</label></li>
+    <li class="flag" sid="gift-cards"><label><input type="checkbox" checked onchange="toggleFlag('giftCards', this.checked)"> Gift cards</label></li>
+    <li class="flag" sid="new-checkout"><label><input type="checkbox" onchange="toggleFlag('newCheckout', this.checked)"> New checkout</label></li>
+  </ul>
+</div>
+
+--- edit: app-adds-lockers-flag
+kind: insert-element, text-insert
+actor: app
+note: The server adds a new flag, switched off, to the end of the script object and of the list.
+---
+<div class="admin-flags">
+  <script>
+    window.APP_FLAGS = {
+      newCheckout: false,
+      giftCards: true,
+      darkMode: true,
+      betaReports: false,
+      pickupLockers: undefined
+    };
+    window.APP_VERSION = "3.18.2";
+  </script>
+  <h2>Feature flags</h2>
+  <ul class="flags">
+    <li class="flag" sid="new-checkout"><label><input type="checkbox" onchange="toggleFlag('newCheckout', this.checked)"> New checkout</label></li>
+    <li class="flag" sid="gift-cards"><label><input type="checkbox" checked onchange="toggleFlag('giftCards', this.checked)"> Gift cards</label></li>
+    <li class="flag" sid="dark-mode"><label><input type="checkbox" checked onchange="toggleFlag('darkMode', this.checked)"> Dark mode</label></li>
+    <li class="flag" sid="beta-reports"><label><input type="checkbox" onchange="toggleFlag('betaReports', this.checked)"> Beta reports</label></li>
+    <li class="flag" sid="pickup-lockers"><label><input type="checkbox" onchange="toggleFlag('pickupLockers', this.checked)"> Pickup lockers</label></li>
+  </ul>
+</div>
+
+--- both: user-enables-new-checkout + user-disables-dark-mode
+<div class="admin-flags">
+  <script>
+    window.APP_FLAGS = {
+      newCheckout: true,
+      giftCards: true,
+      darkMode: false,
+      betaReports: false
+    };
+    window.APP_VERSION = "3.18.2";
+  </script>
+  <h2>Feature flags</h2>
+  <ul class="flags">
+    <li class="flag" sid="new-checkout"><label><input type="checkbox" checked onchange="toggleFlag('newCheckout', this.checked)"> New checkout</label></li>
+    <li class="flag" sid="gift-cards"><label><input type="checkbox" checked onchange="toggleFlag('giftCards', this.checked)"> Gift cards</label></li>
+    <li class="flag" sid="dark-mode"><label><input type="checkbox" onchange="toggleFlag('darkMode', this.checked)"> Dark mode</label></li>
+    <li class="flag" sid="beta-reports"><label><input type="checkbox" onchange="toggleFlag('betaReports', this.checked)"> Beta reports</label></li>
+  </ul>
+</div>
+
+=== base: folk-festival-jsonld-block
+context: An event card for a folk festival with a JSON-LD script that repeats the dates and the line-up shown above it.
+tags: json-ld, inline-script, derived-values, pretty-printed
+
+--- before
+<section class="event-card" sid="card">
+  <div class="event-card__body">
+    <h2 sid="name">Cotswold Folk Weekend</h2>
+    <p class="when" sid="when"><time datetime="2026-07-17">17</time> to <time datetime="2026-07-19">19 July 2026</time>, Cirencester Park</p>
+    <ul class="lineup" sid="lineup">
+      <li sid="p-ola">Ola Saint-Jean Trio</li>
+      <li sid="p-harrow">The Harrow Lane Band</li>
+      <li sid="p-ffion">Ffion Rees</li>
+    </ul>
+    <a class="tickets" href="https://cotswoldfolk.org.uk/tickets" sid="tickets">Weekend tickets</a>
+  </div>
+  <script type="application/ld+json" sid="ld">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicEvent",
+    "name": "Cotswold Folk Weekend",
+    "startDate": "2026-07-17",
+    "endDate": "2026-07-19",
+    "location": {"@type": "Place", "name": "Cirencester Park"},
+    "performer": [
+      {"@type": "MusicGroup", "name": "Ola Saint-Jean Trio"},
+      {"@type": "MusicGroup", "name": "The Harrow Lane Band"},
+      {"@type": "Person", "name": "Ffion Rees"}
+    ]
+  }
+  </script>
+</section>
+
+--- edit: user-drags-ffion-first
+kind: reorder, text-edit
+actor: user
+note: The organiser drags Ffion Rees to the top of the line-up; the page moves her entry to the front of the performer array in the JSON-LD too.
+---
+<section class="event-card" sid="card">
+  <div class="event-card__body">
+    <h2 sid="name">Cotswold Folk Weekend</h2>
+    <p class="when" sid="when"><time datetime="2026-07-17">17</time> to <time datetime="2026-07-19">19 July 2026</time>, Cirencester Park</p>
+    <ul class="lineup" sid="lineup">
+      <li sid="p-ffion">Ffion Rees</li>
+      <li sid="p-ola">Ola Saint-Jean Trio</li>
+      <li sid="p-harrow">The Harrow Lane Band</li>
+    </ul>
+    <a class="tickets" href="https://cotswoldfolk.org.uk/tickets" sid="tickets">Weekend tickets</a>
+  </div>
+  <script type="application/ld+json" sid="ld">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicEvent",
+    "name": "Cotswold Folk Weekend",
+    "startDate": "2026-07-17",
+    "endDate": "2026-07-19",
+    "location": {"@type": "Place", "name": "Cirencester Park"},
+    "performer": [
+      {"@type": "Person", "name": "Ffion Rees"},
+      {"@type": "MusicGroup", "name": "Ola Saint-Jean Trio"},
+      {"@type": "MusicGroup", "name": "The Harrow Lane Band"}
+    ]
+  }
+  </script>
+</section>
+
+--- edit: agent-regenerates-jsonld
+kind: reformat
+actor: agent
+note: An agent regenerates the JSON-LD on one line with its keys in a different order; the data is the same.
+---
+<section class="event-card" sid="card">
+  <div class="event-card__body">
+    <h2 sid="name">Cotswold Folk Weekend</h2>
+    <p class="when" sid="when"><time datetime="2026-07-17">17</time> to <time datetime="2026-07-19">19 July 2026</time>, Cirencester Park</p>
+    <ul class="lineup" sid="lineup">
+      <li sid="p-ola">Ola Saint-Jean Trio</li>
+      <li sid="p-harrow">The Harrow Lane Band</li>
+      <li sid="p-ffion">Ffion Rees</li>
+    </ul>
+    <a class="tickets" href="https://cotswoldfolk.org.uk/tickets" sid="tickets">Weekend tickets</a>
+  </div>
+  <script type="application/ld+json" sid="ld">{"@type":"MusicEvent","@context":"https://schema.org","name":"Cotswold Folk Weekend","location":{"name":"Cirencester Park","@type":"Place"},"performer":[{"name":"Ola Saint-Jean Trio","@type":"MusicGroup"},{"name":"The Harrow Lane Band","@type":"MusicGroup"},{"name":"Ffion Rees","@type":"Person"}],"startDate":"2026-07-17","endDate":"2026-07-19"}</script>
+</section>
+
+--- edit: user-moves-weekend-later
+kind: text-edit, attr-change
+actor: user
+note: The organiser moves the festival a week later: both time elements and both dates in the JSON-LD change.
+---
+<section class="event-card" sid="card">
+  <div class="event-card__body">
+    <h2 sid="name">Cotswold Folk Weekend</h2>
+    <p class="when" sid="when"><time datetime="2026-07-24">24</time> to <time datetime="2026-07-26">26 July 2026</time>, Cirencester Park</p>
+    <ul class="lineup" sid="lineup">
+      <li sid="p-ola">Ola Saint-Jean Trio</li>
+      <li sid="p-harrow">The Harrow Lane Band</li>
+      <li sid="p-ffion">Ffion Rees</li>
+    </ul>
+    <a class="tickets" href="https://cotswoldfolk.org.uk/tickets" sid="tickets">Weekend tickets</a>
+  </div>
+  <script type="application/ld+json" sid="ld">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicEvent",
+    "name": "Cotswold Folk Weekend",
+    "startDate": "2026-07-24",
+    "endDate": "2026-07-26",
+    "location": {"@type": "Place", "name": "Cirencester Park"},
+    "performer": [
+      {"@type": "MusicGroup", "name": "Ola Saint-Jean Trio"},
+      {"@type": "MusicGroup", "name": "The Harrow Lane Band"},
+      {"@type": "Person", "name": "Ffion Rees"}
+    ]
+  }
+  </script>
+</section>
+
+--- edit: editor-adds-performer
+kind: insert-element, text-insert
+actor: editor
+note: Someone adds a fiddler to the end of the line-up and to the end of the performer array.
+---
+<section class="event-card" sid="card">
+  <div class="event-card__body">
+    <h2 sid="name">Cotswold Folk Weekend</h2>
+    <p class="when" sid="when"><time datetime="2026-07-17">17</time> to <time datetime="2026-07-19">19 July 2026</time>, Cirencester Park</p>
+    <ul class="lineup" sid="lineup">
+      <li sid="p-ola">Ola Saint-Jean Trio</li>
+      <li sid="p-harrow">The Harrow Lane Band</li>
+      <li sid="p-ffion">Ffion Rees</li>
+      <li sid="p-mari">Mari Tanaka, fiddle</li>
+    </ul>
+    <a class="tickets" href="https://cotswoldfolk.org.uk/tickets" sid="tickets">Weekend tickets</a>
+  </div>
+  <script type="application/ld+json" sid="ld">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicEvent",
+    "name": "Cotswold Folk Weekend",
+    "startDate": "2026-07-17",
+    "endDate": "2026-07-19",
+    "location": {"@type": "Place", "name": "Cirencester Park"},
+    "performer": [
+      {"@type": "MusicGroup", "name": "Ola Saint-Jean Trio"},
+      {"@type": "MusicGroup", "name": "The Harrow Lane Band"},
+      {"@type": "Person", "name": "Ffion Rees"},
+      {"@type": "Person", "name": "Mari Tanaka, fiddle"}
+    ]
+  }
+  </script>
+</section>
+
+--- edit: app-adds-offer-to-jsonld
+kind: text-insert
+actor: app
+note: The ticketing plugin adds an offers object to the JSON-LD only.
+---
+<section class="event-card" sid="card">
+  <div class="event-card__body">
+    <h2 sid="name">Cotswold Folk Weekend</h2>
+    <p class="when" sid="when"><time datetime="2026-07-17">17</time> to <time datetime="2026-07-19">19 July 2026</time>, Cirencester Park</p>
+    <ul class="lineup" sid="lineup">
+      <li sid="p-ola">Ola Saint-Jean Trio</li>
+      <li sid="p-harrow">The Harrow Lane Band</li>
+      <li sid="p-ffion">Ffion Rees</li>
+    </ul>
+    <a class="tickets" href="https://cotswoldfolk.org.uk/tickets" sid="tickets">Weekend tickets</a>
+  </div>
+  <script type="application/ld+json" sid="ld">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicEvent",
+    "name": "Cotswold Folk Weekend",
+    "startDate": "2026-07-17",
+    "endDate": "2026-07-19",
+    "location": {"@type": "Place", "name": "Cirencester Park"},
+    "performer": [
+      {"@type": "MusicGroup", "name": "Ola Saint-Jean Trio"},
+      {"@type": "MusicGroup", "name": "The Harrow Lane Band"},
+      {"@type": "Person", "name": "Ffion Rees"}
+    ],
+    "offers": {"@type": "Offer", "price": "95.00", "priceCurrency": "GBP", "url": "https://cotswoldfolk.org.uk/tickets"}
+  }
+  </script>
+</section>
+
+--- edit: user-shortens-band-name
+kind: text-edit
+actor: user
+note: The organiser shortens the band name in the visible list only; the JSON-LD keeps the old name.
+---
+<section class="event-card" sid="card">
+  <div class="event-card__body">
+    <h2 sid="name">Cotswold Folk Weekend</h2>
+    <p class="when" sid="when"><time datetime="2026-07-17">17</time> to <time datetime="2026-07-19">19 July 2026</time>, Cirencester Park</p>
+    <ul class="lineup" sid="lineup">
+      <li sid="p-ola">Ola Saint-Jean Trio</li>
+      <li sid="p-harrow">Harrow Lane</li>
+      <li sid="p-ffion">Ffion Rees</li>
+    </ul>
+    <a class="tickets" href="https://cotswoldfolk.org.uk/tickets" sid="tickets">Weekend tickets</a>
+  </div>
+  <script type="application/ld+json" sid="ld">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicEvent",
+    "name": "Cotswold Folk Weekend",
+    "startDate": "2026-07-17",
+    "endDate": "2026-07-19",
+    "location": {"@type": "Place", "name": "Cirencester Park"},
+    "performer": [
+      {"@type": "MusicGroup", "name": "Ola Saint-Jean Trio"},
+      {"@type": "MusicGroup", "name": "The Harrow Lane Band"},
+      {"@type": "Person", "name": "Ffion Rees"}
+    ]
+  }
+  </script>
+</section>
+
+--- both: user-moves-weekend-later + editor-adds-performer
+<section class="event-card" sid="card">
+  <div class="event-card__body">
+    <h2 sid="name">Cotswold Folk Weekend</h2>
+    <p class="when" sid="when"><time datetime="2026-07-24">24</time> to <time datetime="2026-07-26">26 July 2026</time>, Cirencester Park</p>
+    <ul class="lineup" sid="lineup">
+      <li sid="p-ola">Ola Saint-Jean Trio</li>
+      <li sid="p-harrow">The Harrow Lane Band</li>
+      <li sid="p-ffion">Ffion Rees</li>
+      <li sid="p-mari">Mari Tanaka, fiddle</li>
+    </ul>
+    <a class="tickets" href="https://cotswoldfolk.org.uk/tickets" sid="tickets">Weekend tickets</a>
+  </div>
+  <script type="application/ld+json" sid="ld">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicEvent",
+    "name": "Cotswold Folk Weekend",
+    "startDate": "2026-07-24",
+    "endDate": "2026-07-26",
+    "location": {"@type": "Place", "name": "Cirencester Park"},
+    "performer": [
+      {"@type": "MusicGroup", "name": "Ola Saint-Jean Trio"},
+      {"@type": "MusicGroup", "name": "The Harrow Lane Band"},
+      {"@type": "Person", "name": "Ffion Rees"},
+      {"@type": "Person", "name": "Mari Tanaka, fiddle"}
+    ]
+  }
+  </script>
+</section>
+
+=== base: plumber-testimonials-style-block
+context: A testimonials block for a plumbing firm that carries its own style element above three quotes.
+tags: style-block, repeated-siblings, pretty-printed
+
+--- before
+<div class="quotes">
+  <style>
+    .quotes { display: grid; gap: 16px; }
+    .quote { padding: 16px 20px; background: #F4F1EA; border-radius: 4px; }
+    .quote__text { font: italic 18px/1.5 Georgia, serif; margin: 0 0 8px; }
+    .quote__who { font: 600 14px/1.4 system-ui, sans-serif; color: #5B5246; }
+    @media (min-width: 720px) { .quotes { grid-template-columns: 1fr 1fr; } }
+  </style>
+  <blockquote class="quote" sid="q1"><p class="quote__text">They fixed our boiler on Christmas Eve and didn't charge a call-out fee.</p><footer class="quote__who"><cite>Margaret</cite>, Keighley</footer></blockquote>
+  <blockquote class="quote" sid="q2"><p class="quote__text">Turned up when they said, tidied up after, and explained everything.</p><footer class="quote__who"><cite>Imran</cite>, Bingley</footer></blockquote>
+  <blockquote class="quote" sid="q3"><p class="quote__text">Fair price, no upselling. We have used them for nine years.</p><footer class="quote__who"><cite>The Walshes</cite>, Shipley</footer></blockquote>
+</div>
+
+--- edit: editor-changes-quote-padding
+kind: text-edit
+actor: editor
+note: Someone changes the padding and background inside the .quote rule of the style block.
+---
+<div class="quotes">
+  <style>
+    .quotes { display: grid; gap: 16px; }
+    .quote { padding: 20px 24px; background: #EFE9DC; border-radius: 4px; }
+    .quote__text { font: italic 18px/1.5 Georgia, serif; margin: 0 0 8px; }
+    .quote__who { font: 600 14px/1.4 system-ui, sans-serif; color: #5B5246; }
+    @media (min-width: 720px) { .quotes { grid-template-columns: 1fr 1fr; } }
+  </style>
+  <blockquote class="quote" sid="q1"><p class="quote__text">They fixed our boiler on Christmas Eve and didn't charge a call-out fee.</p><footer class="quote__who"><cite>Margaret</cite>, Keighley</footer></blockquote>
+  <blockquote class="quote" sid="q2"><p class="quote__text">Turned up when they said, tidied up after, and explained everything.</p><footer class="quote__who"><cite>Imran</cite>, Bingley</footer></blockquote>
+  <blockquote class="quote" sid="q3"><p class="quote__text">Fair price, no upselling. We have used them for nine years.</p><footer class="quote__who"><cite>The Walshes</cite>, Shipley</footer></blockquote>
+</div>
+
+--- edit: agent-renames-to-testimonial
+kind: attr-change, text-edit, multi
+actor: agent
+note: An agent renames the quote classes to testimonial classes, both in the style rules and on the elements.
+---
+<div class="quotes">
+  <style>
+    .quotes { display: grid; gap: 16px; }
+    .testimonial { padding: 16px 20px; background: #F4F1EA; border-radius: 4px; }
+    .testimonial__body { font: italic 18px/1.5 Georgia, serif; margin: 0 0 8px; }
+    .testimonial__author { font: 600 14px/1.4 system-ui, sans-serif; color: #5B5246; }
+    @media (min-width: 720px) { .quotes { grid-template-columns: 1fr 1fr; } }
+  </style>
+  <blockquote class="testimonial" sid="q1"><p class="testimonial__body">They fixed our boiler on Christmas Eve and didn't charge a call-out fee.</p><footer class="testimonial__author"><cite>Margaret</cite>, Keighley</footer></blockquote>
+  <blockquote class="testimonial" sid="q2"><p class="testimonial__body">Turned up when they said, tidied up after, and explained everything.</p><footer class="testimonial__author"><cite>Imran</cite>, Bingley</footer></blockquote>
+  <blockquote class="testimonial" sid="q3"><p class="testimonial__body">Fair price, no upselling. We have used them for nine years.</p><footer class="testimonial__author"><cite>The Walshes</cite>, Shipley</footer></blockquote>
+</div>
+
+--- edit: editor-reorders-css-rules
+kind: reformat
+actor: editor
+note: A stylesheet sorter moves the media query to the top and puts the rules in alphabetical order of selector.
+---
+<div class="quotes">
+  <style>
+    @media (min-width: 720px) { .quotes { grid-template-columns: 1fr 1fr; } }
+    .quote { padding: 16px 20px; background: #F4F1EA; border-radius: 4px; }
+    .quote__text { font: italic 18px/1.5 Georgia, serif; margin: 0 0 8px; }
+    .quote__who { font: 600 14px/1.4 system-ui, sans-serif; color: #5B5246; }
+    .quotes { display: grid; gap: 16px; }
+  </style>
+  <blockquote class="quote" sid="q1"><p class="quote__text">They fixed our boiler on Christmas Eve and didn't charge a call-out fee.</p><footer class="quote__who"><cite>Margaret</cite>, Keighley</footer></blockquote>
+  <blockquote class="quote" sid="q2"><p class="quote__text">Turned up when they said, tidied up after, and explained everything.</p><footer class="quote__who"><cite>Imran</cite>, Bingley</footer></blockquote>
+  <blockquote class="quote" sid="q3"><p class="quote__text">Fair price, no upselling. We have used them for nine years.</p><footer class="quote__who"><cite>The Walshes</cite>, Shipley</footer></blockquote>
+</div>
+
+--- edit: user-drags-walshes-first
+kind: reorder
+actor: user
+note: The owner drags the third testimonial to the top.
+---
+<div class="quotes">
+  <style>
+    .quotes { display: grid; gap: 16px; }
+    .quote { padding: 16px 20px; background: #F4F1EA; border-radius: 4px; }
+    .quote__text { font: italic 18px/1.5 Georgia, serif; margin: 0 0 8px; }
+    .quote__who { font: 600 14px/1.4 system-ui, sans-serif; color: #5B5246; }
+    @media (min-width: 720px) { .quotes { grid-template-columns: 1fr 1fr; } }
+  </style>
+  <blockquote class="quote" sid="q3"><p class="quote__text">Fair price, no upselling. We have used them for nine years.</p><footer class="quote__who"><cite>The Walshes</cite>, Shipley</footer></blockquote>
+  <blockquote class="quote" sid="q1"><p class="quote__text">They fixed our boiler on Christmas Eve and didn't charge a call-out fee.</p><footer class="quote__who"><cite>Margaret</cite>, Keighley</footer></blockquote>
+  <blockquote class="quote" sid="q2"><p class="quote__text">Turned up when they said, tidied up after, and explained everything.</p><footer class="quote__who"><cite>Imran</cite>, Bingley</footer></blockquote>
+</div>
+
+--- edit: user-edits-imran-quote
+kind: text-insert
+actor: user
+note: The owner adds three words to the second quote.
+---
+<div class="quotes">
+  <style>
+    .quotes { display: grid; gap: 16px; }
+    .quote { padding: 16px 20px; background: #F4F1EA; border-radius: 4px; }
+    .quote__text { font: italic 18px/1.5 Georgia, serif; margin: 0 0 8px; }
+    .quote__who { font: 600 14px/1.4 system-ui, sans-serif; color: #5B5246; }
+    @media (min-width: 720px) { .quotes { grid-template-columns: 1fr 1fr; } }
+  </style>
+  <blockquote class="quote" sid="q1"><p class="quote__text">They fixed our boiler on Christmas Eve and didn't charge a call-out fee.</p><footer class="quote__who"><cite>Margaret</cite>, Keighley</footer></blockquote>
+  <blockquote class="quote" sid="q2"><p class="quote__text">Turned up when they said, tidied up after, and explained everything they did.</p><footer class="quote__who"><cite>Imran</cite>, Bingley</footer></blockquote>
+  <blockquote class="quote" sid="q3"><p class="quote__text">Fair price, no upselling. We have used them for nine years.</p><footer class="quote__who"><cite>The Walshes</cite>, Shipley</footer></blockquote>
+</div>
+
+--- edit: app-adds-star-ratings
+kind: insert-element, text-insert, multi
+actor: app
+note: The reviews plugin puts a five-star span at the start of each quote and adds a matching rule to the end of the style block.
+---
+<div class="quotes">
+  <style>
+    .quotes { display: grid; gap: 16px; }
+    .quote { padding: 16px 20px; background: #F4F1EA; border-radius: 4px; }
+    .quote__text { font: italic 18px/1.5 Georgia, serif; margin: 0 0 8px; }
+    .quote__who { font: 600 14px/1.4 system-ui, sans-serif; color: #5B5246; }
+    @media (min-width: 720px) { .quotes { grid-template-columns: 1fr 1fr; } }
+    .quote__stars { color: #C98A1B; letter-spacing: 2px; }
+  </style>
+  <blockquote class="quote" sid="q1"><span class="quote__stars" aria-label="5 stars">★★★★★</span><p class="quote__text">They fixed our boiler on Christmas Eve and didn't charge a call-out fee.</p><footer class="quote__who"><cite>Margaret</cite>, Keighley</footer></blockquote>
+  <blockquote class="quote" sid="q2"><span class="quote__stars" aria-label="5 stars">★★★★★</span><p class="quote__text">Turned up when they said, tidied up after, and explained everything.</p><footer class="quote__who"><cite>Imran</cite>, Bingley</footer></blockquote>
+  <blockquote class="quote" sid="q3"><span class="quote__stars" aria-label="5 stars">★★★★★</span><p class="quote__text">Fair price, no upselling. We have used them for nine years.</p><footer class="quote__who"><cite>The Walshes</cite>, Shipley</footer></blockquote>
+</div>
+
+--- both: user-drags-walshes-first + editor-changes-quote-padding
+<div class="quotes">
+  <style>
+    .quotes { display: grid; gap: 16px; }
+    .quote { padding: 20px 24px; background: #EFE9DC; border-radius: 4px; }
+    .quote__text { font: italic 18px/1.5 Georgia, serif; margin: 0 0 8px; }
+    .quote__who { font: 600 14px/1.4 system-ui, sans-serif; color: #5B5246; }
+    @media (min-width: 720px) { .quotes { grid-template-columns: 1fr 1fr; } }
+  </style>
+  <blockquote class="quote" sid="q3"><p class="quote__text">Fair price, no upselling. We have used them for nine years.</p><footer class="quote__who"><cite>The Walshes</cite>, Shipley</footer></blockquote>
+  <blockquote class="quote" sid="q1"><p class="quote__text">They fixed our boiler on Christmas Eve and didn't charge a call-out fee.</p><footer class="quote__who"><cite>Margaret</cite>, Keighley</footer></blockquote>
+  <blockquote class="quote" sid="q2"><p class="quote__text">Turned up when they said, tidied up after, and explained everything.</p><footer class="quote__who"><cite>Imran</cite>, Bingley</footer></blockquote>
+</div>
+
+=== base: tip-calculator-inline-handlers
+context: A restaurant tip calculator form wired up with inline oninput, onclick and onsubmit handlers.
+tags: event-handlers, derived-values, form-state, compact
+
+--- before
+<form class="tip" onsubmit="return false"><div class="tip__card"><label class="tip__row" sid="bill-row">Bill <input class="tip__bill" type="number" value="64.50" step="0.01" oninput="calc(this.form)"></label><div class="tip__pct" role="radiogroup"><button type="button" class="pct" onclick="setPct(this.form, 10)" sid="pct-10">10%</button><button type="button" class="pct is-on" onclick="setPct(this.form, 12.5)" sid="pct-12-5">12.5%</button><button type="button" class="pct" onclick="setPct(this.form, 15)" sid="pct-15">15%</button></div><label class="tip__row" sid="people-row">Split between <input class="tip__people" type="number" value="3" min="1" oninput="calc(this.form)"></label><p class="tip__out" sid="out">Each pays <output name="each">£24.19</output></p></div></form>
+
+--- edit: user-picks-fifteen-percent
+kind: class-toggle, text-edit
+actor: user
+note: The diner taps 15%; the button highlight moves and the share per person is recalculated.
+---
+<form class="tip" onsubmit="return false"><div class="tip__card"><label class="tip__row" sid="bill-row">Bill <input class="tip__bill" type="number" value="64.50" step="0.01" oninput="calc(this.form)"></label><div class="tip__pct" role="radiogroup"><button type="button" class="pct" onclick="setPct(this.form, 10)" sid="pct-10">10%</button><button type="button" class="pct" onclick="setPct(this.form, 12.5)" sid="pct-12-5">12.5%</button><button type="button" class="pct is-on" onclick="setPct(this.form, 15)" sid="pct-15">15%</button></div><label class="tip__row" sid="people-row">Split between <input class="tip__people" type="number" value="3" min="1" oninput="calc(this.form)"></label><p class="tip__out" sid="out">Each pays <output name="each">£24.73</output></p></div></form>
+
+--- edit: user-splits-four-ways
+kind: form-state, text-edit
+actor: user
+note: The diner changes the split from 3 to 4 people and the share is recalculated.
+---
+<form class="tip" onsubmit="return false"><div class="tip__card"><label class="tip__row" sid="bill-row">Bill <input class="tip__bill" type="number" value="64.50" step="0.01" oninput="calc(this.form)"></label><div class="tip__pct" role="radiogroup"><button type="button" class="pct" onclick="setPct(this.form, 10)" sid="pct-10">10%</button><button type="button" class="pct is-on" onclick="setPct(this.form, 12.5)" sid="pct-12-5">12.5%</button><button type="button" class="pct" onclick="setPct(this.form, 15)" sid="pct-15">15%</button></div><label class="tip__row" sid="people-row">Split between <input class="tip__people" type="number" value="4" min="1" oninput="calc(this.form)"></label><p class="tip__out" sid="out">Each pays <output name="each">£18.14</output></p></div></form>
+
+--- edit: agent-removes-inline-handlers
+kind: attr-change, multi
+actor: agent
+note: An agent strips every inline event handler and puts data-action attributes in their place for one delegated listener.
+---
+<form class="tip" data-action="no-submit"><div class="tip__card"><label class="tip__row" sid="bill-row">Bill <input class="tip__bill" type="number" value="64.50" step="0.01" data-action="calc"></label><div class="tip__pct" role="radiogroup"><button type="button" class="pct" data-action="set-pct" data-pct="10" sid="pct-10">10%</button><button type="button" class="pct is-on" data-action="set-pct" data-pct="12.5" sid="pct-12-5">12.5%</button><button type="button" class="pct" data-action="set-pct" data-pct="15" sid="pct-15">15%</button></div><label class="tip__row" sid="people-row">Split between <input class="tip__people" type="number" value="3" min="1" data-action="calc"></label><p class="tip__out" sid="out">Each pays <output name="each">£24.19</output></p></div></form>
+
+--- edit: editor-rewrites-handler-arguments
+kind: attr-change
+actor: editor
+note: Someone rewrites the three onclick handlers to pass event instead of this.form.
+---
+<form class="tip" onsubmit="return false"><div class="tip__card"><label class="tip__row" sid="bill-row">Bill <input class="tip__bill" type="number" value="64.50" step="0.01" oninput="calc(this.form)"></label><div class="tip__pct" role="radiogroup"><button type="button" class="pct" onclick="setPct(event, 10)" sid="pct-10">10%</button><button type="button" class="pct is-on" onclick="setPct(event, 12.5)" sid="pct-12-5">12.5%</button><button type="button" class="pct" onclick="setPct(event, 15)" sid="pct-15">15%</button></div><label class="tip__row" sid="people-row">Split between <input class="tip__people" type="number" value="3" min="1" oninput="calc(this.form)"></label><p class="tip__out" sid="out">Each pays <output name="each">£24.19</output></p></div></form>
+
+--- edit: editor-adds-twenty-percent
+kind: duplicate, text-edit, attr-change
+actor: editor
+note: Someone copies the 15% button, pastes it after, and changes the copy to 20%.
+---
+<form class="tip" onsubmit="return false"><div class="tip__card"><label class="tip__row" sid="bill-row">Bill <input class="tip__bill" type="number" value="64.50" step="0.01" oninput="calc(this.form)"></label><div class="tip__pct" role="radiogroup"><button type="button" class="pct" onclick="setPct(this.form, 10)" sid="pct-10">10%</button><button type="button" class="pct is-on" onclick="setPct(this.form, 12.5)" sid="pct-12-5">12.5%</button><button type="button" class="pct" onclick="setPct(this.form, 15)" sid="pct-15">15%</button><button type="button" class="pct" onclick="setPct(this.form, 20)" sid="pct-20">20%</button></div><label class="tip__row" sid="people-row">Split between <input class="tip__people" type="number" value="3" min="1" oninput="calc(this.form)"></label><p class="tip__out" sid="out">Each pays <output name="each">£24.19</output></p></div></form>
+
+--- edit: app-gets-bill-from-till
+kind: form-state, text-edit
+actor: app
+note: The till sends a new bill total, which the page writes into the bill input before recalculating the share.
+---
+<form class="tip" onsubmit="return false"><div class="tip__card"><label class="tip__row" sid="bill-row">Bill <input class="tip__bill" type="number" value="71.20" step="0.01" oninput="calc(this.form)"></label><div class="tip__pct" role="radiogroup"><button type="button" class="pct" onclick="setPct(this.form, 10)" sid="pct-10">10%</button><button type="button" class="pct is-on" onclick="setPct(this.form, 12.5)" sid="pct-12-5">12.5%</button><button type="button" class="pct" onclick="setPct(this.form, 15)" sid="pct-15">15%</button></div><label class="tip__row" sid="people-row">Split between <input class="tip__people" type="number" value="3" min="1" oninput="calc(this.form)"></label><p class="tip__out" sid="out">Each pays <output name="each">£26.70</output></p></div></form>
+
+--- both: agent-removes-inline-handlers + user-splits-four-ways
+<form class="tip" data-action="no-submit"><div class="tip__card"><label class="tip__row" sid="bill-row">Bill <input class="tip__bill" type="number" value="64.50" step="0.01" data-action="calc"></label><div class="tip__pct" role="radiogroup"><button type="button" class="pct" data-action="set-pct" data-pct="10" sid="pct-10">10%</button><button type="button" class="pct is-on" data-action="set-pct" data-pct="12.5" sid="pct-12-5">12.5%</button><button type="button" class="pct" data-action="set-pct" data-pct="15" sid="pct-15">15%</button></div><label class="tip__row" sid="people-row">Split between <input class="tip__people" type="number" value="4" min="1" data-action="calc"></label><p class="tip__out" sid="out">Each pays <output name="each">£18.14</output></p></div></form>
+
+=== base: lift-log-json-and-template-scripts
+context: A strength training log widget that keeps its data in a JSON script, its row template in a Handlebars script, and renders the rows below.
+tags: json-data, inline-script, near-identical-siblings, derived-values
+
+--- before
+<div class="lift-log" data-widget="sparkline">
+  <script type="application/json" class="lift-data">{"lift":"Back squat","unit":"kg","sessions":[{"date":"2026-02-02","top":100},{"date":"2026-02-09","top":102.5},{"date":"2026-02-16","top":105},{"date":"2026-02-23","top":105}]}</script>
+  <script type="text/x-handlebars-template" class="row-tpl"><li class="session"><time>{{date}}</time> <b>{{top}} {{unit}}</b></li></script>
+  <h3 class="lift-log__title" sid="title">Back squat</h3>
+  <ol class="lift-log__list" sid="list">
+    <li class="session" sid="s1"><time>2026-02-02</time> <b>100 kg</b></li>
+    <li class="session" sid="s2"><time>2026-02-09</time> <b>102.5 kg</b></li>
+    <li class="session" sid="s3"><time>2026-02-16</time> <b>105 kg</b></li>
+    <li class="session" sid="s4"><time>2026-02-23</time> <b>105 kg</b></li>
+  </ol>
+</div>
+
+--- edit: app-logs-new-session
+kind: insert-element, text-insert
+actor: app
+note: The app logs a new session: one object is appended to the JSON array and one row to the list.
+---
+<div class="lift-log" data-widget="sparkline">
+  <script type="application/json" class="lift-data">{"lift":"Back squat","unit":"kg","sessions":[{"date":"2026-02-02","top":100},{"date":"2026-02-09","top":102.5},{"date":"2026-02-16","top":105},{"date":"2026-02-23","top":105},{"date":"2026-03-02","top":107.5}]}</script>
+  <script type="text/x-handlebars-template" class="row-tpl"><li class="session"><time>{{date}}</time> <b>{{top}} {{unit}}</b></li></script>
+  <h3 class="lift-log__title" sid="title">Back squat</h3>
+  <ol class="lift-log__list" sid="list">
+    <li class="session" sid="s1"><time>2026-02-02</time> <b>100 kg</b></li>
+    <li class="session" sid="s2"><time>2026-02-09</time> <b>102.5 kg</b></li>
+    <li class="session" sid="s3"><time>2026-02-16</time> <b>105 kg</b></li>
+    <li class="session" sid="s4"><time>2026-02-23</time> <b>105 kg</b></li>
+    <li class="session" sid="s5"><time>2026-03-02</time> <b>107.5 kg</b></li>
+  </ol>
+</div>
+
+--- edit: user-corrects-third-session
+kind: text-edit
+actor: user
+note: The lifter corrects the third session from 105 to 104 kg; the fourth session also says 105 and stays. The widget updates the JSON too.
+---
+<div class="lift-log" data-widget="sparkline">
+  <script type="application/json" class="lift-data">{"lift":"Back squat","unit":"kg","sessions":[{"date":"2026-02-02","top":100},{"date":"2026-02-09","top":102.5},{"date":"2026-02-16","top":104},{"date":"2026-02-23","top":105}]}</script>
+  <script type="text/x-handlebars-template" class="row-tpl"><li class="session"><time>{{date}}</time> <b>{{top}} {{unit}}</b></li></script>
+  <h3 class="lift-log__title" sid="title">Back squat</h3>
+  <ol class="lift-log__list" sid="list">
+    <li class="session" sid="s1"><time>2026-02-02</time> <b>100 kg</b></li>
+    <li class="session" sid="s2"><time>2026-02-09</time> <b>102.5 kg</b></li>
+    <li class="session" sid="s3"><time>2026-02-16</time> <b>104 kg</b></li>
+    <li class="session" sid="s4"><time>2026-02-23</time> <b>105 kg</b></li>
+  </ol>
+</div>
+
+--- edit: agent-pretty-prints-json
+kind: reformat
+actor: agent
+note: An agent pretty-prints the JSON inside the data script over many indented lines.
+---
+<div class="lift-log" data-widget="sparkline">
+  <script type="application/json" class="lift-data">
+    {
+      "lift": "Back squat",
+      "unit": "kg",
+      "sessions": [
+        {
+          "date": "2026-02-02",
+          "top": 100
+        },
+        {
+          "date": "2026-02-09",
+          "top": 102.5
+        },
+        {
+          "date": "2026-02-16",
+          "top": 105
+        },
+        {
+          "date": "2026-02-23",
+          "top": 105
+        }
+      ]
+    }
+  </script>
+  <script type="text/x-handlebars-template" class="row-tpl"><li class="session"><time>{{date}}</time> <b>{{top}} {{unit}}</b></li></script>
+  <h3 class="lift-log__title" sid="title">Back squat</h3>
+  <ol class="lift-log__list" sid="list">
+    <li class="session" sid="s1"><time>2026-02-02</time> <b>100 kg</b></li>
+    <li class="session" sid="s2"><time>2026-02-09</time> <b>102.5 kg</b></li>
+    <li class="session" sid="s3"><time>2026-02-16</time> <b>105 kg</b></li>
+    <li class="session" sid="s4"><time>2026-02-23</time> <b>105 kg</b></li>
+  </ol>
+</div>
+
+--- edit: editor-edits-row-template
+kind: text-edit
+actor: editor
+note: Someone adds a PR badge to the Handlebars row template, which is raw text inside a script element.
+---
+<div class="lift-log" data-widget="sparkline">
+  <script type="application/json" class="lift-data">{"lift":"Back squat","unit":"kg","sessions":[{"date":"2026-02-02","top":100},{"date":"2026-02-09","top":102.5},{"date":"2026-02-16","top":105},{"date":"2026-02-23","top":105}]}</script>
+  <script type="text/x-handlebars-template" class="row-tpl"><li class="session"><time>{{date}}</time> <b>{{top}} {{unit}}</b>{{#if pr}} <span class="pr">PR</span>{{/if}}</li></script>
+  <h3 class="lift-log__title" sid="title">Back squat</h3>
+  <ol class="lift-log__list" sid="list">
+    <li class="session" sid="s1"><time>2026-02-02</time> <b>100 kg</b></li>
+    <li class="session" sid="s2"><time>2026-02-09</time> <b>102.5 kg</b></li>
+    <li class="session" sid="s3"><time>2026-02-16</time> <b>105 kg</b></li>
+    <li class="session" sid="s4"><time>2026-02-23</time> <b>105 kg</b></li>
+  </ol>
+</div>
+
+--- edit: user-deletes-second-session
+kind: delete-element, text-delete
+actor: user
+note: The lifter deletes the second session; it goes from the list and from the JSON array.
+---
+<div class="lift-log" data-widget="sparkline">
+  <script type="application/json" class="lift-data">{"lift":"Back squat","unit":"kg","sessions":[{"date":"2026-02-02","top":100},{"date":"2026-02-16","top":105},{"date":"2026-02-23","top":105}]}</script>
+  <script type="text/x-handlebars-template" class="row-tpl"><li class="session"><time>{{date}}</time> <b>{{top}} {{unit}}</b></li></script>
+  <h3 class="lift-log__title" sid="title">Back squat</h3>
+  <ol class="lift-log__list" sid="list">
+    <li class="session" sid="s1"><time>2026-02-02</time> <b>100 kg</b></li>
+    <li class="session" sid="s3"><time>2026-02-16</time> <b>105 kg</b></li>
+    <li class="session" sid="s4"><time>2026-02-23</time> <b>105 kg</b></li>
+  </ol>
+</div>
+
+--- edit: app-shows-newest-first
+kind: reorder, text-edit
+actor: app
+note: The user switches the sort to newest first; the app reverses both the list and the JSON array.
+---
+<div class="lift-log" data-widget="sparkline">
+  <script type="application/json" class="lift-data">{"lift":"Back squat","unit":"kg","sessions":[{"date":"2026-02-23","top":105},{"date":"2026-02-16","top":105},{"date":"2026-02-09","top":102.5},{"date":"2026-02-02","top":100}]}</script>
+  <script type="text/x-handlebars-template" class="row-tpl"><li class="session"><time>{{date}}</time> <b>{{top}} {{unit}}</b></li></script>
+  <h3 class="lift-log__title" sid="title">Back squat</h3>
+  <ol class="lift-log__list" sid="list">
+    <li class="session" sid="s4"><time>2026-02-23</time> <b>105 kg</b></li>
+    <li class="session" sid="s3"><time>2026-02-16</time> <b>105 kg</b></li>
+    <li class="session" sid="s2"><time>2026-02-09</time> <b>102.5 kg</b></li>
+    <li class="session" sid="s1"><time>2026-02-02</time> <b>100 kg</b></li>
+  </ol>
+</div>
+
+--- both: user-corrects-third-session + editor-edits-row-template
+<div class="lift-log" data-widget="sparkline">
+  <script type="application/json" class="lift-data">{"lift":"Back squat","unit":"kg","sessions":[{"date":"2026-02-02","top":100},{"date":"2026-02-09","top":102.5},{"date":"2026-02-16","top":104},{"date":"2026-02-23","top":105}]}</script>
+  <script type="text/x-handlebars-template" class="row-tpl"><li class="session"><time>{{date}}</time> <b>{{top}} {{unit}}</b>{{#if pr}} <span class="pr">PR</span>{{/if}}</li></script>
+  <h3 class="lift-log__title" sid="title">Back squat</h3>
+  <ol class="lift-log__list" sid="list">
+    <li class="session" sid="s1"><time>2026-02-02</time> <b>100 kg</b></li>
+    <li class="session" sid="s2"><time>2026-02-09</time> <b>102.5 kg</b></li>
+    <li class="session" sid="s3"><time>2026-02-16</time> <b>104 kg</b></li>
+    <li class="session" sid="s4"><time>2026-02-23</time> <b>105 kg</b></li>
+  </ol>
+</div>

@@ -1,0 +1,731 @@
+=== base: support-ticket-textarea
+context: Support contact form with a multi-line textarea holding numbered steps and blank lines, and a live character counter.
+tags: forms, form-state, textarea, line-breaks, derived-values, pretty-printed
+
+--- before
+<form class="ticket" sid="ticket">
+  <h2>Contact support</h2>
+  <label class="field" sid="f-subject"><span>Subject</span><input type="text" name="subject" value="Exports to CSV drop the last row" maxlength="120"></label>
+  <label class="field" sid="f-priority"><span>Priority</span><select name="priority"><option>Low</option><option selected>Normal</option><option>High</option></select></label>
+  <label class="field" sid="f-body"><span>What happened?</span>
+<textarea name="body" rows="8">Steps to reproduce:
+1. Open the Orders report
+2. Filter by March
+3. Click Export, CSV
+
+Expected: 214 rows
+Actual: 213 rows (the last order is missing)</textarea></label>
+  <p class="counter" sid="counter"><output name="chars">150</output> / 2000 characters</p>
+  <label class="check" sid="c-copy"><input type="checkbox" name="copy" checked> Email me a copy</label>
+  <button type="submit" class="btn" sid="send">Send to support</button>
+</form>
+
+--- edit: add-browser-line
+kind: text-insert, text-edit
+actor: user
+note: Types a new last line, "Browser: Firefox 126", into the textarea; the counter changes.
+---
+<form class="ticket" sid="ticket">
+  <h2>Contact support</h2>
+  <label class="field" sid="f-subject"><span>Subject</span><input type="text" name="subject" value="Exports to CSV drop the last row" maxlength="120"></label>
+  <label class="field" sid="f-priority"><span>Priority</span><select name="priority"><option>Low</option><option selected>Normal</option><option>High</option></select></label>
+  <label class="field" sid="f-body"><span>What happened?</span>
+<textarea name="body" rows="8">Steps to reproduce:
+1. Open the Orders report
+2. Filter by March
+3. Click Export, CSV
+
+Expected: 214 rows
+Actual: 213 rows (the last order is missing)
+Browser: Firefox 126</textarea></label>
+  <p class="counter" sid="counter"><output name="chars">171</output> / 2000 characters</p>
+  <label class="check" sid="c-copy"><input type="checkbox" name="copy" checked> Email me a copy</label>
+  <button type="submit" class="btn" sid="send">Send to support</button>
+</form>
+
+--- edit: fix-click-export
+kind: text-edit
+actor: user
+note: Edits step 3 to read "Click Export, then choose CSV"; the counter changes.
+---
+<form class="ticket" sid="ticket">
+  <h2>Contact support</h2>
+  <label class="field" sid="f-subject"><span>Subject</span><input type="text" name="subject" value="Exports to CSV drop the last row" maxlength="120"></label>
+  <label class="field" sid="f-priority"><span>Priority</span><select name="priority"><option>Low</option><option selected>Normal</option><option>High</option></select></label>
+  <label class="field" sid="f-body"><span>What happened?</span>
+<textarea name="body" rows="8">Steps to reproduce:
+1. Open the Orders report
+2. Filter by March
+3. Click Export, then choose CSV
+
+Expected: 214 rows
+Actual: 213 rows (the last order is missing)</textarea></label>
+  <p class="counter" sid="counter"><output name="chars">162</output> / 2000 characters</p>
+  <label class="check" sid="c-copy"><input type="checkbox" name="copy" checked> Email me a copy</label>
+  <button type="submit" class="btn" sid="send">Send to support</button>
+</form>
+
+--- edit: add-step-four
+kind: text-insert
+actor: user
+note: Presses Enter after step 3 and types a fourth step.
+---
+<form class="ticket" sid="ticket">
+  <h2>Contact support</h2>
+  <label class="field" sid="f-subject"><span>Subject</span><input type="text" name="subject" value="Exports to CSV drop the last row" maxlength="120"></label>
+  <label class="field" sid="f-priority"><span>Priority</span><select name="priority"><option>Low</option><option selected>Normal</option><option>High</option></select></label>
+  <label class="field" sid="f-body"><span>What happened?</span>
+<textarea name="body" rows="8">Steps to reproduce:
+1. Open the Orders report
+2. Filter by March
+3. Click Export, CSV
+4. Open the file in a spreadsheet
+
+Expected: 214 rows
+Actual: 213 rows (the last order is missing)</textarea></label>
+  <p class="counter" sid="counter"><output name="chars">184</output> / 2000 characters</p>
+  <label class="check" sid="c-copy"><input type="checkbox" name="copy" checked> Email me a copy</label>
+  <button type="submit" class="btn" sid="send">Send to support</button>
+</form>
+
+--- edit: priority-high
+kind: form-state
+actor: user
+note: Raises the priority to High.
+---
+<form class="ticket" sid="ticket">
+  <h2>Contact support</h2>
+  <label class="field" sid="f-subject"><span>Subject</span><input type="text" name="subject" value="Exports to CSV drop the last row" maxlength="120"></label>
+  <label class="field" sid="f-priority"><span>Priority</span><select name="priority"><option>Low</option><option>Normal</option><option selected>High</option></select></label>
+  <label class="field" sid="f-body"><span>What happened?</span>
+<textarea name="body" rows="8">Steps to reproduce:
+1. Open the Orders report
+2. Filter by March
+3. Click Export, CSV
+
+Expected: 214 rows
+Actual: 213 rows (the last order is missing)</textarea></label>
+  <p class="counter" sid="counter"><output name="chars">150</output> / 2000 characters</p>
+  <label class="check" sid="c-copy"><input type="checkbox" name="copy" checked> Email me a copy</label>
+  <button type="submit" class="btn" sid="send">Send to support</button>
+</form>
+
+--- edit: agent-markdown-body
+kind: text-edit, multi
+actor: agent
+note: An agent rewrites the textarea text with bold headings and bullet points.
+---
+<form class="ticket" sid="ticket">
+  <h2>Contact support</h2>
+  <label class="field" sid="f-subject"><span>Subject</span><input type="text" name="subject" value="Exports to CSV drop the last row" maxlength="120"></label>
+  <label class="field" sid="f-priority"><span>Priority</span><select name="priority"><option>Low</option><option selected>Normal</option><option>High</option></select></label>
+  <label class="field" sid="f-body"><span>What happened?</span>
+<textarea name="body" rows="8">**Steps to reproduce**
+- Open the Orders report
+- Filter by March
+- Click Export, then CSV
+
+**Expected:** 214 rows
+**Actual:** 213 rows (the last order is missing)</textarea></label>
+  <p class="counter" sid="counter"><output name="chars">163</output> / 2000 characters</p>
+  <label class="check" sid="c-copy"><input type="checkbox" name="copy" checked> Email me a copy</label>
+  <button type="submit" class="btn" sid="send">Send to support</button>
+</form>
+
+--- edit: editor-indent-textarea
+kind: reformat, text-edit
+actor: editor
+note: An editor re-indents the source, and the formatter also indents every line of the textarea text by four spaces.
+---
+<form class="ticket" sid="ticket">
+  <h2>Contact support</h2>
+  <label class="field" sid="f-subject"><span>Subject</span><input type="text" name="subject" value="Exports to CSV drop the last row" maxlength="120"></label>
+  <label class="field" sid="f-priority"><span>Priority</span><select name="priority"><option>Low</option><option selected>Normal</option><option>High</option></select></label>
+  <label class="field" sid="f-body"><span>What happened?</span>
+<textarea name="body" rows="8">    Steps to reproduce:
+    1. Open the Orders report
+    2. Filter by March
+    3. Click Export, CSV
+
+    Expected: 214 rows
+    Actual: 213 rows (the last order is missing)</textarea></label>
+  <p class="counter" sid="counter"><output name="chars">174</output> / 2000 characters</p>
+  <label class="check" sid="c-copy"><input type="checkbox" name="copy" checked> Email me a copy</label>
+  <button type="submit" class="btn" sid="send">Send to support</button>
+</form>
+
+--- both: priority-high + add-browser-line
+<form class="ticket" sid="ticket">
+  <h2>Contact support</h2>
+  <label class="field" sid="f-subject"><span>Subject</span><input type="text" name="subject" value="Exports to CSV drop the last row" maxlength="120"></label>
+  <label class="field" sid="f-priority"><span>Priority</span><select name="priority"><option>Low</option><option>Normal</option><option selected>High</option></select></label>
+  <label class="field" sid="f-body"><span>What happened?</span>
+<textarea name="body" rows="8">Steps to reproduce:
+1. Open the Orders report
+2. Filter by March
+3. Click Export, CSV
+
+Expected: 214 rows
+Actual: 213 rows (the last order is missing)
+Browser: Firefox 126</textarea></label>
+  <p class="counter" sid="counter"><output name="chars">171</output> / 2000 characters</p>
+  <label class="check" sid="c-copy"><input type="checkbox" name="copy" checked> Email me a copy</label>
+  <button type="submit" class="btn" sid="send">Send to support</button>
+</form>
+
+=== base: poem-journal-contenteditable
+context: Journal entry with a title input, a contenteditable poem made of stanza divs with br line breaks, a mood select and a word counter. Compact markup.
+tags: forms, compact, contenteditable, line-breaks, derived-values, inline-formatting
+
+--- before
+<article class="entry" sid="entry"><input class="entry__title" type="text" name="title" value="Low tide" sid="title"><div class="entry__body" contenteditable sid="body"><div class="stanza" sid="st-1">The harbour empties out its light<br>and leaves the boats to lean on mud;</div><div class="stanza" sid="st-2">gulls stitch the shallows end to end<br>where yesterday was only flood.</div><div class="stanza" sid="st-3">I count the ropes. I count the stones.<br>I do not count the hours.</div></div><div class="entry__meta" sid="meta"><label class="mood" sid="mood">Mood <select name="mood"><option>Calm</option><option selected>Wistful</option><option>Restless</option></select></label><span class="entry__words" sid="words"><output>40</output> words</span><label class="check"><input type="checkbox" name="private" checked> Private</label></div></article>
+
+--- edit: enter-splits-stanza
+kind: split-block
+actor: user
+note: Presses Enter at the end of the first line of stanza one; the browser makes a second stanza div with the rest.
+---
+<article class="entry" sid="entry"><input class="entry__title" type="text" name="title" value="Low tide" sid="title"><div class="entry__body" contenteditable sid="body"><div class="stanza" sid="st-1">The harbour empties out its light</div><div class="stanza" sid="st-1b">and leaves the boats to lean on mud;</div><div class="stanza" sid="st-2">gulls stitch the shallows end to end<br>where yesterday was only flood.</div><div class="stanza" sid="st-3">I count the ropes. I count the stones.<br>I do not count the hours.</div></div><div class="entry__meta" sid="meta"><label class="mood" sid="mood">Mood <select name="mood"><option>Calm</option><option selected>Wistful</option><option>Restless</option></select></label><span class="entry__words" sid="words"><output>40</output> words</span><label class="check"><input type="checkbox" name="private" checked> Private</label></div></article>
+
+--- edit: backspace-joins-stanzas
+kind: join-block, text-edit
+actor: user
+note: Presses Backspace at the start of stanza three; its text is appended to stanza two without a space, so "flood.I" becomes one word.
+---
+<article class="entry" sid="entry"><input class="entry__title" type="text" name="title" value="Low tide" sid="title"><div class="entry__body" contenteditable sid="body"><div class="stanza" sid="st-1">The harbour empties out its light<br>and leaves the boats to lean on mud;</div><div class="stanza" sid="st-2">gulls stitch the shallows end to end<br>where yesterday was only flood.I count the ropes. I count the stones.<br>I do not count the hours.</div></div><div class="entry__meta" sid="meta"><label class="mood" sid="mood">Mood <select name="mood"><option>Calm</option><option selected>Wistful</option><option>Restless</option></select></label><span class="entry__words" sid="words"><output>39</output> words</span><label class="check"><input type="checkbox" name="private" checked> Private</label></div></article>
+
+--- edit: bold-gulls
+kind: format-inline
+actor: user
+note: Selects "gulls" and makes it bold.
+---
+<article class="entry" sid="entry"><input class="entry__title" type="text" name="title" value="Low tide" sid="title"><div class="entry__body" contenteditable sid="body"><div class="stanza" sid="st-1">The harbour empties out its light<br>and leaves the boats to lean on mud;</div><div class="stanza" sid="st-2"><b>gulls</b> stitch the shallows end to end<br>where yesterday was only flood.</div><div class="stanza" sid="st-3">I count the ropes. I count the stones.<br>I do not count the hours.</div></div><div class="entry__meta" sid="meta"><label class="mood" sid="mood">Mood <select name="mood"><option>Calm</option><option selected>Wistful</option><option>Restless</option></select></label><span class="entry__words" sid="words"><output>40</output> words</span><label class="check"><input type="checkbox" name="private" checked> Private</label></div></article>
+
+--- edit: delete-last-line
+kind: text-delete
+actor: user
+note: Selects the last line of the poem and deletes it, together with its line break; the word count drops.
+---
+<article class="entry" sid="entry"><input class="entry__title" type="text" name="title" value="Low tide" sid="title"><div class="entry__body" contenteditable sid="body"><div class="stanza" sid="st-1">The harbour empties out its light<br>and leaves the boats to lean on mud;</div><div class="stanza" sid="st-2">gulls stitch the shallows end to end<br>where yesterday was only flood.</div><div class="stanza" sid="st-3">I count the ropes. I count the stones.</div></div><div class="entry__meta" sid="meta"><label class="mood" sid="mood">Mood <select name="mood"><option>Calm</option><option selected>Wistful</option><option>Restless</option></select></label><span class="entry__words" sid="words"><output>34</output> words</span><label class="check"><input type="checkbox" name="private" checked> Private</label></div></article>
+
+--- edit: agent-lines-as-spans
+kind: restructure, wrap
+actor: agent
+note: An agent wraps every poem line in a span with class "line" and drops the br tags.
+---
+<article class="entry" sid="entry"><input class="entry__title" type="text" name="title" value="Low tide" sid="title"><div class="entry__body" contenteditable sid="body"><div class="stanza" sid="st-1"><span class="line">The harbour empties out its light</span><span class="line">and leaves the boats to lean on mud;</span></div><div class="stanza" sid="st-2"><span class="line">gulls stitch the shallows end to end</span><span class="line">where yesterday was only flood.</span></div><div class="stanza" sid="st-3"><span class="line">I count the ropes. I count the stones.</span><span class="line">I do not count the hours.</span></div></div><div class="entry__meta" sid="meta"><label class="mood" sid="mood">Mood <select name="mood"><option>Calm</option><option selected>Wistful</option><option>Restless</option></select></label><span class="entry__words" sid="words"><output>40</output> words</span><label class="check"><input type="checkbox" name="private" checked> Private</label></div></article>
+
+--- edit: editor-retitle
+kind: text-edit
+actor: editor
+note: An editor changes the title to "Low tide at Cobh".
+---
+<article class="entry" sid="entry"><input class="entry__title" type="text" name="title" value="Low tide at Cobh" sid="title"><div class="entry__body" contenteditable sid="body"><div class="stanza" sid="st-1">The harbour empties out its light<br>and leaves the boats to lean on mud;</div><div class="stanza" sid="st-2">gulls stitch the shallows end to end<br>where yesterday was only flood.</div><div class="stanza" sid="st-3">I count the ropes. I count the stones.<br>I do not count the hours.</div></div><div class="entry__meta" sid="meta"><label class="mood" sid="mood">Mood <select name="mood"><option>Calm</option><option selected>Wistful</option><option>Restless</option></select></label><span class="entry__words" sid="words"><output>40</output> words</span><label class="check"><input type="checkbox" name="private" checked> Private</label></div></article>
+
+--- both: bold-gulls + editor-retitle
+<article class="entry" sid="entry"><input class="entry__title" type="text" name="title" value="Low tide at Cobh" sid="title"><div class="entry__body" contenteditable sid="body"><div class="stanza" sid="st-1">The harbour empties out its light<br>and leaves the boats to lean on mud;</div><div class="stanza" sid="st-2"><b>gulls</b> stitch the shallows end to end<br>where yesterday was only flood.</div><div class="stanza" sid="st-3">I count the ropes. I count the stones.<br>I do not count the hours.</div></div><div class="entry__meta" sid="meta"><label class="mood" sid="mood">Mood <select name="mood"><option>Calm</option><option selected>Wistful</option><option>Restless</option></select></label><span class="entry__words" sid="words"><output>40</output> words</span><label class="check"><input type="checkbox" name="private" checked> Private</label></div></article>
+
+=== base: mortgage-calculator-outputs
+context: Mortgage estimate form: four number inputs and four output fields that are all derived from them (loan, monthly payment, total repaid, interest).
+tags: forms, form-state, derived-values, calculated-fields, pretty-printed
+
+--- before
+<form class="mortgage" sid="mortgage">
+  <h2>Mortgage estimate</h2>
+  <fieldset class="inputs" sid="inputs">
+    <legend>Your numbers</legend>
+    <label class="field" sid="in-price"><span>Home price (€)</span><input type="number" name="price" value="320000" step="1000"></label>
+    <label class="field" sid="in-deposit"><span>Deposit (€)</span><input type="number" name="deposit" value="64000" step="1000"></label>
+    <label class="field" sid="in-rate"><span>Interest rate (%)</span><input type="number" name="rate" value="4.2" step="0.05"></label>
+    <label class="field" sid="in-term"><span>Term (years)</span><input type="number" name="term" value="25" min="5" max="40"></label>
+  </fieldset>
+  <fieldset class="results" sid="results">
+    <legend>What you would pay</legend>
+    <dl>
+      <dt>Loan amount</dt><dd sid="out-loan"><output name="loan">€256,000</output></dd>
+      <dt>Monthly payment</dt><dd sid="out-monthly"><output name="monthly">€1,379.69</output></dd>
+      <dt>Total repaid</dt><dd sid="out-total"><output name="total">€413,908</output></dd>
+      <dt>Total interest</dt><dd sid="out-interest"><output name="interest">€157,908</output></dd>
+    </dl>
+  </fieldset>
+</form>
+
+--- edit: price-350k
+kind: form-state, text-edit
+actor: user
+note: Raises the home price to 350000; all four outputs recompute.
+---
+<form class="mortgage" sid="mortgage">
+  <h2>Mortgage estimate</h2>
+  <fieldset class="inputs" sid="inputs">
+    <legend>Your numbers</legend>
+    <label class="field" sid="in-price"><span>Home price (€)</span><input type="number" name="price" value="350000" step="1000"></label>
+    <label class="field" sid="in-deposit"><span>Deposit (€)</span><input type="number" name="deposit" value="64000" step="1000"></label>
+    <label class="field" sid="in-rate"><span>Interest rate (%)</span><input type="number" name="rate" value="4.2" step="0.05"></label>
+    <label class="field" sid="in-term"><span>Term (years)</span><input type="number" name="term" value="25" min="5" max="40"></label>
+  </fieldset>
+  <fieldset class="results" sid="results">
+    <legend>What you would pay</legend>
+    <dl>
+      <dt>Loan amount</dt><dd sid="out-loan"><output name="loan">€286,000</output></dd>
+      <dt>Monthly payment</dt><dd sid="out-monthly"><output name="monthly">€1,541.38</output></dd>
+      <dt>Total repaid</dt><dd sid="out-total"><output name="total">€462,413</output></dd>
+      <dt>Total interest</dt><dd sid="out-interest"><output name="interest">€176,413</output></dd>
+    </dl>
+  </fieldset>
+</form>
+
+--- edit: deposit-80k
+kind: form-state, text-edit
+actor: user
+note: Raises the deposit to 80000; all four outputs recompute.
+---
+<form class="mortgage" sid="mortgage">
+  <h2>Mortgage estimate</h2>
+  <fieldset class="inputs" sid="inputs">
+    <legend>Your numbers</legend>
+    <label class="field" sid="in-price"><span>Home price (€)</span><input type="number" name="price" value="320000" step="1000"></label>
+    <label class="field" sid="in-deposit"><span>Deposit (€)</span><input type="number" name="deposit" value="80000" step="1000"></label>
+    <label class="field" sid="in-rate"><span>Interest rate (%)</span><input type="number" name="rate" value="4.2" step="0.05"></label>
+    <label class="field" sid="in-term"><span>Term (years)</span><input type="number" name="term" value="25" min="5" max="40"></label>
+  </fieldset>
+  <fieldset class="results" sid="results">
+    <legend>What you would pay</legend>
+    <dl>
+      <dt>Loan amount</dt><dd sid="out-loan"><output name="loan">€240,000</output></dd>
+      <dt>Monthly payment</dt><dd sid="out-monthly"><output name="monthly">€1,293.46</output></dd>
+      <dt>Total repaid</dt><dd sid="out-total"><output name="total">€388,038</output></dd>
+      <dt>Total interest</dt><dd sid="out-interest"><output name="interest">€148,038</output></dd>
+    </dl>
+  </fieldset>
+</form>
+
+--- edit: term-30
+kind: form-state, text-edit
+actor: user
+note: Changes the term to 30 years; the payment drops and the interest grows.
+---
+<form class="mortgage" sid="mortgage">
+  <h2>Mortgage estimate</h2>
+  <fieldset class="inputs" sid="inputs">
+    <legend>Your numbers</legend>
+    <label class="field" sid="in-price"><span>Home price (€)</span><input type="number" name="price" value="320000" step="1000"></label>
+    <label class="field" sid="in-deposit"><span>Deposit (€)</span><input type="number" name="deposit" value="64000" step="1000"></label>
+    <label class="field" sid="in-rate"><span>Interest rate (%)</span><input type="number" name="rate" value="4.2" step="0.05"></label>
+    <label class="field" sid="in-term"><span>Term (years)</span><input type="number" name="term" value="30" min="5" max="40"></label>
+  </fieldset>
+  <fieldset class="results" sid="results">
+    <legend>What you would pay</legend>
+    <dl>
+      <dt>Loan amount</dt><dd sid="out-loan"><output name="loan">€256,000</output></dd>
+      <dt>Monthly payment</dt><dd sid="out-monthly"><output name="monthly">€1,251.88</output></dd>
+      <dt>Total repaid</dt><dd sid="out-total"><output name="total">€450,678</output></dd>
+      <dt>Total interest</dt><dd sid="out-interest"><output name="interest">€194,678</output></dd>
+    </dl>
+  </fieldset>
+</form>
+
+--- edit: app-rate-refresh
+kind: form-state, text-edit
+actor: app
+note: A rate feed updates the interest rate to 4.45 and the outputs recompute.
+---
+<form class="mortgage" sid="mortgage">
+  <h2>Mortgage estimate</h2>
+  <fieldset class="inputs" sid="inputs">
+    <legend>Your numbers</legend>
+    <label class="field" sid="in-price"><span>Home price (€)</span><input type="number" name="price" value="320000" step="1000"></label>
+    <label class="field" sid="in-deposit"><span>Deposit (€)</span><input type="number" name="deposit" value="64000" step="1000"></label>
+    <label class="field" sid="in-rate"><span>Interest rate (%)</span><input type="number" name="rate" value="4.45" step="0.05"></label>
+    <label class="field" sid="in-term"><span>Term (years)</span><input type="number" name="term" value="25" min="5" max="40"></label>
+  </fieldset>
+  <fieldset class="results" sid="results">
+    <legend>What you would pay</legend>
+    <dl>
+      <dt>Loan amount</dt><dd sid="out-loan"><output name="loan">€256,000</output></dd>
+      <dt>Monthly payment</dt><dd sid="out-monthly"><output name="monthly">€1,415.68</output></dd>
+      <dt>Total repaid</dt><dd sid="out-total"><output name="total">€424,703</output></dd>
+      <dt>Total interest</dt><dd sid="out-interest"><output name="interest">€168,703</output></dd>
+    </dl>
+  </fieldset>
+</form>
+
+--- edit: agent-add-overpayment
+kind: insert-element
+actor: agent
+note: An agent adds a Monthly overpayment input after Term (outputs unchanged, since the value is 0).
+---
+<form class="mortgage" sid="mortgage">
+  <h2>Mortgage estimate</h2>
+  <fieldset class="inputs" sid="inputs">
+    <legend>Your numbers</legend>
+    <label class="field" sid="in-price"><span>Home price (€)</span><input type="number" name="price" value="320000" step="1000"></label>
+    <label class="field" sid="in-deposit"><span>Deposit (€)</span><input type="number" name="deposit" value="64000" step="1000"></label>
+    <label class="field" sid="in-rate"><span>Interest rate (%)</span><input type="number" name="rate" value="4.2" step="0.05"></label>
+    <label class="field" sid="in-term"><span>Term (years)</span><input type="number" name="term" value="25" min="5" max="40"></label>
+    <label class="field" sid="in-over"><span>Monthly overpayment (€)</span><input type="number" name="over" value="0" step="50"></label>
+  </fieldset>
+  <fieldset class="results" sid="results">
+    <legend>What you would pay</legend>
+    <dl>
+      <dt>Loan amount</dt><dd sid="out-loan"><output name="loan">€256,000</output></dd>
+      <dt>Monthly payment</dt><dd sid="out-monthly"><output name="monthly">€1,379.69</output></dd>
+      <dt>Total repaid</dt><dd sid="out-total"><output name="total">€413,908</output></dd>
+      <dt>Total interest</dt><dd sid="out-interest"><output name="interest">€157,908</output></dd>
+    </dl>
+  </fieldset>
+</form>
+
+--- edit: editor-dollar-signs
+kind: text-edit
+actor: editor
+note: An editor replaces every euro sign with a dollar sign in labels and outputs.
+---
+<form class="mortgage" sid="mortgage">
+  <h2>Mortgage estimate</h2>
+  <fieldset class="inputs" sid="inputs">
+    <legend>Your numbers</legend>
+    <label class="field" sid="in-price"><span>Home price ($)</span><input type="number" name="price" value="320000" step="1000"></label>
+    <label class="field" sid="in-deposit"><span>Deposit ($)</span><input type="number" name="deposit" value="64000" step="1000"></label>
+    <label class="field" sid="in-rate"><span>Interest rate (%)</span><input type="number" name="rate" value="4.2" step="0.05"></label>
+    <label class="field" sid="in-term"><span>Term (years)</span><input type="number" name="term" value="25" min="5" max="40"></label>
+  </fieldset>
+  <fieldset class="results" sid="results">
+    <legend>What you would pay</legend>
+    <dl>
+      <dt>Loan amount</dt><dd sid="out-loan"><output name="loan">$256,000</output></dd>
+      <dt>Monthly payment</dt><dd sid="out-monthly"><output name="monthly">$1,379.69</output></dd>
+      <dt>Total repaid</dt><dd sid="out-total"><output name="total">$413,908</output></dd>
+      <dt>Total interest</dt><dd sid="out-interest"><output name="interest">$157,908</output></dd>
+    </dl>
+  </fieldset>
+</form>
+
+--- both: term-30 + editor-dollar-signs
+<form class="mortgage" sid="mortgage">
+  <h2>Mortgage estimate</h2>
+  <fieldset class="inputs" sid="inputs">
+    <legend>Your numbers</legend>
+    <label class="field" sid="in-price"><span>Home price ($)</span><input type="number" name="price" value="320000" step="1000"></label>
+    <label class="field" sid="in-deposit"><span>Deposit ($)</span><input type="number" name="deposit" value="64000" step="1000"></label>
+    <label class="field" sid="in-rate"><span>Interest rate (%)</span><input type="number" name="rate" value="4.2" step="0.05"></label>
+    <label class="field" sid="in-term"><span>Term (years)</span><input type="number" name="term" value="30" min="5" max="40"></label>
+  </fieldset>
+  <fieldset class="results" sid="results">
+    <legend>What you would pay</legend>
+    <dl>
+      <dt>Loan amount</dt><dd sid="out-loan"><output name="loan">$256,000</output></dd>
+      <dt>Monthly payment</dt><dd sid="out-monthly"><output name="monthly">$1,251.88</output></dd>
+      <dt>Total repaid</dt><dd sid="out-total"><output name="total">$450,678</output></dd>
+      <dt>Total interest</dt><dd sid="out-interest"><output name="interest">$194,678</output></dd>
+    </dl>
+  </fieldset>
+</form>
+
+=== base: meeting-notes-three-textareas
+context: Meeting notes form with three textareas (agenda, decisions, action items) whose line breaks and numbering matter, plus an attendees field and a saved stamp.
+tags: forms, form-state, textarea, line-breaks, repeated-siblings, pretty-printed
+
+--- before
+<form class="notes" sid="notes">
+  <header class="notes__head" sid="head">
+    <input class="notes__title" type="text" name="title" value="Product sync, 9 March" sid="title">
+    <label class="attendees" sid="attendees">Attendees <input type="text" name="attendees" value="Ines, Kofi, Marta, Dev" sid="in-attendees"></label>
+  </header>
+  <label class="block" sid="b-agenda"><span>Agenda</span>
+<textarea name="agenda" rows="4">1. Launch checklist
+2. Pricing page copy
+3. Support rota for April</textarea></label>
+  <label class="block" sid="b-decisions"><span>Decisions</span>
+<textarea name="decisions" rows="4">- Launch moves to 24 March
+- Keep the free plan limit at 3 projects</textarea></label>
+  <label class="block" sid="b-actions"><span>Action items</span>
+<textarea name="actions" rows="5">Ines: draft launch email (Fri)
+Kofi: update pricing table
+Marta: book support rota
+Dev: fix export bug (see ticket #418)</textarea></label>
+  <p class="notes__saved" sid="saved">Saved 14:02</p>
+</form>
+
+--- edit: add-action-line
+kind: text-insert
+actor: user
+note: Types a new last line in the action items textarea.
+---
+<form class="notes" sid="notes">
+  <header class="notes__head" sid="head">
+    <input class="notes__title" type="text" name="title" value="Product sync, 9 March" sid="title">
+    <label class="attendees" sid="attendees">Attendees <input type="text" name="attendees" value="Ines, Kofi, Marta, Dev" sid="in-attendees"></label>
+  </header>
+  <label class="block" sid="b-agenda"><span>Agenda</span>
+<textarea name="agenda" rows="4">1. Launch checklist
+2. Pricing page copy
+3. Support rota for April</textarea></label>
+  <label class="block" sid="b-decisions"><span>Decisions</span>
+<textarea name="decisions" rows="4">- Launch moves to 24 March
+- Keep the free plan limit at 3 projects</textarea></label>
+  <label class="block" sid="b-actions"><span>Action items</span>
+<textarea name="actions" rows="5">Ines: draft launch email (Fri)
+Kofi: update pricing table
+Marta: book support rota
+Dev: fix export bug (see ticket #418)
+Ines: send the recap to the team</textarea></label>
+  <p class="notes__saved" sid="saved">Saved 14:02</p>
+</form>
+
+--- edit: move-launch-date
+kind: text-edit
+actor: user
+note: Changes the launch date in the decisions textarea from 24 March to 31 March.
+---
+<form class="notes" sid="notes">
+  <header class="notes__head" sid="head">
+    <input class="notes__title" type="text" name="title" value="Product sync, 9 March" sid="title">
+    <label class="attendees" sid="attendees">Attendees <input type="text" name="attendees" value="Ines, Kofi, Marta, Dev" sid="in-attendees"></label>
+  </header>
+  <label class="block" sid="b-agenda"><span>Agenda</span>
+<textarea name="agenda" rows="4">1. Launch checklist
+2. Pricing page copy
+3. Support rota for April</textarea></label>
+  <label class="block" sid="b-decisions"><span>Decisions</span>
+<textarea name="decisions" rows="4">- Launch moves to 31 March
+- Keep the free plan limit at 3 projects</textarea></label>
+  <label class="block" sid="b-actions"><span>Action items</span>
+<textarea name="actions" rows="5">Ines: draft launch email (Fri)
+Kofi: update pricing table
+Marta: book support rota
+Dev: fix export bug (see ticket #418)</textarea></label>
+  <p class="notes__saved" sid="saved">Saved 14:02</p>
+</form>
+
+--- edit: delete-agenda-item
+kind: text-delete, text-edit
+actor: user
+note: Deletes the pricing page line from the agenda textarea and renumbers the last item.
+---
+<form class="notes" sid="notes">
+  <header class="notes__head" sid="head">
+    <input class="notes__title" type="text" name="title" value="Product sync, 9 March" sid="title">
+    <label class="attendees" sid="attendees">Attendees <input type="text" name="attendees" value="Ines, Kofi, Marta, Dev" sid="in-attendees"></label>
+  </header>
+  <label class="block" sid="b-agenda"><span>Agenda</span>
+<textarea name="agenda" rows="4">1. Launch checklist
+2. Support rota for April</textarea></label>
+  <label class="block" sid="b-decisions"><span>Decisions</span>
+<textarea name="decisions" rows="4">- Launch moves to 24 March
+- Keep the free plan limit at 3 projects</textarea></label>
+  <label class="block" sid="b-actions"><span>Action items</span>
+<textarea name="actions" rows="5">Ines: draft launch email (Fri)
+Kofi: update pricing table
+Marta: book support rota
+Dev: fix export bug (see ticket #418)</textarea></label>
+  <p class="notes__saved" sid="saved">Saved 14:02</p>
+</form>
+
+--- edit: add-attendee
+kind: form-state
+actor: user
+note: Adds Sam to the attendees field.
+---
+<form class="notes" sid="notes">
+  <header class="notes__head" sid="head">
+    <input class="notes__title" type="text" name="title" value="Product sync, 9 March" sid="title">
+    <label class="attendees" sid="attendees">Attendees <input type="text" name="attendees" value="Ines, Kofi, Marta, Dev, Sam" sid="in-attendees"></label>
+  </header>
+  <label class="block" sid="b-agenda"><span>Agenda</span>
+<textarea name="agenda" rows="4">1. Launch checklist
+2. Pricing page copy
+3. Support rota for April</textarea></label>
+  <label class="block" sid="b-decisions"><span>Decisions</span>
+<textarea name="decisions" rows="4">- Launch moves to 24 March
+- Keep the free plan limit at 3 projects</textarea></label>
+  <label class="block" sid="b-actions"><span>Action items</span>
+<textarea name="actions" rows="5">Ines: draft launch email (Fri)
+Kofi: update pricing table
+Marta: book support rota
+Dev: fix export bug (see ticket #418)</textarea></label>
+  <p class="notes__saved" sid="saved">Saved 14:02</p>
+</form>
+
+--- edit: agent-checkbox-actions
+kind: text-edit, multi
+actor: agent
+note: An agent rewrites the action items as markdown task items and bolds the owner names.
+---
+<form class="notes" sid="notes">
+  <header class="notes__head" sid="head">
+    <input class="notes__title" type="text" name="title" value="Product sync, 9 March" sid="title">
+    <label class="attendees" sid="attendees">Attendees <input type="text" name="attendees" value="Ines, Kofi, Marta, Dev" sid="in-attendees"></label>
+  </header>
+  <label class="block" sid="b-agenda"><span>Agenda</span>
+<textarea name="agenda" rows="4">1. Launch checklist
+2. Pricing page copy
+3. Support rota for April</textarea></label>
+  <label class="block" sid="b-decisions"><span>Decisions</span>
+<textarea name="decisions" rows="4">- Launch moves to 24 March
+- Keep the free plan limit at 3 projects</textarea></label>
+  <label class="block" sid="b-actions"><span>Action items</span>
+<textarea name="actions" rows="5">- [ ] **Ines**: draft launch email (Fri)
+- [ ] **Kofi**: update pricing table
+- [ ] **Marta**: book support rota
+- [ ] **Dev**: fix export bug (see ticket #418)</textarea></label>
+  <p class="notes__saved" sid="saved">Saved 14:02</p>
+</form>
+
+--- edit: agent-attendees-textarea
+kind: retag, text-edit
+actor: agent
+note: An agent turns the attendees text input into a two-row textarea with one name per line.
+---
+<form class="notes" sid="notes">
+  <header class="notes__head" sid="head">
+    <input class="notes__title" type="text" name="title" value="Product sync, 9 March" sid="title">
+    <label class="attendees" sid="attendees">Attendees <textarea name="attendees" rows="2" sid="in-attendees">Ines
+Kofi
+Marta
+Dev</textarea></label>
+  </header>
+  <label class="block" sid="b-agenda"><span>Agenda</span>
+<textarea name="agenda" rows="4">1. Launch checklist
+2. Pricing page copy
+3. Support rota for April</textarea></label>
+  <label class="block" sid="b-decisions"><span>Decisions</span>
+<textarea name="decisions" rows="4">- Launch moves to 24 March
+- Keep the free plan limit at 3 projects</textarea></label>
+  <label class="block" sid="b-actions"><span>Action items</span>
+<textarea name="actions" rows="5">Ines: draft launch email (Fri)
+Kofi: update pricing table
+Marta: book support rota
+Dev: fix export bug (see ticket #418)</textarea></label>
+  <p class="notes__saved" sid="saved">Saved 14:02</p>
+</form>
+
+--- both: move-launch-date + add-attendee
+<form class="notes" sid="notes">
+  <header class="notes__head" sid="head">
+    <input class="notes__title" type="text" name="title" value="Product sync, 9 March" sid="title">
+    <label class="attendees" sid="attendees">Attendees <input type="text" name="attendees" value="Ines, Kofi, Marta, Dev, Sam" sid="in-attendees"></label>
+  </header>
+  <label class="block" sid="b-agenda"><span>Agenda</span>
+<textarea name="agenda" rows="4">1. Launch checklist
+2. Pricing page copy
+3. Support rota for April</textarea></label>
+  <label class="block" sid="b-decisions"><span>Decisions</span>
+<textarea name="decisions" rows="4">- Launch moves to 31 March
+- Keep the free plan limit at 3 projects</textarea></label>
+  <label class="block" sid="b-actions"><span>Action items</span>
+<textarea name="actions" rows="5">Ines: draft launch email (Fri)
+Kofi: update pricing table
+Marta: book support rota
+Dev: fix export bug (see ticket #418)</textarea></label>
+  <p class="notes__saved" sid="saved">Saved 14:02</p>
+</form>
+
+=== base: cover-letter-inline-inputs
+context: Cover letter editor mixing contenteditable paragraphs with inline text inputs for the recipient and sender, and a live word count.
+tags: forms, contenteditable, inline-formatting, derived-values, repeated-siblings, pretty-printed
+
+--- before
+<article class="letter" sid="letter">
+  <p class="letter__to" sid="p-to">Dear <input type="text" name="recipient" value="Ms Okoye" size="10" sid="in-to">,</p>
+  <p contenteditable class="letter__p" sid="p-1">I am writing to apply for the <strong>Studio Coordinator</strong> role at Barley &amp; Co. For the last four years I have run the booking desk at a busy ceramics studio.</p>
+  <p contenteditable class="letter__p" sid="p-2">I schedule twelve weekly classes, manage two part-time assistants and keep the kiln calendar in order.</p>
+  <p contenteditable class="letter__p" sid="p-3">I would welcome the chance to talk about how I can help your team.</p>
+  <p class="letter__sign" sid="p-sign">Yours sincerely,<br><input type="text" name="sender" value="Wen Zhao" size="12" sid="in-sender"></p>
+  <footer class="letter__meta" sid="meta"><span class="wc"><output>60</output> words</span> <label class="check"><input type="checkbox" name="spell" checked> Check spelling</label></footer>
+</article>
+
+--- edit: enter-splits-p1
+kind: split-block
+actor: user
+note: Presses Enter after "Barley & Co." in the first paragraph; the browser creates a second paragraph with the rest.
+---
+<article class="letter" sid="letter">
+  <p class="letter__to" sid="p-to">Dear <input type="text" name="recipient" value="Ms Okoye" size="10" sid="in-to">,</p>
+  <p contenteditable class="letter__p" sid="p-1">I am writing to apply for the <strong>Studio Coordinator</strong> role at Barley &amp; Co.</p>
+  <p contenteditable class="letter__p" sid="p-1b">For the last four years I have run the booking desk at a busy ceramics studio.</p>
+  <p contenteditable class="letter__p" sid="p-2">I schedule twelve weekly classes, manage two part-time assistants and keep the kiln calendar in order.</p>
+  <p contenteditable class="letter__p" sid="p-3">I would welcome the chance to talk about how I can help your team.</p>
+  <p class="letter__sign" sid="p-sign">Yours sincerely,<br><input type="text" name="sender" value="Wen Zhao" size="12" sid="in-sender"></p>
+  <footer class="letter__meta" sid="meta"><span class="wc"><output>60</output> words</span> <label class="check"><input type="checkbox" name="spell" checked> Check spelling</label></footer>
+</article>
+
+--- edit: backspace-joins-p2-p3
+kind: join-block
+actor: user
+note: Presses Backspace at the start of the last paragraph; it merges into the second one with no space between the sentences.
+---
+<article class="letter" sid="letter">
+  <p class="letter__to" sid="p-to">Dear <input type="text" name="recipient" value="Ms Okoye" size="10" sid="in-to">,</p>
+  <p contenteditable class="letter__p" sid="p-1">I am writing to apply for the <strong>Studio Coordinator</strong> role at Barley &amp; Co. For the last four years I have run the booking desk at a busy ceramics studio.</p>
+  <p contenteditable class="letter__p" sid="p-2">I schedule twelve weekly classes, manage two part-time assistants and keep the kiln calendar in order.I would welcome the chance to talk about how I can help your team.</p>
+  <p class="letter__sign" sid="p-sign">Yours sincerely,<br><input type="text" name="sender" value="Wen Zhao" size="12" sid="in-sender"></p>
+  <footer class="letter__meta" sid="meta"><span class="wc"><output>58</output> words</span> <label class="check"><input type="checkbox" name="spell" checked> Check spelling</label></footer>
+</article>
+
+--- edit: bold-kiln-calendar
+kind: format-inline
+actor: user
+note: Selects "kiln calendar" in the second paragraph and makes it bold.
+---
+<article class="letter" sid="letter">
+  <p class="letter__to" sid="p-to">Dear <input type="text" name="recipient" value="Ms Okoye" size="10" sid="in-to">,</p>
+  <p contenteditable class="letter__p" sid="p-1">I am writing to apply for the <strong>Studio Coordinator</strong> role at Barley &amp; Co. For the last four years I have run the booking desk at a busy ceramics studio.</p>
+  <p contenteditable class="letter__p" sid="p-2">I schedule twelve weekly classes, manage two part-time assistants and keep the <strong>kiln calendar</strong> in order.</p>
+  <p contenteditable class="letter__p" sid="p-3">I would welcome the chance to talk about how I can help your team.</p>
+  <p class="letter__sign" sid="p-sign">Yours sincerely,<br><input type="text" name="sender" value="Wen Zhao" size="12" sid="in-sender"></p>
+  <footer class="letter__meta" sid="meta"><span class="wc"><output>60</output> words</span> <label class="check"><input type="checkbox" name="spell" checked> Check spelling</label></footer>
+</article>
+
+--- edit: type-recipient
+kind: form-state
+actor: user
+note: Edits the recipient input to "Ms Okoye-Bello".
+---
+<article class="letter" sid="letter">
+  <p class="letter__to" sid="p-to">Dear <input type="text" name="recipient" value="Ms Okoye-Bello" size="10" sid="in-to">,</p>
+  <p contenteditable class="letter__p" sid="p-1">I am writing to apply for the <strong>Studio Coordinator</strong> role at Barley &amp; Co. For the last four years I have run the booking desk at a busy ceramics studio.</p>
+  <p contenteditable class="letter__p" sid="p-2">I schedule twelve weekly classes, manage two part-time assistants and keep the kiln calendar in order.</p>
+  <p contenteditable class="letter__p" sid="p-3">I would welcome the chance to talk about how I can help your team.</p>
+  <p class="letter__sign" sid="p-sign">Yours sincerely,<br><input type="text" name="sender" value="Wen Zhao" size="12" sid="in-sender"></p>
+  <footer class="letter__meta" sid="meta"><span class="wc"><output>60</output> words</span> <label class="check"><input type="checkbox" name="spell" checked> Check spelling</label></footer>
+</article>
+
+--- edit: agent-recipient-select
+kind: retag, restructure
+actor: agent
+note: An agent replaces the free-text recipient input with a select of three known contacts.
+---
+<article class="letter" sid="letter">
+  <p class="letter__to" sid="p-to">Dear <select name="recipient" sid="in-to"><option selected>Ms Okoye</option><option>Mr Lindqvist</option><option>Hiring team</option></select>,</p>
+  <p contenteditable class="letter__p" sid="p-1">I am writing to apply for the <strong>Studio Coordinator</strong> role at Barley &amp; Co. For the last four years I have run the booking desk at a busy ceramics studio.</p>
+  <p contenteditable class="letter__p" sid="p-2">I schedule twelve weekly classes, manage two part-time assistants and keep the kiln calendar in order.</p>
+  <p contenteditable class="letter__p" sid="p-3">I would welcome the chance to talk about how I can help your team.</p>
+  <p class="letter__sign" sid="p-sign">Yours sincerely,<br><input type="text" name="sender" value="Wen Zhao" size="12" sid="in-sender"></p>
+  <footer class="letter__meta" sid="meta"><span class="wc"><output>60</output> words</span> <label class="check"><input type="checkbox" name="spell" checked> Check spelling</label></footer>
+</article>
+
+--- edit: editor-cut-second-sentence
+kind: text-delete
+actor: editor
+note: An editor deletes the second sentence of the first paragraph; the word count drops.
+---
+<article class="letter" sid="letter">
+  <p class="letter__to" sid="p-to">Dear <input type="text" name="recipient" value="Ms Okoye" size="10" sid="in-to">,</p>
+  <p contenteditable class="letter__p" sid="p-1">I am writing to apply for the <strong>Studio Coordinator</strong> role at Barley &amp; Co.</p>
+  <p contenteditable class="letter__p" sid="p-2">I schedule twelve weekly classes, manage two part-time assistants and keep the kiln calendar in order.</p>
+  <p contenteditable class="letter__p" sid="p-3">I would welcome the chance to talk about how I can help your team.</p>
+  <p class="letter__sign" sid="p-sign">Yours sincerely,<br><input type="text" name="sender" value="Wen Zhao" size="12" sid="in-sender"></p>
+  <footer class="letter__meta" sid="meta"><span class="wc"><output>44</output> words</span> <label class="check"><input type="checkbox" name="spell" checked> Check spelling</label></footer>
+</article>
+
+--- both: type-recipient + enter-splits-p1
+<article class="letter" sid="letter">
+  <p class="letter__to" sid="p-to">Dear <input type="text" name="recipient" value="Ms Okoye-Bello" size="10" sid="in-to">,</p>
+  <p contenteditable class="letter__p" sid="p-1">I am writing to apply for the <strong>Studio Coordinator</strong> role at Barley &amp; Co.</p>
+  <p contenteditable class="letter__p" sid="p-1b">For the last four years I have run the booking desk at a busy ceramics studio.</p>
+  <p contenteditable class="letter__p" sid="p-2">I schedule twelve weekly classes, manage two part-time assistants and keep the kiln calendar in order.</p>
+  <p contenteditable class="letter__p" sid="p-3">I would welcome the chance to talk about how I can help your team.</p>
+  <p class="letter__sign" sid="p-sign">Yours sincerely,<br><input type="text" name="sender" value="Wen Zhao" size="12" sid="in-sender"></p>
+  <footer class="letter__meta" sid="meta"><span class="wc"><output>60</output> words</span> <label class="check"><input type="checkbox" name="spell" checked> Check spelling</label></footer>
+</article>

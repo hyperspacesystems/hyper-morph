@@ -1,0 +1,1117 @@
+=== base: bike-shop-workshop-queue
+context: Workshop queue page for a bike shop, built with Tailwind utility classes: a count badge, three repair jobs with status pills and an add button.
+tags: utility-classes, tailwind, repeated-siblings, long-class-lists, pretty-printed
+
+--- before
+<section class="mx-auto flex max-w-3xl flex-col gap-4 rounded-xl bg-slate-100 p-4 sm:p-6" sid="queue">
+  <header class="flex items-center justify-between border-b border-slate-200 pb-3">
+    <h2 class="text-lg font-semibold tracking-tight text-slate-900" sid="queue-title">Workshop queue</h2>
+    <span class="inline-flex items-center rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-medium text-slate-700" sid="queue-count">3 bikes</span>
+  </header>
+  <ul class="flex flex-col gap-3" sid="jobs">
+    <li class="group flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-slate-300 hover:shadow" sid="job-trek">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-slate-900">Trek Domane, size 56</p>
+        <p class="mt-1 text-xs text-slate-500">Brake bleed and new chain, for Marisol Vega</p>
+      </div>
+      <span class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ring-inset bg-amber-100 text-amber-800 ring-amber-200" sid="status-trek">Waiting for parts</span>
+    </li>
+    <li class="group flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-slate-300 hover:shadow" sid="job-surly">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-slate-900">Surly Long Haul Trucker</p>
+        <p class="mt-1 text-xs text-slate-500">Rebuild rear wheel, for Peter Lindgren</p>
+      </div>
+      <span class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ring-inset bg-sky-100 text-sky-800 ring-sky-200" sid="status-surly">In progress</span>
+    </li>
+    <li class="group flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-slate-300 hover:shadow" sid="job-bianchi">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-slate-900">Bianchi Impulso</p>
+        <p class="mt-1 text-xs text-slate-500">Full tune-up, for Soo-jin Han</p>
+      </div>
+      <span class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ring-inset bg-emerald-100 text-emerald-800 ring-emerald-200" sid="status-bianchi">Ready for pickup</span>
+    </li>
+  </ul>
+  <footer class="flex justify-end">
+    <button type="button" class="inline-flex items-center gap-2 rounded-md bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-slate-50 shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" sid="add-job">Add bike</button>
+  </footer>
+</section>
+
+--- edit: trek-parts-arrived
+kind: class-toggle, text-edit
+actor: user
+note: Moves the Trek job from Waiting for parts to In progress: three colour classes on the status pill change from amber to sky and the label changes.
+---
+<section class="mx-auto flex max-w-3xl flex-col gap-4 rounded-xl bg-slate-100 p-4 sm:p-6" sid="queue">
+  <header class="flex items-center justify-between border-b border-slate-200 pb-3">
+    <h2 class="text-lg font-semibold tracking-tight text-slate-900" sid="queue-title">Workshop queue</h2>
+    <span class="inline-flex items-center rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-medium text-slate-700" sid="queue-count">3 bikes</span>
+  </header>
+  <ul class="flex flex-col gap-3" sid="jobs">
+    <li class="group flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-slate-300 hover:shadow" sid="job-trek">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-slate-900">Trek Domane, size 56</p>
+        <p class="mt-1 text-xs text-slate-500">Brake bleed and new chain, for Marisol Vega</p>
+      </div>
+      <span class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ring-inset bg-sky-100 text-sky-800 ring-sky-200" sid="status-trek">In progress</span>
+    </li>
+    <li class="group flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-slate-300 hover:shadow" sid="job-surly">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-slate-900">Surly Long Haul Trucker</p>
+        <p class="mt-1 text-xs text-slate-500">Rebuild rear wheel, for Peter Lindgren</p>
+      </div>
+      <span class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ring-inset bg-sky-100 text-sky-800 ring-sky-200" sid="status-surly">In progress</span>
+    </li>
+    <li class="group flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-slate-300 hover:shadow" sid="job-bianchi">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-slate-900">Bianchi Impulso</p>
+        <p class="mt-1 text-xs text-slate-500">Full tune-up, for Soo-jin Han</p>
+      </div>
+      <span class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ring-inset bg-emerald-100 text-emerald-800 ring-emerald-200" sid="status-bianchi">Ready for pickup</span>
+    </li>
+  </ul>
+  <footer class="flex justify-end">
+    <button type="button" class="inline-flex items-center gap-2 rounded-md bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-slate-50 shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" sid="add-job">Add bike</button>
+  </footer>
+</section>
+
+--- edit: add-canyon-job
+kind: insert-element, text-edit
+actor: user
+note: Clicks Add bike and a new Canyon job with an Intake status appears at the end of the list, and the count badge says 4 bikes.
+---
+<section class="mx-auto flex max-w-3xl flex-col gap-4 rounded-xl bg-slate-100 p-4 sm:p-6" sid="queue">
+  <header class="flex items-center justify-between border-b border-slate-200 pb-3">
+    <h2 class="text-lg font-semibold tracking-tight text-slate-900" sid="queue-title">Workshop queue</h2>
+    <span class="inline-flex items-center rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-medium text-slate-700" sid="queue-count">4 bikes</span>
+  </header>
+  <ul class="flex flex-col gap-3" sid="jobs">
+    <li class="group flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-slate-300 hover:shadow" sid="job-trek">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-slate-900">Trek Domane, size 56</p>
+        <p class="mt-1 text-xs text-slate-500">Brake bleed and new chain, for Marisol Vega</p>
+      </div>
+      <span class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ring-inset bg-amber-100 text-amber-800 ring-amber-200" sid="status-trek">Waiting for parts</span>
+    </li>
+    <li class="group flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-slate-300 hover:shadow" sid="job-surly">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-slate-900">Surly Long Haul Trucker</p>
+        <p class="mt-1 text-xs text-slate-500">Rebuild rear wheel, for Peter Lindgren</p>
+      </div>
+      <span class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ring-inset bg-sky-100 text-sky-800 ring-sky-200" sid="status-surly">In progress</span>
+    </li>
+    <li class="group flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-slate-300 hover:shadow" sid="job-bianchi">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-slate-900">Bianchi Impulso</p>
+        <p class="mt-1 text-xs text-slate-500">Full tune-up, for Soo-jin Han</p>
+      </div>
+      <span class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ring-inset bg-emerald-100 text-emerald-800 ring-emerald-200" sid="status-bianchi">Ready for pickup</span>
+    </li>
+    <li class="group flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-slate-300 hover:shadow" sid="job-canyon">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-slate-900">Canyon Endurace</p>
+        <p class="mt-1 text-xs text-slate-500">Tubeless setup, for Lars Nyberg</p>
+      </div>
+      <span class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ring-inset bg-slate-200 text-slate-700 ring-slate-300" sid="status-canyon">Intake</span>
+    </li>
+  </ul>
+  <footer class="flex justify-end">
+    <button type="button" class="inline-flex items-center gap-2 rounded-md bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-slate-50 shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" sid="add-job">Add bike</button>
+  </footer>
+</section>
+
+--- edit: delete-surly-job
+kind: delete-element, text-edit
+actor: user
+note: Removes the Surly job from the queue and the count badge drops to 2 bikes.
+---
+<section class="mx-auto flex max-w-3xl flex-col gap-4 rounded-xl bg-slate-100 p-4 sm:p-6" sid="queue">
+  <header class="flex items-center justify-between border-b border-slate-200 pb-3">
+    <h2 class="text-lg font-semibold tracking-tight text-slate-900" sid="queue-title">Workshop queue</h2>
+    <span class="inline-flex items-center rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-medium text-slate-700" sid="queue-count">2 bikes</span>
+  </header>
+  <ul class="flex flex-col gap-3" sid="jobs">
+    <li class="group flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-slate-300 hover:shadow" sid="job-trek">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-slate-900">Trek Domane, size 56</p>
+        <p class="mt-1 text-xs text-slate-500">Brake bleed and new chain, for Marisol Vega</p>
+      </div>
+      <span class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ring-inset bg-amber-100 text-amber-800 ring-amber-200" sid="status-trek">Waiting for parts</span>
+    </li>
+    <li class="group flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-slate-300 hover:shadow" sid="job-bianchi">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-slate-900">Bianchi Impulso</p>
+        <p class="mt-1 text-xs text-slate-500">Full tune-up, for Soo-jin Han</p>
+      </div>
+      <span class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ring-inset bg-emerald-100 text-emerald-800 ring-emerald-200" sid="status-bianchi">Ready for pickup</span>
+    </li>
+  </ul>
+  <footer class="flex justify-end">
+    <button type="button" class="inline-flex items-center gap-2 rounded-md bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-slate-50 shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" sid="add-job">Add bike</button>
+  </footer>
+</section>
+
+--- edit: editor-sort-class-lists
+kind: reformat
+actor: editor
+note: A class-sorting plugin rewrites every long class attribute with plain classes first and variant classes last, in alphabetical order. Nothing changes visually.
+---
+<section class="bg-slate-100 flex flex-col gap-4 max-w-3xl mx-auto p-4 rounded-xl sm:p-6" sid="queue">
+  <header class="border-b border-slate-200 flex items-center justify-between pb-3">
+    <h2 class="font-semibold text-lg text-slate-900 tracking-tight" sid="queue-title">Workshop queue</h2>
+    <span class="bg-slate-200 font-medium inline-flex items-center px-2.5 py-0.5 rounded-full text-slate-700 text-xs" sid="queue-count">3 bikes</span>
+  </header>
+  <ul class="flex flex-col gap-3" sid="jobs">
+    <li class="bg-slate-50 border border-slate-200 flex gap-4 group items-start justify-between p-4 rounded-lg shadow-sm transition hover:border-slate-300 hover:shadow" sid="job-trek">
+      <div class="min-w-0 flex-1">
+        <p class="font-medium text-slate-900 text-sm truncate">Trek Domane, size 56</p>
+        <p class="mt-1 text-xs text-slate-500">Brake bleed and new chain, for Marisol Vega</p>
+      </div>
+      <span class="bg-amber-100 font-semibold px-2 py-1 ring-1 ring-amber-200 ring-inset rounded-md shrink-0 text-amber-800 text-xs tracking-wide uppercase" sid="status-trek">Waiting for parts</span>
+    </li>
+    <li class="bg-slate-50 border border-slate-200 flex gap-4 group items-start justify-between p-4 rounded-lg shadow-sm transition hover:border-slate-300 hover:shadow" sid="job-surly">
+      <div class="min-w-0 flex-1">
+        <p class="font-medium text-slate-900 text-sm truncate">Surly Long Haul Trucker</p>
+        <p class="mt-1 text-xs text-slate-500">Rebuild rear wheel, for Peter Lindgren</p>
+      </div>
+      <span class="bg-sky-100 font-semibold px-2 py-1 ring-1 ring-inset ring-sky-200 rounded-md shrink-0 text-sky-800 text-xs tracking-wide uppercase" sid="status-surly">In progress</span>
+    </li>
+    <li class="bg-slate-50 border border-slate-200 flex gap-4 group items-start justify-between p-4 rounded-lg shadow-sm transition hover:border-slate-300 hover:shadow" sid="job-bianchi">
+      <div class="min-w-0 flex-1">
+        <p class="font-medium text-slate-900 text-sm truncate">Bianchi Impulso</p>
+        <p class="mt-1 text-xs text-slate-500">Full tune-up, for Soo-jin Han</p>
+      </div>
+      <span class="bg-emerald-100 font-semibold px-2 py-1 ring-1 ring-emerald-200 ring-inset rounded-md shrink-0 text-emerald-800 text-xs tracking-wide uppercase" sid="status-bianchi">Ready for pickup</span>
+    </li>
+  </ul>
+  <footer class="flex justify-end">
+    <button type="button" class="bg-indigo-600 font-semibold gap-2 inline-flex items-center px-3.5 py-2 rounded-md shadow-sm text-slate-50 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600 focus-visible:outline-offset-2 hover:bg-indigo-500" sid="add-job">Add bike</button>
+  </footer>
+</section>
+
+--- edit: agent-dark-and-responsive
+kind: attr-change, text-edit, multi
+actor: agent
+note: An agent adds dark mode and larger-screen classes to the section, title and every job card, makes the list two columns on large screens, and rewrites two pieces of copy.
+---
+<section class="mx-auto flex max-w-3xl flex-col gap-4 rounded-xl bg-slate-100 p-4 sm:p-6 dark:bg-slate-900 md:p-8" sid="queue">
+  <header class="flex items-center justify-between border-b border-slate-200 pb-3">
+    <h2 class="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-50" sid="queue-title">Workshop queue</h2>
+    <span class="inline-flex items-center rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-medium text-slate-700" sid="queue-count">3 bikes</span>
+  </header>
+  <ul class="flex flex-col gap-3 lg:grid lg:grid-cols-2" sid="jobs">
+    <li class="group flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-slate-300 hover:shadow dark:border-slate-700 dark:bg-slate-800" sid="job-trek">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-slate-900">Trek Domane, size 56</p>
+        <p class="mt-1 text-xs text-slate-500">Brake bleed, new chain and cables, for Marisol Vega</p>
+      </div>
+      <span class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ring-inset bg-amber-100 text-amber-800 ring-amber-200" sid="status-trek">Waiting for parts</span>
+    </li>
+    <li class="group flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-slate-300 hover:shadow dark:border-slate-700 dark:bg-slate-800" sid="job-surly">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-slate-900">Surly Long Haul Trucker</p>
+        <p class="mt-1 text-xs text-slate-500">Rebuild rear wheel, for Peter Lindgren</p>
+      </div>
+      <span class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ring-inset bg-sky-100 text-sky-800 ring-sky-200" sid="status-surly">In progress</span>
+    </li>
+    <li class="group flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-slate-300 hover:shadow dark:border-slate-700 dark:bg-slate-800" sid="job-bianchi">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-slate-900">Bianchi Impulso</p>
+        <p class="mt-1 text-xs text-slate-500">Full tune-up, for Soo-jin Han</p>
+      </div>
+      <span class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ring-inset bg-emerald-100 text-emerald-800 ring-emerald-200" sid="status-bianchi">Ready for pickup</span>
+    </li>
+  </ul>
+  <footer class="flex justify-end">
+    <button type="button" class="inline-flex items-center gap-2 rounded-md bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-slate-50 shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" sid="add-job">Add a bike</button>
+  </footer>
+</section>
+
+--- edit: bianchi-overdue-flag
+kind: class-toggle, attr-change, text-edit
+actor: app
+note: A timer notices the Bianchi has been ready for two days: the card gets a green ring, a data-overdue attribute and a longer status label.
+---
+<section class="mx-auto flex max-w-3xl flex-col gap-4 rounded-xl bg-slate-100 p-4 sm:p-6" sid="queue">
+  <header class="flex items-center justify-between border-b border-slate-200 pb-3">
+    <h2 class="text-lg font-semibold tracking-tight text-slate-900" sid="queue-title">Workshop queue</h2>
+    <span class="inline-flex items-center rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-medium text-slate-700" sid="queue-count">3 bikes</span>
+  </header>
+  <ul class="flex flex-col gap-3" sid="jobs">
+    <li class="group flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-slate-300 hover:shadow" sid="job-trek">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-slate-900">Trek Domane, size 56</p>
+        <p class="mt-1 text-xs text-slate-500">Brake bleed and new chain, for Marisol Vega</p>
+      </div>
+      <span class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ring-inset bg-amber-100 text-amber-800 ring-amber-200" sid="status-trek">Waiting for parts</span>
+    </li>
+    <li class="group flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-slate-300 hover:shadow" sid="job-surly">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-slate-900">Surly Long Haul Trucker</p>
+        <p class="mt-1 text-xs text-slate-500">Rebuild rear wheel, for Peter Lindgren</p>
+      </div>
+      <span class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ring-inset bg-sky-100 text-sky-800 ring-sky-200" sid="status-surly">In progress</span>
+    </li>
+    <li class="group flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-slate-300 hover:shadow ring-2 ring-emerald-400" data-overdue="true" sid="job-bianchi">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-slate-900">Bianchi Impulso</p>
+        <p class="mt-1 text-xs text-slate-500">Full tune-up, for Soo-jin Han</p>
+      </div>
+      <span class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ring-inset bg-emerald-100 text-emerald-800 ring-emerald-200" sid="status-bianchi">Ready, waiting 2 days</span>
+    </li>
+  </ul>
+  <footer class="flex justify-end">
+    <button type="button" class="inline-flex items-center gap-2 rounded-md bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-slate-50 shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" sid="add-job">Add bike</button>
+  </footer>
+</section>
+
+--- both: trek-parts-arrived + add-canyon-job
+<section class="mx-auto flex max-w-3xl flex-col gap-4 rounded-xl bg-slate-100 p-4 sm:p-6" sid="queue">
+  <header class="flex items-center justify-between border-b border-slate-200 pb-3">
+    <h2 class="text-lg font-semibold tracking-tight text-slate-900" sid="queue-title">Workshop queue</h2>
+    <span class="inline-flex items-center rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-medium text-slate-700" sid="queue-count">4 bikes</span>
+  </header>
+  <ul class="flex flex-col gap-3" sid="jobs">
+    <li class="group flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-slate-300 hover:shadow" sid="job-trek">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-slate-900">Trek Domane, size 56</p>
+        <p class="mt-1 text-xs text-slate-500">Brake bleed and new chain, for Marisol Vega</p>
+      </div>
+      <span class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ring-inset bg-sky-100 text-sky-800 ring-sky-200" sid="status-trek">In progress</span>
+    </li>
+    <li class="group flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-slate-300 hover:shadow" sid="job-surly">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-slate-900">Surly Long Haul Trucker</p>
+        <p class="mt-1 text-xs text-slate-500">Rebuild rear wheel, for Peter Lindgren</p>
+      </div>
+      <span class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ring-inset bg-sky-100 text-sky-800 ring-sky-200" sid="status-surly">In progress</span>
+    </li>
+    <li class="group flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-slate-300 hover:shadow" sid="job-bianchi">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-slate-900">Bianchi Impulso</p>
+        <p class="mt-1 text-xs text-slate-500">Full tune-up, for Soo-jin Han</p>
+      </div>
+      <span class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ring-inset bg-emerald-100 text-emerald-800 ring-emerald-200" sid="status-bianchi">Ready for pickup</span>
+    </li>
+    <li class="group flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-slate-300 hover:shadow" sid="job-canyon">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-slate-900">Canyon Endurace</p>
+        <p class="mt-1 text-xs text-slate-500">Tubeless setup, for Lars Nyberg</p>
+      </div>
+      <span class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ring-inset bg-slate-200 text-slate-700 ring-slate-300" sid="status-canyon">Intake</span>
+    </li>
+  </ul>
+  <footer class="flex justify-end">
+    <button type="button" class="inline-flex items-center gap-2 rounded-md bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-slate-50 shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" sid="add-job">Add bike</button>
+  </footer>
+</section>
+
+=== base: payroll-run-employee-rows
+context: Payroll run screen styled with Tailwind classes: a status badge, four employee rows with an include checkbox, hours and pay, and a total row.
+tags: utility-classes, tailwind, forms, repeated-siblings, derived-values, compact
+
+--- before
+<div class="mx-auto w-full max-w-2xl overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50 text-sm text-neutral-800 shadow-sm" sid="run"><div class="flex items-center justify-between border-b border-neutral-200 px-4 py-3" sid="run-head"><h3 class="font-semibold text-neutral-900" sid="run-title">Payroll run, 1 to 15 December</h3><span class="rounded bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800" sid="run-status">Draft</span></div><ul class="divide-y divide-neutral-200" sid="employees"><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-ruiz"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Elena Ruiz</span></label><span class="w-16 text-right tabular-nums text-neutral-500">80 h</span><span class="w-24 text-right font-medium tabular-nums">$3,240.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-nowak"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Tomasz Nowak</span></label><span class="w-16 text-right tabular-nums text-neutral-500">72 h</span><span class="w-24 text-right font-medium tabular-nums">$2,880.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-bello"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Aisha Bello</span></label><span class="w-16 text-right tabular-nums text-neutral-500">80 h</span><span class="w-24 text-right font-medium tabular-nums">$3,240.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-carter"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Ben Carter</span></label><span class="w-16 text-right tabular-nums text-neutral-500">64 h</span><span class="w-24 text-right font-medium tabular-nums">$2,620.00</span></li></ul><div class="flex items-center justify-between border-t border-neutral-200 bg-neutral-100 px-4 py-3 font-semibold" sid="run-total"><span>Total, 4 employees</span><span class="tabular-nums" sid="total-amount">$11,980.00</span></div></div>
+
+--- edit: untick-ben-carter
+kind: form-state, class-toggle, text-edit
+actor: user
+note: Unticks Ben Carter: his checked attribute goes away, his row dims, and the total drops to 3 employees and $9,360.00.
+---
+<div class="mx-auto w-full max-w-2xl overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50 text-sm text-neutral-800 shadow-sm" sid="run"><div class="flex items-center justify-between border-b border-neutral-200 px-4 py-3" sid="run-head"><h3 class="font-semibold text-neutral-900" sid="run-title">Payroll run, 1 to 15 December</h3><span class="rounded bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800" sid="run-status">Draft</span></div><ul class="divide-y divide-neutral-200" sid="employees"><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-ruiz"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Elena Ruiz</span></label><span class="w-16 text-right tabular-nums text-neutral-500">80 h</span><span class="w-24 text-right font-medium tabular-nums">$3,240.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-nowak"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Tomasz Nowak</span></label><span class="w-16 text-right tabular-nums text-neutral-500">72 h</span><span class="w-24 text-right font-medium tabular-nums">$2,880.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-bello"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Aisha Bello</span></label><span class="w-16 text-right tabular-nums text-neutral-500">80 h</span><span class="w-24 text-right font-medium tabular-nums">$3,240.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100 opacity-50" sid="emp-carter"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500"><span class="font-medium">Ben Carter</span></label><span class="w-16 text-right tabular-nums text-neutral-500">64 h</span><span class="w-24 text-right font-medium tabular-nums">$2,620.00</span></li></ul><div class="flex items-center justify-between border-t border-neutral-200 bg-neutral-100 px-4 py-3 font-semibold" sid="run-total"><span>Total, 3 employees</span><span class="tabular-nums" sid="total-amount">$9,360.00</span></div></div>
+
+--- edit: raise-tomasz-hours
+kind: text-edit
+actor: user
+note: Corrects Tomasz Nowak from 72 to 76 hours, so his pay becomes $3,040.00 and the total becomes $12,140.00.
+---
+<div class="mx-auto w-full max-w-2xl overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50 text-sm text-neutral-800 shadow-sm" sid="run"><div class="flex items-center justify-between border-b border-neutral-200 px-4 py-3" sid="run-head"><h3 class="font-semibold text-neutral-900" sid="run-title">Payroll run, 1 to 15 December</h3><span class="rounded bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800" sid="run-status">Draft</span></div><ul class="divide-y divide-neutral-200" sid="employees"><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-ruiz"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Elena Ruiz</span></label><span class="w-16 text-right tabular-nums text-neutral-500">80 h</span><span class="w-24 text-right font-medium tabular-nums">$3,240.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-nowak"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Tomasz Nowak</span></label><span class="w-16 text-right tabular-nums text-neutral-500">76 h</span><span class="w-24 text-right font-medium tabular-nums">$3,040.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-bello"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Aisha Bello</span></label><span class="w-16 text-right tabular-nums text-neutral-500">80 h</span><span class="w-24 text-right font-medium tabular-nums">$3,240.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-carter"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Ben Carter</span></label><span class="w-16 text-right tabular-nums text-neutral-500">64 h</span><span class="w-24 text-right font-medium tabular-nums">$2,620.00</span></li></ul><div class="flex items-center justify-between border-t border-neutral-200 bg-neutral-100 px-4 py-3 font-semibold" sid="run-total"><span>Total, 4 employees</span><span class="tabular-nums" sid="total-amount">$12,140.00</span></div></div>
+
+--- edit: approve-run
+kind: text-edit, class-toggle
+actor: user
+note: Approves the run: the badge text changes from Draft to Approved and its colour classes change from amber to emerald.
+---
+<div class="mx-auto w-full max-w-2xl overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50 text-sm text-neutral-800 shadow-sm" sid="run"><div class="flex items-center justify-between border-b border-neutral-200 px-4 py-3" sid="run-head"><h3 class="font-semibold text-neutral-900" sid="run-title">Payroll run, 1 to 15 December</h3><span class="rounded bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800" sid="run-status">Approved</span></div><ul class="divide-y divide-neutral-200" sid="employees"><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-ruiz"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Elena Ruiz</span></label><span class="w-16 text-right tabular-nums text-neutral-500">80 h</span><span class="w-24 text-right font-medium tabular-nums">$3,240.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-nowak"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Tomasz Nowak</span></label><span class="w-16 text-right tabular-nums text-neutral-500">72 h</span><span class="w-24 text-right font-medium tabular-nums">$2,880.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-bello"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Aisha Bello</span></label><span class="w-16 text-right tabular-nums text-neutral-500">80 h</span><span class="w-24 text-right font-medium tabular-nums">$3,240.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-carter"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Ben Carter</span></label><span class="w-16 text-right tabular-nums text-neutral-500">64 h</span><span class="w-24 text-right font-medium tabular-nums">$2,620.00</span></li></ul><div class="flex items-center justify-between border-t border-neutral-200 bg-neutral-100 px-4 py-3 font-semibold" sid="run-total"><span>Total, 4 employees</span><span class="tabular-nums" sid="total-amount">$11,980.00</span></div></div>
+
+--- edit: agent-overtime-column
+kind: insert-element, attr-change, multi
+actor: agent
+note: An agent adds an Overtime cell to every employee row, a column header row above the list, and widens the amount cells.
+---
+<div class="mx-auto w-full max-w-2xl overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50 text-sm text-neutral-800 shadow-sm" sid="run"><div class="flex items-center justify-between border-b border-neutral-200 px-4 py-3" sid="run-head"><h3 class="font-semibold text-neutral-900" sid="run-title">Payroll run, 1 to 15 December</h3><span class="rounded bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800" sid="run-status">Draft</span></div><div class="flex gap-3 border-b border-neutral-200 px-4 py-2 text-xs uppercase tracking-wide text-neutral-500" sid="col-head"><span class="flex-1">Employee</span><span class="w-16 text-right">Hours</span><span class="w-16 text-right">Overtime</span><span class="w-28 text-right">Amount</span></div><ul class="divide-y divide-neutral-200" sid="employees"><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-ruiz"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Elena Ruiz</span></label><span class="w-16 text-right tabular-nums text-neutral-500">80 h</span><span class="w-16 text-right tabular-nums text-neutral-500" sid="ot-ruiz">0 h</span><span class="w-28 text-right font-medium tabular-nums">$3,240.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-nowak"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Tomasz Nowak</span></label><span class="w-16 text-right tabular-nums text-neutral-500">72 h</span><span class="w-16 text-right tabular-nums text-neutral-500" sid="ot-nowak">0 h</span><span class="w-28 text-right font-medium tabular-nums">$2,880.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-bello"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Aisha Bello</span></label><span class="w-16 text-right tabular-nums text-neutral-500">80 h</span><span class="w-16 text-right tabular-nums text-neutral-500" sid="ot-bello">0 h</span><span class="w-28 text-right font-medium tabular-nums">$3,240.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-carter"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Ben Carter</span></label><span class="w-16 text-right tabular-nums text-neutral-500">64 h</span><span class="w-16 text-right tabular-nums text-neutral-500" sid="ot-carter">0 h</span><span class="w-28 text-right font-medium tabular-nums">$2,620.00</span></li></ul><div class="flex items-center justify-between border-t border-neutral-200 bg-neutral-100 px-4 py-3 font-semibold" sid="run-total"><span>Total, 4 employees</span><span class="tabular-nums" sid="total-amount">$11,980.00</span></div></div>
+
+--- edit: sync-bello-timesheet
+kind: text-edit
+actor: app
+note: A timesheet sync corrects Aisha Bello to 82 hours, so her pay becomes $3,321.00 and the total becomes $12,061.00.
+---
+<div class="mx-auto w-full max-w-2xl overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50 text-sm text-neutral-800 shadow-sm" sid="run"><div class="flex items-center justify-between border-b border-neutral-200 px-4 py-3" sid="run-head"><h3 class="font-semibold text-neutral-900" sid="run-title">Payroll run, 1 to 15 December</h3><span class="rounded bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800" sid="run-status">Draft</span></div><ul class="divide-y divide-neutral-200" sid="employees"><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-ruiz"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Elena Ruiz</span></label><span class="w-16 text-right tabular-nums text-neutral-500">80 h</span><span class="w-24 text-right font-medium tabular-nums">$3,240.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-nowak"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Tomasz Nowak</span></label><span class="w-16 text-right tabular-nums text-neutral-500">72 h</span><span class="w-24 text-right font-medium tabular-nums">$2,880.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-bello"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Aisha Bello</span></label><span class="w-16 text-right tabular-nums text-neutral-500">82 h</span><span class="w-24 text-right font-medium tabular-nums">$3,321.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-carter"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Ben Carter</span></label><span class="w-16 text-right tabular-nums text-neutral-500">64 h</span><span class="w-24 text-right font-medium tabular-nums">$2,620.00</span></li></ul><div class="flex items-center justify-between border-t border-neutral-200 bg-neutral-100 px-4 py-3 font-semibold" sid="run-total"><span>Total, 4 employees</span><span class="tabular-nums" sid="total-amount">$12,061.00</span></div></div>
+
+--- edit: editor-neutral-to-slate
+kind: attr-change
+actor: editor
+note: A find-and-replace in a code editor changes the neutral colour family to slate in every class list in the snippet.
+---
+<div class="mx-auto w-full max-w-2xl overflow-hidden rounded-lg border border-slate-200 bg-slate-50 text-sm text-slate-800 shadow-sm" sid="run"><div class="flex items-center justify-between border-b border-slate-200 px-4 py-3" sid="run-head"><h3 class="font-semibold text-slate-900" sid="run-title">Payroll run, 1 to 15 December</h3><span class="rounded bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800" sid="run-status">Draft</span></div><ul class="divide-y divide-slate-200" sid="employees"><li class="flex items-center gap-3 px-4 py-3 hover:bg-slate-100" sid="emp-ruiz"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Elena Ruiz</span></label><span class="w-16 text-right tabular-nums text-slate-500">80 h</span><span class="w-24 text-right font-medium tabular-nums">$3,240.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-slate-100" sid="emp-nowak"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Tomasz Nowak</span></label><span class="w-16 text-right tabular-nums text-slate-500">72 h</span><span class="w-24 text-right font-medium tabular-nums">$2,880.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-slate-100" sid="emp-bello"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Aisha Bello</span></label><span class="w-16 text-right tabular-nums text-slate-500">80 h</span><span class="w-24 text-right font-medium tabular-nums">$3,240.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-slate-100" sid="emp-carter"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Ben Carter</span></label><span class="w-16 text-right tabular-nums text-slate-500">64 h</span><span class="w-24 text-right font-medium tabular-nums">$2,620.00</span></li></ul><div class="flex items-center justify-between border-t border-slate-200 bg-slate-100 px-4 py-3 font-semibold" sid="run-total"><span>Total, 4 employees</span><span class="tabular-nums" sid="total-amount">$11,980.00</span></div></div>
+
+--- both: approve-run + raise-tomasz-hours
+<div class="mx-auto w-full max-w-2xl overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50 text-sm text-neutral-800 shadow-sm" sid="run"><div class="flex items-center justify-between border-b border-neutral-200 px-4 py-3" sid="run-head"><h3 class="font-semibold text-neutral-900" sid="run-title">Payroll run, 1 to 15 December</h3><span class="rounded bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800" sid="run-status">Approved</span></div><ul class="divide-y divide-neutral-200" sid="employees"><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-ruiz"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Elena Ruiz</span></label><span class="w-16 text-right tabular-nums text-neutral-500">80 h</span><span class="w-24 text-right font-medium tabular-nums">$3,240.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-nowak"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Tomasz Nowak</span></label><span class="w-16 text-right tabular-nums text-neutral-500">76 h</span><span class="w-24 text-right font-medium tabular-nums">$3,040.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-bello"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Aisha Bello</span></label><span class="w-16 text-right tabular-nums text-neutral-500">80 h</span><span class="w-24 text-right font-medium tabular-nums">$3,240.00</span></li><li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100" sid="emp-carter"><label class="flex flex-1 items-center gap-3"><input type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500" checked><span class="font-medium">Ben Carter</span></label><span class="w-16 text-right tabular-nums text-neutral-500">64 h</span><span class="w-24 text-right font-medium tabular-nums">$2,620.00</span></li></ul><div class="flex items-center justify-between border-t border-neutral-200 bg-neutral-100 px-4 py-3 font-semibold" sid="run-total"><span>Total, 4 employees</span><span class="tabular-nums" sid="total-amount">$12,140.00</span></div></div>
+
+=== base: heirloom-seed-product-grid
+context: Product grid in a seed shop, Tailwind markup with responsive grid classes: four heirloom tomato cards with images, a low-stock badge and prices.
+tags: utility-classes, tailwind, repeated-siblings, responsive-classes, media, pretty-printed
+
+--- before
+<section class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8" sid="catalog">
+  <div class="flex items-baseline justify-between" sid="catalog-head">
+    <h2 class="text-2xl font-bold tracking-tight text-stone-900" sid="catalog-title">Heirloom tomato seeds</h2>
+    <p class="text-sm text-stone-600" sid="catalog-count">3 varieties</p>
+  </div>
+  <div class="mt-6 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4" sid="grid">
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-brandywine">
+      <img class="aspect-square w-full bg-stone-200 object-cover" src="/img/brandywine.jpg" alt="Brandywine tomatoes on the vine" sid="img-brandywine">
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/brandywine"><span class="absolute inset-0"></span>Brandywine</a></h3>
+        <p class="text-sm text-stone-500">Pink, 85 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900">$4.50</p>
+      </div>
+    </article>
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-cherokee">
+      <img class="aspect-square w-full bg-stone-200 object-cover" src="/img/cherokee.jpg" alt="Sliced Cherokee Purple tomato" sid="img-cherokee">
+      <span class="absolute right-2 top-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-800" sid="badge-cherokee">Low stock</span>
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/cherokee"><span class="absolute inset-0"></span>Cherokee Purple</a></h3>
+        <p class="text-sm text-stone-500">Dusky rose, 80 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900">$4.50</p>
+      </div>
+    </article>
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-zebra">
+      <img class="aspect-square w-full bg-stone-200 object-cover" src="/img/zebra.jpg" alt="Green Zebra tomatoes with yellow stripes" sid="img-zebra">
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/zebra"><span class="absolute inset-0"></span>Green Zebra</a></h3>
+        <p class="text-sm text-stone-500">Striped green, 78 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900">$4.00</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+--- edit: zebra-sells-out
+kind: insert-element, class-toggle
+actor: app
+note: Green Zebra goes out of stock: a Sold out badge appears on the card, the photo is greyed out and the price is struck through.
+---
+<section class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8" sid="catalog">
+  <div class="flex items-baseline justify-between" sid="catalog-head">
+    <h2 class="text-2xl font-bold tracking-tight text-stone-900" sid="catalog-title">Heirloom tomato seeds</h2>
+    <p class="text-sm text-stone-600" sid="catalog-count">3 varieties</p>
+  </div>
+  <div class="mt-6 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4" sid="grid">
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-brandywine">
+      <img class="aspect-square w-full bg-stone-200 object-cover" src="/img/brandywine.jpg" alt="Brandywine tomatoes on the vine" sid="img-brandywine">
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/brandywine"><span class="absolute inset-0"></span>Brandywine</a></h3>
+        <p class="text-sm text-stone-500">Pink, 85 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900">$4.50</p>
+      </div>
+    </article>
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-cherokee">
+      <img class="aspect-square w-full bg-stone-200 object-cover" src="/img/cherokee.jpg" alt="Sliced Cherokee Purple tomato" sid="img-cherokee">
+      <span class="absolute right-2 top-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-800" sid="badge-cherokee">Low stock</span>
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/cherokee"><span class="absolute inset-0"></span>Cherokee Purple</a></h3>
+        <p class="text-sm text-stone-500">Dusky rose, 80 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900">$4.50</p>
+      </div>
+    </article>
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-zebra">
+      <img class="aspect-square w-full bg-stone-200 object-cover grayscale opacity-60" src="/img/zebra.jpg" alt="Green Zebra tomatoes with yellow stripes" sid="img-zebra">
+      <span class="absolute right-2 top-2 rounded bg-stone-200 px-1.5 py-0.5 text-xs font-medium text-stone-700" sid="badge-zebra">Sold out</span>
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/zebra"><span class="absolute inset-0"></span>Green Zebra</a></h3>
+        <p class="text-sm text-stone-500">Striped green, 78 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900 line-through">$4.00</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+--- edit: delete-cherokee
+kind: delete-element, text-edit
+actor: user
+note: Removes the Cherokee Purple card, which carried the Low stock badge, and the heading count changes to 2 varieties.
+---
+<section class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8" sid="catalog">
+  <div class="flex items-baseline justify-between" sid="catalog-head">
+    <h2 class="text-2xl font-bold tracking-tight text-stone-900" sid="catalog-title">Heirloom tomato seeds</h2>
+    <p class="text-sm text-stone-600" sid="catalog-count">2 varieties</p>
+  </div>
+  <div class="mt-6 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4" sid="grid">
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-brandywine">
+      <img class="aspect-square w-full bg-stone-200 object-cover" src="/img/brandywine.jpg" alt="Brandywine tomatoes on the vine" sid="img-brandywine">
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/brandywine"><span class="absolute inset-0"></span>Brandywine</a></h3>
+        <p class="text-sm text-stone-500">Pink, 85 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900">$4.50</p>
+      </div>
+    </article>
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-zebra">
+      <img class="aspect-square w-full bg-stone-200 object-cover" src="/img/zebra.jpg" alt="Green Zebra tomatoes with yellow stripes" sid="img-zebra">
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/zebra"><span class="absolute inset-0"></span>Green Zebra</a></h3>
+        <p class="text-sm text-stone-500">Striped green, 78 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900">$4.00</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+--- edit: add-black-krim
+kind: insert-element, text-edit
+actor: user
+note: Adds a Black Krim card at the end of the grid, copied from the same card template, and the heading count changes to 4 varieties.
+---
+<section class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8" sid="catalog">
+  <div class="flex items-baseline justify-between" sid="catalog-head">
+    <h2 class="text-2xl font-bold tracking-tight text-stone-900" sid="catalog-title">Heirloom tomato seeds</h2>
+    <p class="text-sm text-stone-600" sid="catalog-count">4 varieties</p>
+  </div>
+  <div class="mt-6 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4" sid="grid">
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-brandywine">
+      <img class="aspect-square w-full bg-stone-200 object-cover" src="/img/brandywine.jpg" alt="Brandywine tomatoes on the vine" sid="img-brandywine">
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/brandywine"><span class="absolute inset-0"></span>Brandywine</a></h3>
+        <p class="text-sm text-stone-500">Pink, 85 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900">$4.50</p>
+      </div>
+    </article>
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-cherokee">
+      <img class="aspect-square w-full bg-stone-200 object-cover" src="/img/cherokee.jpg" alt="Sliced Cherokee Purple tomato" sid="img-cherokee">
+      <span class="absolute right-2 top-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-800" sid="badge-cherokee">Low stock</span>
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/cherokee"><span class="absolute inset-0"></span>Cherokee Purple</a></h3>
+        <p class="text-sm text-stone-500">Dusky rose, 80 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900">$4.50</p>
+      </div>
+    </article>
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-zebra">
+      <img class="aspect-square w-full bg-stone-200 object-cover" src="/img/zebra.jpg" alt="Green Zebra tomatoes with yellow stripes" sid="img-zebra">
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/zebra"><span class="absolute inset-0"></span>Green Zebra</a></h3>
+        <p class="text-sm text-stone-500">Striped green, 78 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900">$4.00</p>
+      </div>
+    </article>
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-krim">
+      <img class="aspect-square w-full bg-stone-200 object-cover" src="/img/krim.jpg" alt="Black Krim tomatoes, dark and ribbed" sid="img-krim">
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/krim"><span class="absolute inset-0"></span>Black Krim</a></h3>
+        <p class="text-sm text-stone-500">Mahogany, 90 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900">$4.75</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+--- edit: agent-feature-brandywine
+kind: insert-element, class-toggle, attr-change, text-edit, multi
+actor: agent
+note: An agent makes Brandywine the featured card with a ring and a Bestseller badge, changes the large-screen grid to three then four columns, and lengthens the title.
+---
+<section class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8" sid="catalog">
+  <div class="flex items-baseline justify-between" sid="catalog-head">
+    <h2 class="text-2xl font-bold tracking-tight text-stone-900" sid="catalog-title">Heirloom tomato seeds for the home garden</h2>
+    <p class="text-sm text-stone-600" sid="catalog-count">3 varieties</p>
+  </div>
+  <div class="mt-6 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" sid="grid">
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50 ring-2 ring-emerald-600" sid="p-brandywine">
+      <img class="aspect-square w-full bg-stone-200 object-cover" src="/img/brandywine.jpg" alt="Brandywine tomatoes on the vine" sid="img-brandywine">
+      <span class="absolute left-2 top-2 rounded bg-emerald-100 px-1.5 py-0.5 text-xs font-medium text-emerald-800" sid="badge-brandywine">Bestseller</span>
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/brandywine"><span class="absolute inset-0"></span>Brandywine</a></h3>
+        <p class="text-sm text-stone-500">Pink, 85 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900">$4.50</p>
+      </div>
+    </article>
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-cherokee">
+      <img class="aspect-square w-full bg-stone-200 object-cover" src="/img/cherokee.jpg" alt="Sliced Cherokee Purple tomato" sid="img-cherokee">
+      <span class="absolute right-2 top-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-800" sid="badge-cherokee">Low stock</span>
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/cherokee"><span class="absolute inset-0"></span>Cherokee Purple</a></h3>
+        <p class="text-sm text-stone-500">Dusky rose, 80 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900">$4.50</p>
+      </div>
+    </article>
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-zebra">
+      <img class="aspect-square w-full bg-stone-200 object-cover" src="/img/zebra.jpg" alt="Green Zebra tomatoes with yellow stripes" sid="img-zebra">
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/zebra"><span class="absolute inset-0"></span>Green Zebra</a></h3>
+        <p class="text-sm text-stone-500">Striped green, 78 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900">$4.00</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+--- edit: drag-cherokee-last
+kind: reorder
+actor: user
+note: Drags the Cherokee Purple card, with its Low stock badge, to the end of the grid.
+---
+<section class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8" sid="catalog">
+  <div class="flex items-baseline justify-between" sid="catalog-head">
+    <h2 class="text-2xl font-bold tracking-tight text-stone-900" sid="catalog-title">Heirloom tomato seeds</h2>
+    <p class="text-sm text-stone-600" sid="catalog-count">3 varieties</p>
+  </div>
+  <div class="mt-6 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4" sid="grid">
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-brandywine">
+      <img class="aspect-square w-full bg-stone-200 object-cover" src="/img/brandywine.jpg" alt="Brandywine tomatoes on the vine" sid="img-brandywine">
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/brandywine"><span class="absolute inset-0"></span>Brandywine</a></h3>
+        <p class="text-sm text-stone-500">Pink, 85 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900">$4.50</p>
+      </div>
+    </article>
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-zebra">
+      <img class="aspect-square w-full bg-stone-200 object-cover" src="/img/zebra.jpg" alt="Green Zebra tomatoes with yellow stripes" sid="img-zebra">
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/zebra"><span class="absolute inset-0"></span>Green Zebra</a></h3>
+        <p class="text-sm text-stone-500">Striped green, 78 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900">$4.00</p>
+      </div>
+    </article>
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-cherokee">
+      <img class="aspect-square w-full bg-stone-200 object-cover" src="/img/cherokee.jpg" alt="Sliced Cherokee Purple tomato" sid="img-cherokee">
+      <span class="absolute right-2 top-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-800" sid="badge-cherokee">Low stock</span>
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/cherokee"><span class="absolute inset-0"></span>Cherokee Purple</a></h3>
+        <p class="text-sm text-stone-500">Dusky rose, 80 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900">$4.50</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+--- edit: editor-reorder-img-attributes
+kind: reformat
+actor: editor
+note: A formatter puts every attribute of each image on its own line and sorts them with src and alt first. The markup means the same thing.
+---
+<section class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8" sid="catalog">
+  <div class="flex items-baseline justify-between" sid="catalog-head">
+    <h2 class="text-2xl font-bold tracking-tight text-stone-900" sid="catalog-title">Heirloom tomato seeds</h2>
+    <p class="text-sm text-stone-600" sid="catalog-count">3 varieties</p>
+  </div>
+  <div class="mt-6 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4" sid="grid">
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-brandywine">
+      <img
+        src="/img/brandywine.jpg"
+        alt="Brandywine tomatoes on the vine"
+        class="aspect-square w-full bg-stone-200 object-cover"
+        sid="img-brandywine"
+      >
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/brandywine"><span class="absolute inset-0"></span>Brandywine</a></h3>
+        <p class="text-sm text-stone-500">Pink, 85 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900">$4.50</p>
+      </div>
+    </article>
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-cherokee">
+      <img
+        src="/img/cherokee.jpg"
+        alt="Sliced Cherokee Purple tomato"
+        class="aspect-square w-full bg-stone-200 object-cover"
+        sid="img-cherokee"
+      >
+      <span class="absolute right-2 top-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-800" sid="badge-cherokee">Low stock</span>
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/cherokee"><span class="absolute inset-0"></span>Cherokee Purple</a></h3>
+        <p class="text-sm text-stone-500">Dusky rose, 80 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900">$4.50</p>
+      </div>
+    </article>
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-zebra">
+      <img
+        src="/img/zebra.jpg"
+        alt="Green Zebra tomatoes with yellow stripes"
+        class="aspect-square w-full bg-stone-200 object-cover"
+        sid="img-zebra"
+      >
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/zebra"><span class="absolute inset-0"></span>Green Zebra</a></h3>
+        <p class="text-sm text-stone-500">Striped green, 78 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900">$4.00</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+--- both: zebra-sells-out + drag-cherokee-last
+<section class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8" sid="catalog">
+  <div class="flex items-baseline justify-between" sid="catalog-head">
+    <h2 class="text-2xl font-bold tracking-tight text-stone-900" sid="catalog-title">Heirloom tomato seeds</h2>
+    <p class="text-sm text-stone-600" sid="catalog-count">3 varieties</p>
+  </div>
+  <div class="mt-6 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4" sid="grid">
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-brandywine">
+      <img class="aspect-square w-full bg-stone-200 object-cover" src="/img/brandywine.jpg" alt="Brandywine tomatoes on the vine" sid="img-brandywine">
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/brandywine"><span class="absolute inset-0"></span>Brandywine</a></h3>
+        <p class="text-sm text-stone-500">Pink, 85 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900">$4.50</p>
+      </div>
+    </article>
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-zebra">
+      <img class="aspect-square w-full bg-stone-200 object-cover grayscale opacity-60" src="/img/zebra.jpg" alt="Green Zebra tomatoes with yellow stripes" sid="img-zebra">
+      <span class="absolute right-2 top-2 rounded bg-stone-200 px-1.5 py-0.5 text-xs font-medium text-stone-700" sid="badge-zebra">Sold out</span>
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/zebra"><span class="absolute inset-0"></span>Green Zebra</a></h3>
+        <p class="text-sm text-stone-500">Striped green, 78 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900 line-through">$4.00</p>
+      </div>
+    </article>
+    <article class="group relative flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-stone-50" sid="p-cherokee">
+      <img class="aspect-square w-full bg-stone-200 object-cover" src="/img/cherokee.jpg" alt="Sliced Cherokee Purple tomato" sid="img-cherokee">
+      <span class="absolute right-2 top-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-800" sid="badge-cherokee">Low stock</span>
+      <div class="flex flex-1 flex-col gap-1 p-4">
+        <h3 class="text-sm font-medium text-stone-900"><a href="/seeds/cherokee"><span class="absolute inset-0"></span>Cherokee Purple</a></h3>
+        <p class="text-sm text-stone-500">Dusky rose, 80 days</p>
+        <p class="mt-auto text-base font-semibold text-stone-900">$4.50</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+=== base: notification-switch-settings
+context: Notification settings card in a Tailwind app: four on/off switches built from buttons with role switch, plus Cancel and a Save button that starts disabled.
+tags: utility-classes, tailwind, forms, form-state, aria-state, pretty-printed
+
+--- before
+<form class="divide-y divide-gray-200 rounded-xl border border-gray-200 bg-gray-50 px-5 shadow-sm" sid="prefs">
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-email">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Email digest</span>
+      <span class="text-sm text-gray-500">New comments, every morning</span>
+    </div>
+    <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-indigo-600" sid="sw-email"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-5" sid="knob-email"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-push">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Push notifications</span>
+      <span class="text-sm text-gray-500">Phone alerts when someone replies</span>
+    </div>
+    <button type="button" role="switch" aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-gray-300" sid="sw-push"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-0" sid="knob-push"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-mentions">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Mentions</span>
+      <span class="text-sm text-gray-500">When I am mentioned by name</span>
+    </div>
+    <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-indigo-600" sid="sw-mentions"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-5" sid="knob-mentions"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-sms">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Text messages</span>
+      <span class="text-sm text-gray-500">Sign-in codes and urgent alerts</span>
+    </div>
+    <button type="button" role="switch" aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-gray-300" sid="sw-sms"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-0" sid="knob-sms"></span></button>
+  </div>
+  <div class="flex justify-end gap-3 py-4" sid="actions">
+    <button type="button" class="rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-200" sid="cancel">Cancel</button>
+    <button type="submit" class="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-gray-50 hover:bg-indigo-500 disabled:opacity-50" disabled sid="save">Save changes</button>
+  </div>
+</form>
+
+--- edit: turn-push-on
+kind: attr-change, class-toggle, form-state
+actor: user
+note: Flips the Push switch on: aria-checked, the track colour class and the knob position class change, and Save becomes enabled.
+---
+<form class="divide-y divide-gray-200 rounded-xl border border-gray-200 bg-gray-50 px-5 shadow-sm" sid="prefs">
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-email">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Email digest</span>
+      <span class="text-sm text-gray-500">New comments, every morning</span>
+    </div>
+    <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-indigo-600" sid="sw-email"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-5" sid="knob-email"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-push">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Push notifications</span>
+      <span class="text-sm text-gray-500">Phone alerts when someone replies</span>
+    </div>
+    <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-indigo-600" sid="sw-push"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-5" sid="knob-push"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-mentions">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Mentions</span>
+      <span class="text-sm text-gray-500">When I am mentioned by name</span>
+    </div>
+    <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-indigo-600" sid="sw-mentions"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-5" sid="knob-mentions"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-sms">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Text messages</span>
+      <span class="text-sm text-gray-500">Sign-in codes and urgent alerts</span>
+    </div>
+    <button type="button" role="switch" aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-gray-300" sid="sw-sms"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-0" sid="knob-sms"></span></button>
+  </div>
+  <div class="flex justify-end gap-3 py-4" sid="actions">
+    <button type="button" class="rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-200" sid="cancel">Cancel</button>
+    <button type="submit" class="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-gray-50 hover:bg-indigo-500 disabled:opacity-50" sid="save">Save changes</button>
+  </div>
+</form>
+
+--- edit: turn-email-off
+kind: attr-change, class-toggle, form-state
+actor: user
+note: Flips the Email digest switch off the same way, which also enables the Save button.
+---
+<form class="divide-y divide-gray-200 rounded-xl border border-gray-200 bg-gray-50 px-5 shadow-sm" sid="prefs">
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-email">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Email digest</span>
+      <span class="text-sm text-gray-500">New comments, every morning</span>
+    </div>
+    <button type="button" role="switch" aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-gray-300" sid="sw-email"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-0" sid="knob-email"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-push">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Push notifications</span>
+      <span class="text-sm text-gray-500">Phone alerts when someone replies</span>
+    </div>
+    <button type="button" role="switch" aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-gray-300" sid="sw-push"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-0" sid="knob-push"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-mentions">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Mentions</span>
+      <span class="text-sm text-gray-500">When I am mentioned by name</span>
+    </div>
+    <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-indigo-600" sid="sw-mentions"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-5" sid="knob-mentions"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-sms">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Text messages</span>
+      <span class="text-sm text-gray-500">Sign-in codes and urgent alerts</span>
+    </div>
+    <button type="button" role="switch" aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-gray-300" sid="sw-sms"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-0" sid="knob-sms"></span></button>
+  </div>
+  <div class="flex justify-end gap-3 py-4" sid="actions">
+    <button type="button" class="rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-200" sid="cancel">Cancel</button>
+    <button type="submit" class="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-gray-50 hover:bg-indigo-500 disabled:opacity-50" sid="save">Save changes</button>
+  </div>
+</form>
+
+--- edit: agent-quiet-hours
+kind: insert-element, text-edit, form-state
+actor: agent
+note: An agent adds a Quiet hours row with a select box before the buttons and rewrites the description of the Push row.
+---
+<form class="divide-y divide-gray-200 rounded-xl border border-gray-200 bg-gray-50 px-5 shadow-sm" sid="prefs">
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-email">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Email digest</span>
+      <span class="text-sm text-gray-500">New comments, every morning</span>
+    </div>
+    <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-indigo-600" sid="sw-email"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-5" sid="knob-email"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-push">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Push notifications</span>
+      <span class="text-sm text-gray-500">Phone alerts for replies and reactions</span>
+    </div>
+    <button type="button" role="switch" aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-gray-300" sid="sw-push"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-0" sid="knob-push"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-mentions">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Mentions</span>
+      <span class="text-sm text-gray-500">When I am mentioned by name</span>
+    </div>
+    <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-indigo-600" sid="sw-mentions"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-5" sid="knob-mentions"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-sms">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Text messages</span>
+      <span class="text-sm text-gray-500">Sign-in codes and urgent alerts</span>
+    </div>
+    <button type="button" role="switch" aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-gray-300" sid="sw-sms"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-0" sid="knob-sms"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-quiet">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Quiet hours</span>
+      <span class="text-sm text-gray-500">Hold notifications overnight</span>
+    </div>
+    <select class="rounded-md border border-gray-300 bg-gray-50 py-1.5 pl-3 pr-8 text-sm text-gray-900" sid="quiet-select">
+      <option>Off</option>
+      <option selected>10 pm to 7 am</option>
+      <option>11 pm to 6 am</option>
+    </select>
+  </div>
+  <div class="flex justify-end gap-3 py-4" sid="actions">
+    <button type="button" class="rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-200" sid="cancel">Cancel</button>
+    <button type="submit" class="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-gray-50 hover:bg-indigo-500 disabled:opacity-50" disabled sid="save">Save changes</button>
+  </div>
+</form>
+
+--- edit: drag-mentions-up
+kind: reorder
+actor: user
+note: Drags the Mentions row above the Email digest row.
+---
+<form class="divide-y divide-gray-200 rounded-xl border border-gray-200 bg-gray-50 px-5 shadow-sm" sid="prefs">
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-mentions">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Mentions</span>
+      <span class="text-sm text-gray-500">When I am mentioned by name</span>
+    </div>
+    <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-indigo-600" sid="sw-mentions"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-5" sid="knob-mentions"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-email">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Email digest</span>
+      <span class="text-sm text-gray-500">New comments, every morning</span>
+    </div>
+    <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-indigo-600" sid="sw-email"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-5" sid="knob-email"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-push">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Push notifications</span>
+      <span class="text-sm text-gray-500">Phone alerts when someone replies</span>
+    </div>
+    <button type="button" role="switch" aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-gray-300" sid="sw-push"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-0" sid="knob-push"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-sms">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Text messages</span>
+      <span class="text-sm text-gray-500">Sign-in codes and urgent alerts</span>
+    </div>
+    <button type="button" role="switch" aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-gray-300" sid="sw-sms"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-0" sid="knob-sms"></span></button>
+  </div>
+  <div class="flex justify-end gap-3 py-4" sid="actions">
+    <button type="button" class="rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-200" sid="cancel">Cancel</button>
+    <button type="submit" class="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-gray-50 hover:bg-indigo-500 disabled:opacity-50" disabled sid="save">Save changes</button>
+  </div>
+</form>
+
+--- edit: server-turns-sms-on
+kind: attr-change, class-toggle
+actor: app
+note: A sync from the server reports that text messages were turned on from another device, so the SMS switch flips on but Save stays disabled.
+---
+<form class="divide-y divide-gray-200 rounded-xl border border-gray-200 bg-gray-50 px-5 shadow-sm" sid="prefs">
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-email">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Email digest</span>
+      <span class="text-sm text-gray-500">New comments, every morning</span>
+    </div>
+    <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-indigo-600" sid="sw-email"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-5" sid="knob-email"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-push">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Push notifications</span>
+      <span class="text-sm text-gray-500">Phone alerts when someone replies</span>
+    </div>
+    <button type="button" role="switch" aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-gray-300" sid="sw-push"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-0" sid="knob-push"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-mentions">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Mentions</span>
+      <span class="text-sm text-gray-500">When I am mentioned by name</span>
+    </div>
+    <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-indigo-600" sid="sw-mentions"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-5" sid="knob-mentions"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-sms">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Text messages</span>
+      <span class="text-sm text-gray-500">Sign-in codes and urgent alerts</span>
+    </div>
+    <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-indigo-600" sid="sw-sms"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-5" sid="knob-sms"></span></button>
+  </div>
+  <div class="flex justify-end gap-3 py-4" sid="actions">
+    <button type="button" class="rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-200" sid="cancel">Cancel</button>
+    <button type="submit" class="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-gray-50 hover:bg-indigo-500 disabled:opacity-50" disabled sid="save">Save changes</button>
+  </div>
+</form>
+
+--- edit: editor-wrap-long-classes
+kind: reformat
+actor: editor
+note: A formatter wraps every class attribute of eight or more classes onto several lines. The classes themselves do not change.
+---
+<form class="divide-y divide-gray-200 rounded-xl border
+    border-gray-200 bg-gray-50 px-5 shadow-sm" sid="prefs">
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-email">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Email digest</span>
+      <span class="text-sm text-gray-500">New comments, every morning</span>
+    </div>
+    <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11
+        shrink-0 cursor-pointer rounded-full transition-colors
+        bg-indigo-600" sid="sw-email"><span class="pointer-events-none inline-block h-5 w-5
+        rounded-full bg-gray-50 transition translate-x-5" sid="knob-email"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-push">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Push notifications</span>
+      <span class="text-sm text-gray-500">Phone alerts when someone replies</span>
+    </div>
+    <button type="button" role="switch" aria-checked="false" class="relative inline-flex h-6 w-11
+        shrink-0 cursor-pointer rounded-full transition-colors
+        bg-gray-300" sid="sw-push"><span class="pointer-events-none inline-block h-5 w-5
+        rounded-full bg-gray-50 transition translate-x-0" sid="knob-push"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-mentions">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Mentions</span>
+      <span class="text-sm text-gray-500">When I am mentioned by name</span>
+    </div>
+    <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11
+        shrink-0 cursor-pointer rounded-full transition-colors
+        bg-indigo-600" sid="sw-mentions"><span class="pointer-events-none inline-block h-5 w-5
+        rounded-full bg-gray-50 transition translate-x-5" sid="knob-mentions"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-sms">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Text messages</span>
+      <span class="text-sm text-gray-500">Sign-in codes and urgent alerts</span>
+    </div>
+    <button type="button" role="switch" aria-checked="false" class="relative inline-flex h-6 w-11
+        shrink-0 cursor-pointer rounded-full transition-colors
+        bg-gray-300" sid="sw-sms"><span class="pointer-events-none inline-block h-5 w-5
+        rounded-full bg-gray-50 transition translate-x-0" sid="knob-sms"></span></button>
+  </div>
+  <div class="flex justify-end gap-3 py-4" sid="actions">
+    <button type="button" class="rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-200" sid="cancel">Cancel</button>
+    <button type="submit" class="rounded-md bg-indigo-600 px-3 py-2
+        text-sm font-semibold text-gray-50 hover:bg-indigo-500
+        disabled:opacity-50" disabled sid="save">Save changes</button>
+  </div>
+</form>
+
+--- both: turn-push-on + drag-mentions-up
+<form class="divide-y divide-gray-200 rounded-xl border border-gray-200 bg-gray-50 px-5 shadow-sm" sid="prefs">
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-mentions">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Mentions</span>
+      <span class="text-sm text-gray-500">When I am mentioned by name</span>
+    </div>
+    <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-indigo-600" sid="sw-mentions"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-5" sid="knob-mentions"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-email">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Email digest</span>
+      <span class="text-sm text-gray-500">New comments, every morning</span>
+    </div>
+    <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-indigo-600" sid="sw-email"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-5" sid="knob-email"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-push">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Push notifications</span>
+      <span class="text-sm text-gray-500">Phone alerts when someone replies</span>
+    </div>
+    <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-indigo-600" sid="sw-push"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-5" sid="knob-push"></span></button>
+  </div>
+  <div class="flex items-center justify-between gap-6 py-4" sid="pref-sms">
+    <div class="flex flex-col">
+      <span class="text-sm font-medium text-gray-900">Text messages</span>
+      <span class="text-sm text-gray-500">Sign-in codes and urgent alerts</span>
+    </div>
+    <button type="button" role="switch" aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors bg-gray-300" sid="sw-sms"><span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-gray-50 transition translate-x-0" sid="knob-sms"></span></button>
+  </div>
+  <div class="flex justify-end gap-3 py-4" sid="actions">
+    <button type="button" class="rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-200" sid="cancel">Cancel</button>
+    <button type="submit" class="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-gray-50 hover:bg-indigo-500 disabled:opacity-50" sid="save">Save changes</button>
+  </div>
+</form>
+
+=== base: help-desk-ticket-list
+context: Ticket list in a help desk app: a divided list of four tickets with initials avatars, truncated subject lines, relative times and priority pills, in Tailwind classes.
+tags: utility-classes, tailwind, repeated-siblings, near-identical-rows, compact
+
+--- before
+<ul class="divide-y divide-zinc-200 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50" sid="tickets">
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1041"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-rose-100 text-rose-700" sid="av-1041">DM</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900">Cannot reset password</p><p class="truncate text-zinc-500">Dana Marsh, 4 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-rose-100 text-rose-800" sid="pri-1041">Urgent</span></li>
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1040"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-sky-100 text-sky-700" sid="av-1040">HT</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900">Invoice PDF is blank</p><p class="truncate text-zinc-500">Hiro Tanaka, 12 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-sky-100 text-sky-800" sid="pri-1040">Normal</span></li>
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1039"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-amber-100 text-amber-700" sid="av-1039">LF</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900">Invoice PDF is blank</p><p class="truncate text-zinc-500">Lucia Ferrer, 20 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-sky-100 text-sky-800" sid="pri-1039">Normal</span></li>
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1038"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-zinc-200 text-zinc-700" sid="av-1038">OP</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900">Add a second admin</p><p class="truncate text-zinc-500">Owen Price, 1 hour ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-zinc-200 text-zinc-700" sid="pri-1038">Low</span></li>
+</ul>
+
+--- edit: minutes-tick
+kind: text-edit
+actor: app
+note: A minute passes and the relative times in the first three tickets go up by one minute.
+---
+<ul class="divide-y divide-zinc-200 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50" sid="tickets">
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1041"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-rose-100 text-rose-700" sid="av-1041">DM</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900">Cannot reset password</p><p class="truncate text-zinc-500">Dana Marsh, 5 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-rose-100 text-rose-800" sid="pri-1041">Urgent</span></li>
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1040"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-sky-100 text-sky-700" sid="av-1040">HT</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900">Invoice PDF is blank</p><p class="truncate text-zinc-500">Hiro Tanaka, 13 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-sky-100 text-sky-800" sid="pri-1040">Normal</span></li>
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1039"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-amber-100 text-amber-700" sid="av-1039">LF</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900">Invoice PDF is blank</p><p class="truncate text-zinc-500">Lucia Ferrer, 21 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-sky-100 text-sky-800" sid="pri-1039">Normal</span></li>
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1038"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-zinc-200 text-zinc-700" sid="av-1038">OP</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900">Add a second admin</p><p class="truncate text-zinc-500">Owen Price, 1 hour ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-zinc-200 text-zinc-700" sid="pri-1038">Low</span></li>
+</ul>
+
+--- edit: raise-1040-to-urgent
+kind: text-edit, class-toggle
+actor: user
+note: Raises ticket 1040 from Normal to Urgent, so its priority pill gets rose classes instead of sky and new text.
+---
+<ul class="divide-y divide-zinc-200 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50" sid="tickets">
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1041"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-rose-100 text-rose-700" sid="av-1041">DM</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900">Cannot reset password</p><p class="truncate text-zinc-500">Dana Marsh, 4 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-rose-100 text-rose-800" sid="pri-1041">Urgent</span></li>
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1040"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-sky-100 text-sky-700" sid="av-1040">HT</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900">Invoice PDF is blank</p><p class="truncate text-zinc-500">Hiro Tanaka, 12 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-rose-100 text-rose-800" sid="pri-1040">Urgent</span></li>
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1039"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-amber-100 text-amber-700" sid="av-1039">LF</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900">Invoice PDF is blank</p><p class="truncate text-zinc-500">Lucia Ferrer, 20 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-sky-100 text-sky-800" sid="pri-1039">Normal</span></li>
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1038"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-zinc-200 text-zinc-700" sid="av-1038">OP</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900">Add a second admin</p><p class="truncate text-zinc-500">Owen Price, 1 hour ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-zinc-200 text-zinc-700" sid="pri-1038">Low</span></li>
+</ul>
+
+--- edit: close-1039
+kind: delete-element
+actor: user
+note: Closes ticket 1039, so its row is removed from the list. Ticket 1040 has the same subject and priority.
+---
+<ul class="divide-y divide-zinc-200 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50" sid="tickets">
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1041"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-rose-100 text-rose-700" sid="av-1041">DM</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900">Cannot reset password</p><p class="truncate text-zinc-500">Dana Marsh, 4 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-rose-100 text-rose-800" sid="pri-1041">Urgent</span></li>
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1040"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-sky-100 text-sky-700" sid="av-1040">HT</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900">Invoice PDF is blank</p><p class="truncate text-zinc-500">Hiro Tanaka, 12 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-sky-100 text-sky-800" sid="pri-1040">Normal</span></li>
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1038"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-zinc-200 text-zinc-700" sid="av-1038">OP</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900">Add a second admin</p><p class="truncate text-zinc-500">Owen Price, 1 hour ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-zinc-200 text-zinc-700" sid="pri-1038">Low</span></li>
+</ul>
+
+--- edit: agent-dark-mode-variants
+kind: attr-change, multi
+actor: agent
+note: An agent adds dark mode variants to the list, every row and its text, and adds wider padding for small screens and up.
+---
+<ul class="divide-y divide-zinc-200 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50 dark:divide-zinc-700 dark:border-zinc-700 dark:bg-zinc-900" sid="tickets">
+<li class="flex items-center gap-4 px-4 sm:px-6 py-3 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800" sid="t-1041"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-rose-100 text-rose-700" sid="av-1041">DM</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900 dark:text-zinc-100">Cannot reset password</p><p class="truncate text-zinc-500 dark:text-zinc-400">Dana Marsh, 4 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-rose-100 text-rose-800" sid="pri-1041">Urgent</span></li>
+<li class="flex items-center gap-4 px-4 sm:px-6 py-3 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800" sid="t-1040"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-sky-100 text-sky-700" sid="av-1040">HT</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900 dark:text-zinc-100">Invoice PDF is blank</p><p class="truncate text-zinc-500 dark:text-zinc-400">Hiro Tanaka, 12 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-sky-100 text-sky-800" sid="pri-1040">Normal</span></li>
+<li class="flex items-center gap-4 px-4 sm:px-6 py-3 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800" sid="t-1039"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-amber-100 text-amber-700" sid="av-1039">LF</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900 dark:text-zinc-100">Invoice PDF is blank</p><p class="truncate text-zinc-500 dark:text-zinc-400">Lucia Ferrer, 20 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-sky-100 text-sky-800" sid="pri-1039">Normal</span></li>
+<li class="flex items-center gap-4 px-4 sm:px-6 py-3 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800" sid="t-1038"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-zinc-200 text-zinc-700" sid="av-1038">OP</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900 dark:text-zinc-100">Add a second admin</p><p class="truncate text-zinc-500 dark:text-zinc-400">Owen Price, 1 hour ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-zinc-200 text-zinc-700" sid="pri-1038">Low</span></li>
+</ul>
+
+--- edit: new-ticket-arrives
+kind: insert-element
+actor: app
+note: A new ticket from Wei Zhang arrives at the top of the list with the same subject as ticket 1041.
+---
+<ul class="divide-y divide-zinc-200 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50" sid="tickets">
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1042"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700" sid="av-1042">WZ</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900">Cannot reset password</p><p class="truncate text-zinc-500">Wei Zhang, just now</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-rose-100 text-rose-800" sid="pri-1042">Urgent</span></li>
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1041"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-rose-100 text-rose-700" sid="av-1041">DM</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900">Cannot reset password</p><p class="truncate text-zinc-500">Dana Marsh, 4 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-rose-100 text-rose-800" sid="pri-1041">Urgent</span></li>
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1040"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-sky-100 text-sky-700" sid="av-1040">HT</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900">Invoice PDF is blank</p><p class="truncate text-zinc-500">Hiro Tanaka, 12 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-sky-100 text-sky-800" sid="pri-1040">Normal</span></li>
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1039"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-amber-100 text-amber-700" sid="av-1039">LF</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900">Invoice PDF is blank</p><p class="truncate text-zinc-500">Lucia Ferrer, 20 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-sky-100 text-sky-800" sid="pri-1039">Normal</span></li>
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1038"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-zinc-200 text-zinc-700" sid="av-1038">OP</span><div class="min-w-0 flex-1"><p class="truncate font-medium text-zinc-900">Add a second admin</p><p class="truncate text-zinc-500">Owen Price, 1 hour ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-zinc-200 text-zinc-700" sid="pri-1038">Low</span></li>
+</ul>
+
+--- edit: editor-truncate-to-line-clamp
+kind: attr-change
+actor: editor
+note: A find-and-replace swaps the truncate class for line-clamp-1 on every subject and meta line.
+---
+<ul class="divide-y divide-zinc-200 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50" sid="tickets">
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1041"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-rose-100 text-rose-700" sid="av-1041">DM</span><div class="min-w-0 flex-1"><p class="line-clamp-1 font-medium text-zinc-900">Cannot reset password</p><p class="line-clamp-1 text-zinc-500">Dana Marsh, 4 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-rose-100 text-rose-800" sid="pri-1041">Urgent</span></li>
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1040"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-sky-100 text-sky-700" sid="av-1040">HT</span><div class="min-w-0 flex-1"><p class="line-clamp-1 font-medium text-zinc-900">Invoice PDF is blank</p><p class="line-clamp-1 text-zinc-500">Hiro Tanaka, 12 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-sky-100 text-sky-800" sid="pri-1040">Normal</span></li>
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1039"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-amber-100 text-amber-700" sid="av-1039">LF</span><div class="min-w-0 flex-1"><p class="line-clamp-1 font-medium text-zinc-900">Invoice PDF is blank</p><p class="line-clamp-1 text-zinc-500">Lucia Ferrer, 20 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-sky-100 text-sky-800" sid="pri-1039">Normal</span></li>
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1038"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-zinc-200 text-zinc-700" sid="av-1038">OP</span><div class="min-w-0 flex-1"><p class="line-clamp-1 font-medium text-zinc-900">Add a second admin</p><p class="line-clamp-1 text-zinc-500">Owen Price, 1 hour ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-zinc-200 text-zinc-700" sid="pri-1038">Low</span></li>
+</ul>
+
+--- both: raise-1040-to-urgent + editor-truncate-to-line-clamp
+<ul class="divide-y divide-zinc-200 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50" sid="tickets">
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1041"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-rose-100 text-rose-700" sid="av-1041">DM</span><div class="min-w-0 flex-1"><p class="line-clamp-1 font-medium text-zinc-900">Cannot reset password</p><p class="line-clamp-1 text-zinc-500">Dana Marsh, 4 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-rose-100 text-rose-800" sid="pri-1041">Urgent</span></li>
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1040"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-sky-100 text-sky-700" sid="av-1040">HT</span><div class="min-w-0 flex-1"><p class="line-clamp-1 font-medium text-zinc-900">Invoice PDF is blank</p><p class="line-clamp-1 text-zinc-500">Hiro Tanaka, 12 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-rose-100 text-rose-800" sid="pri-1040">Urgent</span></li>
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1039"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-amber-100 text-amber-700" sid="av-1039">LF</span><div class="min-w-0 flex-1"><p class="line-clamp-1 font-medium text-zinc-900">Invoice PDF is blank</p><p class="line-clamp-1 text-zinc-500">Lucia Ferrer, 20 minutes ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-sky-100 text-sky-800" sid="pri-1039">Normal</span></li>
+<li class="flex items-center gap-4 px-4 py-3 text-sm hover:bg-zinc-100" sid="t-1038"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold bg-zinc-200 text-zinc-700" sid="av-1038">OP</span><div class="min-w-0 flex-1"><p class="line-clamp-1 font-medium text-zinc-900">Add a second admin</p><p class="line-clamp-1 text-zinc-500">Owen Price, 1 hour ago</p></div><span class="rounded px-2 py-0.5 text-xs font-medium bg-zinc-200 text-zinc-700" sid="pri-1038">Low</span></li>
+</ul>

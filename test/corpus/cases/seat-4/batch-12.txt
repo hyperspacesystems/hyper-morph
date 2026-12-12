@@ -1,0 +1,773 @@
+=== base: flatbread-recipe-json-state
+context: Recipe card whose ingredient list is also stored in a JSON script block with one ingredient per line, so the visible quantities and the JSON must stay in step.
+tags: embedded-data, json-script, derived-values, repeated-siblings, has-ids, pretty-printed
+
+--- before
+<section class="recipe" sid="recipe">
+  <h2 sid="r-title">Flatbread dough</h2>
+  <p class="recipe__yield" sid="yield">Makes <span class="n" sid="servings">4</span> flatbreads</p>
+  <p class="recipe__time" sid="time">Prep 15 min, rest 30 min</p>
+  <div class="recipe__scale" sid="scale"><button type="button" data-act="less" sid="less">Fewer</button><button type="button" data-act="more" sid="more">More</button></div>
+  <div class="recipe__body" sid="body">
+    <ul class="recipe__list" sid="ings">
+      <li data-key="flour" sid="i-flour">250 g flour</li>
+      <li data-key="yoghurt" sid="i-yog">200 g yoghurt</li>
+      <li data-key="salt" sid="i-salt">5 g salt</li>
+    </ul>
+    <script type="application/json" id="recipe-data" sid="data">
+{
+  "servings": 4,
+  "ingredients": [
+    {"key": "flour", "qty": 250, "unit": "g"},
+    {"key": "yoghurt", "qty": 200, "unit": "g"},
+    {"key": "salt", "qty": 5, "unit": "g"}
+  ]
+}
+    </script>
+  </div>
+</section>
+
+--- edit: scale-to-six
+kind: text-edit, multi
+actor: user
+note: Scales the recipe to six flatbreads: the servings number, the three visible quantities and the same numbers inside the JSON block all change.
+---
+<section class="recipe" sid="recipe">
+  <h2 sid="r-title">Flatbread dough</h2>
+  <p class="recipe__yield" sid="yield">Makes <span class="n" sid="servings">6</span> flatbreads</p>
+  <p class="recipe__time" sid="time">Prep 15 min, rest 30 min</p>
+  <div class="recipe__scale" sid="scale"><button type="button" data-act="less" sid="less">Fewer</button><button type="button" data-act="more" sid="more">More</button></div>
+  <div class="recipe__body" sid="body">
+    <ul class="recipe__list" sid="ings">
+      <li data-key="flour" sid="i-flour">375 g flour</li>
+      <li data-key="yoghurt" sid="i-yog">300 g yoghurt</li>
+      <li data-key="salt" sid="i-salt">8 g salt</li>
+    </ul>
+    <script type="application/json" id="recipe-data" sid="data">
+{
+  "servings": 6,
+  "ingredients": [
+    {"key": "flour", "qty": 375, "unit": "g"},
+    {"key": "yoghurt", "qty": 300, "unit": "g"},
+    {"key": "salt", "qty": 8, "unit": "g"}
+  ]
+}
+    </script>
+  </div>
+</section>
+
+--- edit: delete-salt-ingredient
+kind: delete-element, text-delete, multi
+actor: user
+note: Deletes the salt ingredient from the list and removes its line from the JSON, including the comma after the previous line.
+---
+<section class="recipe" sid="recipe">
+  <h2 sid="r-title">Flatbread dough</h2>
+  <p class="recipe__yield" sid="yield">Makes <span class="n" sid="servings">4</span> flatbreads</p>
+  <p class="recipe__time" sid="time">Prep 15 min, rest 30 min</p>
+  <div class="recipe__scale" sid="scale"><button type="button" data-act="less" sid="less">Fewer</button><button type="button" data-act="more" sid="more">More</button></div>
+  <div class="recipe__body" sid="body">
+    <ul class="recipe__list" sid="ings">
+      <li data-key="flour" sid="i-flour">250 g flour</li>
+      <li data-key="yoghurt" sid="i-yog">200 g yoghurt</li>
+    </ul>
+    <script type="application/json" id="recipe-data" sid="data">
+{
+  "servings": 4,
+  "ingredients": [
+    {"key": "flour", "qty": 250, "unit": "g"},
+    {"key": "yoghurt", "qty": 200, "unit": "g"}
+  ]
+}
+    </script>
+  </div>
+</section>
+
+--- edit: agent-add-olive-oil
+kind: insert-element, text-insert, multi
+actor: agent
+note: An agent adds olive oil as a new last ingredient in the list and as a new last line in the JSON, which also needs a comma after the salt line.
+---
+<section class="recipe" sid="recipe">
+  <h2 sid="r-title">Flatbread dough</h2>
+  <p class="recipe__yield" sid="yield">Makes <span class="n" sid="servings">4</span> flatbreads</p>
+  <p class="recipe__time" sid="time">Prep 15 min, rest 30 min</p>
+  <div class="recipe__scale" sid="scale"><button type="button" data-act="less" sid="less">Fewer</button><button type="button" data-act="more" sid="more">More</button></div>
+  <div class="recipe__body" sid="body">
+    <ul class="recipe__list" sid="ings">
+      <li data-key="flour" sid="i-flour">250 g flour</li>
+      <li data-key="yoghurt" sid="i-yog">200 g yoghurt</li>
+      <li data-key="salt" sid="i-salt">5 g salt</li>
+      <li data-key="oil" sid="i-oil">15 ml olive oil</li>
+    </ul>
+    <script type="application/json" id="recipe-data" sid="data">
+{
+  "servings": 4,
+  "ingredients": [
+    {"key": "flour", "qty": 250, "unit": "g"},
+    {"key": "yoghurt", "qty": 200, "unit": "g"},
+    {"key": "salt", "qty": 5, "unit": "g"},
+    {"key": "oil", "qty": 15, "unit": "ml"}
+  ]
+}
+    </script>
+  </div>
+</section>
+
+--- edit: agent-minify-json
+kind: reformat
+actor: agent
+note: An agent rewrites the JSON block as one compact line with the same data.
+---
+<section class="recipe" sid="recipe">
+  <h2 sid="r-title">Flatbread dough</h2>
+  <p class="recipe__yield" sid="yield">Makes <span class="n" sid="servings">4</span> flatbreads</p>
+  <p class="recipe__time" sid="time">Prep 15 min, rest 30 min</p>
+  <div class="recipe__scale" sid="scale"><button type="button" data-act="less" sid="less">Fewer</button><button type="button" data-act="more" sid="more">More</button></div>
+  <div class="recipe__body" sid="body">
+    <ul class="recipe__list" sid="ings">
+      <li data-key="flour" sid="i-flour">250 g flour</li>
+      <li data-key="yoghurt" sid="i-yog">200 g yoghurt</li>
+      <li data-key="salt" sid="i-salt">5 g salt</li>
+    </ul>
+    <script type="application/json" id="recipe-data" sid="data">{"servings":4,"ingredients":[{"key":"flour","qty":250,"unit":"g"},{"key":"yoghurt","qty":200,"unit":"g"},{"key":"salt","qty":5,"unit":"g"}]}</script>
+  </div>
+</section>
+
+--- edit: recipe-hydrated
+kind: attr-change
+actor: app
+note: The page script marks the recipe section as hydrated after it reads the JSON block.
+---
+<section class="recipe" data-hydrated="true" sid="recipe">
+  <h2 sid="r-title">Flatbread dough</h2>
+  <p class="recipe__yield" sid="yield">Makes <span class="n" sid="servings">4</span> flatbreads</p>
+  <p class="recipe__time" sid="time">Prep 15 min, rest 30 min</p>
+  <div class="recipe__scale" sid="scale"><button type="button" data-act="less" sid="less">Fewer</button><button type="button" data-act="more" sid="more">More</button></div>
+  <div class="recipe__body" sid="body">
+    <ul class="recipe__list" sid="ings">
+      <li data-key="flour" sid="i-flour">250 g flour</li>
+      <li data-key="yoghurt" sid="i-yog">200 g yoghurt</li>
+      <li data-key="salt" sid="i-salt">5 g salt</li>
+    </ul>
+    <script type="application/json" id="recipe-data" sid="data">
+{
+  "servings": 4,
+  "ingredients": [
+    {"key": "flour", "qty": 250, "unit": "g"},
+    {"key": "yoghurt", "qty": 200, "unit": "g"},
+    {"key": "salt", "qty": 5, "unit": "g"}
+  ]
+}
+    </script>
+  </div>
+</section>
+
+--- edit: editor-yield-wording
+kind: text-edit
+actor: editor
+note: A developer changes the word Makes to Yields in the yield line, next to the servings number.
+---
+<section class="recipe" sid="recipe">
+  <h2 sid="r-title">Flatbread dough</h2>
+  <p class="recipe__yield" sid="yield">Yields <span class="n" sid="servings">4</span> flatbreads</p>
+  <p class="recipe__time" sid="time">Prep 15 min, rest 30 min</p>
+  <div class="recipe__scale" sid="scale"><button type="button" data-act="less" sid="less">Fewer</button><button type="button" data-act="more" sid="more">More</button></div>
+  <div class="recipe__body" sid="body">
+    <ul class="recipe__list" sid="ings">
+      <li data-key="flour" sid="i-flour">250 g flour</li>
+      <li data-key="yoghurt" sid="i-yog">200 g yoghurt</li>
+      <li data-key="salt" sid="i-salt">5 g salt</li>
+    </ul>
+    <script type="application/json" id="recipe-data" sid="data">
+{
+  "servings": 4,
+  "ingredients": [
+    {"key": "flour", "qty": 250, "unit": "g"},
+    {"key": "yoghurt", "qty": 200, "unit": "g"},
+    {"key": "salt", "qty": 5, "unit": "g"}
+  ]
+}
+    </script>
+  </div>
+</section>
+
+--- both: scale-to-six + editor-yield-wording
+<section class="recipe" sid="recipe">
+  <h2 sid="r-title">Flatbread dough</h2>
+  <p class="recipe__yield" sid="yield">Yields <span class="n" sid="servings">6</span> flatbreads</p>
+  <p class="recipe__time" sid="time">Prep 15 min, rest 30 min</p>
+  <div class="recipe__scale" sid="scale"><button type="button" data-act="less" sid="less">Fewer</button><button type="button" data-act="more" sid="more">More</button></div>
+  <div class="recipe__body" sid="body">
+    <ul class="recipe__list" sid="ings">
+      <li data-key="flour" sid="i-flour">375 g flour</li>
+      <li data-key="yoghurt" sid="i-yog">300 g yoghurt</li>
+      <li data-key="salt" sid="i-salt">8 g salt</li>
+    </ul>
+    <script type="application/json" id="recipe-data" sid="data">
+{
+  "servings": 6,
+  "ingredients": [
+    {"key": "flour", "qty": 375, "unit": "g"},
+    {"key": "yoghurt", "qty": 300, "unit": "g"},
+    {"key": "salt", "qty": 8, "unit": "g"}
+  ]
+}
+    </script>
+  </div>
+</section>
+
+=== base: service-status-inline-style
+context: Status page with an inline style element at the top, a banner, three service rows whose colour comes from the is-up class, and an updated time.
+tags: embedded-code, style-block, class-toggle, repeated-siblings, near-identical-rows, pretty-printed
+
+--- before
+<section class="status" sid="status">
+  <style sid="css">
+.status .row { display: flex; justify-content: space-between; padding: 8px 0; }
+.status .is-up { color: #1b7f4b; }
+.status .is-down { color: #b3261e; }
+.status .banner { padding: 12px; background: #e8f3ec; }
+  </style>
+  <div class="banner" role="status" sid="banner">All systems operational</div>
+  <ul class="rows" sid="rows">
+    <li class="row is-up" sid="svc-web"><span class="row__name" sid="nm-web">Website</span><span class="row__state" sid="st-web">Operational</span></li>
+    <li class="row is-up" sid="svc-api"><span class="row__name" sid="nm-api">API</span><span class="row__state" sid="st-api">Operational</span></li>
+    <li class="row is-up" sid="svc-mail"><span class="row__name" sid="nm-mail">Email delivery</span><span class="row__state" sid="st-mail">Operational</span></li>
+  </ul>
+  <p class="status__updated" sid="updated">Updated 14:05 UTC</p>
+</section>
+
+--- edit: api-goes-down
+kind: class-toggle, text-edit, multi
+actor: app
+note: The API check fails: its row changes from is-up to is-down, its state text becomes Outage and the banner text changes.
+---
+<section class="status" sid="status">
+  <style sid="css">
+.status .row { display: flex; justify-content: space-between; padding: 8px 0; }
+.status .is-up { color: #1b7f4b; }
+.status .is-down { color: #b3261e; }
+.status .banner { padding: 12px; background: #e8f3ec; }
+  </style>
+  <div class="banner" role="status" sid="banner">1 service has an outage</div>
+  <ul class="rows" sid="rows">
+    <li class="row is-up" sid="svc-web"><span class="row__name" sid="nm-web">Website</span><span class="row__state" sid="st-web">Operational</span></li>
+    <li class="row is-down" sid="svc-api"><span class="row__name" sid="nm-api">API</span><span class="row__state" sid="st-api">Outage</span></li>
+    <li class="row is-up" sid="svc-mail"><span class="row__name" sid="nm-mail">Email delivery</span><span class="row__state" sid="st-mail">Operational</span></li>
+  </ul>
+  <p class="status__updated" sid="updated">Updated 14:05 UTC</p>
+</section>
+
+--- edit: agent-css-variables
+kind: style-change
+actor: agent
+note: An agent moves the three colours into custom properties on the status block and uses var() in the rules.
+---
+<section class="status" sid="status">
+  <style sid="css">
+.status { --up: #1b7f4b; --down: #b3261e; --ok-bg: #e8f3ec; }
+.status .row { display: flex; justify-content: space-between; padding: 8px 0; }
+.status .is-up { color: var(--up); }
+.status .is-down { color: var(--down); }
+.status .banner { padding: 12px; background: var(--ok-bg); }
+  </style>
+  <div class="banner" role="status" sid="banner">All systems operational</div>
+  <ul class="rows" sid="rows">
+    <li class="row is-up" sid="svc-web"><span class="row__name" sid="nm-web">Website</span><span class="row__state" sid="st-web">Operational</span></li>
+    <li class="row is-up" sid="svc-api"><span class="row__name" sid="nm-api">API</span><span class="row__state" sid="st-api">Operational</span></li>
+    <li class="row is-up" sid="svc-mail"><span class="row__name" sid="nm-mail">Email delivery</span><span class="row__state" sid="st-mail">Operational</span></li>
+  </ul>
+  <p class="status__updated" sid="updated">Updated 14:05 UTC</p>
+</section>
+
+--- edit: editor-css-one-declaration-per-line
+kind: reformat, style-change
+actor: editor
+note: A developer puts every CSS declaration on its own line with two spaces of indent, without changing any rule.
+---
+<section class="status" sid="status">
+  <style sid="css">
+.status .row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+.status .is-up {
+  color: #1b7f4b;
+}
+.status .is-down {
+  color: #b3261e;
+}
+.status .banner {
+  padding: 12px;
+  background: #e8f3ec;
+}
+  </style>
+  <div class="banner" role="status" sid="banner">All systems operational</div>
+  <ul class="rows" sid="rows">
+    <li class="row is-up" sid="svc-web"><span class="row__name" sid="nm-web">Website</span><span class="row__state" sid="st-web">Operational</span></li>
+    <li class="row is-up" sid="svc-api"><span class="row__name" sid="nm-api">API</span><span class="row__state" sid="st-api">Operational</span></li>
+    <li class="row is-up" sid="svc-mail"><span class="row__name" sid="nm-mail">Email delivery</span><span class="row__state" sid="st-mail">Operational</span></li>
+  </ul>
+  <p class="status__updated" sid="updated">Updated 14:05 UTC</p>
+</section>
+
+--- edit: rename-email-service
+kind: text-edit
+actor: user
+note: Renames the Email delivery service to Email and SMS delivery.
+---
+<section class="status" sid="status">
+  <style sid="css">
+.status .row { display: flex; justify-content: space-between; padding: 8px 0; }
+.status .is-up { color: #1b7f4b; }
+.status .is-down { color: #b3261e; }
+.status .banner { padding: 12px; background: #e8f3ec; }
+  </style>
+  <div class="banner" role="status" sid="banner">All systems operational</div>
+  <ul class="rows" sid="rows">
+    <li class="row is-up" sid="svc-web"><span class="row__name" sid="nm-web">Website</span><span class="row__state" sid="st-web">Operational</span></li>
+    <li class="row is-up" sid="svc-api"><span class="row__name" sid="nm-api">API</span><span class="row__state" sid="st-api">Operational</span></li>
+    <li class="row is-up" sid="svc-mail"><span class="row__name" sid="nm-mail">Email and SMS delivery</span><span class="row__state" sid="st-mail">Operational</span></li>
+  </ul>
+  <p class="status__updated" sid="updated">Updated 14:05 UTC</p>
+</section>
+
+--- edit: duplicate-api-row-eu
+kind: duplicate, insert-element
+actor: user
+note: Duplicates the API row to add a second API row for the EU region directly below it.
+---
+<section class="status" sid="status">
+  <style sid="css">
+.status .row { display: flex; justify-content: space-between; padding: 8px 0; }
+.status .is-up { color: #1b7f4b; }
+.status .is-down { color: #b3261e; }
+.status .banner { padding: 12px; background: #e8f3ec; }
+  </style>
+  <div class="banner" role="status" sid="banner">All systems operational</div>
+  <ul class="rows" sid="rows">
+    <li class="row is-up" sid="svc-web"><span class="row__name" sid="nm-web">Website</span><span class="row__state" sid="st-web">Operational</span></li>
+    <li class="row is-up" sid="svc-api"><span class="row__name" sid="nm-api">API</span><span class="row__state" sid="st-api">Operational</span></li>
+    <li class="row is-up" sid="svc-api2"><span class="row__name" sid="nm-api2">API, EU region</span><span class="row__state" sid="st-api2">Operational</span></li>
+    <li class="row is-up" sid="svc-mail"><span class="row__name" sid="nm-mail">Email delivery</span><span class="row__state" sid="st-mail">Operational</span></li>
+  </ul>
+  <p class="status__updated" sid="updated">Updated 14:05 UTC</p>
+</section>
+
+--- edit: agent-add-degraded-state
+kind: style-change, class-toggle, text-edit, multi
+actor: agent
+note: An agent adds an is-degraded CSS rule after the is-down rule and marks the email row as Degraded with the new class.
+---
+<section class="status" sid="status">
+  <style sid="css">
+.status .row { display: flex; justify-content: space-between; padding: 8px 0; }
+.status .is-up { color: #1b7f4b; }
+.status .is-down { color: #b3261e; }
+.status .is-degraded { color: #9a6700; }
+.status .banner { padding: 12px; background: #e8f3ec; }
+  </style>
+  <div class="banner" role="status" sid="banner">All systems operational</div>
+  <ul class="rows" sid="rows">
+    <li class="row is-up" sid="svc-web"><span class="row__name" sid="nm-web">Website</span><span class="row__state" sid="st-web">Operational</span></li>
+    <li class="row is-up" sid="svc-api"><span class="row__name" sid="nm-api">API</span><span class="row__state" sid="st-api">Operational</span></li>
+    <li class="row is-degraded" sid="svc-mail"><span class="row__name" sid="nm-mail">Email delivery</span><span class="row__state" sid="st-mail">Degraded</span></li>
+  </ul>
+  <p class="status__updated" sid="updated">Updated 14:05 UTC</p>
+</section>
+
+--- both: api-goes-down + agent-css-variables
+<section class="status" sid="status">
+  <style sid="css">
+.status { --up: #1b7f4b; --down: #b3261e; --ok-bg: #e8f3ec; }
+.status .row { display: flex; justify-content: space-between; padding: 8px 0; }
+.status .is-up { color: var(--up); }
+.status .is-down { color: var(--down); }
+.status .banner { padding: 12px; background: var(--ok-bg); }
+  </style>
+  <div class="banner" role="status" sid="banner">1 service has an outage</div>
+  <ul class="rows" sid="rows">
+    <li class="row is-up" sid="svc-web"><span class="row__name" sid="nm-web">Website</span><span class="row__state" sid="st-web">Operational</span></li>
+    <li class="row is-down" sid="svc-api"><span class="row__name" sid="nm-api">API</span><span class="row__state" sid="st-api">Outage</span></li>
+    <li class="row is-up" sid="svc-mail"><span class="row__name" sid="nm-mail">Email delivery</span><span class="row__state" sid="st-mail">Operational</span></li>
+  </ul>
+  <p class="status__updated" sid="updated">Updated 14:05 UTC</p>
+</section>
+
+=== base: stock-take-inline-onclick
+context: Back room stock take list where every plus and minus button carries an inline onclick handler with the item key and step, and a total line plus a Save button.
+tags: embedded-code, inline-handlers, derived-values, repeated-siblings, near-identical-rows, pretty-printed
+
+--- before
+<div class="adjust" sid="adjust">
+  <h2 sid="adj-title">Stock take, back room</h2>
+  <ul class="adjust__list" sid="list">
+    <li class="item" sid="it-espresso"><span class="item__name" sid="nm-espresso">Espresso beans, 1 kg</span><button type="button" class="step" onclick="changeQty('espresso', -1)" aria-label="Remove one" sid="dec-espresso">−</button><output class="qty" sid="q-espresso">6</output><button type="button" class="step" onclick="changeQty('espresso', 1)" aria-label="Add one" sid="inc-espresso">+</button></li>
+    <li class="item" sid="it-oat"><span class="item__name" sid="nm-oat">Oat milk, 1 L</span><button type="button" class="step" onclick="changeQty('oat', -1)" aria-label="Remove one" sid="dec-oat">−</button><output class="qty" sid="q-oat">12</output><button type="button" class="step" onclick="changeQty('oat', 1)" aria-label="Add one" sid="inc-oat">+</button></li>
+    <li class="item" sid="it-cups"><span class="item__name" sid="nm-cups">Paper cups, 8 oz</span><button type="button" class="step" onclick="changeQty('cups', -1)" aria-label="Remove one" sid="dec-cups">−</button><output class="qty" sid="q-cups">40</output><button type="button" class="step" onclick="changeQty('cups', 1)" aria-label="Add one" sid="inc-cups">+</button></li>
+  </ul>
+  <p class="adjust__total" sid="total">Total units: 58</p>
+  <button type="button" class="btn" onclick="saveCount()" sid="save">Save count</button>
+</div>
+
+--- edit: add-one-espresso
+kind: text-edit
+actor: user
+note: Counts one more bag of espresso beans, so the espresso quantity goes from 6 to 7 and the total from 58 to 59.
+---
+<div class="adjust" sid="adjust">
+  <h2 sid="adj-title">Stock take, back room</h2>
+  <ul class="adjust__list" sid="list">
+    <li class="item" sid="it-espresso"><span class="item__name" sid="nm-espresso">Espresso beans, 1 kg</span><button type="button" class="step" onclick="changeQty('espresso', -1)" aria-label="Remove one" sid="dec-espresso">−</button><output class="qty" sid="q-espresso">7</output><button type="button" class="step" onclick="changeQty('espresso', 1)" aria-label="Add one" sid="inc-espresso">+</button></li>
+    <li class="item" sid="it-oat"><span class="item__name" sid="nm-oat">Oat milk, 1 L</span><button type="button" class="step" onclick="changeQty('oat', -1)" aria-label="Remove one" sid="dec-oat">−</button><output class="qty" sid="q-oat">12</output><button type="button" class="step" onclick="changeQty('oat', 1)" aria-label="Add one" sid="inc-oat">+</button></li>
+    <li class="item" sid="it-cups"><span class="item__name" sid="nm-cups">Paper cups, 8 oz</span><button type="button" class="step" onclick="changeQty('cups', -1)" aria-label="Remove one" sid="dec-cups">−</button><output class="qty" sid="q-cups">40</output><button type="button" class="step" onclick="changeQty('cups', 1)" aria-label="Add one" sid="inc-cups">+</button></li>
+  </ul>
+  <p class="adjust__total" sid="total">Total units: 59</p>
+  <button type="button" class="btn" onclick="saveCount()" sid="save">Save count</button>
+</div>
+
+--- edit: remove-cups-row
+kind: delete-element, text-edit
+actor: user
+note: Removes the paper cups row, so the total drops by 40 to 18.
+---
+<div class="adjust" sid="adjust">
+  <h2 sid="adj-title">Stock take, back room</h2>
+  <ul class="adjust__list" sid="list">
+    <li class="item" sid="it-espresso"><span class="item__name" sid="nm-espresso">Espresso beans, 1 kg</span><button type="button" class="step" onclick="changeQty('espresso', -1)" aria-label="Remove one" sid="dec-espresso">−</button><output class="qty" sid="q-espresso">6</output><button type="button" class="step" onclick="changeQty('espresso', 1)" aria-label="Add one" sid="inc-espresso">+</button></li>
+    <li class="item" sid="it-oat"><span class="item__name" sid="nm-oat">Oat milk, 1 L</span><button type="button" class="step" onclick="changeQty('oat', -1)" aria-label="Remove one" sid="dec-oat">−</button><output class="qty" sid="q-oat">12</output><button type="button" class="step" onclick="changeQty('oat', 1)" aria-label="Add one" sid="inc-oat">+</button></li>
+  </ul>
+  <p class="adjust__total" sid="total">Total units: 18</p>
+  <button type="button" class="btn" onclick="saveCount()" sid="save">Save count</button>
+</div>
+
+--- edit: agent-data-attributes-instead-of-onclick
+kind: attr-change, multi
+actor: agent
+note: An agent replaces every inline onclick with data-act, data-key and data-step attributes and does the same for the Save button.
+---
+<div class="adjust" sid="adjust">
+  <h2 sid="adj-title">Stock take, back room</h2>
+  <ul class="adjust__list" sid="list">
+    <li class="item" sid="it-espresso"><span class="item__name" sid="nm-espresso">Espresso beans, 1 kg</span><button type="button" class="step" data-act="step" data-key="espresso" data-step="-1" aria-label="Remove one" sid="dec-espresso">−</button><output class="qty" sid="q-espresso">6</output><button type="button" class="step" data-act="step" data-key="espresso" data-step="1" aria-label="Add one" sid="inc-espresso">+</button></li>
+    <li class="item" sid="it-oat"><span class="item__name" sid="nm-oat">Oat milk, 1 L</span><button type="button" class="step" data-act="step" data-key="oat" data-step="-1" aria-label="Remove one" sid="dec-oat">−</button><output class="qty" sid="q-oat">12</output><button type="button" class="step" data-act="step" data-key="oat" data-step="1" aria-label="Add one" sid="inc-oat">+</button></li>
+    <li class="item" sid="it-cups"><span class="item__name" sid="nm-cups">Paper cups, 8 oz</span><button type="button" class="step" data-act="step" data-key="cups" data-step="-1" aria-label="Remove one" sid="dec-cups">−</button><output class="qty" sid="q-cups">40</output><button type="button" class="step" data-act="step" data-key="cups" data-step="1" aria-label="Add one" sid="inc-cups">+</button></li>
+  </ul>
+  <p class="adjust__total" sid="total">Total units: 58</p>
+  <button type="button" class="btn" data-act="save" sid="save">Save count</button>
+</div>
+
+--- edit: save-in-progress
+kind: attr-change, text-edit
+actor: app
+note: While the count is being saved, the Save button is disabled, marked busy and its text changes to Saving...
+---
+<div class="adjust" sid="adjust">
+  <h2 sid="adj-title">Stock take, back room</h2>
+  <ul class="adjust__list" sid="list">
+    <li class="item" sid="it-espresso"><span class="item__name" sid="nm-espresso">Espresso beans, 1 kg</span><button type="button" class="step" onclick="changeQty('espresso', -1)" aria-label="Remove one" sid="dec-espresso">−</button><output class="qty" sid="q-espresso">6</output><button type="button" class="step" onclick="changeQty('espresso', 1)" aria-label="Add one" sid="inc-espresso">+</button></li>
+    <li class="item" sid="it-oat"><span class="item__name" sid="nm-oat">Oat milk, 1 L</span><button type="button" class="step" onclick="changeQty('oat', -1)" aria-label="Remove one" sid="dec-oat">−</button><output class="qty" sid="q-oat">12</output><button type="button" class="step" onclick="changeQty('oat', 1)" aria-label="Add one" sid="inc-oat">+</button></li>
+    <li class="item" sid="it-cups"><span class="item__name" sid="nm-cups">Paper cups, 8 oz</span><button type="button" class="step" onclick="changeQty('cups', -1)" aria-label="Remove one" sid="dec-cups">−</button><output class="qty" sid="q-cups">40</output><button type="button" class="step" onclick="changeQty('cups', 1)" aria-label="Add one" sid="inc-cups">+</button></li>
+  </ul>
+  <p class="adjust__total" sid="total">Total units: 58</p>
+  <button type="button" class="btn" onclick="saveCount()" disabled aria-busy="true" sid="save">Saving...</button>
+</div>
+
+--- edit: duplicate-oat-milk-barista
+kind: duplicate, text-edit, insert-element, multi
+actor: user
+note: Duplicates the oat milk row for the barista edition with a new key, so the total grows by 12 to 70.
+---
+<div class="adjust" sid="adjust">
+  <h2 sid="adj-title">Stock take, back room</h2>
+  <ul class="adjust__list" sid="list">
+    <li class="item" sid="it-espresso"><span class="item__name" sid="nm-espresso">Espresso beans, 1 kg</span><button type="button" class="step" onclick="changeQty('espresso', -1)" aria-label="Remove one" sid="dec-espresso">−</button><output class="qty" sid="q-espresso">6</output><button type="button" class="step" onclick="changeQty('espresso', 1)" aria-label="Add one" sid="inc-espresso">+</button></li>
+    <li class="item" sid="it-oat"><span class="item__name" sid="nm-oat">Oat milk, 1 L</span><button type="button" class="step" onclick="changeQty('oat', -1)" aria-label="Remove one" sid="dec-oat">−</button><output class="qty" sid="q-oat">12</output><button type="button" class="step" onclick="changeQty('oat', 1)" aria-label="Add one" sid="inc-oat">+</button></li>
+    <li class="item" sid="it-oat-barista"><span class="item__name" sid="nm-oat-barista">Oat milk, 1 L, barista edition</span><button type="button" class="step" onclick="changeQty('oat-barista', -1)" aria-label="Remove one" sid="dec-oat-barista">−</button><output class="qty" sid="q-oat-barista">12</output><button type="button" class="step" onclick="changeQty('oat-barista', 1)" aria-label="Add one" sid="inc-oat-barista">+</button></li>
+    <li class="item" sid="it-cups"><span class="item__name" sid="nm-cups">Paper cups, 8 oz</span><button type="button" class="step" onclick="changeQty('cups', -1)" aria-label="Remove one" sid="dec-cups">−</button><output class="qty" sid="q-cups">40</output><button type="button" class="step" onclick="changeQty('cups', 1)" aria-label="Add one" sid="inc-cups">+</button></li>
+  </ul>
+  <p class="adjust__total" sid="total">Total units: 70</p>
+  <button type="button" class="btn" onclick="saveCount()" sid="save">Save count</button>
+</div>
+
+--- edit: editor-onclick-before-class
+kind: reformat
+actor: editor
+note: A developer writes onclick before class on every step button. Only the attribute order changes.
+---
+<div class="adjust" sid="adjust">
+  <h2 sid="adj-title">Stock take, back room</h2>
+  <ul class="adjust__list" sid="list">
+    <li class="item" sid="it-espresso"><span class="item__name" sid="nm-espresso">Espresso beans, 1 kg</span><button type="button" onclick="changeQty('espresso', -1)" class="step" aria-label="Remove one" sid="dec-espresso">−</button><output class="qty" sid="q-espresso">6</output><button type="button" onclick="changeQty('espresso', 1)" class="step" aria-label="Add one" sid="inc-espresso">+</button></li>
+    <li class="item" sid="it-oat"><span class="item__name" sid="nm-oat">Oat milk, 1 L</span><button type="button" onclick="changeQty('oat', -1)" class="step" aria-label="Remove one" sid="dec-oat">−</button><output class="qty" sid="q-oat">12</output><button type="button" onclick="changeQty('oat', 1)" class="step" aria-label="Add one" sid="inc-oat">+</button></li>
+    <li class="item" sid="it-cups"><span class="item__name" sid="nm-cups">Paper cups, 8 oz</span><button type="button" onclick="changeQty('cups', -1)" class="step" aria-label="Remove one" sid="dec-cups">−</button><output class="qty" sid="q-cups">40</output><button type="button" onclick="changeQty('cups', 1)" class="step" aria-label="Add one" sid="inc-cups">+</button></li>
+  </ul>
+  <p class="adjust__total" sid="total">Total units: 58</p>
+  <button type="button" class="btn" onclick="saveCount()" sid="save">Save count</button>
+</div>
+
+--- both: add-one-espresso + agent-data-attributes-instead-of-onclick
+<div class="adjust" sid="adjust">
+  <h2 sid="adj-title">Stock take, back room</h2>
+  <ul class="adjust__list" sid="list">
+    <li class="item" sid="it-espresso"><span class="item__name" sid="nm-espresso">Espresso beans, 1 kg</span><button type="button" class="step" data-act="step" data-key="espresso" data-step="-1" aria-label="Remove one" sid="dec-espresso">−</button><output class="qty" sid="q-espresso">7</output><button type="button" class="step" data-act="step" data-key="espresso" data-step="1" aria-label="Add one" sid="inc-espresso">+</button></li>
+    <li class="item" sid="it-oat"><span class="item__name" sid="nm-oat">Oat milk, 1 L</span><button type="button" class="step" data-act="step" data-key="oat" data-step="-1" aria-label="Remove one" sid="dec-oat">−</button><output class="qty" sid="q-oat">12</output><button type="button" class="step" data-act="step" data-key="oat" data-step="1" aria-label="Add one" sid="inc-oat">+</button></li>
+    <li class="item" sid="it-cups"><span class="item__name" sid="nm-cups">Paper cups, 8 oz</span><button type="button" class="step" data-act="step" data-key="cups" data-step="-1" aria-label="Remove one" sid="dec-cups">−</button><output class="qty" sid="q-cups">40</output><button type="button" class="step" data-act="step" data-key="cups" data-step="1" aria-label="Add one" sid="inc-cups">+</button></li>
+  </ul>
+  <p class="adjust__total" sid="total">Total units: 59</p>
+  <button type="button" class="btn" data-act="save" sid="save">Save count</button>
+</div>
+
+=== base: stoneware-kettle-product-json-ld
+context: Product page for a kettle with a visible name, price, stock line, facts and buy button, plus a JSON-LD script that repeats the name, price and availability.
+tags: embedded-data, json-ld, derived-values, compact
+
+--- before
+<article class="product" sid="product"><img class="product__img" src="/img/kettle.jpg" alt="Sage green stoneware kettle" width="400" height="400" sid="img"><div class="product__info" sid="info"><h1 class="product__name" sid="name">Stoneware kettle, 1.2 L</h1><p class="product__price" sid="price">$129.00</p><p class="product__stock" data-stock="in" sid="stock">In stock</p><ul class="product__facts" sid="facts"><li sid="f-cap">Capacity 1.2 L</li><li sid="f-col">Colour: Sage</li><li sid="f-war">Two year warranty</li></ul><p class="product__sku" sid="sku">SKU KET-120-SG</p><button type="button" class="btn btn--primary" sid="buy">Add to basket</button></div><script type="application/ld+json" sid="ld">{"@context":"https://schema.org","@type":"Product","name":"Stoneware kettle, 1.2 L","offers":{"@type":"Offer","price":"129.00","priceCurrency":"USD","availability":"https://schema.org/InStock"}}</script></article>
+
+--- edit: sale-price-99
+kind: text-edit, multi
+actor: user
+note: Puts the kettle on sale: the visible price and the price inside the JSON-LD both change from 129.00 to 99.00.
+---
+<article class="product" sid="product"><img class="product__img" src="/img/kettle.jpg" alt="Sage green stoneware kettle" width="400" height="400" sid="img"><div class="product__info" sid="info"><h1 class="product__name" sid="name">Stoneware kettle, 1.2 L</h1><p class="product__price" sid="price">$99.00</p><p class="product__stock" data-stock="in" sid="stock">In stock</p><ul class="product__facts" sid="facts"><li sid="f-cap">Capacity 1.2 L</li><li sid="f-col">Colour: Sage</li><li sid="f-war">Two year warranty</li></ul><p class="product__sku" sid="sku">SKU KET-120-SG</p><button type="button" class="btn btn--primary" sid="buy">Add to basket</button></div><script type="application/ld+json" sid="ld">{"@context":"https://schema.org","@type":"Product","name":"Stoneware kettle, 1.2 L","offers":{"@type":"Offer","price":"99.00","priceCurrency":"USD","availability":"https://schema.org/InStock"}}</script></article>
+
+--- edit: kettle-sold-out
+kind: attr-change, text-edit, multi
+actor: app
+note: The last kettle is sold: the stock line, its data attribute, the availability in the JSON-LD and the buy button all change.
+---
+<article class="product" sid="product"><img class="product__img" src="/img/kettle.jpg" alt="Sage green stoneware kettle" width="400" height="400" sid="img"><div class="product__info" sid="info"><h1 class="product__name" sid="name">Stoneware kettle, 1.2 L</h1><p class="product__price" sid="price">$129.00</p><p class="product__stock" data-stock="out" sid="stock">Sold out</p><ul class="product__facts" sid="facts"><li sid="f-cap">Capacity 1.2 L</li><li sid="f-col">Colour: Sage</li><li sid="f-war">Two year warranty</li></ul><p class="product__sku" sid="sku">SKU KET-120-SG</p><button type="button" class="btn btn--primary" disabled sid="buy">Sold out</button></div><script type="application/ld+json" sid="ld">{"@context":"https://schema.org","@type":"Product","name":"Stoneware kettle, 1.2 L","offers":{"@type":"Offer","price":"129.00","priceCurrency":"USD","availability":"https://schema.org/OutOfStock"}}</script></article>
+
+--- edit: rename-to-litre
+kind: text-edit, multi
+actor: user
+note: Spells out the unit in the product name, so the heading and the name in the JSON-LD both say 1.2 litre.
+---
+<article class="product" sid="product"><img class="product__img" src="/img/kettle.jpg" alt="Sage green stoneware kettle" width="400" height="400" sid="img"><div class="product__info" sid="info"><h1 class="product__name" sid="name">Stoneware kettle, 1.2 litre</h1><p class="product__price" sid="price">$129.00</p><p class="product__stock" data-stock="in" sid="stock">In stock</p><ul class="product__facts" sid="facts"><li sid="f-cap">Capacity 1.2 L</li><li sid="f-col">Colour: Sage</li><li sid="f-war">Two year warranty</li></ul><p class="product__sku" sid="sku">SKU KET-120-SG</p><button type="button" class="btn btn--primary" sid="buy">Add to basket</button></div><script type="application/ld+json" sid="ld">{"@context":"https://schema.org","@type":"Product","name":"Stoneware kettle, 1.2 litre","offers":{"@type":"Offer","price":"129.00","priceCurrency":"USD","availability":"https://schema.org/InStock"}}</script></article>
+
+--- edit: agent-add-rating
+kind: insert-element, text-insert, multi
+actor: agent
+note: An agent adds a rating line under the price and an aggregateRating object to the JSON-LD.
+---
+<article class="product" sid="product"><img class="product__img" src="/img/kettle.jpg" alt="Sage green stoneware kettle" width="400" height="400" sid="img"><div class="product__info" sid="info"><h1 class="product__name" sid="name">Stoneware kettle, 1.2 L</h1><p class="product__price" sid="price">$129.00</p><p class="product__rating" sid="rating">4.7 from 212 reviews</p><p class="product__stock" data-stock="in" sid="stock">In stock</p><ul class="product__facts" sid="facts"><li sid="f-cap">Capacity 1.2 L</li><li sid="f-col">Colour: Sage</li><li sid="f-war">Two year warranty</li></ul><p class="product__sku" sid="sku">SKU KET-120-SG</p><button type="button" class="btn btn--primary" sid="buy">Add to basket</button></div><script type="application/ld+json" sid="ld">{"@context":"https://schema.org","@type":"Product","name":"Stoneware kettle, 1.2 L","offers":{"@type":"Offer","price":"129.00","priceCurrency":"USD","availability":"https://schema.org/InStock"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","reviewCount":"212"}}</script></article>
+
+--- edit: editor-pretty-json-ld
+kind: reformat
+actor: editor
+note: A developer pretty-prints the JSON-LD over several lines with two spaces of indent, with the same data.
+---
+<article class="product" sid="product"><img class="product__img" src="/img/kettle.jpg" alt="Sage green stoneware kettle" width="400" height="400" sid="img"><div class="product__info" sid="info"><h1 class="product__name" sid="name">Stoneware kettle, 1.2 L</h1><p class="product__price" sid="price">$129.00</p><p class="product__stock" data-stock="in" sid="stock">In stock</p><ul class="product__facts" sid="facts"><li sid="f-cap">Capacity 1.2 L</li><li sid="f-col">Colour: Sage</li><li sid="f-war">Two year warranty</li></ul><p class="product__sku" sid="sku">SKU KET-120-SG</p><button type="button" class="btn btn--primary" sid="buy">Add to basket</button></div><script type="application/ld+json" sid="ld">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Stoneware kettle, 1.2 L",
+  "offers": {
+    "@type": "Offer",
+    "price": "129.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}
+</script></article>
+
+--- edit: five-year-warranty
+kind: text-edit
+actor: user
+note: Changes the warranty fact from two years to five years.
+---
+<article class="product" sid="product"><img class="product__img" src="/img/kettle.jpg" alt="Sage green stoneware kettle" width="400" height="400" sid="img"><div class="product__info" sid="info"><h1 class="product__name" sid="name">Stoneware kettle, 1.2 L</h1><p class="product__price" sid="price">$129.00</p><p class="product__stock" data-stock="in" sid="stock">In stock</p><ul class="product__facts" sid="facts"><li sid="f-cap">Capacity 1.2 L</li><li sid="f-col">Colour: Sage</li><li sid="f-war">Five year warranty</li></ul><p class="product__sku" sid="sku">SKU KET-120-SG</p><button type="button" class="btn btn--primary" sid="buy">Add to basket</button></div><script type="application/ld+json" sid="ld">{"@context":"https://schema.org","@type":"Product","name":"Stoneware kettle, 1.2 L","offers":{"@type":"Offer","price":"129.00","priceCurrency":"USD","availability":"https://schema.org/InStock"}}</script></article>
+
+--- both: sale-price-99 + agent-add-rating
+<article class="product" sid="product"><img class="product__img" src="/img/kettle.jpg" alt="Sage green stoneware kettle" width="400" height="400" sid="img"><div class="product__info" sid="info"><h1 class="product__name" sid="name">Stoneware kettle, 1.2 L</h1><p class="product__price" sid="price">$99.00</p><p class="product__rating" sid="rating">4.7 from 212 reviews</p><p class="product__stock" data-stock="in" sid="stock">In stock</p><ul class="product__facts" sid="facts"><li sid="f-cap">Capacity 1.2 L</li><li sid="f-col">Colour: Sage</li><li sid="f-war">Two year warranty</li></ul><p class="product__sku" sid="sku">SKU KET-120-SG</p><button type="button" class="btn btn--primary" sid="buy">Add to basket</button></div><script type="application/ld+json" sid="ld">{"@context":"https://schema.org","@type":"Product","name":"Stoneware kettle, 1.2 L","offers":{"@type":"Offer","price":"99.00","priceCurrency":"USD","availability":"https://schema.org/InStock"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","reviewCount":"212"}}</script></article>
+
+=== base: tip-calculator-inline-script
+context: Tip calculator with two number inputs, a result line, an inline onclick on the Recalculate button and an inline script that holds the default percentage and the recalc function.
+tags: embedded-code, inline-script, inline-handlers, form-state, derived-values, pretty-printed
+
+--- before
+<section class="tip" sid="tip">
+  <h2 sid="tip-title">Tip calculator</h2>
+  <div class="tip__form" sid="form">
+    <label class="tip__row" sid="row-bill"><span sid="lbl-bill">Bill</span><input type="number" name="bill" value="48.00" step="0.01" sid="bill"></label>
+    <label class="tip__row" sid="row-pct"><span sid="lbl-pct">Tip percent</span><input type="number" name="pct" value="15" sid="pct"></label>
+  </div>
+  <p class="tip__result" sid="result">Tip: $7.20, total $55.20</p>
+  <button type="button" class="btn" onclick="recalc()" sid="calc">Recalculate</button>
+  <script sid="code">
+const DEFAULT_PCT = 15;
+function recalc() {
+  const bill = parseFloat(document.querySelector('[name=bill]').value);
+  const pct = parseFloat(document.querySelector('[name=pct]').value) || DEFAULT_PCT;
+  const tip = Math.round(bill * pct) / 100;
+  document.querySelector('.tip__result').textContent = 'Tip: $' + tip.toFixed(2) + ', total $' + (bill + tip).toFixed(2);
+}
+  </script>
+</section>
+
+--- edit: bill-becomes-sixty
+kind: form-state, attr-change, text-edit, multi
+actor: user
+note: Changes the bill to 60.00, which changes the value attribute and the result text.
+---
+<section class="tip" sid="tip">
+  <h2 sid="tip-title">Tip calculator</h2>
+  <div class="tip__form" sid="form">
+    <label class="tip__row" sid="row-bill"><span sid="lbl-bill">Bill</span><input type="number" name="bill" value="60.00" step="0.01" sid="bill"></label>
+    <label class="tip__row" sid="row-pct"><span sid="lbl-pct">Tip percent</span><input type="number" name="pct" value="15" sid="pct"></label>
+  </div>
+  <p class="tip__result" sid="result">Tip: $9.00, total $69.00</p>
+  <button type="button" class="btn" onclick="recalc()" sid="calc">Recalculate</button>
+  <script sid="code">
+const DEFAULT_PCT = 15;
+function recalc() {
+  const bill = parseFloat(document.querySelector('[name=bill]').value);
+  const pct = parseFloat(document.querySelector('[name=pct]').value) || DEFAULT_PCT;
+  const tip = Math.round(bill * pct) / 100;
+  document.querySelector('.tip__result').textContent = 'Tip: $' + tip.toFixed(2) + ', total $' + (bill + tip).toFixed(2);
+}
+  </script>
+</section>
+
+--- edit: tip-becomes-twenty
+kind: form-state, attr-change, text-edit, multi
+actor: user
+note: Changes the tip percent to 20, which changes the value attribute and the result text.
+---
+<section class="tip" sid="tip">
+  <h2 sid="tip-title">Tip calculator</h2>
+  <div class="tip__form" sid="form">
+    <label class="tip__row" sid="row-bill"><span sid="lbl-bill">Bill</span><input type="number" name="bill" value="48.00" step="0.01" sid="bill"></label>
+    <label class="tip__row" sid="row-pct"><span sid="lbl-pct">Tip percent</span><input type="number" name="pct" value="20" sid="pct"></label>
+  </div>
+  <p class="tip__result" sid="result">Tip: $9.60, total $57.60</p>
+  <button type="button" class="btn" onclick="recalc()" sid="calc">Recalculate</button>
+  <script sid="code">
+const DEFAULT_PCT = 15;
+function recalc() {
+  const bill = parseFloat(document.querySelector('[name=bill]').value);
+  const pct = parseFloat(document.querySelector('[name=pct]').value) || DEFAULT_PCT;
+  const tip = Math.round(bill * pct) / 100;
+  document.querySelector('.tip__result').textContent = 'Tip: $' + tip.toFixed(2) + ', total $' + (bill + tip).toFixed(2);
+}
+  </script>
+</section>
+
+--- edit: agent-default-eighteen
+kind: text-edit, attr-change, multi
+actor: agent
+note: An agent raises the default tip to 18 percent in the script constant, the input value and the result text.
+---
+<section class="tip" sid="tip">
+  <h2 sid="tip-title">Tip calculator</h2>
+  <div class="tip__form" sid="form">
+    <label class="tip__row" sid="row-bill"><span sid="lbl-bill">Bill</span><input type="number" name="bill" value="48.00" step="0.01" sid="bill"></label>
+    <label class="tip__row" sid="row-pct"><span sid="lbl-pct">Tip percent</span><input type="number" name="pct" value="18" sid="pct"></label>
+  </div>
+  <p class="tip__result" sid="result">Tip: $8.64, total $56.64</p>
+  <button type="button" class="btn" onclick="recalc()" sid="calc">Recalculate</button>
+  <script sid="code">
+const DEFAULT_PCT = 18;
+function recalc() {
+  const bill = parseFloat(document.querySelector('[name=bill]').value);
+  const pct = parseFloat(document.querySelector('[name=pct]').value) || DEFAULT_PCT;
+  const tip = Math.round(bill * pct) / 100;
+  document.querySelector('.tip__result').textContent = 'Tip: $' + tip.toFixed(2) + ', total $' + (bill + tip).toFixed(2);
+}
+  </script>
+</section>
+
+--- edit: agent-rename-recalc
+kind: text-edit, attr-change, multi
+actor: agent
+note: An agent renames the recalc function to updateTip in the script and in the onclick attribute of the button.
+---
+<section class="tip" sid="tip">
+  <h2 sid="tip-title">Tip calculator</h2>
+  <div class="tip__form" sid="form">
+    <label class="tip__row" sid="row-bill"><span sid="lbl-bill">Bill</span><input type="number" name="bill" value="48.00" step="0.01" sid="bill"></label>
+    <label class="tip__row" sid="row-pct"><span sid="lbl-pct">Tip percent</span><input type="number" name="pct" value="15" sid="pct"></label>
+  </div>
+  <p class="tip__result" sid="result">Tip: $7.20, total $55.20</p>
+  <button type="button" class="btn" onclick="updateTip()" sid="calc">Recalculate</button>
+  <script sid="code">
+const DEFAULT_PCT = 15;
+function updateTip() {
+  const bill = parseFloat(document.querySelector('[name=bill]').value);
+  const pct = parseFloat(document.querySelector('[name=pct]').value) || DEFAULT_PCT;
+  const tip = Math.round(bill * pct) / 100;
+  document.querySelector('.tip__result').textContent = 'Tip: $' + tip.toFixed(2) + ', total $' + (bill + tip).toFixed(2);
+}
+  </script>
+</section>
+
+--- edit: result-announces-changes
+kind: attr-change
+actor: app
+note: The page script marks the result line as a polite live region.
+---
+<section class="tip" sid="tip">
+  <h2 sid="tip-title">Tip calculator</h2>
+  <div class="tip__form" sid="form">
+    <label class="tip__row" sid="row-bill"><span sid="lbl-bill">Bill</span><input type="number" name="bill" value="48.00" step="0.01" sid="bill"></label>
+    <label class="tip__row" sid="row-pct"><span sid="lbl-pct">Tip percent</span><input type="number" name="pct" value="15" sid="pct"></label>
+  </div>
+  <p class="tip__result" aria-live="polite" sid="result">Tip: $7.20, total $55.20</p>
+  <button type="button" class="btn" onclick="recalc()" sid="calc">Recalculate</button>
+  <script sid="code">
+const DEFAULT_PCT = 15;
+function recalc() {
+  const bill = parseFloat(document.querySelector('[name=bill]').value);
+  const pct = parseFloat(document.querySelector('[name=pct]').value) || DEFAULT_PCT;
+  const tip = Math.round(bill * pct) / 100;
+  document.querySelector('.tip__result').textContent = 'Tip: $' + tip.toFixed(2) + ', total $' + (bill + tip).toFixed(2);
+}
+  </script>
+</section>
+
+--- edit: editor-script-four-space-indent
+kind: reformat
+actor: editor
+note: A developer re-indents the body of the recalc function from two to four spaces. The code stays the same.
+---
+<section class="tip" sid="tip">
+  <h2 sid="tip-title">Tip calculator</h2>
+  <div class="tip__form" sid="form">
+    <label class="tip__row" sid="row-bill"><span sid="lbl-bill">Bill</span><input type="number" name="bill" value="48.00" step="0.01" sid="bill"></label>
+    <label class="tip__row" sid="row-pct"><span sid="lbl-pct">Tip percent</span><input type="number" name="pct" value="15" sid="pct"></label>
+  </div>
+  <p class="tip__result" sid="result">Tip: $7.20, total $55.20</p>
+  <button type="button" class="btn" onclick="recalc()" sid="calc">Recalculate</button>
+  <script sid="code">
+const DEFAULT_PCT = 15;
+function recalc() {
+    const bill = parseFloat(document.querySelector('[name=bill]').value);
+    const pct = parseFloat(document.querySelector('[name=pct]').value) || DEFAULT_PCT;
+    const tip = Math.round(bill * pct) / 100;
+    document.querySelector('.tip__result').textContent = 'Tip: $' + tip.toFixed(2) + ', total $' + (bill + tip).toFixed(2);
+}
+  </script>
+</section>
+
+--- both: bill-becomes-sixty + agent-rename-recalc
+<section class="tip" sid="tip">
+  <h2 sid="tip-title">Tip calculator</h2>
+  <div class="tip__form" sid="form">
+    <label class="tip__row" sid="row-bill"><span sid="lbl-bill">Bill</span><input type="number" name="bill" value="60.00" step="0.01" sid="bill"></label>
+    <label class="tip__row" sid="row-pct"><span sid="lbl-pct">Tip percent</span><input type="number" name="pct" value="15" sid="pct"></label>
+  </div>
+  <p class="tip__result" sid="result">Tip: $9.00, total $69.00</p>
+  <button type="button" class="btn" onclick="updateTip()" sid="calc">Recalculate</button>
+  <script sid="code">
+const DEFAULT_PCT = 15;
+function updateTip() {
+  const bill = parseFloat(document.querySelector('[name=bill]').value);
+  const pct = parseFloat(document.querySelector('[name=pct]').value) || DEFAULT_PCT;
+  const tip = Math.round(bill * pct) / 100;
+  document.querySelector('.tip__result').textContent = 'Tip: $' + tip.toFixed(2) + ', total $' + (bill + tip).toFixed(2);
+}
+  </script>
+</section>

@@ -1,0 +1,730 @@
+=== base: recipe-filter-bar-results
+context: Recipe search page: a search box, cuisine pills, a ready-in range, a sort select, and the list of matching recipes with a result count, which changes whenever a filter changes.
+tags: forms, form-state, repeated-siblings, derived-values, delete-by-filter, pretty-printed
+
+--- before
+<section class="finder" sid="finder">
+  <form class="filters" role="search" sid="filters">
+    <label class="search" sid="q"><span class="visually-hidden">Search recipes</span><input type="search" name="q" value="" placeholder="Search 4,000 recipes"></label>
+    <fieldset class="pills" sid="cuisines">
+      <legend>Cuisine</legend>
+      <label class="pill" sid="c-italian"><input type="checkbox" name="cuisine" value="italian"> Italian</label>
+      <label class="pill" sid="c-thai"><input type="checkbox" name="cuisine" value="thai"> Thai</label>
+      <label class="pill" sid="c-mexican"><input type="checkbox" name="cuisine" value="mexican"> Mexican</label>
+      <label class="pill" sid="c-indian"><input type="checkbox" name="cuisine" value="indian"> Indian</label>
+    </fieldset>
+    <label class="range" sid="time"><span>Ready in</span><input type="range" name="time" min="10" max="120" step="5" value="60"><output>60 min</output></label>
+    <label class="sort" sid="sort"><span>Sort by</span><select name="sort"><option selected>Most popular</option><option>Quickest</option><option>Newest</option></select></label>
+  </form>
+  <p class="finder__count" sid="count"><output>5</output> recipes</p>
+  <ul class="results" sid="results">
+    <li class="recipe" sid="r-carbonara"><h3>Spaghetti carbonara</h3><p>Italian · 25 min</p></li>
+    <li class="recipe" sid="r-curry"><h3>Green curry</h3><p>Thai · 40 min</p></li>
+    <li class="recipe" sid="r-tikka"><h3>Chicken tikka masala</h3><p>Indian · 50 min</p></li>
+    <li class="recipe" sid="r-padseeew"><h3>Pad see ew</h3><p>Thai · 30 min</p></li>
+    <li class="recipe" sid="r-tacos"><h3>Tacos al pastor</h3><p>Mexican · 55 min</p></li>
+  </ul>
+</section>
+
+--- edit: filter-thai
+kind: form-state, delete-element, text-edit
+actor: user
+note: Ticks the Thai pill; only the two Thai recipes remain and the count reads 2.
+---
+<section class="finder" sid="finder">
+  <form class="filters" role="search" sid="filters">
+    <label class="search" sid="q"><span class="visually-hidden">Search recipes</span><input type="search" name="q" value="" placeholder="Search 4,000 recipes"></label>
+    <fieldset class="pills" sid="cuisines">
+      <legend>Cuisine</legend>
+      <label class="pill" sid="c-italian"><input type="checkbox" name="cuisine" value="italian"> Italian</label>
+      <label class="pill" sid="c-thai"><input type="checkbox" name="cuisine" value="thai" checked> Thai</label>
+      <label class="pill" sid="c-mexican"><input type="checkbox" name="cuisine" value="mexican"> Mexican</label>
+      <label class="pill" sid="c-indian"><input type="checkbox" name="cuisine" value="indian"> Indian</label>
+    </fieldset>
+    <label class="range" sid="time"><span>Ready in</span><input type="range" name="time" min="10" max="120" step="5" value="60"><output>60 min</output></label>
+    <label class="sort" sid="sort"><span>Sort by</span><select name="sort"><option selected>Most popular</option><option>Quickest</option><option>Newest</option></select></label>
+  </form>
+  <p class="finder__count" sid="count"><output>2</output> recipes</p>
+  <ul class="results" sid="results">
+    <li class="recipe" sid="r-curry"><h3>Green curry</h3><p>Thai · 40 min</p></li>
+    <li class="recipe" sid="r-padseeew"><h3>Pad see ew</h3><p>Thai · 30 min</p></li>
+  </ul>
+</section>
+
+--- edit: time-thirty
+kind: form-state, delete-element, text-edit
+actor: user
+note: Drags the time range down to 30 minutes; the output and the results shrink to two recipes.
+---
+<section class="finder" sid="finder">
+  <form class="filters" role="search" sid="filters">
+    <label class="search" sid="q"><span class="visually-hidden">Search recipes</span><input type="search" name="q" value="" placeholder="Search 4,000 recipes"></label>
+    <fieldset class="pills" sid="cuisines">
+      <legend>Cuisine</legend>
+      <label class="pill" sid="c-italian"><input type="checkbox" name="cuisine" value="italian"> Italian</label>
+      <label class="pill" sid="c-thai"><input type="checkbox" name="cuisine" value="thai"> Thai</label>
+      <label class="pill" sid="c-mexican"><input type="checkbox" name="cuisine" value="mexican"> Mexican</label>
+      <label class="pill" sid="c-indian"><input type="checkbox" name="cuisine" value="indian"> Indian</label>
+    </fieldset>
+    <label class="range" sid="time"><span>Ready in</span><input type="range" name="time" min="10" max="120" step="5" value="30"><output>30 min</output></label>
+    <label class="sort" sid="sort"><span>Sort by</span><select name="sort"><option selected>Most popular</option><option>Quickest</option><option>Newest</option></select></label>
+  </form>
+  <p class="finder__count" sid="count"><output>2</output> recipes</p>
+  <ul class="results" sid="results">
+    <li class="recipe" sid="r-carbonara"><h3>Spaghetti carbonara</h3><p>Italian · 25 min</p></li>
+    <li class="recipe" sid="r-padseeew"><h3>Pad see ew</h3><p>Thai · 30 min</p></li>
+  </ul>
+</section>
+
+--- edit: sort-quickest
+kind: form-state, reorder
+actor: user
+note: Sorts by Quickest; the select changes and the results are reordered by time.
+---
+<section class="finder" sid="finder">
+  <form class="filters" role="search" sid="filters">
+    <label class="search" sid="q"><span class="visually-hidden">Search recipes</span><input type="search" name="q" value="" placeholder="Search 4,000 recipes"></label>
+    <fieldset class="pills" sid="cuisines">
+      <legend>Cuisine</legend>
+      <label class="pill" sid="c-italian"><input type="checkbox" name="cuisine" value="italian"> Italian</label>
+      <label class="pill" sid="c-thai"><input type="checkbox" name="cuisine" value="thai"> Thai</label>
+      <label class="pill" sid="c-mexican"><input type="checkbox" name="cuisine" value="mexican"> Mexican</label>
+      <label class="pill" sid="c-indian"><input type="checkbox" name="cuisine" value="indian"> Indian</label>
+    </fieldset>
+    <label class="range" sid="time"><span>Ready in</span><input type="range" name="time" min="10" max="120" step="5" value="60"><output>60 min</output></label>
+    <label class="sort" sid="sort"><span>Sort by</span><select name="sort"><option>Most popular</option><option selected>Quickest</option><option>Newest</option></select></label>
+  </form>
+  <p class="finder__count" sid="count"><output>5</output> recipes</p>
+  <ul class="results" sid="results">
+    <li class="recipe" sid="r-carbonara"><h3>Spaghetti carbonara</h3><p>Italian · 25 min</p></li>
+    <li class="recipe" sid="r-padseeew"><h3>Pad see ew</h3><p>Thai · 30 min</p></li>
+    <li class="recipe" sid="r-curry"><h3>Green curry</h3><p>Thai · 40 min</p></li>
+    <li class="recipe" sid="r-tikka"><h3>Chicken tikka masala</h3><p>Indian · 50 min</p></li>
+    <li class="recipe" sid="r-tacos"><h3>Tacos al pastor</h3><p>Mexican · 55 min</p></li>
+  </ul>
+</section>
+
+--- edit: type-curry
+kind: form-state, delete-element, text-edit
+actor: user
+note: Types "curry" in the search box; one recipe remains and the count reads 1 recipe.
+---
+<section class="finder" sid="finder">
+  <form class="filters" role="search" sid="filters">
+    <label class="search" sid="q"><span class="visually-hidden">Search recipes</span><input type="search" name="q" value="curry" placeholder="Search 4,000 recipes"></label>
+    <fieldset class="pills" sid="cuisines">
+      <legend>Cuisine</legend>
+      <label class="pill" sid="c-italian"><input type="checkbox" name="cuisine" value="italian"> Italian</label>
+      <label class="pill" sid="c-thai"><input type="checkbox" name="cuisine" value="thai"> Thai</label>
+      <label class="pill" sid="c-mexican"><input type="checkbox" name="cuisine" value="mexican"> Mexican</label>
+      <label class="pill" sid="c-indian"><input type="checkbox" name="cuisine" value="indian"> Indian</label>
+    </fieldset>
+    <label class="range" sid="time"><span>Ready in</span><input type="range" name="time" min="10" max="120" step="5" value="60"><output>60 min</output></label>
+    <label class="sort" sid="sort"><span>Sort by</span><select name="sort"><option selected>Most popular</option><option>Quickest</option><option>Newest</option></select></label>
+  </form>
+  <p class="finder__count" sid="count"><output>1</output> recipe</p>
+  <ul class="results" sid="results">
+    <li class="recipe" sid="r-curry"><h3>Green curry</h3><p>Thai · 40 min</p></li>
+  </ul>
+</section>
+
+--- edit: agent-meta-spans
+kind: restructure, replace-subtree
+actor: agent
+note: An agent splits each result subtitle into a cuisine span and a time span inside a meta paragraph.
+---
+<section class="finder" sid="finder">
+  <form class="filters" role="search" sid="filters">
+    <label class="search" sid="q"><span class="visually-hidden">Search recipes</span><input type="search" name="q" value="" placeholder="Search 4,000 recipes"></label>
+    <fieldset class="pills" sid="cuisines">
+      <legend>Cuisine</legend>
+      <label class="pill" sid="c-italian"><input type="checkbox" name="cuisine" value="italian"> Italian</label>
+      <label class="pill" sid="c-thai"><input type="checkbox" name="cuisine" value="thai"> Thai</label>
+      <label class="pill" sid="c-mexican"><input type="checkbox" name="cuisine" value="mexican"> Mexican</label>
+      <label class="pill" sid="c-indian"><input type="checkbox" name="cuisine" value="indian"> Indian</label>
+    </fieldset>
+    <label class="range" sid="time"><span>Ready in</span><input type="range" name="time" min="10" max="120" step="5" value="60"><output>60 min</output></label>
+    <label class="sort" sid="sort"><span>Sort by</span><select name="sort"><option selected>Most popular</option><option>Quickest</option><option>Newest</option></select></label>
+  </form>
+  <p class="finder__count" sid="count"><output>5</output> recipes</p>
+  <ul class="results" sid="results">
+    <li class="recipe" sid="r-carbonara"><h3>Spaghetti carbonara</h3><p class="meta"><span class="cuisine">Italian</span> <span class="time">25 min</span></p></li>
+    <li class="recipe" sid="r-curry"><h3>Green curry</h3><p class="meta"><span class="cuisine">Thai</span> <span class="time">40 min</span></p></li>
+    <li class="recipe" sid="r-tikka"><h3>Chicken tikka masala</h3><p class="meta"><span class="cuisine">Indian</span> <span class="time">50 min</span></p></li>
+    <li class="recipe" sid="r-padseeew"><h3>Pad see ew</h3><p class="meta"><span class="cuisine">Thai</span> <span class="time">30 min</span></p></li>
+    <li class="recipe" sid="r-tacos"><h3>Tacos al pastor</h3><p class="meta"><span class="cuisine">Mexican</span> <span class="time">55 min</span></p></li>
+  </ul>
+</section>
+
+--- edit: editor-add-japanese-pill
+kind: insert-element
+actor: editor
+note: An editor adds a Japanese pill after Indian (no recipes match it yet).
+---
+<section class="finder" sid="finder">
+  <form class="filters" role="search" sid="filters">
+    <label class="search" sid="q"><span class="visually-hidden">Search recipes</span><input type="search" name="q" value="" placeholder="Search 4,000 recipes"></label>
+    <fieldset class="pills" sid="cuisines">
+      <legend>Cuisine</legend>
+      <label class="pill" sid="c-italian"><input type="checkbox" name="cuisine" value="italian"> Italian</label>
+      <label class="pill" sid="c-thai"><input type="checkbox" name="cuisine" value="thai"> Thai</label>
+      <label class="pill" sid="c-mexican"><input type="checkbox" name="cuisine" value="mexican"> Mexican</label>
+      <label class="pill" sid="c-indian"><input type="checkbox" name="cuisine" value="indian"> Indian</label>
+      <label class="pill" sid="c-japanese"><input type="checkbox" name="cuisine" value="japanese"> Japanese</label>
+    </fieldset>
+    <label class="range" sid="time"><span>Ready in</span><input type="range" name="time" min="10" max="120" step="5" value="60"><output>60 min</output></label>
+    <label class="sort" sid="sort"><span>Sort by</span><select name="sort"><option selected>Most popular</option><option>Quickest</option><option>Newest</option></select></label>
+  </form>
+  <p class="finder__count" sid="count"><output>5</output> recipes</p>
+  <ul class="results" sid="results">
+    <li class="recipe" sid="r-carbonara"><h3>Spaghetti carbonara</h3><p>Italian · 25 min</p></li>
+    <li class="recipe" sid="r-curry"><h3>Green curry</h3><p>Thai · 40 min</p></li>
+    <li class="recipe" sid="r-tikka"><h3>Chicken tikka masala</h3><p>Indian · 50 min</p></li>
+    <li class="recipe" sid="r-padseeew"><h3>Pad see ew</h3><p>Thai · 30 min</p></li>
+    <li class="recipe" sid="r-tacos"><h3>Tacos al pastor</h3><p>Mexican · 55 min</p></li>
+  </ul>
+</section>
+
+--- both: sort-quickest + editor-add-japanese-pill
+<section class="finder" sid="finder">
+  <form class="filters" role="search" sid="filters">
+    <label class="search" sid="q"><span class="visually-hidden">Search recipes</span><input type="search" name="q" value="" placeholder="Search 4,000 recipes"></label>
+    <fieldset class="pills" sid="cuisines">
+      <legend>Cuisine</legend>
+      <label class="pill" sid="c-italian"><input type="checkbox" name="cuisine" value="italian"> Italian</label>
+      <label class="pill" sid="c-thai"><input type="checkbox" name="cuisine" value="thai"> Thai</label>
+      <label class="pill" sid="c-mexican"><input type="checkbox" name="cuisine" value="mexican"> Mexican</label>
+      <label class="pill" sid="c-indian"><input type="checkbox" name="cuisine" value="indian"> Indian</label>
+      <label class="pill" sid="c-japanese"><input type="checkbox" name="cuisine" value="japanese"> Japanese</label>
+    </fieldset>
+    <label class="range" sid="time"><span>Ready in</span><input type="range" name="time" min="10" max="120" step="5" value="60"><output>60 min</output></label>
+    <label class="sort" sid="sort"><span>Sort by</span><select name="sort"><option>Most popular</option><option selected>Quickest</option><option>Newest</option></select></label>
+  </form>
+  <p class="finder__count" sid="count"><output>5</output> recipes</p>
+  <ul class="results" sid="results">
+    <li class="recipe" sid="r-carbonara"><h3>Spaghetti carbonara</h3><p>Italian · 25 min</p></li>
+    <li class="recipe" sid="r-padseeew"><h3>Pad see ew</h3><p>Thai · 30 min</p></li>
+    <li class="recipe" sid="r-curry"><h3>Green curry</h3><p>Thai · 40 min</p></li>
+    <li class="recipe" sid="r-tikka"><h3>Chicken tikka masala</h3><p>Indian · 50 min</p></li>
+    <li class="recipe" sid="r-tacos"><h3>Tacos al pastor</h3><p>Mexican · 55 min</p></li>
+  </ul>
+</section>
+
+=== base: tag-input-hidden-chips
+context: Tag field where each chosen tag is a chip holding a hidden input, followed by a text input for the next tag, a counter and one-click suggestions. Compact markup.
+tags: forms, compact, form-state, repeated-siblings, hidden-inputs, derived-values
+
+--- before
+<div class="tag-field" sid="tag-field"><span class="tag-field__label">Topics</span><div class="tag-field__box" sid="box"><span class="chip" sid="t-python"><span class="chip__text">python</span><input type="hidden" name="tags[]" value="python"><button type="button" aria-label="Remove python">&times;</button></span><span class="chip" sid="t-api"><span class="chip__text">api</span><input type="hidden" name="tags[]" value="api"><button type="button" aria-label="Remove api">&times;</button></span><span class="chip" sid="t-testing"><span class="chip__text">testing</span><input type="hidden" name="tags[]" value="testing"><button type="button" aria-label="Remove testing">&times;</button></span><input type="text" class="tag-field__input" name="tag_draft" value="" placeholder="Add a tag" sid="draft"></div><p class="hint" sid="hint">3 of 8 tags used</p><ul class="suggestions" sid="suggest"><li><button type="button" sid="sg-docs">docs</button></li><li><button type="button" sid="sg-bug">bug</button></li><li><button type="button" sid="sg-urgent">urgent</button></li><li><button type="button" sid="sg-design">design</button></li></ul></div>
+
+--- edit: type-urgent-enter
+kind: insert-element, text-edit
+actor: user
+note: Types "urgent" and presses Enter; a new chip with a hidden input is added before the text input and the counter reads 4 of 8.
+---
+<div class="tag-field" sid="tag-field"><span class="tag-field__label">Topics</span><div class="tag-field__box" sid="box"><span class="chip" sid="t-python"><span class="chip__text">python</span><input type="hidden" name="tags[]" value="python"><button type="button" aria-label="Remove python">&times;</button></span><span class="chip" sid="t-api"><span class="chip__text">api</span><input type="hidden" name="tags[]" value="api"><button type="button" aria-label="Remove api">&times;</button></span><span class="chip" sid="t-testing"><span class="chip__text">testing</span><input type="hidden" name="tags[]" value="testing"><button type="button" aria-label="Remove testing">&times;</button></span><span class="chip" sid="t-urgent"><span class="chip__text">urgent</span><input type="hidden" name="tags[]" value="urgent"><button type="button" aria-label="Remove urgent">&times;</button></span><input type="text" class="tag-field__input" name="tag_draft" value="" placeholder="Add a tag" sid="draft"></div><p class="hint" sid="hint">4 of 8 tags used</p><ul class="suggestions" sid="suggest"><li><button type="button" sid="sg-docs">docs</button></li><li><button type="button" sid="sg-bug">bug</button></li><li><button type="button" sid="sg-urgent">urgent</button></li><li><button type="button" sid="sg-design">design</button></li></ul></div>
+
+--- edit: suggestion-urgent
+kind: insert-element, delete-element, text-edit
+actor: user
+note: Clicks the "urgent" suggestion; the chip is added and the suggestion disappears from the list.
+---
+<div class="tag-field" sid="tag-field"><span class="tag-field__label">Topics</span><div class="tag-field__box" sid="box"><span class="chip" sid="t-python"><span class="chip__text">python</span><input type="hidden" name="tags[]" value="python"><button type="button" aria-label="Remove python">&times;</button></span><span class="chip" sid="t-api"><span class="chip__text">api</span><input type="hidden" name="tags[]" value="api"><button type="button" aria-label="Remove api">&times;</button></span><span class="chip" sid="t-testing"><span class="chip__text">testing</span><input type="hidden" name="tags[]" value="testing"><button type="button" aria-label="Remove testing">&times;</button></span><span class="chip" sid="t-urgent"><span class="chip__text">urgent</span><input type="hidden" name="tags[]" value="urgent"><button type="button" aria-label="Remove urgent">&times;</button></span><input type="text" class="tag-field__input" name="tag_draft" value="" placeholder="Add a tag" sid="draft"></div><p class="hint" sid="hint">4 of 8 tags used</p><ul class="suggestions" sid="suggest"><li><button type="button" sid="sg-docs">docs</button></li><li><button type="button" sid="sg-bug">bug</button></li><li><button type="button" sid="sg-design">design</button></li></ul></div>
+
+--- edit: remove-api
+kind: delete-element, text-edit
+actor: user
+note: Clicks the x on the api chip; the counter reads 2 of 8.
+---
+<div class="tag-field" sid="tag-field"><span class="tag-field__label">Topics</span><div class="tag-field__box" sid="box"><span class="chip" sid="t-python"><span class="chip__text">python</span><input type="hidden" name="tags[]" value="python"><button type="button" aria-label="Remove python">&times;</button></span><span class="chip" sid="t-testing"><span class="chip__text">testing</span><input type="hidden" name="tags[]" value="testing"><button type="button" aria-label="Remove testing">&times;</button></span><input type="text" class="tag-field__input" name="tag_draft" value="" placeholder="Add a tag" sid="draft"></div><p class="hint" sid="hint">2 of 8 tags used</p><ul class="suggestions" sid="suggest"><li><button type="button" sid="sg-docs">docs</button></li><li><button type="button" sid="sg-bug">bug</button></li><li><button type="button" sid="sg-urgent">urgent</button></li><li><button type="button" sid="sg-design">design</button></li></ul></div>
+
+--- edit: type-des
+kind: form-state
+actor: user
+note: Types "des" into the text input without pressing Enter.
+---
+<div class="tag-field" sid="tag-field"><span class="tag-field__label">Topics</span><div class="tag-field__box" sid="box"><span class="chip" sid="t-python"><span class="chip__text">python</span><input type="hidden" name="tags[]" value="python"><button type="button" aria-label="Remove python">&times;</button></span><span class="chip" sid="t-api"><span class="chip__text">api</span><input type="hidden" name="tags[]" value="api"><button type="button" aria-label="Remove api">&times;</button></span><span class="chip" sid="t-testing"><span class="chip__text">testing</span><input type="hidden" name="tags[]" value="testing"><button type="button" aria-label="Remove testing">&times;</button></span><input type="text" class="tag-field__input" name="tag_draft" value="des" placeholder="Add a tag" sid="draft"></div><p class="hint" sid="hint">3 of 8 tags used</p><ul class="suggestions" sid="suggest"><li><button type="button" sid="sg-docs">docs</button></li><li><button type="button" sid="sg-bug">bug</button></li><li><button type="button" sid="sg-urgent">urgent</button></li><li><button type="button" sid="sg-design">design</button></li></ul></div>
+
+--- edit: agent-sort-tags
+kind: reorder
+actor: agent
+note: An agent sorts the chips alphabetically: api, python, testing.
+---
+<div class="tag-field" sid="tag-field"><span class="tag-field__label">Topics</span><div class="tag-field__box" sid="box"><span class="chip" sid="t-api"><span class="chip__text">api</span><input type="hidden" name="tags[]" value="api"><button type="button" aria-label="Remove api">&times;</button></span><span class="chip" sid="t-python"><span class="chip__text">python</span><input type="hidden" name="tags[]" value="python"><button type="button" aria-label="Remove python">&times;</button></span><span class="chip" sid="t-testing"><span class="chip__text">testing</span><input type="hidden" name="tags[]" value="testing"><button type="button" aria-label="Remove testing">&times;</button></span><input type="text" class="tag-field__input" name="tag_draft" value="" placeholder="Add a tag" sid="draft"></div><p class="hint" sid="hint">3 of 8 tags used</p><ul class="suggestions" sid="suggest"><li><button type="button" sid="sg-docs">docs</button></li><li><button type="button" sid="sg-bug">bug</button></li><li><button type="button" sid="sg-urgent">urgent</button></li><li><button type="button" sid="sg-design">design</button></li></ul></div>
+
+--- edit: editor-python3
+kind: text-edit
+actor: editor
+note: An editor renames python to python3 in its chip text, hidden input value and aria-label.
+---
+<div class="tag-field" sid="tag-field"><span class="tag-field__label">Topics</span><div class="tag-field__box" sid="box"><span class="chip" sid="t-python3"><span class="chip__text">python3</span><input type="hidden" name="tags[]" value="python3"><button type="button" aria-label="Remove python3">&times;</button></span><span class="chip" sid="t-api"><span class="chip__text">api</span><input type="hidden" name="tags[]" value="api"><button type="button" aria-label="Remove api">&times;</button></span><span class="chip" sid="t-testing"><span class="chip__text">testing</span><input type="hidden" name="tags[]" value="testing"><button type="button" aria-label="Remove testing">&times;</button></span><input type="text" class="tag-field__input" name="tag_draft" value="" placeholder="Add a tag" sid="draft"></div><p class="hint" sid="hint">3 of 8 tags used</p><ul class="suggestions" sid="suggest"><li><button type="button" sid="sg-docs">docs</button></li><li><button type="button" sid="sg-bug">bug</button></li><li><button type="button" sid="sg-urgent">urgent</button></li><li><button type="button" sid="sg-design">design</button></li></ul></div>
+
+--- both: remove-api + type-des
+<div class="tag-field" sid="tag-field"><span class="tag-field__label">Topics</span><div class="tag-field__box" sid="box"><span class="chip" sid="t-python"><span class="chip__text">python</span><input type="hidden" name="tags[]" value="python"><button type="button" aria-label="Remove python">&times;</button></span><span class="chip" sid="t-testing"><span class="chip__text">testing</span><input type="hidden" name="tags[]" value="testing"><button type="button" aria-label="Remove testing">&times;</button></span><input type="text" class="tag-field__input" name="tag_draft" value="des" placeholder="Add a tag" sid="draft"></div><p class="hint" sid="hint">2 of 8 tags used</p><ul class="suggestions" sid="suggest"><li><button type="button" sid="sg-docs">docs</button></li><li><button type="button" sid="sg-bug">bug</button></li><li><button type="button" sid="sg-urgent">urgent</button></li><li><button type="button" sid="sg-design">design</button></li></ul></div>
+
+=== base: event-filter-sidebar-chips
+context: Festival filter sidebar with date inputs, a price range, colour inputs and a free-only checkbox, plus a row of active-filter chips that repeats the current settings.
+tags: forms, form-state, mirrored-content, derived-values, repeated-siblings, pretty-printed
+
+--- before
+<aside class="sidebar" sid="sidebar">
+  <form class="filters" sid="filters">
+    <fieldset class="f" sid="f-date"><legend>Event date</legend><label>From <input type="date" name="from" value="2027-06-01"></label><label>To <input type="date" name="to" value="2027-06-30"></label></fieldset>
+    <label class="f" sid="f-price"><span>Max ticket price</span><input type="range" name="price" min="0" max="200" step="10" value="80"><output>$80</output></label>
+    <fieldset class="f" sid="f-color"><legend>Stage colour</legend><label><input type="color" name="c1" value="#3b6fd4"> Main stage</label><label><input type="color" name="c2" value="#c4435f"> Tent</label></fieldset>
+    <label class="f" sid="f-free"><input type="checkbox" name="free"> Free events only</label>
+    <button type="reset" class="btn" sid="reset">Clear filters</button>
+  </form>
+  <div class="active" sid="active"><span class="active__label">Active filters:</span><ul class="active__chips" sid="chips"><li class="chip" sid="ch-date">1 Jun to 30 Jun</li><li class="chip" sid="ch-price">Up to $80</li></ul></div>
+</aside>
+
+--- edit: date-to-fifteenth
+kind: form-state, text-edit
+actor: user
+note: Changes the end date to 15 June; the date chip repeats it.
+---
+<aside class="sidebar" sid="sidebar">
+  <form class="filters" sid="filters">
+    <fieldset class="f" sid="f-date"><legend>Event date</legend><label>From <input type="date" name="from" value="2027-06-01"></label><label>To <input type="date" name="to" value="2027-06-15"></label></fieldset>
+    <label class="f" sid="f-price"><span>Max ticket price</span><input type="range" name="price" min="0" max="200" step="10" value="80"><output>$80</output></label>
+    <fieldset class="f" sid="f-color"><legend>Stage colour</legend><label><input type="color" name="c1" value="#3b6fd4"> Main stage</label><label><input type="color" name="c2" value="#c4435f"> Tent</label></fieldset>
+    <label class="f" sid="f-free"><input type="checkbox" name="free"> Free events only</label>
+    <button type="reset" class="btn" sid="reset">Clear filters</button>
+  </form>
+  <div class="active" sid="active"><span class="active__label">Active filters:</span><ul class="active__chips" sid="chips"><li class="chip" sid="ch-date">1 Jun to 15 Jun</li><li class="chip" sid="ch-price">Up to $80</li></ul></div>
+</aside>
+
+--- edit: price-one-twenty
+kind: form-state, text-edit
+actor: user
+note: Drags the price range to 120; the output and the price chip follow.
+---
+<aside class="sidebar" sid="sidebar">
+  <form class="filters" sid="filters">
+    <fieldset class="f" sid="f-date"><legend>Event date</legend><label>From <input type="date" name="from" value="2027-06-01"></label><label>To <input type="date" name="to" value="2027-06-30"></label></fieldset>
+    <label class="f" sid="f-price"><span>Max ticket price</span><input type="range" name="price" min="0" max="200" step="10" value="120"><output>$120</output></label>
+    <fieldset class="f" sid="f-color"><legend>Stage colour</legend><label><input type="color" name="c1" value="#3b6fd4"> Main stage</label><label><input type="color" name="c2" value="#c4435f"> Tent</label></fieldset>
+    <label class="f" sid="f-free"><input type="checkbox" name="free"> Free events only</label>
+    <button type="reset" class="btn" sid="reset">Clear filters</button>
+  </form>
+  <div class="active" sid="active"><span class="active__label">Active filters:</span><ul class="active__chips" sid="chips"><li class="chip" sid="ch-date">1 Jun to 30 Jun</li><li class="chip" sid="ch-price">Up to $120</li></ul></div>
+</aside>
+
+--- edit: free-only
+kind: form-state, attr-change, insert-element, delete-element, multi
+actor: user
+note: Ticks Free events only; the price range is disabled, the price chip goes and a Free chip is added.
+---
+<aside class="sidebar" sid="sidebar">
+  <form class="filters" sid="filters">
+    <fieldset class="f" sid="f-date"><legend>Event date</legend><label>From <input type="date" name="from" value="2027-06-01"></label><label>To <input type="date" name="to" value="2027-06-30"></label></fieldset>
+    <label class="f" sid="f-price"><span>Max ticket price</span><input type="range" name="price" min="0" max="200" step="10" value="80" disabled><output>$80</output></label>
+    <fieldset class="f" sid="f-color"><legend>Stage colour</legend><label><input type="color" name="c1" value="#3b6fd4"> Main stage</label><label><input type="color" name="c2" value="#c4435f"> Tent</label></fieldset>
+    <label class="f" sid="f-free"><input type="checkbox" name="free" checked> Free events only</label>
+    <button type="reset" class="btn" sid="reset">Clear filters</button>
+  </form>
+  <div class="active" sid="active"><span class="active__label">Active filters:</span><ul class="active__chips" sid="chips"><li class="chip" sid="ch-date">1 Jun to 30 Jun</li><li class="chip" sid="ch-free">Free events only</li></ul></div>
+</aside>
+
+--- edit: stage-green
+kind: form-state
+actor: user
+note: Picks a green for the Main stage colour input.
+---
+<aside class="sidebar" sid="sidebar">
+  <form class="filters" sid="filters">
+    <fieldset class="f" sid="f-date"><legend>Event date</legend><label>From <input type="date" name="from" value="2027-06-01"></label><label>To <input type="date" name="to" value="2027-06-30"></label></fieldset>
+    <label class="f" sid="f-price"><span>Max ticket price</span><input type="range" name="price" min="0" max="200" step="10" value="80"><output>$80</output></label>
+    <fieldset class="f" sid="f-color"><legend>Stage colour</legend><label><input type="color" name="c1" value="#2f8f5b"> Main stage</label><label><input type="color" name="c2" value="#c4435f"> Tent</label></fieldset>
+    <label class="f" sid="f-free"><input type="checkbox" name="free"> Free events only</label>
+    <button type="reset" class="btn" sid="reset">Clear filters</button>
+  </form>
+  <div class="active" sid="active"><span class="active__label">Active filters:</span><ul class="active__chips" sid="chips"><li class="chip" sid="ch-date">1 Jun to 30 Jun</li><li class="chip" sid="ch-price">Up to $80</li></ul></div>
+</aside>
+
+--- edit: clear-filters
+kind: form-state, delete-element, text-edit, multi
+actor: user
+note: Presses Clear filters; both dates are emptied, the range goes to 200 and every chip is removed.
+---
+<aside class="sidebar" sid="sidebar">
+  <form class="filters" sid="filters">
+    <fieldset class="f" sid="f-date"><legend>Event date</legend><label>From <input type="date" name="from" value=""></label><label>To <input type="date" name="to" value=""></label></fieldset>
+    <label class="f" sid="f-price"><span>Max ticket price</span><input type="range" name="price" min="0" max="200" step="10" value="200"><output>$200</output></label>
+    <fieldset class="f" sid="f-color"><legend>Stage colour</legend><label><input type="color" name="c1" value="#3b6fd4"> Main stage</label><label><input type="color" name="c2" value="#c4435f"> Tent</label></fieldset>
+    <label class="f" sid="f-free"><input type="checkbox" name="free"> Free events only</label>
+    <button type="reset" class="btn" sid="reset">Clear filters</button>
+  </form>
+  <div class="active" sid="active"><span class="active__label">No filters</span><ul class="active__chips" sid="chips"></ul></div>
+</aside>
+
+--- edit: agent-add-venue
+kind: insert-element
+actor: agent
+note: An agent adds a Venue select at the top of the filter form.
+---
+<aside class="sidebar" sid="sidebar">
+  <form class="filters" sid="filters">
+    <label class="f" sid="f-venue"><span>Venue</span><select name="venue"><option selected>Any venue</option><option>Riverside Park</option><option>Old Mill</option></select></label>
+    <fieldset class="f" sid="f-date"><legend>Event date</legend><label>From <input type="date" name="from" value="2027-06-01"></label><label>To <input type="date" name="to" value="2027-06-30"></label></fieldset>
+    <label class="f" sid="f-price"><span>Max ticket price</span><input type="range" name="price" min="0" max="200" step="10" value="80"><output>$80</output></label>
+    <fieldset class="f" sid="f-color"><legend>Stage colour</legend><label><input type="color" name="c1" value="#3b6fd4"> Main stage</label><label><input type="color" name="c2" value="#c4435f"> Tent</label></fieldset>
+    <label class="f" sid="f-free"><input type="checkbox" name="free"> Free events only</label>
+    <button type="reset" class="btn" sid="reset">Clear filters</button>
+  </form>
+  <div class="active" sid="active"><span class="active__label">Active filters:</span><ul class="active__chips" sid="chips"><li class="chip" sid="ch-date">1 Jun to 30 Jun</li><li class="chip" sid="ch-price">Up to $80</li></ul></div>
+</aside>
+
+--- both: stage-green + date-to-fifteenth
+<aside class="sidebar" sid="sidebar">
+  <form class="filters" sid="filters">
+    <fieldset class="f" sid="f-date"><legend>Event date</legend><label>From <input type="date" name="from" value="2027-06-01"></label><label>To <input type="date" name="to" value="2027-06-15"></label></fieldset>
+    <label class="f" sid="f-price"><span>Max ticket price</span><input type="range" name="price" min="0" max="200" step="10" value="80"><output>$80</output></label>
+    <fieldset class="f" sid="f-color"><legend>Stage colour</legend><label><input type="color" name="c1" value="#2f8f5b"> Main stage</label><label><input type="color" name="c2" value="#c4435f"> Tent</label></fieldset>
+    <label class="f" sid="f-free"><input type="checkbox" name="free"> Free events only</label>
+    <button type="reset" class="btn" sid="reset">Clear filters</button>
+  </form>
+  <div class="active" sid="active"><span class="active__label">Active filters:</span><ul class="active__chips" sid="chips"><li class="chip" sid="ch-date">1 Jun to 15 Jun</li><li class="chip" sid="ch-price">Up to $80</li></ul></div>
+</aside>
+
+=== base: help-search-suggestions
+context: Help centre search box with a listbox of suggestions (one marked aria-selected), and a recent-searches chip row where each chip has a remove button.
+tags: forms, form-state, repeated-siblings, aria, pretty-printed
+
+--- before
+<div class="hc-search" sid="hc">
+  <form role="search" sid="form">
+    <label class="searchbox" sid="box"><span class="visually-hidden">Search help</span><input type="search" name="q" value="reset pass" autocomplete="off" role="combobox" aria-expanded="true"></label>
+    <button type="submit" class="btn" sid="go">Search</button>
+  </form>
+  <ul class="suggest" role="listbox" sid="suggest">
+    <li role="option" aria-selected="true" sid="s-1"><b>reset pass</b>word</li>
+    <li role="option" aria-selected="false" sid="s-2"><b>reset pass</b>word on mobile</li>
+    <li role="option" aria-selected="false" sid="s-3"><b>reset pass</b>word for team admins</li>
+    <li role="option" aria-selected="false" sid="s-4"><b>reset pass</b>key (passkey)</li>
+  </ul>
+  <div class="recent" sid="recent">
+    <h4>Recent searches</h4>
+    <ul class="recent__chips">
+      <li class="chip" sid="rc-billing"><a href="#">billing address</a><button type="button" aria-label="Remove billing address">&times;</button></li>
+      <li class="chip" sid="rc-export"><a href="#">export data</a><button type="button" aria-label="Remove export data">&times;</button></li>
+      <li class="chip" sid="rc-two-factor"><a href="#">two-factor codes</a><button type="button" aria-label="Remove two-factor codes">&times;</button></li>
+    </ul>
+  </div>
+</div>
+
+--- edit: arrow-down
+kind: attr-change
+actor: user
+note: Presses the down arrow; aria-selected moves from the first suggestion to the second.
+---
+<div class="hc-search" sid="hc">
+  <form role="search" sid="form">
+    <label class="searchbox" sid="box"><span class="visually-hidden">Search help</span><input type="search" name="q" value="reset pass" autocomplete="off" role="combobox" aria-expanded="true"></label>
+    <button type="submit" class="btn" sid="go">Search</button>
+  </form>
+  <ul class="suggest" role="listbox" sid="suggest">
+    <li role="option" aria-selected="false" sid="s-1"><b>reset pass</b>word</li>
+    <li role="option" aria-selected="true" sid="s-2"><b>reset pass</b>word on mobile</li>
+    <li role="option" aria-selected="false" sid="s-3"><b>reset pass</b>word for team admins</li>
+    <li role="option" aria-selected="false" sid="s-4"><b>reset pass</b>key (passkey)</li>
+  </ul>
+  <div class="recent" sid="recent">
+    <h4>Recent searches</h4>
+    <ul class="recent__chips">
+      <li class="chip" sid="rc-billing"><a href="#">billing address</a><button type="button" aria-label="Remove billing address">&times;</button></li>
+      <li class="chip" sid="rc-export"><a href="#">export data</a><button type="button" aria-label="Remove export data">&times;</button></li>
+      <li class="chip" sid="rc-two-factor"><a href="#">two-factor codes</a><button type="button" aria-label="Remove two-factor codes">&times;</button></li>
+    </ul>
+  </div>
+</div>
+
+--- edit: type-word
+kind: form-state, replace-subtree, text-edit
+actor: user
+note: Types "word" so the query reads "reset password"; the suggestions are rebuilt with a longer bold prefix and one fewer item.
+---
+<div class="hc-search" sid="hc">
+  <form role="search" sid="form">
+    <label class="searchbox" sid="box"><span class="visually-hidden">Search help</span><input type="search" name="q" value="reset password" autocomplete="off" role="combobox" aria-expanded="true"></label>
+    <button type="submit" class="btn" sid="go">Search</button>
+  </form>
+  <ul class="suggest" role="listbox" sid="suggest">
+    <li role="option" aria-selected="true" sid="s-1"><b>reset password</b></li>
+    <li role="option" aria-selected="false" sid="s-2"><b>reset password</b> on mobile</li>
+    <li role="option" aria-selected="false" sid="s-3"><b>reset password</b> for team admins</li>
+  </ul>
+  <div class="recent" sid="recent">
+    <h4>Recent searches</h4>
+    <ul class="recent__chips">
+      <li class="chip" sid="rc-billing"><a href="#">billing address</a><button type="button" aria-label="Remove billing address">&times;</button></li>
+      <li class="chip" sid="rc-export"><a href="#">export data</a><button type="button" aria-label="Remove export data">&times;</button></li>
+      <li class="chip" sid="rc-two-factor"><a href="#">two-factor codes</a><button type="button" aria-label="Remove two-factor codes">&times;</button></li>
+    </ul>
+  </div>
+</div>
+
+--- edit: remove-recent-export
+kind: delete-element
+actor: user
+note: Clicks the x on the "export data" recent search.
+---
+<div class="hc-search" sid="hc">
+  <form role="search" sid="form">
+    <label class="searchbox" sid="box"><span class="visually-hidden">Search help</span><input type="search" name="q" value="reset pass" autocomplete="off" role="combobox" aria-expanded="true"></label>
+    <button type="submit" class="btn" sid="go">Search</button>
+  </form>
+  <ul class="suggest" role="listbox" sid="suggest">
+    <li role="option" aria-selected="true" sid="s-1"><b>reset pass</b>word</li>
+    <li role="option" aria-selected="false" sid="s-2"><b>reset pass</b>word on mobile</li>
+    <li role="option" aria-selected="false" sid="s-3"><b>reset pass</b>word for team admins</li>
+    <li role="option" aria-selected="false" sid="s-4"><b>reset pass</b>key (passkey)</li>
+  </ul>
+  <div class="recent" sid="recent">
+    <h4>Recent searches</h4>
+    <ul class="recent__chips">
+      <li class="chip" sid="rc-billing"><a href="#">billing address</a><button type="button" aria-label="Remove billing address">&times;</button></li>
+      <li class="chip" sid="rc-two-factor"><a href="#">two-factor codes</a><button type="button" aria-label="Remove two-factor codes">&times;</button></li>
+    </ul>
+  </div>
+</div>
+
+--- edit: clear-recent
+kind: delete-element, attr-change, multi
+actor: user
+note: Clears all recent searches; the chips are removed and the section is hidden.
+---
+<div class="hc-search" sid="hc">
+  <form role="search" sid="form">
+    <label class="searchbox" sid="box"><span class="visually-hidden">Search help</span><input type="search" name="q" value="reset pass" autocomplete="off" role="combobox" aria-expanded="true"></label>
+    <button type="submit" class="btn" sid="go">Search</button>
+  </form>
+  <ul class="suggest" role="listbox" sid="suggest">
+    <li role="option" aria-selected="true" sid="s-1"><b>reset pass</b>word</li>
+    <li role="option" aria-selected="false" sid="s-2"><b>reset pass</b>word on mobile</li>
+    <li role="option" aria-selected="false" sid="s-3"><b>reset pass</b>word for team admins</li>
+    <li role="option" aria-selected="false" sid="s-4"><b>reset pass</b>key (passkey)</li>
+  </ul>
+  <div class="recent" sid="recent" hidden>
+    <h4>Recent searches</h4>
+    <ul class="recent__chips">
+
+    </ul>
+  </div>
+</div>
+
+--- edit: agent-add-popular
+kind: insert-element
+actor: agent
+note: An agent adds a Popular articles block between the suggestions and the recent searches.
+---
+<div class="hc-search" sid="hc">
+  <form role="search" sid="form">
+    <label class="searchbox" sid="box"><span class="visually-hidden">Search help</span><input type="search" name="q" value="reset pass" autocomplete="off" role="combobox" aria-expanded="true"></label>
+    <button type="submit" class="btn" sid="go">Search</button>
+  </form>
+  <ul class="suggest" role="listbox" sid="suggest">
+    <li role="option" aria-selected="true" sid="s-1"><b>reset pass</b>word</li>
+    <li role="option" aria-selected="false" sid="s-2"><b>reset pass</b>word on mobile</li>
+    <li role="option" aria-selected="false" sid="s-3"><b>reset pass</b>word for team admins</li>
+    <li role="option" aria-selected="false" sid="s-4"><b>reset pass</b>key (passkey)</li>
+  </ul>
+  <div class="popular" sid="popular">
+    <h4>Popular articles</h4>
+    <ul><li><a href="/help/billing">Update your billing address</a></li><li><a href="/help/export">Export your data</a></li></ul>
+  </div>
+  <div class="recent" sid="recent">
+    <h4>Recent searches</h4>
+    <ul class="recent__chips">
+      <li class="chip" sid="rc-billing"><a href="#">billing address</a><button type="button" aria-label="Remove billing address">&times;</button></li>
+      <li class="chip" sid="rc-export"><a href="#">export data</a><button type="button" aria-label="Remove export data">&times;</button></li>
+      <li class="chip" sid="rc-two-factor"><a href="#">two-factor codes</a><button type="button" aria-label="Remove two-factor codes">&times;</button></li>
+    </ul>
+  </div>
+</div>
+
+--- edit: editor-listbox-label
+kind: attr-change
+actor: editor
+note: An editor adds an aria-label to the suggestions listbox.
+---
+<div class="hc-search" sid="hc">
+  <form role="search" sid="form">
+    <label class="searchbox" sid="box"><span class="visually-hidden">Search help</span><input type="search" name="q" value="reset pass" autocomplete="off" role="combobox" aria-expanded="true"></label>
+    <button type="submit" class="btn" sid="go">Search</button>
+  </form>
+  <ul class="suggest" role="listbox" aria-label="Search suggestions" sid="suggest">
+    <li role="option" aria-selected="true" sid="s-1"><b>reset pass</b>word</li>
+    <li role="option" aria-selected="false" sid="s-2"><b>reset pass</b>word on mobile</li>
+    <li role="option" aria-selected="false" sid="s-3"><b>reset pass</b>word for team admins</li>
+    <li role="option" aria-selected="false" sid="s-4"><b>reset pass</b>key (passkey)</li>
+  </ul>
+  <div class="recent" sid="recent">
+    <h4>Recent searches</h4>
+    <ul class="recent__chips">
+      <li class="chip" sid="rc-billing"><a href="#">billing address</a><button type="button" aria-label="Remove billing address">&times;</button></li>
+      <li class="chip" sid="rc-export"><a href="#">export data</a><button type="button" aria-label="Remove export data">&times;</button></li>
+      <li class="chip" sid="rc-two-factor"><a href="#">two-factor codes</a><button type="button" aria-label="Remove two-factor codes">&times;</button></li>
+    </ul>
+  </div>
+</div>
+
+--- both: arrow-down + remove-recent-export
+<div class="hc-search" sid="hc">
+  <form role="search" sid="form">
+    <label class="searchbox" sid="box"><span class="visually-hidden">Search help</span><input type="search" name="q" value="reset pass" autocomplete="off" role="combobox" aria-expanded="true"></label>
+    <button type="submit" class="btn" sid="go">Search</button>
+  </form>
+  <ul class="suggest" role="listbox" sid="suggest">
+    <li role="option" aria-selected="false" sid="s-1"><b>reset pass</b>word</li>
+    <li role="option" aria-selected="true" sid="s-2"><b>reset pass</b>word on mobile</li>
+    <li role="option" aria-selected="false" sid="s-3"><b>reset pass</b>word for team admins</li>
+    <li role="option" aria-selected="false" sid="s-4"><b>reset pass</b>key (passkey)</li>
+  </ul>
+  <div class="recent" sid="recent">
+    <h4>Recent searches</h4>
+    <ul class="recent__chips">
+      <li class="chip" sid="rc-billing"><a href="#">billing address</a><button type="button" aria-label="Remove billing address">&times;</button></li>
+      <li class="chip" sid="rc-two-factor"><a href="#">two-factor codes</a><button type="button" aria-label="Remove two-factor codes">&times;</button></li>
+    </ul>
+  </div>
+</div>
+
+=== base: issue-label-manager-colors
+context: Label manager of an issue tracker: a sortable row per label with a colour input, a name input, a chip preview that repeats both, and a count.
+tags: forms, form-state, mirrored-content, repeated-siblings, sortable, pretty-printed
+
+--- before
+<form class="labels" sid="labels">
+  <h3>Labels</h3>
+  <ul class="label-list" sortable="labels" sid="list">
+    <li class="label-row" sid="l-bug"><input type="color" name="color" value="#c4435f"><input type="text" name="name" value="Bug"><span class="chip" style="background: #c4435f">Bug</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-feature"><input type="color" name="color" value="#3b6fd4"><input type="text" name="name" value="Feature"><span class="chip" style="background: #3b6fd4">Feature</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-docs"><input type="color" name="color" value="#2f8f5b"><input type="text" name="name" value="Docs"><span class="chip" style="background: #2f8f5b">Docs</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-question"><input type="color" name="color" value="#c98a1b"><input type="text" name="name" value="Question"><span class="chip" style="background: #c98a1b">Question</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-wontfix"><input type="color" name="color" value="#6b7280"><input type="text" name="name" value="Won't fix"><span class="chip" style="background: #6b7280">Won't fix</span><button type="button" aria-label="Delete label">&times;</button></li>
+  </ul>
+  <button type="button" class="btn" sid="add">New label</button>
+  <p class="labels__count" sid="count">5 labels</p>
+</form>
+
+--- edit: recolor-bug
+kind: form-state, style-change
+actor: user
+note: Picks a lighter red for Bug; the colour input value and the chip background both change.
+---
+<form class="labels" sid="labels">
+  <h3>Labels</h3>
+  <ul class="label-list" sortable="labels" sid="list">
+    <li class="label-row" sid="l-bug"><input type="color" name="color" value="#e0554f"><input type="text" name="name" value="Bug"><span class="chip" style="background: #e0554f">Bug</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-feature"><input type="color" name="color" value="#3b6fd4"><input type="text" name="name" value="Feature"><span class="chip" style="background: #3b6fd4">Feature</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-docs"><input type="color" name="color" value="#2f8f5b"><input type="text" name="name" value="Docs"><span class="chip" style="background: #2f8f5b">Docs</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-question"><input type="color" name="color" value="#c98a1b"><input type="text" name="name" value="Question"><span class="chip" style="background: #c98a1b">Question</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-wontfix"><input type="color" name="color" value="#6b7280"><input type="text" name="name" value="Won't fix"><span class="chip" style="background: #6b7280">Won't fix</span><button type="button" aria-label="Delete label">&times;</button></li>
+  </ul>
+  <button type="button" class="btn" sid="add">New label</button>
+  <p class="labels__count" sid="count">5 labels</p>
+</form>
+
+--- edit: rename-docs
+kind: form-state, text-edit
+actor: user
+note: Renames Docs to Documentation in the name input and the chip.
+---
+<form class="labels" sid="labels">
+  <h3>Labels</h3>
+  <ul class="label-list" sortable="labels" sid="list">
+    <li class="label-row" sid="l-bug"><input type="color" name="color" value="#c4435f"><input type="text" name="name" value="Bug"><span class="chip" style="background: #c4435f">Bug</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-feature"><input type="color" name="color" value="#3b6fd4"><input type="text" name="name" value="Feature"><span class="chip" style="background: #3b6fd4">Feature</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-docs"><input type="color" name="color" value="#2f8f5b"><input type="text" name="name" value="Documentation"><span class="chip" style="background: #2f8f5b">Documentation</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-question"><input type="color" name="color" value="#c98a1b"><input type="text" name="name" value="Question"><span class="chip" style="background: #c98a1b">Question</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-wontfix"><input type="color" name="color" value="#6b7280"><input type="text" name="name" value="Won't fix"><span class="chip" style="background: #6b7280">Won't fix</span><button type="button" aria-label="Delete label">&times;</button></li>
+  </ul>
+  <button type="button" class="btn" sid="add">New label</button>
+  <p class="labels__count" sid="count">5 labels</p>
+</form>
+
+--- edit: add-label
+kind: insert-element, text-edit
+actor: user
+note: Presses New label; a row is cloned with a grey colour and an empty name, and the count reads 6.
+---
+<form class="labels" sid="labels">
+  <h3>Labels</h3>
+  <ul class="label-list" sortable="labels" sid="list">
+    <li class="label-row" sid="l-bug"><input type="color" name="color" value="#c4435f"><input type="text" name="name" value="Bug"><span class="chip" style="background: #c4435f">Bug</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-feature"><input type="color" name="color" value="#3b6fd4"><input type="text" name="name" value="Feature"><span class="chip" style="background: #3b6fd4">Feature</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-docs"><input type="color" name="color" value="#2f8f5b"><input type="text" name="name" value="Docs"><span class="chip" style="background: #2f8f5b">Docs</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-question"><input type="color" name="color" value="#c98a1b"><input type="text" name="name" value="Question"><span class="chip" style="background: #c98a1b">Question</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-wontfix"><input type="color" name="color" value="#6b7280"><input type="text" name="name" value="Won't fix"><span class="chip" style="background: #6b7280">Won't fix</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-new"><input type="color" name="color" value="#cccccc"><input type="text" name="name" value=""><span class="chip" style="background: #cccccc"></span><button type="button" aria-label="Delete label">&times;</button></li>
+  </ul>
+  <button type="button" class="btn" sid="add">New label</button>
+  <p class="labels__count" sid="count">6 labels</p>
+</form>
+
+--- edit: delete-question
+kind: delete-element, text-edit
+actor: user
+note: Deletes the Question label; the count reads 4.
+---
+<form class="labels" sid="labels">
+  <h3>Labels</h3>
+  <ul class="label-list" sortable="labels" sid="list">
+    <li class="label-row" sid="l-bug"><input type="color" name="color" value="#c4435f"><input type="text" name="name" value="Bug"><span class="chip" style="background: #c4435f">Bug</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-feature"><input type="color" name="color" value="#3b6fd4"><input type="text" name="name" value="Feature"><span class="chip" style="background: #3b6fd4">Feature</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-docs"><input type="color" name="color" value="#2f8f5b"><input type="text" name="name" value="Docs"><span class="chip" style="background: #2f8f5b">Docs</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-wontfix"><input type="color" name="color" value="#6b7280"><input type="text" name="name" value="Won't fix"><span class="chip" style="background: #6b7280">Won't fix</span><button type="button" aria-label="Delete label">&times;</button></li>
+  </ul>
+  <button type="button" class="btn" sid="add">New label</button>
+  <p class="labels__count" sid="count">4 labels</p>
+</form>
+
+--- edit: wontfix-first
+kind: reorder
+actor: user
+note: Drags "Won't fix" to the top of the list.
+---
+<form class="labels" sid="labels">
+  <h3>Labels</h3>
+  <ul class="label-list" sortable="labels" sid="list">
+    <li class="label-row" sid="l-wontfix"><input type="color" name="color" value="#6b7280"><input type="text" name="name" value="Won't fix"><span class="chip" style="background: #6b7280">Won't fix</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-bug"><input type="color" name="color" value="#c4435f"><input type="text" name="name" value="Bug"><span class="chip" style="background: #c4435f">Bug</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-feature"><input type="color" name="color" value="#3b6fd4"><input type="text" name="name" value="Feature"><span class="chip" style="background: #3b6fd4">Feature</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-docs"><input type="color" name="color" value="#2f8f5b"><input type="text" name="name" value="Docs"><span class="chip" style="background: #2f8f5b">Docs</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-question"><input type="color" name="color" value="#c98a1b"><input type="text" name="name" value="Question"><span class="chip" style="background: #c98a1b">Question</span><button type="button" aria-label="Delete label">&times;</button></li>
+  </ul>
+  <button type="button" class="btn" sid="add">New label</button>
+  <p class="labels__count" sid="count">5 labels</p>
+</form>
+
+--- edit: agent-uppercase-hex
+kind: attr-change, style-change, multi
+actor: agent
+note: An agent normalises every colour code to upper case in the inputs and chip styles.
+---
+<form class="labels" sid="labels">
+  <h3>Labels</h3>
+  <ul class="label-list" sortable="labels" sid="list">
+    <li class="label-row" sid="l-bug"><input type="color" name="color" value="#C4435F"><input type="text" name="name" value="Bug"><span class="chip" style="background: #C4435F">Bug</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-feature"><input type="color" name="color" value="#3B6FD4"><input type="text" name="name" value="Feature"><span class="chip" style="background: #3B6FD4">Feature</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-docs"><input type="color" name="color" value="#2F8F5B"><input type="text" name="name" value="Docs"><span class="chip" style="background: #2F8F5B">Docs</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-question"><input type="color" name="color" value="#C98A1B"><input type="text" name="name" value="Question"><span class="chip" style="background: #C98A1B">Question</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-wontfix"><input type="color" name="color" value="#6B7280"><input type="text" name="name" value="Won't fix"><span class="chip" style="background: #6B7280">Won't fix</span><button type="button" aria-label="Delete label">&times;</button></li>
+  </ul>
+  <button type="button" class="btn" sid="add">New label</button>
+  <p class="labels__count" sid="count">5 labels</p>
+</form>
+
+--- both: rename-docs + delete-question
+<form class="labels" sid="labels">
+  <h3>Labels</h3>
+  <ul class="label-list" sortable="labels" sid="list">
+    <li class="label-row" sid="l-bug"><input type="color" name="color" value="#c4435f"><input type="text" name="name" value="Bug"><span class="chip" style="background: #c4435f">Bug</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-feature"><input type="color" name="color" value="#3b6fd4"><input type="text" name="name" value="Feature"><span class="chip" style="background: #3b6fd4">Feature</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-docs"><input type="color" name="color" value="#2f8f5b"><input type="text" name="name" value="Documentation"><span class="chip" style="background: #2f8f5b">Documentation</span><button type="button" aria-label="Delete label">&times;</button></li>
+    <li class="label-row" sid="l-wontfix"><input type="color" name="color" value="#6b7280"><input type="text" name="name" value="Won't fix"><span class="chip" style="background: #6b7280">Won't fix</span><button type="button" aria-label="Delete label">&times;</button></li>
+  </ul>
+  <button type="button" class="btn" sid="add">New label</button>
+  <p class="labels__count" sid="count">4 labels</p>
+</form>

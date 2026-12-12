@@ -24,6 +24,12 @@
  */
 
 import { CODE_LIKE } from "./similarity.js";
+import { MARK_TAGS } from "./inline-merge.js";
+
+// Tags that never pair across a tag change: inline marks (bold to italic
+// is a formatting change the inline merge owns), raw text and void elements.
+const NO_RETAG =
+  /^(SCRIPT|STYLE|PRE|TEXTAREA|TEMPLATE|AREA|BASE|BR|COL|EMBED|HR|IMG|INPUT|LINK|META|PARAM|SOURCE|TRACK|WBR)$/;
 
 const NEAREST_WINDOW = 16;
 const MOVE_BUDGET = 2000;
@@ -274,6 +280,7 @@ export function align(baseRoot, sideRoot, o) {
     pairIdenticalChildren,
     weak,
     unpair,
+    swapTwin,
     rematch: movesAndSlots,
     insertedByHash,
     refused,
@@ -330,6 +337,41 @@ export function align(baseRoot, sideRoot, o) {
     unpairedSide.push(s);
   }
 
+  /**
+   * Move an identical pair from one base element to an equal twin of it
+   * that this side left unpaired: the side's copy now stands for `to`, and
+   * `from` is the one this side deleted. Refused when anything inside `to`
+   * is already paired, since then `to` is not simply gone on this side.
+   */
+  function swapTwin(from, to) {
+    const s = map.get(from);
+    if (!s || map.has(to)) return false;
+    if (!identical.has(from) && !equalUnits(from, s)) return false;
+    if (isEl(to)) {
+      const stack = [...unitsOf(to)];
+      while (stack.length) {
+        const u = stack.pop();
+        if (map.has(u)) return false;
+        if (isEl(u)) stack.push(...unitsOf(u));
+      }
+    }
+    const walk = (bEl, sEl) => {
+      for (const u of unitsOf(bEl)) {
+        const t = map.get(u);
+        if (!t) continue;
+        const root = sEl.tagName === "TEMPLATE" ? sEl.content : sEl;
+        const inside = isEl(t) ? root.contains(t) : root.contains(t.nodes[0]);
+        if (!inside) continue;
+        release(u, t);
+        if (isEl(u)) walk(u, t);
+      }
+    };
+    release(from, s);
+    if (isEl(from)) walk(from, s);
+    lockstepUnder(to, s);
+    return true;
+  }
+
   /** The side elements no base unit is paired with, by hash. */
   function insertedByHash() {
     const m = new Map();
@@ -380,18 +422,79 @@ export function align(baseRoot, sideRoot, o) {
         if (b && s && !map.has(b) && !reverse.has(s)) pair(b, s);
       }
     }
-    // Pass 0: same index, equal subtree. Native and cheap, and it pairs
-    // nearly everything on an ordinary edit, so hashing only touches the
-    // remainder.
-    for (let i = 0; i < bUnits.length && i < sUnits.length; i++) {
-      const b = bUnits[i],
-        s = sUnits[i];
-      if (map.has(b) || reverse.has(s)) continue;
-      if (isEl(b)) {
-        if (isEl(s) && b.tagName === s.tagName && equalNodes(b, s))
+    // Pass 0: equal subtrees at the same place. Native and cheap, and it
+    // pairs nearly everything on an ordinary edit, so hashing only touches
+    // the remainder. The common head pairs from the front and the common
+    // tail from the back, so an insert or delete shifts nothing. Between
+    // them a same-index pair only stands for a unit with no equal twin in
+    // the middle: with two look-alike buttons after an insert, the second
+    // base button at index 1 is not the side's button at index 1.
+    const nb = bUnits.length,
+      ns = sUnits.length;
+    const same = (b, s) =>
+      isEl(b)
+        ? isEl(s) && b.tagName === s.tagName && equalNodes(b, s)
+        : !isEl(s) && b.kind === s.kind && b.value === s.value;
+    const take = (b, s) => {
+      if (map.get(b) === s) return true;
+      if (map.has(b) || reverse.has(s) || !same(b, s)) return false;
+      lockstep(b, s);
+      return map.get(b) === s;
+    };
+    let head = 0;
+    while (head < nb && head < ns && take(bUnits[head], sUnits[head])) head++;
+    let tail = 0;
+    while (
+      tail < nb - head &&
+      tail < ns - head &&
+      take(bUnits[nb - 1 - tail], sUnits[ns - 1 - tail])
+    )
+      tail++;
+    if (head < nb - tail && head < ns - tail) {
+      const midB = bUnits.slice(head, nb - tail),
+        midS = sUnits.slice(head, ns - tail);
+      const countB = countBy(midB, unitHash),
+        countS = countBy(midS, unitHash);
+      for (let i = 0; i < midB.length && i < midS.length; i++) {
+        const b = midB[i],
+          s = midS[i];
+        if (map.has(b) || reverse.has(s) || !same(b, s)) continue;
+        const h = unitHash(b);
+        // Whitespace between tags is layout with no identity of its own, so
+        // it pairs by position as before, however often it repeats.
+        const layout = !isEl(b) && b.kind === "text" && !/\S/.test(b.value);
+        if (layout || (countB.get(h) === 1 && countS.get(h) === 1))
           lockstep(b, s);
-      } else if (!isEl(s) && b.kind === s.kind && b.value === s.value)
-        lockstep(b, s);
+      }
+      // Look-alikes the middle holds as many of on both sides pair in
+      // order: the first of two "Add" buttons is still the first.
+      {
+        const byB = new Map(),
+          byS = new Map();
+        const group = (units, by, has) => {
+          for (const u of units) {
+            if (has(u)) continue;
+            const h = unitHash(u);
+            if (countB.get(h) < 2 || countB.get(h) !== countS.get(h)) continue;
+            if (!by.has(h)) by.set(h, []);
+            by.get(h).push(u);
+          }
+        };
+        // Only among anonymous siblings: where any sibling has an identity,
+        // the identities place the run and the inline merge follows them.
+        const named =
+          bUnits.some((u) => isEl(u) && (nameB(u) || baseId(u))) ||
+          sUnits.some((u) => isEl(u) && (nameS(u) || sideId(u)));
+        group(midB, byB, (u) => map.has(u));
+        group(midS, byS, (u) => reverse.has(u));
+        for (const [h, bs] of byB) {
+          const ss = byS.get(h);
+          if (!ss || ss.length !== bs.length) continue;
+          if (named) continue;
+          for (let i = 0; i < bs.length; i++)
+            if (same(bs[i], ss[i])) lockstep(bs[i], ss[i]);
+        }
+      }
     }
     pairUnambiguous(bUnits, sUnits);
     const freeB = bUnits.filter((u) => !map.has(u));
@@ -399,8 +502,10 @@ export function align(baseRoot, sideRoot, o) {
     if (freeB.length && freeS.length) {
       passIdentical(freeB, freeS);
       passSigHint(freeB, freeS);
+      passTagHint(freeB, freeS);
       passSigSimilar(freeB, freeS, bUnits, sUnits);
       passPositional(bUnits, sUnits);
+      passChildEvidence(bUnits, sUnits);
     }
     let openB = false,
       openS = false;
@@ -471,15 +576,40 @@ export function align(baseRoot, sideRoot, o) {
         if (
           !leftB.every(
             (b, k) =>
-              leftS[k].tagName === b.tagName &&
+              (leftS[k].tagName === b.tagName || retagged(b, leftS[k])) &&
               keysAgree(b, leftS[k]) &&
               !isBanned(b, leftS[k]),
           )
         )
           continue;
-        for (let k = 0; k < leftB.length; k++) adopt(leftB[k], leftS[k]);
+        for (let k = 0; k < leftB.length; k++) {
+          const b = leftB[k],
+            s = leftS[k];
+          if (b.tagName !== s.tagName)
+            for (const c of unitsOf(b))
+              if (isEl(c) && map.get(c)?.parentNode === s) moved.delete(c);
+          adopt(b, s);
+        }
       }
     }
+  }
+
+  // One element whose tag changed: the same slot, and either most of its
+  // element children moved into the new element or its text is the same.
+  function retagged(b, s) {
+    if (b.namespaceURI !== s.namespaceURI || codeLike(b) || codeLike(s))
+      return false;
+    for (const t of [b.tagName, s.tagName])
+      if (NO_RETAG.test(t) || MARK_TAGS.has(t)) return false;
+    const bk = unitsOf(b).filter(isEl),
+      sk = unitsOf(s).filter(isEl);
+    if (bk.length || sk.length) {
+      let shared = 0;
+      for (const c of bk) if (map.get(c)?.parentNode === s) shared++;
+      return shared > 0 && shared * 2 >= bk.length && shared * 2 >= sk.length;
+    }
+    const hint = meta(b).hint;
+    return hint !== "" && hint === meta(s).hint;
   }
 
   /**
@@ -689,6 +819,51 @@ export function align(baseRoot, sideRoot, o) {
     }
   }
 
+  // An element whose text is unique among its free siblings on both sides
+  // pairs by tag and text, whatever its classes: a row that only gained or
+  // lost a state class ("selected" moved to it) is still its own row, never
+  // the look-alike row that held the class before.
+  function passTagHint(freeB, freeS) {
+    const key = (u) =>
+      isEl(u) && !codeLike(u) && meta(u).hint
+        ? u.tagName + "\u0003" + meta(u).hint
+        : null;
+    const cb = countBy(
+        freeB.filter((u) => !map.has(u)),
+        key,
+      ),
+      cs = countBy(
+        freeS.filter((u) => !reverse.has(u)),
+        key,
+      );
+    const sideByKey = new Map();
+    for (const s of freeS) {
+      if (reverse.has(s)) continue;
+      const k = key(s);
+      if (k != null && cs.get(k) === 1) sideByKey.set(k, s);
+    }
+    for (const b of freeB) {
+      if (map.has(b)) continue;
+      const k = key(b);
+      if (k == null || cb.get(k) !== 1) continue;
+      const s = sideByKey.get(k);
+      if (s && !reverse.has(s) && keysAgree(b, s) && stateOnly(b, s))
+        pair(b, s);
+    }
+  }
+
+  // The classes of two elements differ only by tokens one of them added: a
+  // state class arriving or leaving. A class swapped for another (a content
+  // block moved from one container into a differently named one) is not.
+  function stateOnly(b, s) {
+    const set = (el) =>
+      new Set((el.getAttribute("class") || "").split(/\s+/).filter(Boolean));
+    const B = set(b),
+      S = set(s);
+    const sub = (x, y) => [...x].every((t) => y.has(t));
+    return sub(B, S) || sub(S, B);
+  }
+
   // Similar elements pair by the best score across the whole parent, not
   // first come first served: an emptied list and the grown list it fed
   // both contain the grown list's items, and only the fuller match keeps
@@ -786,6 +961,50 @@ export function align(baseRoot, sideRoot, o) {
     }
   }
 
+  // Two rows whose text both changed (every share of a bill recalculated)
+  // are not similar, yet a child each holds verbatim and no other free row
+  // holds (the name in the row) shows they are one row. Paired here, the
+  // move pass no longer carries that child across rows on its own.
+  function passChildEvidence(bUnits, sUnits) {
+    const freeOf = (units, taken) =>
+      units.filter((u) => isEl(u) && !taken.has(u) && !codeLike(u));
+    const freeB = freeOf(bUnits, map),
+      freeS = freeOf(sUnits, reverse);
+    if (!freeB.length || !freeS.length) return;
+    const owners = (list) => {
+      const by = new Map();
+      for (const el of list)
+        for (const c of unitsOf(el)) {
+          if (!isEl(c) || meta(c).hint === "") continue;
+          const h = meta(c).hash;
+          if (!by.has(h)) by.set(h, new Set());
+          by.get(h).add(el);
+        }
+      return by;
+    };
+    const ob = owners(freeB),
+      os = owners(freeS);
+    const want = new Map();
+    for (const [h, bs] of ob) {
+      const ss = os.get(h);
+      if (bs.size !== 1 || !ss || ss.size !== 1) continue;
+      const [b] = bs,
+        [s] = ss;
+      if (
+        b.tagName !== s.tagName ||
+        !keysAgree(b, s) ||
+        !namesAgree(b, s) ||
+        isBanned(b, s)
+      )
+        continue;
+      want.set(b, want.has(b) && want.get(b) !== s ? null : s);
+    }
+    const wanted = new Map();
+    for (const [b, s] of want) if (s) wanted.set(s, wanted.has(s) ? null : b);
+    for (const [s, b] of wanted)
+      if (b && !map.has(b) && !reverse.has(s)) pair(b, s);
+  }
+
   function passPositional(bUnits, sUnits) {
     pairRunsByAnchor(bUnits, sUnits);
     // An empty line where a block with words was is that block cleared only
@@ -872,10 +1091,13 @@ export function align(baseRoot, sideRoot, o) {
       ) {
         // An equal pair is identical, not merely the only candidate: pairing
         // it weakly would make the merge descend into content nobody changed.
+        // A pair with the same words is backed by its content (a select
+        // whose chosen option changed); only a pair held by its slot alone
+        // is weak, and a copy elsewhere can take it over.
         if (equalUnits(b, s)) lockstep(b, s);
         else {
           pair(b, s);
-          weak.add(b);
+          if (meta(b).hint === "" || meta(b).hint !== meta(s).hint) weak.add(b);
         }
       }
     }

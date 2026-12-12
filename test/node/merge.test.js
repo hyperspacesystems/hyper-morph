@@ -549,6 +549,13 @@ test("both sides reorder different children: random reorders keep both moves", (
       remoteMoved = movedSet(base, r);
     const one = mergeBodies(ulOf(base), ulOf(l), ulOf(r));
     const two = mergeBodies(ulOf(base), ulOf(r), ulOf(l));
+    // Both tabs made the same reorder: one change, no conflict.
+    if (l.join() === r.join()) {
+      assert.equal(kinds(one.res, "both-reordered").length, 0, "same order");
+      assert.deepEqual(itemsOf(one.html), l, "same order: local direction");
+      assert.deepEqual(itemsOf(two.html), l, "same order: remote direction");
+      continue;
+    }
     if ([...localMoved].some((k) => remoteMoved.has(k))) {
       same++;
       assert.ok(
@@ -794,10 +801,12 @@ test("T-M16 localDiverged per decision kind", () => {
   ); // remove
 });
 
-test("text insert collision at the same anchor", () => {
-  const { html, res } = mergeBodies(`<p></p>`, `<p>abc</p>`, `<p>xyz</p>`);
-  assert.equal(html, `<p>xyz</p>`);
-  assert.equal(kinds(res, "insert-collision").length, 1);
+test("two texts typed at the same anchor both land, in the same order from either side", () => {
+  const a = mergeBodies(`<p></p>`, `<p>abc</p>`, `<p>xyz</p>`);
+  const b = mergeBodies(`<p></p>`, `<p>xyz</p>`, `<p>abc</p>`);
+  assert.equal(a.html, `<p>abc xyz</p>`);
+  assert.equal(b.html, `<p>abc xyz</p>`);
+  assert.equal(a.res.conflicts.length, 0);
 });
 
 test("text run split on the local side merges as one run", () => {
@@ -1384,12 +1393,12 @@ test("H14 localDiverged is true exactly when the output differs from remote", ()
       true,
     ],
     [
-      "an insert collision remote won",
+      "two texts typed at one place, both kept",
       `<div><p>A</p></div>`,
       `<div><p>A</p>foo</div>`,
       `<div><p>A</p>bar</div>`,
-      `<div><p>A</p>bar</div>`,
-      false,
+      `<div><p>A</p>bar foo</div>`,
+      true,
     ],
     [
       "an echoed element insertion",

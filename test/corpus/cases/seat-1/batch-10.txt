@@ -1,0 +1,597 @@
+=== base: coral-reef-news-story
+context: A science news story whose sentences are full of inline markup: abbreviations with titles, italics for a species name, a short quotation, a link inside bold, a citation marker and two time elements. No ids.
+tags: inline-formatting, dense-inline, abbr, nested-inline, pretty-printed
+
+--- before
+<article class="story" sid="story">
+  <h1 sid="title">Cold-water coral reefs recover faster than expected</h1>
+  <p class="byline" sid="byline">By <a href="/staff/n-osei">Naomi Osei</a>, <time datetime="2026-11-18">18 November 2026</time></p>
+  <p sid="p1">Researchers at the <abbr title="Marine Biological Association">MBA</abbr> report that <em>Lophelia pertusa</em> colonies off the Scottish coast regrew <strong>40% of their lost branches</strong> within <q>just three winters</q>, far sooner than the <abbr title="International Union for Conservation of Nature">IUCN</abbr> projected.</p>
+  <p sid="p2">"We had written these reefs off," said lead author <strong><a href="/people/ruiz">Dr. Elena Ruiz</a></strong>, who added that the finding applies only to <em>sheltered</em> sites.<sup class="ref"><a href="/refs/3">[3]</a></sup></p>
+  <p sid="p3">The team will resurvey the sites in <time datetime="2027-05">May 2027</time> and publish the data under an <a href="https://creativecommons.org/licenses/by/4.0/">open licence</a>.</p>
+</article>
+
+--- edit: bold-regrew-phrase
+kind: format-inline
+actor: user
+note: Selects "regrew 40% of their lost branches" and makes it bold. The existing bold on part of the phrase is absorbed.
+---
+<article class="story" sid="story">
+  <h1 sid="title">Cold-water coral reefs recover faster than expected</h1>
+  <p class="byline" sid="byline">By <a href="/staff/n-osei">Naomi Osei</a>, <time datetime="2026-11-18">18 November 2026</time></p>
+  <p sid="p1">Researchers at the <abbr title="Marine Biological Association">MBA</abbr> report that <em>Lophelia pertusa</em> colonies off the Scottish coast <strong>regrew 40% of their lost branches</strong> within <q>just three winters</q>, far sooner than the <abbr title="International Union for Conservation of Nature">IUCN</abbr> projected.</p>
+  <p sid="p2">"We had written these reefs off," said lead author <strong><a href="/people/ruiz">Dr. Elena Ruiz</a></strong>, who added that the finding applies only to <em>sheltered</em> sites.<sup class="ref"><a href="/refs/3">[3]</a></sup></p>
+  <p sid="p3">The team will resurvey the sites in <time datetime="2027-05">May 2027</time> and publish the data under an <a href="https://creativecommons.org/licenses/by/4.0/">open licence</a>.</p>
+</article>
+
+--- edit: unlink-open-licence
+kind: format-inline, unwrap
+actor: user
+note: Removes the link from "open licence" and keeps the words.
+---
+<article class="story" sid="story">
+  <h1 sid="title">Cold-water coral reefs recover faster than expected</h1>
+  <p class="byline" sid="byline">By <a href="/staff/n-osei">Naomi Osei</a>, <time datetime="2026-11-18">18 November 2026</time></p>
+  <p sid="p1">Researchers at the <abbr title="Marine Biological Association">MBA</abbr> report that <em>Lophelia pertusa</em> colonies off the Scottish coast regrew <strong>40% of their lost branches</strong> within <q>just three winters</q>, far sooner than the <abbr title="International Union for Conservation of Nature">IUCN</abbr> projected.</p>
+  <p sid="p2">"We had written these reefs off," said lead author <strong><a href="/people/ruiz">Dr. Elena Ruiz</a></strong>, who added that the finding applies only to <em>sheltered</em> sites.<sup class="ref"><a href="/refs/3">[3]</a></sup></p>
+  <p sid="p3">The team will resurvey the sites in <time datetime="2027-05">May 2027</time> and publish the data under an open licence.</p>
+</article>
+
+--- edit: spell-out-mba
+kind: unwrap, text-edit
+actor: user
+note: Replaces the abbreviation element "MBA" with the full name as plain text.
+---
+<article class="story" sid="story">
+  <h1 sid="title">Cold-water coral reefs recover faster than expected</h1>
+  <p class="byline" sid="byline">By <a href="/staff/n-osei">Naomi Osei</a>, <time datetime="2026-11-18">18 November 2026</time></p>
+  <p sid="p1">Researchers at the Marine Biological Association report that <em>Lophelia pertusa</em> colonies off the Scottish coast regrew <strong>40% of their lost branches</strong> within <q>just three winters</q>, far sooner than the <abbr title="International Union for Conservation of Nature">IUCN</abbr> projected.</p>
+  <p sid="p2">"We had written these reefs off," said lead author <strong><a href="/people/ruiz">Dr. Elena Ruiz</a></strong>, who added that the finding applies only to <em>sheltered</em> sites.<sup class="ref"><a href="/refs/3">[3]</a></sup></p>
+  <p sid="p3">The team will resurvey the sites in <time datetime="2027-05">May 2027</time> and publish the data under an <a href="https://creativecommons.org/licenses/by/4.0/">open licence</a>.</p>
+</article>
+
+--- edit: trim-lost-branches
+kind: text-edit
+actor: user
+note: Deletes the word "lost" inside the bold phrase, so it reads "40% of their branches".
+---
+<article class="story" sid="story">
+  <h1 sid="title">Cold-water coral reefs recover faster than expected</h1>
+  <p class="byline" sid="byline">By <a href="/staff/n-osei">Naomi Osei</a>, <time datetime="2026-11-18">18 November 2026</time></p>
+  <p sid="p1">Researchers at the <abbr title="Marine Biological Association">MBA</abbr> report that <em>Lophelia pertusa</em> colonies off the Scottish coast regrew <strong>40% of their branches</strong> within <q>just three winters</q>, far sooner than the <abbr title="International Union for Conservation of Nature">IUCN</abbr> projected.</p>
+  <p sid="p2">"We had written these reefs off," said lead author <strong><a href="/people/ruiz">Dr. Elena Ruiz</a></strong>, who added that the finding applies only to <em>sheltered</em> sites.<sup class="ref"><a href="/refs/3">[3]</a></sup></p>
+  <p sid="p3">The team will resurvey the sites in <time datetime="2027-05">May 2027</time> and publish the data under an <a href="https://creativecommons.org/licenses/by/4.0/">open licence</a>.</p>
+</article>
+
+--- edit: agent-add-citations
+kind: insert-element
+actor: agent
+note: An AI agent adds two citation markers, [1] after the quotation and [2] after "projected", so the existing [3] now fits the sequence.
+---
+<article class="story" sid="story">
+  <h1 sid="title">Cold-water coral reefs recover faster than expected</h1>
+  <p class="byline" sid="byline">By <a href="/staff/n-osei">Naomi Osei</a>, <time datetime="2026-11-18">18 November 2026</time></p>
+  <p sid="p1">Researchers at the <abbr title="Marine Biological Association">MBA</abbr> report that <em>Lophelia pertusa</em> colonies off the Scottish coast regrew <strong>40% of their lost branches</strong> within <q>just three winters</q><sup class="ref"><a href="/refs/1">[1]</a></sup>, far sooner than the <abbr title="International Union for Conservation of Nature">IUCN</abbr> projected.<sup class="ref"><a href="/refs/2">[2]</a></sup></p>
+  <p sid="p2">"We had written these reefs off," said lead author <strong><a href="/people/ruiz">Dr. Elena Ruiz</a></strong>, who added that the finding applies only to <em>sheltered</em> sites.<sup class="ref"><a href="/refs/3">[3]</a></sup></p>
+  <p sid="p3">The team will resurvey the sites in <time datetime="2027-05">May 2027</time> and publish the data under an <a href="https://creativecommons.org/licenses/by/4.0/">open licence</a>.</p>
+</article>
+
+--- edit: editor-iso-date
+kind: text-edit
+actor: editor
+note: A person changes the visible date in the byline to ISO style: "18 November 2026" becomes "2026-11-18".
+---
+<article class="story" sid="story">
+  <h1 sid="title">Cold-water coral reefs recover faster than expected</h1>
+  <p class="byline" sid="byline">By <a href="/staff/n-osei">Naomi Osei</a>, <time datetime="2026-11-18">2026-11-18</time></p>
+  <p sid="p1">Researchers at the <abbr title="Marine Biological Association">MBA</abbr> report that <em>Lophelia pertusa</em> colonies off the Scottish coast regrew <strong>40% of their lost branches</strong> within <q>just three winters</q>, far sooner than the <abbr title="International Union for Conservation of Nature">IUCN</abbr> projected.</p>
+  <p sid="p2">"We had written these reefs off," said lead author <strong><a href="/people/ruiz">Dr. Elena Ruiz</a></strong>, who added that the finding applies only to <em>sheltered</em> sites.<sup class="ref"><a href="/refs/3">[3]</a></sup></p>
+  <p sid="p3">The team will resurvey the sites in <time datetime="2027-05">May 2027</time> and publish the data under an <a href="https://creativecommons.org/licenses/by/4.0/">open licence</a>.</p>
+</article>
+
+--- both: unlink-open-licence + editor-iso-date
+<article class="story" sid="story">
+  <h1 sid="title">Cold-water coral reefs recover faster than expected</h1>
+  <p class="byline" sid="byline">By <a href="/staff/n-osei">Naomi Osei</a>, <time datetime="2026-11-18">2026-11-18</time></p>
+  <p sid="p1">Researchers at the <abbr title="Marine Biological Association">MBA</abbr> report that <em>Lophelia pertusa</em> colonies off the Scottish coast regrew <strong>40% of their lost branches</strong> within <q>just three winters</q>, far sooner than the <abbr title="International Union for Conservation of Nature">IUCN</abbr> projected.</p>
+  <p sid="p2">"We had written these reefs off," said lead author <strong><a href="/people/ruiz">Dr. Elena Ruiz</a></strong>, who added that the finding applies only to <em>sheltered</em> sites.<sup class="ref"><a href="/refs/3">[3]</a></sup></p>
+  <p sid="p3">The team will resurvey the sites in <time datetime="2027-05">May 2027</time> and publish the data under an open licence.</p>
+</article>
+
+=== base: web-writing-style-guide
+context: A style guide page whose paragraphs show nested and adjacent inline formatting: two bold runs side by side, a link inside strong inside em, and a run of italic words. Saved compact. No ids.
+tags: inline-formatting, adjacent-formatting, nested-inline, compact, no-whitespace
+
+--- before
+<div class="style-guide" sid="guide"><h2 sid="title">Writing for the web</h2><p sid="p1">Good headlines are <b>short</b><b>, clear and specific</b>. Avoid <em><strong><a href="/guide/clickbait">clickbait</a></strong></em> at all costs, and never write <em>"you won't believe"</em> in <strong>any</strong> title.</p><p sid="p2">Use <i>italics</i> for <i>emphasis</i>, <i>titles</i> and <i>foreign words</i> only; for everything else use <strong><em>bold italics</em></strong> sparingly.</p><p sid="p3">Read more in <a href="/guide/links"><strong>Writing good link text</strong></a> or the <a href="/guide/style"><em>full style guide</em></a>.</p></div>
+
+--- edit: editor-merge-adjacent-bold
+kind: restructure
+actor: editor
+note: A person (or a cleanup tool) merges the two adjacent bold elements into one: "short, clear and specific".
+---
+<div class="style-guide" sid="guide"><h2 sid="title">Writing for the web</h2><p sid="p1">Good headlines are <b>short, clear and specific</b>. Avoid <em><strong><a href="/guide/clickbait">clickbait</a></strong></em> at all costs, and never write <em>"you won't believe"</em> in <strong>any</strong> title.</p><p sid="p2">Use <i>italics</i> for <i>emphasis</i>, <i>titles</i> and <i>foreign words</i> only; for everything else use <strong><em>bold italics</em></strong> sparingly.</p><p sid="p3">Read more in <a href="/guide/links"><strong>Writing good link text</strong></a> or the <a href="/guide/style"><em>full style guide</em></a>.</p></div>
+
+--- edit: unlink-clickbait
+kind: format-inline, unwrap
+actor: user
+note: Removes the link from "clickbait" but keeps the italic and bold around the word.
+---
+<div class="style-guide" sid="guide"><h2 sid="title">Writing for the web</h2><p sid="p1">Good headlines are <b>short</b><b>, clear and specific</b>. Avoid <em><strong>clickbait</strong></em> at all costs, and never write <em>"you won't believe"</em> in <strong>any</strong> title.</p><p sid="p2">Use <i>italics</i> for <i>emphasis</i>, <i>titles</i> and <i>foreign words</i> only; for everything else use <strong><em>bold italics</em></strong> sparingly.</p><p sid="p3">Read more in <a href="/guide/links"><strong>Writing good link text</strong></a> or the <a href="/guide/style"><em>full style guide</em></a>.</p></div>
+
+--- edit: editor-semantic-tags
+kind: retag
+actor: editor
+note: Find and replace turns every b into strong and every i into em, in the opening and the closing tags.
+---
+<div class="style-guide" sid="guide"><h2 sid="title">Writing for the web</h2><p sid="p1">Good headlines are <strong>short</strong><strong>, clear and specific</strong>. Avoid <em><strong><a href="/guide/clickbait">clickbait</a></strong></em> at all costs, and never write <em>"you won't believe"</em> in <strong>any</strong> title.</p><p sid="p2">Use <em>italics</em> for <em>emphasis</em>, <em>titles</em> and <em>foreign words</em> only; for everything else use <strong><em>bold italics</em></strong> sparingly.</p><p sid="p3">Read more in <a href="/guide/links"><strong>Writing good link text</strong></a> or the <a href="/guide/style"><em>full style guide</em></a>.</p></div>
+
+--- edit: link-bold-italics
+kind: format-inline
+actor: user
+note: Selects "bold italics" and adds a link to the emphasis page. The link goes inside the strong and em elements.
+---
+<div class="style-guide" sid="guide"><h2 sid="title">Writing for the web</h2><p sid="p1">Good headlines are <b>short</b><b>, clear and specific</b>. Avoid <em><strong><a href="/guide/clickbait">clickbait</a></strong></em> at all costs, and never write <em>"you won't believe"</em> in <strong>any</strong> title.</p><p sid="p2">Use <i>italics</i> for <i>emphasis</i>, <i>titles</i> and <i>foreign words</i> only; for everything else use <strong><em><a href="/guide/emphasis">bold italics</a></em></strong> sparingly.</p><p sid="p3">Read more in <a href="/guide/links"><strong>Writing good link text</strong></a> or the <a href="/guide/style"><em>full style guide</em></a>.</p></div>
+
+--- edit: enter-inside-bold-run
+kind: split-block
+actor: user
+note: Presses Enter after "clear" inside the second bold run. The browser closes the bold in the first paragraph and reopens it in the new one.
+---
+<div class="style-guide" sid="guide"><h2 sid="title">Writing for the web</h2><p sid="p1">Good headlines are <b>short</b><b>, clear</b></p><p sid="p1b"><b> and specific</b>. Avoid <em><strong><a href="/guide/clickbait">clickbait</a></strong></em> at all costs, and never write <em>"you won't believe"</em> in <strong>any</strong> title.</p><p sid="p2">Use <i>italics</i> for <i>emphasis</i>, <i>titles</i> and <i>foreign words</i> only; for everything else use <strong><em>bold italics</em></strong> sparingly.</p><p sid="p3">Read more in <a href="/guide/links"><strong>Writing good link text</strong></a> or the <a href="/guide/style"><em>full style guide</em></a>.</p></div>
+
+--- edit: agent-tone-rewrite-p2
+kind: multi, text-edit
+actor: agent
+note: An AI agent rewrites the second paragraph for tone and removes the four italic elements, but keeps the bold italics phrase.
+---
+<div class="style-guide" sid="guide"><h2 sid="title">Writing for the web</h2><p sid="p1">Good headlines are <b>short</b><b>, clear and specific</b>. Avoid <em><strong><a href="/guide/clickbait">clickbait</a></strong></em> at all costs, and never write <em>"you won't believe"</em> in <strong>any</strong> title.</p><p sid="p2">Use italics for emphasis, titles and foreign words. Everywhere else, prefer plain text, and keep <strong><em>bold italics</em></strong> for the rare moment that needs it.</p><p sid="p3">Read more in <a href="/guide/links"><strong>Writing good link text</strong></a> or the <a href="/guide/style"><em>full style guide</em></a>.</p></div>
+
+--- both: unlink-clickbait + link-bold-italics
+<div class="style-guide" sid="guide"><h2 sid="title">Writing for the web</h2><p sid="p1">Good headlines are <b>short</b><b>, clear and specific</b>. Avoid <em><strong>clickbait</strong></em> at all costs, and never write <em>"you won't believe"</em> in <strong>any</strong> title.</p><p sid="p2">Use <i>italics</i> for <i>emphasis</i>, <i>titles</i> and <i>foreign words</i> only; for everything else use <strong><em><a href="/guide/emphasis">bold italics</a></em></strong> sparingly.</p><p sid="p3">Read more in <a href="/guide/links"><strong>Writing good link text</strong></a> or the <a href="/guide/style"><em>full style guide</em></a>.</p></div>
+
+=== base: mineral-gallery-labels
+context: Three museum labels with scientific and chemical text: italic species names, subscripts in formulas, a superscript marker, an abbreviation, a language-tagged word and a citation. No ids.
+tags: inline-formatting, dense-inline, sub-sup, nested-inline, pretty-printed, non-ascii
+
+--- before
+<section class="gallery" sid="gallery">
+  <h2 sid="title">Room 4: Minerals and meteorites</h2>
+  <div class="label" sid="label-1">
+    <h3><i>Halite</i> (rock salt)</h3>
+    <p sid="l1-p">Formula NaCl. Found in dried-up seas such as the <a href="/places/zechstein">Zechstein basin</a>, where it formed about <strong>250 million</strong> years ago.<sup><a href="#">1</a></sup></p>
+  </div>
+  <div class="label" sid="label-2">
+    <h3><i>Gypsum</i></h3>
+    <p sid="l2-p">Formula CaSO<sub>4</sub>·2H<sub>2</sub>O. Soft enough to scratch with a fingernail (hardness 2 on the <abbr title="Mohs scale of mineral hardness">Mohs</abbr> scale).</p>
+  </div>
+  <div class="label" sid="label-3">
+    <h3>Gibeon meteorite</h3>
+    <p sid="l3-p">Fell in Namibia in prehistoric times. Iron with 8<span class="unit">%</span> nickel, cut and etched to show its <i lang="de">Widmanstätten</i> pattern. Cited in <cite>Buchwald (1975)</cite>.</p>
+  </div>
+</section>
+
+--- edit: add-hardness-marker
+kind: insert-element
+actor: user
+note: Adds a superscript note marker 2 after the hardness sentence in the gypsum label.
+---
+<section class="gallery" sid="gallery">
+  <h2 sid="title">Room 4: Minerals and meteorites</h2>
+  <div class="label" sid="label-1">
+    <h3><i>Halite</i> (rock salt)</h3>
+    <p sid="l1-p">Formula NaCl. Found in dried-up seas such as the <a href="/places/zechstein">Zechstein basin</a>, where it formed about <strong>250 million</strong> years ago.<sup><a href="#">1</a></sup></p>
+  </div>
+  <div class="label" sid="label-2">
+    <h3><i>Gypsum</i></h3>
+    <p sid="l2-p">Formula CaSO<sub>4</sub>·2H<sub>2</sub>O. Soft enough to scratch with a fingernail (hardness 2 on the <abbr title="Mohs scale of mineral hardness">Mohs</abbr> scale).<sup><a href="#">2</a></sup></p>
+  </div>
+  <div class="label" sid="label-3">
+    <h3>Gibeon meteorite</h3>
+    <p sid="l3-p">Fell in Namibia in prehistoric times. Iron with 8<span class="unit">%</span> nickel, cut and etched to show its <i lang="de">Widmanstätten</i> pattern. Cited in <cite>Buchwald (1975)</cite>.</p>
+  </div>
+</section>
+
+--- edit: retype-age
+kind: text-edit
+actor: user
+note: Changes the age inside the bold phrase from 250 million to 255 million years.
+---
+<section class="gallery" sid="gallery">
+  <h2 sid="title">Room 4: Minerals and meteorites</h2>
+  <div class="label" sid="label-1">
+    <h3><i>Halite</i> (rock salt)</h3>
+    <p sid="l1-p">Formula NaCl. Found in dried-up seas such as the <a href="/places/zechstein">Zechstein basin</a>, where it formed about <strong>255 million</strong> years ago.<sup><a href="#">1</a></sup></p>
+  </div>
+  <div class="label" sid="label-2">
+    <h3><i>Gypsum</i></h3>
+    <p sid="l2-p">Formula CaSO<sub>4</sub>·2H<sub>2</sub>O. Soft enough to scratch with a fingernail (hardness 2 on the <abbr title="Mohs scale of mineral hardness">Mohs</abbr> scale).</p>
+  </div>
+  <div class="label" sid="label-3">
+    <h3>Gibeon meteorite</h3>
+    <p sid="l3-p">Fell in Namibia in prehistoric times. Iron with 8<span class="unit">%</span> nickel, cut and etched to show its <i lang="de">Widmanstätten</i> pattern. Cited in <cite>Buchwald (1975)</cite>.</p>
+  </div>
+</section>
+
+--- edit: unitalicise-halite
+kind: format-inline, unwrap
+actor: user
+note: Removes the italics from "Halite" in the first heading, because it is a mineral name and not a species.
+---
+<section class="gallery" sid="gallery">
+  <h2 sid="title">Room 4: Minerals and meteorites</h2>
+  <div class="label" sid="label-1">
+    <h3>Halite (rock salt)</h3>
+    <p sid="l1-p">Formula NaCl. Found in dried-up seas such as the <a href="/places/zechstein">Zechstein basin</a>, where it formed about <strong>250 million</strong> years ago.<sup><a href="#">1</a></sup></p>
+  </div>
+  <div class="label" sid="label-2">
+    <h3><i>Gypsum</i></h3>
+    <p sid="l2-p">Formula CaSO<sub>4</sub>·2H<sub>2</sub>O. Soft enough to scratch with a fingernail (hardness 2 on the <abbr title="Mohs scale of mineral hardness">Mohs</abbr> scale).</p>
+  </div>
+  <div class="label" sid="label-3">
+    <h3>Gibeon meteorite</h3>
+    <p sid="l3-p">Fell in Namibia in prehistoric times. Iron with 8<span class="unit">%</span> nickel, cut and etched to show its <i lang="de">Widmanstätten</i> pattern. Cited in <cite>Buchwald (1975)</cite>.</p>
+  </div>
+</section>
+
+--- edit: enter-before-cited
+kind: split-block
+actor: user
+note: Presses Enter before "Cited in", so the citation sentence becomes its own paragraph in the third label.
+---
+<section class="gallery" sid="gallery">
+  <h2 sid="title">Room 4: Minerals and meteorites</h2>
+  <div class="label" sid="label-1">
+    <h3><i>Halite</i> (rock salt)</h3>
+    <p sid="l1-p">Formula NaCl. Found in dried-up seas such as the <a href="/places/zechstein">Zechstein basin</a>, where it formed about <strong>250 million</strong> years ago.<sup><a href="#">1</a></sup></p>
+  </div>
+  <div class="label" sid="label-2">
+    <h3><i>Gypsum</i></h3>
+    <p sid="l2-p">Formula CaSO<sub>4</sub>·2H<sub>2</sub>O. Soft enough to scratch with a fingernail (hardness 2 on the <abbr title="Mohs scale of mineral hardness">Mohs</abbr> scale).</p>
+  </div>
+  <div class="label" sid="label-3">
+    <h3>Gibeon meteorite</h3>
+    <p sid="l3-p">Fell in Namibia in prehistoric times. Iron with 8<span class="unit">%</span> nickel, cut and etched to show its <i lang="de">Widmanstätten</i> pattern.</p>
+    <p sid="l3-cite">Cited in <cite>Buchwald (1975)</cite>.</p>
+  </div>
+</section>
+
+--- edit: agent-semantic-inline-cleanup
+kind: multi, retag, unwrap, wrap
+actor: agent
+note: An AI agent changes the italic headings to em, wraps the gypsum formula in a formula span, and flattens the percent unit span into plain text.
+---
+<section class="gallery" sid="gallery">
+  <h2 sid="title">Room 4: Minerals and meteorites</h2>
+  <div class="label" sid="label-1">
+    <h3><em>Halite</em> (rock salt)</h3>
+    <p sid="l1-p">Formula NaCl. Found in dried-up seas such as the <a href="/places/zechstein">Zechstein basin</a>, where it formed about <strong>250 million</strong> years ago.<sup><a href="#">1</a></sup></p>
+  </div>
+  <div class="label" sid="label-2">
+    <h3><em>Gypsum</em></h3>
+    <p sid="l2-p">Formula <span class="formula">CaSO<sub>4</sub>·2H<sub>2</sub>O</span>. Soft enough to scratch with a fingernail (hardness 2 on the <abbr title="Mohs scale of mineral hardness">Mohs</abbr> scale).</p>
+  </div>
+  <div class="label" sid="label-3">
+    <h3>Gibeon meteorite</h3>
+    <p sid="l3-p">Fell in Namibia in prehistoric times. Iron with 8% nickel, cut and etched to show its <i lang="de">Widmanstätten</i> pattern. Cited in <cite>Buchwald (1975)</cite>.</p>
+  </div>
+</section>
+
+--- edit: editor-per-cent
+kind: text-edit, unwrap
+actor: editor
+note: A person spells out the percent sign: "8%" in its span becomes "8 per cent" in plain text.
+---
+<section class="gallery" sid="gallery">
+  <h2 sid="title">Room 4: Minerals and meteorites</h2>
+  <div class="label" sid="label-1">
+    <h3><i>Halite</i> (rock salt)</h3>
+    <p sid="l1-p">Formula NaCl. Found in dried-up seas such as the <a href="/places/zechstein">Zechstein basin</a>, where it formed about <strong>250 million</strong> years ago.<sup><a href="#">1</a></sup></p>
+  </div>
+  <div class="label" sid="label-2">
+    <h3><i>Gypsum</i></h3>
+    <p sid="l2-p">Formula CaSO<sub>4</sub>·2H<sub>2</sub>O. Soft enough to scratch with a fingernail (hardness 2 on the <abbr title="Mohs scale of mineral hardness">Mohs</abbr> scale).</p>
+  </div>
+  <div class="label" sid="label-3">
+    <h3>Gibeon meteorite</h3>
+    <p sid="l3-p">Fell in Namibia in prehistoric times. Iron with 8 per cent nickel, cut and etched to show its <i lang="de">Widmanstätten</i> pattern. Cited in <cite>Buchwald (1975)</cite>.</p>
+  </div>
+</section>
+
+--- both: add-hardness-marker + retype-age
+<section class="gallery" sid="gallery">
+  <h2 sid="title">Room 4: Minerals and meteorites</h2>
+  <div class="label" sid="label-1">
+    <h3><i>Halite</i> (rock salt)</h3>
+    <p sid="l1-p">Formula NaCl. Found in dried-up seas such as the <a href="/places/zechstein">Zechstein basin</a>, where it formed about <strong>255 million</strong> years ago.<sup><a href="#">1</a></sup></p>
+  </div>
+  <div class="label" sid="label-2">
+    <h3><i>Gypsum</i></h3>
+    <p sid="l2-p">Formula CaSO<sub>4</sub>·2H<sub>2</sub>O. Soft enough to scratch with a fingernail (hardness 2 on the <abbr title="Mohs scale of mineral hardness">Mohs</abbr> scale).<sup><a href="#">2</a></sup></p>
+  </div>
+  <div class="label" sid="label-3">
+    <h3>Gibeon meteorite</h3>
+    <p sid="l3-p">Fell in Namibia in prehistoric times. Iron with 8<span class="unit">%</span> nickel, cut and etched to show its <i lang="de">Widmanstätten</i> pattern. Cited in <cite>Buchwald (1975)</cite>.</p>
+  </div>
+</section>
+
+=== base: pasta-salt-search-page
+context: A short cooking article with a search box script that wraps every match of a word in a mark element and shows a match count. The word appears seven times in different forms. No ids.
+tags: inline-formatting, search-highlight, repeated-text, app-edit, pretty-printed
+
+--- before
+<main class="page" sid="page">
+  <article class="post" sid="post">
+    <header sid="head"><h2 sid="title">Why we salt the pasta water</h2><p class="meta" sid="meta">Kitchen basics · <em>3 minute read</em></p></header>
+    <p sid="p1">Salt does not make water boil faster, but it does season the pasta from the inside. A good rule is ten grams of salt for every litre of water.</p>
+    <p sid="p2">Too little salt leaves the pasta bland, and no sauce can fix that. Too much salt makes the cooking water unpleasant to taste, so measure it.</p>
+    <ul class="tips" sid="tips">
+      <li sid="t1">Add the salt when the water boils.</li>
+      <li sid="t2">Taste the water: it should be salty like the sea, not like soup.</li>
+      <li sid="t3">Save a cup of the starchy water for the sauce.</li>
+    </ul>
+    <p class="search-status" sid="status"></p>
+  </article>
+</main>
+
+--- edit: search-for-salt
+kind: format-inline, text-edit
+actor: app
+note: The page script runs a search for "salt": every match is wrapped in a mark element, including the start of "salty", and the status line says 7 matches.
+---
+<main class="page" sid="page">
+  <article class="post" sid="post">
+    <header sid="head"><h2 sid="title">Why we <mark class="hit">salt</mark> the pasta water</h2><p class="meta" sid="meta">Kitchen basics · <em>3 minute read</em></p></header>
+    <p sid="p1"><mark class="hit">Salt</mark> does not make water boil faster, but it does season the pasta from the inside. A good rule is ten grams of <mark class="hit">salt</mark> for every litre of water.</p>
+    <p sid="p2">Too little <mark class="hit">salt</mark> leaves the pasta bland, and no sauce can fix that. Too much <mark class="hit">salt</mark> makes the cooking water unpleasant to taste, so measure it.</p>
+    <ul class="tips" sid="tips">
+      <li sid="t1">Add the <mark class="hit">salt</mark> when the water boils.</li>
+      <li sid="t2">Taste the water: it should be <mark class="hit">salt</mark>y like the sea, not like soup.</li>
+      <li sid="t3">Save a cup of the starchy water for the sauce.</li>
+    </ul>
+    <p class="search-status" sid="status">7 matches for "salt"</p>
+  </article>
+</main>
+
+--- edit: type-flat-in-p2
+kind: text-insert
+actor: user
+note: Types "flat and " before "bland" in the second paragraph.
+---
+<main class="page" sid="page">
+  <article class="post" sid="post">
+    <header sid="head"><h2 sid="title">Why we salt the pasta water</h2><p class="meta" sid="meta">Kitchen basics · <em>3 minute read</em></p></header>
+    <p sid="p1">Salt does not make water boil faster, but it does season the pasta from the inside. A good rule is ten grams of salt for every litre of water.</p>
+    <p sid="p2">Too little salt leaves the pasta flat and bland, and no sauce can fix that. Too much salt makes the cooking water unpleasant to taste, so measure it.</p>
+    <ul class="tips" sid="tips">
+      <li sid="t1">Add the salt when the water boils.</li>
+      <li sid="t2">Taste the water: it should be salty like the sea, not like soup.</li>
+      <li sid="t3">Save a cup of the starchy water for the sauce.</li>
+    </ul>
+    <p class="search-status" sid="status"></p>
+  </article>
+</main>
+
+--- edit: delete-taste-tip
+kind: delete-element
+actor: user
+note: Deletes the second tip, the one about tasting the water.
+---
+<main class="page" sid="page">
+  <article class="post" sid="post">
+    <header sid="head"><h2 sid="title">Why we salt the pasta water</h2><p class="meta" sid="meta">Kitchen basics · <em>3 minute read</em></p></header>
+    <p sid="p1">Salt does not make water boil faster, but it does season the pasta from the inside. A good rule is ten grams of salt for every litre of water.</p>
+    <p sid="p2">Too little salt leaves the pasta bland, and no sauce can fix that. Too much salt makes the cooking water unpleasant to taste, so measure it.</p>
+    <ul class="tips" sid="tips">
+      <li sid="t1">Add the salt when the water boils.</li>
+      <li sid="t3">Save a cup of the starchy water for the sauce.</li>
+    </ul>
+    <p class="search-status" sid="status"></p>
+  </article>
+</main>
+
+--- edit: bold-ten-grams
+kind: format-inline
+actor: user
+note: Selects "ten grams of salt" and makes it bold.
+---
+<main class="page" sid="page">
+  <article class="post" sid="post">
+    <header sid="head"><h2 sid="title">Why we salt the pasta water</h2><p class="meta" sid="meta">Kitchen basics · <em>3 minute read</em></p></header>
+    <p sid="p1">Salt does not make water boil faster, but it does season the pasta from the inside. A good rule is <strong>ten grams of salt</strong> for every litre of water.</p>
+    <p sid="p2">Too little salt leaves the pasta bland, and no sauce can fix that. Too much salt makes the cooking water unpleasant to taste, so measure it.</p>
+    <ul class="tips" sid="tips">
+      <li sid="t1">Add the salt when the water boils.</li>
+      <li sid="t2">Taste the water: it should be salty like the sea, not like soup.</li>
+      <li sid="t3">Save a cup of the starchy water for the sauce.</li>
+    </ul>
+    <p class="search-status" sid="status"></p>
+  </article>
+</main>
+
+--- edit: agent-rewrite-tips
+kind: multi, text-edit
+actor: agent
+note: An AI agent rewrites the three tips in a more direct voice.
+---
+<main class="page" sid="page">
+  <article class="post" sid="post">
+    <header sid="head"><h2 sid="title">Why we salt the pasta water</h2><p class="meta" sid="meta">Kitchen basics · <em>3 minute read</em></p></header>
+    <p sid="p1">Salt does not make water boil faster, but it does season the pasta from the inside. A good rule is ten grams of salt for every litre of water.</p>
+    <p sid="p2">Too little salt leaves the pasta bland, and no sauce can fix that. Too much salt makes the cooking water unpleasant to taste, so measure it.</p>
+    <ul class="tips" sid="tips">
+      <li sid="t1">Salt the water once it reaches a rolling boil.</li>
+      <li sid="t2">Taste the water. It should be as salty as the sea, never as salty as soup.</li>
+      <li sid="t3">Keep a cup of the starchy cooking water to loosen the sauce.</li>
+    </ul>
+    <p class="search-status" sid="status"></p>
+  </article>
+</main>
+
+--- edit: editor-sea-salt
+kind: text-edit
+actor: editor
+note: A person turns every whole word "salt" into "sea salt" with a regular expression. Capital "Salt" and "salty" are left alone.
+---
+<main class="page" sid="page">
+  <article class="post" sid="post">
+    <header sid="head"><h2 sid="title">Why we sea salt the pasta water</h2><p class="meta" sid="meta">Kitchen basics · <em>3 minute read</em></p></header>
+    <p sid="p1">Salt does not make water boil faster, but it does season the pasta from the inside. A good rule is ten grams of sea salt for every litre of water.</p>
+    <p sid="p2">Too little sea salt leaves the pasta bland, and no sauce can fix that. Too much sea salt makes the cooking water unpleasant to taste, so measure it.</p>
+    <ul class="tips" sid="tips">
+      <li sid="t1">Add the sea salt when the water boils.</li>
+      <li sid="t2">Taste the water: it should be salty like the sea, not like soup.</li>
+      <li sid="t3">Save a cup of the starchy water for the sauce.</li>
+    </ul>
+    <p class="search-status" sid="status"></p>
+  </article>
+</main>
+
+--- both: type-flat-in-p2 + delete-taste-tip
+<main class="page" sid="page">
+  <article class="post" sid="post">
+    <header sid="head"><h2 sid="title">Why we salt the pasta water</h2><p class="meta" sid="meta">Kitchen basics · <em>3 minute read</em></p></header>
+    <p sid="p1">Salt does not make water boil faster, but it does season the pasta from the inside. A good rule is ten grams of salt for every litre of water.</p>
+    <p sid="p2">Too little salt leaves the pasta flat and bland, and no sauce can fix that. Too much salt makes the cooking water unpleasant to taste, so measure it.</p>
+    <ul class="tips" sid="tips">
+      <li sid="t1">Add the salt when the water boils.</li>
+      <li sid="t3">Save a cup of the starchy water for the sauce.</li>
+    </ul>
+    <p class="search-status" sid="status"></p>
+  </article>
+</main>
+
+=== base: rebecca-narrator-essay
+context: A literary essay with numbered footnotes: superscript links in the text, back links in the notes, a cite, a short quotation, an abbreviation and two bold phrases. Footnotes use ids and hrefs.
+tags: inline-formatting, footnotes, ids, derived-values, nested-inline, pretty-printed
+
+--- before
+<article class="essay" sid="essay">
+  <h2 sid="title">The unreliable narrator in <cite>Rebecca</cite></h2>
+  <p sid="p1">Du Maurier never gives her narrator a first name,<sup><a href="#note-1" id="back-1">1</a></sup> and the omission is <em>deliberate</em>: she is <q>the second Mrs de Winter</q> before she is anyone at all.</p>
+  <p sid="p2">The house itself is the better-drawn character. Manderley appears in the first line,<sup><a href="#note-2" id="back-2">2</a></sup> and the book ends in its ruins.</p>
+  <p sid="p3">Later readers have read this as <strong>class anxiety</strong>, as <strong>marital horror</strong>, or as both at <abbr title="the same time">once</abbr>.<sup><a href="#note-3" id="back-3">3</a></sup></p>
+  <ol class="notes" sid="notes">
+    <li id="note-1" sid="n1">Daphne du Maurier, <cite>Rebecca</cite> (1938), ch. 1. <a href="#back-1">↩</a></li>
+    <li id="note-2" sid="n2">"Last night I dreamt I went to Manderley again." <a href="#back-2">↩</a></li>
+    <li id="note-3" sid="n3">See Alison Light, <cite>Forever England</cite> (1991). <a href="#back-3">↩</a></li>
+  </ol>
+</article>
+
+--- edit: add-note-after-ruins
+kind: insert-element, text-edit
+actor: user
+note: Adds a new footnote marker after "ruins." in the second paragraph. The app numbers it 3, renumbers the old third marker to 4, and puts the new note before the old third note.
+---
+<article class="essay" sid="essay">
+  <h2 sid="title">The unreliable narrator in <cite>Rebecca</cite></h2>
+  <p sid="p1">Du Maurier never gives her narrator a first name,<sup><a href="#note-1" id="back-1">1</a></sup> and the omission is <em>deliberate</em>: she is <q>the second Mrs de Winter</q> before she is anyone at all.</p>
+  <p sid="p2">The house itself is the better-drawn character. Manderley appears in the first line,<sup><a href="#note-2" id="back-2">2</a></sup> and the book ends in its ruins.<sup><a href="#note-4" id="back-4">3</a></sup></p>
+  <p sid="p3">Later readers have read this as <strong>class anxiety</strong>, as <strong>marital horror</strong>, or as both at <abbr title="the same time">once</abbr>.<sup><a href="#note-3" id="back-3">4</a></sup></p>
+  <ol class="notes" sid="notes">
+    <li id="note-1" sid="n1">Daphne du Maurier, <cite>Rebecca</cite> (1938), ch. 1. <a href="#back-1">↩</a></li>
+    <li id="note-2" sid="n2">"Last night I dreamt I went to Manderley again." <a href="#back-2">↩</a></li>
+    <li id="note-4" sid="n4">The novel opens with this dream, so the house is already lost before the story starts. <a href="#back-4">↩</a></li>
+    <li id="note-3" sid="n3">See Alison Light, <cite>Forever England</cite> (1991). <a href="#back-3">↩</a></li>
+  </ol>
+</article>
+
+--- edit: delete-house-paragraph
+kind: delete-element, text-edit
+actor: user
+note: Deletes the whole paragraph about the house together with its footnote. The marker in the next paragraph is renumbered from 3 to 2.
+---
+<article class="essay" sid="essay">
+  <h2 sid="title">The unreliable narrator in <cite>Rebecca</cite></h2>
+  <p sid="p1">Du Maurier never gives her narrator a first name,<sup><a href="#note-1" id="back-1">1</a></sup> and the omission is <em>deliberate</em>: she is <q>the second Mrs de Winter</q> before she is anyone at all.</p>
+  <p sid="p3">Later readers have read this as <strong>class anxiety</strong>, as <strong>marital horror</strong>, or as both at <abbr title="the same time">once</abbr>.<sup><a href="#note-3" id="back-3">2</a></sup></p>
+  <ol class="notes" sid="notes">
+    <li id="note-1" sid="n1">Daphne du Maurier, <cite>Rebecca</cite> (1938), ch. 1. <a href="#back-1">↩</a></li>
+    <li id="note-3" sid="n3">See Alison Light, <cite>Forever England</cite> (1991). <a href="#back-3">↩</a></li>
+  </ol>
+</article>
+
+--- edit: soften-class-anxiety
+kind: text-edit
+actor: user
+note: Changes the bold phrase "class anxiety" to "class resentment".
+---
+<article class="essay" sid="essay">
+  <h2 sid="title">The unreliable narrator in <cite>Rebecca</cite></h2>
+  <p sid="p1">Du Maurier never gives her narrator a first name,<sup><a href="#note-1" id="back-1">1</a></sup> and the omission is <em>deliberate</em>: she is <q>the second Mrs de Winter</q> before she is anyone at all.</p>
+  <p sid="p2">The house itself is the better-drawn character. Manderley appears in the first line,<sup><a href="#note-2" id="back-2">2</a></sup> and the book ends in its ruins.</p>
+  <p sid="p3">Later readers have read this as <strong>class resentment</strong>, as <strong>marital horror</strong>, or as both at <abbr title="the same time">once</abbr>.<sup><a href="#note-3" id="back-3">3</a></sup></p>
+  <ol class="notes" sid="notes">
+    <li id="note-1" sid="n1">Daphne du Maurier, <cite>Rebecca</cite> (1938), ch. 1. <a href="#back-1">↩</a></li>
+    <li id="note-2" sid="n2">"Last night I dreamt I went to Manderley again." <a href="#back-2">↩</a></li>
+    <li id="note-3" sid="n3">See Alison Light, <cite>Forever England</cite> (1991). <a href="#back-3">↩</a></li>
+  </ol>
+</article>
+
+--- edit: agent-notes-footer
+kind: wrap, insert-element, attr-change
+actor: agent
+note: An AI agent wraps the notes list in a footer with an h3 heading "Notes" and adds an aria-label to every back link.
+---
+<article class="essay" sid="essay">
+  <h2 sid="title">The unreliable narrator in <cite>Rebecca</cite></h2>
+  <p sid="p1">Du Maurier never gives her narrator a first name,<sup><a href="#note-1" id="back-1">1</a></sup> and the omission is <em>deliberate</em>: she is <q>the second Mrs de Winter</q> before she is anyone at all.</p>
+  <p sid="p2">The house itself is the better-drawn character. Manderley appears in the first line,<sup><a href="#note-2" id="back-2">2</a></sup> and the book ends in its ruins.</p>
+  <p sid="p3">Later readers have read this as <strong>class anxiety</strong>, as <strong>marital horror</strong>, or as both at <abbr title="the same time">once</abbr>.<sup><a href="#note-3" id="back-3">3</a></sup></p>
+  <footer class="footnotes" sid="notes-footer">
+    <h3 sid="notes-h">Notes</h3>
+    <ol class="notes" sid="notes">
+      <li id="note-1" sid="n1">Daphne du Maurier, <cite>Rebecca</cite> (1938), ch. 1. <a href="#back-1" aria-label="Back to the text">↩</a></li>
+      <li id="note-2" sid="n2">"Last night I dreamt I went to Manderley again." <a href="#back-2" aria-label="Back to the text">↩</a></li>
+      <li id="note-3" sid="n3">See Alison Light, <cite>Forever England</cite> (1991). <a href="#back-3" aria-label="Back to the text">↩</a></li>
+    </ol>
+  </footer>
+</article>
+
+--- edit: editor-curly-dream-quote
+kind: text-edit
+actor: editor
+note: A person turns the straight quotation marks in the second note into curly ones.
+---
+<article class="essay" sid="essay">
+  <h2 sid="title">The unreliable narrator in <cite>Rebecca</cite></h2>
+  <p sid="p1">Du Maurier never gives her narrator a first name,<sup><a href="#note-1" id="back-1">1</a></sup> and the omission is <em>deliberate</em>: she is <q>the second Mrs de Winter</q> before she is anyone at all.</p>
+  <p sid="p2">The house itself is the better-drawn character. Manderley appears in the first line,<sup><a href="#note-2" id="back-2">2</a></sup> and the book ends in its ruins.</p>
+  <p sid="p3">Later readers have read this as <strong>class anxiety</strong>, as <strong>marital horror</strong>, or as both at <abbr title="the same time">once</abbr>.<sup><a href="#note-3" id="back-3">3</a></sup></p>
+  <ol class="notes" sid="notes">
+    <li id="note-1" sid="n1">Daphne du Maurier, <cite>Rebecca</cite> (1938), ch. 1. <a href="#back-1">↩</a></li>
+    <li id="note-2" sid="n2">“Last night I dreamt I went to Manderley again.” <a href="#back-2">↩</a></li>
+    <li id="note-3" sid="n3">See Alison Light, <cite>Forever England</cite> (1991). <a href="#back-3">↩</a></li>
+  </ol>
+</article>
+
+--- edit: mark-second-mrs
+kind: format-inline
+actor: user
+note: Selects the words inside the short quotation and highlights them with a mark element.
+---
+<article class="essay" sid="essay">
+  <h2 sid="title">The unreliable narrator in <cite>Rebecca</cite></h2>
+  <p sid="p1">Du Maurier never gives her narrator a first name,<sup><a href="#note-1" id="back-1">1</a></sup> and the omission is <em>deliberate</em>: she is <q><mark>the second Mrs de Winter</mark></q> before she is anyone at all.</p>
+  <p sid="p2">The house itself is the better-drawn character. Manderley appears in the first line,<sup><a href="#note-2" id="back-2">2</a></sup> and the book ends in its ruins.</p>
+  <p sid="p3">Later readers have read this as <strong>class anxiety</strong>, as <strong>marital horror</strong>, or as both at <abbr title="the same time">once</abbr>.<sup><a href="#note-3" id="back-3">3</a></sup></p>
+  <ol class="notes" sid="notes">
+    <li id="note-1" sid="n1">Daphne du Maurier, <cite>Rebecca</cite> (1938), ch. 1. <a href="#back-1">↩</a></li>
+    <li id="note-2" sid="n2">"Last night I dreamt I went to Manderley again." <a href="#back-2">↩</a></li>
+    <li id="note-3" sid="n3">See Alison Light, <cite>Forever England</cite> (1991). <a href="#back-3">↩</a></li>
+  </ol>
+</article>
+
+--- both: soften-class-anxiety + mark-second-mrs
+<article class="essay" sid="essay">
+  <h2 sid="title">The unreliable narrator in <cite>Rebecca</cite></h2>
+  <p sid="p1">Du Maurier never gives her narrator a first name,<sup><a href="#note-1" id="back-1">1</a></sup> and the omission is <em>deliberate</em>: she is <q><mark>the second Mrs de Winter</mark></q> before she is anyone at all.</p>
+  <p sid="p2">The house itself is the better-drawn character. Manderley appears in the first line,<sup><a href="#note-2" id="back-2">2</a></sup> and the book ends in its ruins.</p>
+  <p sid="p3">Later readers have read this as <strong>class resentment</strong>, as <strong>marital horror</strong>, or as both at <abbr title="the same time">once</abbr>.<sup><a href="#note-3" id="back-3">3</a></sup></p>
+  <ol class="notes" sid="notes">
+    <li id="note-1" sid="n1">Daphne du Maurier, <cite>Rebecca</cite> (1938), ch. 1. <a href="#back-1">↩</a></li>
+    <li id="note-2" sid="n2">"Last night I dreamt I went to Manderley again." <a href="#back-2">↩</a></li>
+    <li id="note-3" sid="n3">See Alison Light, <cite>Forever England</cite> (1991). <a href="#back-3">↩</a></li>
+  </ol>
+</article>
+

@@ -1,0 +1,1146 @@
+=== base: larder-recipe-app-shell
+context: App shell for a recipe and meal-planning web app: top bar with search, a sidebar with two navigation groups, breadcrumbs and the Recipes page heading.
+tags: app-shell, navigation, breadcrumbs, aria-state, pretty-printed
+
+--- before
+<div class="app-shell" data-sidebar="open" sid="shell">
+  <header class="topbar" sid="topbar">
+    <button type="button" class="topbar__menu" aria-label="Toggle sidebar" aria-expanded="true" sid="menu-btn">Menu</button>
+    <a class="topbar__brand" href="/" sid="brand">Larder</a>
+    <form class="topbar__search" role="search" sid="search"><input type="search" placeholder="Search recipes" aria-label="Search recipes"></form>
+    <span class="topbar__user" sid="user">Noor A.</span>
+  </header>
+  <div class="app-body">
+    <aside class="sidebar" sid="sidebar">
+      <nav aria-label="Main">
+        <section class="nav-group" sid="grp-library">
+          <h2 class="nav-group__title">Library</h2>
+          <ul class="nav-list" sid="list-library">
+            <li class="nav-item is-active" sid="nav-recipes"><a href="/recipes" aria-current="page">Recipes</a></li>
+            <li class="nav-item" sid="nav-collections"><a href="/collections">Collections</a></li>
+            <li class="nav-item" sid="nav-pantry"><a href="/pantry">Pantry</a></li>
+          </ul>
+        </section>
+        <section class="nav-group" sid="grp-planning">
+          <h2 class="nav-group__title">Planning</h2>
+          <ul class="nav-list" sid="list-planning">
+            <li class="nav-item" sid="nav-meals"><a href="/meal-plan">Meal plan</a></li>
+            <li class="nav-item" sid="nav-shopping"><a href="/shopping">Shopping list <span class="nav-badge" sid="shop-badge">7</span></a></li>
+          </ul>
+        </section>
+      </nav>
+    </aside>
+    <main class="content" sid="content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb" sid="crumbs">
+        <ol>
+          <li sid="crumb-home"><a href="/">Home</a></li>
+          <li sid="crumb-library"><a href="/recipes">Library</a></li>
+          <li aria-current="page" sid="crumb-current">Recipes</li>
+        </ol>
+      </nav>
+      <h1 class="content__title" sid="page-title">Recipes</h1>
+      <p class="content__count" sid="page-count">48 recipes</p>
+    </main>
+  </div>
+</div>
+
+--- edit: go-to-meal-plan
+kind: class-toggle, attr-change, text-edit, multi
+actor: user
+note: Clicks Meal plan in the sidebar: the active class and aria-current move from Recipes to Meal plan, and the breadcrumb, heading and count line change to match.
+---
+<div class="app-shell" data-sidebar="open" sid="shell">
+  <header class="topbar" sid="topbar">
+    <button type="button" class="topbar__menu" aria-label="Toggle sidebar" aria-expanded="true" sid="menu-btn">Menu</button>
+    <a class="topbar__brand" href="/" sid="brand">Larder</a>
+    <form class="topbar__search" role="search" sid="search"><input type="search" placeholder="Search recipes" aria-label="Search recipes"></form>
+    <span class="topbar__user" sid="user">Noor A.</span>
+  </header>
+  <div class="app-body">
+    <aside class="sidebar" sid="sidebar">
+      <nav aria-label="Main">
+        <section class="nav-group" sid="grp-library">
+          <h2 class="nav-group__title">Library</h2>
+          <ul class="nav-list" sid="list-library">
+            <li class="nav-item" sid="nav-recipes"><a href="/recipes">Recipes</a></li>
+            <li class="nav-item" sid="nav-collections"><a href="/collections">Collections</a></li>
+            <li class="nav-item" sid="nav-pantry"><a href="/pantry">Pantry</a></li>
+          </ul>
+        </section>
+        <section class="nav-group" sid="grp-planning">
+          <h2 class="nav-group__title">Planning</h2>
+          <ul class="nav-list" sid="list-planning">
+            <li class="nav-item is-active" sid="nav-meals"><a href="/meal-plan" aria-current="page">Meal plan</a></li>
+            <li class="nav-item" sid="nav-shopping"><a href="/shopping">Shopping list <span class="nav-badge" sid="shop-badge">7</span></a></li>
+          </ul>
+        </section>
+      </nav>
+    </aside>
+    <main class="content" sid="content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb" sid="crumbs">
+        <ol>
+          <li sid="crumb-home"><a href="/">Home</a></li>
+          <li sid="crumb-library"><a href="/meal-plan">Planning</a></li>
+          <li aria-current="page" sid="crumb-current">Meal plan</li>
+        </ol>
+      </nav>
+      <h1 class="content__title" sid="page-title">Meal plan</h1>
+      <p class="content__count" sid="page-count">Week of 14 December</p>
+    </main>
+  </div>
+</div>
+
+--- edit: collapse-sidebar
+kind: attr-change
+actor: user
+note: Clicks the menu button: the shell is marked collapsed and the button reports aria-expanded false.
+---
+<div class="app-shell" data-sidebar="collapsed" sid="shell">
+  <header class="topbar" sid="topbar">
+    <button type="button" class="topbar__menu" aria-label="Toggle sidebar" aria-expanded="false" sid="menu-btn">Menu</button>
+    <a class="topbar__brand" href="/" sid="brand">Larder</a>
+    <form class="topbar__search" role="search" sid="search"><input type="search" placeholder="Search recipes" aria-label="Search recipes"></form>
+    <span class="topbar__user" sid="user">Noor A.</span>
+  </header>
+  <div class="app-body">
+    <aside class="sidebar" sid="sidebar">
+      <nav aria-label="Main">
+        <section class="nav-group" sid="grp-library">
+          <h2 class="nav-group__title">Library</h2>
+          <ul class="nav-list" sid="list-library">
+            <li class="nav-item is-active" sid="nav-recipes"><a href="/recipes" aria-current="page">Recipes</a></li>
+            <li class="nav-item" sid="nav-collections"><a href="/collections">Collections</a></li>
+            <li class="nav-item" sid="nav-pantry"><a href="/pantry">Pantry</a></li>
+          </ul>
+        </section>
+        <section class="nav-group" sid="grp-planning">
+          <h2 class="nav-group__title">Planning</h2>
+          <ul class="nav-list" sid="list-planning">
+            <li class="nav-item" sid="nav-meals"><a href="/meal-plan">Meal plan</a></li>
+            <li class="nav-item" sid="nav-shopping"><a href="/shopping">Shopping list <span class="nav-badge" sid="shop-badge">7</span></a></li>
+          </ul>
+        </section>
+      </nav>
+    </aside>
+    <main class="content" sid="content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb" sid="crumbs">
+        <ol>
+          <li sid="crumb-home"><a href="/">Home</a></li>
+          <li sid="crumb-library"><a href="/recipes">Library</a></li>
+          <li aria-current="page" sid="crumb-current">Recipes</li>
+        </ol>
+      </nav>
+      <h1 class="content__title" sid="page-title">Recipes</h1>
+      <p class="content__count" sid="page-count">48 recipes</p>
+    </main>
+  </div>
+</div>
+
+--- edit: shopping-badge-grows
+kind: text-edit, class-toggle
+actor: app
+note: The shopping list gets two more items from the meal plan, so the badge goes from 7 to 9 and gets a new-items class.
+---
+<div class="app-shell" data-sidebar="open" sid="shell">
+  <header class="topbar" sid="topbar">
+    <button type="button" class="topbar__menu" aria-label="Toggle sidebar" aria-expanded="true" sid="menu-btn">Menu</button>
+    <a class="topbar__brand" href="/" sid="brand">Larder</a>
+    <form class="topbar__search" role="search" sid="search"><input type="search" placeholder="Search recipes" aria-label="Search recipes"></form>
+    <span class="topbar__user" sid="user">Noor A.</span>
+  </header>
+  <div class="app-body">
+    <aside class="sidebar" sid="sidebar">
+      <nav aria-label="Main">
+        <section class="nav-group" sid="grp-library">
+          <h2 class="nav-group__title">Library</h2>
+          <ul class="nav-list" sid="list-library">
+            <li class="nav-item is-active" sid="nav-recipes"><a href="/recipes" aria-current="page">Recipes</a></li>
+            <li class="nav-item" sid="nav-collections"><a href="/collections">Collections</a></li>
+            <li class="nav-item" sid="nav-pantry"><a href="/pantry">Pantry</a></li>
+          </ul>
+        </section>
+        <section class="nav-group" sid="grp-planning">
+          <h2 class="nav-group__title">Planning</h2>
+          <ul class="nav-list" sid="list-planning">
+            <li class="nav-item" sid="nav-meals"><a href="/meal-plan">Meal plan</a></li>
+            <li class="nav-item" sid="nav-shopping"><a href="/shopping">Shopping list <span class="nav-badge nav-badge--new" sid="shop-badge">9</span></a></li>
+          </ul>
+        </section>
+      </nav>
+    </aside>
+    <main class="content" sid="content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb" sid="crumbs">
+        <ol>
+          <li sid="crumb-home"><a href="/">Home</a></li>
+          <li sid="crumb-library"><a href="/recipes">Library</a></li>
+          <li aria-current="page" sid="crumb-current">Recipes</li>
+        </ol>
+      </nav>
+      <h1 class="content__title" sid="page-title">Recipes</h1>
+      <p class="content__count" sid="page-count">48 recipes</p>
+    </main>
+  </div>
+</div>
+
+--- edit: agent-collapsible-groups
+kind: retag, restructure, insert-element
+actor: agent
+note: An agent turns each navigation group into an open details element with a summary and adds a Cookbooks link under Collections.
+---
+<div class="app-shell" data-sidebar="open" sid="shell">
+  <header class="topbar" sid="topbar">
+    <button type="button" class="topbar__menu" aria-label="Toggle sidebar" aria-expanded="true" sid="menu-btn">Menu</button>
+    <a class="topbar__brand" href="/" sid="brand">Larder</a>
+    <form class="topbar__search" role="search" sid="search"><input type="search" placeholder="Search recipes" aria-label="Search recipes"></form>
+    <span class="topbar__user" sid="user">Noor A.</span>
+  </header>
+  <div class="app-body">
+    <aside class="sidebar" sid="sidebar">
+      <nav aria-label="Main">
+        <details class="nav-group" open sid="grp-library">
+          <summary class="nav-group__title">Library</summary>
+          <ul class="nav-list" sid="list-library">
+            <li class="nav-item is-active" sid="nav-recipes"><a href="/recipes" aria-current="page">Recipes</a></li>
+            <li class="nav-item" sid="nav-collections"><a href="/collections">Collections</a></li>
+            <li class="nav-item" sid="nav-cookbooks"><a href="/cookbooks">Cookbooks</a></li>
+            <li class="nav-item" sid="nav-pantry"><a href="/pantry">Pantry</a></li>
+          </ul>
+        </details>
+        <details class="nav-group" open sid="grp-planning">
+          <summary class="nav-group__title">Planning</summary>
+          <ul class="nav-list" sid="list-planning">
+            <li class="nav-item" sid="nav-meals"><a href="/meal-plan">Meal plan</a></li>
+            <li class="nav-item" sid="nav-shopping"><a href="/shopping">Shopping list <span class="nav-badge" sid="shop-badge">7</span></a></li>
+          </ul>
+        </details>
+      </nav>
+    </aside>
+    <main class="content" sid="content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb" sid="crumbs">
+        <ol>
+          <li sid="crumb-home"><a href="/">Home</a></li>
+          <li sid="crumb-library"><a href="/recipes">Library</a></li>
+          <li aria-current="page" sid="crumb-current">Recipes</li>
+        </ol>
+      </nav>
+      <h1 class="content__title" sid="page-title">Recipes</h1>
+      <p class="content__count" sid="page-count">48 recipes</p>
+    </main>
+  </div>
+</div>
+
+--- edit: drag-pantry-to-planning
+kind: move-cross-parent
+actor: user
+note: Drags Pantry out of the Library list and drops it at the end of the Planning list.
+---
+<div class="app-shell" data-sidebar="open" sid="shell">
+  <header class="topbar" sid="topbar">
+    <button type="button" class="topbar__menu" aria-label="Toggle sidebar" aria-expanded="true" sid="menu-btn">Menu</button>
+    <a class="topbar__brand" href="/" sid="brand">Larder</a>
+    <form class="topbar__search" role="search" sid="search"><input type="search" placeholder="Search recipes" aria-label="Search recipes"></form>
+    <span class="topbar__user" sid="user">Noor A.</span>
+  </header>
+  <div class="app-body">
+    <aside class="sidebar" sid="sidebar">
+      <nav aria-label="Main">
+        <section class="nav-group" sid="grp-library">
+          <h2 class="nav-group__title">Library</h2>
+          <ul class="nav-list" sid="list-library">
+            <li class="nav-item is-active" sid="nav-recipes"><a href="/recipes" aria-current="page">Recipes</a></li>
+            <li class="nav-item" sid="nav-collections"><a href="/collections">Collections</a></li>
+          </ul>
+        </section>
+        <section class="nav-group" sid="grp-planning">
+          <h2 class="nav-group__title">Planning</h2>
+          <ul class="nav-list" sid="list-planning">
+            <li class="nav-item" sid="nav-meals"><a href="/meal-plan">Meal plan</a></li>
+            <li class="nav-item" sid="nav-shopping"><a href="/shopping">Shopping list <span class="nav-badge" sid="shop-badge">7</span></a></li>
+            <li class="nav-item" sid="nav-pantry"><a href="/pantry">Pantry</a></li>
+          </ul>
+        </section>
+      </nav>
+    </aside>
+    <main class="content" sid="content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb" sid="crumbs">
+        <ol>
+          <li sid="crumb-home"><a href="/">Home</a></li>
+          <li sid="crumb-library"><a href="/recipes">Library</a></li>
+          <li aria-current="page" sid="crumb-current">Recipes</li>
+        </ol>
+      </nav>
+      <h1 class="content__title" sid="page-title">Recipes</h1>
+      <p class="content__count" sid="page-count">48 recipes</p>
+    </main>
+  </div>
+</div>
+
+--- edit: editor-search-copy
+kind: text-edit, attr-change
+actor: editor
+note: A developer broadens the search box wording in both the placeholder and the aria-label, and renames the brand link text.
+---
+<div class="app-shell" data-sidebar="open" sid="shell">
+  <header class="topbar" sid="topbar">
+    <button type="button" class="topbar__menu" aria-label="Toggle sidebar" aria-expanded="true" sid="menu-btn">Menu</button>
+    <a class="topbar__brand" href="/" sid="brand">Larder Kitchen</a>
+    <form class="topbar__search" role="search" sid="search"><input type="search" placeholder="Search recipes and collections" aria-label="Search recipes and collections"></form>
+    <span class="topbar__user" sid="user">Noor A.</span>
+  </header>
+  <div class="app-body">
+    <aside class="sidebar" sid="sidebar">
+      <nav aria-label="Main">
+        <section class="nav-group" sid="grp-library">
+          <h2 class="nav-group__title">Library</h2>
+          <ul class="nav-list" sid="list-library">
+            <li class="nav-item is-active" sid="nav-recipes"><a href="/recipes" aria-current="page">Recipes</a></li>
+            <li class="nav-item" sid="nav-collections"><a href="/collections">Collections</a></li>
+            <li class="nav-item" sid="nav-pantry"><a href="/pantry">Pantry</a></li>
+          </ul>
+        </section>
+        <section class="nav-group" sid="grp-planning">
+          <h2 class="nav-group__title">Planning</h2>
+          <ul class="nav-list" sid="list-planning">
+            <li class="nav-item" sid="nav-meals"><a href="/meal-plan">Meal plan</a></li>
+            <li class="nav-item" sid="nav-shopping"><a href="/shopping">Shopping list <span class="nav-badge" sid="shop-badge">7</span></a></li>
+          </ul>
+        </section>
+      </nav>
+    </aside>
+    <main class="content" sid="content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb" sid="crumbs">
+        <ol>
+          <li sid="crumb-home"><a href="/">Home</a></li>
+          <li sid="crumb-library"><a href="/recipes">Library</a></li>
+          <li aria-current="page" sid="crumb-current">Recipes</li>
+        </ol>
+      </nav>
+      <h1 class="content__title" sid="page-title">Recipes</h1>
+      <p class="content__count" sid="page-count">48 recipes</p>
+    </main>
+  </div>
+</div>
+
+--- both: go-to-meal-plan + shopping-badge-grows
+<div class="app-shell" data-sidebar="open" sid="shell">
+  <header class="topbar" sid="topbar">
+    <button type="button" class="topbar__menu" aria-label="Toggle sidebar" aria-expanded="true" sid="menu-btn">Menu</button>
+    <a class="topbar__brand" href="/" sid="brand">Larder</a>
+    <form class="topbar__search" role="search" sid="search"><input type="search" placeholder="Search recipes" aria-label="Search recipes"></form>
+    <span class="topbar__user" sid="user">Noor A.</span>
+  </header>
+  <div class="app-body">
+    <aside class="sidebar" sid="sidebar">
+      <nav aria-label="Main">
+        <section class="nav-group" sid="grp-library">
+          <h2 class="nav-group__title">Library</h2>
+          <ul class="nav-list" sid="list-library">
+            <li class="nav-item" sid="nav-recipes"><a href="/recipes">Recipes</a></li>
+            <li class="nav-item" sid="nav-collections"><a href="/collections">Collections</a></li>
+            <li class="nav-item" sid="nav-pantry"><a href="/pantry">Pantry</a></li>
+          </ul>
+        </section>
+        <section class="nav-group" sid="grp-planning">
+          <h2 class="nav-group__title">Planning</h2>
+          <ul class="nav-list" sid="list-planning">
+            <li class="nav-item is-active" sid="nav-meals"><a href="/meal-plan" aria-current="page">Meal plan</a></li>
+            <li class="nav-item" sid="nav-shopping"><a href="/shopping">Shopping list <span class="nav-badge nav-badge--new" sid="shop-badge">9</span></a></li>
+          </ul>
+        </section>
+      </nav>
+    </aside>
+    <main class="content" sid="content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb" sid="crumbs">
+        <ol>
+          <li sid="crumb-home"><a href="/">Home</a></li>
+          <li sid="crumb-library"><a href="/meal-plan">Planning</a></li>
+          <li aria-current="page" sid="crumb-current">Meal plan</li>
+        </ol>
+      </nav>
+      <h1 class="content__title" sid="page-title">Meal plan</h1>
+      <p class="content__count" sid="page-count">Week of 14 December</p>
+    </main>
+  </div>
+</div>
+
+=== base: pipeline-crm-icon-rail-shell
+context: Admin shell of a small CRM: a top bar with a notification bell, an icon rail with four links, breadcrumbs and a list of open deal cards.
+tags: app-shell, navigation, inline-svg, repeated-siblings, near-identical-cards, compact
+
+--- before
+<div class="shell" data-nav="wide" sid="shell"><header class="shell__bar" sid="bar"><button type="button" class="icon-btn" aria-label="Collapse menu" sid="collapse"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="shell__logo" sid="logo">Pipeline</span><div class="shell__tools"><button type="button" class="icon-btn has-badge" aria-label="Notifications" sid="bell"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0"/></svg><span class="badge" sid="bell-count">3</span></button><span class="avatar" sid="me">RK</span></div></header><div class="shell__body"><nav class="rail" aria-label="Sections" sid="rail"><a class="rail__link is-current" href="/deals" aria-current="page" sid="l-deals"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16v12H4zM9 7V5h6v2"/></svg><span class="rail__label" sid="lb-deals">Deals</span></a><a class="rail__link" href="/contacts" sid="l-contacts"><svg class="icon" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-4 4-6 8-6s8 2 8 6"/></svg><span class="rail__label" sid="lb-contacts">Contacts</span></a><a class="rail__link" href="/reports" sid="l-reports"><svg class="icon" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span class="rail__label" sid="lb-reports">Reports</span></a><a class="rail__link" href="/settings" sid="l-settings"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM3 12h3M18 12h3M12 3v3M12 18v3"/></svg><span class="rail__label" sid="lb-settings">Settings</span></a></nav><main class="shell__main" sid="main"><ol class="crumbs" sid="crumbs"><li sid="crumb-1">Deals</li><li sid="crumb-2">Open deals</li></ol><h1 sid="h1">Open deals</h1><div class="deal-cards" sid="deals"><article class="deal" sid="deal-pinecrest1"><h2 class="deal__co">Pinecrest Dental</h2><p class="deal__amt">$9,600</p><span class="stage stage--proposal" sid="stage-pinecrest1">Proposal</span><p class="deal__owner">Rhea Kapoor</p></article><article class="deal" sid="deal-pinecrest2"><h2 class="deal__co">Pinecrest Dental</h2><p class="deal__amt">$9,600</p><span class="stage stage--proposal" sid="stage-pinecrest2">Proposal</span><p class="deal__owner">Marcus Webb</p></article><article class="deal" sid="deal-kestrel"><h2 class="deal__co">Kestrel Logistics</h2><p class="deal__amt">$42,000</p><span class="stage stage--negotiation" sid="stage-kestrel">Negotiation</span><p class="deal__owner">Rhea Kapoor</p></article></div></main></div></div>
+
+--- edit: new-notification
+kind: text-edit
+actor: app
+note: A new notification arrives and the bell badge goes from 3 to 4.
+---
+<div class="shell" data-nav="wide" sid="shell"><header class="shell__bar" sid="bar"><button type="button" class="icon-btn" aria-label="Collapse menu" sid="collapse"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="shell__logo" sid="logo">Pipeline</span><div class="shell__tools"><button type="button" class="icon-btn has-badge" aria-label="Notifications" sid="bell"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0"/></svg><span class="badge" sid="bell-count">4</span></button><span class="avatar" sid="me">RK</span></div></header><div class="shell__body"><nav class="rail" aria-label="Sections" sid="rail"><a class="rail__link is-current" href="/deals" aria-current="page" sid="l-deals"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16v12H4zM9 7V5h6v2"/></svg><span class="rail__label" sid="lb-deals">Deals</span></a><a class="rail__link" href="/contacts" sid="l-contacts"><svg class="icon" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-4 4-6 8-6s8 2 8 6"/></svg><span class="rail__label" sid="lb-contacts">Contacts</span></a><a class="rail__link" href="/reports" sid="l-reports"><svg class="icon" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span class="rail__label" sid="lb-reports">Reports</span></a><a class="rail__link" href="/settings" sid="l-settings"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM3 12h3M18 12h3M12 3v3M12 18v3"/></svg><span class="rail__label" sid="lb-settings">Settings</span></a></nav><main class="shell__main" sid="main"><ol class="crumbs" sid="crumbs"><li sid="crumb-1">Deals</li><li sid="crumb-2">Open deals</li></ol><h1 sid="h1">Open deals</h1><div class="deal-cards" sid="deals"><article class="deal" sid="deal-pinecrest1"><h2 class="deal__co">Pinecrest Dental</h2><p class="deal__amt">$9,600</p><span class="stage stage--proposal" sid="stage-pinecrest1">Proposal</span><p class="deal__owner">Rhea Kapoor</p></article><article class="deal" sid="deal-pinecrest2"><h2 class="deal__co">Pinecrest Dental</h2><p class="deal__amt">$9,600</p><span class="stage stage--proposal" sid="stage-pinecrest2">Proposal</span><p class="deal__owner">Marcus Webb</p></article><article class="deal" sid="deal-kestrel"><h2 class="deal__co">Kestrel Logistics</h2><p class="deal__amt">$42,000</p><span class="stage stage--negotiation" sid="stage-kestrel">Negotiation</span><p class="deal__owner">Rhea Kapoor</p></article></div></main></div></div>
+
+--- edit: collapse-rail
+kind: attr-change, class-toggle
+actor: user
+note: Clicks the menu button: the shell switches to the narrow layout, the button label becomes Expand menu and every rail label is hidden.
+---
+<div class="shell" data-nav="narrow" sid="shell"><header class="shell__bar" sid="bar"><button type="button" class="icon-btn" aria-label="Expand menu" sid="collapse"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="shell__logo" sid="logo">Pipeline</span><div class="shell__tools"><button type="button" class="icon-btn has-badge" aria-label="Notifications" sid="bell"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0"/></svg><span class="badge" sid="bell-count">3</span></button><span class="avatar" sid="me">RK</span></div></header><div class="shell__body"><nav class="rail" aria-label="Sections" sid="rail"><a class="rail__link is-current" href="/deals" aria-current="page" sid="l-deals"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16v12H4zM9 7V5h6v2"/></svg><span class="rail__label" hidden sid="lb-deals">Deals</span></a><a class="rail__link" href="/contacts" sid="l-contacts"><svg class="icon" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-4 4-6 8-6s8 2 8 6"/></svg><span class="rail__label" hidden sid="lb-contacts">Contacts</span></a><a class="rail__link" href="/reports" sid="l-reports"><svg class="icon" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span class="rail__label" hidden sid="lb-reports">Reports</span></a><a class="rail__link" href="/settings" sid="l-settings"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM3 12h3M18 12h3M12 3v3M12 18v3"/></svg><span class="rail__label" hidden sid="lb-settings">Settings</span></a></nav><main class="shell__main" sid="main"><ol class="crumbs" sid="crumbs"><li sid="crumb-1">Deals</li><li sid="crumb-2">Open deals</li></ol><h1 sid="h1">Open deals</h1><div class="deal-cards" sid="deals"><article class="deal" sid="deal-pinecrest1"><h2 class="deal__co">Pinecrest Dental</h2><p class="deal__amt">$9,600</p><span class="stage stage--proposal" sid="stage-pinecrest1">Proposal</span><p class="deal__owner">Rhea Kapoor</p></article><article class="deal" sid="deal-pinecrest2"><h2 class="deal__co">Pinecrest Dental</h2><p class="deal__amt">$9,600</p><span class="stage stage--proposal" sid="stage-pinecrest2">Proposal</span><p class="deal__owner">Marcus Webb</p></article><article class="deal" sid="deal-kestrel"><h2 class="deal__co">Kestrel Logistics</h2><p class="deal__amt">$42,000</p><span class="stage stage--negotiation" sid="stage-kestrel">Negotiation</span><p class="deal__owner">Rhea Kapoor</p></article></div></main></div></div>
+
+--- edit: open-contacts-page
+kind: class-toggle, attr-change, text-edit, replace-subtree, multi
+actor: user
+note: Clicks Contacts: the current-page marker moves in the rail, the breadcrumb and heading change, and the deal cards are replaced by contact cards.
+---
+<div class="shell" data-nav="wide" sid="shell"><header class="shell__bar" sid="bar"><button type="button" class="icon-btn" aria-label="Collapse menu" sid="collapse"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="shell__logo" sid="logo">Pipeline</span><div class="shell__tools"><button type="button" class="icon-btn has-badge" aria-label="Notifications" sid="bell"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0"/></svg><span class="badge" sid="bell-count">3</span></button><span class="avatar" sid="me">RK</span></div></header><div class="shell__body"><nav class="rail" aria-label="Sections" sid="rail"><a class="rail__link" href="/deals" sid="l-deals"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16v12H4zM9 7V5h6v2"/></svg><span class="rail__label" sid="lb-deals">Deals</span></a><a class="rail__link is-current" href="/contacts" aria-current="page" sid="l-contacts"><svg class="icon" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-4 4-6 8-6s8 2 8 6"/></svg><span class="rail__label" sid="lb-contacts">Contacts</span></a><a class="rail__link" href="/reports" sid="l-reports"><svg class="icon" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span class="rail__label" sid="lb-reports">Reports</span></a><a class="rail__link" href="/settings" sid="l-settings"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM3 12h3M18 12h3M12 3v3M12 18v3"/></svg><span class="rail__label" sid="lb-settings">Settings</span></a></nav><main class="shell__main" sid="main"><ol class="crumbs" sid="crumbs"><li sid="crumb-1">Contacts</li><li sid="crumb-2">All contacts</li></ol><h1 sid="h1">All contacts</h1><div class="contact-cards" sid="contacts"><article class="contact" sid="ct-hana"><h2 class="contact__name">Hana Mori</h2><p class="contact__co">Pinecrest Dental</p></article><article class="contact" sid="ct-luis"><h2 class="contact__name">Luis Prada</h2><p class="contact__co">Kestrel Logistics</p></article><article class="contact" sid="ct-greta"><h2 class="contact__name">Greta Holm</h2><p class="contact__co">Ostrander Hardware</p></article></div></main></div></div>
+
+--- edit: advance-second-pinecrest
+kind: text-edit, class-toggle
+actor: user
+note: Moves the second Pinecrest Dental deal, the one owned by Marcus Webb, from Proposal to Negotiation, changing its stage class and label.
+---
+<div class="shell" data-nav="wide" sid="shell"><header class="shell__bar" sid="bar"><button type="button" class="icon-btn" aria-label="Collapse menu" sid="collapse"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="shell__logo" sid="logo">Pipeline</span><div class="shell__tools"><button type="button" class="icon-btn has-badge" aria-label="Notifications" sid="bell"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0"/></svg><span class="badge" sid="bell-count">3</span></button><span class="avatar" sid="me">RK</span></div></header><div class="shell__body"><nav class="rail" aria-label="Sections" sid="rail"><a class="rail__link is-current" href="/deals" aria-current="page" sid="l-deals"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16v12H4zM9 7V5h6v2"/></svg><span class="rail__label" sid="lb-deals">Deals</span></a><a class="rail__link" href="/contacts" sid="l-contacts"><svg class="icon" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-4 4-6 8-6s8 2 8 6"/></svg><span class="rail__label" sid="lb-contacts">Contacts</span></a><a class="rail__link" href="/reports" sid="l-reports"><svg class="icon" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span class="rail__label" sid="lb-reports">Reports</span></a><a class="rail__link" href="/settings" sid="l-settings"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM3 12h3M18 12h3M12 3v3M12 18v3"/></svg><span class="rail__label" sid="lb-settings">Settings</span></a></nav><main class="shell__main" sid="main"><ol class="crumbs" sid="crumbs"><li sid="crumb-1">Deals</li><li sid="crumb-2">Open deals</li></ol><h1 sid="h1">Open deals</h1><div class="deal-cards" sid="deals"><article class="deal" sid="deal-pinecrest1"><h2 class="deal__co">Pinecrest Dental</h2><p class="deal__amt">$9,600</p><span class="stage stage--proposal" sid="stage-pinecrest1">Proposal</span><p class="deal__owner">Rhea Kapoor</p></article><article class="deal" sid="deal-pinecrest2"><h2 class="deal__co">Pinecrest Dental</h2><p class="deal__amt">$9,600</p><span class="stage stage--negotiation" sid="stage-pinecrest2">Negotiation</span><p class="deal__owner">Marcus Webb</p></article><article class="deal" sid="deal-kestrel"><h2 class="deal__co">Kestrel Logistics</h2><p class="deal__amt">$42,000</p><span class="stage stage--negotiation" sid="stage-kestrel">Negotiation</span><p class="deal__owner">Rhea Kapoor</p></article></div></main></div></div>
+
+--- edit: agent-icon-accessibility
+kind: attr-change, multi
+actor: agent
+note: An agent hides every icon from screen readers, gives each rail link a title, and swaps the Reports icon for a new chart drawing.
+---
+<div class="shell" data-nav="wide" sid="shell"><header class="shell__bar" sid="bar"><button type="button" class="icon-btn" aria-label="Collapse menu" sid="collapse"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="shell__logo" sid="logo">Pipeline</span><div class="shell__tools"><button type="button" class="icon-btn has-badge" aria-label="Notifications" sid="bell"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0"/></svg><span class="badge" sid="bell-count">3</span></button><span class="avatar" sid="me">RK</span></div></header><div class="shell__body"><nav class="rail" aria-label="Sections" sid="rail"><a class="rail__link is-current" href="/deals" title="Deals" aria-current="page" sid="l-deals"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16v12H4zM9 7V5h6v2"/></svg><span class="rail__label" sid="lb-deals">Deals</span></a><a class="rail__link" href="/contacts" title="Contacts" sid="l-contacts"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-4 4-6 8-6s8 2 8 6"/></svg><span class="rail__label" sid="lb-contacts">Contacts</span></a><a class="rail__link" href="/reports" title="Reports" sid="l-reports"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M7 20v-8M12 20V6M17 20v-5"/></svg><span class="rail__label" sid="lb-reports">Reports</span></a><a class="rail__link" href="/settings" title="Settings" sid="l-settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM3 12h3M18 12h3M12 3v3M12 18v3"/></svg><span class="rail__label" sid="lb-settings">Settings</span></a></nav><main class="shell__main" sid="main"><ol class="crumbs" sid="crumbs"><li sid="crumb-1">Deals</li><li sid="crumb-2">Open deals</li></ol><h1 sid="h1">Open deals</h1><div class="deal-cards" sid="deals"><article class="deal" sid="deal-pinecrest1"><h2 class="deal__co">Pinecrest Dental</h2><p class="deal__amt">$9,600</p><span class="stage stage--proposal" sid="stage-pinecrest1">Proposal</span><p class="deal__owner">Rhea Kapoor</p></article><article class="deal" sid="deal-pinecrest2"><h2 class="deal__co">Pinecrest Dental</h2><p class="deal__amt">$9,600</p><span class="stage stage--proposal" sid="stage-pinecrest2">Proposal</span><p class="deal__owner">Marcus Webb</p></article><article class="deal" sid="deal-kestrel"><h2 class="deal__co">Kestrel Logistics</h2><p class="deal__amt">$42,000</p><span class="stage stage--negotiation" sid="stage-kestrel">Negotiation</span><p class="deal__owner">Rhea Kapoor</p></article></div></main></div></div>
+
+--- edit: editor-pretty-print
+kind: reformat
+actor: editor
+note: A developer runs a formatter over the one-line markup, which puts each element on its own indented line without changing any attribute or word.
+---
+<div class="shell" data-nav="wide" sid="shell">
+  <header class="shell__bar" sid="bar">
+    <button type="button" class="icon-btn" aria-label="Collapse menu" sid="collapse"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <span class="shell__logo" sid="logo">Pipeline</span>
+    <div class="shell__tools">
+      <button type="button" class="icon-btn has-badge" aria-label="Notifications" sid="bell"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0"/></svg><span class="badge" sid="bell-count">3</span></button>
+      <span class="avatar" sid="me">RK</span>
+    </div>
+  </header>
+  <div class="shell__body">
+    <nav class="rail" aria-label="Sections" sid="rail">
+      <a class="rail__link is-current" href="/deals" aria-current="page" sid="l-deals"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16v12H4zM9 7V5h6v2"/></svg><span class="rail__label" sid="lb-deals">Deals</span></a>
+      <a class="rail__link" href="/contacts" sid="l-contacts"><svg class="icon" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-4 4-6 8-6s8 2 8 6"/></svg><span class="rail__label" sid="lb-contacts">Contacts</span></a>
+      <a class="rail__link" href="/reports" sid="l-reports"><svg class="icon" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span class="rail__label" sid="lb-reports">Reports</span></a>
+      <a class="rail__link" href="/settings" sid="l-settings"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM3 12h3M18 12h3M12 3v3M12 18v3"/></svg><span class="rail__label" sid="lb-settings">Settings</span></a>
+    </nav>
+    <main class="shell__main" sid="main">
+      <ol class="crumbs" sid="crumbs">
+        <li sid="crumb-1">Deals</li>
+        <li sid="crumb-2">Open deals</li>
+      </ol>
+      <h1 sid="h1">Open deals</h1>
+      <div class="deal-cards" sid="deals">
+        <article class="deal" sid="deal-pinecrest1">
+          <h2 class="deal__co">Pinecrest Dental</h2>
+          <p class="deal__amt">$9,600</p>
+          <span class="stage stage--proposal" sid="stage-pinecrest1">Proposal</span>
+          <p class="deal__owner">Rhea Kapoor</p>
+        </article>
+        <article class="deal" sid="deal-pinecrest2">
+          <h2 class="deal__co">Pinecrest Dental</h2>
+          <p class="deal__amt">$9,600</p>
+          <span class="stage stage--proposal" sid="stage-pinecrest2">Proposal</span>
+          <p class="deal__owner">Marcus Webb</p>
+        </article>
+        <article class="deal" sid="deal-kestrel">
+          <h2 class="deal__co">Kestrel Logistics</h2>
+          <p class="deal__amt">$42,000</p>
+          <span class="stage stage--negotiation" sid="stage-kestrel">Negotiation</span>
+          <p class="deal__owner">Rhea Kapoor</p>
+        </article>
+      </div>
+    </main>
+  </div>
+</div>
+
+--- both: new-notification + advance-second-pinecrest
+<div class="shell" data-nav="wide" sid="shell"><header class="shell__bar" sid="bar"><button type="button" class="icon-btn" aria-label="Collapse menu" sid="collapse"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="shell__logo" sid="logo">Pipeline</span><div class="shell__tools"><button type="button" class="icon-btn has-badge" aria-label="Notifications" sid="bell"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0"/></svg><span class="badge" sid="bell-count">4</span></button><span class="avatar" sid="me">RK</span></div></header><div class="shell__body"><nav class="rail" aria-label="Sections" sid="rail"><a class="rail__link is-current" href="/deals" aria-current="page" sid="l-deals"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16v12H4zM9 7V5h6v2"/></svg><span class="rail__label" sid="lb-deals">Deals</span></a><a class="rail__link" href="/contacts" sid="l-contacts"><svg class="icon" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-4 4-6 8-6s8 2 8 6"/></svg><span class="rail__label" sid="lb-contacts">Contacts</span></a><a class="rail__link" href="/reports" sid="l-reports"><svg class="icon" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span class="rail__label" sid="lb-reports">Reports</span></a><a class="rail__link" href="/settings" sid="l-settings"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM3 12h3M18 12h3M12 3v3M12 18v3"/></svg><span class="rail__label" sid="lb-settings">Settings</span></a></nav><main class="shell__main" sid="main"><ol class="crumbs" sid="crumbs"><li sid="crumb-1">Deals</li><li sid="crumb-2">Open deals</li></ol><h1 sid="h1">Open deals</h1><div class="deal-cards" sid="deals"><article class="deal" sid="deal-pinecrest1"><h2 class="deal__co">Pinecrest Dental</h2><p class="deal__amt">$9,600</p><span class="stage stage--proposal" sid="stage-pinecrest1">Proposal</span><p class="deal__owner">Rhea Kapoor</p></article><article class="deal" sid="deal-pinecrest2"><h2 class="deal__co">Pinecrest Dental</h2><p class="deal__amt">$9,600</p><span class="stage stage--negotiation" sid="stage-pinecrest2">Negotiation</span><p class="deal__owner">Marcus Webb</p></article><article class="deal" sid="deal-kestrel"><h2 class="deal__co">Kestrel Logistics</h2><p class="deal__amt">$42,000</p><span class="stage stage--negotiation" sid="stage-kestrel">Negotiation</span><p class="deal__owner">Rhea Kapoor</p></article></div></main></div></div>
+
+=== base: chemistry-course-module-nav
+context: Lesson page of an online chemistry course: a collapsible contents sidebar built with Alpine.js attributes, a progress line, breadcrumbs and the current lesson.
+tags: app-shell, navigation, nested-lists, alpine, aria-state, pretty-printed
+
+--- before
+<div class="course-layout" sid="layout">
+  <aside class="course-nav" aria-label="Course contents" sid="toc">
+    <p class="course-nav__progress" sid="progress">2 of 7 lessons complete</p>
+    <ul class="modules" sid="modules">
+      <li class="module" x-data="{ open: true }" sid="mod-atoms">
+        <button type="button" class="module__toggle" @click="open = !open" :aria-expanded="open" aria-expanded="true" sid="tog-atoms">Module 1: Atoms and bonds</button>
+        <ul class="lessons" x-show="open" sid="les-atoms">
+          <li class="lesson is-done" sid="l-structure"><a href="/chem/atomic-structure">Atomic structure</a></li>
+          <li class="lesson is-done" sid="l-trends"><a href="/chem/periodic-trends">Periodic trends</a></li>
+          <li class="lesson is-current" sid="l-ionic"><a href="/chem/ionic-bonds" aria-current="page">Ionic bonds</a></li>
+          <li class="lesson" sid="l-covalent"><a href="/chem/covalent-bonds">Covalent bonds</a></li>
+        </ul>
+      </li>
+      <li class="module" x-data="{ open: false }" sid="mod-reactions">
+        <button type="button" class="module__toggle" @click="open = !open" :aria-expanded="open" aria-expanded="false" sid="tog-reactions">Module 2: Reactions</button>
+        <ul class="lessons" x-show="open" style="display: none;" sid="les-reactions">
+          <li class="lesson" sid="l-balancing"><a href="/chem/balancing-equations">Balancing equations</a></li>
+          <li class="lesson" sid="l-types"><a href="/chem/reaction-types">Reaction types</a></li>
+          <li class="lesson" sid="l-stoich"><a href="/chem/stoichiometry">Stoichiometry</a></li>
+        </ul>
+      </li>
+    </ul>
+  </aside>
+  <main class="lesson-view" sid="lesson-view">
+    <nav class="crumbs" aria-label="Breadcrumb" sid="crumbs"><a href="/chem">Chemistry 101</a> / <a href="/chem/atoms-and-bonds">Atoms and bonds</a> / <span sid="crumb-now">Ionic bonds</span></nav>
+    <h1 sid="lesson-title">Ionic bonds</h1>
+    <p class="lesson-view__lead" sid="lesson-lead">Why sodium gives up an electron to chlorine, and what holds the resulting crystal together.</p>
+    <div class="lesson-view__actions">
+      <button type="button" class="btn" sid="complete-btn">Mark complete</button>
+      <a class="btn btn--primary" href="/chem/covalent-bonds" sid="next-link">Next: Covalent bonds</a>
+    </div>
+  </main>
+</div>
+
+--- edit: mark-ionic-complete
+kind: class-toggle, text-edit, attr-change
+actor: user
+note: Clicks Mark complete: the Ionic bonds lesson becomes done in the sidebar, the progress line says 3 of 7, and the button reads Completed and is marked pressed.
+---
+<div class="course-layout" sid="layout">
+  <aside class="course-nav" aria-label="Course contents" sid="toc">
+    <p class="course-nav__progress" sid="progress">3 of 7 lessons complete</p>
+    <ul class="modules" sid="modules">
+      <li class="module" x-data="{ open: true }" sid="mod-atoms">
+        <button type="button" class="module__toggle" @click="open = !open" :aria-expanded="open" aria-expanded="true" sid="tog-atoms">Module 1: Atoms and bonds</button>
+        <ul class="lessons" x-show="open" sid="les-atoms">
+          <li class="lesson is-done" sid="l-structure"><a href="/chem/atomic-structure">Atomic structure</a></li>
+          <li class="lesson is-done" sid="l-trends"><a href="/chem/periodic-trends">Periodic trends</a></li>
+          <li class="lesson is-done" sid="l-ionic"><a href="/chem/ionic-bonds" aria-current="page">Ionic bonds</a></li>
+          <li class="lesson" sid="l-covalent"><a href="/chem/covalent-bonds">Covalent bonds</a></li>
+        </ul>
+      </li>
+      <li class="module" x-data="{ open: false }" sid="mod-reactions">
+        <button type="button" class="module__toggle" @click="open = !open" :aria-expanded="open" aria-expanded="false" sid="tog-reactions">Module 2: Reactions</button>
+        <ul class="lessons" x-show="open" style="display: none;" sid="les-reactions">
+          <li class="lesson" sid="l-balancing"><a href="/chem/balancing-equations">Balancing equations</a></li>
+          <li class="lesson" sid="l-types"><a href="/chem/reaction-types">Reaction types</a></li>
+          <li class="lesson" sid="l-stoich"><a href="/chem/stoichiometry">Stoichiometry</a></li>
+        </ul>
+      </li>
+    </ul>
+  </aside>
+  <main class="lesson-view" sid="lesson-view">
+    <nav class="crumbs" aria-label="Breadcrumb" sid="crumbs"><a href="/chem">Chemistry 101</a> / <a href="/chem/atoms-and-bonds">Atoms and bonds</a> / <span sid="crumb-now">Ionic bonds</span></nav>
+    <h1 sid="lesson-title">Ionic bonds</h1>
+    <p class="lesson-view__lead" sid="lesson-lead">Why sodium gives up an electron to chlorine, and what holds the resulting crystal together.</p>
+    <div class="lesson-view__actions">
+      <button type="button" class="btn btn--done" aria-pressed="true" sid="complete-btn">Completed</button>
+      <a class="btn btn--primary" href="/chem/covalent-bonds" sid="next-link">Next: Covalent bonds</a>
+    </div>
+  </main>
+</div>
+
+--- edit: collapse-module-one
+kind: attr-change, style-change
+actor: user
+note: Clicks the Module 1 heading: Alpine sets open to false, the toggle reports aria-expanded false and the lesson list gets display none.
+---
+<div class="course-layout" sid="layout">
+  <aside class="course-nav" aria-label="Course contents" sid="toc">
+    <p class="course-nav__progress" sid="progress">2 of 7 lessons complete</p>
+    <ul class="modules" sid="modules">
+      <li class="module" x-data="{ open: false }" sid="mod-atoms">
+        <button type="button" class="module__toggle" @click="open = !open" :aria-expanded="open" aria-expanded="false" sid="tog-atoms">Module 1: Atoms and bonds</button>
+        <ul class="lessons" x-show="open" style="display: none;" sid="les-atoms">
+          <li class="lesson is-done" sid="l-structure"><a href="/chem/atomic-structure">Atomic structure</a></li>
+          <li class="lesson is-done" sid="l-trends"><a href="/chem/periodic-trends">Periodic trends</a></li>
+          <li class="lesson is-current" sid="l-ionic"><a href="/chem/ionic-bonds" aria-current="page">Ionic bonds</a></li>
+          <li class="lesson" sid="l-covalent"><a href="/chem/covalent-bonds">Covalent bonds</a></li>
+        </ul>
+      </li>
+      <li class="module" x-data="{ open: false }" sid="mod-reactions">
+        <button type="button" class="module__toggle" @click="open = !open" :aria-expanded="open" aria-expanded="false" sid="tog-reactions">Module 2: Reactions</button>
+        <ul class="lessons" x-show="open" style="display: none;" sid="les-reactions">
+          <li class="lesson" sid="l-balancing"><a href="/chem/balancing-equations">Balancing equations</a></li>
+          <li class="lesson" sid="l-types"><a href="/chem/reaction-types">Reaction types</a></li>
+          <li class="lesson" sid="l-stoich"><a href="/chem/stoichiometry">Stoichiometry</a></li>
+        </ul>
+      </li>
+    </ul>
+  </aside>
+  <main class="lesson-view" sid="lesson-view">
+    <nav class="crumbs" aria-label="Breadcrumb" sid="crumbs"><a href="/chem">Chemistry 101</a> / <a href="/chem/atoms-and-bonds">Atoms and bonds</a> / <span sid="crumb-now">Ionic bonds</span></nav>
+    <h1 sid="lesson-title">Ionic bonds</h1>
+    <p class="lesson-view__lead" sid="lesson-lead">Why sodium gives up an electron to chlorine, and what holds the resulting crystal together.</p>
+    <div class="lesson-view__actions">
+      <button type="button" class="btn" sid="complete-btn">Mark complete</button>
+      <a class="btn btn--primary" href="/chem/covalent-bonds" sid="next-link">Next: Covalent bonds</a>
+    </div>
+  </main>
+</div>
+
+--- edit: expand-module-two
+kind: attr-change, style-change
+actor: user
+note: Clicks the Module 2 heading to open it: open becomes true, aria-expanded becomes true and the inline display none is removed.
+---
+<div class="course-layout" sid="layout">
+  <aside class="course-nav" aria-label="Course contents" sid="toc">
+    <p class="course-nav__progress" sid="progress">2 of 7 lessons complete</p>
+    <ul class="modules" sid="modules">
+      <li class="module" x-data="{ open: true }" sid="mod-atoms">
+        <button type="button" class="module__toggle" @click="open = !open" :aria-expanded="open" aria-expanded="true" sid="tog-atoms">Module 1: Atoms and bonds</button>
+        <ul class="lessons" x-show="open" sid="les-atoms">
+          <li class="lesson is-done" sid="l-structure"><a href="/chem/atomic-structure">Atomic structure</a></li>
+          <li class="lesson is-done" sid="l-trends"><a href="/chem/periodic-trends">Periodic trends</a></li>
+          <li class="lesson is-current" sid="l-ionic"><a href="/chem/ionic-bonds" aria-current="page">Ionic bonds</a></li>
+          <li class="lesson" sid="l-covalent"><a href="/chem/covalent-bonds">Covalent bonds</a></li>
+        </ul>
+      </li>
+      <li class="module" x-data="{ open: true }" sid="mod-reactions">
+        <button type="button" class="module__toggle" @click="open = !open" :aria-expanded="open" aria-expanded="true" sid="tog-reactions">Module 2: Reactions</button>
+        <ul class="lessons" x-show="open" sid="les-reactions">
+          <li class="lesson" sid="l-balancing"><a href="/chem/balancing-equations">Balancing equations</a></li>
+          <li class="lesson" sid="l-types"><a href="/chem/reaction-types">Reaction types</a></li>
+          <li class="lesson" sid="l-stoich"><a href="/chem/stoichiometry">Stoichiometry</a></li>
+        </ul>
+      </li>
+    </ul>
+  </aside>
+  <main class="lesson-view" sid="lesson-view">
+    <nav class="crumbs" aria-label="Breadcrumb" sid="crumbs"><a href="/chem">Chemistry 101</a> / <a href="/chem/atoms-and-bonds">Atoms and bonds</a> / <span sid="crumb-now">Ionic bonds</span></nav>
+    <h1 sid="lesson-title">Ionic bonds</h1>
+    <p class="lesson-view__lead" sid="lesson-lead">Why sodium gives up an electron to chlorine, and what holds the resulting crystal together.</p>
+    <div class="lesson-view__actions">
+      <button type="button" class="btn" sid="complete-btn">Mark complete</button>
+      <a class="btn btn--primary" href="/chem/covalent-bonds" sid="next-link">Next: Covalent bonds</a>
+    </div>
+  </main>
+</div>
+
+--- edit: go-next-covalent
+kind: class-toggle, attr-change, text-edit, multi
+actor: user
+note: Clicks Next: the current marker moves from Ionic bonds to Covalent bonds, and the breadcrumb, heading, lead text and next link change to match.
+---
+<div class="course-layout" sid="layout">
+  <aside class="course-nav" aria-label="Course contents" sid="toc">
+    <p class="course-nav__progress" sid="progress">3 of 7 lessons complete</p>
+    <ul class="modules" sid="modules">
+      <li class="module" x-data="{ open: true }" sid="mod-atoms">
+        <button type="button" class="module__toggle" @click="open = !open" :aria-expanded="open" aria-expanded="true" sid="tog-atoms">Module 1: Atoms and bonds</button>
+        <ul class="lessons" x-show="open" sid="les-atoms">
+          <li class="lesson is-done" sid="l-structure"><a href="/chem/atomic-structure">Atomic structure</a></li>
+          <li class="lesson is-done" sid="l-trends"><a href="/chem/periodic-trends">Periodic trends</a></li>
+          <li class="lesson is-done" sid="l-ionic"><a href="/chem/ionic-bonds">Ionic bonds</a></li>
+          <li class="lesson is-current" sid="l-covalent"><a href="/chem/covalent-bonds" aria-current="page">Covalent bonds</a></li>
+        </ul>
+      </li>
+      <li class="module" x-data="{ open: false }" sid="mod-reactions">
+        <button type="button" class="module__toggle" @click="open = !open" :aria-expanded="open" aria-expanded="false" sid="tog-reactions">Module 2: Reactions</button>
+        <ul class="lessons" x-show="open" style="display: none;" sid="les-reactions">
+          <li class="lesson" sid="l-balancing"><a href="/chem/balancing-equations">Balancing equations</a></li>
+          <li class="lesson" sid="l-types"><a href="/chem/reaction-types">Reaction types</a></li>
+          <li class="lesson" sid="l-stoich"><a href="/chem/stoichiometry">Stoichiometry</a></li>
+        </ul>
+      </li>
+    </ul>
+  </aside>
+  <main class="lesson-view" sid="lesson-view">
+    <nav class="crumbs" aria-label="Breadcrumb" sid="crumbs"><a href="/chem">Chemistry 101</a> / <a href="/chem/atoms-and-bonds">Atoms and bonds</a> / <span sid="crumb-now">Covalent bonds</span></nav>
+    <h1 sid="lesson-title">Covalent bonds</h1>
+    <p class="lesson-view__lead" sid="lesson-lead">How atoms share electron pairs, and why a water molecule is bent.</p>
+    <div class="lesson-view__actions">
+      <button type="button" class="btn" sid="complete-btn">Mark complete</button>
+      <a class="btn btn--primary" href="/chem/balancing-equations" sid="next-link">Next: Balancing equations</a>
+    </div>
+  </main>
+</div>
+
+--- edit: agent-move-covalent-to-reactions
+kind: move-cross-parent, text-edit
+actor: agent
+note: An agent moves the Covalent bonds lesson to the top of Module 2 and renames that module to Covalent bonds and reactions.
+---
+<div class="course-layout" sid="layout">
+  <aside class="course-nav" aria-label="Course contents" sid="toc">
+    <p class="course-nav__progress" sid="progress">2 of 7 lessons complete</p>
+    <ul class="modules" sid="modules">
+      <li class="module" x-data="{ open: true }" sid="mod-atoms">
+        <button type="button" class="module__toggle" @click="open = !open" :aria-expanded="open" aria-expanded="true" sid="tog-atoms">Module 1: Atoms and bonds</button>
+        <ul class="lessons" x-show="open" sid="les-atoms">
+          <li class="lesson is-done" sid="l-structure"><a href="/chem/atomic-structure">Atomic structure</a></li>
+          <li class="lesson is-done" sid="l-trends"><a href="/chem/periodic-trends">Periodic trends</a></li>
+          <li class="lesson is-current" sid="l-ionic"><a href="/chem/ionic-bonds" aria-current="page">Ionic bonds</a></li>
+        </ul>
+      </li>
+      <li class="module" x-data="{ open: false }" sid="mod-reactions">
+        <button type="button" class="module__toggle" @click="open = !open" :aria-expanded="open" aria-expanded="false" sid="tog-reactions">Module 2: Covalent bonds and reactions</button>
+        <ul class="lessons" x-show="open" style="display: none;" sid="les-reactions">
+          <li class="lesson" sid="l-covalent"><a href="/chem/covalent-bonds">Covalent bonds</a></li>
+          <li class="lesson" sid="l-balancing"><a href="/chem/balancing-equations">Balancing equations</a></li>
+          <li class="lesson" sid="l-types"><a href="/chem/reaction-types">Reaction types</a></li>
+          <li class="lesson" sid="l-stoich"><a href="/chem/stoichiometry">Stoichiometry</a></li>
+        </ul>
+      </li>
+    </ul>
+  </aside>
+  <main class="lesson-view" sid="lesson-view">
+    <nav class="crumbs" aria-label="Breadcrumb" sid="crumbs"><a href="/chem">Chemistry 101</a> / <a href="/chem/atoms-and-bonds">Atoms and bonds</a> / <span sid="crumb-now">Ionic bonds</span></nav>
+    <h1 sid="lesson-title">Ionic bonds</h1>
+    <p class="lesson-view__lead" sid="lesson-lead">Why sodium gives up an electron to chlorine, and what holds the resulting crystal together.</p>
+    <div class="lesson-view__actions">
+      <button type="button" class="btn" sid="complete-btn">Mark complete</button>
+      <a class="btn btn--primary" href="/chem/covalent-bonds" sid="next-link">Next: Covalent bonds</a>
+    </div>
+  </main>
+</div>
+
+--- edit: editor-alpine-long-form
+kind: attr-change
+actor: editor
+note: A developer rewrites the Alpine shorthand in both module toggles to the long form, so @click becomes x-on:click and :aria-expanded becomes x-bind:aria-expanded.
+---
+<div class="course-layout" sid="layout">
+  <aside class="course-nav" aria-label="Course contents" sid="toc">
+    <p class="course-nav__progress" sid="progress">2 of 7 lessons complete</p>
+    <ul class="modules" sid="modules">
+      <li class="module" x-data="{ open: true }" sid="mod-atoms">
+        <button type="button" class="module__toggle" x-on:click="open = !open" x-bind:aria-expanded="open" aria-expanded="true" sid="tog-atoms">Module 1: Atoms and bonds</button>
+        <ul class="lessons" x-show="open" sid="les-atoms">
+          <li class="lesson is-done" sid="l-structure"><a href="/chem/atomic-structure">Atomic structure</a></li>
+          <li class="lesson is-done" sid="l-trends"><a href="/chem/periodic-trends">Periodic trends</a></li>
+          <li class="lesson is-current" sid="l-ionic"><a href="/chem/ionic-bonds" aria-current="page">Ionic bonds</a></li>
+          <li class="lesson" sid="l-covalent"><a href="/chem/covalent-bonds">Covalent bonds</a></li>
+        </ul>
+      </li>
+      <li class="module" x-data="{ open: false }" sid="mod-reactions">
+        <button type="button" class="module__toggle" x-on:click="open = !open" x-bind:aria-expanded="open" aria-expanded="false" sid="tog-reactions">Module 2: Reactions</button>
+        <ul class="lessons" x-show="open" style="display: none;" sid="les-reactions">
+          <li class="lesson" sid="l-balancing"><a href="/chem/balancing-equations">Balancing equations</a></li>
+          <li class="lesson" sid="l-types"><a href="/chem/reaction-types">Reaction types</a></li>
+          <li class="lesson" sid="l-stoich"><a href="/chem/stoichiometry">Stoichiometry</a></li>
+        </ul>
+      </li>
+    </ul>
+  </aside>
+  <main class="lesson-view" sid="lesson-view">
+    <nav class="crumbs" aria-label="Breadcrumb" sid="crumbs"><a href="/chem">Chemistry 101</a> / <a href="/chem/atoms-and-bonds">Atoms and bonds</a> / <span sid="crumb-now">Ionic bonds</span></nav>
+    <h1 sid="lesson-title">Ionic bonds</h1>
+    <p class="lesson-view__lead" sid="lesson-lead">Why sodium gives up an electron to chlorine, and what holds the resulting crystal together.</p>
+    <div class="lesson-view__actions">
+      <button type="button" class="btn" sid="complete-btn">Mark complete</button>
+      <a class="btn btn--primary" href="/chem/covalent-bonds" sid="next-link">Next: Covalent bonds</a>
+    </div>
+  </main>
+</div>
+
+--- both: mark-ionic-complete + expand-module-two
+<div class="course-layout" sid="layout">
+  <aside class="course-nav" aria-label="Course contents" sid="toc">
+    <p class="course-nav__progress" sid="progress">3 of 7 lessons complete</p>
+    <ul class="modules" sid="modules">
+      <li class="module" x-data="{ open: true }" sid="mod-atoms">
+        <button type="button" class="module__toggle" @click="open = !open" :aria-expanded="open" aria-expanded="true" sid="tog-atoms">Module 1: Atoms and bonds</button>
+        <ul class="lessons" x-show="open" sid="les-atoms">
+          <li class="lesson is-done" sid="l-structure"><a href="/chem/atomic-structure">Atomic structure</a></li>
+          <li class="lesson is-done" sid="l-trends"><a href="/chem/periodic-trends">Periodic trends</a></li>
+          <li class="lesson is-done" sid="l-ionic"><a href="/chem/ionic-bonds" aria-current="page">Ionic bonds</a></li>
+          <li class="lesson" sid="l-covalent"><a href="/chem/covalent-bonds">Covalent bonds</a></li>
+        </ul>
+      </li>
+      <li class="module" x-data="{ open: true }" sid="mod-reactions">
+        <button type="button" class="module__toggle" @click="open = !open" :aria-expanded="open" aria-expanded="true" sid="tog-reactions">Module 2: Reactions</button>
+        <ul class="lessons" x-show="open" sid="les-reactions">
+          <li class="lesson" sid="l-balancing"><a href="/chem/balancing-equations">Balancing equations</a></li>
+          <li class="lesson" sid="l-types"><a href="/chem/reaction-types">Reaction types</a></li>
+          <li class="lesson" sid="l-stoich"><a href="/chem/stoichiometry">Stoichiometry</a></li>
+        </ul>
+      </li>
+    </ul>
+  </aside>
+  <main class="lesson-view" sid="lesson-view">
+    <nav class="crumbs" aria-label="Breadcrumb" sid="crumbs"><a href="/chem">Chemistry 101</a> / <a href="/chem/atoms-and-bonds">Atoms and bonds</a> / <span sid="crumb-now">Ionic bonds</span></nav>
+    <h1 sid="lesson-title">Ionic bonds</h1>
+    <p class="lesson-view__lead" sid="lesson-lead">Why sodium gives up an electron to chlorine, and what holds the resulting crystal together.</p>
+    <div class="lesson-view__actions">
+      <button type="button" class="btn btn--done" aria-pressed="true" sid="complete-btn">Completed</button>
+      <a class="btn btn--primary" href="/chem/covalent-bonds" sid="next-link">Next: Covalent bonds</a>
+    </div>
+  </main>
+</div>
+
+=== base: festival-admin-htmx-shell
+context: Admin area of a small music festival site driven by htmx: a nav of four boosted links with a volunteer counter that polls, and a lineup table in the main area.
+tags: app-shell, navigation, htmx, tables, repeated-siblings, compact
+
+--- before
+<div class="admin" hx-boost="true" hx-target=".admin__main" hx-swap="innerHTML" sid="admin"><nav class="admin__nav" aria-label="Admin" sid="nav"><a class="nav-link nav-link--on" href="/admin/lineup" aria-current="page" sid="n-lineup">Lineup</a><a class="nav-link" href="/admin/stages" sid="n-stages">Stages</a><a class="nav-link" href="/admin/volunteers" sid="n-volunteers">Volunteers <span class="pill" hx-get="/admin/volunteers/count" hx-trigger="every 30s" hx-swap="outerHTML" sid="vol-pill">12</span></a><a class="nav-link" href="/admin/tickets" sid="n-tickets">Tickets</a></nav><main class="admin__main" sid="main"><header class="admin__head" sid="head"><h1 sid="title">Lineup</h1><button type="button" class="btn" hx-get="/admin/lineup/new" hx-target="this" hx-swap="outerHTML" sid="add-slot">Add slot</button></header><table class="slots" sid="slots"><thead><tr><th>Time</th><th>Act</th><th>Stage</th></tr></thead><tbody><tr sid="s-1"><td>18:00</td><td>Marlowe Quartet</td><td>Garden</td></tr><tr sid="s-2"><td>19:30</td><td>The Salt Flats</td><td>Main</td></tr><tr sid="s-3"><td>21:00</td><td>Dolores Vane</td><td>Main</td></tr><tr sid="s-4"><td>22:15</td><td>The Salt Flats</td><td>Garden</td></tr></tbody></table></main></div>
+
+--- edit: open-stages-page
+kind: class-toggle, attr-change, text-edit, replace-subtree, multi
+actor: user
+note: Clicks Stages: htmx swaps the main area, the current-page marker moves in the nav, the heading and button change, and the lineup table is replaced by a list of stages.
+---
+<div class="admin" hx-boost="true" hx-target=".admin__main" hx-swap="innerHTML" sid="admin"><nav class="admin__nav" aria-label="Admin" sid="nav"><a class="nav-link" href="/admin/lineup" sid="n-lineup">Lineup</a><a class="nav-link nav-link--on" href="/admin/stages" aria-current="page" sid="n-stages">Stages</a><a class="nav-link" href="/admin/volunteers" sid="n-volunteers">Volunteers <span class="pill" hx-get="/admin/volunteers/count" hx-trigger="every 30s" hx-swap="outerHTML" sid="vol-pill">12</span></a><a class="nav-link" href="/admin/tickets" sid="n-tickets">Tickets</a></nav><main class="admin__main" sid="main"><header class="admin__head" sid="head"><h1 sid="title">Stages</h1><button type="button" class="btn" hx-get="/admin/stages/new" hx-target="this" hx-swap="outerHTML" sid="add-slot">Add stage</button></header><ul class="stage-list" sid="stage-list"><li sid="st-main">Main stage, capacity 4,000</li><li sid="st-garden">Garden stage, capacity 800</li></ul></main></div>
+
+--- edit: volunteer-count-polls
+kind: text-edit
+actor: app
+note: The volunteer counter polls every 30 seconds and swaps in a new value, going from 12 to 13.
+---
+<div class="admin" hx-boost="true" hx-target=".admin__main" hx-swap="innerHTML" sid="admin"><nav class="admin__nav" aria-label="Admin" sid="nav"><a class="nav-link nav-link--on" href="/admin/lineup" aria-current="page" sid="n-lineup">Lineup</a><a class="nav-link" href="/admin/stages" sid="n-stages">Stages</a><a class="nav-link" href="/admin/volunteers" sid="n-volunteers">Volunteers <span class="pill" hx-get="/admin/volunteers/count" hx-trigger="every 30s" hx-swap="outerHTML" sid="vol-pill">13</span></a><a class="nav-link" href="/admin/tickets" sid="n-tickets">Tickets</a></nav><main class="admin__main" sid="main"><header class="admin__head" sid="head"><h1 sid="title">Lineup</h1><button type="button" class="btn" hx-get="/admin/lineup/new" hx-target="this" hx-swap="outerHTML" sid="add-slot">Add slot</button></header><table class="slots" sid="slots"><thead><tr><th>Time</th><th>Act</th><th>Stage</th></tr></thead><tbody><tr sid="s-1"><td>18:00</td><td>Marlowe Quartet</td><td>Garden</td></tr><tr sid="s-2"><td>19:30</td><td>The Salt Flats</td><td>Main</td></tr><tr sid="s-3"><td>21:00</td><td>Dolores Vane</td><td>Main</td></tr><tr sid="s-4"><td>22:15</td><td>The Salt Flats</td><td>Garden</td></tr></tbody></table></main></div>
+
+--- edit: move-dolores-first
+kind: reorder, text-edit
+actor: user
+note: Changes the set time for Dolores Vane from 21:00 to 17:30 and drags her row to the top of the table.
+---
+<div class="admin" hx-boost="true" hx-target=".admin__main" hx-swap="innerHTML" sid="admin"><nav class="admin__nav" aria-label="Admin" sid="nav"><a class="nav-link nav-link--on" href="/admin/lineup" aria-current="page" sid="n-lineup">Lineup</a><a class="nav-link" href="/admin/stages" sid="n-stages">Stages</a><a class="nav-link" href="/admin/volunteers" sid="n-volunteers">Volunteers <span class="pill" hx-get="/admin/volunteers/count" hx-trigger="every 30s" hx-swap="outerHTML" sid="vol-pill">12</span></a><a class="nav-link" href="/admin/tickets" sid="n-tickets">Tickets</a></nav><main class="admin__main" sid="main"><header class="admin__head" sid="head"><h1 sid="title">Lineup</h1><button type="button" class="btn" hx-get="/admin/lineup/new" hx-target="this" hx-swap="outerHTML" sid="add-slot">Add slot</button></header><table class="slots" sid="slots"><thead><tr><th>Time</th><th>Act</th><th>Stage</th></tr></thead><tbody><tr sid="s-3"><td>17:30</td><td>Dolores Vane</td><td>Main</td></tr><tr sid="s-1"><td>18:00</td><td>Marlowe Quartet</td><td>Garden</td></tr><tr sid="s-2"><td>19:30</td><td>The Salt Flats</td><td>Main</td></tr><tr sid="s-4"><td>22:15</td><td>The Salt Flats</td><td>Garden</td></tr></tbody></table></main></div>
+
+--- edit: delete-evening-salt-flats
+kind: delete-element
+actor: user
+note: Deletes the 19:30 slot for The Salt Flats, while the same act has another slot at 22:15.
+---
+<div class="admin" hx-boost="true" hx-target=".admin__main" hx-swap="innerHTML" sid="admin"><nav class="admin__nav" aria-label="Admin" sid="nav"><a class="nav-link nav-link--on" href="/admin/lineup" aria-current="page" sid="n-lineup">Lineup</a><a class="nav-link" href="/admin/stages" sid="n-stages">Stages</a><a class="nav-link" href="/admin/volunteers" sid="n-volunteers">Volunteers <span class="pill" hx-get="/admin/volunteers/count" hx-trigger="every 30s" hx-swap="outerHTML" sid="vol-pill">12</span></a><a class="nav-link" href="/admin/tickets" sid="n-tickets">Tickets</a></nav><main class="admin__main" sid="main"><header class="admin__head" sid="head"><h1 sid="title">Lineup</h1><button type="button" class="btn" hx-get="/admin/lineup/new" hx-target="this" hx-swap="outerHTML" sid="add-slot">Add slot</button></header><table class="slots" sid="slots"><thead><tr><th>Time</th><th>Act</th><th>Stage</th></tr></thead><tbody><tr sid="s-1"><td>18:00</td><td>Marlowe Quartet</td><td>Garden</td></tr><tr sid="s-3"><td>21:00</td><td>Dolores Vane</td><td>Main</td></tr><tr sid="s-4"><td>22:15</td><td>The Salt Flats</td><td>Garden</td></tr></tbody></table></main></div>
+
+--- edit: agent-menu-list-and-table-caption
+kind: wrap, attr-change, insert-element, text-edit, multi
+actor: agent
+note: An agent wraps the nav links in a list, adds scope to the table headers, puts a caption in the table and lengthens the heading.
+---
+<div class="admin" hx-boost="true" hx-target=".admin__main" hx-swap="innerHTML" sid="admin"><nav class="admin__nav" aria-label="Admin" sid="nav"><ul class="admin__menu" sid="menu"><li sid="li-lineup"><a class="nav-link nav-link--on" href="/admin/lineup" aria-current="page" sid="n-lineup">Lineup</a></li><li sid="li-stages"><a class="nav-link" href="/admin/stages" sid="n-stages">Stages</a></li><li sid="li-volunteers"><a class="nav-link" href="/admin/volunteers" sid="n-volunteers">Volunteers <span class="pill" hx-get="/admin/volunteers/count" hx-trigger="every 30s" hx-swap="outerHTML" sid="vol-pill">12</span></a></li><li sid="li-tickets"><a class="nav-link" href="/admin/tickets" sid="n-tickets">Tickets</a></li></ul></nav><main class="admin__main" sid="main"><header class="admin__head" sid="head"><h1 sid="title">Festival lineup</h1><button type="button" class="btn" hx-get="/admin/lineup/new" hx-target="this" hx-swap="outerHTML" sid="add-slot">Add slot</button></header><table class="slots" sid="slots"><caption class="sr-only">Scheduled acts</caption><thead><tr><th scope="col">Time</th><th scope="col">Act</th><th scope="col">Stage</th></tr></thead><tbody><tr sid="s-1"><td>18:00</td><td>Marlowe Quartet</td><td>Garden</td></tr><tr sid="s-2"><td>19:30</td><td>The Salt Flats</td><td>Main</td></tr><tr sid="s-3"><td>21:00</td><td>Dolores Vane</td><td>Main</td></tr><tr sid="s-4"><td>22:15</td><td>The Salt Flats</td><td>Garden</td></tr></tbody></table></main></div>
+
+--- edit: editor-pretty-print
+kind: reformat
+actor: editor
+note: A developer formats the one-line markup so each element sits on its own indented line, with no change to any attribute or word.
+---
+<div class="admin" hx-boost="true" hx-target=".admin__main" hx-swap="innerHTML" sid="admin">
+  <nav class="admin__nav" aria-label="Admin" sid="nav">
+    <a class="nav-link nav-link--on" href="/admin/lineup" aria-current="page" sid="n-lineup">Lineup</a>
+    <a class="nav-link" href="/admin/stages" sid="n-stages">Stages</a>
+    <a class="nav-link" href="/admin/volunteers" sid="n-volunteers">Volunteers <span class="pill" hx-get="/admin/volunteers/count" hx-trigger="every 30s" hx-swap="outerHTML" sid="vol-pill">12</span></a>
+    <a class="nav-link" href="/admin/tickets" sid="n-tickets">Tickets</a>
+  </nav>
+  <main class="admin__main" sid="main">
+    <header class="admin__head" sid="head">
+      <h1 sid="title">Lineup</h1>
+      <button type="button" class="btn" hx-get="/admin/lineup/new" hx-target="this" hx-swap="outerHTML" sid="add-slot">Add slot</button>
+    </header>
+    <table class="slots" sid="slots">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Act</th>
+          <th>Stage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr sid="s-1">
+          <td>18:00</td>
+          <td>Marlowe Quartet</td>
+          <td>Garden</td>
+        </tr>
+        <tr sid="s-2">
+          <td>19:30</td>
+          <td>The Salt Flats</td>
+          <td>Main</td>
+        </tr>
+        <tr sid="s-3">
+          <td>21:00</td>
+          <td>Dolores Vane</td>
+          <td>Main</td>
+        </tr>
+        <tr sid="s-4">
+          <td>22:15</td>
+          <td>The Salt Flats</td>
+          <td>Garden</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+</div>
+
+--- both: volunteer-count-polls + delete-evening-salt-flats
+<div class="admin" hx-boost="true" hx-target=".admin__main" hx-swap="innerHTML" sid="admin"><nav class="admin__nav" aria-label="Admin" sid="nav"><a class="nav-link nav-link--on" href="/admin/lineup" aria-current="page" sid="n-lineup">Lineup</a><a class="nav-link" href="/admin/stages" sid="n-stages">Stages</a><a class="nav-link" href="/admin/volunteers" sid="n-volunteers">Volunteers <span class="pill" hx-get="/admin/volunteers/count" hx-trigger="every 30s" hx-swap="outerHTML" sid="vol-pill">13</span></a><a class="nav-link" href="/admin/tickets" sid="n-tickets">Tickets</a></nav><main class="admin__main" sid="main"><header class="admin__head" sid="head"><h1 sid="title">Lineup</h1><button type="button" class="btn" hx-get="/admin/lineup/new" hx-target="this" hx-swap="outerHTML" sid="add-slot">Add slot</button></header><table class="slots" sid="slots"><thead><tr><th>Time</th><th>Act</th><th>Stage</th></tr></thead><tbody><tr sid="s-1"><td>18:00</td><td>Marlowe Quartet</td><td>Garden</td></tr><tr sid="s-3"><td>21:00</td><td>Dolores Vane</td><td>Main</td></tr><tr sid="s-4"><td>22:15</td><td>The Salt Flats</td><td>Garden</td></tr></tbody></table></main></div>
+
+=== base: mail-three-pane-inbox
+context: Webmail client with three panes: a folder list with unread counts, a message list with unread and open states, and a reading pane with actions.
+tags: app-shell, navigation, repeated-siblings, derived-values, near-identical-rows, pretty-printed
+
+--- before
+<div class="mail" sid="mail">
+  <nav class="folders" aria-label="Folders" sid="folders">
+    <ul>
+      <li class="folder is-selected" sid="f-inbox"><a href="#inbox">Inbox</a> <span class="folder__count" sid="c-inbox">3</span></li>
+      <li class="folder" sid="f-drafts"><a href="#drafts">Drafts</a> <span class="folder__count" sid="c-drafts">1</span></li>
+      <li class="folder" sid="f-archive"><a href="#archive">Archive</a></li>
+      <li class="folder" sid="f-trash"><a href="#trash">Trash</a></li>
+    </ul>
+  </nav>
+  <ul class="messages" aria-label="Messages" sid="messages">
+    <li class="msg msg--unread is-open" sid="m-ferrari"><span class="msg__from">Ines Ferrari</span><span class="msg__subject">Lease renewal for unit 4B</span><time class="msg__time">9:41 AM</time></li>
+    <li class="msg msg--unread" sid="m-ops1"><span class="msg__from">Fleet Ops</span><span class="msg__subject">Weekly route changes</span><time class="msg__time">9:12 AM</time></li>
+    <li class="msg msg--unread" sid="m-bank"><span class="msg__from">Northwind Bank</span><span class="msg__subject">Your statement is ready</span><time class="msg__time">8:30 AM</time></li>
+    <li class="msg" sid="m-ops2"><span class="msg__from">Fleet Ops</span><span class="msg__subject">Weekly route changes</span><time class="msg__time">Monday</time></li>
+    <li class="msg" sid="m-sam"><span class="msg__from">Sam Okoye</span><span class="msg__subject">Lunch Thursday?</span><time class="msg__time">Sunday</time></li>
+  </ul>
+  <article class="reader" sid="reader">
+    <header class="reader__head">
+      <h2 sid="r-subject">Lease renewal for unit 4B</h2>
+      <p class="reader__meta" sid="r-meta">Ines Ferrari, 9:41 AM</p>
+    </header>
+    <div class="reader__body" sid="r-body">
+      <p sid="r-p1">Hi Marta, the new lease term starts on 1 February and the rent stays the same.</p>
+      <p sid="r-p2">Could you sign and return the attached copy by Friday?</p>
+    </div>
+    <footer class="reader__actions">
+      <button type="button" class="btn" sid="btn-archive">Archive</button>
+      <button type="button" class="btn" sid="btn-delete">Delete</button>
+    </footer>
+  </article>
+</div>
+
+--- edit: open-bank-message
+kind: class-toggle, text-edit, multi
+actor: user
+note: Clicks the Northwind Bank message: it becomes the open one and loses its unread class, the Inbox count drops to 2, and the reading pane shows the bank message.
+---
+<div class="mail" sid="mail">
+  <nav class="folders" aria-label="Folders" sid="folders">
+    <ul>
+      <li class="folder is-selected" sid="f-inbox"><a href="#inbox">Inbox</a> <span class="folder__count" sid="c-inbox">2</span></li>
+      <li class="folder" sid="f-drafts"><a href="#drafts">Drafts</a> <span class="folder__count" sid="c-drafts">1</span></li>
+      <li class="folder" sid="f-archive"><a href="#archive">Archive</a></li>
+      <li class="folder" sid="f-trash"><a href="#trash">Trash</a></li>
+    </ul>
+  </nav>
+  <ul class="messages" aria-label="Messages" sid="messages">
+    <li class="msg msg--unread" sid="m-ferrari"><span class="msg__from">Ines Ferrari</span><span class="msg__subject">Lease renewal for unit 4B</span><time class="msg__time">9:41 AM</time></li>
+    <li class="msg msg--unread" sid="m-ops1"><span class="msg__from">Fleet Ops</span><span class="msg__subject">Weekly route changes</span><time class="msg__time">9:12 AM</time></li>
+    <li class="msg is-open" sid="m-bank"><span class="msg__from">Northwind Bank</span><span class="msg__subject">Your statement is ready</span><time class="msg__time">8:30 AM</time></li>
+    <li class="msg" sid="m-ops2"><span class="msg__from">Fleet Ops</span><span class="msg__subject">Weekly route changes</span><time class="msg__time">Monday</time></li>
+    <li class="msg" sid="m-sam"><span class="msg__from">Sam Okoye</span><span class="msg__subject">Lunch Thursday?</span><time class="msg__time">Sunday</time></li>
+  </ul>
+  <article class="reader" sid="reader">
+    <header class="reader__head">
+      <h2 sid="r-subject">Your statement is ready</h2>
+      <p class="reader__meta" sid="r-meta">Northwind Bank, 8:30 AM</p>
+    </header>
+    <div class="reader__body" sid="r-body">
+      <p sid="r-p1">Your November statement is ready to view in online banking.</p>
+      <p sid="r-p2">The closing balance on 30 November was $4,218.07.</p>
+    </div>
+    <footer class="reader__actions">
+      <button type="button" class="btn" sid="btn-archive">Archive</button>
+      <button type="button" class="btn" sid="btn-delete">Delete</button>
+    </footer>
+  </article>
+</div>
+
+--- edit: archive-open-message
+kind: delete-element, text-edit, replace-subtree
+actor: user
+note: Clicks Archive on the open message: it leaves the message list, the Inbox count drops to 2, and the reading pane is replaced by an empty prompt.
+---
+<div class="mail" sid="mail">
+  <nav class="folders" aria-label="Folders" sid="folders">
+    <ul>
+      <li class="folder is-selected" sid="f-inbox"><a href="#inbox">Inbox</a> <span class="folder__count" sid="c-inbox">2</span></li>
+      <li class="folder" sid="f-drafts"><a href="#drafts">Drafts</a> <span class="folder__count" sid="c-drafts">1</span></li>
+      <li class="folder" sid="f-archive"><a href="#archive">Archive</a></li>
+      <li class="folder" sid="f-trash"><a href="#trash">Trash</a></li>
+    </ul>
+  </nav>
+  <ul class="messages" aria-label="Messages" sid="messages">
+    <li class="msg msg--unread" sid="m-ops1"><span class="msg__from">Fleet Ops</span><span class="msg__subject">Weekly route changes</span><time class="msg__time">9:12 AM</time></li>
+    <li class="msg msg--unread" sid="m-bank"><span class="msg__from">Northwind Bank</span><span class="msg__subject">Your statement is ready</span><time class="msg__time">8:30 AM</time></li>
+    <li class="msg" sid="m-ops2"><span class="msg__from">Fleet Ops</span><span class="msg__subject">Weekly route changes</span><time class="msg__time">Monday</time></li>
+    <li class="msg" sid="m-sam"><span class="msg__from">Sam Okoye</span><span class="msg__subject">Lunch Thursday?</span><time class="msg__time">Sunday</time></li>
+  </ul>
+  <article class="reader reader--empty" sid="reader"><p class="reader__empty" sid="r-empty">Select a message to read it.</p></article>
+</div>
+
+--- edit: new-mail-arrives
+kind: insert-element, text-edit
+actor: app
+note: A new unread message from a doctor's office arrives at the top of the list and the Inbox count goes from 3 to 4.
+---
+<div class="mail" sid="mail">
+  <nav class="folders" aria-label="Folders" sid="folders">
+    <ul>
+      <li class="folder is-selected" sid="f-inbox"><a href="#inbox">Inbox</a> <span class="folder__count" sid="c-inbox">4</span></li>
+      <li class="folder" sid="f-drafts"><a href="#drafts">Drafts</a> <span class="folder__count" sid="c-drafts">1</span></li>
+      <li class="folder" sid="f-archive"><a href="#archive">Archive</a></li>
+      <li class="folder" sid="f-trash"><a href="#trash">Trash</a></li>
+    </ul>
+  </nav>
+  <ul class="messages" aria-label="Messages" sid="messages">
+    <li class="msg msg--unread" sid="m-hale"><span class="msg__from">Dr. Hale's Office</span><span class="msg__subject">Appointment reminder</span><time class="msg__time">10:02 AM</time></li>
+    <li class="msg msg--unread is-open" sid="m-ferrari"><span class="msg__from">Ines Ferrari</span><span class="msg__subject">Lease renewal for unit 4B</span><time class="msg__time">9:41 AM</time></li>
+    <li class="msg msg--unread" sid="m-ops1"><span class="msg__from">Fleet Ops</span><span class="msg__subject">Weekly route changes</span><time class="msg__time">9:12 AM</time></li>
+    <li class="msg msg--unread" sid="m-bank"><span class="msg__from">Northwind Bank</span><span class="msg__subject">Your statement is ready</span><time class="msg__time">8:30 AM</time></li>
+    <li class="msg" sid="m-ops2"><span class="msg__from">Fleet Ops</span><span class="msg__subject">Weekly route changes</span><time class="msg__time">Monday</time></li>
+    <li class="msg" sid="m-sam"><span class="msg__from">Sam Okoye</span><span class="msg__subject">Lunch Thursday?</span><time class="msg__time">Sunday</time></li>
+  </ul>
+  <article class="reader" sid="reader">
+    <header class="reader__head">
+      <h2 sid="r-subject">Lease renewal for unit 4B</h2>
+      <p class="reader__meta" sid="r-meta">Ines Ferrari, 9:41 AM</p>
+    </header>
+    <div class="reader__body" sid="r-body">
+      <p sid="r-p1">Hi Marta, the new lease term starts on 1 February and the rent stays the same.</p>
+      <p sid="r-p2">Could you sign and return the attached copy by Friday?</p>
+    </div>
+    <footer class="reader__actions">
+      <button type="button" class="btn" sid="btn-archive">Archive</button>
+      <button type="button" class="btn" sid="btn-delete">Delete</button>
+    </footer>
+  </article>
+</div>
+
+--- edit: agent-day-headers-and-state-class
+kind: insert-element, class-toggle, multi
+actor: agent
+note: An agent adds Today and Earlier headings inside the message list and renames the msg--unread class to is-unread on every message.
+---
+<div class="mail" sid="mail">
+  <nav class="folders" aria-label="Folders" sid="folders">
+    <ul>
+      <li class="folder is-selected" sid="f-inbox"><a href="#inbox">Inbox</a> <span class="folder__count" sid="c-inbox">3</span></li>
+      <li class="folder" sid="f-drafts"><a href="#drafts">Drafts</a> <span class="folder__count" sid="c-drafts">1</span></li>
+      <li class="folder" sid="f-archive"><a href="#archive">Archive</a></li>
+      <li class="folder" sid="f-trash"><a href="#trash">Trash</a></li>
+    </ul>
+  </nav>
+  <ul class="messages" aria-label="Messages" sid="messages">
+    <li class="msg-day" sid="day-today">Today</li>
+    <li class="msg is-unread is-open" sid="m-ferrari"><span class="msg__from">Ines Ferrari</span><span class="msg__subject">Lease renewal for unit 4B</span><time class="msg__time">9:41 AM</time></li>
+    <li class="msg is-unread" sid="m-ops1"><span class="msg__from">Fleet Ops</span><span class="msg__subject">Weekly route changes</span><time class="msg__time">9:12 AM</time></li>
+    <li class="msg is-unread" sid="m-bank"><span class="msg__from">Northwind Bank</span><span class="msg__subject">Your statement is ready</span><time class="msg__time">8:30 AM</time></li>
+    <li class="msg-day" sid="day-earlier">Earlier</li>
+    <li class="msg" sid="m-ops2"><span class="msg__from">Fleet Ops</span><span class="msg__subject">Weekly route changes</span><time class="msg__time">Monday</time></li>
+    <li class="msg" sid="m-sam"><span class="msg__from">Sam Okoye</span><span class="msg__subject">Lunch Thursday?</span><time class="msg__time">Sunday</time></li>
+  </ul>
+  <article class="reader" sid="reader">
+    <header class="reader__head">
+      <h2 sid="r-subject">Lease renewal for unit 4B</h2>
+      <p class="reader__meta" sid="r-meta">Ines Ferrari, 9:41 AM</p>
+    </header>
+    <div class="reader__body" sid="r-body">
+      <p sid="r-p1">Hi Marta, the new lease term starts on 1 February and the rent stays the same.</p>
+      <p sid="r-p2">Could you sign and return the attached copy by Friday?</p>
+    </div>
+    <footer class="reader__actions">
+      <button type="button" class="btn" sid="btn-archive">Archive</button>
+      <button type="button" class="btn" sid="btn-delete">Delete</button>
+    </footer>
+  </article>
+</div>
+
+--- edit: drag-first-ops-below-bank
+kind: reorder
+actor: user
+note: Drags the 9:12 AM Fleet Ops message below the bank message. The Monday Fleet Ops message has the same sender and subject.
+---
+<div class="mail" sid="mail">
+  <nav class="folders" aria-label="Folders" sid="folders">
+    <ul>
+      <li class="folder is-selected" sid="f-inbox"><a href="#inbox">Inbox</a> <span class="folder__count" sid="c-inbox">3</span></li>
+      <li class="folder" sid="f-drafts"><a href="#drafts">Drafts</a> <span class="folder__count" sid="c-drafts">1</span></li>
+      <li class="folder" sid="f-archive"><a href="#archive">Archive</a></li>
+      <li class="folder" sid="f-trash"><a href="#trash">Trash</a></li>
+    </ul>
+  </nav>
+  <ul class="messages" aria-label="Messages" sid="messages">
+    <li class="msg msg--unread is-open" sid="m-ferrari"><span class="msg__from">Ines Ferrari</span><span class="msg__subject">Lease renewal for unit 4B</span><time class="msg__time">9:41 AM</time></li>
+    <li class="msg msg--unread" sid="m-bank"><span class="msg__from">Northwind Bank</span><span class="msg__subject">Your statement is ready</span><time class="msg__time">8:30 AM</time></li>
+    <li class="msg msg--unread" sid="m-ops1"><span class="msg__from">Fleet Ops</span><span class="msg__subject">Weekly route changes</span><time class="msg__time">9:12 AM</time></li>
+    <li class="msg" sid="m-ops2"><span class="msg__from">Fleet Ops</span><span class="msg__subject">Weekly route changes</span><time class="msg__time">Monday</time></li>
+    <li class="msg" sid="m-sam"><span class="msg__from">Sam Okoye</span><span class="msg__subject">Lunch Thursday?</span><time class="msg__time">Sunday</time></li>
+  </ul>
+  <article class="reader" sid="reader">
+    <header class="reader__head">
+      <h2 sid="r-subject">Lease renewal for unit 4B</h2>
+      <p class="reader__meta" sid="r-meta">Ines Ferrari, 9:41 AM</p>
+    </header>
+    <div class="reader__body" sid="r-body">
+      <p sid="r-p1">Hi Marta, the new lease term starts on 1 February and the rent stays the same.</p>
+      <p sid="r-p2">Could you sign and return the attached copy by Friday?</p>
+    </div>
+    <footer class="reader__actions">
+      <button type="button" class="btn" sid="btn-archive">Archive</button>
+      <button type="button" class="btn" sid="btn-delete">Delete</button>
+    </footer>
+  </article>
+</div>
+
+--- edit: editor-count-aria-labels
+kind: attr-change
+actor: editor
+note: A developer adds an aria-label to the Inbox and Drafts counters that repeats the number in words.
+---
+<div class="mail" sid="mail">
+  <nav class="folders" aria-label="Folders" sid="folders">
+    <ul>
+      <li class="folder is-selected" sid="f-inbox"><a href="#inbox">Inbox</a> <span class="folder__count" aria-label="3 unread" sid="c-inbox">3</span></li>
+      <li class="folder" sid="f-drafts"><a href="#drafts">Drafts</a> <span class="folder__count" aria-label="1 draft" sid="c-drafts">1</span></li>
+      <li class="folder" sid="f-archive"><a href="#archive">Archive</a></li>
+      <li class="folder" sid="f-trash"><a href="#trash">Trash</a></li>
+    </ul>
+  </nav>
+  <ul class="messages" aria-label="Messages" sid="messages">
+    <li class="msg msg--unread is-open" sid="m-ferrari"><span class="msg__from">Ines Ferrari</span><span class="msg__subject">Lease renewal for unit 4B</span><time class="msg__time">9:41 AM</time></li>
+    <li class="msg msg--unread" sid="m-ops1"><span class="msg__from">Fleet Ops</span><span class="msg__subject">Weekly route changes</span><time class="msg__time">9:12 AM</time></li>
+    <li class="msg msg--unread" sid="m-bank"><span class="msg__from">Northwind Bank</span><span class="msg__subject">Your statement is ready</span><time class="msg__time">8:30 AM</time></li>
+    <li class="msg" sid="m-ops2"><span class="msg__from">Fleet Ops</span><span class="msg__subject">Weekly route changes</span><time class="msg__time">Monday</time></li>
+    <li class="msg" sid="m-sam"><span class="msg__from">Sam Okoye</span><span class="msg__subject">Lunch Thursday?</span><time class="msg__time">Sunday</time></li>
+  </ul>
+  <article class="reader" sid="reader">
+    <header class="reader__head">
+      <h2 sid="r-subject">Lease renewal for unit 4B</h2>
+      <p class="reader__meta" sid="r-meta">Ines Ferrari, 9:41 AM</p>
+    </header>
+    <div class="reader__body" sid="r-body">
+      <p sid="r-p1">Hi Marta, the new lease term starts on 1 February and the rent stays the same.</p>
+      <p sid="r-p2">Could you sign and return the attached copy by Friday?</p>
+    </div>
+    <footer class="reader__actions">
+      <button type="button" class="btn" sid="btn-archive">Archive</button>
+      <button type="button" class="btn" sid="btn-delete">Delete</button>
+    </footer>
+  </article>
+</div>
+
+--- both: new-mail-arrives + drag-first-ops-below-bank
+<div class="mail" sid="mail">
+  <nav class="folders" aria-label="Folders" sid="folders">
+    <ul>
+      <li class="folder is-selected" sid="f-inbox"><a href="#inbox">Inbox</a> <span class="folder__count" sid="c-inbox">4</span></li>
+      <li class="folder" sid="f-drafts"><a href="#drafts">Drafts</a> <span class="folder__count" sid="c-drafts">1</span></li>
+      <li class="folder" sid="f-archive"><a href="#archive">Archive</a></li>
+      <li class="folder" sid="f-trash"><a href="#trash">Trash</a></li>
+    </ul>
+  </nav>
+  <ul class="messages" aria-label="Messages" sid="messages">
+    <li class="msg msg--unread" sid="m-hale"><span class="msg__from">Dr. Hale's Office</span><span class="msg__subject">Appointment reminder</span><time class="msg__time">10:02 AM</time></li>
+    <li class="msg msg--unread is-open" sid="m-ferrari"><span class="msg__from">Ines Ferrari</span><span class="msg__subject">Lease renewal for unit 4B</span><time class="msg__time">9:41 AM</time></li>
+    <li class="msg msg--unread" sid="m-bank"><span class="msg__from">Northwind Bank</span><span class="msg__subject">Your statement is ready</span><time class="msg__time">8:30 AM</time></li>
+    <li class="msg msg--unread" sid="m-ops1"><span class="msg__from">Fleet Ops</span><span class="msg__subject">Weekly route changes</span><time class="msg__time">9:12 AM</time></li>
+    <li class="msg" sid="m-ops2"><span class="msg__from">Fleet Ops</span><span class="msg__subject">Weekly route changes</span><time class="msg__time">Monday</time></li>
+    <li class="msg" sid="m-sam"><span class="msg__from">Sam Okoye</span><span class="msg__subject">Lunch Thursday?</span><time class="msg__time">Sunday</time></li>
+  </ul>
+  <article class="reader" sid="reader">
+    <header class="reader__head">
+      <h2 sid="r-subject">Lease renewal for unit 4B</h2>
+      <p class="reader__meta" sid="r-meta">Ines Ferrari, 9:41 AM</p>
+    </header>
+    <div class="reader__body" sid="r-body">
+      <p sid="r-p1">Hi Marta, the new lease term starts on 1 February and the rent stays the same.</p>
+      <p sid="r-p2">Could you sign and return the attached copy by Friday?</p>
+    </div>
+    <footer class="reader__actions">
+      <button type="button" class="btn" sid="btn-archive">Archive</button>
+      <button type="button" class="btn" sid="btn-delete">Delete</button>
+    </footer>
+  </article>
+</div>

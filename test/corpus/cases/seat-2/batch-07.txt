@@ -1,0 +1,928 @@
+=== base: pr-review-threads-done-replies
+context: Two review threads on a pull request page, on the same file, with replies that say "Done" and "+1" and relative times on every comment.
+tags: comments, identical-text, relative-times, pretty-printed
+
+--- before
+<div class="review">
+  <div class="thread" sid="th-null">
+    <p class="thread__file"><code>src/cart/total.ts</code> line 42</p>
+    <div class="comment" sid="cm-1">
+      <header><b>mkovacs</b> <time datetime="2026-12-11T13:58">4 min ago</time></header>
+      <p>This can be <code>undefined</code> when the cart is empty. Guard it?</p>
+    </div>
+    <div class="comment" sid="cm-2">
+      <header><b>jdiaz</b> <time datetime="2026-12-11T14:00">2 min ago</time></header>
+      <p>Done</p>
+    </div>
+    <div class="thread__actions"><button class="resolve">Resolve conversation</button></div>
+  </div>
+  <div class="thread" sid="th-name">
+    <p class="thread__file"><code>src/cart/total.ts</code> line 57</p>
+    <div class="comment" sid="cm-3">
+      <header><b>mkovacs</b> <time datetime="2026-12-11T13:59">3 min ago</time></header>
+      <p>Rename <code>tmp</code> to <code>subtotal</code>?</p>
+    </div>
+    <div class="comment" sid="cm-4">
+      <header><b>akim</b> <time datetime="2026-12-11T14:01">1 min ago</time></header>
+      <p>+1</p>
+    </div>
+    <div class="thread__actions"><button class="resolve">Resolve conversation</button></div>
+  </div>
+</div>
+
+--- edit: jdiaz-replies-done-on-naming
+kind: insert-element
+actor: user
+note: jdiaz replies "Done" in the second thread, a comment identical in text to his reply in the first thread.
+---
+<div class="review">
+  <div class="thread" sid="th-null">
+    <p class="thread__file"><code>src/cart/total.ts</code> line 42</p>
+    <div class="comment" sid="cm-1">
+      <header><b>mkovacs</b> <time datetime="2026-12-11T13:58">4 min ago</time></header>
+      <p>This can be <code>undefined</code> when the cart is empty. Guard it?</p>
+    </div>
+    <div class="comment" sid="cm-2">
+      <header><b>jdiaz</b> <time datetime="2026-12-11T14:00">2 min ago</time></header>
+      <p>Done</p>
+    </div>
+    <div class="thread__actions"><button class="resolve">Resolve conversation</button></div>
+  </div>
+  <div class="thread" sid="th-name">
+    <p class="thread__file"><code>src/cart/total.ts</code> line 57</p>
+    <div class="comment" sid="cm-3">
+      <header><b>mkovacs</b> <time datetime="2026-12-11T13:59">3 min ago</time></header>
+      <p>Rename <code>tmp</code> to <code>subtotal</code>?</p>
+    </div>
+    <div class="comment" sid="cm-4">
+      <header><b>akim</b> <time datetime="2026-12-11T14:01">1 min ago</time></header>
+      <p>+1</p>
+    </div>
+    <div class="comment" sid="cm-6">
+      <header><b>jdiaz</b> <time datetime="2026-12-11T14:02">just now</time></header>
+      <p>Done</p>
+    </div>
+    <div class="thread__actions"><button class="resolve">Resolve conversation</button></div>
+  </div>
+</div>
+
+--- edit: resolve-null-thread
+kind: class-toggle, text-edit
+actor: user
+note: mkovacs resolves the first thread; it gets an is-resolved class and its button now says "Unresolve conversation".
+---
+<div class="review">
+  <div class="thread is-resolved" sid="th-null">
+    <p class="thread__file"><code>src/cart/total.ts</code> line 42</p>
+    <div class="comment" sid="cm-1">
+      <header><b>mkovacs</b> <time datetime="2026-12-11T13:58">4 min ago</time></header>
+      <p>This can be <code>undefined</code> when the cart is empty. Guard it?</p>
+    </div>
+    <div class="comment" sid="cm-2">
+      <header><b>jdiaz</b> <time datetime="2026-12-11T14:00">2 min ago</time></header>
+      <p>Done</p>
+    </div>
+    <div class="thread__actions"><button class="resolve">Unresolve conversation</button></div>
+  </div>
+  <div class="thread" sid="th-name">
+    <p class="thread__file"><code>src/cart/total.ts</code> line 57</p>
+    <div class="comment" sid="cm-3">
+      <header><b>mkovacs</b> <time datetime="2026-12-11T13:59">3 min ago</time></header>
+      <p>Rename <code>tmp</code> to <code>subtotal</code>?</p>
+    </div>
+    <div class="comment" sid="cm-4">
+      <header><b>akim</b> <time datetime="2026-12-11T14:01">1 min ago</time></header>
+      <p>+1</p>
+    </div>
+    <div class="thread__actions"><button class="resolve">Resolve conversation</button></div>
+  </div>
+</div>
+
+--- edit: relative-times-tick
+kind: text-edit
+actor: app
+note: A minute passes and the page script adds one minute to every relative time.
+---
+<div class="review">
+  <div class="thread" sid="th-null">
+    <p class="thread__file"><code>src/cart/total.ts</code> line 42</p>
+    <div class="comment" sid="cm-1">
+      <header><b>mkovacs</b> <time datetime="2026-12-11T13:58">5 min ago</time></header>
+      <p>This can be <code>undefined</code> when the cart is empty. Guard it?</p>
+    </div>
+    <div class="comment" sid="cm-2">
+      <header><b>jdiaz</b> <time datetime="2026-12-11T14:00">3 min ago</time></header>
+      <p>Done</p>
+    </div>
+    <div class="thread__actions"><button class="resolve">Resolve conversation</button></div>
+  </div>
+  <div class="thread" sid="th-name">
+    <p class="thread__file"><code>src/cart/total.ts</code> line 57</p>
+    <div class="comment" sid="cm-3">
+      <header><b>mkovacs</b> <time datetime="2026-12-11T13:59">4 min ago</time></header>
+      <p>Rename <code>tmp</code> to <code>subtotal</code>?</p>
+    </div>
+    <div class="comment" sid="cm-4">
+      <header><b>akim</b> <time datetime="2026-12-11T14:01">2 min ago</time></header>
+      <p>+1</p>
+    </div>
+    <div class="thread__actions"><button class="resolve">Resolve conversation</button></div>
+  </div>
+</div>
+
+--- edit: edit-first-comment
+kind: text-delete, insert-element
+actor: user
+note: mkovacs edits his first comment and deletes the words "when the cart is empty"; the header gains an "edited" marker.
+---
+<div class="review">
+  <div class="thread" sid="th-null">
+    <p class="thread__file"><code>src/cart/total.ts</code> line 42</p>
+    <div class="comment" sid="cm-1">
+      <header><b>mkovacs</b> <time datetime="2026-12-11T13:58">4 min ago</time> <span class="edited">edited</span></header>
+      <p>This can be <code>undefined</code>. Guard it?</p>
+    </div>
+    <div class="comment" sid="cm-2">
+      <header><b>jdiaz</b> <time datetime="2026-12-11T14:00">2 min ago</time></header>
+      <p>Done</p>
+    </div>
+    <div class="thread__actions"><button class="resolve">Resolve conversation</button></div>
+  </div>
+  <div class="thread" sid="th-name">
+    <p class="thread__file"><code>src/cart/total.ts</code> line 57</p>
+    <div class="comment" sid="cm-3">
+      <header><b>mkovacs</b> <time datetime="2026-12-11T13:59">3 min ago</time></header>
+      <p>Rename <code>tmp</code> to <code>subtotal</code>?</p>
+    </div>
+    <div class="comment" sid="cm-4">
+      <header><b>akim</b> <time datetime="2026-12-11T14:01">1 min ago</time></header>
+      <p>+1</p>
+    </div>
+    <div class="thread__actions"><button class="resolve">Resolve conversation</button></div>
+  </div>
+</div>
+
+--- edit: akim-deletes-plus-one
+kind: delete-element
+actor: user
+note: akim deletes his "+1" comment.
+---
+<div class="review">
+  <div class="thread" sid="th-null">
+    <p class="thread__file"><code>src/cart/total.ts</code> line 42</p>
+    <div class="comment" sid="cm-1">
+      <header><b>mkovacs</b> <time datetime="2026-12-11T13:58">4 min ago</time></header>
+      <p>This can be <code>undefined</code> when the cart is empty. Guard it?</p>
+    </div>
+    <div class="comment" sid="cm-2">
+      <header><b>jdiaz</b> <time datetime="2026-12-11T14:00">2 min ago</time></header>
+      <p>Done</p>
+    </div>
+    <div class="thread__actions"><button class="resolve">Resolve conversation</button></div>
+  </div>
+  <div class="thread" sid="th-name">
+    <p class="thread__file"><code>src/cart/total.ts</code> line 57</p>
+    <div class="comment" sid="cm-3">
+      <header><b>mkovacs</b> <time datetime="2026-12-11T13:59">3 min ago</time></header>
+      <p>Rename <code>tmp</code> to <code>subtotal</code>?</p>
+    </div>
+    <div class="thread__actions"><button class="resolve">Resolve conversation</button></div>
+  </div>
+</div>
+
+--- edit: agent-bem-and-meta-divs
+kind: attr-change, retag
+actor: agent
+note: An agent renames the comment class to review-comment and turns each comment header into a div with a meta class.
+---
+<div class="review">
+  <div class="thread" sid="th-null">
+    <p class="thread__file"><code>src/cart/total.ts</code> line 42</p>
+    <div class="review-comment" sid="cm-1">
+      <div class="review-comment__meta"><b>mkovacs</b> <time datetime="2026-12-11T13:58">4 min ago</time></div>
+      <p>This can be <code>undefined</code> when the cart is empty. Guard it?</p>
+    </div>
+    <div class="review-comment" sid="cm-2">
+      <div class="review-comment__meta"><b>jdiaz</b> <time datetime="2026-12-11T14:00">2 min ago</time></div>
+      <p>Done</p>
+    </div>
+    <div class="thread__actions"><button class="resolve">Resolve conversation</button></div>
+  </div>
+  <div class="thread" sid="th-name">
+    <p class="thread__file"><code>src/cart/total.ts</code> line 57</p>
+    <div class="review-comment" sid="cm-3">
+      <div class="review-comment__meta"><b>mkovacs</b> <time datetime="2026-12-11T13:59">3 min ago</time></div>
+      <p>Rename <code>tmp</code> to <code>subtotal</code>?</p>
+    </div>
+    <div class="review-comment" sid="cm-4">
+      <div class="review-comment__meta"><b>akim</b> <time datetime="2026-12-11T14:01">1 min ago</time></div>
+      <p>+1</p>
+    </div>
+    <div class="thread__actions"><button class="resolve">Resolve conversation</button></div>
+  </div>
+</div>
+
+--- both: jdiaz-replies-done-on-naming + resolve-null-thread
+<div class="review">
+  <div class="thread is-resolved" sid="th-null">
+    <p class="thread__file"><code>src/cart/total.ts</code> line 42</p>
+    <div class="comment" sid="cm-1">
+      <header><b>mkovacs</b> <time datetime="2026-12-11T13:58">4 min ago</time></header>
+      <p>This can be <code>undefined</code> when the cart is empty. Guard it?</p>
+    </div>
+    <div class="comment" sid="cm-2">
+      <header><b>jdiaz</b> <time datetime="2026-12-11T14:00">2 min ago</time></header>
+      <p>Done</p>
+    </div>
+    <div class="thread__actions"><button class="resolve">Unresolve conversation</button></div>
+  </div>
+  <div class="thread" sid="th-name">
+    <p class="thread__file"><code>src/cart/total.ts</code> line 57</p>
+    <div class="comment" sid="cm-3">
+      <header><b>mkovacs</b> <time datetime="2026-12-11T13:59">3 min ago</time></header>
+      <p>Rename <code>tmp</code> to <code>subtotal</code>?</p>
+    </div>
+    <div class="comment" sid="cm-4">
+      <header><b>akim</b> <time datetime="2026-12-11T14:01">1 min ago</time></header>
+      <p>+1</p>
+    </div>
+    <div class="comment" sid="cm-6">
+      <header><b>jdiaz</b> <time datetime="2026-12-11T14:02">just now</time></header>
+      <p>Done</p>
+    </div>
+    <div class="thread__actions"><button class="resolve">Resolve conversation</button></div>
+  </div>
+</div>
+
+=== base: recipe-blog-comment-replies
+context: Comment section under a recipe blog post in WordPress-style markup: threaded replies in nested ol.children lists, several of which just say "Thanks!".
+tags: comments, nested-lists, compact, identical-text, wordpress-markup
+
+--- before
+<ol class="comment-list"><li class="comment depth-1" sid="wp-101"><article class="comment-body"><footer class="comment-meta"><b class="fn">Rosa M.</b> <time>Dec 9</time></footer><p>Made this with oat milk and it still set perfectly.</p><a class="reply" href="#respond" data-replyto="101">Reply</a></article><ol class="children"><li class="comment depth-2 bypostauthor" sid="wp-102"><article class="comment-body"><footer class="comment-meta"><b class="fn">Nadia (author)</b> <time>Dec 9</time></footer><p>Thanks!</p><a class="reply" href="#respond" data-replyto="102">Reply</a></article></li></ol></li>
+<li class="comment depth-1" sid="wp-103"><article class="comment-body"><footer class="comment-meta"><b class="fn">Ben</b> <time>Dec 10</time></footer><p>Can I freeze it?</p><a class="reply" href="#respond" data-replyto="103">Reply</a></article><ol class="children"><li class="comment depth-2 bypostauthor" sid="wp-104"><article class="comment-body"><footer class="comment-meta"><b class="fn">Nadia (author)</b> <time>Dec 10</time></footer><p>Yes, up to a month.</p><a class="reply" href="#respond" data-replyto="104">Reply</a></article></li><li class="comment depth-2" sid="wp-105"><article class="comment-body"><footer class="comment-meta"><b class="fn">Ben</b> <time>Dec 10</time></footer><p>Thanks!</p><a class="reply" href="#respond" data-replyto="105">Reply</a></article></li></ol></li>
+<li class="comment depth-1" sid="wp-106"><article class="comment-body"><footer class="comment-meta"><b class="fn">Mei</b> <time>Dec 11</time></footer><p>Loved it, thanks for sharing.</p><a class="reply" href="#respond" data-replyto="106">Reply</a></article></li></ol>
+
+--- edit: author-thanks-mei
+kind: insert-element
+actor: user
+note: The author replies "Thanks!" to Mei, which creates a children list under Mei's comment.
+---
+<ol class="comment-list"><li class="comment depth-1" sid="wp-101"><article class="comment-body"><footer class="comment-meta"><b class="fn">Rosa M.</b> <time>Dec 9</time></footer><p>Made this with oat milk and it still set perfectly.</p><a class="reply" href="#respond" data-replyto="101">Reply</a></article><ol class="children"><li class="comment depth-2 bypostauthor" sid="wp-102"><article class="comment-body"><footer class="comment-meta"><b class="fn">Nadia (author)</b> <time>Dec 9</time></footer><p>Thanks!</p><a class="reply" href="#respond" data-replyto="102">Reply</a></article></li></ol></li>
+<li class="comment depth-1" sid="wp-103"><article class="comment-body"><footer class="comment-meta"><b class="fn">Ben</b> <time>Dec 10</time></footer><p>Can I freeze it?</p><a class="reply" href="#respond" data-replyto="103">Reply</a></article><ol class="children"><li class="comment depth-2 bypostauthor" sid="wp-104"><article class="comment-body"><footer class="comment-meta"><b class="fn">Nadia (author)</b> <time>Dec 10</time></footer><p>Yes, up to a month.</p><a class="reply" href="#respond" data-replyto="104">Reply</a></article></li><li class="comment depth-2" sid="wp-105"><article class="comment-body"><footer class="comment-meta"><b class="fn">Ben</b> <time>Dec 10</time></footer><p>Thanks!</p><a class="reply" href="#respond" data-replyto="105">Reply</a></article></li></ol></li>
+<li class="comment depth-1" sid="wp-106"><article class="comment-body"><footer class="comment-meta"><b class="fn">Mei</b> <time>Dec 11</time></footer><p>Loved it, thanks for sharing.</p><a class="reply" href="#respond" data-replyto="106">Reply</a></article><ol class="children"><li class="comment depth-2 bypostauthor" sid="wp-107"><article class="comment-body"><footer class="comment-meta"><b class="fn">Nadia (author)</b> <time>Dec 11</time></footer><p>Thanks!</p><a class="reply" href="#respond" data-replyto="107">Reply</a></article></li></ol></li></ol>
+
+--- edit: moderator-removes-ben-thanks
+kind: delete-element
+actor: user
+note: The moderator removes Ben's "Thanks!" reply, leaving the author's identical "Thanks!" under Rosa in place.
+---
+<ol class="comment-list"><li class="comment depth-1" sid="wp-101"><article class="comment-body"><footer class="comment-meta"><b class="fn">Rosa M.</b> <time>Dec 9</time></footer><p>Made this with oat milk and it still set perfectly.</p><a class="reply" href="#respond" data-replyto="101">Reply</a></article><ol class="children"><li class="comment depth-2 bypostauthor" sid="wp-102"><article class="comment-body"><footer class="comment-meta"><b class="fn">Nadia (author)</b> <time>Dec 9</time></footer><p>Thanks!</p><a class="reply" href="#respond" data-replyto="102">Reply</a></article></li></ol></li>
+<li class="comment depth-1" sid="wp-103"><article class="comment-body"><footer class="comment-meta"><b class="fn">Ben</b> <time>Dec 10</time></footer><p>Can I freeze it?</p><a class="reply" href="#respond" data-replyto="103">Reply</a></article><ol class="children"><li class="comment depth-2 bypostauthor" sid="wp-104"><article class="comment-body"><footer class="comment-meta"><b class="fn">Nadia (author)</b> <time>Dec 10</time></footer><p>Yes, up to a month.</p><a class="reply" href="#respond" data-replyto="104">Reply</a></article></li></ol></li>
+<li class="comment depth-1" sid="wp-106"><article class="comment-body"><footer class="comment-meta"><b class="fn">Mei</b> <time>Dec 11</time></footer><p>Loved it, thanks for sharing.</p><a class="reply" href="#respond" data-replyto="106">Reply</a></article></li></ol>
+
+--- edit: load-older-comments
+kind: insert-element
+actor: user
+note: Clicks "Older comments"; the script inserts an older thread, a question and the author's reply, at the top of the list.
+---
+<ol class="comment-list"><li class="comment depth-1" sid="wp-099"><article class="comment-body"><footer class="comment-meta"><b class="fn">Theo</b> <time>Dec 8</time></footer><p>Is the gelatin powdered or sheets?</p><a class="reply" href="#respond" data-replyto="099">Reply</a></article><ol class="children"><li class="comment depth-2 bypostauthor" sid="wp-100"><article class="comment-body"><footer class="comment-meta"><b class="fn">Nadia (author)</b> <time>Dec 8</time></footer><p>Powdered, one packet.</p><a class="reply" href="#respond" data-replyto="100">Reply</a></article></li></ol></li>
+<li class="comment depth-1" sid="wp-101"><article class="comment-body"><footer class="comment-meta"><b class="fn">Rosa M.</b> <time>Dec 9</time></footer><p>Made this with oat milk and it still set perfectly.</p><a class="reply" href="#respond" data-replyto="101">Reply</a></article><ol class="children"><li class="comment depth-2 bypostauthor" sid="wp-102"><article class="comment-body"><footer class="comment-meta"><b class="fn">Nadia (author)</b> <time>Dec 9</time></footer><p>Thanks!</p><a class="reply" href="#respond" data-replyto="102">Reply</a></article></li></ol></li>
+<li class="comment depth-1" sid="wp-103"><article class="comment-body"><footer class="comment-meta"><b class="fn">Ben</b> <time>Dec 10</time></footer><p>Can I freeze it?</p><a class="reply" href="#respond" data-replyto="103">Reply</a></article><ol class="children"><li class="comment depth-2 bypostauthor" sid="wp-104"><article class="comment-body"><footer class="comment-meta"><b class="fn">Nadia (author)</b> <time>Dec 10</time></footer><p>Yes, up to a month.</p><a class="reply" href="#respond" data-replyto="104">Reply</a></article></li><li class="comment depth-2" sid="wp-105"><article class="comment-body"><footer class="comment-meta"><b class="fn">Ben</b> <time>Dec 10</time></footer><p>Thanks!</p><a class="reply" href="#respond" data-replyto="105">Reply</a></article></li></ol></li>
+<li class="comment depth-1" sid="wp-106"><article class="comment-body"><footer class="comment-meta"><b class="fn">Mei</b> <time>Dec 11</time></footer><p>Loved it, thanks for sharing.</p><a class="reply" href="#respond" data-replyto="106">Reply</a></article></li></ol>
+
+--- edit: agent-adds-comment-ids
+kind: id-change
+actor: agent
+note: An agent adds WordPress-style id="comment-NNN" anchors to every comment so reply links can target them.
+---
+<ol class="comment-list"><li class="comment depth-1" id="comment-101" sid="wp-101"><article class="comment-body"><footer class="comment-meta"><b class="fn">Rosa M.</b> <time>Dec 9</time></footer><p>Made this with oat milk and it still set perfectly.</p><a class="reply" href="#respond" data-replyto="101">Reply</a></article><ol class="children"><li class="comment depth-2 bypostauthor" id="comment-102" sid="wp-102"><article class="comment-body"><footer class="comment-meta"><b class="fn">Nadia (author)</b> <time>Dec 9</time></footer><p>Thanks!</p><a class="reply" href="#respond" data-replyto="102">Reply</a></article></li></ol></li>
+<li class="comment depth-1" id="comment-103" sid="wp-103"><article class="comment-body"><footer class="comment-meta"><b class="fn">Ben</b> <time>Dec 10</time></footer><p>Can I freeze it?</p><a class="reply" href="#respond" data-replyto="103">Reply</a></article><ol class="children"><li class="comment depth-2 bypostauthor" id="comment-104" sid="wp-104"><article class="comment-body"><footer class="comment-meta"><b class="fn">Nadia (author)</b> <time>Dec 10</time></footer><p>Yes, up to a month.</p><a class="reply" href="#respond" data-replyto="104">Reply</a></article></li><li class="comment depth-2" id="comment-105" sid="wp-105"><article class="comment-body"><footer class="comment-meta"><b class="fn">Ben</b> <time>Dec 10</time></footer><p>Thanks!</p><a class="reply" href="#respond" data-replyto="105">Reply</a></article></li></ol></li>
+<li class="comment depth-1" id="comment-106" sid="wp-106"><article class="comment-body"><footer class="comment-meta"><b class="fn">Mei</b> <time>Dec 11</time></footer><p>Loved it, thanks for sharing.</p><a class="reply" href="#respond" data-replyto="106">Reply</a></article></li></ol>
+
+--- edit: editor-formats-template
+kind: reformat
+actor: editor
+note: A theme developer formats the saved markup, one block element per line.
+---
+<ol class="comment-list">
+  <li class="comment depth-1" sid="wp-101">
+    <article class="comment-body">
+      <footer class="comment-meta"><b class="fn">Rosa M.</b> <time>Dec 9</time></footer>
+      <p>Made this with oat milk and it still set perfectly.</p>
+      <a class="reply" href="#respond" data-replyto="101">Reply</a>
+    </article>
+    <ol class="children">
+      <li class="comment depth-2 bypostauthor" sid="wp-102">
+        <article class="comment-body">
+          <footer class="comment-meta"><b class="fn">Nadia (author)</b> <time>Dec 9</time></footer>
+          <p>Thanks!</p>
+          <a class="reply" href="#respond" data-replyto="102">Reply</a>
+        </article>
+      </li>
+    </ol>
+  </li>
+  <li class="comment depth-1" sid="wp-103">
+    <article class="comment-body">
+      <footer class="comment-meta"><b class="fn">Ben</b> <time>Dec 10</time></footer>
+      <p>Can I freeze it?</p>
+      <a class="reply" href="#respond" data-replyto="103">Reply</a>
+    </article>
+    <ol class="children">
+      <li class="comment depth-2 bypostauthor" sid="wp-104">
+        <article class="comment-body">
+          <footer class="comment-meta"><b class="fn">Nadia (author)</b> <time>Dec 10</time></footer>
+          <p>Yes, up to a month.</p>
+          <a class="reply" href="#respond" data-replyto="104">Reply</a>
+        </article>
+      </li>
+      <li class="comment depth-2" sid="wp-105">
+        <article class="comment-body">
+          <footer class="comment-meta"><b class="fn">Ben</b> <time>Dec 10</time></footer>
+          <p>Thanks!</p>
+          <a class="reply" href="#respond" data-replyto="105">Reply</a>
+        </article>
+      </li>
+    </ol>
+  </li>
+  <li class="comment depth-1" sid="wp-106">
+    <article class="comment-body">
+      <footer class="comment-meta"><b class="fn">Mei</b> <time>Dec 11</time></footer>
+      <p>Loved it, thanks for sharing.</p>
+      <a class="reply" href="#respond" data-replyto="106">Reply</a>
+    </article>
+  </li>
+</ol>
+
+--- edit: rosa-edits-comment
+kind: text-insert
+actor: user
+note: Rosa edits her comment to add that she used agar instead of gelatin.
+---
+<ol class="comment-list"><li class="comment depth-1" sid="wp-101"><article class="comment-body"><footer class="comment-meta"><b class="fn">Rosa M.</b> <time>Dec 9</time></footer><p>Made this with oat milk and agar instead of gelatin and it still set perfectly.</p><a class="reply" href="#respond" data-replyto="101">Reply</a></article><ol class="children"><li class="comment depth-2 bypostauthor" sid="wp-102"><article class="comment-body"><footer class="comment-meta"><b class="fn">Nadia (author)</b> <time>Dec 9</time></footer><p>Thanks!</p><a class="reply" href="#respond" data-replyto="102">Reply</a></article></li></ol></li>
+<li class="comment depth-1" sid="wp-103"><article class="comment-body"><footer class="comment-meta"><b class="fn">Ben</b> <time>Dec 10</time></footer><p>Can I freeze it?</p><a class="reply" href="#respond" data-replyto="103">Reply</a></article><ol class="children"><li class="comment depth-2 bypostauthor" sid="wp-104"><article class="comment-body"><footer class="comment-meta"><b class="fn">Nadia (author)</b> <time>Dec 10</time></footer><p>Yes, up to a month.</p><a class="reply" href="#respond" data-replyto="104">Reply</a></article></li><li class="comment depth-2" sid="wp-105"><article class="comment-body"><footer class="comment-meta"><b class="fn">Ben</b> <time>Dec 10</time></footer><p>Thanks!</p><a class="reply" href="#respond" data-replyto="105">Reply</a></article></li></ol></li>
+<li class="comment depth-1" sid="wp-106"><article class="comment-body"><footer class="comment-meta"><b class="fn">Mei</b> <time>Dec 11</time></footer><p>Loved it, thanks for sharing.</p><a class="reply" href="#respond" data-replyto="106">Reply</a></article></li></ol>
+
+--- both: author-thanks-mei + rosa-edits-comment
+<ol class="comment-list"><li class="comment depth-1" sid="wp-101"><article class="comment-body"><footer class="comment-meta"><b class="fn">Rosa M.</b> <time>Dec 9</time></footer><p>Made this with oat milk and agar instead of gelatin and it still set perfectly.</p><a class="reply" href="#respond" data-replyto="101">Reply</a></article><ol class="children"><li class="comment depth-2 bypostauthor" sid="wp-102"><article class="comment-body"><footer class="comment-meta"><b class="fn">Nadia (author)</b> <time>Dec 9</time></footer><p>Thanks!</p><a class="reply" href="#respond" data-replyto="102">Reply</a></article></li></ol></li>
+<li class="comment depth-1" sid="wp-103"><article class="comment-body"><footer class="comment-meta"><b class="fn">Ben</b> <time>Dec 10</time></footer><p>Can I freeze it?</p><a class="reply" href="#respond" data-replyto="103">Reply</a></article><ol class="children"><li class="comment depth-2 bypostauthor" sid="wp-104"><article class="comment-body"><footer class="comment-meta"><b class="fn">Nadia (author)</b> <time>Dec 10</time></footer><p>Yes, up to a month.</p><a class="reply" href="#respond" data-replyto="104">Reply</a></article></li><li class="comment depth-2" sid="wp-105"><article class="comment-body"><footer class="comment-meta"><b class="fn">Ben</b> <time>Dec 10</time></footer><p>Thanks!</p><a class="reply" href="#respond" data-replyto="105">Reply</a></article></li></ol></li>
+<li class="comment depth-1" sid="wp-106"><article class="comment-body"><footer class="comment-meta"><b class="fn">Mei</b> <time>Dec 11</time></footer><p>Loved it, thanks for sharing.</p><a class="reply" href="#respond" data-replyto="106">Reply</a></article><ol class="children"><li class="comment depth-2 bypostauthor" sid="wp-107"><article class="comment-body"><footer class="comment-meta"><b class="fn">Nadia (author)</b> <time>Dec 11</time></footer><p>Thanks!</p><a class="reply" href="#respond" data-replyto="107">Reply</a></article></li></ol></li></ol>
+
+=== base: design-file-comment-pins
+context: Comment panel of a design tool: numbered pin threads grouped into Open and Resolved, where three threads end with the same reply "Done" from the same person.
+tags: comments, identical-text, grouped, derived-counts, pretty-printed
+
+--- before
+<aside class="comments-panel">
+  <section class="comments-panel__group" sid="grp-open">
+    <h4>Open <span class="badge">3</span></h4>
+    <article class="pin-thread" sid="pin-1">
+      <span class="pin">1</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-1a"><b>Lea</b> Logo feels too close to the nav.</p>
+        <p class="msg" sid="m-1b"><b>Omar</b> Done</p>
+      </div>
+    </article>
+    <article class="pin-thread" sid="pin-2">
+      <span class="pin">2</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-2a"><b>Lea</b> Use the brand green here, not teal.</p>
+        <p class="msg" sid="m-2b"><b>Omar</b> Done</p>
+      </div>
+    </article>
+    <article class="pin-thread" sid="pin-3">
+      <span class="pin">3</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-3a"><b>Lea</b> Is this headline copy final?</p>
+      </div>
+    </article>
+  </section>
+  <section class="comments-panel__group" sid="grp-resolved">
+    <h4>Resolved <span class="badge">1</span></h4>
+    <article class="pin-thread is-resolved" sid="pin-4">
+      <span class="pin">4</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-4a"><b>Lea</b> Button radius should be 4px.</p>
+        <p class="msg" sid="m-4b"><b>Omar</b> Done</p>
+      </div>
+    </article>
+  </section>
+</aside>
+
+--- edit: resolve-pin-2
+kind: move-cross-parent, class-toggle, text-edit
+actor: user
+note: Lea resolves pin 2; it moves to the top of Resolved with an is-resolved class and both badges change.
+---
+<aside class="comments-panel">
+  <section class="comments-panel__group" sid="grp-open">
+    <h4>Open <span class="badge">2</span></h4>
+    <article class="pin-thread" sid="pin-1">
+      <span class="pin">1</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-1a"><b>Lea</b> Logo feels too close to the nav.</p>
+        <p class="msg" sid="m-1b"><b>Omar</b> Done</p>
+      </div>
+    </article>
+    <article class="pin-thread" sid="pin-3">
+      <span class="pin">3</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-3a"><b>Lea</b> Is this headline copy final?</p>
+      </div>
+    </article>
+  </section>
+  <section class="comments-panel__group" sid="grp-resolved">
+    <h4>Resolved <span class="badge">2</span></h4>
+    <article class="pin-thread is-resolved" sid="pin-2">
+      <span class="pin">2</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-2a"><b>Lea</b> Use the brand green here, not teal.</p>
+        <p class="msg" sid="m-2b"><b>Omar</b> Done</p>
+      </div>
+    </article>
+    <article class="pin-thread is-resolved" sid="pin-4">
+      <span class="pin">4</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-4a"><b>Lea</b> Button radius should be 4px.</p>
+        <p class="msg" sid="m-4b"><b>Omar</b> Done</p>
+      </div>
+    </article>
+  </section>
+</aside>
+
+--- edit: lea-thanks-on-pin-2
+kind: insert-element
+actor: user
+note: On another screen Lea replies "Thanks!" under Omar's "Done" in pin 2.
+---
+<aside class="comments-panel">
+  <section class="comments-panel__group" sid="grp-open">
+    <h4>Open <span class="badge">3</span></h4>
+    <article class="pin-thread" sid="pin-1">
+      <span class="pin">1</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-1a"><b>Lea</b> Logo feels too close to the nav.</p>
+        <p class="msg" sid="m-1b"><b>Omar</b> Done</p>
+      </div>
+    </article>
+    <article class="pin-thread" sid="pin-2">
+      <span class="pin">2</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-2a"><b>Lea</b> Use the brand green here, not teal.</p>
+        <p class="msg" sid="m-2b"><b>Omar</b> Done</p>
+        <p class="msg" sid="m-2c"><b>Lea</b> Thanks!</p>
+      </div>
+    </article>
+    <article class="pin-thread" sid="pin-3">
+      <span class="pin">3</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-3a"><b>Lea</b> Is this headline copy final?</p>
+      </div>
+    </article>
+  </section>
+  <section class="comments-panel__group" sid="grp-resolved">
+    <h4>Resolved <span class="badge">1</span></h4>
+    <article class="pin-thread is-resolved" sid="pin-4">
+      <span class="pin">4</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-4a"><b>Lea</b> Button radius should be 4px.</p>
+        <p class="msg" sid="m-4b"><b>Omar</b> Done</p>
+      </div>
+    </article>
+  </section>
+</aside>
+
+--- edit: reopen-pin-4
+kind: move-cross-parent, class-toggle, text-edit
+actor: user
+note: Omar reopens pin 4; it moves to the end of Open without the resolved class and the badges become 4 and 0.
+---
+<aside class="comments-panel">
+  <section class="comments-panel__group" sid="grp-open">
+    <h4>Open <span class="badge">4</span></h4>
+    <article class="pin-thread" sid="pin-1">
+      <span class="pin">1</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-1a"><b>Lea</b> Logo feels too close to the nav.</p>
+        <p class="msg" sid="m-1b"><b>Omar</b> Done</p>
+      </div>
+    </article>
+    <article class="pin-thread" sid="pin-2">
+      <span class="pin">2</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-2a"><b>Lea</b> Use the brand green here, not teal.</p>
+        <p class="msg" sid="m-2b"><b>Omar</b> Done</p>
+      </div>
+    </article>
+    <article class="pin-thread" sid="pin-3">
+      <span class="pin">3</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-3a"><b>Lea</b> Is this headline copy final?</p>
+      </div>
+    </article>
+    <article class="pin-thread" sid="pin-4">
+      <span class="pin">4</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-4a"><b>Lea</b> Button radius should be 4px.</p>
+        <p class="msg" sid="m-4b"><b>Omar</b> Done</p>
+      </div>
+    </article>
+  </section>
+  <section class="comments-panel__group" sid="grp-resolved">
+    <h4>Resolved <span class="badge">0</span></h4>
+  </section>
+</aside>
+
+--- edit: delete-pin-1-renumber
+kind: delete-element, text-edit
+actor: user
+note: Lea deletes pin 1; the tool renumbers the remaining pins 1 to 3 and the Open badge becomes 2.
+---
+<aside class="comments-panel">
+  <section class="comments-panel__group" sid="grp-open">
+    <h4>Open <span class="badge">2</span></h4>
+    <article class="pin-thread" sid="pin-2">
+      <span class="pin">1</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-2a"><b>Lea</b> Use the brand green here, not teal.</p>
+        <p class="msg" sid="m-2b"><b>Omar</b> Done</p>
+      </div>
+    </article>
+    <article class="pin-thread" sid="pin-3">
+      <span class="pin">2</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-3a"><b>Lea</b> Is this headline copy final?</p>
+      </div>
+    </article>
+  </section>
+  <section class="comments-panel__group" sid="grp-resolved">
+    <h4>Resolved <span class="badge">1</span></h4>
+    <article class="pin-thread is-resolved" sid="pin-4">
+      <span class="pin">3</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-4a"><b>Lea</b> Button radius should be 4px.</p>
+        <p class="msg" sid="m-4b"><b>Omar</b> Done</p>
+      </div>
+    </article>
+  </section>
+</aside>
+
+--- edit: agent-folds-replies
+kind: wrap, insert-element
+actor: agent
+note: An agent wraps every reply after the first message of a thread in a closed details element with a "1 reply" summary.
+---
+<aside class="comments-panel">
+  <section class="comments-panel__group" sid="grp-open">
+    <h4>Open <span class="badge">3</span></h4>
+    <article class="pin-thread" sid="pin-1">
+      <span class="pin">1</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-1a"><b>Lea</b> Logo feels too close to the nav.</p>
+        <details class="replies"><summary>1 reply</summary><p class="msg" sid="m-1b"><b>Omar</b> Done</p></details>
+      </div>
+    </article>
+    <article class="pin-thread" sid="pin-2">
+      <span class="pin">2</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-2a"><b>Lea</b> Use the brand green here, not teal.</p>
+        <details class="replies"><summary>1 reply</summary><p class="msg" sid="m-2b"><b>Omar</b> Done</p></details>
+      </div>
+    </article>
+    <article class="pin-thread" sid="pin-3">
+      <span class="pin">3</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-3a"><b>Lea</b> Is this headline copy final?</p>
+      </div>
+    </article>
+  </section>
+  <section class="comments-panel__group" sid="grp-resolved">
+    <h4>Resolved <span class="badge">1</span></h4>
+    <article class="pin-thread is-resolved" sid="pin-4">
+      <span class="pin">4</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-4a"><b>Lea</b> Button radius should be 4px.</p>
+        <details class="replies"><summary>1 reply</summary><p class="msg" sid="m-4b"><b>Omar</b> Done</p></details>
+      </div>
+    </article>
+  </section>
+</aside>
+
+--- edit: app-shows-omar-viewing
+kind: class-toggle, attr-change
+actor: app
+note: Presence updates show Omar looking at pin 3, so the app adds a class and a data-viewer attribute to that thread.
+---
+<aside class="comments-panel">
+  <section class="comments-panel__group" sid="grp-open">
+    <h4>Open <span class="badge">3</span></h4>
+    <article class="pin-thread" sid="pin-1">
+      <span class="pin">1</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-1a"><b>Lea</b> Logo feels too close to the nav.</p>
+        <p class="msg" sid="m-1b"><b>Omar</b> Done</p>
+      </div>
+    </article>
+    <article class="pin-thread" sid="pin-2">
+      <span class="pin">2</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-2a"><b>Lea</b> Use the brand green here, not teal.</p>
+        <p class="msg" sid="m-2b"><b>Omar</b> Done</p>
+      </div>
+    </article>
+    <article class="pin-thread is-viewed" data-viewer="Omar" sid="pin-3">
+      <span class="pin">3</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-3a"><b>Lea</b> Is this headline copy final?</p>
+      </div>
+    </article>
+  </section>
+  <section class="comments-panel__group" sid="grp-resolved">
+    <h4>Resolved <span class="badge">1</span></h4>
+    <article class="pin-thread is-resolved" sid="pin-4">
+      <span class="pin">4</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-4a"><b>Lea</b> Button radius should be 4px.</p>
+        <p class="msg" sid="m-4b"><b>Omar</b> Done</p>
+      </div>
+    </article>
+  </section>
+</aside>
+
+--- both: lea-thanks-on-pin-2 + reopen-pin-4
+<aside class="comments-panel">
+  <section class="comments-panel__group" sid="grp-open">
+    <h4>Open <span class="badge">4</span></h4>
+    <article class="pin-thread" sid="pin-1">
+      <span class="pin">1</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-1a"><b>Lea</b> Logo feels too close to the nav.</p>
+        <p class="msg" sid="m-1b"><b>Omar</b> Done</p>
+      </div>
+    </article>
+    <article class="pin-thread" sid="pin-2">
+      <span class="pin">2</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-2a"><b>Lea</b> Use the brand green here, not teal.</p>
+        <p class="msg" sid="m-2b"><b>Omar</b> Done</p>
+        <p class="msg" sid="m-2c"><b>Lea</b> Thanks!</p>
+      </div>
+    </article>
+    <article class="pin-thread" sid="pin-3">
+      <span class="pin">3</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-3a"><b>Lea</b> Is this headline copy final?</p>
+      </div>
+    </article>
+    <article class="pin-thread" sid="pin-4">
+      <span class="pin">4</span>
+      <div class="pin-thread__body">
+        <p class="msg" sid="m-4a"><b>Lea</b> Button radius should be 4px.</p>
+        <p class="msg" sid="m-4b"><b>Omar</b> Done</p>
+      </div>
+    </article>
+  </section>
+  <section class="comments-panel__group" sid="grp-resolved">
+    <h4>Resolved <span class="badge">0</span></h4>
+  </section>
+</aside>
+
+=== base: appliance-forum-quoted-posts
+context: A home-appliance forum topic where later posts quote earlier ones word for word, so the same sentences appear both as posts and inside blockquotes.
+tags: comments, compact, quotes, identical-text, derived-counts
+
+--- before
+<div class="topic"><article class="post" sid="post-1"><header class="post__head"><span class="post__author">fernhill</span><span class="post__no">#1</span></header><div class="post__body"><p>Anyone else getting E42 on the Bosch dishwasher after cleaning the filter?</p></div><footer class="post__foot"><button class="like">♥ <span>3</span></button></footer></article>
+<article class="post" sid="post-2"><header class="post__head"><span class="post__author">marlow</span><span class="post__no">#2</span></header><div class="post__body"><blockquote><cite>fernhill</cite><p>Anyone else getting E42 on the Bosch dishwasher after cleaning the filter?</p></blockquote><p>Yes. Reseat the float switch under the sump.</p></div><footer class="post__foot"><button class="like">♥ <span>5</span></button></footer></article>
+<article class="post" sid="post-3"><header class="post__head"><span class="post__author">qbert</span><span class="post__no">#3</span></header><div class="post__body"><p>+1</p></div><footer class="post__foot"><button class="like">♥ <span>0</span></button></footer></article>
+<article class="post" sid="post-4"><header class="post__head"><span class="post__author">fernhill</span><span class="post__no">#4</span></header><div class="post__body"><blockquote><cite>marlow</cite><p>Yes. Reseat the float switch under the sump.</p></blockquote><p>That fixed it, thanks!</p></div><footer class="post__foot"><button class="like">♥ <span>1</span></button></footer></article></div>
+
+--- edit: like-marlow-answer
+kind: text-edit, class-toggle
+actor: user
+note: Likes post #2; the like count goes from 5 to 6 and the button gets an is-liked class.
+---
+<div class="topic"><article class="post" sid="post-1"><header class="post__head"><span class="post__author">fernhill</span><span class="post__no">#1</span></header><div class="post__body"><p>Anyone else getting E42 on the Bosch dishwasher after cleaning the filter?</p></div><footer class="post__foot"><button class="like">♥ <span>3</span></button></footer></article>
+<article class="post" sid="post-2"><header class="post__head"><span class="post__author">marlow</span><span class="post__no">#2</span></header><div class="post__body"><blockquote><cite>fernhill</cite><p>Anyone else getting E42 on the Bosch dishwasher after cleaning the filter?</p></blockquote><p>Yes. Reseat the float switch under the sump.</p></div><footer class="post__foot"><button class="like is-liked">♥ <span>6</span></button></footer></article>
+<article class="post" sid="post-3"><header class="post__head"><span class="post__author">qbert</span><span class="post__no">#3</span></header><div class="post__body"><p>+1</p></div><footer class="post__foot"><button class="like">♥ <span>0</span></button></footer></article>
+<article class="post" sid="post-4"><header class="post__head"><span class="post__author">fernhill</span><span class="post__no">#4</span></header><div class="post__body"><blockquote><cite>marlow</cite><p>Yes. Reseat the float switch under the sump.</p></blockquote><p>That fixed it, thanks!</p></div><footer class="post__foot"><button class="like">♥ <span>1</span></button></footer></article></div>
+
+--- edit: marlow-extends-answer
+kind: text-insert
+actor: user
+note: marlow edits post #2 to add "then run a rinse cycle"; the quote of that sentence inside post #4 must stay as it was.
+---
+<div class="topic"><article class="post" sid="post-1"><header class="post__head"><span class="post__author">fernhill</span><span class="post__no">#1</span></header><div class="post__body"><p>Anyone else getting E42 on the Bosch dishwasher after cleaning the filter?</p></div><footer class="post__foot"><button class="like">♥ <span>3</span></button></footer></article>
+<article class="post" sid="post-2"><header class="post__head"><span class="post__author">marlow</span><span class="post__no">#2</span></header><div class="post__body"><blockquote><cite>fernhill</cite><p>Anyone else getting E42 on the Bosch dishwasher after cleaning the filter?</p></blockquote><p>Yes. Reseat the float switch under the sump, then run a rinse cycle.</p></div><footer class="post__foot"><button class="like">♥ <span>5</span></button></footer></article>
+<article class="post" sid="post-3"><header class="post__head"><span class="post__author">qbert</span><span class="post__no">#3</span></header><div class="post__body"><p>+1</p></div><footer class="post__foot"><button class="like">♥ <span>0</span></button></footer></article>
+<article class="post" sid="post-4"><header class="post__head"><span class="post__author">fernhill</span><span class="post__no">#4</span></header><div class="post__body"><blockquote><cite>marlow</cite><p>Yes. Reseat the float switch under the sump.</p></blockquote><p>That fixed it, thanks!</p></div><footer class="post__foot"><button class="like">♥ <span>1</span></button></footer></article></div>
+
+--- edit: mod-removes-plus-one
+kind: delete-element
+actor: user
+note: A moderator removes the "+1" post #3; the other post numbers stay.
+---
+<div class="topic"><article class="post" sid="post-1"><header class="post__head"><span class="post__author">fernhill</span><span class="post__no">#1</span></header><div class="post__body"><p>Anyone else getting E42 on the Bosch dishwasher after cleaning the filter?</p></div><footer class="post__foot"><button class="like">♥ <span>3</span></button></footer></article>
+<article class="post" sid="post-2"><header class="post__head"><span class="post__author">marlow</span><span class="post__no">#2</span></header><div class="post__body"><blockquote><cite>fernhill</cite><p>Anyone else getting E42 on the Bosch dishwasher after cleaning the filter?</p></blockquote><p>Yes. Reseat the float switch under the sump.</p></div><footer class="post__foot"><button class="like">♥ <span>5</span></button></footer></article>
+<article class="post" sid="post-4"><header class="post__head"><span class="post__author">fernhill</span><span class="post__no">#4</span></header><div class="post__body"><blockquote><cite>marlow</cite><p>Yes. Reseat the float switch under the sump.</p></blockquote><p>That fixed it, thanks!</p></div><footer class="post__foot"><button class="like">♥ <span>1</span></button></footer></article></div>
+
+--- edit: new-reply-quotes-first-post
+kind: insert-element
+actor: user
+note: A new member posts #5, which quotes post #1 in full, adding a third copy of that question to the page.
+---
+<div class="topic"><article class="post" sid="post-1"><header class="post__head"><span class="post__author">fernhill</span><span class="post__no">#1</span></header><div class="post__body"><p>Anyone else getting E42 on the Bosch dishwasher after cleaning the filter?</p></div><footer class="post__foot"><button class="like">♥ <span>3</span></button></footer></article>
+<article class="post" sid="post-2"><header class="post__head"><span class="post__author">marlow</span><span class="post__no">#2</span></header><div class="post__body"><blockquote><cite>fernhill</cite><p>Anyone else getting E42 on the Bosch dishwasher after cleaning the filter?</p></blockquote><p>Yes. Reseat the float switch under the sump.</p></div><footer class="post__foot"><button class="like">♥ <span>5</span></button></footer></article>
+<article class="post" sid="post-3"><header class="post__head"><span class="post__author">qbert</span><span class="post__no">#3</span></header><div class="post__body"><p>+1</p></div><footer class="post__foot"><button class="like">♥ <span>0</span></button></footer></article>
+<article class="post" sid="post-4"><header class="post__head"><span class="post__author">fernhill</span><span class="post__no">#4</span></header><div class="post__body"><blockquote><cite>marlow</cite><p>Yes. Reseat the float switch under the sump.</p></blockquote><p>That fixed it, thanks!</p></div><footer class="post__foot"><button class="like">♥ <span>1</span></button></footer></article>
+<article class="post" sid="post-5"><header class="post__head"><span class="post__author">dvorak</span><span class="post__no">#5</span></header><div class="post__body"><blockquote><cite>fernhill</cite><p>Anyone else getting E42 on the Bosch dishwasher after cleaning the filter?</p></blockquote><p>Same code on a Siemens, same fix?</p></div><footer class="post__foot"><button class="like">♥ <span>0</span></button></footer></article></div>
+
+--- edit: agent-author-links-pretty
+kind: retag, attr-change, reformat
+actor: agent
+note: An agent turns every author span into a profile link and pretty-prints the topic markup.
+---
+<div class="topic">
+  <article class="post" sid="post-1">
+    <header class="post__head"><a class="post__author" href="/u/fernhill">fernhill</a><span class="post__no">#1</span></header>
+    <div class="post__body">
+      <p>Anyone else getting E42 on the Bosch dishwasher after cleaning the filter?</p>
+    </div>
+    <footer class="post__foot"><button class="like">♥ <span>3</span></button></footer>
+  </article>
+  <article class="post" sid="post-2">
+    <header class="post__head"><a class="post__author" href="/u/marlow">marlow</a><span class="post__no">#2</span></header>
+    <div class="post__body">
+      <blockquote>
+        <cite>fernhill</cite>
+        <p>Anyone else getting E42 on the Bosch dishwasher after cleaning the filter?</p>
+      </blockquote>
+      <p>Yes. Reseat the float switch under the sump.</p>
+    </div>
+    <footer class="post__foot"><button class="like">♥ <span>5</span></button></footer>
+  </article>
+  <article class="post" sid="post-3">
+    <header class="post__head"><a class="post__author" href="/u/qbert">qbert</a><span class="post__no">#3</span></header>
+    <div class="post__body">
+      <p>+1</p>
+    </div>
+    <footer class="post__foot"><button class="like">♥ <span>0</span></button></footer>
+  </article>
+  <article class="post" sid="post-4">
+    <header class="post__head"><a class="post__author" href="/u/fernhill">fernhill</a><span class="post__no">#4</span></header>
+    <div class="post__body">
+      <blockquote>
+        <cite>marlow</cite>
+        <p>Yes. Reseat the float switch under the sump.</p>
+      </blockquote>
+      <p>That fixed it, thanks!</p>
+    </div>
+    <footer class="post__foot"><button class="like">♥ <span>1</span></button></footer>
+  </article>
+</div>
+
+--- edit: app-marks-solution
+kind: class-toggle, insert-element
+actor: app
+note: After the original poster accepts it, the forum marks post #2 as the solution with a class and a badge.
+---
+<div class="topic"><article class="post" sid="post-1"><header class="post__head"><span class="post__author">fernhill</span><span class="post__no">#1</span></header><div class="post__body"><p>Anyone else getting E42 on the Bosch dishwasher after cleaning the filter?</p></div><footer class="post__foot"><button class="like">♥ <span>3</span></button></footer></article>
+<article class="post is-solution" sid="post-2"><header class="post__head"><span class="post__author">marlow</span><span class="post__no">#2</span><span class="post__badge">Solution</span></header><div class="post__body"><blockquote><cite>fernhill</cite><p>Anyone else getting E42 on the Bosch dishwasher after cleaning the filter?</p></blockquote><p>Yes. Reseat the float switch under the sump.</p></div><footer class="post__foot"><button class="like">♥ <span>5</span></button></footer></article>
+<article class="post" sid="post-3"><header class="post__head"><span class="post__author">qbert</span><span class="post__no">#3</span></header><div class="post__body"><p>+1</p></div><footer class="post__foot"><button class="like">♥ <span>0</span></button></footer></article>
+<article class="post" sid="post-4"><header class="post__head"><span class="post__author">fernhill</span><span class="post__no">#4</span></header><div class="post__body"><blockquote><cite>marlow</cite><p>Yes. Reseat the float switch under the sump.</p></blockquote><p>That fixed it, thanks!</p></div><footer class="post__foot"><button class="like">♥ <span>1</span></button></footer></article></div>
+
+--- both: like-marlow-answer + mod-removes-plus-one
+<div class="topic"><article class="post" sid="post-1"><header class="post__head"><span class="post__author">fernhill</span><span class="post__no">#1</span></header><div class="post__body"><p>Anyone else getting E42 on the Bosch dishwasher after cleaning the filter?</p></div><footer class="post__foot"><button class="like">♥ <span>3</span></button></footer></article>
+<article class="post" sid="post-2"><header class="post__head"><span class="post__author">marlow</span><span class="post__no">#2</span></header><div class="post__body"><blockquote><cite>fernhill</cite><p>Anyone else getting E42 on the Bosch dishwasher after cleaning the filter?</p></blockquote><p>Yes. Reseat the float switch under the sump.</p></div><footer class="post__foot"><button class="like is-liked">♥ <span>6</span></button></footer></article>
+<article class="post" sid="post-4"><header class="post__head"><span class="post__author">fernhill</span><span class="post__no">#4</span></header><div class="post__body"><blockquote><cite>marlow</cite><p>Yes. Reseat the float switch under the sump.</p></blockquote><p>That fixed it, thanks!</p></div><footer class="post__foot"><button class="like">♥ <span>1</span></button></footer></article></div>
+
+=== base: chat-thread-short-replies
+context: Replies in a team chat thread about a deploy, mostly one-word messages and thumbs-up emoji, with one "Done" accidentally sent twice.
+tags: comments, minimal, identical-siblings, emoji, flat
+
+--- before
+<div class="thread-pane">
+  <ul class="thread-replies">
+    <li class="msg" sid="r-1"><b>Priya</b> Deploy is green 🚀</li>
+    <li class="msg" sid="r-2"><b>Sam</b> 👍</li>
+    <li class="msg" sid="r-3"><b>Ola</b> 👍</li>
+    <li class="msg" sid="r-4"><b>Sam</b> Done</li>
+    <li class="msg" sid="r-5"><b>Sam</b> Done</li>
+    <li class="msg" sid="r-6"><b>Ola</b> Thanks!</li>
+  </ul>
+  <p class="thread-meta">6 replies</p>
+</div>
+
+--- edit: sam-deletes-second-done
+kind: delete-element, text-edit
+actor: user
+note: Sam deletes the second of his two identical "Done" messages; the meta line says 5 replies.
+---
+<div class="thread-pane">
+  <ul class="thread-replies">
+    <li class="msg" sid="r-1"><b>Priya</b> Deploy is green 🚀</li>
+    <li class="msg" sid="r-2"><b>Sam</b> 👍</li>
+    <li class="msg" sid="r-3"><b>Ola</b> 👍</li>
+    <li class="msg" sid="r-4"><b>Sam</b> Done</li>
+    <li class="msg" sid="r-6"><b>Ola</b> Thanks!</li>
+  </ul>
+  <p class="thread-meta">5 replies</p>
+</div>
+
+--- edit: ola-reacts-to-first-done
+kind: insert-element
+actor: user
+note: Ola adds a check-mark reaction to Sam's first "Done".
+---
+<div class="thread-pane">
+  <ul class="thread-replies">
+    <li class="msg" sid="r-1"><b>Priya</b> Deploy is green 🚀</li>
+    <li class="msg" sid="r-2"><b>Sam</b> 👍</li>
+    <li class="msg" sid="r-3"><b>Ola</b> 👍</li>
+    <li class="msg" sid="r-4"><b>Sam</b> Done<span class="react">✅ 1</span></li>
+    <li class="msg" sid="r-5"><b>Sam</b> Done</li>
+    <li class="msg" sid="r-6"><b>Ola</b> Thanks!</li>
+  </ul>
+  <p class="thread-meta">6 replies</p>
+</div>
+
+--- edit: priya-replies-thumbs
+kind: insert-element, text-edit
+actor: user
+note: Priya sends a thumbs-up at the end of the thread, identical to the two already there; the meta line says 7 replies.
+---
+<div class="thread-pane">
+  <ul class="thread-replies">
+    <li class="msg" sid="r-1"><b>Priya</b> Deploy is green 🚀</li>
+    <li class="msg" sid="r-2"><b>Sam</b> 👍</li>
+    <li class="msg" sid="r-3"><b>Ola</b> 👍</li>
+    <li class="msg" sid="r-4"><b>Sam</b> Done</li>
+    <li class="msg" sid="r-5"><b>Sam</b> Done</li>
+    <li class="msg" sid="r-6"><b>Ola</b> Thanks!</li>
+    <li class="msg" sid="r-7"><b>Priya</b> 👍</li>
+  </ul>
+  <p class="thread-meta">7 replies</p>
+</div>
+
+--- edit: sam-edits-second-done
+kind: text-insert
+actor: user
+note: In another window Sam edits the second "Done" to "Done, merged #2291" instead of deleting it.
+---
+<div class="thread-pane">
+  <ul class="thread-replies">
+    <li class="msg" sid="r-1"><b>Priya</b> Deploy is green 🚀</li>
+    <li class="msg" sid="r-2"><b>Sam</b> 👍</li>
+    <li class="msg" sid="r-3"><b>Ola</b> 👍</li>
+    <li class="msg" sid="r-4"><b>Sam</b> Done</li>
+    <li class="msg" sid="r-5"><b>Sam</b> Done, merged #2291</li>
+    <li class="msg" sid="r-6"><b>Ola</b> Thanks!</li>
+  </ul>
+  <p class="thread-meta">6 replies</p>
+</div>
+
+--- edit: app-groups-consecutive
+kind: class-toggle, delete-element
+actor: app
+note: The chat client re-renders consecutive messages from Sam as a group: the second "Done" loses its name and gets a continued class.
+---
+<div class="thread-pane">
+  <ul class="thread-replies">
+    <li class="msg" sid="r-1"><b>Priya</b> Deploy is green 🚀</li>
+    <li class="msg" sid="r-2"><b>Sam</b> 👍</li>
+    <li class="msg" sid="r-3"><b>Ola</b> 👍</li>
+    <li class="msg" sid="r-4"><b>Sam</b> Done</li>
+    <li class="msg msg--continued" sid="r-5">Done</li>
+    <li class="msg" sid="r-6"><b>Ola</b> Thanks!</li>
+  </ul>
+  <p class="thread-meta">6 replies</p>
+</div>
+
+--- edit: agent-wraps-message-text
+kind: wrap
+actor: agent
+note: An agent rewrites the template so the text of every message is wrapped in a span after the name.
+---
+<div class="thread-pane">
+  <ul class="thread-replies">
+    <li class="msg" sid="r-1"><b>Priya</b> <span class="msg__text">Deploy is green 🚀</span></li>
+    <li class="msg" sid="r-2"><b>Sam</b> <span class="msg__text">👍</span></li>
+    <li class="msg" sid="r-3"><b>Ola</b> <span class="msg__text">👍</span></li>
+    <li class="msg" sid="r-4"><b>Sam</b> <span class="msg__text">Done</span></li>
+    <li class="msg" sid="r-5"><b>Sam</b> <span class="msg__text">Done</span></li>
+    <li class="msg" sid="r-6"><b>Ola</b> <span class="msg__text">Thanks!</span></li>
+  </ul>
+  <p class="thread-meta">6 replies</p>
+</div>
+
+--- both: sam-deletes-second-done + ola-reacts-to-first-done
+<div class="thread-pane">
+  <ul class="thread-replies">
+    <li class="msg" sid="r-1"><b>Priya</b> Deploy is green 🚀</li>
+    <li class="msg" sid="r-2"><b>Sam</b> 👍</li>
+    <li class="msg" sid="r-3"><b>Ola</b> 👍</li>
+    <li class="msg" sid="r-4"><b>Sam</b> Done<span class="react">✅ 1</span></li>
+    <li class="msg" sid="r-6"><b>Ola</b> Thanks!</li>
+  </ul>
+  <p class="thread-meta">5 replies</p>
+</div>

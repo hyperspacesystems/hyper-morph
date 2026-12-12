@@ -1,0 +1,915 @@
+=== base: bike-shop-cart-totals
+context: Shopping cart of an online bike shop: line items with quantity inputs and line prices, two inner tubes that differ only in size, totals with a free-shipping threshold, and a saved-for-later list.
+tags: cart, form-state, near-identical-siblings, derived-counts, pretty-printed
+
+--- before
+<form class="cart" method="post" action="/cart">
+  <h2>Your cart <span class="cart__count">5 items</span></h2>
+  <ul class="cart__lines">
+    <li class="line" sid="ci-tube-28">
+      <div class="line__info"><p class="line__name">Inner tube</p><p class="line__variant">700×28c</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="2" min="0"></label>
+      <span class="line__price">€13.00</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+    <li class="line" sid="ci-tube-25">
+      <div class="line__info"><p class="line__name">Inner tube</p><p class="line__variant">700×25c</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="1" min="0"></label>
+      <span class="line__price">€6.50</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+    <li class="line" sid="ci-lights">
+      <div class="line__info"><p class="line__name">USB light set</p><p class="line__variant">Front + rear</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="1" min="0"></label>
+      <span class="line__price">€34.00</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+    <li class="line" sid="ci-tape">
+      <div class="line__info"><p class="line__name">Bar tape</p><p class="line__variant">Cork, black</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="1" min="0"></label>
+      <span class="line__price">€18.00</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+  </ul>
+  <dl class="cart__totals">
+    <div><dt>Subtotal</dt><dd>€71.50</dd></div>
+    <div><dt>Shipping</dt><dd>Free</dd></div>
+    <div class="cart__total"><dt>Total</dt><dd>€71.50</dd></div>
+  </dl>
+  <section class="saved" sid="saved">
+    <h3>Saved for later</h3>
+    <ul class="saved__lines">
+      <li class="line" sid="ci-pump">
+        <div class="line__info"><p class="line__name">Floor pump</p><p class="line__variant">With gauge</p></div>
+        <span class="line__price">€42.00</span>
+        <button class="line__move" type="button">Move to cart</button>
+      </li>
+    </ul>
+  </section>
+</form>
+
+--- edit: qty-28c-to-3
+kind: form-state, text-edit
+actor: user
+note: Changes the 700×28c tube quantity from 2 to 3; the line price, item count, subtotal and total all update.
+---
+<form class="cart" method="post" action="/cart">
+  <h2>Your cart <span class="cart__count">6 items</span></h2>
+  <ul class="cart__lines">
+    <li class="line" sid="ci-tube-28">
+      <div class="line__info"><p class="line__name">Inner tube</p><p class="line__variant">700×28c</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="3" min="0"></label>
+      <span class="line__price">€19.50</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+    <li class="line" sid="ci-tube-25">
+      <div class="line__info"><p class="line__name">Inner tube</p><p class="line__variant">700×25c</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="1" min="0"></label>
+      <span class="line__price">€6.50</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+    <li class="line" sid="ci-lights">
+      <div class="line__info"><p class="line__name">USB light set</p><p class="line__variant">Front + rear</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="1" min="0"></label>
+      <span class="line__price">€34.00</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+    <li class="line" sid="ci-tape">
+      <div class="line__info"><p class="line__name">Bar tape</p><p class="line__variant">Cork, black</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="1" min="0"></label>
+      <span class="line__price">€18.00</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+  </ul>
+  <dl class="cart__totals">
+    <div><dt>Subtotal</dt><dd>€78.00</dd></div>
+    <div><dt>Shipping</dt><dd>Free</dd></div>
+    <div class="cart__total"><dt>Total</dt><dd>€78.00</dd></div>
+  </dl>
+  <section class="saved" sid="saved">
+    <h3>Saved for later</h3>
+    <ul class="saved__lines">
+      <li class="line" sid="ci-pump">
+        <div class="line__info"><p class="line__name">Floor pump</p><p class="line__variant">With gauge</p></div>
+        <span class="line__price">€42.00</span>
+        <button class="line__move" type="button">Move to cart</button>
+      </li>
+    </ul>
+  </section>
+</form>
+
+--- edit: remove-lights
+kind: delete-element, text-edit
+actor: user
+note: Removes the light set; the subtotal drops under €60, so shipping becomes €4.95 and the total changes.
+---
+<form class="cart" method="post" action="/cart">
+  <h2>Your cart <span class="cart__count">4 items</span></h2>
+  <ul class="cart__lines">
+    <li class="line" sid="ci-tube-28">
+      <div class="line__info"><p class="line__name">Inner tube</p><p class="line__variant">700×28c</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="2" min="0"></label>
+      <span class="line__price">€13.00</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+    <li class="line" sid="ci-tube-25">
+      <div class="line__info"><p class="line__name">Inner tube</p><p class="line__variant">700×25c</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="1" min="0"></label>
+      <span class="line__price">€6.50</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+    <li class="line" sid="ci-tape">
+      <div class="line__info"><p class="line__name">Bar tape</p><p class="line__variant">Cork, black</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="1" min="0"></label>
+      <span class="line__price">€18.00</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+  </ul>
+  <dl class="cart__totals">
+    <div><dt>Subtotal</dt><dd>€37.50</dd></div>
+    <div><dt>Shipping</dt><dd>€4.95</dd></div>
+    <div class="cart__total"><dt>Total</dt><dd>€42.45</dd></div>
+  </dl>
+  <section class="saved" sid="saved">
+    <h3>Saved for later</h3>
+    <ul class="saved__lines">
+      <li class="line" sid="ci-pump">
+        <div class="line__info"><p class="line__name">Floor pump</p><p class="line__variant">With gauge</p></div>
+        <span class="line__price">€42.00</span>
+        <button class="line__move" type="button">Move to cart</button>
+      </li>
+    </ul>
+  </section>
+</form>
+
+--- edit: save-tape-for-later
+kind: move-cross-parent, restructure, text-edit
+actor: user
+note: Clicks "Save for later" on the bar tape; it moves to the top of the saved list, loses its quantity field, gets a "Move to cart" button, and the totals update.
+---
+<form class="cart" method="post" action="/cart">
+  <h2>Your cart <span class="cart__count">4 items</span></h2>
+  <ul class="cart__lines">
+    <li class="line" sid="ci-tube-28">
+      <div class="line__info"><p class="line__name">Inner tube</p><p class="line__variant">700×28c</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="2" min="0"></label>
+      <span class="line__price">€13.00</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+    <li class="line" sid="ci-tube-25">
+      <div class="line__info"><p class="line__name">Inner tube</p><p class="line__variant">700×25c</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="1" min="0"></label>
+      <span class="line__price">€6.50</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+    <li class="line" sid="ci-lights">
+      <div class="line__info"><p class="line__name">USB light set</p><p class="line__variant">Front + rear</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="1" min="0"></label>
+      <span class="line__price">€34.00</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+  </ul>
+  <dl class="cart__totals">
+    <div><dt>Subtotal</dt><dd>€53.50</dd></div>
+    <div><dt>Shipping</dt><dd>€4.95</dd></div>
+    <div class="cart__total"><dt>Total</dt><dd>€58.45</dd></div>
+  </dl>
+  <section class="saved" sid="saved">
+    <h3>Saved for later</h3>
+    <ul class="saved__lines">
+      <li class="line" sid="ci-tape">
+        <div class="line__info"><p class="line__name">Bar tape</p><p class="line__variant">Cork, black</p></div>
+        <span class="line__price">€18.00</span>
+        <button class="line__move" type="button">Move to cart</button>
+      </li>
+      <li class="line" sid="ci-pump">
+        <div class="line__info"><p class="line__name">Floor pump</p><p class="line__variant">With gauge</p></div>
+        <span class="line__price">€42.00</span>
+        <button class="line__move" type="button">Move to cart</button>
+      </li>
+    </ul>
+  </section>
+</form>
+
+--- edit: apply-winter10-code
+kind: insert-element, text-edit
+actor: user
+note: Enters the code WINTER10; the app inserts a 10% discount row under the subtotal and lowers the total.
+---
+<form class="cart" method="post" action="/cart">
+  <h2>Your cart <span class="cart__count">5 items</span></h2>
+  <ul class="cart__lines">
+    <li class="line" sid="ci-tube-28">
+      <div class="line__info"><p class="line__name">Inner tube</p><p class="line__variant">700×28c</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="2" min="0"></label>
+      <span class="line__price">€13.00</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+    <li class="line" sid="ci-tube-25">
+      <div class="line__info"><p class="line__name">Inner tube</p><p class="line__variant">700×25c</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="1" min="0"></label>
+      <span class="line__price">€6.50</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+    <li class="line" sid="ci-lights">
+      <div class="line__info"><p class="line__name">USB light set</p><p class="line__variant">Front + rear</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="1" min="0"></label>
+      <span class="line__price">€34.00</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+    <li class="line" sid="ci-tape">
+      <div class="line__info"><p class="line__name">Bar tape</p><p class="line__variant">Cork, black</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="1" min="0"></label>
+      <span class="line__price">€18.00</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+  </ul>
+  <dl class="cart__totals">
+    <div><dt>Subtotal</dt><dd>€71.50</dd></div>
+    <div class="cart__discount"><dt>WINTER10</dt><dd>−€7.15</dd></div>
+    <div><dt>Shipping</dt><dd>Free</dd></div>
+    <div class="cart__total"><dt>Total</dt><dd>€64.35</dd></div>
+  </dl>
+  <section class="saved" sid="saved">
+    <h3>Saved for later</h3>
+    <ul class="saved__lines">
+      <li class="line" sid="ci-pump">
+        <div class="line__info"><p class="line__name">Floor pump</p><p class="line__variant">With gauge</p></div>
+        <span class="line__price">€42.00</span>
+        <button class="line__move" type="button">Move to cart</button>
+      </li>
+    </ul>
+  </section>
+</form>
+
+--- edit: agent-cart-as-table
+kind: restructure, retag, delete-element
+actor: agent
+note: An agent rewrites the cart lines as a table with one row per item, folding name and variant into one cell and dropping the "Qty" label text.
+---
+<form class="cart" method="post" action="/cart">
+  <h2>Your cart <span class="cart__count">5 items</span></h2>
+  <table class="cart__lines">
+    <thead><tr><th>Item</th><th>Qty</th><th class="num">Price</th><th></th></tr></thead>
+    <tbody>
+      <tr class="line" sid="ci-tube-28">
+        <td>Inner tube <small>700×28c</small></td>
+        <td><input type="number" name="qty" value="2" min="0" aria-label="Quantity"></td>
+        <td class="num">€13.00</td>
+        <td><button class="line__remove" type="button">Remove</button></td>
+      </tr>
+      <tr class="line" sid="ci-tube-25">
+        <td>Inner tube <small>700×25c</small></td>
+        <td><input type="number" name="qty" value="1" min="0" aria-label="Quantity"></td>
+        <td class="num">€6.50</td>
+        <td><button class="line__remove" type="button">Remove</button></td>
+      </tr>
+      <tr class="line" sid="ci-lights">
+        <td>USB light set <small>Front + rear</small></td>
+        <td><input type="number" name="qty" value="1" min="0" aria-label="Quantity"></td>
+        <td class="num">€34.00</td>
+        <td><button class="line__remove" type="button">Remove</button></td>
+      </tr>
+      <tr class="line" sid="ci-tape">
+        <td>Bar tape <small>Cork, black</small></td>
+        <td><input type="number" name="qty" value="1" min="0" aria-label="Quantity"></td>
+        <td class="num">€18.00</td>
+        <td><button class="line__remove" type="button">Remove</button></td>
+      </tr>
+    </tbody>
+  </table>
+  <dl class="cart__totals">
+    <div><dt>Subtotal</dt><dd>€71.50</dd></div>
+    <div><dt>Shipping</dt><dd>Free</dd></div>
+    <div class="cart__total"><dt>Total</dt><dd>€71.50</dd></div>
+  </dl>
+  <section class="saved" sid="saved">
+    <h3>Saved for later</h3>
+    <ul class="saved__lines">
+      <li class="line" sid="ci-pump">
+        <div class="line__info"><p class="line__name">Floor pump</p><p class="line__variant">With gauge</p></div>
+        <span class="line__price">€42.00</span>
+        <button class="line__move" type="button">Move to cart</button>
+      </li>
+    </ul>
+  </section>
+</form>
+
+--- edit: app-lights-price-drop
+kind: text-edit
+actor: app
+note: A price update lowers the light set to €29.00; its line price, the subtotal and the total change.
+---
+<form class="cart" method="post" action="/cart">
+  <h2>Your cart <span class="cart__count">5 items</span></h2>
+  <ul class="cart__lines">
+    <li class="line" sid="ci-tube-28">
+      <div class="line__info"><p class="line__name">Inner tube</p><p class="line__variant">700×28c</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="2" min="0"></label>
+      <span class="line__price">€13.00</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+    <li class="line" sid="ci-tube-25">
+      <div class="line__info"><p class="line__name">Inner tube</p><p class="line__variant">700×25c</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="1" min="0"></label>
+      <span class="line__price">€6.50</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+    <li class="line" sid="ci-lights">
+      <div class="line__info"><p class="line__name">USB light set</p><p class="line__variant">Front + rear</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="1" min="0"></label>
+      <span class="line__price">€29.00</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+    <li class="line" sid="ci-tape">
+      <div class="line__info"><p class="line__name">Bar tape</p><p class="line__variant">Cork, black</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="1" min="0"></label>
+      <span class="line__price">€18.00</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+  </ul>
+  <dl class="cart__totals">
+    <div><dt>Subtotal</dt><dd>€66.50</dd></div>
+    <div><dt>Shipping</dt><dd>Free</dd></div>
+    <div class="cart__total"><dt>Total</dt><dd>€66.50</dd></div>
+  </dl>
+  <section class="saved" sid="saved">
+    <h3>Saved for later</h3>
+    <ul class="saved__lines">
+      <li class="line" sid="ci-pump">
+        <div class="line__info"><p class="line__name">Floor pump</p><p class="line__variant">With gauge</p></div>
+        <span class="line__price">€42.00</span>
+        <button class="line__move" type="button">Move to cart</button>
+      </li>
+    </ul>
+  </section>
+</form>
+
+--- both: qty-28c-to-3 + apply-winter10-code
+<form class="cart" method="post" action="/cart">
+  <h2>Your cart <span class="cart__count">6 items</span></h2>
+  <ul class="cart__lines">
+    <li class="line" sid="ci-tube-28">
+      <div class="line__info"><p class="line__name">Inner tube</p><p class="line__variant">700×28c</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="3" min="0"></label>
+      <span class="line__price">€19.50</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+    <li class="line" sid="ci-tube-25">
+      <div class="line__info"><p class="line__name">Inner tube</p><p class="line__variant">700×25c</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="1" min="0"></label>
+      <span class="line__price">€6.50</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+    <li class="line" sid="ci-lights">
+      <div class="line__info"><p class="line__name">USB light set</p><p class="line__variant">Front + rear</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="1" min="0"></label>
+      <span class="line__price">€34.00</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+    <li class="line" sid="ci-tape">
+      <div class="line__info"><p class="line__name">Bar tape</p><p class="line__variant">Cork, black</p></div>
+      <label class="line__qty">Qty <input type="number" name="qty" value="1" min="0"></label>
+      <span class="line__price">€18.00</span>
+      <button class="line__remove" type="button">Remove</button>
+    </li>
+  </ul>
+  <dl class="cart__totals">
+    <div><dt>Subtotal</dt><dd>€78.00</dd></div>
+    <div class="cart__discount"><dt>WINTER10</dt><dd>−€7.80</dd></div>
+    <div><dt>Shipping</dt><dd>Free</dd></div>
+    <div class="cart__total"><dt>Total</dt><dd>€70.20</dd></div>
+  </dl>
+  <section class="saved" sid="saved">
+    <h3>Saved for later</h3>
+    <ul class="saved__lines">
+      <li class="line" sid="ci-pump">
+        <div class="line__info"><p class="line__name">Floor pump</p><p class="line__variant">With gauge</p></div>
+        <span class="line__price">€42.00</span>
+        <button class="line__move" type="button">Move to cart</button>
+      </li>
+    </ul>
+  </section>
+</form>
+
+=== base: freelance-invoice-lines
+context: A freelancer's invoice in a billing app: a table of dated lines where three "Design review, 2 hours" lines differ only in the date, with subtotal, VAT and total rows.
+tags: invoice, table, compact, near-identical-siblings, derived-counts, numbers
+
+--- before
+<div class="invoice"><p class="invoice__ref">Invoice 2026-047 · Studio Vos for Haverland Bikes</p><table class="invoice__lines"><thead><tr><th>Date</th><th>Description</th><th>Hours</th><th>Rate</th><th>Amount</th></tr></thead><tbody><tr sid="il-1"><td>Dec 1</td><td>Design review</td><td>2</td><td>€80.00</td><td>€160.00</td></tr><tr sid="il-2"><td>Dec 3</td><td>Design review</td><td>2</td><td>€80.00</td><td>€160.00</td></tr><tr sid="il-3"><td>Dec 4</td><td>Prototype: checkout flow</td><td>6.5</td><td>€80.00</td><td>€520.00</td></tr><tr sid="il-4"><td>Dec 8</td><td>Design review</td><td>2</td><td>€80.00</td><td>€160.00</td></tr><tr sid="il-5"><td>Dec 9</td><td>Usability test, 5 sessions</td><td>4</td><td>€95.00</td><td>€380.00</td></tr></tbody><tfoot><tr><th colspan="4">Subtotal</th><td>€1,380.00</td></tr><tr><th colspan="4">VAT 21%</th><td>€289.80</td></tr><tr class="invoice__grand"><th colspan="4">Total due</th><td>€1,669.80</td></tr></tfoot></table></div>
+
+--- edit: dec-3-review-to-3-hours
+kind: text-edit
+actor: user
+note: Changes the Dec 3 design review from 2 to 3 hours; that line's amount, the subtotal, the VAT and the total are recalculated.
+---
+<div class="invoice"><p class="invoice__ref">Invoice 2026-047 · Studio Vos for Haverland Bikes</p><table class="invoice__lines"><thead><tr><th>Date</th><th>Description</th><th>Hours</th><th>Rate</th><th>Amount</th></tr></thead><tbody><tr sid="il-1"><td>Dec 1</td><td>Design review</td><td>2</td><td>€80.00</td><td>€160.00</td></tr><tr sid="il-2"><td>Dec 3</td><td>Design review</td><td>3</td><td>€80.00</td><td>€240.00</td></tr><tr sid="il-3"><td>Dec 4</td><td>Prototype: checkout flow</td><td>6.5</td><td>€80.00</td><td>€520.00</td></tr><tr sid="il-4"><td>Dec 8</td><td>Design review</td><td>2</td><td>€80.00</td><td>€160.00</td></tr><tr sid="il-5"><td>Dec 9</td><td>Usability test, 5 sessions</td><td>4</td><td>€95.00</td><td>€380.00</td></tr></tbody><tfoot><tr><th colspan="4">Subtotal</th><td>€1,460.00</td></tr><tr><th colspan="4">VAT 21%</th><td>€306.60</td></tr><tr class="invoice__grand"><th colspan="4">Total due</th><td>€1,766.60</td></tr></tfoot></table></div>
+
+--- edit: delete-dec-8-review
+kind: delete-element, text-edit
+actor: user
+note: Deletes the Dec 8 design review, the third of the near-identical review lines; the totals drop.
+---
+<div class="invoice"><p class="invoice__ref">Invoice 2026-047 · Studio Vos for Haverland Bikes</p><table class="invoice__lines"><thead><tr><th>Date</th><th>Description</th><th>Hours</th><th>Rate</th><th>Amount</th></tr></thead><tbody><tr sid="il-1"><td>Dec 1</td><td>Design review</td><td>2</td><td>€80.00</td><td>€160.00</td></tr><tr sid="il-2"><td>Dec 3</td><td>Design review</td><td>2</td><td>€80.00</td><td>€160.00</td></tr><tr sid="il-3"><td>Dec 4</td><td>Prototype: checkout flow</td><td>6.5</td><td>€80.00</td><td>€520.00</td></tr><tr sid="il-5"><td>Dec 9</td><td>Usability test, 5 sessions</td><td>4</td><td>€95.00</td><td>€380.00</td></tr></tbody><tfoot><tr><th colspan="4">Subtotal</th><td>€1,220.00</td></tr><tr><th colspan="4">VAT 21%</th><td>€256.20</td></tr><tr class="invoice__grand"><th colspan="4">Total due</th><td>€1,476.20</td></tr></tfoot></table></div>
+
+--- edit: add-travel-line
+kind: insert-element, text-edit
+actor: user
+note: Adds a last line, "Travel to Haarlem", 1 hour at €45, and the totals go up.
+---
+<div class="invoice"><p class="invoice__ref">Invoice 2026-047 · Studio Vos for Haverland Bikes</p><table class="invoice__lines"><thead><tr><th>Date</th><th>Description</th><th>Hours</th><th>Rate</th><th>Amount</th></tr></thead><tbody><tr sid="il-1"><td>Dec 1</td><td>Design review</td><td>2</td><td>€80.00</td><td>€160.00</td></tr><tr sid="il-2"><td>Dec 3</td><td>Design review</td><td>2</td><td>€80.00</td><td>€160.00</td></tr><tr sid="il-3"><td>Dec 4</td><td>Prototype: checkout flow</td><td>6.5</td><td>€80.00</td><td>€520.00</td></tr><tr sid="il-4"><td>Dec 8</td><td>Design review</td><td>2</td><td>€80.00</td><td>€160.00</td></tr><tr sid="il-5"><td>Dec 9</td><td>Usability test, 5 sessions</td><td>4</td><td>€95.00</td><td>€380.00</td></tr><tr sid="il-6"><td>Dec 10</td><td>Travel to Haarlem</td><td>1</td><td>€45.00</td><td>€45.00</td></tr></tbody><tfoot><tr><th colspan="4">Subtotal</th><td>€1,425.00</td></tr><tr><th colspan="4">VAT 21%</th><td>€299.25</td></tr><tr class="invoice__grand"><th colspan="4">Total due</th><td>€1,724.25</td></tr></tfoot></table></div>
+
+--- edit: switch-to-dutch-number-format
+kind: text-edit
+actor: user
+note: Switches the invoice locale to Dutch; every amount is re-rendered as "€ 1.380,00" and the decimal hours use a comma.
+---
+<div class="invoice"><p class="invoice__ref">Invoice 2026-047 · Studio Vos for Haverland Bikes</p><table class="invoice__lines"><thead><tr><th>Date</th><th>Description</th><th>Hours</th><th>Rate</th><th>Amount</th></tr></thead><tbody><tr sid="il-1"><td>Dec 1</td><td>Design review</td><td>2</td><td>€ 80,00</td><td>€ 160,00</td></tr><tr sid="il-2"><td>Dec 3</td><td>Design review</td><td>2</td><td>€ 80,00</td><td>€ 160,00</td></tr><tr sid="il-3"><td>Dec 4</td><td>Prototype: checkout flow</td><td>6,5</td><td>€ 80,00</td><td>€ 520,00</td></tr><tr sid="il-4"><td>Dec 8</td><td>Design review</td><td>2</td><td>€ 80,00</td><td>€ 160,00</td></tr><tr sid="il-5"><td>Dec 9</td><td>Usability test, 5 sessions</td><td>4</td><td>€ 95,00</td><td>€ 380,00</td></tr></tbody><tfoot><tr><th colspan="4">Subtotal</th><td>€ 1.380,00</td></tr><tr><th colspan="4">VAT 21%</th><td>€ 289,80</td></tr><tr class="invoice__grand"><th colspan="4">Total due</th><td>€ 1.669,80</td></tr></tfoot></table></div>
+
+--- edit: agent-merges-design-reviews
+kind: restructure, join-block, delete-element, text-edit
+actor: agent
+note: An agent merges the three design review lines into one "Design review, 3 sessions" line of 6 hours on the first line's row; the totals stay the same.
+---
+<div class="invoice"><p class="invoice__ref">Invoice 2026-047 · Studio Vos for Haverland Bikes</p><table class="invoice__lines"><thead><tr><th>Date</th><th>Description</th><th>Hours</th><th>Rate</th><th>Amount</th></tr></thead><tbody><tr sid="il-1"><td>Dec 1–8</td><td>Design review, 3 sessions</td><td>6</td><td>€80.00</td><td>€480.00</td></tr><tr sid="il-3"><td>Dec 4</td><td>Prototype: checkout flow</td><td>6.5</td><td>€80.00</td><td>€520.00</td></tr><tr sid="il-5"><td>Dec 9</td><td>Usability test, 5 sessions</td><td>4</td><td>€95.00</td><td>€380.00</td></tr></tbody><tfoot><tr><th colspan="4">Subtotal</th><td>€1,380.00</td></tr><tr><th colspan="4">VAT 21%</th><td>€289.80</td></tr><tr class="invoice__grand"><th colspan="4">Total due</th><td>€1,669.80</td></tr></tfoot></table></div>
+
+--- edit: editor-formats-invoice
+kind: reformat
+actor: editor
+note: The invoice template is opened in an editor and formatted, one row and one cell per line.
+---
+<div class="invoice">
+  <p class="invoice__ref">Invoice 2026-047 · Studio Vos for Haverland Bikes</p>
+  <table class="invoice__lines">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Description</th>
+        <th>Hours</th>
+        <th>Rate</th>
+        <th>Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr sid="il-1">
+        <td>Dec 1</td>
+        <td>Design review</td>
+        <td>2</td>
+        <td>€80.00</td>
+        <td>€160.00</td>
+      </tr>
+      <tr sid="il-2">
+        <td>Dec 3</td>
+        <td>Design review</td>
+        <td>2</td>
+        <td>€80.00</td>
+        <td>€160.00</td>
+      </tr>
+      <tr sid="il-3">
+        <td>Dec 4</td>
+        <td>Prototype: checkout flow</td>
+        <td>6.5</td>
+        <td>€80.00</td>
+        <td>€520.00</td>
+      </tr>
+      <tr sid="il-4">
+        <td>Dec 8</td>
+        <td>Design review</td>
+        <td>2</td>
+        <td>€80.00</td>
+        <td>€160.00</td>
+      </tr>
+      <tr sid="il-5">
+        <td>Dec 9</td>
+        <td>Usability test, 5 sessions</td>
+        <td>4</td>
+        <td>€95.00</td>
+        <td>€380.00</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <th colspan="4">Subtotal</th>
+        <td>€1,380.00</td>
+      </tr>
+      <tr>
+        <th colspan="4">VAT 21%</th>
+        <td>€289.80</td>
+      </tr>
+      <tr class="invoice__grand">
+        <th colspan="4">Total due</th>
+        <td>€1,669.80</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+
+--- both: dec-3-review-to-3-hours + add-travel-line
+<div class="invoice"><p class="invoice__ref">Invoice 2026-047 · Studio Vos for Haverland Bikes</p><table class="invoice__lines"><thead><tr><th>Date</th><th>Description</th><th>Hours</th><th>Rate</th><th>Amount</th></tr></thead><tbody><tr sid="il-1"><td>Dec 1</td><td>Design review</td><td>2</td><td>€80.00</td><td>€160.00</td></tr><tr sid="il-2"><td>Dec 3</td><td>Design review</td><td>3</td><td>€80.00</td><td>€240.00</td></tr><tr sid="il-3"><td>Dec 4</td><td>Prototype: checkout flow</td><td>6.5</td><td>€80.00</td><td>€520.00</td></tr><tr sid="il-4"><td>Dec 8</td><td>Design review</td><td>2</td><td>€80.00</td><td>€160.00</td></tr><tr sid="il-5"><td>Dec 9</td><td>Usability test, 5 sessions</td><td>4</td><td>€95.00</td><td>€380.00</td></tr><tr sid="il-6"><td>Dec 10</td><td>Travel to Haarlem</td><td>1</td><td>€45.00</td><td>€45.00</td></tr></tbody><tfoot><tr><th colspan="4">Subtotal</th><td>€1,505.00</td></tr><tr><th colspan="4">VAT 21%</th><td>€316.05</td></tr><tr class="invoice__grand"><th colspan="4">Total due</th><td>€1,821.05</td></tr></tfoot></table></div>
+
+=== base: pizzeria-kitchen-ticket
+context: A pizzeria's order ticket in its point-of-sale web app: items with seat numbers and nested modifier lists, two Margheritas that differ only by one modifier, a held dessert and a check total.
+tags: order-list, nested-lists, near-identical-siblings, derived-counts, pretty-printed
+
+--- before
+<div class="ticket" data-table="12">
+  <header class="ticket__head"><h3>Table 12</h3><span class="ticket__covers">4 covers</span></header>
+  <section class="check" sid="check-1">
+  <h4>Check 1</h4>
+  <ol class="ticket__items">
+    <li class="item" sid="it-marg-1"><span class="item__qty">1×</span> <span class="item__name">Margherita</span><span class="item__seat">S1</span>
+      <ul class="mods"><li sid="md-1">no basil</li></ul>
+    </li>
+    <li class="item" sid="it-marg-2"><span class="item__qty">1×</span> <span class="item__name">Margherita</span><span class="item__seat">S2</span></li>
+    <li class="item" sid="it-diavola"><span class="item__qty">1×</span> <span class="item__name">Diavola</span><span class="item__seat">S3</span>
+      <ul class="mods"><li sid="md-2">extra chilli</li><li sid="md-3">gluten-free base</li></ul>
+    </li>
+    <li class="item is-held" sid="it-tiramisu"><span class="item__qty">2×</span> <span class="item__name">Tiramisu</span><span class="item__seat">S4</span></li>
+  </ol>
+  <p class="ticket__total">€54.50</p>
+  </section>
+</div>
+
+--- edit: second-margherita-no-basil
+kind: insert-element
+actor: user
+note: Adds the modifier "no basil" to the seat 2 Margherita, which makes it the same as the seat 1 Margherita apart from the seat.
+---
+<div class="ticket" data-table="12">
+  <header class="ticket__head"><h3>Table 12</h3><span class="ticket__covers">4 covers</span></header>
+  <section class="check" sid="check-1">
+  <h4>Check 1</h4>
+  <ol class="ticket__items">
+    <li class="item" sid="it-marg-1"><span class="item__qty">1×</span> <span class="item__name">Margherita</span><span class="item__seat">S1</span>
+      <ul class="mods"><li sid="md-1">no basil</li></ul>
+    </li>
+    <li class="item" sid="it-marg-2"><span class="item__qty">1×</span> <span class="item__name">Margherita</span><span class="item__seat">S2</span>
+      <ul class="mods"><li sid="md-4">no basil</li></ul>
+    </li>
+    <li class="item" sid="it-diavola"><span class="item__qty">1×</span> <span class="item__name">Diavola</span><span class="item__seat">S3</span>
+      <ul class="mods"><li sid="md-2">extra chilli</li><li sid="md-3">gluten-free base</li></ul>
+    </li>
+    <li class="item is-held" sid="it-tiramisu"><span class="item__qty">2×</span> <span class="item__name">Tiramisu</span><span class="item__seat">S4</span></li>
+  </ol>
+  <p class="ticket__total">€54.50</p>
+  </section>
+</div>
+
+--- edit: void-first-margherita
+kind: class-toggle, format-inline, text-edit
+actor: user
+note: Voids the seat 1 Margherita; it gets an is-void class, its name is struck through and the check total drops by €11.
+---
+<div class="ticket" data-table="12">
+  <header class="ticket__head"><h3>Table 12</h3><span class="ticket__covers">4 covers</span></header>
+  <section class="check" sid="check-1">
+  <h4>Check 1</h4>
+  <ol class="ticket__items">
+    <li class="item is-void" sid="it-marg-1"><span class="item__qty">1×</span> <span class="item__name"><s>Margherita</s></span><span class="item__seat">S1</span>
+      <ul class="mods"><li sid="md-1">no basil</li></ul>
+    </li>
+    <li class="item" sid="it-marg-2"><span class="item__qty">1×</span> <span class="item__name">Margherita</span><span class="item__seat">S2</span></li>
+    <li class="item" sid="it-diavola"><span class="item__qty">1×</span> <span class="item__name">Diavola</span><span class="item__seat">S3</span>
+      <ul class="mods"><li sid="md-2">extra chilli</li><li sid="md-3">gluten-free base</li></ul>
+    </li>
+    <li class="item is-held" sid="it-tiramisu"><span class="item__qty">2×</span> <span class="item__name">Tiramisu</span><span class="item__seat">S4</span></li>
+  </ol>
+  <p class="ticket__total">€43.50</p>
+  </section>
+</div>
+
+--- edit: split-diavola-to-check-2
+kind: move-cross-parent, insert-element, text-edit
+actor: user
+note: Splits the bill: the app creates Check 2 and moves the Diavola with its modifiers into it, with a total on each check.
+---
+<div class="ticket" data-table="12">
+  <header class="ticket__head"><h3>Table 12</h3><span class="ticket__covers">4 covers</span></header>
+  <section class="check" sid="check-1">
+  <h4>Check 1</h4>
+  <ol class="ticket__items">
+    <li class="item" sid="it-marg-1"><span class="item__qty">1×</span> <span class="item__name">Margherita</span><span class="item__seat">S1</span>
+      <ul class="mods"><li sid="md-1">no basil</li></ul>
+    </li>
+    <li class="item" sid="it-marg-2"><span class="item__qty">1×</span> <span class="item__name">Margherita</span><span class="item__seat">S2</span></li>
+    <li class="item is-held" sid="it-tiramisu"><span class="item__qty">2×</span> <span class="item__name">Tiramisu</span><span class="item__seat">S4</span></li>
+  </ol>
+  <p class="ticket__total">€38.00</p>
+  </section>
+  <section class="check" sid="check-2">
+  <h4>Check 2</h4>
+  <ol class="ticket__items">
+    <li class="item" sid="it-diavola"><span class="item__qty">1×</span> <span class="item__name">Diavola</span><span class="item__seat">S3</span>
+      <ul class="mods"><li sid="md-2">extra chilli</li><li sid="md-3">gluten-free base</li></ul>
+    </li>
+  </ol>
+  <p class="ticket__total">€16.50</p>
+  </section>
+</div>
+
+--- edit: kitchen-fires-mains
+kind: class-toggle
+actor: app
+note: The kitchen fires the mains and the app adds is-fired to the three pizzas.
+---
+<div class="ticket" data-table="12">
+  <header class="ticket__head"><h3>Table 12</h3><span class="ticket__covers">4 covers</span></header>
+  <section class="check" sid="check-1">
+  <h4>Check 1</h4>
+  <ol class="ticket__items">
+    <li class="item is-fired" sid="it-marg-1"><span class="item__qty">1×</span> <span class="item__name">Margherita</span><span class="item__seat">S1</span>
+      <ul class="mods"><li sid="md-1">no basil</li></ul>
+    </li>
+    <li class="item is-fired" sid="it-marg-2"><span class="item__qty">1×</span> <span class="item__name">Margherita</span><span class="item__seat">S2</span></li>
+    <li class="item is-fired" sid="it-diavola"><span class="item__qty">1×</span> <span class="item__name">Diavola</span><span class="item__seat">S3</span>
+      <ul class="mods"><li sid="md-2">extra chilli</li><li sid="md-3">gluten-free base</li></ul>
+    </li>
+    <li class="item is-held" sid="it-tiramisu"><span class="item__qty">2×</span> <span class="item__name">Tiramisu</span><span class="item__seat">S4</span></li>
+  </ol>
+  <p class="ticket__total">€54.50</p>
+  </section>
+</div>
+
+--- edit: agent-renames-and-reorders-spans
+kind: restructure, attr-change
+actor: agent
+note: An agent renames the item classes to ticket-item and moves the seat span to the front of every item.
+---
+<div class="ticket" data-table="12">
+  <header class="ticket__head"><h3>Table 12</h3><span class="ticket__covers">4 covers</span></header>
+  <section class="check" sid="check-1">
+  <h4>Check 1</h4>
+  <ol class="ticket__items">
+    <li class="ticket-item" sid="it-marg-1"><span class="ticket-item__seat">S1</span><span class="ticket-item__qty">1×</span> <span class="ticket-item__name">Margherita</span>
+      <ul class="ticket-item__mods"><li sid="md-1">no basil</li></ul>
+    </li>
+    <li class="ticket-item" sid="it-marg-2"><span class="ticket-item__seat">S2</span><span class="ticket-item__qty">1×</span> <span class="ticket-item__name">Margherita</span></li>
+    <li class="ticket-item" sid="it-diavola"><span class="ticket-item__seat">S3</span><span class="ticket-item__qty">1×</span> <span class="ticket-item__name">Diavola</span>
+      <ul class="ticket-item__mods"><li sid="md-2">extra chilli</li><li sid="md-3">gluten-free base</li></ul>
+    </li>
+    <li class="ticket-item is-held" sid="it-tiramisu"><span class="ticket-item__seat">S4</span><span class="ticket-item__qty">2×</span> <span class="ticket-item__name">Tiramisu</span></li>
+  </ol>
+  <p class="ticket__total">€54.50</p>
+  </section>
+</div>
+
+--- edit: release-desserts
+kind: class-toggle
+actor: user
+note: A server releases the held desserts, removing is-held from the tiramisu line.
+---
+<div class="ticket" data-table="12">
+  <header class="ticket__head"><h3>Table 12</h3><span class="ticket__covers">4 covers</span></header>
+  <section class="check" sid="check-1">
+  <h4>Check 1</h4>
+  <ol class="ticket__items">
+    <li class="item" sid="it-marg-1"><span class="item__qty">1×</span> <span class="item__name">Margherita</span><span class="item__seat">S1</span>
+      <ul class="mods"><li sid="md-1">no basil</li></ul>
+    </li>
+    <li class="item" sid="it-marg-2"><span class="item__qty">1×</span> <span class="item__name">Margherita</span><span class="item__seat">S2</span></li>
+    <li class="item" sid="it-diavola"><span class="item__qty">1×</span> <span class="item__name">Diavola</span><span class="item__seat">S3</span>
+      <ul class="mods"><li sid="md-2">extra chilli</li><li sid="md-3">gluten-free base</li></ul>
+    </li>
+    <li class="item" sid="it-tiramisu"><span class="item__qty">2×</span> <span class="item__name">Tiramisu</span><span class="item__seat">S4</span></li>
+  </ol>
+  <p class="ticket__total">€54.50</p>
+  </section>
+</div>
+
+--- both: second-margherita-no-basil + void-first-margherita
+<div class="ticket" data-table="12">
+  <header class="ticket__head"><h3>Table 12</h3><span class="ticket__covers">4 covers</span></header>
+  <section class="check" sid="check-1">
+  <h4>Check 1</h4>
+  <ol class="ticket__items">
+    <li class="item is-void" sid="it-marg-1"><span class="item__qty">1×</span> <span class="item__name"><s>Margherita</s></span><span class="item__seat">S1</span>
+      <ul class="mods"><li sid="md-1">no basil</li></ul>
+    </li>
+    <li class="item" sid="it-marg-2"><span class="item__qty">1×</span> <span class="item__name">Margherita</span><span class="item__seat">S2</span>
+      <ul class="mods"><li sid="md-4">no basil</li></ul>
+    </li>
+    <li class="item" sid="it-diavola"><span class="item__qty">1×</span> <span class="item__name">Diavola</span><span class="item__seat">S3</span>
+      <ul class="mods"><li sid="md-2">extra chilli</li><li sid="md-3">gluten-free base</li></ul>
+    </li>
+    <li class="item is-held" sid="it-tiramisu"><span class="item__qty">2×</span> <span class="item__name">Tiramisu</span><span class="item__seat">S4</span></li>
+  </ol>
+  <p class="ticket__total">€43.50</p>
+  </section>
+</div>
+
+=== base: bakery-wholesale-order-form
+context: A wholesale order form for a bakery supplier: one row per product with a quantity input, a line total and an order total; two flour rows differ only in pack size.
+tags: order-list, table, compact, form-state, near-identical-siblings, derived-counts, htmx
+
+--- before
+<form class="order" hx-post="/order/preview" hx-trigger="change"><table class="order__table"><thead><tr><th>SKU</th><th>Product</th><th>Pack</th><th>Price</th><th>Qty</th><th>Line</th></tr></thead><tbody>
+<tr class="has-qty" sid="w-flour-25"><td>FL-T55-25</td><td>Flour T55</td><td>25 kg sack</td><td>€21.40</td><td><input type="number" name="qty[FL-T55-25]" value="4" min="0"></td><td>€85.60</td></tr>
+<tr sid="w-flour-10"><td>FL-T55-10</td><td>Flour T55</td><td>10 kg bag</td><td>€9.20</td><td><input type="number" name="qty[FL-T55-10]" value="0" min="0"></td><td>€0.00</td></tr>
+<tr class="has-qty" sid="w-butter"><td>BU-82-10</td><td>Butter 82%</td><td>10 × 1 kg</td><td>€78.00</td><td><input type="number" name="qty[BU-82-10]" value="1" min="0"></td><td>€78.00</td></tr>
+<tr class="has-qty" sid="w-yeast"><td>YE-FR-1</td><td>Fresh yeast</td><td>1 kg</td><td>€3.10</td><td><input type="number" name="qty[YE-FR-1]" value="2" min="0"></td><td>€6.20</td></tr>
+<tr sid="w-salt"><td>SA-FL-5</td><td>Sea salt, fine</td><td>5 kg</td><td>€6.80</td><td><input type="number" name="qty[SA-FL-5]" value="0" min="0"></td><td>€0.00</td></tr>
+</tbody></table><p class="order__total">Order total <output>€169.80</output></p><button type="submit">Place order</button></form>
+
+--- edit: flour-10kg-qty-3
+kind: form-state, class-toggle, text-edit
+actor: user
+note: Types 3 into the 10 kg flour quantity; the row gets has-qty, its line total and the order total update.
+---
+<form class="order" hx-post="/order/preview" hx-trigger="change"><table class="order__table"><thead><tr><th>SKU</th><th>Product</th><th>Pack</th><th>Price</th><th>Qty</th><th>Line</th></tr></thead><tbody>
+<tr class="has-qty" sid="w-flour-25"><td>FL-T55-25</td><td>Flour T55</td><td>25 kg sack</td><td>€21.40</td><td><input type="number" name="qty[FL-T55-25]" value="4" min="0"></td><td>€85.60</td></tr>
+<tr class="has-qty" sid="w-flour-10"><td>FL-T55-10</td><td>Flour T55</td><td>10 kg bag</td><td>€9.20</td><td><input type="number" name="qty[FL-T55-10]" value="3" min="0"></td><td>€27.60</td></tr>
+<tr class="has-qty" sid="w-butter"><td>BU-82-10</td><td>Butter 82%</td><td>10 × 1 kg</td><td>€78.00</td><td><input type="number" name="qty[BU-82-10]" value="1" min="0"></td><td>€78.00</td></tr>
+<tr class="has-qty" sid="w-yeast"><td>YE-FR-1</td><td>Fresh yeast</td><td>1 kg</td><td>€3.10</td><td><input type="number" name="qty[YE-FR-1]" value="2" min="0"></td><td>€6.20</td></tr>
+<tr sid="w-salt"><td>SA-FL-5</td><td>Sea salt, fine</td><td>5 kg</td><td>€6.80</td><td><input type="number" name="qty[SA-FL-5]" value="0" min="0"></td><td>€0.00</td></tr>
+</tbody></table><p class="order__total">Order total <output>€197.40</output></p><button type="submit">Place order</button></form>
+
+--- edit: flour-25kg-qty-2
+kind: form-state, text-edit
+actor: user
+note: A colleague on another computer lowers the 25 kg flour from 4 to 2 sacks; the line and order totals update.
+---
+<form class="order" hx-post="/order/preview" hx-trigger="change"><table class="order__table"><thead><tr><th>SKU</th><th>Product</th><th>Pack</th><th>Price</th><th>Qty</th><th>Line</th></tr></thead><tbody>
+<tr class="has-qty" sid="w-flour-25"><td>FL-T55-25</td><td>Flour T55</td><td>25 kg sack</td><td>€21.40</td><td><input type="number" name="qty[FL-T55-25]" value="2" min="0"></td><td>€42.80</td></tr>
+<tr sid="w-flour-10"><td>FL-T55-10</td><td>Flour T55</td><td>10 kg bag</td><td>€9.20</td><td><input type="number" name="qty[FL-T55-10]" value="0" min="0"></td><td>€0.00</td></tr>
+<tr class="has-qty" sid="w-butter"><td>BU-82-10</td><td>Butter 82%</td><td>10 × 1 kg</td><td>€78.00</td><td><input type="number" name="qty[BU-82-10]" value="1" min="0"></td><td>€78.00</td></tr>
+<tr class="has-qty" sid="w-yeast"><td>YE-FR-1</td><td>Fresh yeast</td><td>1 kg</td><td>€3.10</td><td><input type="number" name="qty[YE-FR-1]" value="2" min="0"></td><td>€6.20</td></tr>
+<tr sid="w-salt"><td>SA-FL-5</td><td>Sea salt, fine</td><td>5 kg</td><td>€6.80</td><td><input type="number" name="qty[SA-FL-5]" value="0" min="0"></td><td>€0.00</td></tr>
+</tbody></table><p class="order__total">Order total <output>€127.00</output></p><button type="submit">Place order</button></form>
+
+--- edit: clear-all-quantities
+kind: form-state, class-toggle, text-edit
+actor: user
+note: Clicks "Clear"; every quantity goes to 0, every line to €0.00, the has-qty classes go and the total is €0.00.
+---
+<form class="order" hx-post="/order/preview" hx-trigger="change"><table class="order__table"><thead><tr><th>SKU</th><th>Product</th><th>Pack</th><th>Price</th><th>Qty</th><th>Line</th></tr></thead><tbody>
+<tr sid="w-flour-25"><td>FL-T55-25</td><td>Flour T55</td><td>25 kg sack</td><td>€21.40</td><td><input type="number" name="qty[FL-T55-25]" value="0" min="0"></td><td>€0.00</td></tr>
+<tr sid="w-flour-10"><td>FL-T55-10</td><td>Flour T55</td><td>10 kg bag</td><td>€9.20</td><td><input type="number" name="qty[FL-T55-10]" value="0" min="0"></td><td>€0.00</td></tr>
+<tr sid="w-butter"><td>BU-82-10</td><td>Butter 82%</td><td>10 × 1 kg</td><td>€78.00</td><td><input type="number" name="qty[BU-82-10]" value="0" min="0"></td><td>€0.00</td></tr>
+<tr sid="w-yeast"><td>YE-FR-1</td><td>Fresh yeast</td><td>1 kg</td><td>€3.10</td><td><input type="number" name="qty[YE-FR-1]" value="0" min="0"></td><td>€0.00</td></tr>
+<tr sid="w-salt"><td>SA-FL-5</td><td>Sea salt, fine</td><td>5 kg</td><td>€6.80</td><td><input type="number" name="qty[SA-FL-5]" value="0" min="0"></td><td>€0.00</td></tr>
+</tbody></table><p class="order__total">Order total <output>€0.00</output></p><button type="submit">Place order</button></form>
+
+--- edit: butter-price-rise
+kind: text-edit
+actor: app
+note: The supplier's price feed raises butter to €81.50; the price cell, its line and the order total change.
+---
+<form class="order" hx-post="/order/preview" hx-trigger="change"><table class="order__table"><thead><tr><th>SKU</th><th>Product</th><th>Pack</th><th>Price</th><th>Qty</th><th>Line</th></tr></thead><tbody>
+<tr class="has-qty" sid="w-flour-25"><td>FL-T55-25</td><td>Flour T55</td><td>25 kg sack</td><td>€21.40</td><td><input type="number" name="qty[FL-T55-25]" value="4" min="0"></td><td>€85.60</td></tr>
+<tr sid="w-flour-10"><td>FL-T55-10</td><td>Flour T55</td><td>10 kg bag</td><td>€9.20</td><td><input type="number" name="qty[FL-T55-10]" value="0" min="0"></td><td>€0.00</td></tr>
+<tr class="has-qty" sid="w-butter"><td>BU-82-10</td><td>Butter 82%</td><td>10 × 1 kg</td><td>€81.50</td><td><input type="number" name="qty[BU-82-10]" value="1" min="0"></td><td>€81.50</td></tr>
+<tr class="has-qty" sid="w-yeast"><td>YE-FR-1</td><td>Fresh yeast</td><td>1 kg</td><td>€3.10</td><td><input type="number" name="qty[YE-FR-1]" value="2" min="0"></td><td>€6.20</td></tr>
+<tr sid="w-salt"><td>SA-FL-5</td><td>Sea salt, fine</td><td>5 kg</td><td>€6.80</td><td><input type="number" name="qty[SA-FL-5]" value="0" min="0"></td><td>€0.00</td></tr>
+</tbody></table><p class="order__total">Order total <output>€173.30</output></p><button type="submit">Place order</button></form>
+
+--- edit: agent-adds-per-kg-column
+kind: insert-element
+actor: agent
+note: An agent adds a "Per kg" column between Price and Qty, with a computed cell in every row.
+---
+<form class="order" hx-post="/order/preview" hx-trigger="change"><table class="order__table"><thead><tr><th>SKU</th><th>Product</th><th>Pack</th><th>Price</th><th>Per kg</th><th>Qty</th><th>Line</th></tr></thead><tbody>
+<tr class="has-qty" sid="w-flour-25"><td>FL-T55-25</td><td>Flour T55</td><td>25 kg sack</td><td>€21.40</td><td>€0.86</td><td><input type="number" name="qty[FL-T55-25]" value="4" min="0"></td><td>€85.60</td></tr>
+<tr sid="w-flour-10"><td>FL-T55-10</td><td>Flour T55</td><td>10 kg bag</td><td>€9.20</td><td>€0.92</td><td><input type="number" name="qty[FL-T55-10]" value="0" min="0"></td><td>€0.00</td></tr>
+<tr class="has-qty" sid="w-butter"><td>BU-82-10</td><td>Butter 82%</td><td>10 × 1 kg</td><td>€78.00</td><td>€7.80</td><td><input type="number" name="qty[BU-82-10]" value="1" min="0"></td><td>€78.00</td></tr>
+<tr class="has-qty" sid="w-yeast"><td>YE-FR-1</td><td>Fresh yeast</td><td>1 kg</td><td>€3.10</td><td>€3.10</td><td><input type="number" name="qty[YE-FR-1]" value="2" min="0"></td><td>€6.20</td></tr>
+<tr sid="w-salt"><td>SA-FL-5</td><td>Sea salt, fine</td><td>5 kg</td><td>€6.80</td><td>€1.36</td><td><input type="number" name="qty[SA-FL-5]" value="0" min="0"></td><td>€0.00</td></tr>
+</tbody></table><p class="order__total">Order total <output>€169.80</output></p><button type="submit">Place order</button></form>
+
+--- edit: sort-by-line-total
+kind: reorder
+actor: user
+note: Sorts by line total, largest first; the two rows at €0.00 keep their order.
+---
+<form class="order" hx-post="/order/preview" hx-trigger="change"><table class="order__table"><thead><tr><th>SKU</th><th>Product</th><th>Pack</th><th>Price</th><th>Qty</th><th>Line</th></tr></thead><tbody>
+<tr class="has-qty" sid="w-flour-25"><td>FL-T55-25</td><td>Flour T55</td><td>25 kg sack</td><td>€21.40</td><td><input type="number" name="qty[FL-T55-25]" value="4" min="0"></td><td>€85.60</td></tr>
+<tr class="has-qty" sid="w-butter"><td>BU-82-10</td><td>Butter 82%</td><td>10 × 1 kg</td><td>€78.00</td><td><input type="number" name="qty[BU-82-10]" value="1" min="0"></td><td>€78.00</td></tr>
+<tr class="has-qty" sid="w-yeast"><td>YE-FR-1</td><td>Fresh yeast</td><td>1 kg</td><td>€3.10</td><td><input type="number" name="qty[YE-FR-1]" value="2" min="0"></td><td>€6.20</td></tr>
+<tr sid="w-flour-10"><td>FL-T55-10</td><td>Flour T55</td><td>10 kg bag</td><td>€9.20</td><td><input type="number" name="qty[FL-T55-10]" value="0" min="0"></td><td>€0.00</td></tr>
+<tr sid="w-salt"><td>SA-FL-5</td><td>Sea salt, fine</td><td>5 kg</td><td>€6.80</td><td><input type="number" name="qty[SA-FL-5]" value="0" min="0"></td><td>€0.00</td></tr>
+</tbody></table><p class="order__total">Order total <output>€169.80</output></p><button type="submit">Place order</button></form>
+
+--- both: flour-10kg-qty-3 + butter-price-rise
+<form class="order" hx-post="/order/preview" hx-trigger="change"><table class="order__table"><thead><tr><th>SKU</th><th>Product</th><th>Pack</th><th>Price</th><th>Qty</th><th>Line</th></tr></thead><tbody>
+<tr class="has-qty" sid="w-flour-25"><td>FL-T55-25</td><td>Flour T55</td><td>25 kg sack</td><td>€21.40</td><td><input type="number" name="qty[FL-T55-25]" value="4" min="0"></td><td>€85.60</td></tr>
+<tr class="has-qty" sid="w-flour-10"><td>FL-T55-10</td><td>Flour T55</td><td>10 kg bag</td><td>€9.20</td><td><input type="number" name="qty[FL-T55-10]" value="3" min="0"></td><td>€27.60</td></tr>
+<tr class="has-qty" sid="w-butter"><td>BU-82-10</td><td>Butter 82%</td><td>10 × 1 kg</td><td>€81.50</td><td><input type="number" name="qty[BU-82-10]" value="1" min="0"></td><td>€81.50</td></tr>
+<tr class="has-qty" sid="w-yeast"><td>YE-FR-1</td><td>Fresh yeast</td><td>1 kg</td><td>€3.10</td><td><input type="number" name="qty[YE-FR-1]" value="2" min="0"></td><td>€6.20</td></tr>
+<tr sid="w-salt"><td>SA-FL-5</td><td>Sea salt, fine</td><td>5 kg</td><td>€6.80</td><td><input type="number" name="qty[SA-FL-5]" value="0" min="0"></td><td>€0.00</td></tr>
+</tbody></table><p class="order__total">Order total <output>€200.90</output></p><button type="submit">Place order</button></form>
+
+=== base: dinner-bill-even-split
+context: A bill-splitting screen after a group dinner: four people each owing the identical amount, with a total line.
+tags: cart, minimal, identical-text, derived-counts, numbers
+
+--- before
+<div class="split">
+  <ul class="split__people">
+    <li sid="sp-ada"><span>Ada</span> <b>€12.50</b></li>
+    <li sid="sp-bo"><span>Bo</span> <b>€12.50</b></li>
+    <li sid="sp-cy"><span>Cy</span> <b>€12.50</b></li>
+    <li sid="sp-dee"><span>Dee</span> <b>€12.50</b></li>
+  </ul>
+  <p class="split__total">Total €50.00 · 4 people</p>
+</div>
+
+--- edit: add-eli
+kind: insert-element, text-edit
+actor: user
+note: Adds Eli to the split; every share is recalculated to €10.00 and the total line says 5 people.
+---
+<div class="split">
+  <ul class="split__people">
+    <li sid="sp-ada"><span>Ada</span> <b>€10.00</b></li>
+    <li sid="sp-bo"><span>Bo</span> <b>€10.00</b></li>
+    <li sid="sp-cy"><span>Cy</span> <b>€10.00</b></li>
+    <li sid="sp-dee"><span>Dee</span> <b>€10.00</b></li>
+    <li sid="sp-eli"><span>Eli</span> <b>€10.00</b></li>
+  </ul>
+  <p class="split__total">Total €50.00 · 5 people</p>
+</div>
+
+--- edit: remove-cy
+kind: delete-element, text-edit
+actor: user
+note: Removes Cy; the €50.00 no longer divides evenly, so the shares become €16.67, €16.67 and €16.66.
+---
+<div class="split">
+  <ul class="split__people">
+    <li sid="sp-ada"><span>Ada</span> <b>€16.67</b></li>
+    <li sid="sp-bo"><span>Bo</span> <b>€16.67</b></li>
+    <li sid="sp-dee"><span>Dee</span> <b>€16.66</b></li>
+  </ul>
+  <p class="split__total">Total €50.00 · 3 people</p>
+</div>
+
+--- edit: ada-pays-for-drinks
+kind: text-edit
+actor: user
+note: Sets Ada's share to €20.00 because she had the wine; the other three shares drop to €10.00.
+---
+<div class="split">
+  <ul class="split__people">
+    <li sid="sp-ada"><span>Ada</span> <b>€20.00</b></li>
+    <li sid="sp-bo"><span>Bo</span> <b>€10.00</b></li>
+    <li sid="sp-cy"><span>Cy</span> <b>€10.00</b></li>
+    <li sid="sp-dee"><span>Dee</span> <b>€10.00</b></li>
+  </ul>
+  <p class="split__total">Total €50.00 · 4 people</p>
+</div>
+
+--- edit: app-adds-tip
+kind: text-edit
+actor: app
+note: The restaurant app adds a 10% service charge; the total and all four shares change.
+---
+<div class="split">
+  <ul class="split__people">
+    <li sid="sp-ada"><span>Ada</span> <b>€13.75</b></li>
+    <li sid="sp-bo"><span>Bo</span> <b>€13.75</b></li>
+    <li sid="sp-cy"><span>Cy</span> <b>€13.75</b></li>
+    <li sid="sp-dee"><span>Dee</span> <b>€13.75</b></li>
+  </ul>
+  <p class="split__total">Total €55.00 incl. 10% tip · 4 people</p>
+</div>
+
+--- edit: editor-euro-to-pound
+kind: text-edit
+actor: editor
+note: A developer replaces every euro sign with a pound sign in the template.
+---
+<div class="split">
+  <ul class="split__people">
+    <li sid="sp-ada"><span>Ada</span> <b>£12.50</b></li>
+    <li sid="sp-bo"><span>Bo</span> <b>£12.50</b></li>
+    <li sid="sp-cy"><span>Cy</span> <b>£12.50</b></li>
+    <li sid="sp-dee"><span>Dee</span> <b>£12.50</b></li>
+  </ul>
+  <p class="split__total">Total £50.00 · 4 people</p>
+</div>
+
+--- edit: drag-dee-to-top
+kind: reorder
+actor: user
+note: Drags Dee to the top of the list; every row looks the same apart from the name.
+---
+<div class="split">
+  <ul class="split__people">
+    <li sid="sp-dee"><span>Dee</span> <b>€12.50</b></li>
+    <li sid="sp-ada"><span>Ada</span> <b>€12.50</b></li>
+    <li sid="sp-bo"><span>Bo</span> <b>€12.50</b></li>
+    <li sid="sp-cy"><span>Cy</span> <b>€12.50</b></li>
+  </ul>
+  <p class="split__total">Total €50.00 · 4 people</p>
+</div>
+
+--- both: app-adds-tip + drag-dee-to-top
+<div class="split">
+  <ul class="split__people">
+    <li sid="sp-dee"><span>Dee</span> <b>€13.75</b></li>
+    <li sid="sp-ada"><span>Ada</span> <b>€13.75</b></li>
+    <li sid="sp-bo"><span>Bo</span> <b>€13.75</b></li>
+    <li sid="sp-cy"><span>Cy</span> <b>€13.75</b></li>
+  </ul>
+  <p class="split__total">Total €55.00 incl. 10% tip · 4 people</p>
+</div>

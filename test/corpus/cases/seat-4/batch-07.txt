@@ -1,0 +1,623 @@
+=== base: harvest-clip-player-icon-sprite
+context: Video player widget whose control buttons draw their icons from a hidden SVG sprite with symbol ids and use elements, above a video element with a poster.
+tags: inline-svg, sprite, ids, media, aria-state, pretty-printed
+
+--- before
+<svg class="sprite" aria-hidden="true" style="display: none" sid="sprite">
+  <symbol id="i-play" viewBox="0 0 24 24" sid="sym-play"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" sid="sym-pause"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24" sid="sym-volume"><path d="M4 9v6h4l5 4V5L8 9zM16 8a5 5 0 0 1 0 8"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24" sid="sym-mute"><path d="M4 9v6h4l5 4V5L8 9zM16 9l5 6M21 9l-5 6"/></symbol>
+  <symbol id="i-fullscreen" viewBox="0 0 24 24" sid="sym-fullscreen"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+</svg>
+<div class="player" data-state="paused" sid="player">
+  <div class="player__screen" sid="screen"><video src="/clips/harvest.mp4" poster="/clips/harvest.jpg" preload="metadata" sid="video"></video></div>
+  <div class="player__bar" role="group" aria-label="Playback controls" sid="bar">
+    <button type="button" class="ctl" aria-label="Play" data-act="toggle" sid="btn-play"><svg class="ctl__icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+    <span class="player__time" sid="time">0:00 / 2:45</span>
+    <button type="button" class="ctl" aria-label="Mute" data-act="mute" sid="btn-mute"><svg class="ctl__icon" aria-hidden="true"><use href="#i-volume"/></svg></button>
+    <button type="button" class="ctl" aria-label="Fullscreen" data-act="fullscreen" sid="btn-full"><svg class="ctl__icon" aria-hidden="true"><use href="#i-fullscreen"/></svg></button>
+  </div>
+</div>
+
+--- edit: press-play
+kind: attr-change, text-edit
+actor: user
+note: Presses Play: the player state becomes playing, the button label becomes Pause and its use element points at the pause symbol, and the clock starts moving.
+---
+<svg class="sprite" aria-hidden="true" style="display: none" sid="sprite">
+  <symbol id="i-play" viewBox="0 0 24 24" sid="sym-play"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" sid="sym-pause"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24" sid="sym-volume"><path d="M4 9v6h4l5 4V5L8 9zM16 8a5 5 0 0 1 0 8"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24" sid="sym-mute"><path d="M4 9v6h4l5 4V5L8 9zM16 9l5 6M21 9l-5 6"/></symbol>
+  <symbol id="i-fullscreen" viewBox="0 0 24 24" sid="sym-fullscreen"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+</svg>
+<div class="player" data-state="playing" sid="player">
+  <div class="player__screen" sid="screen"><video src="/clips/harvest.mp4" poster="/clips/harvest.jpg" preload="metadata" sid="video"></video></div>
+  <div class="player__bar" role="group" aria-label="Playback controls" sid="bar">
+    <button type="button" class="ctl" aria-label="Pause" data-act="toggle" sid="btn-play"><svg class="ctl__icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
+    <span class="player__time" sid="time">0:03 / 2:45</span>
+    <button type="button" class="ctl" aria-label="Mute" data-act="mute" sid="btn-mute"><svg class="ctl__icon" aria-hidden="true"><use href="#i-volume"/></svg></button>
+    <button type="button" class="ctl" aria-label="Fullscreen" data-act="fullscreen" sid="btn-full"><svg class="ctl__icon" aria-hidden="true"><use href="#i-fullscreen"/></svg></button>
+  </div>
+</div>
+
+--- edit: clock-ticks
+kind: text-edit
+actor: app
+note: The player clock text moves on to 0:07 of 2:45.
+---
+<svg class="sprite" aria-hidden="true" style="display: none" sid="sprite">
+  <symbol id="i-play" viewBox="0 0 24 24" sid="sym-play"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" sid="sym-pause"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24" sid="sym-volume"><path d="M4 9v6h4l5 4V5L8 9zM16 8a5 5 0 0 1 0 8"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24" sid="sym-mute"><path d="M4 9v6h4l5 4V5L8 9zM16 9l5 6M21 9l-5 6"/></symbol>
+  <symbol id="i-fullscreen" viewBox="0 0 24 24" sid="sym-fullscreen"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+</svg>
+<div class="player" data-state="paused" sid="player">
+  <div class="player__screen" sid="screen"><video src="/clips/harvest.mp4" poster="/clips/harvest.jpg" preload="metadata" sid="video"></video></div>
+  <div class="player__bar" role="group" aria-label="Playback controls" sid="bar">
+    <button type="button" class="ctl" aria-label="Play" data-act="toggle" sid="btn-play"><svg class="ctl__icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+    <span class="player__time" sid="time">0:07 / 2:45</span>
+    <button type="button" class="ctl" aria-label="Mute" data-act="mute" sid="btn-mute"><svg class="ctl__icon" aria-hidden="true"><use href="#i-volume"/></svg></button>
+    <button type="button" class="ctl" aria-label="Fullscreen" data-act="fullscreen" sid="btn-full"><svg class="ctl__icon" aria-hidden="true"><use href="#i-fullscreen"/></svg></button>
+  </div>
+</div>
+
+--- edit: mute-sound
+kind: attr-change
+actor: user
+note: Presses the mute button: its label becomes Unmute, it is marked pressed and its use element points at the mute symbol.
+---
+<svg class="sprite" aria-hidden="true" style="display: none" sid="sprite">
+  <symbol id="i-play" viewBox="0 0 24 24" sid="sym-play"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" sid="sym-pause"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24" sid="sym-volume"><path d="M4 9v6h4l5 4V5L8 9zM16 8a5 5 0 0 1 0 8"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24" sid="sym-mute"><path d="M4 9v6h4l5 4V5L8 9zM16 9l5 6M21 9l-5 6"/></symbol>
+  <symbol id="i-fullscreen" viewBox="0 0 24 24" sid="sym-fullscreen"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+</svg>
+<div class="player" data-state="paused" sid="player">
+  <div class="player__screen" sid="screen"><video src="/clips/harvest.mp4" poster="/clips/harvest.jpg" preload="metadata" sid="video"></video></div>
+  <div class="player__bar" role="group" aria-label="Playback controls" sid="bar">
+    <button type="button" class="ctl" aria-label="Play" data-act="toggle" sid="btn-play"><svg class="ctl__icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+    <span class="player__time" sid="time">0:00 / 2:45</span>
+    <button type="button" class="ctl" aria-label="Unmute" aria-pressed="true" data-act="mute" sid="btn-mute"><svg class="ctl__icon" aria-hidden="true"><use href="#i-mute"/></svg></button>
+    <button type="button" class="ctl" aria-label="Fullscreen" data-act="fullscreen" sid="btn-full"><svg class="ctl__icon" aria-hidden="true"><use href="#i-fullscreen"/></svg></button>
+  </div>
+</div>
+
+--- edit: editor-rename-icon-ids
+kind: id-change
+actor: editor
+note: A developer renames every sprite id from i-name to icon-name and updates each use element to match.
+---
+<svg class="sprite" aria-hidden="true" style="display: none" sid="sprite">
+  <symbol id="icon-play" viewBox="0 0 24 24" sid="sym-play"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="icon-pause" viewBox="0 0 24 24" sid="sym-pause"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></symbol>
+  <symbol id="icon-volume" viewBox="0 0 24 24" sid="sym-volume"><path d="M4 9v6h4l5 4V5L8 9zM16 8a5 5 0 0 1 0 8"/></symbol>
+  <symbol id="icon-mute" viewBox="0 0 24 24" sid="sym-mute"><path d="M4 9v6h4l5 4V5L8 9zM16 9l5 6M21 9l-5 6"/></symbol>
+  <symbol id="icon-fullscreen" viewBox="0 0 24 24" sid="sym-fullscreen"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+</svg>
+<div class="player" data-state="paused" sid="player">
+  <div class="player__screen" sid="screen"><video src="/clips/harvest.mp4" poster="/clips/harvest.jpg" preload="metadata" sid="video"></video></div>
+  <div class="player__bar" role="group" aria-label="Playback controls" sid="bar">
+    <button type="button" class="ctl" aria-label="Play" data-act="toggle" sid="btn-play"><svg class="ctl__icon" aria-hidden="true"><use href="#icon-play"/></svg></button>
+    <span class="player__time" sid="time">0:00 / 2:45</span>
+    <button type="button" class="ctl" aria-label="Mute" data-act="mute" sid="btn-mute"><svg class="ctl__icon" aria-hidden="true"><use href="#icon-volume"/></svg></button>
+    <button type="button" class="ctl" aria-label="Fullscreen" data-act="fullscreen" sid="btn-full"><svg class="ctl__icon" aria-hidden="true"><use href="#icon-fullscreen"/></svg></button>
+  </div>
+</div>
+
+--- edit: agent-add-captions-button
+kind: insert-element, multi
+actor: agent
+note: An agent adds a captions symbol to the sprite and a CC button to the control bar, in two different places.
+---
+<svg class="sprite" aria-hidden="true" style="display: none" sid="sprite">
+  <symbol id="i-play" viewBox="0 0 24 24" sid="sym-play"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" sid="sym-pause"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24" sid="sym-volume"><path d="M4 9v6h4l5 4V5L8 9zM16 8a5 5 0 0 1 0 8"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24" sid="sym-mute"><path d="M4 9v6h4l5 4V5L8 9zM16 9l5 6M21 9l-5 6"/></symbol>
+  <symbol id="i-cc" viewBox="0 0 24 24" sid="sym-cc"><path d="M4 6h16v12H4zM9 11a2 2 0 1 0 0 2M16 11a2 2 0 1 0 0 2"/></symbol>
+  <symbol id="i-fullscreen" viewBox="0 0 24 24" sid="sym-fullscreen"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+</svg>
+<div class="player" data-state="paused" sid="player">
+  <div class="player__screen" sid="screen"><video src="/clips/harvest.mp4" poster="/clips/harvest.jpg" preload="metadata" sid="video"></video></div>
+  <div class="player__bar" role="group" aria-label="Playback controls" sid="bar">
+    <button type="button" class="ctl" aria-label="Play" data-act="toggle" sid="btn-play"><svg class="ctl__icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+    <span class="player__time" sid="time">0:00 / 2:45</span>
+    <button type="button" class="ctl" aria-label="Captions" data-act="captions" sid="btn-cc"><svg class="ctl__icon" aria-hidden="true"><use href="#i-cc"/></svg></button>
+    <button type="button" class="ctl" aria-label="Mute" data-act="mute" sid="btn-mute"><svg class="ctl__icon" aria-hidden="true"><use href="#i-volume"/></svg></button>
+    <button type="button" class="ctl" aria-label="Fullscreen" data-act="fullscreen" sid="btn-full"><svg class="ctl__icon" aria-hidden="true"><use href="#i-fullscreen"/></svg></button>
+  </div>
+</div>
+
+--- edit: agent-redraw-play-icon
+kind: attr-change, multi
+actor: agent
+note: An agent redraws the play triangle with rounded corners and adds fill currentColor to every symbol path.
+---
+<svg class="sprite" aria-hidden="true" style="display: none" sid="sprite">
+  <symbol id="i-play" viewBox="0 0 24 24" sid="sym-play"><path d="M7.5 4.6v14.8a.5.5 0 0 0 .77.42l11-7.4a.5.5 0 0 0 0-.84l-11-7.4a.5.5 0 0 0-.77.42z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" sid="sym-pause"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24" sid="sym-volume"><path d="M4 9v6h4l5 4V5L8 9zM16 8a5 5 0 0 1 0 8" fill="currentColor"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24" sid="sym-mute"><path d="M4 9v6h4l5 4V5L8 9zM16 9l5 6M21 9l-5 6" fill="currentColor"/></symbol>
+  <symbol id="i-fullscreen" viewBox="0 0 24 24" sid="sym-fullscreen"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="currentColor"/></symbol>
+</svg>
+<div class="player" data-state="paused" sid="player">
+  <div class="player__screen" sid="screen"><video src="/clips/harvest.mp4" poster="/clips/harvest.jpg" preload="metadata" sid="video"></video></div>
+  <div class="player__bar" role="group" aria-label="Playback controls" sid="bar">
+    <button type="button" class="ctl" aria-label="Play" data-act="toggle" sid="btn-play"><svg class="ctl__icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+    <span class="player__time" sid="time">0:00 / 2:45</span>
+    <button type="button" class="ctl" aria-label="Mute" data-act="mute" sid="btn-mute"><svg class="ctl__icon" aria-hidden="true"><use href="#i-volume"/></svg></button>
+    <button type="button" class="ctl" aria-label="Fullscreen" data-act="fullscreen" sid="btn-full"><svg class="ctl__icon" aria-hidden="true"><use href="#i-fullscreen"/></svg></button>
+  </div>
+</div>
+
+--- both: clock-ticks + mute-sound
+<svg class="sprite" aria-hidden="true" style="display: none" sid="sprite">
+  <symbol id="i-play" viewBox="0 0 24 24" sid="sym-play"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" sid="sym-pause"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24" sid="sym-volume"><path d="M4 9v6h4l5 4V5L8 9zM16 8a5 5 0 0 1 0 8"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24" sid="sym-mute"><path d="M4 9v6h4l5 4V5L8 9zM16 9l5 6M21 9l-5 6"/></symbol>
+  <symbol id="i-fullscreen" viewBox="0 0 24 24" sid="sym-fullscreen"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+</svg>
+<div class="player" data-state="paused" sid="player">
+  <div class="player__screen" sid="screen"><video src="/clips/harvest.mp4" poster="/clips/harvest.jpg" preload="metadata" sid="video"></video></div>
+  <div class="player__bar" role="group" aria-label="Playback controls" sid="bar">
+    <button type="button" class="ctl" aria-label="Play" data-act="toggle" sid="btn-play"><svg class="ctl__icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+    <span class="player__time" sid="time">0:07 / 2:45</span>
+    <button type="button" class="ctl" aria-label="Unmute" aria-pressed="true" data-act="mute" sid="btn-mute"><svg class="ctl__icon" aria-hidden="true"><use href="#i-mute"/></svg></button>
+    <button type="button" class="ctl" aria-label="Fullscreen" data-act="fullscreen" sid="btn-full"><svg class="ctl__icon" aria-hidden="true"><use href="#i-fullscreen"/></svg></button>
+  </div>
+</div>
+
+=== base: server-alerts-inline-icons
+context: Notification list in a server dashboard: four alerts, each with its own inline SVG status icon, title, detail line and close button. Two alerts have the same title.
+tags: inline-svg, icons, repeated-siblings, near-identical-rows, compact
+
+--- before
+<ul class="alerts" sid="alerts"><li class="alert alert--ok" sid="al-backup"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-backup"><path d="M4 10l4 4 8-8"/></svg><div class="alert__body"><p class="alert__title" sid="t-backup">Backup completed</p><p class="alert__meta" sid="m-backup">Tonight at 2:00 am, 4.2 GB</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-backup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--warn" sid="al-disk"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-disk"><path d="M10 3l8 14H2zM10 8v4M10 14.5v.5"/></svg><div class="alert__body"><p class="alert__title" sid="t-disk">Disk space is running low</p><p class="alert__meta" sid="m-disk">Server 2 is at 91 percent</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-disk"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--info" sid="al-update"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-update"><path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM10 9v5M10 6v.5"/></svg><div class="alert__body"><p class="alert__title" sid="t-update">A new version is available</p><p class="alert__meta" sid="m-update">Version 3.8 adds scheduled reports</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-update"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--ok" sid="al-backup2"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-backup2"><path d="M4 10l4 4 8-8"/></svg><div class="alert__body"><p class="alert__title" sid="t-backup2">Backup completed</p><p class="alert__meta" sid="m-backup2">Last night at 2:00 am, 4.1 GB</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-backup2"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li></ul>
+
+--- edit: disk-space-recovers
+kind: class-toggle, attr-change, text-edit, multi
+actor: app
+note: The disk alert clears: its class changes from warning to success, its icon path becomes a check mark and its title and detail line change.
+---
+<ul class="alerts" sid="alerts"><li class="alert alert--ok" sid="al-backup"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-backup"><path d="M4 10l4 4 8-8"/></svg><div class="alert__body"><p class="alert__title" sid="t-backup">Backup completed</p><p class="alert__meta" sid="m-backup">Tonight at 2:00 am, 4.2 GB</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-backup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--ok" sid="al-disk"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-disk"><path d="M4 10l4 4 8-8"/></svg><div class="alert__body"><p class="alert__title" sid="t-disk">Disk space is back to normal</p><p class="alert__meta" sid="m-disk">Server 2 is at 64 percent</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-disk"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--info" sid="al-update"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-update"><path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM10 9v5M10 6v.5"/></svg><div class="alert__body"><p class="alert__title" sid="t-update">A new version is available</p><p class="alert__meta" sid="m-update">Version 3.8 adds scheduled reports</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-update"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--ok" sid="al-backup2"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-backup2"><path d="M4 10l4 4 8-8"/></svg><div class="alert__body"><p class="alert__title" sid="t-backup2">Backup completed</p><p class="alert__meta" sid="m-backup2">Last night at 2:00 am, 4.1 GB</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-backup2"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li></ul>
+
+--- edit: dismiss-newer-backup-alert
+kind: delete-element
+actor: user
+note: Clicks the close button on the first Backup completed alert, while the second alert has the same title.
+---
+<ul class="alerts" sid="alerts"><li class="alert alert--warn" sid="al-disk"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-disk"><path d="M10 3l8 14H2zM10 8v4M10 14.5v.5"/></svg><div class="alert__body"><p class="alert__title" sid="t-disk">Disk space is running low</p><p class="alert__meta" sid="m-disk">Server 2 is at 91 percent</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-disk"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--info" sid="al-update"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-update"><path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM10 9v5M10 6v.5"/></svg><div class="alert__body"><p class="alert__title" sid="t-update">A new version is available</p><p class="alert__meta" sid="m-update">Version 3.8 adds scheduled reports</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-update"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--ok" sid="al-backup2"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-backup2"><path d="M4 10l4 4 8-8"/></svg><div class="alert__body"><p class="alert__title" sid="t-backup2">Backup completed</p><p class="alert__meta" sid="m-backup2">Last night at 2:00 am, 4.1 GB</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-backup2"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li></ul>
+
+--- edit: login-alert-arrives
+kind: insert-element
+actor: app
+note: A new error alert about a sign-in from an unknown device is added at the top of the list.
+---
+<ul class="alerts" sid="alerts"><li class="alert alert--bad" sid="al-login"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-login"><path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM7 7l6 6M13 7l-6 6"/></svg><div class="alert__body"><p class="alert__title" sid="t-login">Sign-in from a new device</p><p class="alert__meta" sid="m-login">Lagos, Nigeria at 3:12 pm</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-login"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--ok" sid="al-backup"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-backup"><path d="M4 10l4 4 8-8"/></svg><div class="alert__body"><p class="alert__title" sid="t-backup">Backup completed</p><p class="alert__meta" sid="m-backup">Tonight at 2:00 am, 4.2 GB</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-backup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--warn" sid="al-disk"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-disk"><path d="M10 3l8 14H2zM10 8v4M10 14.5v.5"/></svg><div class="alert__body"><p class="alert__title" sid="t-disk">Disk space is running low</p><p class="alert__meta" sid="m-disk">Server 2 is at 91 percent</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-disk"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--info" sid="al-update"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-update"><path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM10 9v5M10 6v.5"/></svg><div class="alert__body"><p class="alert__title" sid="t-update">A new version is available</p><p class="alert__meta" sid="m-update">Version 3.8 adds scheduled reports</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-update"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--ok" sid="al-backup2"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-backup2"><path d="M4 10l4 4 8-8"/></svg><div class="alert__body"><p class="alert__title" sid="t-backup2">Backup completed</p><p class="alert__meta" sid="m-backup2">Last night at 2:00 am, 4.1 GB</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-backup2"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li></ul>
+
+--- edit: agent-icon-polish
+kind: attr-change, multi
+actor: agent
+note: An agent hides every icon from screen readers, thins the strokes to 1.5 and redraws the information icon as a circle with a dot and a line.
+---
+<ul class="alerts" sid="alerts"><li class="alert alert--ok" sid="al-backup"><svg class="alert__icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" sid="ic-backup"><path d="M4 10l4 4 8-8"/></svg><div class="alert__body"><p class="alert__title" sid="t-backup">Backup completed</p><p class="alert__meta" sid="m-backup">Tonight at 2:00 am, 4.2 GB</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-backup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--warn" sid="al-disk"><svg class="alert__icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" sid="ic-disk"><path d="M10 3l8 14H2zM10 8v4M10 14.5v.5"/></svg><div class="alert__body"><p class="alert__title" sid="t-disk">Disk space is running low</p><p class="alert__meta" sid="m-disk">Server 2 is at 91 percent</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-disk"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--info" sid="al-update"><svg class="alert__icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" sid="ic-update"><path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM10 14V9M10 6.25v.01"/></svg><div class="alert__body"><p class="alert__title" sid="t-update">A new version is available</p><p class="alert__meta" sid="m-update">Version 3.8 adds scheduled reports</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-update"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--ok" sid="al-backup2"><svg class="alert__icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" sid="ic-backup2"><path d="M4 10l4 4 8-8"/></svg><div class="alert__body"><p class="alert__title" sid="t-backup2">Backup completed</p><p class="alert__meta" sid="m-backup2">Last night at 2:00 am, 4.1 GB</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-backup2"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li></ul>
+
+--- edit: editor-icon-viewbox-24
+kind: attr-change
+actor: editor
+note: A developer changes the viewBox of the four status icons from 0 0 20 20 to 0 0 24 24 and leaves the paths alone.
+---
+<ul class="alerts" sid="alerts"><li class="alert alert--ok" sid="al-backup"><svg class="alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-backup"><path d="M4 10l4 4 8-8"/></svg><div class="alert__body"><p class="alert__title" sid="t-backup">Backup completed</p><p class="alert__meta" sid="m-backup">Tonight at 2:00 am, 4.2 GB</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-backup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--warn" sid="al-disk"><svg class="alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-disk"><path d="M10 3l8 14H2zM10 8v4M10 14.5v.5"/></svg><div class="alert__body"><p class="alert__title" sid="t-disk">Disk space is running low</p><p class="alert__meta" sid="m-disk">Server 2 is at 91 percent</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-disk"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--info" sid="al-update"><svg class="alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-update"><path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM10 9v5M10 6v.5"/></svg><div class="alert__body"><p class="alert__title" sid="t-update">A new version is available</p><p class="alert__meta" sid="m-update">Version 3.8 adds scheduled reports</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-update"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--ok" sid="al-backup2"><svg class="alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-backup2"><path d="M4 10l4 4 8-8"/></svg><div class="alert__body"><p class="alert__title" sid="t-backup2">Backup completed</p><p class="alert__meta" sid="m-backup2">Last night at 2:00 am, 4.1 GB</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-backup2"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li></ul>
+
+--- edit: drag-update-to-top
+kind: reorder
+actor: user
+note: Drags the new version alert to the top of the list.
+---
+<ul class="alerts" sid="alerts"><li class="alert alert--info" sid="al-update"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-update"><path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM10 9v5M10 6v.5"/></svg><div class="alert__body"><p class="alert__title" sid="t-update">A new version is available</p><p class="alert__meta" sid="m-update">Version 3.8 adds scheduled reports</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-update"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--ok" sid="al-backup"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-backup"><path d="M4 10l4 4 8-8"/></svg><div class="alert__body"><p class="alert__title" sid="t-backup">Backup completed</p><p class="alert__meta" sid="m-backup">Tonight at 2:00 am, 4.2 GB</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-backup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--warn" sid="al-disk"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-disk"><path d="M10 3l8 14H2zM10 8v4M10 14.5v.5"/></svg><div class="alert__body"><p class="alert__title" sid="t-disk">Disk space is running low</p><p class="alert__meta" sid="m-disk">Server 2 is at 91 percent</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-disk"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--ok" sid="al-backup2"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-backup2"><path d="M4 10l4 4 8-8"/></svg><div class="alert__body"><p class="alert__title" sid="t-backup2">Backup completed</p><p class="alert__meta" sid="m-backup2">Last night at 2:00 am, 4.1 GB</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-backup2"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li></ul>
+
+--- both: disk-space-recovers + dismiss-newer-backup-alert
+<ul class="alerts" sid="alerts"><li class="alert alert--ok" sid="al-disk"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-disk"><path d="M4 10l4 4 8-8"/></svg><div class="alert__body"><p class="alert__title" sid="t-disk">Disk space is back to normal</p><p class="alert__meta" sid="m-disk">Server 2 is at 64 percent</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-disk"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--info" sid="al-update"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-update"><path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM10 9v5M10 6v.5"/></svg><div class="alert__body"><p class="alert__title" sid="t-update">A new version is available</p><p class="alert__meta" sid="m-update">Version 3.8 adds scheduled reports</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-update"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li><li class="alert alert--ok" sid="al-backup2"><svg class="alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" sid="ic-backup2"><path d="M4 10l4 4 8-8"/></svg><div class="alert__body"><p class="alert__title" sid="t-backup2">Backup completed</p><p class="alert__meta" sid="m-backup2">Last night at 2:00 am, 4.1 GB</p></div><button type="button" class="alert__close" aria-label="Dismiss" sid="x-backup2"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></li></ul>
+
+=== base: writing-streak-heatmap-cells
+context: Writing streak heatmap in a journaling app: an SVG grid of 28 day cells in four weekly groups, a legend of level swatches and a summary line.
+tags: inline-svg, charts, repeated-siblings, near-identical-cells, derived-values, compact
+
+--- before
+<figure class="heat" sid="heat"><figcaption class="heat__title" sid="heat-title">Writing streak, last 4 weeks</figcaption><svg class="heat__grid" viewBox="0 0 56 98" role="img" aria-label="Days written, 16 of 28" sid="grid"><g class="week" sid="w1"><rect class="c l0" x="0" y="0" data-date="2026-11-16" sid="d1116"/><rect class="c l2" x="0" y="14" data-date="2026-11-17" sid="d1117"/><rect class="c l3" x="0" y="28" data-date="2026-11-18" sid="d1118"/><rect class="c l0" x="0" y="42" data-date="2026-11-19" sid="d1119"/><rect class="c l1" x="0" y="56" data-date="2026-11-20" sid="d1120"/><rect class="c l0" x="0" y="70" data-date="2026-11-21" sid="d1121"/><rect class="c l0" x="0" y="84" data-date="2026-11-22" sid="d1122"/></g><g class="week" sid="w2"><rect class="c l2" x="14" y="0" data-date="2026-11-23" sid="d1123"/><rect class="c l2" x="14" y="14" data-date="2026-11-24" sid="d1124"/><rect class="c l1" x="14" y="28" data-date="2026-11-25" sid="d1125"/><rect class="c l3" x="14" y="42" data-date="2026-11-26" sid="d1126"/><rect class="c l3" x="14" y="56" data-date="2026-11-27" sid="d1127"/><rect class="c l0" x="14" y="70" data-date="2026-11-28" sid="d1128"/><rect class="c l1" x="14" y="84" data-date="2026-11-29" sid="d1129"/></g><g class="week" sid="w3"><rect class="c l0" x="28" y="0" data-date="2026-11-30" sid="d1130"/><rect class="c l1" x="28" y="14" data-date="2026-12-01" sid="d1201"/><rect class="c l2" x="28" y="28" data-date="2026-12-02" sid="d1202"/><rect class="c l2" x="28" y="42" data-date="2026-12-03" sid="d1203"/><rect class="c l0" x="28" y="56" data-date="2026-12-04" sid="d1204"/><rect class="c l0" x="28" y="70" data-date="2026-12-05" sid="d1205"/><rect class="c l0" x="28" y="84" data-date="2026-12-06" sid="d1206"/></g><g class="week" sid="w4"><rect class="c l3" x="42" y="0" data-date="2026-12-07" sid="d1207"/><rect class="c l2" x="42" y="14" data-date="2026-12-08" sid="d1208"/><rect class="c l1" x="42" y="28" data-date="2026-12-09" sid="d1209"/><rect class="c l0" x="42" y="42" data-date="2026-12-10" sid="d1210"/><rect class="c l2" x="42" y="56" data-date="2026-12-11" sid="d1211"/><rect class="c l0" x="42" y="70" data-date="2026-12-12" sid="d1212"/><rect class="c l0" x="42" y="84" data-date="2026-12-13" sid="d1213"/></g></svg><div class="heat__legend" sid="legend"><span>Less</span><span class="c l0 swatch"></span><span class="c l1 swatch"></span><span class="c l2 swatch"></span><span class="c l3 swatch"></span><span>More</span></div><p class="heat__summary" sid="summary">16 of 28 days, longest streak 5 days</p></figure>
+
+--- edit: write-on-saturday
+kind: class-toggle, text-edit, attr-change, multi
+actor: app
+note: The app records writing on Saturday 12 December: that cell goes from level 0 to level 1 and the summary and chart label count one more day.
+---
+<figure class="heat" sid="heat"><figcaption class="heat__title" sid="heat-title">Writing streak, last 4 weeks</figcaption><svg class="heat__grid" viewBox="0 0 56 98" role="img" aria-label="Days written, 17 of 28" sid="grid"><g class="week" sid="w1"><rect class="c l0" x="0" y="0" data-date="2026-11-16" sid="d1116"/><rect class="c l2" x="0" y="14" data-date="2026-11-17" sid="d1117"/><rect class="c l3" x="0" y="28" data-date="2026-11-18" sid="d1118"/><rect class="c l0" x="0" y="42" data-date="2026-11-19" sid="d1119"/><rect class="c l1" x="0" y="56" data-date="2026-11-20" sid="d1120"/><rect class="c l0" x="0" y="70" data-date="2026-11-21" sid="d1121"/><rect class="c l0" x="0" y="84" data-date="2026-11-22" sid="d1122"/></g><g class="week" sid="w2"><rect class="c l2" x="14" y="0" data-date="2026-11-23" sid="d1123"/><rect class="c l2" x="14" y="14" data-date="2026-11-24" sid="d1124"/><rect class="c l1" x="14" y="28" data-date="2026-11-25" sid="d1125"/><rect class="c l3" x="14" y="42" data-date="2026-11-26" sid="d1126"/><rect class="c l3" x="14" y="56" data-date="2026-11-27" sid="d1127"/><rect class="c l0" x="14" y="70" data-date="2026-11-28" sid="d1128"/><rect class="c l1" x="14" y="84" data-date="2026-11-29" sid="d1129"/></g><g class="week" sid="w3"><rect class="c l0" x="28" y="0" data-date="2026-11-30" sid="d1130"/><rect class="c l1" x="28" y="14" data-date="2026-12-01" sid="d1201"/><rect class="c l2" x="28" y="28" data-date="2026-12-02" sid="d1202"/><rect class="c l2" x="28" y="42" data-date="2026-12-03" sid="d1203"/><rect class="c l0" x="28" y="56" data-date="2026-12-04" sid="d1204"/><rect class="c l0" x="28" y="70" data-date="2026-12-05" sid="d1205"/><rect class="c l0" x="28" y="84" data-date="2026-12-06" sid="d1206"/></g><g class="week" sid="w4"><rect class="c l3" x="42" y="0" data-date="2026-12-07" sid="d1207"/><rect class="c l2" x="42" y="14" data-date="2026-12-08" sid="d1208"/><rect class="c l1" x="42" y="28" data-date="2026-12-09" sid="d1209"/><rect class="c l0" x="42" y="42" data-date="2026-12-10" sid="d1210"/><rect class="c l2" x="42" y="56" data-date="2026-12-11" sid="d1211"/><rect class="c l1" x="42" y="70" data-date="2026-12-12" sid="d1212"/><rect class="c l0" x="42" y="84" data-date="2026-12-13" sid="d1213"/></g></svg><div class="heat__legend" sid="legend"><span>Less</span><span class="c l0 swatch"></span><span class="c l1 swatch"></span><span class="c l2 swatch"></span><span class="c l3 swatch"></span><span>More</span></div><p class="heat__summary" sid="summary">17 of 28 days, longest streak 5 days</p></figure>
+
+--- edit: week-rolls-forward
+kind: restructure, delete-element, insert-element, attr-change
+actor: app
+note: On Monday the window moves forward one week: the first week group is dropped, the others slide left, a new week group is added and the counts are recomputed.
+---
+<figure class="heat" sid="heat"><figcaption class="heat__title" sid="heat-title">Writing streak, last 4 weeks</figcaption><svg class="heat__grid" viewBox="0 0 56 98" role="img" aria-label="Days written, 14 of 28" sid="grid"><g class="week" sid="w2"><rect class="c l2" x="0" y="0" data-date="2026-11-23" sid="d1123"/><rect class="c l2" x="0" y="14" data-date="2026-11-24" sid="d1124"/><rect class="c l1" x="0" y="28" data-date="2026-11-25" sid="d1125"/><rect class="c l3" x="0" y="42" data-date="2026-11-26" sid="d1126"/><rect class="c l3" x="0" y="56" data-date="2026-11-27" sid="d1127"/><rect class="c l0" x="0" y="70" data-date="2026-11-28" sid="d1128"/><rect class="c l1" x="0" y="84" data-date="2026-11-29" sid="d1129"/></g><g class="week" sid="w3"><rect class="c l0" x="14" y="0" data-date="2026-11-30" sid="d1130"/><rect class="c l1" x="14" y="14" data-date="2026-12-01" sid="d1201"/><rect class="c l2" x="14" y="28" data-date="2026-12-02" sid="d1202"/><rect class="c l2" x="14" y="42" data-date="2026-12-03" sid="d1203"/><rect class="c l0" x="14" y="56" data-date="2026-12-04" sid="d1204"/><rect class="c l0" x="14" y="70" data-date="2026-12-05" sid="d1205"/><rect class="c l0" x="14" y="84" data-date="2026-12-06" sid="d1206"/></g><g class="week" sid="w4"><rect class="c l3" x="28" y="0" data-date="2026-12-07" sid="d1207"/><rect class="c l2" x="28" y="14" data-date="2026-12-08" sid="d1208"/><rect class="c l1" x="28" y="28" data-date="2026-12-09" sid="d1209"/><rect class="c l0" x="28" y="42" data-date="2026-12-10" sid="d1210"/><rect class="c l2" x="28" y="56" data-date="2026-12-11" sid="d1211"/><rect class="c l0" x="28" y="70" data-date="2026-12-12" sid="d1212"/><rect class="c l0" x="28" y="84" data-date="2026-12-13" sid="d1213"/></g><g class="week" sid="w5"><rect class="c l1" x="42" y="0" data-date="2026-12-14" sid="d1214"/><rect class="c l0" x="42" y="14" data-date="2026-12-15" sid="d1215"/><rect class="c l0" x="42" y="28" data-date="2026-12-16" sid="d1216"/><rect class="c l0" x="42" y="42" data-date="2026-12-17" sid="d1217"/><rect class="c l0" x="42" y="56" data-date="2026-12-18" sid="d1218"/><rect class="c l0" x="42" y="70" data-date="2026-12-19" sid="d1219"/><rect class="c l0" x="42" y="84" data-date="2026-12-20" sid="d1220"/></g></svg><div class="heat__legend" sid="legend"><span>Less</span><span class="c l0 swatch"></span><span class="c l1 swatch"></span><span class="c l2 swatch"></span><span class="c l3 swatch"></span><span>More</span></div><p class="heat__summary" sid="summary">14 of 28 days, longest streak 5 days</p></figure>
+
+--- edit: click-thursday-cell
+kind: class-toggle, text-edit, attr-change, multi
+actor: user
+note: Clicks the cell for Thursday 19 November to mark it as written: it goes from level 0 to level 2 and the summary and chart label count one more day.
+---
+<figure class="heat" sid="heat"><figcaption class="heat__title" sid="heat-title">Writing streak, last 4 weeks</figcaption><svg class="heat__grid" viewBox="0 0 56 98" role="img" aria-label="Days written, 17 of 28" sid="grid"><g class="week" sid="w1"><rect class="c l0" x="0" y="0" data-date="2026-11-16" sid="d1116"/><rect class="c l2" x="0" y="14" data-date="2026-11-17" sid="d1117"/><rect class="c l3" x="0" y="28" data-date="2026-11-18" sid="d1118"/><rect class="c l2" x="0" y="42" data-date="2026-11-19" sid="d1119"/><rect class="c l1" x="0" y="56" data-date="2026-11-20" sid="d1120"/><rect class="c l0" x="0" y="70" data-date="2026-11-21" sid="d1121"/><rect class="c l0" x="0" y="84" data-date="2026-11-22" sid="d1122"/></g><g class="week" sid="w2"><rect class="c l2" x="14" y="0" data-date="2026-11-23" sid="d1123"/><rect class="c l2" x="14" y="14" data-date="2026-11-24" sid="d1124"/><rect class="c l1" x="14" y="28" data-date="2026-11-25" sid="d1125"/><rect class="c l3" x="14" y="42" data-date="2026-11-26" sid="d1126"/><rect class="c l3" x="14" y="56" data-date="2026-11-27" sid="d1127"/><rect class="c l0" x="14" y="70" data-date="2026-11-28" sid="d1128"/><rect class="c l1" x="14" y="84" data-date="2026-11-29" sid="d1129"/></g><g class="week" sid="w3"><rect class="c l0" x="28" y="0" data-date="2026-11-30" sid="d1130"/><rect class="c l1" x="28" y="14" data-date="2026-12-01" sid="d1201"/><rect class="c l2" x="28" y="28" data-date="2026-12-02" sid="d1202"/><rect class="c l2" x="28" y="42" data-date="2026-12-03" sid="d1203"/><rect class="c l0" x="28" y="56" data-date="2026-12-04" sid="d1204"/><rect class="c l0" x="28" y="70" data-date="2026-12-05" sid="d1205"/><rect class="c l0" x="28" y="84" data-date="2026-12-06" sid="d1206"/></g><g class="week" sid="w4"><rect class="c l3" x="42" y="0" data-date="2026-12-07" sid="d1207"/><rect class="c l2" x="42" y="14" data-date="2026-12-08" sid="d1208"/><rect class="c l1" x="42" y="28" data-date="2026-12-09" sid="d1209"/><rect class="c l0" x="42" y="42" data-date="2026-12-10" sid="d1210"/><rect class="c l2" x="42" y="56" data-date="2026-12-11" sid="d1211"/><rect class="c l0" x="42" y="70" data-date="2026-12-12" sid="d1212"/><rect class="c l0" x="42" y="84" data-date="2026-12-13" sid="d1213"/></g></svg><div class="heat__legend" sid="legend"><span>Less</span><span class="c l0 swatch"></span><span class="c l1 swatch"></span><span class="c l2 swatch"></span><span class="c l3 swatch"></span><span>More</span></div><p class="heat__summary" sid="summary">17 of 28 days, longest streak 5 days</p></figure>
+
+--- edit: agent-a11y-titles
+kind: insert-element, attr-change, multi
+actor: agent
+note: An agent adds a title element inside the chart, labels each week group with its start date and hides the legend swatches from screen readers.
+---
+<figure class="heat" sid="heat"><figcaption class="heat__title" sid="heat-title">Writing streak, last 4 weeks</figcaption><svg class="heat__grid" viewBox="0 0 56 98" role="img" aria-label="Days written, 16 of 28" sid="grid"><title>Days written in the last 4 weeks</title><g class="week" aria-label="Week of 16 November" sid="w1"><rect class="c l0" x="0" y="0" data-date="2026-11-16" sid="d1116"/><rect class="c l2" x="0" y="14" data-date="2026-11-17" sid="d1117"/><rect class="c l3" x="0" y="28" data-date="2026-11-18" sid="d1118"/><rect class="c l0" x="0" y="42" data-date="2026-11-19" sid="d1119"/><rect class="c l1" x="0" y="56" data-date="2026-11-20" sid="d1120"/><rect class="c l0" x="0" y="70" data-date="2026-11-21" sid="d1121"/><rect class="c l0" x="0" y="84" data-date="2026-11-22" sid="d1122"/></g><g class="week" aria-label="Week of 23 November" sid="w2"><rect class="c l2" x="14" y="0" data-date="2026-11-23" sid="d1123"/><rect class="c l2" x="14" y="14" data-date="2026-11-24" sid="d1124"/><rect class="c l1" x="14" y="28" data-date="2026-11-25" sid="d1125"/><rect class="c l3" x="14" y="42" data-date="2026-11-26" sid="d1126"/><rect class="c l3" x="14" y="56" data-date="2026-11-27" sid="d1127"/><rect class="c l0" x="14" y="70" data-date="2026-11-28" sid="d1128"/><rect class="c l1" x="14" y="84" data-date="2026-11-29" sid="d1129"/></g><g class="week" aria-label="Week of 30 November" sid="w3"><rect class="c l0" x="28" y="0" data-date="2026-11-30" sid="d1130"/><rect class="c l1" x="28" y="14" data-date="2026-12-01" sid="d1201"/><rect class="c l2" x="28" y="28" data-date="2026-12-02" sid="d1202"/><rect class="c l2" x="28" y="42" data-date="2026-12-03" sid="d1203"/><rect class="c l0" x="28" y="56" data-date="2026-12-04" sid="d1204"/><rect class="c l0" x="28" y="70" data-date="2026-12-05" sid="d1205"/><rect class="c l0" x="28" y="84" data-date="2026-12-06" sid="d1206"/></g><g class="week" aria-label="Week of 7 December" sid="w4"><rect class="c l3" x="42" y="0" data-date="2026-12-07" sid="d1207"/><rect class="c l2" x="42" y="14" data-date="2026-12-08" sid="d1208"/><rect class="c l1" x="42" y="28" data-date="2026-12-09" sid="d1209"/><rect class="c l0" x="42" y="42" data-date="2026-12-10" sid="d1210"/><rect class="c l2" x="42" y="56" data-date="2026-12-11" sid="d1211"/><rect class="c l0" x="42" y="70" data-date="2026-12-12" sid="d1212"/><rect class="c l0" x="42" y="84" data-date="2026-12-13" sid="d1213"/></g></svg><div class="heat__legend" sid="legend"><span>Less</span><span class="c l0 swatch" aria-hidden="true"></span><span class="c l1 swatch" aria-hidden="true"></span><span class="c l2 swatch" aria-hidden="true"></span><span class="c l3 swatch" aria-hidden="true"></span><span>More</span></div><p class="heat__summary" sid="summary">16 of 28 days, longest streak 5 days</p></figure>
+
+--- edit: editor-level-class-names
+kind: class-toggle, attr-change
+actor: editor
+note: A developer renames the level classes from l0 to l3 to lvl-0 to lvl-3 on every cell and legend swatch.
+---
+<figure class="heat" sid="heat"><figcaption class="heat__title" sid="heat-title">Writing streak, last 4 weeks</figcaption><svg class="heat__grid" viewBox="0 0 56 98" role="img" aria-label="Days written, 16 of 28" sid="grid"><g class="week" sid="w1"><rect class="c lvl-0" x="0" y="0" data-date="2026-11-16" sid="d1116"/><rect class="c lvl-2" x="0" y="14" data-date="2026-11-17" sid="d1117"/><rect class="c lvl-3" x="0" y="28" data-date="2026-11-18" sid="d1118"/><rect class="c lvl-0" x="0" y="42" data-date="2026-11-19" sid="d1119"/><rect class="c lvl-1" x="0" y="56" data-date="2026-11-20" sid="d1120"/><rect class="c lvl-0" x="0" y="70" data-date="2026-11-21" sid="d1121"/><rect class="c lvl-0" x="0" y="84" data-date="2026-11-22" sid="d1122"/></g><g class="week" sid="w2"><rect class="c lvl-2" x="14" y="0" data-date="2026-11-23" sid="d1123"/><rect class="c lvl-2" x="14" y="14" data-date="2026-11-24" sid="d1124"/><rect class="c lvl-1" x="14" y="28" data-date="2026-11-25" sid="d1125"/><rect class="c lvl-3" x="14" y="42" data-date="2026-11-26" sid="d1126"/><rect class="c lvl-3" x="14" y="56" data-date="2026-11-27" sid="d1127"/><rect class="c lvl-0" x="14" y="70" data-date="2026-11-28" sid="d1128"/><rect class="c lvl-1" x="14" y="84" data-date="2026-11-29" sid="d1129"/></g><g class="week" sid="w3"><rect class="c lvl-0" x="28" y="0" data-date="2026-11-30" sid="d1130"/><rect class="c lvl-1" x="28" y="14" data-date="2026-12-01" sid="d1201"/><rect class="c lvl-2" x="28" y="28" data-date="2026-12-02" sid="d1202"/><rect class="c lvl-2" x="28" y="42" data-date="2026-12-03" sid="d1203"/><rect class="c lvl-0" x="28" y="56" data-date="2026-12-04" sid="d1204"/><rect class="c lvl-0" x="28" y="70" data-date="2026-12-05" sid="d1205"/><rect class="c lvl-0" x="28" y="84" data-date="2026-12-06" sid="d1206"/></g><g class="week" sid="w4"><rect class="c lvl-3" x="42" y="0" data-date="2026-12-07" sid="d1207"/><rect class="c lvl-2" x="42" y="14" data-date="2026-12-08" sid="d1208"/><rect class="c lvl-1" x="42" y="28" data-date="2026-12-09" sid="d1209"/><rect class="c lvl-0" x="42" y="42" data-date="2026-12-10" sid="d1210"/><rect class="c lvl-2" x="42" y="56" data-date="2026-12-11" sid="d1211"/><rect class="c lvl-0" x="42" y="70" data-date="2026-12-12" sid="d1212"/><rect class="c lvl-0" x="42" y="84" data-date="2026-12-13" sid="d1213"/></g></svg><div class="heat__legend" sid="legend"><span>Less</span><span class="c lvl-0 swatch"></span><span class="c lvl-1 swatch"></span><span class="c lvl-2 swatch"></span><span class="c lvl-3 swatch"></span><span>More</span></div><p class="heat__summary" sid="summary">16 of 28 days, longest streak 5 days</p></figure>
+
+--- edit: show-weekdays-only
+kind: delete-element, text-edit, attr-change, multi
+actor: user
+note: Switches to weekdays only: the Saturday and Sunday cell of every week is removed, the chart gets shorter and the summary counts weekdays.
+---
+<figure class="heat" sid="heat"><figcaption class="heat__title" sid="heat-title">Writing streak, last 4 weeks</figcaption><svg class="heat__grid" viewBox="0 0 56 70" role="img" aria-label="Days written, 15 of 20 weekdays" sid="grid"><g class="week" sid="w1"><rect class="c l0" x="0" y="0" data-date="2026-11-16" sid="d1116"/><rect class="c l2" x="0" y="14" data-date="2026-11-17" sid="d1117"/><rect class="c l3" x="0" y="28" data-date="2026-11-18" sid="d1118"/><rect class="c l0" x="0" y="42" data-date="2026-11-19" sid="d1119"/><rect class="c l1" x="0" y="56" data-date="2026-11-20" sid="d1120"/></g><g class="week" sid="w2"><rect class="c l2" x="14" y="0" data-date="2026-11-23" sid="d1123"/><rect class="c l2" x="14" y="14" data-date="2026-11-24" sid="d1124"/><rect class="c l1" x="14" y="28" data-date="2026-11-25" sid="d1125"/><rect class="c l3" x="14" y="42" data-date="2026-11-26" sid="d1126"/><rect class="c l3" x="14" y="56" data-date="2026-11-27" sid="d1127"/></g><g class="week" sid="w3"><rect class="c l0" x="28" y="0" data-date="2026-11-30" sid="d1130"/><rect class="c l1" x="28" y="14" data-date="2026-12-01" sid="d1201"/><rect class="c l2" x="28" y="28" data-date="2026-12-02" sid="d1202"/><rect class="c l2" x="28" y="42" data-date="2026-12-03" sid="d1203"/><rect class="c l0" x="28" y="56" data-date="2026-12-04" sid="d1204"/></g><g class="week" sid="w4"><rect class="c l3" x="42" y="0" data-date="2026-12-07" sid="d1207"/><rect class="c l2" x="42" y="14" data-date="2026-12-08" sid="d1208"/><rect class="c l1" x="42" y="28" data-date="2026-12-09" sid="d1209"/><rect class="c l0" x="42" y="42" data-date="2026-12-10" sid="d1210"/><rect class="c l2" x="42" y="56" data-date="2026-12-11" sid="d1211"/></g></svg><div class="heat__legend" sid="legend"><span>Less</span><span class="c l0 swatch"></span><span class="c l1 swatch"></span><span class="c l2 swatch"></span><span class="c l3 swatch"></span><span>More</span></div><p class="heat__summary" sid="summary">15 of 20 weekdays, longest streak 5 days</p></figure>
+
+--- both: click-thursday-cell + agent-a11y-titles
+<figure class="heat" sid="heat"><figcaption class="heat__title" sid="heat-title">Writing streak, last 4 weeks</figcaption><svg class="heat__grid" viewBox="0 0 56 98" role="img" aria-label="Days written, 17 of 28" sid="grid"><title>Days written in the last 4 weeks</title><g class="week" aria-label="Week of 16 November" sid="w1"><rect class="c l0" x="0" y="0" data-date="2026-11-16" sid="d1116"/><rect class="c l2" x="0" y="14" data-date="2026-11-17" sid="d1117"/><rect class="c l3" x="0" y="28" data-date="2026-11-18" sid="d1118"/><rect class="c l2" x="0" y="42" data-date="2026-11-19" sid="d1119"/><rect class="c l1" x="0" y="56" data-date="2026-11-20" sid="d1120"/><rect class="c l0" x="0" y="70" data-date="2026-11-21" sid="d1121"/><rect class="c l0" x="0" y="84" data-date="2026-11-22" sid="d1122"/></g><g class="week" aria-label="Week of 23 November" sid="w2"><rect class="c l2" x="14" y="0" data-date="2026-11-23" sid="d1123"/><rect class="c l2" x="14" y="14" data-date="2026-11-24" sid="d1124"/><rect class="c l1" x="14" y="28" data-date="2026-11-25" sid="d1125"/><rect class="c l3" x="14" y="42" data-date="2026-11-26" sid="d1126"/><rect class="c l3" x="14" y="56" data-date="2026-11-27" sid="d1127"/><rect class="c l0" x="14" y="70" data-date="2026-11-28" sid="d1128"/><rect class="c l1" x="14" y="84" data-date="2026-11-29" sid="d1129"/></g><g class="week" aria-label="Week of 30 November" sid="w3"><rect class="c l0" x="28" y="0" data-date="2026-11-30" sid="d1130"/><rect class="c l1" x="28" y="14" data-date="2026-12-01" sid="d1201"/><rect class="c l2" x="28" y="28" data-date="2026-12-02" sid="d1202"/><rect class="c l2" x="28" y="42" data-date="2026-12-03" sid="d1203"/><rect class="c l0" x="28" y="56" data-date="2026-12-04" sid="d1204"/><rect class="c l0" x="28" y="70" data-date="2026-12-05" sid="d1205"/><rect class="c l0" x="28" y="84" data-date="2026-12-06" sid="d1206"/></g><g class="week" aria-label="Week of 7 December" sid="w4"><rect class="c l3" x="42" y="0" data-date="2026-12-07" sid="d1207"/><rect class="c l2" x="42" y="14" data-date="2026-12-08" sid="d1208"/><rect class="c l1" x="42" y="28" data-date="2026-12-09" sid="d1209"/><rect class="c l0" x="42" y="42" data-date="2026-12-10" sid="d1210"/><rect class="c l2" x="42" y="56" data-date="2026-12-11" sid="d1211"/><rect class="c l0" x="42" y="70" data-date="2026-12-12" sid="d1212"/><rect class="c l0" x="42" y="84" data-date="2026-12-13" sid="d1213"/></g></svg><div class="heat__legend" sid="legend"><span>Less</span><span class="c l0 swatch" aria-hidden="true"></span><span class="c l1 swatch" aria-hidden="true"></span><span class="c l2 swatch" aria-hidden="true"></span><span class="c l3 swatch" aria-hidden="true"></span><span>More</span></div><p class="heat__summary" sid="summary">17 of 28 days, longest streak 5 days</p></figure>
+
+=== base: monthly-spend-donut-chart
+context: Spending summary card from a budgeting app: a donut chart drawn with four stroked circles using dash arrays, a total in the middle and a legend of category percentages.
+tags: inline-svg, charts, derived-values, repeated-siblings, pretty-printed
+
+--- before
+<section class="spend" sid="spend">
+  <h2 class="spend__title" sid="title">Where the money went in November</h2>
+  <div class="spend__body" sid="body">
+    <svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Spending split by category" sid="donut">
+      <circle class="donut__hole" cx="21" cy="21" r="15.9155" fill="transparent"/>
+      <circle class="donut__ring" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5"/>
+      <circle class="donut__seg donut__seg--rent" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="46 54" stroke-dashoffset="25" sid="seg-rent"/>
+      <circle class="donut__seg donut__seg--food" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="22 78" stroke-dashoffset="-21" sid="seg-food"/>
+      <circle class="donut__seg donut__seg--transport" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="12 88" stroke-dashoffset="-43" sid="seg-transport"/>
+      <circle class="donut__seg donut__seg--fun" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="20 80" stroke-dashoffset="-55" sid="seg-fun"/>
+      <text class="donut__total" x="21" y="22" text-anchor="middle" sid="total">$3,240</text>
+    </svg>
+    <ul class="legend" sid="legend">
+      <li class="legend__item" sid="lg-rent"><span class="dot dot--rent"></span><span class="legend__name">Rent</span><span class="legend__pct">46%</span></li>
+      <li class="legend__item" sid="lg-food"><span class="dot dot--food"></span><span class="legend__name">Food</span><span class="legend__pct">22%</span></li>
+      <li class="legend__item" sid="lg-transport"><span class="dot dot--transport"></span><span class="legend__name">Transport</span><span class="legend__pct">12%</span></li>
+      <li class="legend__item" sid="lg-fun"><span class="dot dot--fun"></span><span class="legend__name">Fun</span><span class="legend__pct">20%</span></li>
+    </ul>
+  </div>
+</section>
+
+--- edit: transport-share-grows
+kind: attr-change, text-edit, multi
+actor: app
+note: New transactions arrive: all four shares change, so every segment gets a new dash length and offset, every legend percentage changes and the total goes up.
+---
+<section class="spend" sid="spend">
+  <h2 class="spend__title" sid="title">Where the money went in November</h2>
+  <div class="spend__body" sid="body">
+    <svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Spending split by category" sid="donut">
+      <circle class="donut__hole" cx="21" cy="21" r="15.9155" fill="transparent"/>
+      <circle class="donut__ring" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5"/>
+      <circle class="donut__seg donut__seg--rent" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="44 56" stroke-dashoffset="25" sid="seg-rent"/>
+      <circle class="donut__seg donut__seg--food" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="21 79" stroke-dashoffset="-19" sid="seg-food"/>
+      <circle class="donut__seg donut__seg--transport" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="17 83" stroke-dashoffset="-40" sid="seg-transport"/>
+      <circle class="donut__seg donut__seg--fun" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="18 82" stroke-dashoffset="-57" sid="seg-fun"/>
+      <text class="donut__total" x="21" y="22" text-anchor="middle" sid="total">$3,410</text>
+    </svg>
+    <ul class="legend" sid="legend">
+      <li class="legend__item" sid="lg-rent"><span class="dot dot--rent"></span><span class="legend__name">Rent</span><span class="legend__pct">44%</span></li>
+      <li class="legend__item" sid="lg-food"><span class="dot dot--food"></span><span class="legend__name">Food</span><span class="legend__pct">21%</span></li>
+      <li class="legend__item" sid="lg-transport"><span class="dot dot--transport"></span><span class="legend__name">Transport</span><span class="legend__pct">17%</span></li>
+      <li class="legend__item" sid="lg-fun"><span class="dot dot--fun"></span><span class="legend__name">Fun</span><span class="legend__pct">18%</span></li>
+    </ul>
+  </div>
+</section>
+
+--- edit: hide-fun-category
+kind: class-toggle
+actor: user
+note: Clicks Fun in the legend to hide it: the legend item and its chart segment each get an is-off class.
+---
+<section class="spend" sid="spend">
+  <h2 class="spend__title" sid="title">Where the money went in November</h2>
+  <div class="spend__body" sid="body">
+    <svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Spending split by category" sid="donut">
+      <circle class="donut__hole" cx="21" cy="21" r="15.9155" fill="transparent"/>
+      <circle class="donut__ring" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5"/>
+      <circle class="donut__seg donut__seg--rent" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="46 54" stroke-dashoffset="25" sid="seg-rent"/>
+      <circle class="donut__seg donut__seg--food" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="22 78" stroke-dashoffset="-21" sid="seg-food"/>
+      <circle class="donut__seg donut__seg--transport" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="12 88" stroke-dashoffset="-43" sid="seg-transport"/>
+      <circle class="donut__seg donut__seg--fun is-off" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="20 80" stroke-dashoffset="-55" sid="seg-fun"/>
+      <text class="donut__total" x="21" y="22" text-anchor="middle" sid="total">$3,240</text>
+    </svg>
+    <ul class="legend" sid="legend">
+      <li class="legend__item" sid="lg-rent"><span class="dot dot--rent"></span><span class="legend__name">Rent</span><span class="legend__pct">46%</span></li>
+      <li class="legend__item" sid="lg-food"><span class="dot dot--food"></span><span class="legend__name">Food</span><span class="legend__pct">22%</span></li>
+      <li class="legend__item" sid="lg-transport"><span class="dot dot--transport"></span><span class="legend__name">Transport</span><span class="legend__pct">12%</span></li>
+      <li class="legend__item is-off" sid="lg-fun"><span class="dot dot--fun"></span><span class="legend__name">Fun</span><span class="legend__pct">20%</span></li>
+    </ul>
+  </div>
+</section>
+
+--- edit: rename-food-category
+kind: text-edit
+actor: user
+note: Renames the Food category in the legend to Groceries and dining.
+---
+<section class="spend" sid="spend">
+  <h2 class="spend__title" sid="title">Where the money went in November</h2>
+  <div class="spend__body" sid="body">
+    <svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Spending split by category" sid="donut">
+      <circle class="donut__hole" cx="21" cy="21" r="15.9155" fill="transparent"/>
+      <circle class="donut__ring" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5"/>
+      <circle class="donut__seg donut__seg--rent" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="46 54" stroke-dashoffset="25" sid="seg-rent"/>
+      <circle class="donut__seg donut__seg--food" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="22 78" stroke-dashoffset="-21" sid="seg-food"/>
+      <circle class="donut__seg donut__seg--transport" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="12 88" stroke-dashoffset="-43" sid="seg-transport"/>
+      <circle class="donut__seg donut__seg--fun" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="20 80" stroke-dashoffset="-55" sid="seg-fun"/>
+      <text class="donut__total" x="21" y="22" text-anchor="middle" sid="total">$3,240</text>
+    </svg>
+    <ul class="legend" sid="legend">
+      <li class="legend__item" sid="lg-rent"><span class="dot dot--rent"></span><span class="legend__name">Rent</span><span class="legend__pct">46%</span></li>
+      <li class="legend__item" sid="lg-food"><span class="dot dot--food"></span><span class="legend__name">Groceries and dining</span><span class="legend__pct">22%</span></li>
+      <li class="legend__item" sid="lg-transport"><span class="dot dot--transport"></span><span class="legend__name">Transport</span><span class="legend__pct">12%</span></li>
+      <li class="legend__item" sid="lg-fun"><span class="dot dot--fun"></span><span class="legend__name">Fun</span><span class="legend__pct">20%</span></li>
+    </ul>
+  </div>
+</section>
+
+--- edit: agent-recenter-viewbox
+kind: attr-change, insert-element, multi
+actor: agent
+note: An agent grows the viewBox to 44 by 44, moves the centre of every circle and the total text by one unit, and adds a title element.
+---
+<section class="spend" sid="spend">
+  <h2 class="spend__title" sid="title">Where the money went in November</h2>
+  <div class="spend__body" sid="body">
+    <svg class="donut" viewBox="0 0 44 44" role="img" aria-label="Spending split by category" sid="donut">
+      <title>Spending split by category</title>
+      <circle class="donut__hole" cx="22" cy="22" r="15.9155" fill="transparent"/>
+      <circle class="donut__ring" cx="22" cy="22" r="15.9155" fill="transparent" stroke-width="5"/>
+      <circle class="donut__seg donut__seg--rent" cx="22" cy="22" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="46 54" stroke-dashoffset="25" sid="seg-rent"/>
+      <circle class="donut__seg donut__seg--food" cx="22" cy="22" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="22 78" stroke-dashoffset="-21" sid="seg-food"/>
+      <circle class="donut__seg donut__seg--transport" cx="22" cy="22" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="12 88" stroke-dashoffset="-43" sid="seg-transport"/>
+      <circle class="donut__seg donut__seg--fun" cx="22" cy="22" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="20 80" stroke-dashoffset="-55" sid="seg-fun"/>
+      <text class="donut__total" x="22" y="23" text-anchor="middle" sid="total">$3,240</text>
+    </svg>
+    <ul class="legend" sid="legend">
+      <li class="legend__item" sid="lg-rent"><span class="dot dot--rent"></span><span class="legend__name">Rent</span><span class="legend__pct">46%</span></li>
+      <li class="legend__item" sid="lg-food"><span class="dot dot--food"></span><span class="legend__name">Food</span><span class="legend__pct">22%</span></li>
+      <li class="legend__item" sid="lg-transport"><span class="dot dot--transport"></span><span class="legend__name">Transport</span><span class="legend__pct">12%</span></li>
+      <li class="legend__item" sid="lg-fun"><span class="dot dot--fun"></span><span class="legend__name">Fun</span><span class="legend__pct">20%</span></li>
+    </ul>
+  </div>
+</section>
+
+--- edit: sort-legend-by-share
+kind: reorder
+actor: user
+note: Sorts the legend by size so Fun moves above Transport. The chart segments keep their order.
+---
+<section class="spend" sid="spend">
+  <h2 class="spend__title" sid="title">Where the money went in November</h2>
+  <div class="spend__body" sid="body">
+    <svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Spending split by category" sid="donut">
+      <circle class="donut__hole" cx="21" cy="21" r="15.9155" fill="transparent"/>
+      <circle class="donut__ring" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5"/>
+      <circle class="donut__seg donut__seg--rent" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="46 54" stroke-dashoffset="25" sid="seg-rent"/>
+      <circle class="donut__seg donut__seg--food" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="22 78" stroke-dashoffset="-21" sid="seg-food"/>
+      <circle class="donut__seg donut__seg--transport" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="12 88" stroke-dashoffset="-43" sid="seg-transport"/>
+      <circle class="donut__seg donut__seg--fun" cx="21" cy="21" r="15.9155" fill="transparent" stroke-width="5" stroke-dasharray="20 80" stroke-dashoffset="-55" sid="seg-fun"/>
+      <text class="donut__total" x="21" y="22" text-anchor="middle" sid="total">$3,240</text>
+    </svg>
+    <ul class="legend" sid="legend">
+      <li class="legend__item" sid="lg-rent"><span class="dot dot--rent"></span><span class="legend__name">Rent</span><span class="legend__pct">46%</span></li>
+      <li class="legend__item" sid="lg-food"><span class="dot dot--food"></span><span class="legend__name">Food</span><span class="legend__pct">22%</span></li>
+      <li class="legend__item" sid="lg-fun"><span class="dot dot--fun"></span><span class="legend__name">Fun</span><span class="legend__pct">20%</span></li>
+      <li class="legend__item" sid="lg-transport"><span class="dot dot--transport"></span><span class="legend__name">Transport</span><span class="legend__pct">12%</span></li>
+    </ul>
+  </div>
+</section>
+
+--- edit: editor-move-circle-style-to-css
+kind: attr-change
+actor: editor
+note: A developer removes the repeated fill and stroke-width attributes from every circle because the stylesheet now sets them.
+---
+<section class="spend" sid="spend">
+  <h2 class="spend__title" sid="title">Where the money went in November</h2>
+  <div class="spend__body" sid="body">
+    <svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Spending split by category" sid="donut">
+      <circle class="donut__hole" cx="21" cy="21" r="15.9155"/>
+      <circle class="donut__ring" cx="21" cy="21" r="15.9155"/>
+      <circle class="donut__seg donut__seg--rent" cx="21" cy="21" r="15.9155" stroke-dasharray="46 54" stroke-dashoffset="25" sid="seg-rent"/>
+      <circle class="donut__seg donut__seg--food" cx="21" cy="21" r="15.9155" stroke-dasharray="22 78" stroke-dashoffset="-21" sid="seg-food"/>
+      <circle class="donut__seg donut__seg--transport" cx="21" cy="21" r="15.9155" stroke-dasharray="12 88" stroke-dashoffset="-43" sid="seg-transport"/>
+      <circle class="donut__seg donut__seg--fun" cx="21" cy="21" r="15.9155" stroke-dasharray="20 80" stroke-dashoffset="-55" sid="seg-fun"/>
+      <text class="donut__total" x="21" y="22" text-anchor="middle" sid="total">$3,240</text>
+    </svg>
+    <ul class="legend" sid="legend">
+      <li class="legend__item" sid="lg-rent"><span class="dot dot--rent"></span><span class="legend__name">Rent</span><span class="legend__pct">46%</span></li>
+      <li class="legend__item" sid="lg-food"><span class="dot dot--food"></span><span class="legend__name">Food</span><span class="legend__pct">22%</span></li>
+      <li class="legend__item" sid="lg-transport"><span class="dot dot--transport"></span><span class="legend__name">Transport</span><span class="legend__pct">12%</span></li>
+      <li class="legend__item" sid="lg-fun"><span class="dot dot--fun"></span><span class="legend__name">Fun</span><span class="legend__pct">20%</span></li>
+    </ul>
+  </div>
+</section>
+
+--- both: rename-food-category + editor-move-circle-style-to-css
+<section class="spend" sid="spend">
+  <h2 class="spend__title" sid="title">Where the money went in November</h2>
+  <div class="spend__body" sid="body">
+    <svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Spending split by category" sid="donut">
+      <circle class="donut__hole" cx="21" cy="21" r="15.9155"/>
+      <circle class="donut__ring" cx="21" cy="21" r="15.9155"/>
+      <circle class="donut__seg donut__seg--rent" cx="21" cy="21" r="15.9155" stroke-dasharray="46 54" stroke-dashoffset="25" sid="seg-rent"/>
+      <circle class="donut__seg donut__seg--food" cx="21" cy="21" r="15.9155" stroke-dasharray="22 78" stroke-dashoffset="-21" sid="seg-food"/>
+      <circle class="donut__seg donut__seg--transport" cx="21" cy="21" r="15.9155" stroke-dasharray="12 88" stroke-dashoffset="-43" sid="seg-transport"/>
+      <circle class="donut__seg donut__seg--fun" cx="21" cy="21" r="15.9155" stroke-dasharray="20 80" stroke-dashoffset="-55" sid="seg-fun"/>
+      <text class="donut__total" x="21" y="22" text-anchor="middle" sid="total">$3,240</text>
+    </svg>
+    <ul class="legend" sid="legend">
+      <li class="legend__item" sid="lg-rent"><span class="dot dot--rent"></span><span class="legend__name">Rent</span><span class="legend__pct">46%</span></li>
+      <li class="legend__item" sid="lg-food"><span class="dot dot--food"></span><span class="legend__name">Groceries and dining</span><span class="legend__pct">22%</span></li>
+      <li class="legend__item" sid="lg-transport"><span class="dot dot--transport"></span><span class="legend__name">Transport</span><span class="legend__pct">12%</span></li>
+      <li class="legend__item" sid="lg-fun"><span class="dot dot--fun"></span><span class="legend__name">Fun</span><span class="legend__pct">20%</span></li>
+    </ul>
+  </div>
+</section>
+
+=== base: line-four-route-diagram
+context: Transit route diagram for a city bus and tram line: an SVG line with five stop groups, each with a circle, a label and a tooltip title, and a short legend beneath.
+tags: inline-svg, diagram, repeated-siblings, derived-values, pretty-printed
+
+--- before
+<figure class="route" sid="route">
+  <figcaption class="route__title" sid="route-title">Line 4: Harbour to Airport</figcaption>
+  <svg class="route__map" viewBox="0 0 400 80" role="img" aria-label="Line 4 stops" sid="map">
+    <path class="route__line" d="M20 40H380" stroke-width="6" fill="none" sid="line"/>
+    <g class="stop" transform="translate(20 40)" sid="st-harbour"><title>Harbour</title><circle r="8"/><text y="-16" text-anchor="middle">Harbour</text></g>
+    <g class="stop" transform="translate(110 40)" sid="st-market"><title>Market</title><circle r="8"/><text y="-16" text-anchor="middle">Market</text></g>
+    <g class="stop stop--transfer" transform="translate(200 40)" sid="st-central"><title>Central</title><circle r="10"/><text y="-18" text-anchor="middle">Central</text></g>
+    <g class="stop" transform="translate(290 40)" sid="st-university"><title>University</title><circle r="8"/><text y="-16" text-anchor="middle">University</text></g>
+    <g class="stop" transform="translate(380 40)" sid="st-airport"><title>Airport</title><circle r="8"/><text y="-16" text-anchor="middle">Airport</text></g>
+  </svg>
+  <ul class="route__legend" sid="legend"><li sid="lg-transfer">Transfer to Line 2 at Central</li><li sid="lg-step">Step-free access at all stops</li></ul>
+</figure>
+
+--- edit: insert-docklands-stop
+kind: insert-element, attr-change, multi
+actor: user
+note: Adds a Docklands stop between Harbour and Market in the route editor, so all stops are re-spaced and every stop except the first and last moves to a new x position.
+---
+<figure class="route" sid="route">
+  <figcaption class="route__title" sid="route-title">Line 4: Harbour to Airport</figcaption>
+  <svg class="route__map" viewBox="0 0 400 80" role="img" aria-label="Line 4 stops" sid="map">
+    <path class="route__line" d="M20 40H380" stroke-width="6" fill="none" sid="line"/>
+    <g class="stop" transform="translate(20 40)" sid="st-harbour"><title>Harbour</title><circle r="8"/><text y="-16" text-anchor="middle">Harbour</text></g>
+    <g class="stop" transform="translate(92 40)" sid="st-docklands"><title>Docklands</title><circle r="8"/><text y="-16" text-anchor="middle">Docklands</text></g>
+    <g class="stop" transform="translate(164 40)" sid="st-market"><title>Market</title><circle r="8"/><text y="-16" text-anchor="middle">Market</text></g>
+    <g class="stop stop--transfer" transform="translate(236 40)" sid="st-central"><title>Central</title><circle r="10"/><text y="-18" text-anchor="middle">Central</text></g>
+    <g class="stop" transform="translate(308 40)" sid="st-university"><title>University</title><circle r="8"/><text y="-16" text-anchor="middle">University</text></g>
+    <g class="stop" transform="translate(380 40)" sid="st-airport"><title>Airport</title><circle r="8"/><text y="-16" text-anchor="middle">Airport</text></g>
+  </svg>
+  <ul class="route__legend" sid="legend"><li sid="lg-transfer">Transfer to Line 2 at Central</li><li sid="lg-step">Step-free access at all stops</li></ul>
+</figure>
+
+--- edit: rename-market-stop
+kind: text-edit
+actor: user
+note: Renames the Market stop to Central Market in both its label and its tooltip title.
+---
+<figure class="route" sid="route">
+  <figcaption class="route__title" sid="route-title">Line 4: Harbour to Airport</figcaption>
+  <svg class="route__map" viewBox="0 0 400 80" role="img" aria-label="Line 4 stops" sid="map">
+    <path class="route__line" d="M20 40H380" stroke-width="6" fill="none" sid="line"/>
+    <g class="stop" transform="translate(20 40)" sid="st-harbour"><title>Harbour</title><circle r="8"/><text y="-16" text-anchor="middle">Harbour</text></g>
+    <g class="stop" transform="translate(110 40)" sid="st-market"><title>Central Market</title><circle r="8"/><text y="-16" text-anchor="middle">Central Market</text></g>
+    <g class="stop stop--transfer" transform="translate(200 40)" sid="st-central"><title>Central</title><circle r="10"/><text y="-18" text-anchor="middle">Central</text></g>
+    <g class="stop" transform="translate(290 40)" sid="st-university"><title>University</title><circle r="8"/><text y="-16" text-anchor="middle">University</text></g>
+    <g class="stop" transform="translate(380 40)" sid="st-airport"><title>Airport</title><circle r="8"/><text y="-16" text-anchor="middle">Airport</text></g>
+  </svg>
+  <ul class="route__legend" sid="legend"><li sid="lg-transfer">Transfer to Line 2 at Central</li><li sid="lg-step">Step-free access at all stops</li></ul>
+</figure>
+
+--- edit: central-closed-for-works
+kind: class-toggle, text-edit, insert-element, multi
+actor: app
+note: A service feed marks the Central stop as closed: it gets a closed class, a tooltip that says so, and a small Closed note under the circle.
+---
+<figure class="route" sid="route">
+  <figcaption class="route__title" sid="route-title">Line 4: Harbour to Airport</figcaption>
+  <svg class="route__map" viewBox="0 0 400 80" role="img" aria-label="Line 4 stops" sid="map">
+    <path class="route__line" d="M20 40H380" stroke-width="6" fill="none" sid="line"/>
+    <g class="stop" transform="translate(20 40)" sid="st-harbour"><title>Harbour</title><circle r="8"/><text y="-16" text-anchor="middle">Harbour</text></g>
+    <g class="stop" transform="translate(110 40)" sid="st-market"><title>Market</title><circle r="8"/><text y="-16" text-anchor="middle">Market</text></g>
+    <g class="stop stop--transfer stop--closed" transform="translate(200 40)" sid="st-central"><title>Central, closed for works</title><circle r="10"/><text y="-18" text-anchor="middle">Central</text><text class="stop__note" y="30" text-anchor="middle" sid="note-central">Closed</text></g>
+    <g class="stop" transform="translate(290 40)" sid="st-university"><title>University</title><circle r="8"/><text y="-16" text-anchor="middle">University</text></g>
+    <g class="stop" transform="translate(380 40)" sid="st-airport"><title>Airport</title><circle r="8"/><text y="-16" text-anchor="middle">Airport</text></g>
+  </svg>
+  <ul class="route__legend" sid="legend"><li sid="lg-transfer">Transfer to Line 2 at Central</li><li sid="lg-step">Step-free access at all stops</li></ul>
+</figure>
+
+--- edit: agent-taller-map-labels-below
+kind: attr-change, multi
+actor: agent
+note: An agent makes the map taller and moves every label below its circle: the viewBox, the line, every stop position and every label offset change, and the aria-label is lengthened.
+---
+<figure class="route" sid="route">
+  <figcaption class="route__title" sid="route-title">Line 4: Harbour to Airport</figcaption>
+  <svg class="route__map" viewBox="0 0 400 100" role="img" aria-label="Line 4 stops from Harbour to Airport" sid="map">
+    <path class="route__line" d="M20 50H380" stroke-width="6" fill="none" sid="line"/>
+    <g class="stop" transform="translate(20 50)" sid="st-harbour"><title>Harbour</title><circle r="8"/><text y="26" text-anchor="middle">Harbour</text></g>
+    <g class="stop" transform="translate(110 50)" sid="st-market"><title>Market</title><circle r="8"/><text y="26" text-anchor="middle">Market</text></g>
+    <g class="stop stop--transfer" transform="translate(200 50)" sid="st-central"><title>Central</title><circle r="10"/><text y="28" text-anchor="middle">Central</text></g>
+    <g class="stop" transform="translate(290 50)" sid="st-university"><title>University</title><circle r="8"/><text y="26" text-anchor="middle">University</text></g>
+    <g class="stop" transform="translate(380 50)" sid="st-airport"><title>Airport</title><circle r="8"/><text y="26" text-anchor="middle">Airport</text></g>
+  </svg>
+  <ul class="route__legend" sid="legend"><li sid="lg-transfer">Transfer to Line 2 at Central</li><li sid="lg-step">Step-free access at all stops</li></ul>
+</figure>
+
+--- edit: drag-university-before-central
+kind: reorder, attr-change
+actor: user
+note: Drags University in front of Central in the route editor: the two groups swap places in the markup and swap their translate positions.
+---
+<figure class="route" sid="route">
+  <figcaption class="route__title" sid="route-title">Line 4: Harbour to Airport</figcaption>
+  <svg class="route__map" viewBox="0 0 400 80" role="img" aria-label="Line 4 stops" sid="map">
+    <path class="route__line" d="M20 40H380" stroke-width="6" fill="none" sid="line"/>
+    <g class="stop" transform="translate(20 40)" sid="st-harbour"><title>Harbour</title><circle r="8"/><text y="-16" text-anchor="middle">Harbour</text></g>
+    <g class="stop" transform="translate(110 40)" sid="st-market"><title>Market</title><circle r="8"/><text y="-16" text-anchor="middle">Market</text></g>
+    <g class="stop" transform="translate(200 40)" sid="st-university"><title>University</title><circle r="8"/><text y="-16" text-anchor="middle">University</text></g>
+    <g class="stop stop--transfer" transform="translate(290 40)" sid="st-central"><title>Central</title><circle r="10"/><text y="-18" text-anchor="middle">Central</text></g>
+    <g class="stop" transform="translate(380 40)" sid="st-airport"><title>Airport</title><circle r="8"/><text y="-16" text-anchor="middle">Airport</text></g>
+  </svg>
+  <ul class="route__legend" sid="legend"><li sid="lg-transfer">Transfer to Line 2 at Central</li><li sid="lg-step">Step-free access at all stops</li></ul>
+</figure>
+
+--- edit: editor-comma-in-translate
+kind: reformat
+actor: editor
+note: A formatter writes every translate with a comma between the two numbers. The map looks the same.
+---
+<figure class="route" sid="route">
+  <figcaption class="route__title" sid="route-title">Line 4: Harbour to Airport</figcaption>
+  <svg class="route__map" viewBox="0 0 400 80" role="img" aria-label="Line 4 stops" sid="map">
+    <path class="route__line" d="M20 40H380" stroke-width="6" fill="none" sid="line"/>
+    <g class="stop" transform="translate(20, 40)" sid="st-harbour"><title>Harbour</title><circle r="8"/><text y="-16" text-anchor="middle">Harbour</text></g>
+    <g class="stop" transform="translate(110, 40)" sid="st-market"><title>Market</title><circle r="8"/><text y="-16" text-anchor="middle">Market</text></g>
+    <g class="stop stop--transfer" transform="translate(200, 40)" sid="st-central"><title>Central</title><circle r="10"/><text y="-18" text-anchor="middle">Central</text></g>
+    <g class="stop" transform="translate(290, 40)" sid="st-university"><title>University</title><circle r="8"/><text y="-16" text-anchor="middle">University</text></g>
+    <g class="stop" transform="translate(380, 40)" sid="st-airport"><title>Airport</title><circle r="8"/><text y="-16" text-anchor="middle">Airport</text></g>
+  </svg>
+  <ul class="route__legend" sid="legend"><li sid="lg-transfer">Transfer to Line 2 at Central</li><li sid="lg-step">Step-free access at all stops</li></ul>
+</figure>
+
+--- both: rename-market-stop + central-closed-for-works
+<figure class="route" sid="route">
+  <figcaption class="route__title" sid="route-title">Line 4: Harbour to Airport</figcaption>
+  <svg class="route__map" viewBox="0 0 400 80" role="img" aria-label="Line 4 stops" sid="map">
+    <path class="route__line" d="M20 40H380" stroke-width="6" fill="none" sid="line"/>
+    <g class="stop" transform="translate(20 40)" sid="st-harbour"><title>Harbour</title><circle r="8"/><text y="-16" text-anchor="middle">Harbour</text></g>
+    <g class="stop" transform="translate(110 40)" sid="st-market"><title>Central Market</title><circle r="8"/><text y="-16" text-anchor="middle">Central Market</text></g>
+    <g class="stop stop--transfer stop--closed" transform="translate(200 40)" sid="st-central"><title>Central, closed for works</title><circle r="10"/><text y="-18" text-anchor="middle">Central</text><text class="stop__note" y="30" text-anchor="middle" sid="note-central">Closed</text></g>
+    <g class="stop" transform="translate(290 40)" sid="st-university"><title>University</title><circle r="8"/><text y="-16" text-anchor="middle">University</text></g>
+    <g class="stop" transform="translate(380 40)" sid="st-airport"><title>Airport</title><circle r="8"/><text y="-16" text-anchor="middle">Airport</text></g>
+  </svg>
+  <ul class="route__legend" sid="legend"><li sid="lg-transfer">Transfer to Line 2 at Central</li><li sid="lg-step">Step-free access at all stops</li></ul>
+</figure>

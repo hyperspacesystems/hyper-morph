@@ -1,0 +1,703 @@
+=== base: office-picker-optgroups
+context: Relocation form with an office select grouped by region with optgroups, a desk-type select, and a sentence that repeats the chosen office.
+tags: forms, form-state, nested-lists, repeated-siblings, mirrored-content, pretty-printed
+
+--- before
+<form class="relocate" sid="relocate">
+  <h3>Where will you work from?</h3>
+  <label class="field" sid="f-office"><span>Office</span>
+    <select name="office">
+      <optgroup label="Europe">
+        <option value="london" selected>London</option>
+        <option value="berlin">Berlin</option>
+        <option value="lisbon">Lisbon</option>
+      </optgroup>
+      <optgroup label="Americas">
+        <option value="austin">Austin</option>
+        <option value="toronto">Toronto</option>
+        <option value="são-paulo">São Paulo</option>
+      </optgroup>
+      <optgroup label="Asia-Pacific">
+        <option value="singapore">Singapore</option>
+        <option value="sydney">Sydney</option>
+      </optgroup>
+    </select>
+  </label>
+  <label class="field" sid="f-desk"><span>Desk type</span>
+    <select name="desk"><option selected>Hot desk</option><option>Fixed desk</option><option>Remote</option></select>
+  </label>
+  <p class="where" sid="where">Based in <strong>London</strong>, hot desk</p>
+</form>
+
+--- edit: pick-austin
+kind: form-state, text-edit
+actor: user
+note: Chooses Austin; the selected attribute moves and the sentence below names Austin.
+---
+<form class="relocate" sid="relocate">
+  <h3>Where will you work from?</h3>
+  <label class="field" sid="f-office"><span>Office</span>
+    <select name="office">
+      <optgroup label="Europe">
+        <option value="london">London</option>
+        <option value="berlin">Berlin</option>
+        <option value="lisbon">Lisbon</option>
+      </optgroup>
+      <optgroup label="Americas">
+        <option value="austin" selected>Austin</option>
+        <option value="toronto">Toronto</option>
+        <option value="são-paulo">São Paulo</option>
+      </optgroup>
+      <optgroup label="Asia-Pacific">
+        <option value="singapore">Singapore</option>
+        <option value="sydney">Sydney</option>
+      </optgroup>
+    </select>
+  </label>
+  <label class="field" sid="f-desk"><span>Desk type</span>
+    <select name="desk"><option selected>Hot desk</option><option>Fixed desk</option><option>Remote</option></select>
+  </label>
+  <p class="where" sid="where">Based in <strong>Austin</strong>, hot desk</p>
+</form>
+
+--- edit: desk-fixed
+kind: form-state, text-edit
+actor: user
+note: Chooses Fixed desk; the sentence below repeats it.
+---
+<form class="relocate" sid="relocate">
+  <h3>Where will you work from?</h3>
+  <label class="field" sid="f-office"><span>Office</span>
+    <select name="office">
+      <optgroup label="Europe">
+        <option value="london" selected>London</option>
+        <option value="berlin">Berlin</option>
+        <option value="lisbon">Lisbon</option>
+      </optgroup>
+      <optgroup label="Americas">
+        <option value="austin">Austin</option>
+        <option value="toronto">Toronto</option>
+        <option value="são-paulo">São Paulo</option>
+      </optgroup>
+      <optgroup label="Asia-Pacific">
+        <option value="singapore">Singapore</option>
+        <option value="sydney">Sydney</option>
+      </optgroup>
+    </select>
+  </label>
+  <label class="field" sid="f-desk"><span>Desk type</span>
+    <select name="desk"><option>Hot desk</option><option selected>Fixed desk</option><option>Remote</option></select>
+  </label>
+  <p class="where" sid="where">Based in <strong>London</strong>, fixed desk</p>
+</form>
+
+--- edit: add-madrid
+kind: insert-element
+actor: user
+note: An admin adds Madrid to the end of the Europe group.
+---
+<form class="relocate" sid="relocate">
+  <h3>Where will you work from?</h3>
+  <label class="field" sid="f-office"><span>Office</span>
+    <select name="office">
+      <optgroup label="Europe">
+        <option value="london" selected>London</option>
+        <option value="berlin">Berlin</option>
+        <option value="lisbon">Lisbon</option>
+        <option value="madrid">Madrid</option>
+      </optgroup>
+      <optgroup label="Americas">
+        <option value="austin">Austin</option>
+        <option value="toronto">Toronto</option>
+        <option value="são-paulo">São Paulo</option>
+      </optgroup>
+      <optgroup label="Asia-Pacific">
+        <option value="singapore">Singapore</option>
+        <option value="sydney">Sydney</option>
+      </optgroup>
+    </select>
+  </label>
+  <label class="field" sid="f-desk"><span>Desk type</span>
+    <select name="desk"><option selected>Hot desk</option><option>Fixed desk</option><option>Remote</option></select>
+  </label>
+  <p class="where" sid="where">Based in <strong>London</strong>, hot desk</p>
+</form>
+
+--- edit: remove-austin
+kind: delete-element
+actor: editor
+note: An editor removes the Austin office, which has closed.
+---
+<form class="relocate" sid="relocate">
+  <h3>Where will you work from?</h3>
+  <label class="field" sid="f-office"><span>Office</span>
+    <select name="office">
+      <optgroup label="Europe">
+        <option value="london" selected>London</option>
+        <option value="berlin">Berlin</option>
+        <option value="lisbon">Lisbon</option>
+      </optgroup>
+      <optgroup label="Americas">
+        <option value="toronto">Toronto</option>
+        <option value="são-paulo">São Paulo</option>
+      </optgroup>
+      <optgroup label="Asia-Pacific">
+        <option value="singapore">Singapore</option>
+        <option value="sydney">Sydney</option>
+      </optgroup>
+    </select>
+  </label>
+  <label class="field" sid="f-desk"><span>Desk type</span>
+    <select name="desk"><option selected>Hot desk</option><option>Fixed desk</option><option>Remote</option></select>
+  </label>
+  <p class="where" sid="where">Based in <strong>London</strong>, hot desk</p>
+</form>
+
+--- edit: agent-regroup
+kind: restructure, move-cross-parent, attr-change
+actor: agent
+note: An agent splits Americas into North America and South America and renames Asia-Pacific to "Asia and Oceania".
+---
+<form class="relocate" sid="relocate">
+  <h3>Where will you work from?</h3>
+  <label class="field" sid="f-office"><span>Office</span>
+    <select name="office">
+      <optgroup label="Europe">
+        <option value="london" selected>London</option>
+        <option value="berlin">Berlin</option>
+        <option value="lisbon">Lisbon</option>
+      </optgroup>
+      <optgroup label="North America">
+        <option value="austin">Austin</option>
+        <option value="toronto">Toronto</option>
+      </optgroup>
+      <optgroup label="South America">
+        <option value="são-paulo">São Paulo</option>
+      </optgroup>
+      <optgroup label="Asia and Oceania">
+        <option value="singapore">Singapore</option>
+        <option value="sydney">Sydney</option>
+      </optgroup>
+    </select>
+  </label>
+  <label class="field" sid="f-desk"><span>Desk type</span>
+    <select name="desk"><option selected>Hot desk</option><option>Fixed desk</option><option>Remote</option></select>
+  </label>
+  <p class="where" sid="where">Based in <strong>London</strong>, hot desk</p>
+</form>
+
+--- edit: sort-europe
+kind: reorder
+actor: editor
+note: An editor sorts the Europe options alphabetically; London stays selected.
+---
+<form class="relocate" sid="relocate">
+  <h3>Where will you work from?</h3>
+  <label class="field" sid="f-office"><span>Office</span>
+    <select name="office">
+      <optgroup label="Europe">
+        <option value="berlin">Berlin</option>
+        <option value="lisbon">Lisbon</option>
+        <option value="london" selected>London</option>
+      </optgroup>
+      <optgroup label="Americas">
+        <option value="austin">Austin</option>
+        <option value="toronto">Toronto</option>
+        <option value="são-paulo">São Paulo</option>
+      </optgroup>
+      <optgroup label="Asia-Pacific">
+        <option value="singapore">Singapore</option>
+        <option value="sydney">Sydney</option>
+      </optgroup>
+    </select>
+  </label>
+  <label class="field" sid="f-desk"><span>Desk type</span>
+    <select name="desk"><option selected>Hot desk</option><option>Fixed desk</option><option>Remote</option></select>
+  </label>
+  <p class="where" sid="where">Based in <strong>London</strong>, hot desk</p>
+</form>
+
+--- both: desk-fixed + add-madrid
+<form class="relocate" sid="relocate">
+  <h3>Where will you work from?</h3>
+  <label class="field" sid="f-office"><span>Office</span>
+    <select name="office">
+      <optgroup label="Europe">
+        <option value="london" selected>London</option>
+        <option value="berlin">Berlin</option>
+        <option value="lisbon">Lisbon</option>
+        <option value="madrid">Madrid</option>
+      </optgroup>
+      <optgroup label="Americas">
+        <option value="austin">Austin</option>
+        <option value="toronto">Toronto</option>
+        <option value="são-paulo">São Paulo</option>
+      </optgroup>
+      <optgroup label="Asia-Pacific">
+        <option value="singapore">Singapore</option>
+        <option value="sydney">Sydney</option>
+      </optgroup>
+    </select>
+  </label>
+  <label class="field" sid="f-desk"><span>Desk type</span>
+    <select name="desk"><option>Hot desk</option><option selected>Fixed desk</option><option>Remote</option></select>
+  </label>
+  <p class="where" sid="where">Based in <strong>London</strong>, fixed desk</p>
+</form>
+
+=== base: skills-multiselect-chips
+context: Profile form with a multiple select of skills (three options carry selected) and a chip list plus counter that mirror the selection. Compact markup.
+tags: forms, form-state, compact, mirrored-content, repeated-siblings, derived-values
+
+--- before
+<form class="profile-skills" sid="skills"><label class="field" sid="f-skills"><span>Your skills <small>Hold Ctrl or Cmd to pick several</small></span><select name="skills" multiple size="6"><option value="javascript" selected>JavaScript</option><option value="python">Python</option><option value="sql" selected>SQL</option><option value="go">Go</option><option value="perl" selected>Perl</option><option value="docker">Docker</option><option value="git">Git</option><option value="figma">Figma</option></select></label>
+<div class="chips" sid="chips"><p class="chips__count" sid="count"><output>3</output> skills selected</p><ul class="chips__list"><li class="chip" sid="chip-javascript">JavaScript <button type="button" aria-label="Remove JavaScript">&times;</button></li><li class="chip" sid="chip-sql">SQL <button type="button" aria-label="Remove SQL">&times;</button></li><li class="chip" sid="chip-perl">Perl <button type="button" aria-label="Remove Perl">&times;</button></li></ul></div></form>
+
+--- edit: add-python
+kind: form-state, insert-element, text-edit
+actor: user
+note: Ctrl-clicks Python; the option gains selected, a chip is added and the count reads 4.
+---
+<form class="profile-skills" sid="skills"><label class="field" sid="f-skills"><span>Your skills <small>Hold Ctrl or Cmd to pick several</small></span><select name="skills" multiple size="6"><option value="javascript" selected>JavaScript</option><option value="python" selected>Python</option><option value="sql" selected>SQL</option><option value="go">Go</option><option value="perl" selected>Perl</option><option value="docker">Docker</option><option value="git">Git</option><option value="figma">Figma</option></select></label>
+<div class="chips" sid="chips"><p class="chips__count" sid="count"><output>4</output> skills selected</p><ul class="chips__list"><li class="chip" sid="chip-javascript">JavaScript <button type="button" aria-label="Remove JavaScript">&times;</button></li><li class="chip" sid="chip-python">Python <button type="button" aria-label="Remove Python">&times;</button></li><li class="chip" sid="chip-sql">SQL <button type="button" aria-label="Remove SQL">&times;</button></li><li class="chip" sid="chip-perl">Perl <button type="button" aria-label="Remove Perl">&times;</button></li></ul></div></form>
+
+--- edit: drop-sql
+kind: form-state, delete-element, text-edit
+actor: user
+note: Ctrl-clicks SQL to deselect it; its chip disappears and the count reads 2.
+---
+<form class="profile-skills" sid="skills"><label class="field" sid="f-skills"><span>Your skills <small>Hold Ctrl or Cmd to pick several</small></span><select name="skills" multiple size="6"><option value="javascript" selected>JavaScript</option><option value="python">Python</option><option value="sql">SQL</option><option value="go">Go</option><option value="perl" selected>Perl</option><option value="docker">Docker</option><option value="git">Git</option><option value="figma">Figma</option></select></label>
+<div class="chips" sid="chips"><p class="chips__count" sid="count"><output>2</output> skills selected</p><ul class="chips__list"><li class="chip" sid="chip-javascript">JavaScript <button type="button" aria-label="Remove JavaScript">&times;</button></li><li class="chip" sid="chip-perl">Perl <button type="button" aria-label="Remove Perl">&times;</button></li></ul></div></form>
+
+--- edit: remove-perl-option
+kind: delete-element, text-edit
+actor: editor
+note: An editor deletes the Perl option, which was selected; its chip and the count follow.
+---
+<form class="profile-skills" sid="skills"><label class="field" sid="f-skills"><span>Your skills <small>Hold Ctrl or Cmd to pick several</small></span><select name="skills" multiple size="6"><option value="javascript" selected>JavaScript</option><option value="python">Python</option><option value="sql" selected>SQL</option><option value="go">Go</option><option value="docker">Docker</option><option value="git">Git</option><option value="figma">Figma</option></select></label>
+<div class="chips" sid="chips"><p class="chips__count" sid="count"><output>2</output> skills selected</p><ul class="chips__list"><li class="chip" sid="chip-javascript">JavaScript <button type="button" aria-label="Remove JavaScript">&times;</button></li><li class="chip" sid="chip-sql">SQL <button type="button" aria-label="Remove SQL">&times;</button></li></ul></div></form>
+
+--- edit: clear-all
+kind: form-state, delete-element, text-edit
+actor: user
+note: Presses a Clear button: no option is selected, the chip list is empty and the count reads 0.
+---
+<form class="profile-skills" sid="skills"><label class="field" sid="f-skills"><span>Your skills <small>Hold Ctrl or Cmd to pick several</small></span><select name="skills" multiple size="6"><option value="javascript">JavaScript</option><option value="python">Python</option><option value="sql">SQL</option><option value="go">Go</option><option value="perl">Perl</option><option value="docker">Docker</option><option value="git">Git</option><option value="figma">Figma</option></select></label>
+<div class="chips" sid="chips"><p class="chips__count" sid="count"><output>0</output> skills selected</p><ul class="chips__list"></ul></div></form>
+
+--- edit: agent-optgroups
+kind: restructure, wrap, move-cross-parent
+actor: agent
+note: An agent splits the options into Languages and Tools option groups.
+---
+<form class="profile-skills" sid="skills"><label class="field" sid="f-skills"><span>Your skills <small>Hold Ctrl or Cmd to pick several</small></span><select name="skills" multiple size="6"><optgroup label="Languages"><option value="javascript" selected>JavaScript</option><option value="python">Python</option><option value="sql" selected>SQL</option><option value="go">Go</option><option value="perl" selected>Perl</option></optgroup><optgroup label="Tools"><option value="docker">Docker</option><option value="git">Git</option><option value="figma">Figma</option></optgroup></select></label>
+<div class="chips" sid="chips"><p class="chips__count" sid="count"><output>3</output> skills selected</p><ul class="chips__list"><li class="chip" sid="chip-javascript">JavaScript <button type="button" aria-label="Remove JavaScript">&times;</button></li><li class="chip" sid="chip-sql">SQL <button type="button" aria-label="Remove SQL">&times;</button></li><li class="chip" sid="chip-perl">Perl <button type="button" aria-label="Remove Perl">&times;</button></li></ul></div></form>
+
+--- edit: sort-options
+kind: reorder
+actor: editor
+note: An editor sorts the options alphabetically; the chips keep their order.
+---
+<form class="profile-skills" sid="skills"><label class="field" sid="f-skills"><span>Your skills <small>Hold Ctrl or Cmd to pick several</small></span><select name="skills" multiple size="6"><option value="docker">Docker</option><option value="figma">Figma</option><option value="git">Git</option><option value="go">Go</option><option value="javascript" selected>JavaScript</option><option value="perl" selected>Perl</option><option value="python">Python</option><option value="sql" selected>SQL</option></select></label>
+<div class="chips" sid="chips"><p class="chips__count" sid="count"><output>3</output> skills selected</p><ul class="chips__list"><li class="chip" sid="chip-javascript">JavaScript <button type="button" aria-label="Remove JavaScript">&times;</button></li><li class="chip" sid="chip-sql">SQL <button type="button" aria-label="Remove SQL">&times;</button></li><li class="chip" sid="chip-perl">Perl <button type="button" aria-label="Remove Perl">&times;</button></li></ul></div></form>
+
+--- both: add-python + sort-options
+<form class="profile-skills" sid="skills"><label class="field" sid="f-skills"><span>Your skills <small>Hold Ctrl or Cmd to pick several</small></span><select name="skills" multiple size="6"><option value="docker">Docker</option><option value="figma">Figma</option><option value="git">Git</option><option value="go">Go</option><option value="javascript" selected>JavaScript</option><option value="perl" selected>Perl</option><option value="python" selected>Python</option><option value="sql" selected>SQL</option></select></label>
+<div class="chips" sid="chips"><p class="chips__count" sid="count"><output>4</output> skills selected</p><ul class="chips__list"><li class="chip" sid="chip-javascript">JavaScript <button type="button" aria-label="Remove JavaScript">&times;</button></li><li class="chip" sid="chip-python">Python <button type="button" aria-label="Remove Python">&times;</button></li><li class="chip" sid="chip-sql">SQL <button type="button" aria-label="Remove SQL">&times;</button></li><li class="chip" sid="chip-perl">Perl <button type="button" aria-label="Remove Perl">&times;</button></li></ul></div></form>
+
+=== base: city-datalist-route
+context: Train search form where two inputs share one datalist of city suggestions, plus a summary line that repeats both inputs.
+tags: forms, form-state, ids, repeated-siblings, mirrored-content, pretty-printed
+
+--- before
+<form class="route-search" sid="route-search">
+  <div class="route-search__row" sid="row-from">
+    <label class="field"><span>From</span><input type="text" name="from" list="cities" value="Lis" autocomplete="off" sid="in-from"></label>
+    <label class="field"><span>To</span><input type="text" name="to" list="cities" value="Lyon" autocomplete="off" sid="in-to"></label>
+    <label class="field"><span>Date</span><input type="date" name="date" value="2027-05-06" sid="in-date"></label>
+  </div>
+  <datalist id="cities" sid="dl">
+    <option value="Lisbon"></option>
+    <option value="Lille"></option>
+    <option value="Limerick"></option>
+    <option value="Lima"></option>
+    <option value="Linz"></option>
+    <option value="Ljubljana"></option>
+    <option value="Lyon"></option>
+  </datalist>
+  <p class="route-search__summary" sid="summary">Route: <span class="from">Lis</span> to <span class="to">Lyon</span></p>
+  <button type="submit" class="btn" sid="search">Search trains</button>
+</form>
+
+--- edit: complete-from
+kind: form-state, text-edit
+actor: user
+note: Picks Lisbon from the suggestions; the From input and the summary now read Lisbon.
+---
+<form class="route-search" sid="route-search">
+  <div class="route-search__row" sid="row-from">
+    <label class="field"><span>From</span><input type="text" name="from" list="cities" value="Lisbon" autocomplete="off" sid="in-from"></label>
+    <label class="field"><span>To</span><input type="text" name="to" list="cities" value="Lyon" autocomplete="off" sid="in-to"></label>
+    <label class="field"><span>Date</span><input type="date" name="date" value="2027-05-06" sid="in-date"></label>
+  </div>
+  <datalist id="cities" sid="dl">
+    <option value="Lisbon"></option>
+    <option value="Lille"></option>
+    <option value="Limerick"></option>
+    <option value="Lima"></option>
+    <option value="Linz"></option>
+    <option value="Ljubljana"></option>
+    <option value="Lyon"></option>
+  </datalist>
+  <p class="route-search__summary" sid="summary">Route: <span class="from">Lisbon</span> to <span class="to">Lyon</span></p>
+  <button type="submit" class="btn" sid="search">Search trains</button>
+</form>
+
+--- edit: type-to-ljubljana
+kind: form-state, text-edit
+actor: user
+note: Types "Ljubljana" into the To input; the summary follows.
+---
+<form class="route-search" sid="route-search">
+  <div class="route-search__row" sid="row-from">
+    <label class="field"><span>From</span><input type="text" name="from" list="cities" value="Lis" autocomplete="off" sid="in-from"></label>
+    <label class="field"><span>To</span><input type="text" name="to" list="cities" value="Ljubljana" autocomplete="off" sid="in-to"></label>
+    <label class="field"><span>Date</span><input type="date" name="date" value="2027-05-06" sid="in-date"></label>
+  </div>
+  <datalist id="cities" sid="dl">
+    <option value="Lisbon"></option>
+    <option value="Lille"></option>
+    <option value="Limerick"></option>
+    <option value="Lima"></option>
+    <option value="Linz"></option>
+    <option value="Ljubljana"></option>
+    <option value="Lyon"></option>
+  </datalist>
+  <p class="route-search__summary" sid="summary">Route: <span class="from">Lis</span> to <span class="to">Ljubljana</span></p>
+  <button type="submit" class="btn" sid="search">Search trains</button>
+</form>
+
+--- edit: add-city-option
+kind: insert-element
+actor: user
+note: An admin adds Liverpool at the end of the suggestions list.
+---
+<form class="route-search" sid="route-search">
+  <div class="route-search__row" sid="row-from">
+    <label class="field"><span>From</span><input type="text" name="from" list="cities" value="Lis" autocomplete="off" sid="in-from"></label>
+    <label class="field"><span>To</span><input type="text" name="to" list="cities" value="Lyon" autocomplete="off" sid="in-to"></label>
+    <label class="field"><span>Date</span><input type="date" name="date" value="2027-05-06" sid="in-date"></label>
+  </div>
+  <datalist id="cities" sid="dl">
+    <option value="Lisbon"></option>
+    <option value="Lille"></option>
+    <option value="Limerick"></option>
+    <option value="Lima"></option>
+    <option value="Linz"></option>
+    <option value="Ljubljana"></option>
+    <option value="Lyon"></option>
+    <option value="Liverpool"></option>
+  </datalist>
+  <p class="route-search__summary" sid="summary">Route: <span class="from">Lis</span> to <span class="to">Lyon</span></p>
+  <button type="submit" class="btn" sid="search">Search trains</button>
+</form>
+
+--- edit: remove-lima
+kind: delete-element
+actor: editor
+note: An editor removes Lima from the suggestions because the service stops at the Atlantic.
+---
+<form class="route-search" sid="route-search">
+  <div class="route-search__row" sid="row-from">
+    <label class="field"><span>From</span><input type="text" name="from" list="cities" value="Lis" autocomplete="off" sid="in-from"></label>
+    <label class="field"><span>To</span><input type="text" name="to" list="cities" value="Lyon" autocomplete="off" sid="in-to"></label>
+    <label class="field"><span>Date</span><input type="date" name="date" value="2027-05-06" sid="in-date"></label>
+  </div>
+  <datalist id="cities" sid="dl">
+    <option value="Lisbon"></option>
+    <option value="Lille"></option>
+    <option value="Limerick"></option>
+    <option value="Linz"></option>
+    <option value="Ljubljana"></option>
+    <option value="Lyon"></option>
+  </datalist>
+  <p class="route-search__summary" sid="summary">Route: <span class="from">Lis</span> to <span class="to">Lyon</span></p>
+  <button type="submit" class="btn" sid="search">Search trains</button>
+</form>
+
+--- edit: agent-option-labels
+kind: attr-change
+actor: agent
+note: An agent adds the country as a label attribute on every suggestion.
+---
+<form class="route-search" sid="route-search">
+  <div class="route-search__row" sid="row-from">
+    <label class="field"><span>From</span><input type="text" name="from" list="cities" value="Lis" autocomplete="off" sid="in-from"></label>
+    <label class="field"><span>To</span><input type="text" name="to" list="cities" value="Lyon" autocomplete="off" sid="in-to"></label>
+    <label class="field"><span>Date</span><input type="date" name="date" value="2027-05-06" sid="in-date"></label>
+  </div>
+  <datalist id="cities" sid="dl">
+    <option value="Lisbon" label="Portugal"></option>
+    <option value="Lille" label="France"></option>
+    <option value="Limerick" label="Ireland"></option>
+    <option value="Lima" label="Peru"></option>
+    <option value="Linz" label="Austria"></option>
+    <option value="Ljubljana" label="Slovenia"></option>
+    <option value="Lyon" label="France"></option>
+  </datalist>
+  <p class="route-search__summary" sid="summary">Route: <span class="from">Lis</span> to <span class="to">Lyon</span></p>
+  <button type="submit" class="btn" sid="search">Search trains</button>
+</form>
+
+--- edit: sort-suggestions
+kind: reorder
+actor: editor
+note: An editor sorts the suggestions alphabetically.
+---
+<form class="route-search" sid="route-search">
+  <div class="route-search__row" sid="row-from">
+    <label class="field"><span>From</span><input type="text" name="from" list="cities" value="Lis" autocomplete="off" sid="in-from"></label>
+    <label class="field"><span>To</span><input type="text" name="to" list="cities" value="Lyon" autocomplete="off" sid="in-to"></label>
+    <label class="field"><span>Date</span><input type="date" name="date" value="2027-05-06" sid="in-date"></label>
+  </div>
+  <datalist id="cities" sid="dl">
+    <option value="Lille"></option>
+    <option value="Lima"></option>
+    <option value="Limerick"></option>
+    <option value="Linz"></option>
+    <option value="Lisbon"></option>
+    <option value="Ljubljana"></option>
+    <option value="Lyon"></option>
+  </datalist>
+  <p class="route-search__summary" sid="summary">Route: <span class="from">Lis</span> to <span class="to">Lyon</span></p>
+  <button type="submit" class="btn" sid="search">Search trains</button>
+</form>
+
+--- both: complete-from + add-city-option
+<form class="route-search" sid="route-search">
+  <div class="route-search__row" sid="row-from">
+    <label class="field"><span>From</span><input type="text" name="from" list="cities" value="Lisbon" autocomplete="off" sid="in-from"></label>
+    <label class="field"><span>To</span><input type="text" name="to" list="cities" value="Lyon" autocomplete="off" sid="in-to"></label>
+    <label class="field"><span>Date</span><input type="date" name="date" value="2027-05-06" sid="in-date"></label>
+  </div>
+  <datalist id="cities" sid="dl">
+    <option value="Lisbon"></option>
+    <option value="Lille"></option>
+    <option value="Limerick"></option>
+    <option value="Lima"></option>
+    <option value="Linz"></option>
+    <option value="Ljubljana"></option>
+    <option value="Lyon"></option>
+    <option value="Liverpool"></option>
+  </datalist>
+  <p class="route-search__summary" sid="summary">Route: <span class="from">Lisbon</span> to <span class="to">Lyon</span></p>
+  <button type="submit" class="btn" sid="search">Search trains</button>
+</form>
+
+=== base: car-finder-dependent-selects
+context: Used-car search where the Model options depend on the chosen Make, plus year, fuel boxes and a live result count.
+tags: forms, form-state, replace-subtree, derived-values, clay-style, pretty-printed
+
+--- before
+<form class="finder" sap sid="finder">
+  <label class="field" sid="f-make"><span>Make</span><select name="make"><option value="">Any make</option><option value="toyota" selected>Toyota</option><option value="ford">Ford</option><option value="vw">Volkswagen</option></select></label>
+  <label class="field" sid="f-model"><span>Model</span><select name="model"><option value="">Any model</option><option value="yaris">Yaris</option><option value="corolla" selected>Corolla</option><option value="rav4">RAV4</option></select></label>
+  <label class="field" sid="f-year"><span>Year from</span><select name="year"><option>2019</option><option>2020</option><option selected>2021</option><option>2022</option><option>2023</option><option>2024</option></select></label>
+  <fieldset class="fuel" sid="fuel"><legend>Fuel</legend><label><input type="checkbox" name="fuel" value="petrol" checked> Petrol</label><label><input type="checkbox" name="fuel" value="hybrid"> Hybrid</label><label><input type="checkbox" name="fuel" value="electric"> Electric</label></fieldset>
+  <p class="finder__count" sid="count"><output>42</output> cars match</p>
+  <button type="submit" class="btn" sid="go">Show cars</button>
+</form>
+
+--- edit: make-ford
+kind: form-state, replace-subtree, text-edit
+actor: user
+note: Chooses Ford; the Model options are replaced by Ford models, Any model is selected and the count changes.
+---
+<form class="finder" sap sid="finder">
+  <label class="field" sid="f-make"><span>Make</span><select name="make"><option value="">Any make</option><option value="toyota">Toyota</option><option value="ford" selected>Ford</option><option value="vw">Volkswagen</option></select></label>
+  <label class="field" sid="f-model"><span>Model</span><select name="model"><option value="" selected>Any model</option><option value="fiesta">Fiesta</option><option value="focus">Focus</option><option value="kuga">Kuga</option></select></label>
+  <label class="field" sid="f-year"><span>Year from</span><select name="year"><option>2019</option><option>2020</option><option selected>2021</option><option>2022</option><option>2023</option><option>2024</option></select></label>
+  <fieldset class="fuel" sid="fuel"><legend>Fuel</legend><label><input type="checkbox" name="fuel" value="petrol" checked> Petrol</label><label><input type="checkbox" name="fuel" value="hybrid"> Hybrid</label><label><input type="checkbox" name="fuel" value="electric"> Electric</label></fieldset>
+  <p class="finder__count" sid="count"><output>118</output> cars match</p>
+  <button type="submit" class="btn" sid="go">Show cars</button>
+</form>
+
+--- edit: model-yaris
+kind: form-state, text-edit
+actor: user
+note: Chooses the Yaris model; the count drops to 15.
+---
+<form class="finder" sap sid="finder">
+  <label class="field" sid="f-make"><span>Make</span><select name="make"><option value="">Any make</option><option value="toyota" selected>Toyota</option><option value="ford">Ford</option><option value="vw">Volkswagen</option></select></label>
+  <label class="field" sid="f-model"><span>Model</span><select name="model"><option value="">Any model</option><option value="yaris" selected>Yaris</option><option value="corolla">Corolla</option><option value="rav4">RAV4</option></select></label>
+  <label class="field" sid="f-year"><span>Year from</span><select name="year"><option>2019</option><option>2020</option><option selected>2021</option><option>2022</option><option>2023</option><option>2024</option></select></label>
+  <fieldset class="fuel" sid="fuel"><legend>Fuel</legend><label><input type="checkbox" name="fuel" value="petrol" checked> Petrol</label><label><input type="checkbox" name="fuel" value="hybrid"> Hybrid</label><label><input type="checkbox" name="fuel" value="electric"> Electric</label></fieldset>
+  <p class="finder__count" sid="count"><output>15</output> cars match</p>
+  <button type="submit" class="btn" sid="go">Show cars</button>
+</form>
+
+--- edit: year-2023
+kind: form-state, text-edit
+actor: user
+note: Changes Year from 2021 to 2023; the count drops to 9.
+---
+<form class="finder" sap sid="finder">
+  <label class="field" sid="f-make"><span>Make</span><select name="make"><option value="">Any make</option><option value="toyota" selected>Toyota</option><option value="ford">Ford</option><option value="vw">Volkswagen</option></select></label>
+  <label class="field" sid="f-model"><span>Model</span><select name="model"><option value="">Any model</option><option value="yaris">Yaris</option><option value="corolla" selected>Corolla</option><option value="rav4">RAV4</option></select></label>
+  <label class="field" sid="f-year"><span>Year from</span><select name="year"><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option selected>2023</option><option>2024</option></select></label>
+  <fieldset class="fuel" sid="fuel"><legend>Fuel</legend><label><input type="checkbox" name="fuel" value="petrol" checked> Petrol</label><label><input type="checkbox" name="fuel" value="hybrid"> Hybrid</label><label><input type="checkbox" name="fuel" value="electric"> Electric</label></fieldset>
+  <p class="finder__count" sid="count"><output>9</output> cars match</p>
+  <button type="submit" class="btn" sid="go">Show cars</button>
+</form>
+
+--- edit: fuel-hybrid
+kind: form-state, text-edit
+actor: user
+note: Ticks Hybrid; the count rises to 61.
+---
+<form class="finder" sap sid="finder">
+  <label class="field" sid="f-make"><span>Make</span><select name="make"><option value="">Any make</option><option value="toyota" selected>Toyota</option><option value="ford">Ford</option><option value="vw">Volkswagen</option></select></label>
+  <label class="field" sid="f-model"><span>Model</span><select name="model"><option value="">Any model</option><option value="yaris">Yaris</option><option value="corolla" selected>Corolla</option><option value="rav4">RAV4</option></select></label>
+  <label class="field" sid="f-year"><span>Year from</span><select name="year"><option>2019</option><option>2020</option><option selected>2021</option><option>2022</option><option>2023</option><option>2024</option></select></label>
+  <fieldset class="fuel" sid="fuel"><legend>Fuel</legend><label><input type="checkbox" name="fuel" value="petrol" checked> Petrol</label><label><input type="checkbox" name="fuel" value="hybrid" checked> Hybrid</label><label><input type="checkbox" name="fuel" value="electric"> Electric</label></fieldset>
+  <p class="finder__count" sid="count"><output>61</output> cars match</p>
+  <button type="submit" class="btn" sid="go">Show cars</button>
+</form>
+
+--- edit: agent-add-honda
+kind: insert-element
+actor: agent
+note: An agent adds a Honda make option at the end of the Make select.
+---
+<form class="finder" sap sid="finder">
+  <label class="field" sid="f-make"><span>Make</span><select name="make"><option value="">Any make</option><option value="toyota" selected>Toyota</option><option value="ford">Ford</option><option value="vw">Volkswagen</option><option value="honda">Honda</option></select></label>
+  <label class="field" sid="f-model"><span>Model</span><select name="model"><option value="">Any model</option><option value="yaris">Yaris</option><option value="corolla" selected>Corolla</option><option value="rav4">RAV4</option></select></label>
+  <label class="field" sid="f-year"><span>Year from</span><select name="year"><option>2019</option><option>2020</option><option selected>2021</option><option>2022</option><option>2023</option><option>2024</option></select></label>
+  <fieldset class="fuel" sid="fuel"><legend>Fuel</legend><label><input type="checkbox" name="fuel" value="petrol" checked> Petrol</label><label><input type="checkbox" name="fuel" value="hybrid"> Hybrid</label><label><input type="checkbox" name="fuel" value="electric"> Electric</label></fieldset>
+  <p class="finder__count" sid="count"><output>42</output> cars match</p>
+  <button type="submit" class="btn" sid="go">Show cars</button>
+</form>
+
+--- edit: editor-sort-makes
+kind: reorder
+actor: editor
+note: An editor sorts the makes alphabetically: Ford, Toyota, Volkswagen.
+---
+<form class="finder" sap sid="finder">
+  <label class="field" sid="f-make"><span>Make</span><select name="make"><option value="">Any make</option><option value="ford">Ford</option><option value="toyota" selected>Toyota</option><option value="vw">Volkswagen</option></select></label>
+  <label class="field" sid="f-model"><span>Model</span><select name="model"><option value="">Any model</option><option value="yaris">Yaris</option><option value="corolla" selected>Corolla</option><option value="rav4">RAV4</option></select></label>
+  <label class="field" sid="f-year"><span>Year from</span><select name="year"><option>2019</option><option>2020</option><option selected>2021</option><option>2022</option><option>2023</option><option>2024</option></select></label>
+  <fieldset class="fuel" sid="fuel"><legend>Fuel</legend><label><input type="checkbox" name="fuel" value="petrol" checked> Petrol</label><label><input type="checkbox" name="fuel" value="hybrid"> Hybrid</label><label><input type="checkbox" name="fuel" value="electric"> Electric</label></fieldset>
+  <p class="finder__count" sid="count"><output>42</output> cars match</p>
+  <button type="submit" class="btn" sid="go">Show cars</button>
+</form>
+
+--- both: year-2023 + editor-sort-makes
+<form class="finder" sap sid="finder">
+  <label class="field" sid="f-make"><span>Make</span><select name="make"><option value="">Any make</option><option value="ford">Ford</option><option value="toyota" selected>Toyota</option><option value="vw">Volkswagen</option></select></label>
+  <label class="field" sid="f-model"><span>Model</span><select name="model"><option value="">Any model</option><option value="yaris">Yaris</option><option value="corolla" selected>Corolla</option><option value="rav4">RAV4</option></select></label>
+  <label class="field" sid="f-year"><span>Year from</span><select name="year"><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option selected>2023</option><option>2024</option></select></label>
+  <fieldset class="fuel" sid="fuel"><legend>Fuel</legend><label><input type="checkbox" name="fuel" value="petrol" checked> Petrol</label><label><input type="checkbox" name="fuel" value="hybrid"> Hybrid</label><label><input type="checkbox" name="fuel" value="electric"> Electric</label></fieldset>
+  <p class="finder__count" sid="count"><output>9</output> cars match</p>
+  <button type="submit" class="btn" sid="go">Show cars</button>
+</form>
+
+=== base: language-region-selects
+context: Locale settings with a language select in native scripts (Japanese, Thai, Chinese, Arabic), a region select with flag emoji in option groups, a date format select and a preview sentence that repeats the choices.
+tags: forms, form-state, cjk-text, emoji, mirrored-content, repeated-siblings, compact
+
+--- before
+<form class="locale" sid="locale">
+  <label class="field" sid="f-lang"><span>Language</span><select name="lang"><option value="en" selected>English</option><option value="es">Español</option><option value="ja">日本語</option><option value="th">ไทย</option><option value="zh">中文(简体)</option><option value="ar">العربية</option></select></label>
+  <label class="field" sid="f-region"><span>Region</span><select name="region"><optgroup label="Europe"><option value="gb" selected>🇬🇧 United Kingdom</option><option value="es">🇪🇸 Spain</option></optgroup><optgroup label="Asia"><option value="jp">🇯🇵 Japan</option><option value="th">🇹🇭 Thailand</option></optgroup></select></label>
+  <label class="field" sid="f-date"><span>Date format</span><select name="datefmt"><option value="dmy" selected>31/12/2027</option><option value="mdy">12/31/2027</option><option value="ymd">2027-12-31</option><option value="jp">2027年12月31日</option></select></label>
+  <fieldset class="preview-box" sid="preview-box"><legend>Preview</legend><p class="preview" sid="preview">Language: <strong>English</strong>. Region: <strong>🇬🇧 United Kingdom</strong>. Today is <time>31/12/2027</time>.</p></fieldset>
+  <label class="check" sid="c-rtl"><input type="checkbox" name="rtl"> Right-to-left layout</label>
+</form>
+
+--- edit: lang-japanese
+kind: form-state, text-edit
+actor: user
+note: Chooses 日本語; the preview names the language.
+---
+<form class="locale" sid="locale">
+  <label class="field" sid="f-lang"><span>Language</span><select name="lang"><option value="en">English</option><option value="es">Español</option><option value="ja" selected>日本語</option><option value="th">ไทย</option><option value="zh">中文(简体)</option><option value="ar">العربية</option></select></label>
+  <label class="field" sid="f-region"><span>Region</span><select name="region"><optgroup label="Europe"><option value="gb" selected>🇬🇧 United Kingdom</option><option value="es">🇪🇸 Spain</option></optgroup><optgroup label="Asia"><option value="jp">🇯🇵 Japan</option><option value="th">🇹🇭 Thailand</option></optgroup></select></label>
+  <label class="field" sid="f-date"><span>Date format</span><select name="datefmt"><option value="dmy" selected>31/12/2027</option><option value="mdy">12/31/2027</option><option value="ymd">2027-12-31</option><option value="jp">2027年12月31日</option></select></label>
+  <fieldset class="preview-box" sid="preview-box"><legend>Preview</legend><p class="preview" sid="preview">Language: <strong>日本語</strong>. Region: <strong>🇬🇧 United Kingdom</strong>. Today is <time>31/12/2027</time>.</p></fieldset>
+  <label class="check" sid="c-rtl"><input type="checkbox" name="rtl"> Right-to-left layout</label>
+</form>
+
+--- edit: lang-arabic-rtl
+kind: form-state, text-edit, attr-change, multi
+actor: user
+note: Chooses العربية; the page ticks the right-to-left box and sets dir="rtl" on the form.
+---
+<form class="locale" dir="rtl" sid="locale">
+  <label class="field" sid="f-lang"><span>Language</span><select name="lang"><option value="en">English</option><option value="es">Español</option><option value="ja">日本語</option><option value="th">ไทย</option><option value="zh">中文(简体)</option><option value="ar" selected>العربية</option></select></label>
+  <label class="field" sid="f-region"><span>Region</span><select name="region"><optgroup label="Europe"><option value="gb" selected>🇬🇧 United Kingdom</option><option value="es">🇪🇸 Spain</option></optgroup><optgroup label="Asia"><option value="jp">🇯🇵 Japan</option><option value="th">🇹🇭 Thailand</option></optgroup></select></label>
+  <label class="field" sid="f-date"><span>Date format</span><select name="datefmt"><option value="dmy" selected>31/12/2027</option><option value="mdy">12/31/2027</option><option value="ymd">2027-12-31</option><option value="jp">2027年12月31日</option></select></label>
+  <fieldset class="preview-box" sid="preview-box"><legend>Preview</legend><p class="preview" sid="preview">Language: <strong>العربية</strong>. Region: <strong>🇬🇧 United Kingdom</strong>. Today is <time>31/12/2027</time>.</p></fieldset>
+  <label class="check" sid="c-rtl"><input type="checkbox" name="rtl" checked> Right-to-left layout</label>
+</form>
+
+--- edit: region-japan
+kind: form-state, text-edit
+actor: user
+note: Chooses Japan in the Asia group; the preview repeats it with its flag.
+---
+<form class="locale" sid="locale">
+  <label class="field" sid="f-lang"><span>Language</span><select name="lang"><option value="en" selected>English</option><option value="es">Español</option><option value="ja">日本語</option><option value="th">ไทย</option><option value="zh">中文(简体)</option><option value="ar">العربية</option></select></label>
+  <label class="field" sid="f-region"><span>Region</span><select name="region"><optgroup label="Europe"><option value="gb">🇬🇧 United Kingdom</option><option value="es">🇪🇸 Spain</option></optgroup><optgroup label="Asia"><option value="jp" selected>🇯🇵 Japan</option><option value="th">🇹🇭 Thailand</option></optgroup></select></label>
+  <label class="field" sid="f-date"><span>Date format</span><select name="datefmt"><option value="dmy" selected>31/12/2027</option><option value="mdy">12/31/2027</option><option value="ymd">2027-12-31</option><option value="jp">2027年12月31日</option></select></label>
+  <fieldset class="preview-box" sid="preview-box"><legend>Preview</legend><p class="preview" sid="preview">Language: <strong>English</strong>. Region: <strong>🇯🇵 Japan</strong>. Today is <time>31/12/2027</time>.</p></fieldset>
+  <label class="check" sid="c-rtl"><input type="checkbox" name="rtl"> Right-to-left layout</label>
+</form>
+
+--- edit: date-japanese
+kind: form-state, text-edit
+actor: user
+note: Chooses the 2027年12月31日 date format; the preview time changes.
+---
+<form class="locale" sid="locale">
+  <label class="field" sid="f-lang"><span>Language</span><select name="lang"><option value="en" selected>English</option><option value="es">Español</option><option value="ja">日本語</option><option value="th">ไทย</option><option value="zh">中文(简体)</option><option value="ar">العربية</option></select></label>
+  <label class="field" sid="f-region"><span>Region</span><select name="region"><optgroup label="Europe"><option value="gb" selected>🇬🇧 United Kingdom</option><option value="es">🇪🇸 Spain</option></optgroup><optgroup label="Asia"><option value="jp">🇯🇵 Japan</option><option value="th">🇹🇭 Thailand</option></optgroup></select></label>
+  <label class="field" sid="f-date"><span>Date format</span><select name="datefmt"><option value="dmy">31/12/2027</option><option value="mdy">12/31/2027</option><option value="ymd">2027-12-31</option><option value="jp" selected>2027年12月31日</option></select></label>
+  <fieldset class="preview-box" sid="preview-box"><legend>Preview</legend><p class="preview" sid="preview">Language: <strong>English</strong>. Region: <strong>🇬🇧 United Kingdom</strong>. Today is <time>2027年12月31日</time>.</p></fieldset>
+  <label class="check" sid="c-rtl"><input type="checkbox" name="rtl"> Right-to-left layout</label>
+</form>
+
+--- edit: agent-add-korean
+kind: insert-element
+actor: agent
+note: An agent adds 한국어 after 中文(简体) in the language select.
+---
+<form class="locale" sid="locale">
+  <label class="field" sid="f-lang"><span>Language</span><select name="lang"><option value="en" selected>English</option><option value="es">Español</option><option value="ja">日本語</option><option value="th">ไทย</option><option value="zh">中文(简体)</option><option value="ko">한국어</option><option value="ar">العربية</option></select></label>
+  <label class="field" sid="f-region"><span>Region</span><select name="region"><optgroup label="Europe"><option value="gb" selected>🇬🇧 United Kingdom</option><option value="es">🇪🇸 Spain</option></optgroup><optgroup label="Asia"><option value="jp">🇯🇵 Japan</option><option value="th">🇹🇭 Thailand</option></optgroup></select></label>
+  <label class="field" sid="f-date"><span>Date format</span><select name="datefmt"><option value="dmy" selected>31/12/2027</option><option value="mdy">12/31/2027</option><option value="ymd">2027-12-31</option><option value="jp">2027年12月31日</option></select></label>
+  <fieldset class="preview-box" sid="preview-box"><legend>Preview</legend><p class="preview" sid="preview">Language: <strong>English</strong>. Region: <strong>🇬🇧 United Kingdom</strong>. Today is <time>31/12/2027</time>.</p></fieldset>
+  <label class="check" sid="c-rtl"><input type="checkbox" name="rtl"> Right-to-left layout</label>
+</form>
+
+--- edit: sort-languages
+kind: reorder
+actor: editor
+note: An editor sorts the language options by code.
+---
+<form class="locale" sid="locale">
+  <label class="field" sid="f-lang"><span>Language</span><select name="lang"><option value="ar">العربية</option><option value="en" selected>English</option><option value="es">Español</option><option value="ja">日本語</option><option value="th">ไทย</option><option value="zh">中文(简体)</option></select></label>
+  <label class="field" sid="f-region"><span>Region</span><select name="region"><optgroup label="Europe"><option value="gb" selected>🇬🇧 United Kingdom</option><option value="es">🇪🇸 Spain</option></optgroup><optgroup label="Asia"><option value="jp">🇯🇵 Japan</option><option value="th">🇹🇭 Thailand</option></optgroup></select></label>
+  <label class="field" sid="f-date"><span>Date format</span><select name="datefmt"><option value="dmy" selected>31/12/2027</option><option value="mdy">12/31/2027</option><option value="ymd">2027-12-31</option><option value="jp">2027年12月31日</option></select></label>
+  <fieldset class="preview-box" sid="preview-box"><legend>Preview</legend><p class="preview" sid="preview">Language: <strong>English</strong>. Region: <strong>🇬🇧 United Kingdom</strong>. Today is <time>31/12/2027</time>.</p></fieldset>
+  <label class="check" sid="c-rtl"><input type="checkbox" name="rtl"> Right-to-left layout</label>
+</form>
+
+--- both: region-japan + date-japanese
+<form class="locale" sid="locale">
+  <label class="field" sid="f-lang"><span>Language</span><select name="lang"><option value="en" selected>English</option><option value="es">Español</option><option value="ja">日本語</option><option value="th">ไทย</option><option value="zh">中文(简体)</option><option value="ar">العربية</option></select></label>
+  <label class="field" sid="f-region"><span>Region</span><select name="region"><optgroup label="Europe"><option value="gb">🇬🇧 United Kingdom</option><option value="es">🇪🇸 Spain</option></optgroup><optgroup label="Asia"><option value="jp" selected>🇯🇵 Japan</option><option value="th">🇹🇭 Thailand</option></optgroup></select></label>
+  <label class="field" sid="f-date"><span>Date format</span><select name="datefmt"><option value="dmy">31/12/2027</option><option value="mdy">12/31/2027</option><option value="ymd">2027-12-31</option><option value="jp" selected>2027年12月31日</option></select></label>
+  <fieldset class="preview-box" sid="preview-box"><legend>Preview</legend><p class="preview" sid="preview">Language: <strong>English</strong>. Region: <strong>🇯🇵 Japan</strong>. Today is <time>2027年12月31日</time>.</p></fieldset>
+  <label class="check" sid="c-rtl"><input type="checkbox" name="rtl"> Right-to-left layout</label>
+</form>

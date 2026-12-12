@@ -588,12 +588,12 @@ test("S3 plus an independent attribute conflict: separate keys, nothing in stats
   assert.equal(JSON.stringify(m.report.stats).includes("SECRET"), false);
 });
 
-test("P1: S3 under the local policy: the order side still decides, reported truthfully", async () => {
+test("P1: S3 under the local policy: local's placement wins, reported truthfully", async () => {
   const m = await merge(...S3, { options: { conflicts: "local" } });
-  assert.equal(m.body, S3[2]);
-  assert.equal(m.rv[0].localLost, true);
+  assert.equal(m.body, S3[1]);
+  assert.equal(m.rv[0].localLost, false);
   assert.deepEqual(placement(m.rv[0].structure.mergedPlacement), {
-    parent: "b:[1,2]",
+    parent: "b:[1,1]",
     before: [],
     after: [],
   });
@@ -717,33 +717,14 @@ test("S6: colliding element insertions", async () => {
   assert.deepEqual(r.subject.live, [m.el("p")]);
 });
 
-test("S7: colliding text insertions between siblings", async () => {
+test("S7: two texts typed between the same siblings both land, with no conflict", async () => {
   const m = await merge(
     `<div id="s"><section id="a"></section><section id="b"></section></div>`,
     `<div id="s"><section id="a"></section>LOCAL<section id="b"></section></div>`,
     `<div id="s"><section id="a"></section>REMOTE<section id="b"></section></div>`,
   );
-  const r = m.rv[0];
-  assert.equal(r.key, "structure:l:[1,0,1]:run:insert-collision");
-  assert.deepEqual(ref(r.subject), {
-    key: "l:[1,0,1]:run",
-    nodeType: 3,
-    base: [],
-    local: [[1, 0, 1]],
-    remote: [[1, 0, 1]],
-    merged: [[1, 0, 1]],
-  });
-  assert.deepEqual(r.subject.live, [m.el("#s").childNodes[1]]);
-  assert.equal(m.report.conflicts[0].el, m.el("#s"));
-  const s = r.structure;
-  assert.equal(s.fragmentKind, "text");
-  assert.equal(s.localFragment, "LOCAL");
-  assert.deepEqual(placement(s.localPlacement), {
-    parent: "b:[1,0]",
-    before: ["b:[1,0,1]"],
-    after: ["b:[1,0,0]"],
-  });
-  assert.equal(r.localLost, true);
+  assert.equal(m.el("#s").childNodes[1].nodeValue, "LOCAL REMOTE");
+  assert.equal(m.report.conflicts.length, 0);
 });
 
 test("L1: the whole paragraph is the merged text, the clash located in it", async () => {

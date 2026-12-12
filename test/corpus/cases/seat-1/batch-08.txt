@@ -1,0 +1,1019 @@
+=== base: centre-refit-breakdown
+context: A work breakdown outline for a building project: nested bullet lists five levels deep, where each label carries its own outline number such as 1.1.2. No ids.
+tags: outline, deep-nesting, nested-lists, derived-values, pretty-printed
+
+--- before
+<div class="wbs" sid="wbs">
+  <h2 sid="title">Community centre refit: work breakdown</h2>
+  <ul class="tree">
+    <li sid="n-1">1 Design
+      <ul>
+        <li sid="n-11">1.1 Survey
+          <ul>
+            <li sid="n-111">1.1.1 Measure the hall</li>
+            <li sid="n-112">1.1.2 Check the wiring
+              <ul>
+                <li sid="n-1121">Old fuse board</li>
+                <li sid="n-1122">Emergency lighting</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li sid="n-12">1.2 Drawings</li>
+      </ul>
+    </li>
+    <li sid="n-2">2 Build
+      <ul>
+        <li sid="n-21">2.1 Electrics
+          <ul>
+            <li sid="n-211">2.1.1 Replace the fuse board</li>
+            <li sid="n-212">2.1.2 New emergency lighting</li>
+          </ul>
+        </li>
+        <li sid="n-22">2.2 Floors</li>
+      </ul>
+    </li>
+    <li sid="n-3">3 Handover</li>
+  </ul>
+</div>
+
+--- edit: indent-drawings
+kind: move-cross-parent, text-edit
+actor: user
+note: Presses Tab on "1.2 Drawings". It becomes the last child of "1.1 Survey" and its number changes to 1.1.3.
+---
+<div class="wbs" sid="wbs">
+  <h2 sid="title">Community centre refit: work breakdown</h2>
+  <ul class="tree">
+    <li sid="n-1">1 Design
+      <ul>
+        <li sid="n-11">1.1 Survey
+          <ul>
+            <li sid="n-111">1.1.1 Measure the hall</li>
+            <li sid="n-112">1.1.2 Check the wiring
+              <ul>
+                <li sid="n-1121">Old fuse board</li>
+                <li sid="n-1122">Emergency lighting</li>
+              </ul>
+            </li>
+            <li sid="n-12">1.1.3 Drawings</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li sid="n-2">2 Build
+      <ul>
+        <li sid="n-21">2.1 Electrics
+          <ul>
+            <li sid="n-211">2.1.1 Replace the fuse board</li>
+            <li sid="n-212">2.1.2 New emergency lighting</li>
+          </ul>
+        </li>
+        <li sid="n-22">2.2 Floors</li>
+      </ul>
+    </li>
+    <li sid="n-3">3 Handover</li>
+  </ul>
+</div>
+
+--- edit: outdent-wiring
+kind: move-cross-parent, text-edit
+actor: user
+note: Presses Shift+Tab on "1.1.2 Check the wiring". It leaves the survey and becomes "1.2 Check the wiring" with its children; Drawings becomes 1.3.
+---
+<div class="wbs" sid="wbs">
+  <h2 sid="title">Community centre refit: work breakdown</h2>
+  <ul class="tree">
+    <li sid="n-1">1 Design
+      <ul>
+        <li sid="n-11">1.1 Survey
+          <ul>
+            <li sid="n-111">1.1.1 Measure the hall</li>
+          </ul>
+        </li>
+        <li sid="n-112">1.2 Check the wiring
+          <ul>
+            <li sid="n-1121">Old fuse board</li>
+            <li sid="n-1122">Emergency lighting</li>
+          </ul>
+        </li>
+        <li sid="n-12">1.3 Drawings</li>
+      </ul>
+    </li>
+    <li sid="n-2">2 Build
+      <ul>
+        <li sid="n-21">2.1 Electrics
+          <ul>
+            <li sid="n-211">2.1.1 Replace the fuse board</li>
+            <li sid="n-212">2.1.2 New emergency lighting</li>
+          </ul>
+        </li>
+        <li sid="n-22">2.2 Floors</li>
+      </ul>
+    </li>
+    <li sid="n-3">3 Handover</li>
+  </ul>
+</div>
+
+--- edit: floors-before-electrics
+kind: reorder, text-edit
+actor: user
+note: Drags "2.2 Floors" above "2.1 Electrics". The outline numbers of the swapped branches are renumbered, including the two electrics children.
+---
+<div class="wbs" sid="wbs">
+  <h2 sid="title">Community centre refit: work breakdown</h2>
+  <ul class="tree">
+    <li sid="n-1">1 Design
+      <ul>
+        <li sid="n-11">1.1 Survey
+          <ul>
+            <li sid="n-111">1.1.1 Measure the hall</li>
+            <li sid="n-112">1.1.2 Check the wiring
+              <ul>
+                <li sid="n-1121">Old fuse board</li>
+                <li sid="n-1122">Emergency lighting</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li sid="n-12">1.2 Drawings</li>
+      </ul>
+    </li>
+    <li sid="n-2">2 Build
+      <ul>
+        <li sid="n-22">2.1 Floors</li>
+        <li sid="n-21">2.2 Electrics
+          <ul>
+            <li sid="n-211">2.2.1 Replace the fuse board</li>
+            <li sid="n-212">2.2.2 New emergency lighting</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li sid="n-3">3 Handover</li>
+  </ul>
+</div>
+
+--- edit: agent-automatic-numbering
+kind: restructure, retag, text-edit
+actor: agent
+note: An AI agent switches the outline to ordered lists that number themselves and strips the typed numbers from every label.
+---
+<div class="wbs" sid="wbs">
+  <h2 sid="title">Community centre refit: work breakdown</h2>
+  <ol class="tree">
+    <li sid="n-1">Design
+      <ol>
+        <li sid="n-11">Survey
+          <ol>
+            <li sid="n-111">Measure the hall</li>
+            <li sid="n-112">Check the wiring
+              <ol>
+                <li sid="n-1121">Old fuse board</li>
+                <li sid="n-1122">Emergency lighting</li>
+              </ol>
+            </li>
+          </ol>
+        </li>
+        <li sid="n-12">Drawings</li>
+      </ol>
+    </li>
+    <li sid="n-2">Build
+      <ol>
+        <li sid="n-21">Electrics
+          <ol>
+            <li sid="n-211">Replace the fuse board</li>
+            <li sid="n-212">New emergency lighting</li>
+          </ol>
+        </li>
+        <li sid="n-22">Floors</li>
+      </ol>
+    </li>
+    <li sid="n-3">Handover</li>
+  </ol>
+</div>
+
+--- edit: add-floor-tasks
+kind: insert-element
+actor: user
+note: Adds two child tasks under "2.2 Floors": stripping the old lino and sanding the boards.
+---
+<div class="wbs" sid="wbs">
+  <h2 sid="title">Community centre refit: work breakdown</h2>
+  <ul class="tree">
+    <li sid="n-1">1 Design
+      <ul>
+        <li sid="n-11">1.1 Survey
+          <ul>
+            <li sid="n-111">1.1.1 Measure the hall</li>
+            <li sid="n-112">1.1.2 Check the wiring
+              <ul>
+                <li sid="n-1121">Old fuse board</li>
+                <li sid="n-1122">Emergency lighting</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li sid="n-12">1.2 Drawings</li>
+      </ul>
+    </li>
+    <li sid="n-2">2 Build
+      <ul>
+        <li sid="n-21">2.1 Electrics
+          <ul>
+            <li sid="n-211">2.1.1 Replace the fuse board</li>
+            <li sid="n-212">2.1.2 New emergency lighting</li>
+          </ul>
+        </li>
+        <li sid="n-22">2.2 Floors
+          <ul>
+            <li sid="n-221">2.2.1 Strip the old lino</li>
+            <li sid="n-222">2.2.2 Sand and seal the boards</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li sid="n-3">3 Handover</li>
+  </ul>
+</div>
+
+--- edit: editor-consumer-unit
+kind: text-edit
+actor: editor
+note: Find and replace turns "fuse board" into "consumer unit" in the survey list and in the build list.
+---
+<div class="wbs" sid="wbs">
+  <h2 sid="title">Community centre refit: work breakdown</h2>
+  <ul class="tree">
+    <li sid="n-1">1 Design
+      <ul>
+        <li sid="n-11">1.1 Survey
+          <ul>
+            <li sid="n-111">1.1.1 Measure the hall</li>
+            <li sid="n-112">1.1.2 Check the wiring
+              <ul>
+                <li sid="n-1121">Old consumer unit</li>
+                <li sid="n-1122">Emergency lighting</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li sid="n-12">1.2 Drawings</li>
+      </ul>
+    </li>
+    <li sid="n-2">2 Build
+      <ul>
+        <li sid="n-21">2.1 Electrics
+          <ul>
+            <li sid="n-211">2.1.1 Replace the consumer unit</li>
+            <li sid="n-212">2.1.2 New emergency lighting</li>
+          </ul>
+        </li>
+        <li sid="n-22">2.2 Floors</li>
+      </ul>
+    </li>
+    <li sid="n-3">3 Handover</li>
+  </ul>
+</div>
+
+--- both: add-floor-tasks + editor-consumer-unit
+<div class="wbs" sid="wbs">
+  <h2 sid="title">Community centre refit: work breakdown</h2>
+  <ul class="tree">
+    <li sid="n-1">1 Design
+      <ul>
+        <li sid="n-11">1.1 Survey
+          <ul>
+            <li sid="n-111">1.1.1 Measure the hall</li>
+            <li sid="n-112">1.1.2 Check the wiring
+              <ul>
+                <li sid="n-1121">Old consumer unit</li>
+                <li sid="n-1122">Emergency lighting</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li sid="n-12">1.2 Drawings</li>
+      </ul>
+    </li>
+    <li sid="n-2">2 Build
+      <ul>
+        <li sid="n-21">2.1 Electrics
+          <ul>
+            <li sid="n-211">2.1.1 Replace the consumer unit</li>
+            <li sid="n-212">2.1.2 New emergency lighting</li>
+          </ul>
+        </li>
+        <li sid="n-22">2.2 Floors
+          <ul>
+            <li sid="n-221">2.2.1 Strip the old lino</li>
+            <li sid="n-222">2.2.2 Sand and seal the boards</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li sid="n-3">3 Handover</li>
+  </ul>
+</div>
+
+=== base: japan-trip-outliner
+context: A Workflowy-style outliner: every bullet is a list item with a row of bullet and editable text, nested up to five levels, with one collapsed node. No ids.
+tags: outline, deep-nesting, nested-lists, hidden-state, contenteditable, pretty-printed
+
+--- before
+<ul class="outliner" sid="outliner">
+  <li class="node" sid="n-trip">
+    <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Japan trip, April</span></div>
+    <ul class="children">
+      <li class="node" sid="n-flights">
+        <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Flights</span></div>
+        <ul class="children">
+          <li class="node" sid="n-out"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Outbound: 2 April, 11:40</span></div></li>
+          <li class="node" sid="n-back"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Return: 16 April, 09:15</span></div></li>
+        </ul>
+      </li>
+      <li class="node collapsed" sid="n-stays">
+        <div class="row"><span class="bullet">▸</span><span class="text" contenteditable>Places to stay</span></div>
+        <ul class="children">
+          <li class="node" sid="n-kyoto">
+            <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Kyoto: ryokan near Gion, 5 nights</span></div>
+            <ul class="children">
+              <li class="node" sid="n-kyoto-ok"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Booking confirmed</span></div></li>
+            </ul>
+          </li>
+          <li class="node" sid="n-tokyo"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Tokyo: capsule hotel, 4 nights</span></div></li>
+        </ul>
+      </li>
+      <li class="node" sid="n-todo">
+        <div class="row"><span class="bullet">•</span><span class="text" contenteditable>To do before leaving</span></div>
+        <ul class="children">
+          <li class="node" sid="n-rail"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Buy a rail pass</span></div></li>
+          <li class="node" sid="n-yen"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Order yen</span></div></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+--- edit: expand-places-to-stay
+kind: class-toggle, text-edit
+actor: user
+note: Clicks the arrow beside "Places to stay". The collapsed class is removed and the arrow changes from right to down.
+---
+<ul class="outliner" sid="outliner">
+  <li class="node" sid="n-trip">
+    <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Japan trip, April</span></div>
+    <ul class="children">
+      <li class="node" sid="n-flights">
+        <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Flights</span></div>
+        <ul class="children">
+          <li class="node" sid="n-out"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Outbound: 2 April, 11:40</span></div></li>
+          <li class="node" sid="n-back"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Return: 16 April, 09:15</span></div></li>
+        </ul>
+      </li>
+      <li class="node" sid="n-stays">
+        <div class="row"><span class="bullet">▾</span><span class="text" contenteditable>Places to stay</span></div>
+        <ul class="children">
+          <li class="node" sid="n-kyoto">
+            <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Kyoto: ryokan near Gion, 5 nights</span></div>
+            <ul class="children">
+              <li class="node" sid="n-kyoto-ok"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Booking confirmed</span></div></li>
+            </ul>
+          </li>
+          <li class="node" sid="n-tokyo"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Tokyo: capsule hotel, 4 nights</span></div></li>
+        </ul>
+      </li>
+      <li class="node" sid="n-todo">
+        <div class="row"><span class="bullet">•</span><span class="text" contenteditable>To do before leaving</span></div>
+        <ul class="children">
+          <li class="node" sid="n-rail"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Buy a rail pass</span></div></li>
+          <li class="node" sid="n-yen"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Order yen</span></div></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+--- edit: drag-yen-above-rail-pass
+kind: reorder
+actor: user
+note: Drags "Order yen" above "Buy a rail pass".
+---
+<ul class="outliner" sid="outliner">
+  <li class="node" sid="n-trip">
+    <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Japan trip, April</span></div>
+    <ul class="children">
+      <li class="node" sid="n-flights">
+        <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Flights</span></div>
+        <ul class="children">
+          <li class="node" sid="n-out"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Outbound: 2 April, 11:40</span></div></li>
+          <li class="node" sid="n-back"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Return: 16 April, 09:15</span></div></li>
+        </ul>
+      </li>
+      <li class="node collapsed" sid="n-stays">
+        <div class="row"><span class="bullet">▸</span><span class="text" contenteditable>Places to stay</span></div>
+        <ul class="children">
+          <li class="node" sid="n-kyoto">
+            <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Kyoto: ryokan near Gion, 5 nights</span></div>
+            <ul class="children">
+              <li class="node" sid="n-kyoto-ok"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Booking confirmed</span></div></li>
+            </ul>
+          </li>
+          <li class="node" sid="n-tokyo"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Tokyo: capsule hotel, 4 nights</span></div></li>
+        </ul>
+      </li>
+      <li class="node" sid="n-todo">
+        <div class="row"><span class="bullet">•</span><span class="text" contenteditable>To do before leaving</span></div>
+        <ul class="children">
+          <li class="node" sid="n-yen"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Order yen</span></div></li>
+          <li class="node" sid="n-rail"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Buy a rail pass</span></div></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+--- edit: outdent-order-yen
+kind: move-cross-parent
+actor: user
+note: Presses Shift+Tab on "Order yen". It leaves "To do before leaving" and becomes a sibling after it.
+---
+<ul class="outliner" sid="outliner">
+  <li class="node" sid="n-trip">
+    <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Japan trip, April</span></div>
+    <ul class="children">
+      <li class="node" sid="n-flights">
+        <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Flights</span></div>
+        <ul class="children">
+          <li class="node" sid="n-out"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Outbound: 2 April, 11:40</span></div></li>
+          <li class="node" sid="n-back"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Return: 16 April, 09:15</span></div></li>
+        </ul>
+      </li>
+      <li class="node collapsed" sid="n-stays">
+        <div class="row"><span class="bullet">▸</span><span class="text" contenteditable>Places to stay</span></div>
+        <ul class="children">
+          <li class="node" sid="n-kyoto">
+            <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Kyoto: ryokan near Gion, 5 nights</span></div>
+            <ul class="children">
+              <li class="node" sid="n-kyoto-ok"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Booking confirmed</span></div></li>
+            </ul>
+          </li>
+          <li class="node" sid="n-tokyo"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Tokyo: capsule hotel, 4 nights</span></div></li>
+        </ul>
+      </li>
+      <li class="node" sid="n-todo">
+        <div class="row"><span class="bullet">•</span><span class="text" contenteditable>To do before leaving</span></div>
+        <ul class="children">
+          <li class="node" sid="n-rail"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Buy a rail pass</span></div></li>
+        </ul>
+      </li>
+      <li class="node" sid="n-yen"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Order yen</span></div></li>
+    </ul>
+  </li>
+</ul>
+
+--- edit: move-return-flight-date
+kind: text-edit
+actor: user
+note: Changes the return flight from 16 April to 17 April.
+---
+<ul class="outliner" sid="outliner">
+  <li class="node" sid="n-trip">
+    <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Japan trip, April</span></div>
+    <ul class="children">
+      <li class="node" sid="n-flights">
+        <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Flights</span></div>
+        <ul class="children">
+          <li class="node" sid="n-out"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Outbound: 2 April, 11:40</span></div></li>
+          <li class="node" sid="n-back"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Return: 17 April, 09:15</span></div></li>
+        </ul>
+      </li>
+      <li class="node collapsed" sid="n-stays">
+        <div class="row"><span class="bullet">▸</span><span class="text" contenteditable>Places to stay</span></div>
+        <ul class="children">
+          <li class="node" sid="n-kyoto">
+            <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Kyoto: ryokan near Gion, 5 nights</span></div>
+            <ul class="children">
+              <li class="node" sid="n-kyoto-ok"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Booking confirmed</span></div></li>
+            </ul>
+          </li>
+          <li class="node" sid="n-tokyo"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Tokyo: capsule hotel, 4 nights</span></div></li>
+        </ul>
+      </li>
+      <li class="node" sid="n-todo">
+        <div class="row"><span class="bullet">•</span><span class="text" contenteditable>To do before leaving</span></div>
+        <ul class="children">
+          <li class="node" sid="n-rail"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Buy a rail pass</span></div></li>
+          <li class="node" sid="n-yen"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Order yen</span></div></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+--- edit: agent-add-japanese-names
+kind: multi, text-edit
+actor: agent
+note: An AI agent adds Japanese names to the city entries and to two other bullets, mixing Japanese characters into English sentences.
+---
+<ul class="outliner" sid="outliner">
+  <li class="node" sid="n-trip">
+    <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Japan trip, April</span></div>
+    <ul class="children">
+      <li class="node" sid="n-flights">
+        <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Flights</span></div>
+        <ul class="children">
+          <li class="node" sid="n-out"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Outbound: 2 April, 11:40</span></div></li>
+          <li class="node" sid="n-back"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Return: 16 April, 09:15</span></div></li>
+        </ul>
+      </li>
+      <li class="node collapsed" sid="n-stays">
+        <div class="row"><span class="bullet">▸</span><span class="text" contenteditable>Places to stay</span></div>
+        <ul class="children">
+          <li class="node" sid="n-kyoto">
+            <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Kyoto (京都): ryokan near Gion, 5 nights</span></div>
+            <ul class="children">
+              <li class="node" sid="n-kyoto-ok"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Booking confirmed (予約済み)</span></div></li>
+            </ul>
+          </li>
+          <li class="node" sid="n-tokyo"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Tokyo (東京): capsule hotel, 4 nights</span></div></li>
+        </ul>
+      </li>
+      <li class="node" sid="n-todo">
+        <div class="row"><span class="bullet">•</span><span class="text" contenteditable>To do before leaving</span></div>
+        <ul class="children">
+          <li class="node" sid="n-rail"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Buy a rail pass (ジャパン・レール・パス)</span></div></li>
+          <li class="node" sid="n-yen"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Order yen</span></div></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+--- edit: editor-wrap-in-section
+kind: wrap, insert-element, reformat
+actor: editor
+note: A person wraps the whole outliner in a section with a new heading and indents the existing markup by one level.
+---
+<section class="notes" sid="notes-wrap">
+  <h1 sid="notes-h">Trips</h1>
+  <ul class="outliner" sid="outliner">
+    <li class="node" sid="n-trip">
+      <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Japan trip, April</span></div>
+      <ul class="children">
+        <li class="node" sid="n-flights">
+          <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Flights</span></div>
+          <ul class="children">
+            <li class="node" sid="n-out"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Outbound: 2 April, 11:40</span></div></li>
+            <li class="node" sid="n-back"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Return: 16 April, 09:15</span></div></li>
+          </ul>
+        </li>
+        <li class="node collapsed" sid="n-stays">
+          <div class="row"><span class="bullet">▸</span><span class="text" contenteditable>Places to stay</span></div>
+          <ul class="children">
+            <li class="node" sid="n-kyoto">
+              <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Kyoto: ryokan near Gion, 5 nights</span></div>
+              <ul class="children">
+                <li class="node" sid="n-kyoto-ok"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Booking confirmed</span></div></li>
+              </ul>
+            </li>
+            <li class="node" sid="n-tokyo"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Tokyo: capsule hotel, 4 nights</span></div></li>
+          </ul>
+        </li>
+        <li class="node" sid="n-todo">
+          <div class="row"><span class="bullet">•</span><span class="text" contenteditable>To do before leaving</span></div>
+          <ul class="children">
+            <li class="node" sid="n-rail"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Buy a rail pass</span></div></li>
+            <li class="node" sid="n-yen"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Order yen</span></div></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+--- both: move-return-flight-date + expand-places-to-stay
+<ul class="outliner" sid="outliner">
+  <li class="node" sid="n-trip">
+    <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Japan trip, April</span></div>
+    <ul class="children">
+      <li class="node" sid="n-flights">
+        <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Flights</span></div>
+        <ul class="children">
+          <li class="node" sid="n-out"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Outbound: 2 April, 11:40</span></div></li>
+          <li class="node" sid="n-back"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Return: 17 April, 09:15</span></div></li>
+        </ul>
+      </li>
+      <li class="node" sid="n-stays">
+        <div class="row"><span class="bullet">▾</span><span class="text" contenteditable>Places to stay</span></div>
+        <ul class="children">
+          <li class="node" sid="n-kyoto">
+            <div class="row"><span class="bullet">•</span><span class="text" contenteditable>Kyoto: ryokan near Gion, 5 nights</span></div>
+            <ul class="children">
+              <li class="node" sid="n-kyoto-ok"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Booking confirmed</span></div></li>
+            </ul>
+          </li>
+          <li class="node" sid="n-tokyo"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Tokyo: capsule hotel, 4 nights</span></div></li>
+        </ul>
+      </li>
+      <li class="node" sid="n-todo">
+        <div class="row"><span class="bullet">•</span><span class="text" contenteditable>To do before leaving</span></div>
+        <ul class="children">
+          <li class="node" sid="n-rail"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Buy a rail pass</span></div></li>
+          <li class="node" sid="n-yen"><div class="row"><span class="bullet">•</span><span class="text" contenteditable>Order yen</span></div></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+=== base: bridge-failures-talk-outline
+context: A conference talk outline saved on one line: ordered lists nested five levels deep, with the list marker type changing at each level (a, i, 1). No ids.
+tags: outline, deep-nesting, nested-lists, compact, no-whitespace, ordered-list-types
+
+--- before
+<article class="talk" sid="talk"><h2 sid="title">Talk outline: Why bridges fail</h2><ol class="outline" sid="o1"><li sid="a">Introduction<ol type="a"><li sid="a1">The Tacoma Narrows story</li><li sid="a2">Why failure teaches more than success</li></ol></li><li sid="b">Three kinds of failure<ol type="a"><li sid="b1">Materials<ol type="i"><li sid="b1i">Corrosion</li><li sid="b1ii">Fatigue<ol type="1"><li sid="b1ii1">Cyclic loading</li><li sid="b1ii2">Crack growth</li></ol></li></ol></li><li sid="b2">Design</li><li sid="b3">Maintenance</li></ol></li><li sid="c">What engineers changed afterwards</li></ol></article>
+
+--- edit: demote-design-under-materials
+kind: move-cross-parent
+actor: user
+note: Presses Tab on "Design". It becomes the last item of the Materials list.
+---
+<article class="talk" sid="talk"><h2 sid="title">Talk outline: Why bridges fail</h2><ol class="outline" sid="o1"><li sid="a">Introduction<ol type="a"><li sid="a1">The Tacoma Narrows story</li><li sid="a2">Why failure teaches more than success</li></ol></li><li sid="b">Three kinds of failure<ol type="a"><li sid="b1">Materials<ol type="i"><li sid="b1i">Corrosion</li><li sid="b1ii">Fatigue<ol type="1"><li sid="b1ii1">Cyclic loading</li><li sid="b1ii2">Crack growth</li></ol></li><li sid="b2">Design</li></ol></li><li sid="b3">Maintenance</li></ol></li><li sid="c">What engineers changed afterwards</li></ol></article>
+
+--- edit: promote-cyclic-loading
+kind: move-cross-parent
+actor: user
+note: Presses Shift+Tab on "Cyclic loading". It leaves the Fatigue list and becomes a sibling after Fatigue.
+---
+<article class="talk" sid="talk"><h2 sid="title">Talk outline: Why bridges fail</h2><ol class="outline" sid="o1"><li sid="a">Introduction<ol type="a"><li sid="a1">The Tacoma Narrows story</li><li sid="a2">Why failure teaches more than success</li></ol></li><li sid="b">Three kinds of failure<ol type="a"><li sid="b1">Materials<ol type="i"><li sid="b1i">Corrosion</li><li sid="b1ii">Fatigue<ol type="1"><li sid="b1ii2">Crack growth</li></ol></li><li sid="b1ii1">Cyclic loading</li></ol></li><li sid="b2">Design</li><li sid="b3">Maintenance</li></ol></li><li sid="c">What engineers changed afterwards</li></ol></article>
+
+--- edit: enter-inside-materials
+kind: split-block
+actor: user
+note: Presses Enter in the middle of the word "Materials". The nested list stays with the second half.
+---
+<article class="talk" sid="talk"><h2 sid="title">Talk outline: Why bridges fail</h2><ol class="outline" sid="o1"><li sid="a">Introduction<ol type="a"><li sid="a1">The Tacoma Narrows story</li><li sid="a2">Why failure teaches more than success</li></ol></li><li sid="b">Three kinds of failure<ol type="a"><li sid="b1">Mater</li><li sid="b1b">ials<ol type="i"><li sid="b1i">Corrosion</li><li sid="b1ii">Fatigue<ol type="1"><li sid="b1ii1">Cyclic loading</li><li sid="b1ii2">Crack growth</li></ol></li></ol></li><li sid="b2">Design</li><li sid="b3">Maintenance</li></ol></li><li sid="c">What engineers changed afterwards</li></ol></article>
+
+--- edit: agent-sections-with-headings
+kind: restructure, retag, wrap
+actor: agent
+note: An AI agent turns each top-level list item into a section with an h3 heading and keeps the nested lists as lists.
+---
+<article class="talk" sid="talk"><h2 sid="title">Talk outline: Why bridges fail</h2><div class="outline" sid="o1"><section sid="a"><h3>Introduction</h3><ol type="a"><li sid="a1">The Tacoma Narrows story</li><li sid="a2">Why failure teaches more than success</li></ol></section><section sid="b"><h3>Three kinds of failure</h3><ol type="a"><li sid="b1">Materials<ol type="i"><li sid="b1i">Corrosion</li><li sid="b1ii">Fatigue<ol type="1"><li sid="b1ii1">Cyclic loading</li><li sid="b1ii2">Crack growth</li></ol></li></ol></li><li sid="b2">Design</li><li sid="b3">Maintenance</li></ol></section><section sid="c"><h3>What engineers changed afterwards</h3></section></div></article>
+
+--- edit: add-conclusion
+kind: insert-element
+actor: user
+note: Adds a new top-level item "Conclusion" at the end.
+---
+<article class="talk" sid="talk"><h2 sid="title">Talk outline: Why bridges fail</h2><ol class="outline" sid="o1"><li sid="a">Introduction<ol type="a"><li sid="a1">The Tacoma Narrows story</li><li sid="a2">Why failure teaches more than success</li></ol></li><li sid="b">Three kinds of failure<ol type="a"><li sid="b1">Materials<ol type="i"><li sid="b1i">Corrosion</li><li sid="b1ii">Fatigue<ol type="1"><li sid="b1ii1">Cyclic loading</li><li sid="b1ii2">Crack growth</li></ol></li></ol></li><li sid="b2">Design</li><li sid="b3">Maintenance</li></ol></li><li sid="c">What engineers changed afterwards</li><li sid="d">Conclusion</li></ol></article>
+
+--- edit: editor-name-failure-modes
+kind: text-edit
+actor: editor
+note: A person renames two failure modes: "Corrosion" to "Galvanic corrosion" and "Fatigue" to "Metal fatigue".
+---
+<article class="talk" sid="talk"><h2 sid="title">Talk outline: Why bridges fail</h2><ol class="outline" sid="o1"><li sid="a">Introduction<ol type="a"><li sid="a1">The Tacoma Narrows story</li><li sid="a2">Why failure teaches more than success</li></ol></li><li sid="b">Three kinds of failure<ol type="a"><li sid="b1">Materials<ol type="i"><li sid="b1i">Galvanic corrosion</li><li sid="b1ii">Metal fatigue<ol type="1"><li sid="b1ii1">Cyclic loading</li><li sid="b1ii2">Crack growth</li></ol></li></ol></li><li sid="b2">Design</li><li sid="b3">Maintenance</li></ol></li><li sid="c">What engineers changed afterwards</li></ol></article>
+
+--- both: add-conclusion + editor-name-failure-modes
+<article class="talk" sid="talk"><h2 sid="title">Talk outline: Why bridges fail</h2><ol class="outline" sid="o1"><li sid="a">Introduction<ol type="a"><li sid="a1">The Tacoma Narrows story</li><li sid="a2">Why failure teaches more than success</li></ol></li><li sid="b">Three kinds of failure<ol type="a"><li sid="b1">Materials<ol type="i"><li sid="b1i">Galvanic corrosion</li><li sid="b1ii">Metal fatigue<ol type="1"><li sid="b1ii1">Cyclic loading</li><li sid="b1ii2">Crack growth</li></ol></li></ol></li><li sid="b2">Design</li><li sid="b3">Maintenance</li></ol></li><li sid="c">What engineers changed afterwards</li><li sid="d">Conclusion</li></ol></article>
+
+=== base: harbourline-org-tree
+context: A company org chart as nested lists five levels deep, saved compact, with name and role spans and three drivers who differ only by name. No ids.
+tags: outline, deep-nesting, nested-lists, compact, no-whitespace, identical-siblings
+
+--- before
+<div class="org" sid="org"><h2 sid="title">Harbourline Logistics, who reports to whom</h2><ul class="tree"><li sid="p-ceo"><span class="name">Ines Carvalho</span> <span class="role">CEO</span><ul><li sid="p-ops"><span class="name">Tobias Berg</span> <span class="role">VP Operations</span><ul><li sid="p-depot"><span class="name">Lucia Romero</span> <span class="role">Depot manager</span><ul><li sid="p-d1"><span class="name">Kofi Mensah</span> <span class="role">Driver</span></li><li sid="p-d2"><span class="name">Anita Joshi</span> <span class="role">Driver</span></li><li sid="p-d3"><span class="name">Piet de Vries</span> <span class="role">Driver</span></li></ul></li><li sid="p-fleet"><span class="name">Samir Haddad</span> <span class="role">Fleet manager</span><ul><li sid="p-m1"><span class="name">Greta Lund</span> <span class="role">Mechanic</span></li></ul></li></ul></li><li sid="p-fin"><span class="name">Yuki Tanaka</span> <span class="role">VP Finance</span><ul><li sid="p-ap"><span class="name">Marcel Dubois</span> <span class="role">Accounts payable</span></li><li sid="p-ar"><span class="name">Noor Rahman</span> <span class="role">Accounts receivable</span></li></ul></li></ul></li></ul></div>
+
+--- edit: promote-fleet-branch
+kind: move-cross-parent
+actor: user
+note: Drags the whole Fleet manager branch, with the mechanic, out of Operations so it reports straight to the CEO, between the two VPs.
+---
+<div class="org" sid="org"><h2 sid="title">Harbourline Logistics, who reports to whom</h2><ul class="tree"><li sid="p-ceo"><span class="name">Ines Carvalho</span> <span class="role">CEO</span><ul><li sid="p-ops"><span class="name">Tobias Berg</span> <span class="role">VP Operations</span><ul><li sid="p-depot"><span class="name">Lucia Romero</span> <span class="role">Depot manager</span><ul><li sid="p-d1"><span class="name">Kofi Mensah</span> <span class="role">Driver</span></li><li sid="p-d2"><span class="name">Anita Joshi</span> <span class="role">Driver</span></li><li sid="p-d3"><span class="name">Piet de Vries</span> <span class="role">Driver</span></li></ul></li></ul></li><li sid="p-fleet"><span class="name">Samir Haddad</span> <span class="role">Fleet manager</span><ul><li sid="p-m1"><span class="name">Greta Lund</span> <span class="role">Mechanic</span></li></ul></li><li sid="p-fin"><span class="name">Yuki Tanaka</span> <span class="role">VP Finance</span><ul><li sid="p-ap"><span class="name">Marcel Dubois</span> <span class="role">Accounts payable</span></li><li sid="p-ar"><span class="name">Noor Rahman</span> <span class="role">Accounts receivable</span></li></ul></li></ul></li></ul></div>
+
+--- edit: make-anita-lead
+kind: text-edit
+actor: user
+note: Changes Anita Joshi's role from "Driver" to "Lead driver".
+---
+<div class="org" sid="org"><h2 sid="title">Harbourline Logistics, who reports to whom</h2><ul class="tree"><li sid="p-ceo"><span class="name">Ines Carvalho</span> <span class="role">CEO</span><ul><li sid="p-ops"><span class="name">Tobias Berg</span> <span class="role">VP Operations</span><ul><li sid="p-depot"><span class="name">Lucia Romero</span> <span class="role">Depot manager</span><ul><li sid="p-d1"><span class="name">Kofi Mensah</span> <span class="role">Driver</span></li><li sid="p-d2"><span class="name">Anita Joshi</span> <span class="role">Lead driver</span></li><li sid="p-d3"><span class="name">Piet de Vries</span> <span class="role">Driver</span></li></ul></li><li sid="p-fleet"><span class="name">Samir Haddad</span> <span class="role">Fleet manager</span><ul><li sid="p-m1"><span class="name">Greta Lund</span> <span class="role">Mechanic</span></li></ul></li></ul></li><li sid="p-fin"><span class="name">Yuki Tanaka</span> <span class="role">VP Finance</span><ul><li sid="p-ap"><span class="name">Marcel Dubois</span> <span class="role">Accounts payable</span></li><li sid="p-ar"><span class="name">Noor Rahman</span> <span class="role">Accounts receivable</span></li></ul></li></ul></li></ul></div>
+
+--- edit: remove-accounts-receivable
+kind: delete-element
+actor: user
+note: Deletes Noor Rahman, Accounts receivable.
+---
+<div class="org" sid="org"><h2 sid="title">Harbourline Logistics, who reports to whom</h2><ul class="tree"><li sid="p-ceo"><span class="name">Ines Carvalho</span> <span class="role">CEO</span><ul><li sid="p-ops"><span class="name">Tobias Berg</span> <span class="role">VP Operations</span><ul><li sid="p-depot"><span class="name">Lucia Romero</span> <span class="role">Depot manager</span><ul><li sid="p-d1"><span class="name">Kofi Mensah</span> <span class="role">Driver</span></li><li sid="p-d2"><span class="name">Anita Joshi</span> <span class="role">Driver</span></li><li sid="p-d3"><span class="name">Piet de Vries</span> <span class="role">Driver</span></li></ul></li><li sid="p-fleet"><span class="name">Samir Haddad</span> <span class="role">Fleet manager</span><ul><li sid="p-m1"><span class="name">Greta Lund</span> <span class="role">Mechanic</span></li></ul></li></ul></li><li sid="p-fin"><span class="name">Yuki Tanaka</span> <span class="role">VP Finance</span><ul><li sid="p-ap"><span class="name">Marcel Dubois</span> <span class="role">Accounts payable</span></li></ul></li></ul></li></ul></div>
+
+--- edit: hire-fourth-driver
+kind: insert-element
+actor: user
+note: Adds a fourth driver, Dmitri Volkov, at the end of the depot team.
+---
+<div class="org" sid="org"><h2 sid="title">Harbourline Logistics, who reports to whom</h2><ul class="tree"><li sid="p-ceo"><span class="name">Ines Carvalho</span> <span class="role">CEO</span><ul><li sid="p-ops"><span class="name">Tobias Berg</span> <span class="role">VP Operations</span><ul><li sid="p-depot"><span class="name">Lucia Romero</span> <span class="role">Depot manager</span><ul><li sid="p-d1"><span class="name">Kofi Mensah</span> <span class="role">Driver</span></li><li sid="p-d2"><span class="name">Anita Joshi</span> <span class="role">Driver</span></li><li sid="p-d3"><span class="name">Piet de Vries</span> <span class="role">Driver</span></li><li sid="p-d4"><span class="name">Dmitri Volkov</span> <span class="role">Driver</span></li></ul></li><li sid="p-fleet"><span class="name">Samir Haddad</span> <span class="role">Fleet manager</span><ul><li sid="p-m1"><span class="name">Greta Lund</span> <span class="role">Mechanic</span></li></ul></li></ul></li><li sid="p-fin"><span class="name">Yuki Tanaka</span> <span class="role">VP Finance</span><ul><li sid="p-ap"><span class="name">Marcel Dubois</span> <span class="role">Accounts payable</span></li><li sid="p-ar"><span class="name">Noor Rahman</span> <span class="role">Accounts receivable</span></li></ul></li></ul></li></ul></div>
+
+--- edit: agent-semantic-inline
+kind: multi, retag
+actor: agent
+note: An AI agent changes every name span to strong and every role span to em.
+---
+<div class="org" sid="org"><h2 sid="title">Harbourline Logistics, who reports to whom</h2><ul class="tree"><li sid="p-ceo"><strong class="name">Ines Carvalho</strong> <em class="role">CEO</em><ul><li sid="p-ops"><strong class="name">Tobias Berg</strong> <em class="role">VP Operations</em><ul><li sid="p-depot"><strong class="name">Lucia Romero</strong> <em class="role">Depot manager</em><ul><li sid="p-d1"><strong class="name">Kofi Mensah</strong> <em class="role">Driver</em></li><li sid="p-d2"><strong class="name">Anita Joshi</strong> <em class="role">Driver</em></li><li sid="p-d3"><strong class="name">Piet de Vries</strong> <em class="role">Driver</em></li></ul></li><li sid="p-fleet"><strong class="name">Samir Haddad</strong> <em class="role">Fleet manager</em><ul><li sid="p-m1"><strong class="name">Greta Lund</strong> <em class="role">Mechanic</em></li></ul></li></ul></li><li sid="p-fin"><strong class="name">Yuki Tanaka</strong> <em class="role">VP Finance</em><ul><li sid="p-ap"><strong class="name">Marcel Dubois</strong> <em class="role">Accounts payable</em></li><li sid="p-ar"><strong class="name">Noor Rahman</strong> <em class="role">Accounts receivable</em></li></ul></li></ul></li></ul></div>
+
+--- edit: editor-title-case-roles
+kind: text-edit
+actor: editor
+note: A person capitalises the second word of four job titles.
+---
+<div class="org" sid="org"><h2 sid="title">Harbourline Logistics, who reports to whom</h2><ul class="tree"><li sid="p-ceo"><span class="name">Ines Carvalho</span> <span class="role">CEO</span><ul><li sid="p-ops"><span class="name">Tobias Berg</span> <span class="role">VP Operations</span><ul><li sid="p-depot"><span class="name">Lucia Romero</span> <span class="role">Depot Manager</span><ul><li sid="p-d1"><span class="name">Kofi Mensah</span> <span class="role">Driver</span></li><li sid="p-d2"><span class="name">Anita Joshi</span> <span class="role">Driver</span></li><li sid="p-d3"><span class="name">Piet de Vries</span> <span class="role">Driver</span></li></ul></li><li sid="p-fleet"><span class="name">Samir Haddad</span> <span class="role">Fleet Manager</span><ul><li sid="p-m1"><span class="name">Greta Lund</span> <span class="role">Mechanic</span></li></ul></li></ul></li><li sid="p-fin"><span class="name">Yuki Tanaka</span> <span class="role">VP Finance</span><ul><li sid="p-ap"><span class="name">Marcel Dubois</span> <span class="role">Accounts Payable</span></li><li sid="p-ar"><span class="name">Noor Rahman</span> <span class="role">Accounts Receivable</span></li></ul></li></ul></li></ul></div>
+
+--- both: hire-fourth-driver + remove-accounts-receivable
+<div class="org" sid="org"><h2 sid="title">Harbourline Logistics, who reports to whom</h2><ul class="tree"><li sid="p-ceo"><span class="name">Ines Carvalho</span> <span class="role">CEO</span><ul><li sid="p-ops"><span class="name">Tobias Berg</span> <span class="role">VP Operations</span><ul><li sid="p-depot"><span class="name">Lucia Romero</span> <span class="role">Depot manager</span><ul><li sid="p-d1"><span class="name">Kofi Mensah</span> <span class="role">Driver</span></li><li sid="p-d2"><span class="name">Anita Joshi</span> <span class="role">Driver</span></li><li sid="p-d3"><span class="name">Piet de Vries</span> <span class="role">Driver</span></li><li sid="p-d4"><span class="name">Dmitri Volkov</span> <span class="role">Driver</span></li></ul></li><li sid="p-fleet"><span class="name">Samir Haddad</span> <span class="role">Fleet manager</span><ul><li sid="p-m1"><span class="name">Greta Lund</span> <span class="role">Mechanic</span></li></ul></li></ul></li><li sid="p-fin"><span class="name">Yuki Tanaka</span> <span class="role">VP Finance</span><ul><li sid="p-ap"><span class="name">Marcel Dubois</span> <span class="role">Accounts payable</span></li></ul></li></ul></li></ul></div>
+
+=== base: react-project-file-tree
+context: A file explorer sidebar as nested lists: folders with an open class, files, and three different files named index.js in three different folders. No ids.
+tags: outline, deep-nesting, nested-lists, identical-siblings, repeated-text, pretty-printed
+
+--- before
+<nav class="file-tree" sid="tree">
+  <ul>
+    <li class="dir open" sid="d-src"><span class="label">src</span>
+      <ul>
+        <li class="dir open" sid="d-components"><span class="label">components</span>
+          <ul>
+            <li class="file" sid="f-btn-js"><span class="label">Button.js</span></li>
+            <li class="file" sid="f-btn-css"><span class="label">Button.css</span></li>
+            <li class="file" sid="f-comp-index"><span class="label">index.js</span></li>
+          </ul>
+        </li>
+        <li class="dir" sid="d-utils"><span class="label">utils</span>
+          <ul>
+            <li class="file" sid="f-fmt"><span class="label">format.js</span></li>
+            <li class="file" sid="f-utils-index"><span class="label">index.js</span></li>
+          </ul>
+        </li>
+        <li class="file" sid="f-app"><span class="label">App.js</span></li>
+        <li class="file" sid="f-index"><span class="label">index.js</span></li>
+      </ul>
+    </li>
+    <li class="dir" sid="d-public"><span class="label">public</span>
+      <ul>
+        <li class="file" sid="f-html"><span class="label">index.html</span></li>
+        <li class="file" sid="f-fav"><span class="label">favicon.ico</span></li>
+      </ul>
+    </li>
+    <li class="file" sid="f-pkg"><span class="label">package.json</span></li>
+  </ul>
+</nav>
+
+--- edit: open-utils-folder
+kind: class-toggle
+actor: user
+note: Clicks the "utils" folder to open it. The class "open" is added.
+---
+<nav class="file-tree" sid="tree">
+  <ul>
+    <li class="dir open" sid="d-src"><span class="label">src</span>
+      <ul>
+        <li class="dir open" sid="d-components"><span class="label">components</span>
+          <ul>
+            <li class="file" sid="f-btn-js"><span class="label">Button.js</span></li>
+            <li class="file" sid="f-btn-css"><span class="label">Button.css</span></li>
+            <li class="file" sid="f-comp-index"><span class="label">index.js</span></li>
+          </ul>
+        </li>
+        <li class="dir open" sid="d-utils"><span class="label">utils</span>
+          <ul>
+            <li class="file" sid="f-fmt"><span class="label">format.js</span></li>
+            <li class="file" sid="f-utils-index"><span class="label">index.js</span></li>
+          </ul>
+        </li>
+        <li class="file" sid="f-app"><span class="label">App.js</span></li>
+        <li class="file" sid="f-index"><span class="label">index.js</span></li>
+      </ul>
+    </li>
+    <li class="dir" sid="d-public"><span class="label">public</span>
+      <ul>
+        <li class="file" sid="f-html"><span class="label">index.html</span></li>
+        <li class="file" sid="f-fav"><span class="label">favicon.ico</span></li>
+      </ul>
+    </li>
+    <li class="file" sid="f-pkg"><span class="label">package.json</span></li>
+  </ul>
+</nav>
+
+--- edit: rename-utils-to-lib
+kind: text-edit
+actor: user
+note: Renames the "utils" folder to "lib".
+---
+<nav class="file-tree" sid="tree">
+  <ul>
+    <li class="dir open" sid="d-src"><span class="label">src</span>
+      <ul>
+        <li class="dir open" sid="d-components"><span class="label">components</span>
+          <ul>
+            <li class="file" sid="f-btn-js"><span class="label">Button.js</span></li>
+            <li class="file" sid="f-btn-css"><span class="label">Button.css</span></li>
+            <li class="file" sid="f-comp-index"><span class="label">index.js</span></li>
+          </ul>
+        </li>
+        <li class="dir" sid="d-utils"><span class="label">lib</span>
+          <ul>
+            <li class="file" sid="f-fmt"><span class="label">format.js</span></li>
+            <li class="file" sid="f-utils-index"><span class="label">index.js</span></li>
+          </ul>
+        </li>
+        <li class="file" sid="f-app"><span class="label">App.js</span></li>
+        <li class="file" sid="f-index"><span class="label">index.js</span></li>
+      </ul>
+    </li>
+    <li class="dir" sid="d-public"><span class="label">public</span>
+      <ul>
+        <li class="file" sid="f-html"><span class="label">index.html</span></li>
+        <li class="file" sid="f-fav"><span class="label">favicon.ico</span></li>
+      </ul>
+    </li>
+    <li class="file" sid="f-pkg"><span class="label">package.json</span></li>
+  </ul>
+</nav>
+
+--- edit: drag-format-into-components
+kind: move-cross-parent
+actor: user
+note: Drags format.js from "utils" into "components", dropping it after Button.css.
+---
+<nav class="file-tree" sid="tree">
+  <ul>
+    <li class="dir open" sid="d-src"><span class="label">src</span>
+      <ul>
+        <li class="dir open" sid="d-components"><span class="label">components</span>
+          <ul>
+            <li class="file" sid="f-btn-js"><span class="label">Button.js</span></li>
+            <li class="file" sid="f-btn-css"><span class="label">Button.css</span></li>
+            <li class="file" sid="f-fmt"><span class="label">format.js</span></li>
+            <li class="file" sid="f-comp-index"><span class="label">index.js</span></li>
+          </ul>
+        </li>
+        <li class="dir" sid="d-utils"><span class="label">utils</span>
+          <ul>
+            <li class="file" sid="f-utils-index"><span class="label">index.js</span></li>
+          </ul>
+        </li>
+        <li class="file" sid="f-app"><span class="label">App.js</span></li>
+        <li class="file" sid="f-index"><span class="label">index.js</span></li>
+      </ul>
+    </li>
+    <li class="dir" sid="d-public"><span class="label">public</span>
+      <ul>
+        <li class="file" sid="f-html"><span class="label">index.html</span></li>
+        <li class="file" sid="f-fav"><span class="label">favicon.ico</span></li>
+      </ul>
+    </li>
+    <li class="file" sid="f-pkg"><span class="label">package.json</span></li>
+  </ul>
+</nav>
+
+--- edit: new-card-in-components
+kind: insert-element
+actor: user
+note: Creates a new file Card.js in "components", directly after Button.css.
+---
+<nav class="file-tree" sid="tree">
+  <ul>
+    <li class="dir open" sid="d-src"><span class="label">src</span>
+      <ul>
+        <li class="dir open" sid="d-components"><span class="label">components</span>
+          <ul>
+            <li class="file" sid="f-btn-js"><span class="label">Button.js</span></li>
+            <li class="file" sid="f-btn-css"><span class="label">Button.css</span></li>
+            <li class="file" sid="f-card"><span class="label">Card.js</span></li>
+            <li class="file" sid="f-comp-index"><span class="label">index.js</span></li>
+          </ul>
+        </li>
+        <li class="dir" sid="d-utils"><span class="label">utils</span>
+          <ul>
+            <li class="file" sid="f-fmt"><span class="label">format.js</span></li>
+            <li class="file" sid="f-utils-index"><span class="label">index.js</span></li>
+          </ul>
+        </li>
+        <li class="file" sid="f-app"><span class="label">App.js</span></li>
+        <li class="file" sid="f-index"><span class="label">index.js</span></li>
+      </ul>
+    </li>
+    <li class="dir" sid="d-public"><span class="label">public</span>
+      <ul>
+        <li class="file" sid="f-html"><span class="label">index.html</span></li>
+        <li class="file" sid="f-fav"><span class="label">favicon.ico</span></li>
+      </ul>
+    </li>
+    <li class="file" sid="f-pkg"><span class="label">package.json</span></li>
+  </ul>
+</nav>
+
+--- edit: agent-sort-and-extension
+kind: multi, reorder, attr-change
+actor: agent
+note: An AI agent sorts the files in "components" alphabetically and adds a data-ext attribute with the file extension to every file.
+---
+<nav class="file-tree" sid="tree">
+  <ul>
+    <li class="dir open" sid="d-src"><span class="label">src</span>
+      <ul>
+        <li class="dir open" sid="d-components"><span class="label">components</span>
+          <ul>
+            <li class="file" data-ext="css" sid="f-btn-css"><span class="label">Button.css</span></li>
+            <li class="file" data-ext="js" sid="f-btn-js"><span class="label">Button.js</span></li>
+            <li class="file" data-ext="js" sid="f-comp-index"><span class="label">index.js</span></li>
+          </ul>
+        </li>
+        <li class="dir" sid="d-utils"><span class="label">utils</span>
+          <ul>
+            <li class="file" data-ext="js" sid="f-fmt"><span class="label">format.js</span></li>
+            <li class="file" data-ext="js" sid="f-utils-index"><span class="label">index.js</span></li>
+          </ul>
+        </li>
+        <li class="file" data-ext="js" sid="f-app"><span class="label">App.js</span></li>
+        <li class="file" data-ext="js" sid="f-index"><span class="label">index.js</span></li>
+      </ul>
+    </li>
+    <li class="dir" sid="d-public"><span class="label">public</span>
+      <ul>
+        <li class="file" data-ext="html" sid="f-html"><span class="label">index.html</span></li>
+        <li class="file" data-ext="ico" sid="f-fav"><span class="label">favicon.ico</span></li>
+      </ul>
+    </li>
+    <li class="file" data-ext="json" sid="f-pkg"><span class="label">package.json</span></li>
+  </ul>
+</nav>
+
+--- edit: editor-collapse-folders
+kind: class-toggle
+actor: editor
+note: A person removes the "open" class from the two open folders in the file, so the tree starts collapsed.
+---
+<nav class="file-tree" sid="tree">
+  <ul>
+    <li class="dir" sid="d-src"><span class="label">src</span>
+      <ul>
+        <li class="dir" sid="d-components"><span class="label">components</span>
+          <ul>
+            <li class="file" sid="f-btn-js"><span class="label">Button.js</span></li>
+            <li class="file" sid="f-btn-css"><span class="label">Button.css</span></li>
+            <li class="file" sid="f-comp-index"><span class="label">index.js</span></li>
+          </ul>
+        </li>
+        <li class="dir" sid="d-utils"><span class="label">utils</span>
+          <ul>
+            <li class="file" sid="f-fmt"><span class="label">format.js</span></li>
+            <li class="file" sid="f-utils-index"><span class="label">index.js</span></li>
+          </ul>
+        </li>
+        <li class="file" sid="f-app"><span class="label">App.js</span></li>
+        <li class="file" sid="f-index"><span class="label">index.js</span></li>
+      </ul>
+    </li>
+    <li class="dir" sid="d-public"><span class="label">public</span>
+      <ul>
+        <li class="file" sid="f-html"><span class="label">index.html</span></li>
+        <li class="file" sid="f-fav"><span class="label">favicon.ico</span></li>
+      </ul>
+    </li>
+    <li class="file" sid="f-pkg"><span class="label">package.json</span></li>
+  </ul>
+</nav>
+
+--- both: rename-utils-to-lib + new-card-in-components
+<nav class="file-tree" sid="tree">
+  <ul>
+    <li class="dir open" sid="d-src"><span class="label">src</span>
+      <ul>
+        <li class="dir open" sid="d-components"><span class="label">components</span>
+          <ul>
+            <li class="file" sid="f-btn-js"><span class="label">Button.js</span></li>
+            <li class="file" sid="f-btn-css"><span class="label">Button.css</span></li>
+            <li class="file" sid="f-card"><span class="label">Card.js</span></li>
+            <li class="file" sid="f-comp-index"><span class="label">index.js</span></li>
+          </ul>
+        </li>
+        <li class="dir" sid="d-utils"><span class="label">lib</span>
+          <ul>
+            <li class="file" sid="f-fmt"><span class="label">format.js</span></li>
+            <li class="file" sid="f-utils-index"><span class="label">index.js</span></li>
+          </ul>
+        </li>
+        <li class="file" sid="f-app"><span class="label">App.js</span></li>
+        <li class="file" sid="f-index"><span class="label">index.js</span></li>
+      </ul>
+    </li>
+    <li class="dir" sid="d-public"><span class="label">public</span>
+      <ul>
+        <li class="file" sid="f-html"><span class="label">index.html</span></li>
+        <li class="file" sid="f-fav"><span class="label">favicon.ico</span></li>
+      </ul>
+    </li>
+    <li class="file" sid="f-pkg"><span class="label">package.json</span></li>
+  </ul>
+</nav>
+

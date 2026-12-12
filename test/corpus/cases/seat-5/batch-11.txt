@@ -1,0 +1,646 @@
+=== base: bistro-menu-seasonal-rewrite
+context: A bistro dinner menu with two sections of three dishes each and an allergy note.
+tags: large-rewrite, repeated-siblings, pretty-printed
+
+--- before
+<div class="menu">
+  <section class="menu__section" sid="starters">
+    <h2>Starters</h2>
+    <ul>
+      <li class="dish" sid="soup"><span class="dish__name">Celeriac and apple soup</span> <span class="dish__price">7</span></li>
+      <li class="dish" sid="terrine"><span class="dish__name">Ham hock terrine, piccalilli</span> <span class="dish__price">9</span></li>
+      <li class="dish" sid="beetroot"><span class="dish__name">Roast beetroot, goat's curd, hazelnuts</span> <span class="dish__price">8</span></li>
+    </ul>
+  </section>
+  <section class="menu__section" sid="mains">
+    <h2>Mains</h2>
+    <ul>
+      <li class="dish" sid="hake"><span class="dish__name">Hake, mussels, cider sauce</span> <span class="dish__price">21</span></li>
+      <li class="dish" sid="pie"><span class="dish__name">Venison and red wine pie</span> <span class="dish__price">19</span></li>
+      <li class="dish" sid="risotto"><span class="dish__name">Pearl barley risotto, wild mushrooms</span> <span class="dish__price">16</span></li>
+    </ul>
+  </section>
+  <p class="menu__note" sid="note">Please tell us about any allergies before you order.</p>
+</div>
+
+--- edit: agent-writes-spring-menu
+kind: replace-subtree, text-edit
+actor: agent
+note: An agent replaces every dish with the spring menu; only the two sections and the allergy note survive, reworded.
+---
+<div class="menu">
+  <section class="menu__section" sid="starters">
+    <h2>Starters</h2>
+    <ul>
+      <li class="dish" sid="peas"><span class="dish__name">Pea and mint soup</span> <span class="dish__price">7</span></li>
+      <li class="dish" sid="asparagus"><span class="dish__name">Asparagus, soft egg, brown butter</span> <span class="dish__price">9</span></li>
+      <li class="dish" sid="crab"><span class="dish__name">Devon crab on toast, pickled cucumber</span> <span class="dish__price">11</span></li>
+    </ul>
+  </section>
+  <section class="menu__section" sid="mains">
+    <h2>Mains</h2>
+    <ul>
+      <li class="dish" sid="lamb"><span class="dish__name">Spring lamb, Jersey Royals, salsa verde</span> <span class="dish__price">24</span></li>
+      <li class="dish" sid="trout"><span class="dish__name">Sea trout, samphire, beurre blanc</span> <span class="dish__price">22</span></li>
+      <li class="dish" sid="gnocchi"><span class="dish__name">Wild garlic gnocchi, broad beans</span> <span class="dish__price">17</span></li>
+    </ul>
+  </section>
+  <p class="menu__note" sid="note">Tell us about allergies when you order and the kitchen will adapt any dish.</p>
+</div>
+
+--- edit: user-raises-hake-price
+kind: text-edit
+actor: user
+note: The manager changes the hake from 21 to 23.
+---
+<div class="menu">
+  <section class="menu__section" sid="starters">
+    <h2>Starters</h2>
+    <ul>
+      <li class="dish" sid="soup"><span class="dish__name">Celeriac and apple soup</span> <span class="dish__price">7</span></li>
+      <li class="dish" sid="terrine"><span class="dish__name">Ham hock terrine, piccalilli</span> <span class="dish__price">9</span></li>
+      <li class="dish" sid="beetroot"><span class="dish__name">Roast beetroot, goat's curd, hazelnuts</span> <span class="dish__price">8</span></li>
+    </ul>
+  </section>
+  <section class="menu__section" sid="mains">
+    <h2>Mains</h2>
+    <ul>
+      <li class="dish" sid="hake"><span class="dish__name">Hake, mussels, cider sauce</span> <span class="dish__price">23</span></li>
+      <li class="dish" sid="pie"><span class="dish__name">Venison and red wine pie</span> <span class="dish__price">19</span></li>
+      <li class="dish" sid="risotto"><span class="dish__name">Pearl barley risotto, wild mushrooms</span> <span class="dish__price">16</span></li>
+    </ul>
+  </section>
+  <p class="menu__note" sid="note">Please tell us about any allergies before you order.</p>
+</div>
+
+--- edit: user-marks-pie-sold-out
+kind: class-toggle, insert-element
+actor: user
+note: The manager marks the venison pie sold out for tonight.
+---
+<div class="menu">
+  <section class="menu__section" sid="starters">
+    <h2>Starters</h2>
+    <ul>
+      <li class="dish" sid="soup"><span class="dish__name">Celeriac and apple soup</span> <span class="dish__price">7</span></li>
+      <li class="dish" sid="terrine"><span class="dish__name">Ham hock terrine, piccalilli</span> <span class="dish__price">9</span></li>
+      <li class="dish" sid="beetroot"><span class="dish__name">Roast beetroot, goat's curd, hazelnuts</span> <span class="dish__price">8</span></li>
+    </ul>
+  </section>
+  <section class="menu__section" sid="mains">
+    <h2>Mains</h2>
+    <ul>
+      <li class="dish" sid="hake"><span class="dish__name">Hake, mussels, cider sauce</span> <span class="dish__price">21</span></li>
+      <li class="dish dish--off" sid="pie"><span class="dish__name">Venison and red wine pie</span> <span class="dish__price">19</span> <span class="dish__tag">Sold out</span></li>
+      <li class="dish" sid="risotto"><span class="dish__name">Pearl barley risotto, wild mushrooms</span> <span class="dish__price">16</span></li>
+    </ul>
+  </section>
+  <p class="menu__note" sid="note">Please tell us about any allergies before you order.</p>
+</div>
+
+--- edit: editor-converts-to-table
+kind: restructure, retag
+actor: editor
+note: Someone rewrites the menu as a table with one tbody per section and the note as the caption.
+---
+<table class="menu">
+  <tbody sid="starters">
+    <tr><th colspan="2">Starters</th></tr>
+    <tr class="dish" sid="soup"><td>Celeriac and apple soup</td><td class="dish__price">7</td></tr>
+    <tr class="dish" sid="terrine"><td>Ham hock terrine, piccalilli</td><td class="dish__price">9</td></tr>
+    <tr class="dish" sid="beetroot"><td>Roast beetroot, goat's curd, hazelnuts</td><td class="dish__price">8</td></tr>
+  </tbody>
+  <tbody sid="mains">
+    <tr><th colspan="2">Mains</th></tr>
+    <tr class="dish" sid="hake"><td>Hake, mussels, cider sauce</td><td class="dish__price">21</td></tr>
+    <tr class="dish" sid="pie"><td>Venison and red wine pie</td><td class="dish__price">19</td></tr>
+    <tr class="dish" sid="risotto"><td>Pearl barley risotto, wild mushrooms</td><td class="dish__price">16</td></tr>
+  </tbody>
+  <caption sid="note">Please tell us about any allergies before you order.</caption>
+</table>
+
+--- edit: app-adds-allergen-codes
+kind: insert-element
+actor: app
+note: The menu system appends allergen codes to three dishes.
+---
+<div class="menu">
+  <section class="menu__section" sid="starters">
+    <h2>Starters</h2>
+    <ul>
+      <li class="dish" sid="soup"><span class="dish__name">Celeriac and apple soup</span> <span class="dish__price">7</span></li>
+      <li class="dish" sid="terrine"><span class="dish__name">Ham hock terrine, piccalilli</span> <span class="dish__price">9</span> <abbr class="allergen" title="Gluten">G</abbr></li>
+      <li class="dish" sid="beetroot"><span class="dish__name">Roast beetroot, goat's curd, hazelnuts</span> <span class="dish__price">8</span></li>
+    </ul>
+  </section>
+  <section class="menu__section" sid="mains">
+    <h2>Mains</h2>
+    <ul>
+      <li class="dish" sid="hake"><span class="dish__name">Hake, mussels, cider sauce</span> <span class="dish__price">21</span> <abbr class="allergen" title="Fish">F</abbr></li>
+      <li class="dish" sid="pie"><span class="dish__name">Venison and red wine pie</span> <span class="dish__price">19</span> <abbr class="allergen" title="Gluten">G</abbr></li>
+      <li class="dish" sid="risotto"><span class="dish__name">Pearl barley risotto, wild mushrooms</span> <span class="dish__price">16</span></li>
+    </ul>
+  </section>
+  <p class="menu__note" sid="note">Please tell us about any allergies before you order.</p>
+</div>
+
+--- edit: agent-reorders-and-rewords-dishes
+kind: reorder, text-edit, multi
+actor: agent
+note: Another agent run keeps the same dishes and prices but puts mains first, reorders every list and rewrites every dish name and heading.
+---
+<div class="menu">
+  <section class="menu__section" sid="mains">
+    <h2>Main plates</h2>
+    <ul>
+      <li class="dish" sid="risotto"><span class="dish__name">Wild mushroom and pearl barley risotto</span> <span class="dish__price">16</span></li>
+      <li class="dish" sid="hake"><span class="dish__name">Cornish hake with mussels in cider</span> <span class="dish__price">21</span></li>
+      <li class="dish" sid="pie"><span class="dish__name">Pie of venison braised in red wine</span> <span class="dish__price">19</span></li>
+    </ul>
+  </section>
+  <section class="menu__section" sid="starters">
+    <h2>To start</h2>
+    <ul>
+      <li class="dish" sid="beetroot"><span class="dish__name">Beetroot roasted with goat's curd and hazelnut</span> <span class="dish__price">8</span></li>
+      <li class="dish" sid="soup"><span class="dish__name">Soup of celeriac and Bramley apple</span> <span class="dish__price">7</span></li>
+      <li class="dish" sid="terrine"><span class="dish__name">Terrine of ham hock with piccalilli</span> <span class="dish__price">9</span></li>
+    </ul>
+  </section>
+  <p class="menu__note" sid="note">Please tell us about any allergies before you order.</p>
+</div>
+
+--- both: user-raises-hake-price + app-adds-allergen-codes
+<div class="menu">
+  <section class="menu__section" sid="starters">
+    <h2>Starters</h2>
+    <ul>
+      <li class="dish" sid="soup"><span class="dish__name">Celeriac and apple soup</span> <span class="dish__price">7</span></li>
+      <li class="dish" sid="terrine"><span class="dish__name">Ham hock terrine, piccalilli</span> <span class="dish__price">9</span> <abbr class="allergen" title="Gluten">G</abbr></li>
+      <li class="dish" sid="beetroot"><span class="dish__name">Roast beetroot, goat's curd, hazelnuts</span> <span class="dish__price">8</span></li>
+    </ul>
+  </section>
+  <section class="menu__section" sid="mains">
+    <h2>Mains</h2>
+    <ul>
+      <li class="dish" sid="hake"><span class="dish__name">Hake, mussels, cider sauce</span> <span class="dish__price">23</span> <abbr class="allergen" title="Fish">F</abbr></li>
+      <li class="dish" sid="pie"><span class="dish__name">Venison and red wine pie</span> <span class="dish__price">19</span> <abbr class="allergen" title="Gluten">G</abbr></li>
+      <li class="dish" sid="risotto"><span class="dish__name">Pearl barley risotto, wild mushrooms</span> <span class="dish__price">16</span></li>
+    </ul>
+  </section>
+  <p class="menu__note" sid="note">Please tell us about any allergies before you order.</p>
+</div>
+
+=== base: invoicing-app-feature-grid
+context: A feature grid on the landing page of an invoicing app for freelancers, four cards with an SVG icon, a name and a sentence.
+tags: large-rewrite, svg, repeated-siblings, compact
+
+--- before
+<section class="features"><h2 class="features__title">Everything a freelancer needs to get paid</h2><div class="features__grid"><div class="feature" sid="reminders"><svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7v4l-2 3h18l-2-3V9a7 7 0 0 0-7-7z"/></svg><h3 class="feature__name">Automatic reminders</h3><p class="feature__text">Tally nudges late clients for you, politely, at 7, 14 and 30 days.</p></div><div class="feature" sid="multicurrency"><svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20zm0 4v12m-4-8h8"/></svg><h3 class="feature__name">Any currency</h3><p class="feature__text">Invoice in 38 currencies and see what lands in your bank in pounds.</p></div><div class="feature" sid="receipts"><svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/></svg><h3 class="feature__name">Receipt scanning</h3><p class="feature__text">Photograph a receipt and Tally files it against the right job.</p></div><div class="feature" sid="tax"><svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16V9m6 7V5m6 11v-4"/></svg><h3 class="feature__name">Tax set-aside</h3><p class="feature__text">Tally tells you how much to put aside for your Self Assessment bill.</p></div></div></section>
+
+--- edit: agent-rewrites-features
+kind: reorder, text-edit, multi
+actor: agent
+note: An agent rewrites the heading and all four features and puts tax first; only the markup skeleton and the icons survive.
+---
+<section class="features"><h2 class="features__title">Spend less time on money admin</h2><div class="features__grid"><div class="feature" sid="tax"><svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16V9m6 7V5m6 11v-4"/></svg><h3 class="feature__name">Know your tax bill</h3><p class="feature__text">See a running estimate of your Self Assessment bill and move the money aside in one tap.</p></div><div class="feature" sid="reminders"><svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7v4l-2 3h18l-2-3V9a7 7 0 0 0-7-7z"/></svg><h3 class="feature__name">Chasing, handled</h3><p class="feature__text">Late clients get a friendly reminder at one, two and four weeks, so you never have to write one.</p></div><div class="feature" sid="receipts"><svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/></svg><h3 class="feature__name">Snap and forget</h3><p class="feature__text">Take a photo of any receipt and it is matched to the job it belongs to.</p></div><div class="feature" sid="multicurrency"><svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20zm0 4v12m-4-8h8"/></svg><h3 class="feature__name">Bill clients abroad</h3><p class="feature__text">Send invoices in their currency and see the amount you receive in pounds.</p></div></div></section>
+
+--- edit: user-updates-currency-count
+kind: text-edit
+actor: user
+note: The marketer changes 38 currencies to 42.
+---
+<section class="features"><h2 class="features__title">Everything a freelancer needs to get paid</h2><div class="features__grid"><div class="feature" sid="reminders"><svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7v4l-2 3h18l-2-3V9a7 7 0 0 0-7-7z"/></svg><h3 class="feature__name">Automatic reminders</h3><p class="feature__text">Tally nudges late clients for you, politely, at 7, 14 and 30 days.</p></div><div class="feature" sid="multicurrency"><svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20zm0 4v12m-4-8h8"/></svg><h3 class="feature__name">Any currency</h3><p class="feature__text">Invoice in 42 currencies and see what lands in your bank in pounds.</p></div><div class="feature" sid="receipts"><svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/></svg><h3 class="feature__name">Receipt scanning</h3><p class="feature__text">Photograph a receipt and Tally files it against the right job.</p></div><div class="feature" sid="tax"><svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16V9m6 7V5m6 11v-4"/></svg><h3 class="feature__name">Tax set-aside</h3><p class="feature__text">Tally tells you how much to put aside for your Self Assessment bill.</p></div></div></section>
+
+--- edit: app-ab-test-headline
+kind: text-edit
+actor: app
+note: An A/B test script swaps in the B headline.
+---
+<section class="features"><h2 class="features__title">Get paid without chasing anyone</h2><div class="features__grid"><div class="feature" sid="reminders"><svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7v4l-2 3h18l-2-3V9a7 7 0 0 0-7-7z"/></svg><h3 class="feature__name">Automatic reminders</h3><p class="feature__text">Tally nudges late clients for you, politely, at 7, 14 and 30 days.</p></div><div class="feature" sid="multicurrency"><svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20zm0 4v12m-4-8h8"/></svg><h3 class="feature__name">Any currency</h3><p class="feature__text">Invoice in 38 currencies and see what lands in your bank in pounds.</p></div><div class="feature" sid="receipts"><svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/></svg><h3 class="feature__name">Receipt scanning</h3><p class="feature__text">Photograph a receipt and Tally files it against the right job.</p></div><div class="feature" sid="tax"><svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16V9m6 7V5m6 11v-4"/></svg><h3 class="feature__name">Tax set-aside</h3><p class="feature__text">Tally tells you how much to put aside for your Self Assessment bill.</p></div></div></section>
+
+--- edit: editor-removes-svg-icons
+kind: delete-element
+actor: editor
+note: Someone deletes the four inline SVG icons.
+---
+<section class="features"><h2 class="features__title">Everything a freelancer needs to get paid</h2><div class="features__grid"><div class="feature" sid="reminders"><h3 class="feature__name">Automatic reminders</h3><p class="feature__text">Tally nudges late clients for you, politely, at 7, 14 and 30 days.</p></div><div class="feature" sid="multicurrency"><h3 class="feature__name">Any currency</h3><p class="feature__text">Invoice in 38 currencies and see what lands in your bank in pounds.</p></div><div class="feature" sid="receipts"><h3 class="feature__name">Receipt scanning</h3><p class="feature__text">Photograph a receipt and Tally files it against the right job.</p></div><div class="feature" sid="tax"><h3 class="feature__name">Tax set-aside</h3><p class="feature__text">Tally tells you how much to put aside for your Self Assessment bill.</p></div></div></section>
+
+--- edit: user-deletes-receipts-feature
+kind: delete-element
+actor: user
+note: The marketer deletes the receipt scanning feature, which is not ready yet.
+---
+<section class="features"><h2 class="features__title">Everything a freelancer needs to get paid</h2><div class="features__grid"><div class="feature" sid="reminders"><svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7v4l-2 3h18l-2-3V9a7 7 0 0 0-7-7z"/></svg><h3 class="feature__name">Automatic reminders</h3><p class="feature__text">Tally nudges late clients for you, politely, at 7, 14 and 30 days.</p></div><div class="feature" sid="multicurrency"><svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20zm0 4v12m-4-8h8"/></svg><h3 class="feature__name">Any currency</h3><p class="feature__text">Invoice in 38 currencies and see what lands in your bank in pounds.</p></div><div class="feature" sid="tax"><svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16V9m6 7V5m6 11v-4"/></svg><h3 class="feature__name">Tax set-aside</h3><p class="feature__text">Tally tells you how much to put aside for your Self Assessment bill.</p></div></div></section>
+
+--- edit: agent-converts-grid-to-list
+kind: retag, restructure, reformat
+actor: agent
+note: An agent turns the grid of divs into a pretty-printed ul of li elements with the same text.
+---
+<section class="features">
+  <h2 class="features__title">Everything a freelancer needs to get paid</h2>
+  <ul class="features__list">
+    <li class="feature" sid="reminders">
+      <svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7v4l-2 3h18l-2-3V9a7 7 0 0 0-7-7z"/></svg>
+      <h3 class="feature__name">Automatic reminders</h3>
+      <p class="feature__text">Tally nudges late clients for you, politely, at 7, 14 and 30 days.</p>
+    </li>
+    <li class="feature" sid="multicurrency">
+      <svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20zm0 4v12m-4-8h8"/></svg>
+      <h3 class="feature__name">Any currency</h3>
+      <p class="feature__text">Invoice in 38 currencies and see what lands in your bank in pounds.</p>
+    </li>
+    <li class="feature" sid="receipts">
+      <svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/></svg>
+      <h3 class="feature__name">Receipt scanning</h3>
+      <p class="feature__text">Photograph a receipt and Tally files it against the right job.</p>
+    </li>
+    <li class="feature" sid="tax">
+      <svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16V9m6 7V5m6 11v-4"/></svg>
+      <h3 class="feature__name">Tax set-aside</h3>
+      <p class="feature__text">Tally tells you how much to put aside for your Self Assessment bill.</p>
+    </li>
+  </ul>
+</section>
+
+--- both: user-updates-currency-count + editor-removes-svg-icons
+<section class="features"><h2 class="features__title">Everything a freelancer needs to get paid</h2><div class="features__grid"><div class="feature" sid="reminders"><h3 class="feature__name">Automatic reminders</h3><p class="feature__text">Tally nudges late clients for you, politely, at 7, 14 and 30 days.</p></div><div class="feature" sid="multicurrency"><h3 class="feature__name">Any currency</h3><p class="feature__text">Invoice in 42 currencies and see what lands in your bank in pounds.</p></div><div class="feature" sid="receipts"><h3 class="feature__name">Receipt scanning</h3><p class="feature__text">Photograph a receipt and Tally files it against the right job.</p></div><div class="feature" sid="tax"><h3 class="feature__name">Tax set-aside</h3><p class="feature__text">Tally tells you how much to put aside for your Self Assessment bill.</p></div></div></section>
+
+=== base: job-posting-restore-old-version
+context: A job advert on a small company careers page with a salary line, an about section and a list of requirements.
+tags: large-rewrite, revert, pretty-printed
+
+--- before
+<article class="job">
+  <header class="job__head">
+    <h1 sid="title">Senior Front-end Developer</h1>
+    <p class="job__meta" sid="meta"><span>Leeds or remote (UK)</span> · <span>£52,000 to £60,000</span> · <span>Full time</span></p>
+  </header>
+  <section class="job__section" sid="about">
+    <h2>About the role</h2>
+    <p sid="about-p">You'll lead the front end of our booking app for independent physiotherapists, used by 2,400 clinics.</p>
+  </section>
+  <section class="job__section" sid="you">
+    <h2>You have</h2>
+    <ul>
+      <li sid="y1">Five years or more building web apps in TypeScript</li>
+      <li sid="y2">Strong accessibility habits: you test with a screen reader</li>
+      <li sid="y3">Experience with offline-first sync</li>
+    </ul>
+  </section>
+  <a class="job__apply" href="/careers/apply?role=sfe" sid="apply">Apply by 31 March</a>
+</article>
+
+--- edit: user-restores-yesterdays-version
+kind: multi, text-edit, delete-element
+actor: user
+note: HR clicks Restore on yesterday's version: the old title, location, salary and deadline come back and the newest requirement disappears.
+---
+<article class="job">
+  <header class="job__head">
+    <h1 sid="title">Front-end Developer</h1>
+    <p class="job__meta" sid="meta"><span>Leeds, hybrid</span> · <span>£45,000 to £52,000</span> · <span>Full time</span></p>
+  </header>
+  <section class="job__section" sid="about">
+    <h2>About the role</h2>
+    <p sid="about-p">You'll lead the front end of our booking app for independent physiotherapists, used by 2,400 clinics.</p>
+  </section>
+  <section class="job__section" sid="you">
+    <h2>You have</h2>
+    <ul>
+      <li sid="y1">Five years or more building web apps in TypeScript</li>
+      <li sid="y2">Strong accessibility habits: you test with a screen reader</li>
+    </ul>
+  </section>
+  <a class="job__apply" href="/careers/apply?role=sfe" sid="apply">Apply by 14 March</a>
+</article>
+
+--- edit: user-adds-requirement
+kind: insert-element
+actor: user
+note: The hiring manager adds a fourth requirement at the end of the list.
+---
+<article class="job">
+  <header class="job__head">
+    <h1 sid="title">Senior Front-end Developer</h1>
+    <p class="job__meta" sid="meta"><span>Leeds or remote (UK)</span> · <span>£52,000 to £60,000</span> · <span>Full time</span></p>
+  </header>
+  <section class="job__section" sid="about">
+    <h2>About the role</h2>
+    <p sid="about-p">You'll lead the front end of our booking app for independent physiotherapists, used by 2,400 clinics.</p>
+  </section>
+  <section class="job__section" sid="you">
+    <h2>You have</h2>
+    <ul>
+      <li sid="y1">Five years or more building web apps in TypeScript</li>
+      <li sid="y2">Strong accessibility habits: you test with a screen reader</li>
+      <li sid="y3">Experience with offline-first sync</li>
+      <li sid="y4">Happy pairing with designers on early sketches</li>
+    </ul>
+  </section>
+  <a class="job__apply" href="/careers/apply?role=sfe" sid="apply">Apply by 31 March</a>
+</article>
+
+--- edit: agent-rewrites-ad-copy
+kind: text-edit, reorder, multi
+actor: agent
+note: An agent rewrites the whole advert in a friendlier voice and reorders the requirements; only the skeleton and the facts survive.
+---
+<article class="job">
+  <header class="job__head">
+    <h1 sid="title">Senior Front-end Developer (TypeScript)</h1>
+    <p class="job__meta" sid="meta"><span>Leeds or remote (UK)</span> · <span>£52,000 to £60,000</span> · <span>Full time</span></p>
+  </header>
+  <section class="job__section" sid="about">
+    <h2>What you'll do</h2>
+    <p sid="about-p">Own the front end of the booking app that 2,400 independent physio clinics open every morning.</p>
+  </section>
+  <section class="job__section" sid="you">
+    <h2>What we're looking for</h2>
+    <ul>
+      <li sid="y2">You care about accessibility and check your work with a screen reader</li>
+      <li sid="y1">Several years of shipping TypeScript web apps</li>
+      <li sid="y3">You've built apps that keep working offline and sync later</li>
+    </ul>
+  </section>
+  <a class="job__apply" href="/careers/apply?role=sfe" sid="apply">Apply before 31 March</a>
+</article>
+
+--- edit: editor-fixes-salary-typo
+kind: text-edit
+actor: editor
+note: Someone fixes the top of the salary range from £60,000 to £62,000.
+---
+<article class="job">
+  <header class="job__head">
+    <h1 sid="title">Senior Front-end Developer</h1>
+    <p class="job__meta" sid="meta"><span>Leeds or remote (UK)</span> · <span>£52,000 to £62,000</span> · <span>Full time</span></p>
+  </header>
+  <section class="job__section" sid="about">
+    <h2>About the role</h2>
+    <p sid="about-p">You'll lead the front end of our booking app for independent physiotherapists, used by 2,400 clinics.</p>
+  </section>
+  <section class="job__section" sid="you">
+    <h2>You have</h2>
+    <ul>
+      <li sid="y1">Five years or more building web apps in TypeScript</li>
+      <li sid="y2">Strong accessibility habits: you test with a screen reader</li>
+      <li sid="y3">Experience with offline-first sync</li>
+    </ul>
+  </section>
+  <a class="job__apply" href="/careers/apply?role=sfe" sid="apply">Apply by 31 March</a>
+</article>
+
+--- edit: app-closes-posting
+kind: class-toggle, retag, text-edit
+actor: app
+note: The deadline passes; the careers app marks the article closed and replaces the apply link with a paragraph.
+---
+<article class="job job--closed">
+  <header class="job__head">
+    <h1 sid="title">Senior Front-end Developer</h1>
+    <p class="job__meta" sid="meta"><span>Leeds or remote (UK)</span> · <span>£52,000 to £60,000</span> · <span>Full time</span></p>
+  </header>
+  <section class="job__section" sid="about">
+    <h2>About the role</h2>
+    <p sid="about-p">You'll lead the front end of our booking app for independent physiotherapists, used by 2,400 clinics.</p>
+  </section>
+  <section class="job__section" sid="you">
+    <h2>You have</h2>
+    <ul>
+      <li sid="y1">Five years or more building web apps in TypeScript</li>
+      <li sid="y2">Strong accessibility habits: you test with a screen reader</li>
+      <li sid="y3">Experience with offline-first sync</li>
+    </ul>
+  </section>
+  <p class="job__closed" sid="apply">Applications have closed</p>
+</article>
+
+--- edit: user-moves-accessibility-first
+kind: reorder
+actor: user
+note: The hiring manager drags the accessibility requirement to the top.
+---
+<article class="job">
+  <header class="job__head">
+    <h1 sid="title">Senior Front-end Developer</h1>
+    <p class="job__meta" sid="meta"><span>Leeds or remote (UK)</span> · <span>£52,000 to £60,000</span> · <span>Full time</span></p>
+  </header>
+  <section class="job__section" sid="about">
+    <h2>About the role</h2>
+    <p sid="about-p">You'll lead the front end of our booking app for independent physiotherapists, used by 2,400 clinics.</p>
+  </section>
+  <section class="job__section" sid="you">
+    <h2>You have</h2>
+    <ul>
+      <li sid="y2">Strong accessibility habits: you test with a screen reader</li>
+      <li sid="y1">Five years or more building web apps in TypeScript</li>
+      <li sid="y3">Experience with offline-first sync</li>
+    </ul>
+  </section>
+  <a class="job__apply" href="/careers/apply?role=sfe" sid="apply">Apply by 31 March</a>
+</article>
+
+--- both: user-adds-requirement + app-closes-posting
+<article class="job job--closed">
+  <header class="job__head">
+    <h1 sid="title">Senior Front-end Developer</h1>
+    <p class="job__meta" sid="meta"><span>Leeds or remote (UK)</span> · <span>£52,000 to £60,000</span> · <span>Full time</span></p>
+  </header>
+  <section class="job__section" sid="about">
+    <h2>About the role</h2>
+    <p sid="about-p">You'll lead the front end of our booking app for independent physiotherapists, used by 2,400 clinics.</p>
+  </section>
+  <section class="job__section" sid="you">
+    <h2>You have</h2>
+    <ul>
+      <li sid="y1">Five years or more building web apps in TypeScript</li>
+      <li sid="y2">Strong accessibility habits: you test with a screen reader</li>
+      <li sid="y3">Experience with offline-first sync</li>
+      <li sid="y4">Happy pairing with designers on early sketches</li>
+    </ul>
+  </section>
+  <p class="job__closed" sid="apply">Applications have closed</p>
+</article>
+
+=== base: coffee-roastery-team-rerender
+context: The team section of a coffee roastery website: four people with a photo, a name and a role.
+tags: large-rewrite, replace-subtree, repeated-siblings, compact
+
+--- before
+<section class="team"><h2 class="team__title">Who we are</h2><ul class="team__list"><li class="person" sid="priya"><img class="person__photo" src="/team/priya.jpg" alt=""><h3 class="person__name">Priya Raman</h3><p class="person__role">Founder, head roaster</p></li><li class="person" sid="callum"><img class="person__photo" src="/team/callum.jpg" alt=""><h3 class="person__name">Callum Reid</h3><p class="person__role">Café manager</p></li><li class="person" sid="ade"><img class="person__photo" src="/team/ade.jpg" alt=""><h3 class="person__name">Adebayo Okafor</h3><p class="person__role">Wholesale and deliveries</p></li><li class="person" sid="bea"><img class="person__photo" src="/team/bea.jpg" alt=""><h3 class="person__name">Beatriz Souza</h3><p class="person__role">Barista trainer</p></li></ul></section>
+
+--- edit: app-cms-rerender-sorted
+kind: replace-subtree, reorder, attr-change
+actor: app
+note: The CMS re-renders the team block with a new theme: utility classes, a figure around each photo, filled alt text, and people sorted by first name.
+---
+<section class="mx-auto max-w-5xl py-12"><h2 class="text-2xl font-semibold">Who we are</h2><ul class="mt-6 grid grid-cols-2 gap-6 md:grid-cols-4"><li class="flex flex-col gap-2" sid="ade"><figure class="aspect-square overflow-hidden rounded"><img src="/team/ade.jpg" alt="Adebayo Okafor" class="h-full w-full object-cover"></figure><h3 class="font-medium">Adebayo Okafor</h3><p class="text-sm text-stone-600">Wholesale and deliveries</p></li><li class="flex flex-col gap-2" sid="bea"><figure class="aspect-square overflow-hidden rounded"><img src="/team/bea.jpg" alt="Beatriz Souza" class="h-full w-full object-cover"></figure><h3 class="font-medium">Beatriz Souza</h3><p class="text-sm text-stone-600">Barista trainer</p></li><li class="flex flex-col gap-2" sid="callum"><figure class="aspect-square overflow-hidden rounded"><img src="/team/callum.jpg" alt="Callum Reid" class="h-full w-full object-cover"></figure><h3 class="font-medium">Callum Reid</h3><p class="text-sm text-stone-600">Café manager</p></li><li class="flex flex-col gap-2" sid="priya"><figure class="aspect-square overflow-hidden rounded"><img src="/team/priya.jpg" alt="Priya Raman" class="h-full w-full object-cover"></figure><h3 class="font-medium">Priya Raman</h3><p class="text-sm text-stone-600">Founder, head roaster</p></li></ul></section>
+
+--- edit: user-edits-callum-role
+kind: text-insert
+actor: user
+note: Callum adds the shop name to his role.
+---
+<section class="team"><h2 class="team__title">Who we are</h2><ul class="team__list"><li class="person" sid="priya"><img class="person__photo" src="/team/priya.jpg" alt=""><h3 class="person__name">Priya Raman</h3><p class="person__role">Founder, head roaster</p></li><li class="person" sid="callum"><img class="person__photo" src="/team/callum.jpg" alt=""><h3 class="person__name">Callum Reid</h3><p class="person__role">Café manager, Kirkgate</p></li><li class="person" sid="ade"><img class="person__photo" src="/team/ade.jpg" alt=""><h3 class="person__name">Adebayo Okafor</h3><p class="person__role">Wholesale and deliveries</p></li><li class="person" sid="bea"><img class="person__photo" src="/team/bea.jpg" alt=""><h3 class="person__name">Beatriz Souza</h3><p class="person__role">Barista trainer</p></li></ul></section>
+
+--- edit: user-adds-new-hire
+kind: insert-element
+actor: user
+note: The founder adds the new roaster at the end of the list.
+---
+<section class="team"><h2 class="team__title">Who we are</h2><ul class="team__list"><li class="person" sid="priya"><img class="person__photo" src="/team/priya.jpg" alt=""><h3 class="person__name">Priya Raman</h3><p class="person__role">Founder, head roaster</p></li><li class="person" sid="callum"><img class="person__photo" src="/team/callum.jpg" alt=""><h3 class="person__name">Callum Reid</h3><p class="person__role">Café manager</p></li><li class="person" sid="ade"><img class="person__photo" src="/team/ade.jpg" alt=""><h3 class="person__name">Adebayo Okafor</h3><p class="person__role">Wholesale and deliveries</p></li><li class="person" sid="bea"><img class="person__photo" src="/team/bea.jpg" alt=""><h3 class="person__name">Beatriz Souza</h3><p class="person__role">Barista trainer</p></li><li class="person" sid="hollie"><img class="person__photo" src="/team/hollie.jpg" alt=""><h3 class="person__name">Hollie Park</h3><p class="person__role">Roaster</p></li></ul></section>
+
+--- edit: agent-adds-bios
+kind: insert-element, multi
+actor: agent
+note: An agent writes a one-line bio for each person and appends it under the role.
+---
+<section class="team"><h2 class="team__title">Who we are</h2><ul class="team__list"><li class="person" sid="priya"><img class="person__photo" src="/team/priya.jpg" alt=""><h3 class="person__name">Priya Raman</h3><p class="person__role">Founder, head roaster</p><p class="person__bio">Started roasting in a garage in Chapel Allerton in 2014.</p></li><li class="person" sid="callum"><img class="person__photo" src="/team/callum.jpg" alt=""><h3 class="person__name">Callum Reid</h3><p class="person__role">Café manager</p><p class="person__bio">Runs the Kirkgate café and its very long queue.</p></li><li class="person" sid="ade"><img class="person__photo" src="/team/ade.jpg" alt=""><h3 class="person__name">Adebayo Okafor</h3><p class="person__role">Wholesale and deliveries</p><p class="person__bio">Knows every loading bay in West Yorkshire.</p></li><li class="person" sid="bea"><img class="person__photo" src="/team/bea.jpg" alt=""><h3 class="person__name">Beatriz Souza</h3><p class="person__role">Barista trainer</p><p class="person__bio">Trains every new barista on our lever machine.</p></li></ul></section>
+
+--- edit: editor-removes-photos
+kind: delete-element
+actor: editor
+note: Someone deletes all four photo img tags because the files were lost.
+---
+<section class="team"><h2 class="team__title">Who we are</h2><ul class="team__list"><li class="person" sid="priya"><h3 class="person__name">Priya Raman</h3><p class="person__role">Founder, head roaster</p></li><li class="person" sid="callum"><h3 class="person__name">Callum Reid</h3><p class="person__role">Café manager</p></li><li class="person" sid="ade"><h3 class="person__name">Adebayo Okafor</h3><p class="person__role">Wholesale and deliveries</p></li><li class="person" sid="bea"><h3 class="person__name">Beatriz Souza</h3><p class="person__role">Barista trainer</p></li></ul></section>
+
+--- edit: user-drags-beatriz-first
+kind: reorder
+actor: user
+note: The founder drags Beatriz to the front of the list.
+---
+<section class="team"><h2 class="team__title">Who we are</h2><ul class="team__list"><li class="person" sid="bea"><img class="person__photo" src="/team/bea.jpg" alt=""><h3 class="person__name">Beatriz Souza</h3><p class="person__role">Barista trainer</p></li><li class="person" sid="priya"><img class="person__photo" src="/team/priya.jpg" alt=""><h3 class="person__name">Priya Raman</h3><p class="person__role">Founder, head roaster</p></li><li class="person" sid="callum"><img class="person__photo" src="/team/callum.jpg" alt=""><h3 class="person__name">Callum Reid</h3><p class="person__role">Café manager</p></li><li class="person" sid="ade"><img class="person__photo" src="/team/ade.jpg" alt=""><h3 class="person__name">Adebayo Okafor</h3><p class="person__role">Wholesale and deliveries</p></li></ul></section>
+
+--- both: user-edits-callum-role + user-adds-new-hire
+<section class="team"><h2 class="team__title">Who we are</h2><ul class="team__list"><li class="person" sid="priya"><img class="person__photo" src="/team/priya.jpg" alt=""><h3 class="person__name">Priya Raman</h3><p class="person__role">Founder, head roaster</p></li><li class="person" sid="callum"><img class="person__photo" src="/team/callum.jpg" alt=""><h3 class="person__name">Callum Reid</h3><p class="person__role">Café manager, Kirkgate</p></li><li class="person" sid="ade"><img class="person__photo" src="/team/ade.jpg" alt=""><h3 class="person__name">Adebayo Okafor</h3><p class="person__role">Wholesale and deliveries</p></li><li class="person" sid="bea"><img class="person__photo" src="/team/bea.jpg" alt=""><h3 class="person__name">Beatriz Souza</h3><p class="person__role">Barista trainer</p></li><li class="person" sid="hollie"><img class="person__photo" src="/team/hollie.jpg" alt=""><h3 class="person__name">Hollie Park</h3><p class="person__role">Roaster</p></li></ul></section>
+
+=== base: wiki-bridges-section-condensed
+context: A section of a local history wiki page about the footbridges over a river, with two paragraphs, a list and a source line.
+tags: large-rewrite, revert, split-join, pretty-printed
+
+--- before
+<section class="wiki-section">
+  <h2 sid="h">Bridges</h2>
+  <p sid="p1">Six footbridges cross Hebden Water between the town centre and Gibson Mill. The oldest, the packhorse bridge at the foot of Bridge Gate, dates from about 1510.</p>
+  <p sid="p2">After the floods of December 2015 three of the bridges were closed. Two reopened in 2017; the stepping stones at Midgehole were never replaced.</p>
+  <ul sid="list">
+    <li sid="b1"><b>Packhorse bridge</b>, about 1510, stone, listed Grade II</li>
+    <li sid="b2"><b>Foster Mill bridge</b>, 1880s, iron, rebuilt 2017</li>
+    <li sid="b3"><b>Midgehole stepping stones</b>, date unknown, lost in 2015</li>
+  </ul>
+  <p class="cite" sid="cite">Source: Hebden Bridge Local History Society, 2019.</p>
+</section>
+
+--- edit: agent-summarizes-section
+kind: replace-subtree, join-block, delete-element
+actor: agent
+note: An agent condenses the two paragraphs and the list into one short paragraph.
+---
+<section class="wiki-section">
+  <h2 sid="h">Bridges</h2>
+  <p sid="p1">Hebden Water has six footbridges, the oldest a stone packhorse bridge from about 1510. Floods in 2015 closed three; two reopened in 2017, but the Midgehole stepping stones were lost.</p>
+  <p class="cite" sid="cite">Source: Hebden Bridge Local History Society, 2019.</p>
+</section>
+
+--- edit: user-fixes-bridge-count
+kind: text-edit
+actor: user
+note: An editor of the wiki changes Six footbridges to Seven footbridges.
+---
+<section class="wiki-section">
+  <h2 sid="h">Bridges</h2>
+  <p sid="p1">Seven footbridges cross Hebden Water between the town centre and Gibson Mill. The oldest, the packhorse bridge at the foot of Bridge Gate, dates from about 1510.</p>
+  <p sid="p2">After the floods of December 2015 three of the bridges were closed. Two reopened in 2017; the stepping stones at Midgehole were never replaced.</p>
+  <ul sid="list">
+    <li sid="b1"><b>Packhorse bridge</b>, about 1510, stone, listed Grade II</li>
+    <li sid="b2"><b>Foster Mill bridge</b>, 1880s, iron, rebuilt 2017</li>
+    <li sid="b3"><b>Midgehole stepping stones</b>, date unknown, lost in 2015</li>
+  </ul>
+  <p class="cite" sid="cite">Source: Hebden Bridge Local History Society, 2019.</p>
+</section>
+
+--- edit: user-splits-flood-paragraph
+kind: split-block
+actor: user
+note: A wiki editor presses Enter after the first sentence of the flood paragraph.
+---
+<section class="wiki-section">
+  <h2 sid="h">Bridges</h2>
+  <p sid="p1">Six footbridges cross Hebden Water between the town centre and Gibson Mill. The oldest, the packhorse bridge at the foot of Bridge Gate, dates from about 1510.</p>
+  <p sid="p2">After the floods of December 2015 three of the bridges were closed.</p>
+  <p sid="p2b">Two reopened in 2017; the stepping stones at Midgehole were never replaced.</p>
+  <ul sid="list">
+    <li sid="b1"><b>Packhorse bridge</b>, about 1510, stone, listed Grade II</li>
+    <li sid="b2"><b>Foster Mill bridge</b>, 1880s, iron, rebuilt 2017</li>
+    <li sid="b3"><b>Midgehole stepping stones</b>, date unknown, lost in 2015</li>
+  </ul>
+  <p class="cite" sid="cite">Source: Hebden Bridge Local History Society, 2019.</p>
+</section>
+
+--- edit: editor-adds-lee-mill-bridge
+kind: insert-element
+actor: editor
+note: Someone adds a fourth bridge to the list in the page source.
+---
+<section class="wiki-section">
+  <h2 sid="h">Bridges</h2>
+  <p sid="p1">Six footbridges cross Hebden Water between the town centre and Gibson Mill. The oldest, the packhorse bridge at the foot of Bridge Gate, dates from about 1510.</p>
+  <p sid="p2">After the floods of December 2015 three of the bridges were closed. Two reopened in 2017; the stepping stones at Midgehole were never replaced.</p>
+  <ul sid="list">
+    <li sid="b1"><b>Packhorse bridge</b>, about 1510, stone, listed Grade II</li>
+    <li sid="b2"><b>Foster Mill bridge</b>, 1880s, iron, rebuilt 2017</li>
+    <li sid="b3"><b>Midgehole stepping stones</b>, date unknown, lost in 2015</li>
+    <li sid="b4"><b>Lee Mill bridge</b>, 1932, concrete</li>
+  </ul>
+  <p class="cite" sid="cite">Source: Hebden Bridge Local History Society, 2019.</p>
+</section>
+
+--- edit: user-undoes-to-previous-revision
+kind: multi, text-edit
+actor: user
+note: A wiki editor undoes the last revision, which brings back Five footbridges, drops the listed status and restores the 2012 citation.
+---
+<section class="wiki-section">
+  <h2 sid="h">Bridges</h2>
+  <p sid="p1">Five footbridges cross Hebden Water between the town centre and Gibson Mill. The oldest, the packhorse bridge at the foot of Bridge Gate, dates from about 1510.</p>
+  <p sid="p2">After the floods of December 2015 three of the bridges were closed. Two reopened in 2017; the stepping stones at Midgehole were never replaced.</p>
+  <ul sid="list">
+    <li sid="b1"><b>Packhorse bridge</b>, about 1510, stone</li>
+    <li sid="b2"><b>Foster Mill bridge</b>, 1880s, iron, rebuilt 2017</li>
+    <li sid="b3"><b>Midgehole stepping stones</b>, date unknown, lost in 2015</li>
+  </ul>
+  <p class="cite" sid="cite">Source: Hebden Bridge Local History Society, 2012.</p>
+</section>
+
+--- edit: app-adds-reference-markers
+kind: format-inline, insert-element
+actor: app
+note: The wiki renderer adds a numbered reference link after each of the two paragraphs.
+---
+<section class="wiki-section">
+  <h2 sid="h">Bridges</h2>
+  <p sid="p1">Six footbridges cross Hebden Water between the town centre and Gibson Mill. The oldest, the packhorse bridge at the foot of Bridge Gate, dates from about 1510.<sup class="ref"><a href="#cite-1">[1]</a></sup></p>
+  <p sid="p2">After the floods of December 2015 three of the bridges were closed. Two reopened in 2017; the stepping stones at Midgehole were never replaced.<sup class="ref"><a href="#cite-1">[1]</a></sup></p>
+  <ul sid="list">
+    <li sid="b1"><b>Packhorse bridge</b>, about 1510, stone, listed Grade II</li>
+    <li sid="b2"><b>Foster Mill bridge</b>, 1880s, iron, rebuilt 2017</li>
+    <li sid="b3"><b>Midgehole stepping stones</b>, date unknown, lost in 2015</li>
+  </ul>
+  <p class="cite" sid="cite">Source: Hebden Bridge Local History Society, 2019.</p>
+</section>
+
+--- both: editor-adds-lee-mill-bridge + user-splits-flood-paragraph
+<section class="wiki-section">
+  <h2 sid="h">Bridges</h2>
+  <p sid="p1">Six footbridges cross Hebden Water between the town centre and Gibson Mill. The oldest, the packhorse bridge at the foot of Bridge Gate, dates from about 1510.</p>
+  <p sid="p2">After the floods of December 2015 three of the bridges were closed.</p>
+  <p sid="p2b">Two reopened in 2017; the stepping stones at Midgehole were never replaced.</p>
+  <ul sid="list">
+    <li sid="b1"><b>Packhorse bridge</b>, about 1510, stone, listed Grade II</li>
+    <li sid="b2"><b>Foster Mill bridge</b>, 1880s, iron, rebuilt 2017</li>
+    <li sid="b3"><b>Midgehole stepping stones</b>, date unknown, lost in 2015</li>
+    <li sid="b4"><b>Lee Mill bridge</b>, 1932, concrete</li>
+  </ul>
+  <p class="cite" sid="cite">Source: Hebden Bridge Local History Society, 2019.</p>
+</section>

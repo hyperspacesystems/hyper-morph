@@ -1,0 +1,851 @@
+=== base: inventory-grid-row-edit
+context: Stock-keeping grid where one row is in edit mode (text cells replaced by inputs) and the others show plain text with an Edit button; a footer counts low-stock rows.
+tags: forms, tables, form-state, repeated-siblings, derived-values, pretty-printed
+
+--- before
+<table class="grid" sid="grid">
+  <thead>
+    <tr><th>Item</th><th>Aisle</th><th>In stock</th><th>Reorder at</th><th></th></tr>
+  </thead>
+  <tbody>
+    <tr class="row" sid="r-oat">
+      <td class="cell">Oat milk</td><td class="cell">B2</td><td class="cell">24</td><td class="cell">10</td>
+      <td class="actions"><button type="button" data-act="edit">Edit</button></td>
+    </tr>
+    <tr class="row row--editing row--low" sid="r-flour">
+      <td><input type="text" name="item" value="Flour, 1 kg"></td><td><input type="text" name="aisle" value="C1"></td><td><input type="number" name="stock" value="8"></td><td><input type="number" name="reorder" value="12"></td>
+      <td class="actions"><button type="button" data-act="save">Save</button><button type="button" data-act="cancel">Cancel</button></td>
+    </tr>
+    <tr class="row" sid="r-eggs">
+      <td class="cell">Eggs (dozen)</td><td class="cell">A1</td><td class="cell">36</td><td class="cell">24</td>
+      <td class="actions"><button type="button" data-act="edit">Edit</button></td>
+    </tr>
+    <tr class="row row--low" sid="r-tea">
+      <td class="cell">Tea bags</td><td class="cell">C4</td><td class="cell">0</td><td class="cell">5</td>
+      <td class="actions"><button type="button" data-act="edit">Edit</button></td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="5" sid="low-note">2 items below reorder level</td></tr>
+  </tfoot>
+</table>
+
+--- edit: save-flour-row
+kind: replace-subtree, text-edit, class-toggle
+actor: user
+note: Types 15 into the flour stock input and presses Save; the row turns back into plain text cells and the low-stock count drops.
+---
+<table class="grid" sid="grid">
+  <thead>
+    <tr><th>Item</th><th>Aisle</th><th>In stock</th><th>Reorder at</th><th></th></tr>
+  </thead>
+  <tbody>
+    <tr class="row" sid="r-oat">
+      <td class="cell">Oat milk</td><td class="cell">B2</td><td class="cell">24</td><td class="cell">10</td>
+      <td class="actions"><button type="button" data-act="edit">Edit</button></td>
+    </tr>
+    <tr class="row" sid="r-flour">
+      <td class="cell">Flour, 1 kg</td><td class="cell">C1</td><td class="cell">15</td><td class="cell">12</td>
+      <td class="actions"><button type="button" data-act="edit">Edit</button></td>
+    </tr>
+    <tr class="row" sid="r-eggs">
+      <td class="cell">Eggs (dozen)</td><td class="cell">A1</td><td class="cell">36</td><td class="cell">24</td>
+      <td class="actions"><button type="button" data-act="edit">Edit</button></td>
+    </tr>
+    <tr class="row row--low" sid="r-tea">
+      <td class="cell">Tea bags</td><td class="cell">C4</td><td class="cell">0</td><td class="cell">5</td>
+      <td class="actions"><button type="button" data-act="edit">Edit</button></td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="5" sid="low-note">1 item below reorder level</td></tr>
+  </tfoot>
+</table>
+
+--- edit: edit-oat-row
+kind: replace-subtree, class-toggle
+actor: user
+note: Presses Edit on the oat milk row; its cells become inputs and the buttons become Save and Cancel.
+---
+<table class="grid" sid="grid">
+  <thead>
+    <tr><th>Item</th><th>Aisle</th><th>In stock</th><th>Reorder at</th><th></th></tr>
+  </thead>
+  <tbody>
+    <tr class="row row--editing" sid="r-oat">
+      <td><input type="text" name="item" value="Oat milk"></td><td><input type="text" name="aisle" value="B2"></td><td><input type="number" name="stock" value="24"></td><td><input type="number" name="reorder" value="10"></td>
+      <td class="actions"><button type="button" data-act="save">Save</button><button type="button" data-act="cancel">Cancel</button></td>
+    </tr>
+    <tr class="row row--editing row--low" sid="r-flour">
+      <td><input type="text" name="item" value="Flour, 1 kg"></td><td><input type="text" name="aisle" value="C1"></td><td><input type="number" name="stock" value="8"></td><td><input type="number" name="reorder" value="12"></td>
+      <td class="actions"><button type="button" data-act="save">Save</button><button type="button" data-act="cancel">Cancel</button></td>
+    </tr>
+    <tr class="row" sid="r-eggs">
+      <td class="cell">Eggs (dozen)</td><td class="cell">A1</td><td class="cell">36</td><td class="cell">24</td>
+      <td class="actions"><button type="button" data-act="edit">Edit</button></td>
+    </tr>
+    <tr class="row row--low" sid="r-tea">
+      <td class="cell">Tea bags</td><td class="cell">C4</td><td class="cell">0</td><td class="cell">5</td>
+      <td class="actions"><button type="button" data-act="edit">Edit</button></td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="5" sid="low-note">2 items below reorder level</td></tr>
+  </tfoot>
+</table>
+
+--- edit: type-flour-stock
+kind: form-state
+actor: user
+note: Types 15 into the stock input of the row that is already in edit mode, without saving yet.
+---
+<table class="grid" sid="grid">
+  <thead>
+    <tr><th>Item</th><th>Aisle</th><th>In stock</th><th>Reorder at</th><th></th></tr>
+  </thead>
+  <tbody>
+    <tr class="row" sid="r-oat">
+      <td class="cell">Oat milk</td><td class="cell">B2</td><td class="cell">24</td><td class="cell">10</td>
+      <td class="actions"><button type="button" data-act="edit">Edit</button></td>
+    </tr>
+    <tr class="row row--editing" sid="r-flour">
+      <td><input type="text" name="item" value="Flour, 1 kg"></td><td><input type="text" name="aisle" value="C1"></td><td><input type="number" name="stock" value="15"></td><td><input type="number" name="reorder" value="12"></td>
+      <td class="actions"><button type="button" data-act="save">Save</button><button type="button" data-act="cancel">Cancel</button></td>
+    </tr>
+    <tr class="row" sid="r-eggs">
+      <td class="cell">Eggs (dozen)</td><td class="cell">A1</td><td class="cell">36</td><td class="cell">24</td>
+      <td class="actions"><button type="button" data-act="edit">Edit</button></td>
+    </tr>
+    <tr class="row row--low" sid="r-tea">
+      <td class="cell">Tea bags</td><td class="cell">C4</td><td class="cell">0</td><td class="cell">5</td>
+      <td class="actions"><button type="button" data-act="edit">Edit</button></td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="5" sid="low-note">1 item below reorder level</td></tr>
+  </tfoot>
+</table>
+
+--- edit: delete-tea-row
+kind: delete-element, text-edit
+actor: user
+note: Deletes the tea bags row; the footer count drops to 1.
+---
+<table class="grid" sid="grid">
+  <thead>
+    <tr><th>Item</th><th>Aisle</th><th>In stock</th><th>Reorder at</th><th></th></tr>
+  </thead>
+  <tbody>
+    <tr class="row" sid="r-oat">
+      <td class="cell">Oat milk</td><td class="cell">B2</td><td class="cell">24</td><td class="cell">10</td>
+      <td class="actions"><button type="button" data-act="edit">Edit</button></td>
+    </tr>
+    <tr class="row row--editing row--low" sid="r-flour">
+      <td><input type="text" name="item" value="Flour, 1 kg"></td><td><input type="text" name="aisle" value="C1"></td><td><input type="number" name="stock" value="8"></td><td><input type="number" name="reorder" value="12"></td>
+      <td class="actions"><button type="button" data-act="save">Save</button><button type="button" data-act="cancel">Cancel</button></td>
+    </tr>
+    <tr class="row" sid="r-eggs">
+      <td class="cell">Eggs (dozen)</td><td class="cell">A1</td><td class="cell">36</td><td class="cell">24</td>
+      <td class="actions"><button type="button" data-act="edit">Edit</button></td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="5" sid="low-note">1 item below reorder level</td></tr>
+  </tfoot>
+</table>
+
+--- edit: add-new-row-editing
+kind: insert-element
+actor: user
+note: Presses Add item; a new row in edit mode with empty inputs appears at the end.
+---
+<table class="grid" sid="grid">
+  <thead>
+    <tr><th>Item</th><th>Aisle</th><th>In stock</th><th>Reorder at</th><th></th></tr>
+  </thead>
+  <tbody>
+    <tr class="row" sid="r-oat">
+      <td class="cell">Oat milk</td><td class="cell">B2</td><td class="cell">24</td><td class="cell">10</td>
+      <td class="actions"><button type="button" data-act="edit">Edit</button></td>
+    </tr>
+    <tr class="row row--editing row--low" sid="r-flour">
+      <td><input type="text" name="item" value="Flour, 1 kg"></td><td><input type="text" name="aisle" value="C1"></td><td><input type="number" name="stock" value="8"></td><td><input type="number" name="reorder" value="12"></td>
+      <td class="actions"><button type="button" data-act="save">Save</button><button type="button" data-act="cancel">Cancel</button></td>
+    </tr>
+    <tr class="row" sid="r-eggs">
+      <td class="cell">Eggs (dozen)</td><td class="cell">A1</td><td class="cell">36</td><td class="cell">24</td>
+      <td class="actions"><button type="button" data-act="edit">Edit</button></td>
+    </tr>
+    <tr class="row row--low" sid="r-tea">
+      <td class="cell">Tea bags</td><td class="cell">C4</td><td class="cell">0</td><td class="cell">5</td>
+      <td class="actions"><button type="button" data-act="edit">Edit</button></td>
+    </tr>
+    <tr class="row row--editing" sid="r-new">
+      <td><input type="text" name="item" value=""></td><td><input type="text" name="aisle" value=""></td><td><input type="number" name="stock" value=""></td><td><input type="number" name="reorder" value=""></td>
+      <td class="actions"><button type="button" data-act="save">Save</button><button type="button" data-act="cancel">Cancel</button></td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="5" sid="low-note">2 items below reorder level</td></tr>
+  </tfoot>
+</table>
+
+--- edit: agent-row-headers
+kind: retag, attr-change
+actor: agent
+note: An agent turns the first plain cell of each display row into a row header cell.
+---
+<table class="grid" sid="grid">
+  <thead>
+    <tr><th>Item</th><th>Aisle</th><th>In stock</th><th>Reorder at</th><th></th></tr>
+  </thead>
+  <tbody>
+    <tr class="row" sid="r-oat">
+      <th scope="row" class="cell">Oat milk</th><td class="cell">B2</td><td class="cell">24</td><td class="cell">10</td>
+      <td class="actions"><button type="button" data-act="edit">Edit</button></td>
+    </tr>
+    <tr class="row row--editing row--low" sid="r-flour">
+      <td><input type="text" name="item" value="Flour, 1 kg"></td><td><input type="text" name="aisle" value="C1"></td><td><input type="number" name="stock" value="8"></td><td><input type="number" name="reorder" value="12"></td>
+      <td class="actions"><button type="button" data-act="save">Save</button><button type="button" data-act="cancel">Cancel</button></td>
+    </tr>
+    <tr class="row" sid="r-eggs">
+      <th scope="row" class="cell">Eggs (dozen)</th><td class="cell">A1</td><td class="cell">36</td><td class="cell">24</td>
+      <td class="actions"><button type="button" data-act="edit">Edit</button></td>
+    </tr>
+    <tr class="row row--low" sid="r-tea">
+      <th scope="row" class="cell">Tea bags</th><td class="cell">C4</td><td class="cell">0</td><td class="cell">5</td>
+      <td class="actions"><button type="button" data-act="edit">Edit</button></td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="5" sid="low-note">2 items below reorder level</td></tr>
+  </tfoot>
+</table>
+
+--- both: delete-tea-row + type-flour-stock
+<table class="grid" sid="grid">
+  <thead>
+    <tr><th>Item</th><th>Aisle</th><th>In stock</th><th>Reorder at</th><th></th></tr>
+  </thead>
+  <tbody>
+    <tr class="row" sid="r-oat">
+      <td class="cell">Oat milk</td><td class="cell">B2</td><td class="cell">24</td><td class="cell">10</td>
+      <td class="actions"><button type="button" data-act="edit">Edit</button></td>
+    </tr>
+    <tr class="row row--editing" sid="r-flour">
+      <td><input type="text" name="item" value="Flour, 1 kg"></td><td><input type="text" name="aisle" value="C1"></td><td><input type="number" name="stock" value="15"></td><td><input type="number" name="reorder" value="12"></td>
+      <td class="actions"><button type="button" data-act="save">Save</button><button type="button" data-act="cancel">Cancel</button></td>
+    </tr>
+    <tr class="row" sid="r-eggs">
+      <td class="cell">Eggs (dozen)</td><td class="cell">A1</td><td class="cell">36</td><td class="cell">24</td>
+      <td class="actions"><button type="button" data-act="edit">Edit</button></td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="5" sid="low-note">0 items below reorder level</td></tr>
+  </tfoot>
+</table>
+
+=== base: budget-spreadsheet-cells
+context: Household budget laid out like a spreadsheet: every cell is a text input, many of them empty and identical, with row totals and column totals computed by the page. Compact markup.
+tags: forms, tables, compact, identical-cells, repeated-siblings, derived-values
+
+--- before
+<table class="sheet" sid="sheet"><thead><tr><th>Category</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Q1</th></tr></thead><tbody>
+<tr sid="rent"><th scope="row"><input type="text" name="cat" value="Rent" sid="rent-name"></th><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-mar"></td><td class="sum"><output>3600</output></td></tr>
+<tr sid="groc"><th scope="row"><input type="text" name="cat" value="Groceries" sid="groc-name"></th><td><input type="text" inputmode="decimal" name="cell" value="310" sid="groc-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="285" sid="groc-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="groc-mar"></td><td class="sum"><output>595</output></td></tr>
+<tr sid="trans"><th scope="row"><input type="text" name="cat" value="Transport" sid="trans-name"></th><td><input type="text" inputmode="decimal" name="cell" value="60" sid="trans-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="trans-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="trans-mar"></td><td class="sum"><output>60</output></td></tr>
+<tr sid="fun"><th scope="row"><input type="text" name="cat" value="Fun" sid="fun-name"></th><td><input type="text" inputmode="decimal" name="cell" value="" sid="fun-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="fun-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="fun-mar"></td><td class="sum"><output>0</output></td></tr>
+</tbody><tfoot><tr sid="totals"><th scope="row">Total</th><td class="sum"><output>1570</output></td><td class="sum"><output>1485</output></td><td class="sum"><output>1200</output></td><td class="sum"><output>4255</output></td></tr></tfoot></table>
+
+--- edit: type-fun-feb
+kind: form-state, text-edit
+actor: user
+note: Types 45 into the empty Fun cell for February; the row total, the February total and the grand total change.
+---
+<table class="sheet" sid="sheet"><thead><tr><th>Category</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Q1</th></tr></thead><tbody>
+<tr sid="rent"><th scope="row"><input type="text" name="cat" value="Rent" sid="rent-name"></th><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-mar"></td><td class="sum"><output>3600</output></td></tr>
+<tr sid="groc"><th scope="row"><input type="text" name="cat" value="Groceries" sid="groc-name"></th><td><input type="text" inputmode="decimal" name="cell" value="310" sid="groc-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="285" sid="groc-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="groc-mar"></td><td class="sum"><output>595</output></td></tr>
+<tr sid="trans"><th scope="row"><input type="text" name="cat" value="Transport" sid="trans-name"></th><td><input type="text" inputmode="decimal" name="cell" value="60" sid="trans-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="trans-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="trans-mar"></td><td class="sum"><output>60</output></td></tr>
+<tr sid="fun"><th scope="row"><input type="text" name="cat" value="Fun" sid="fun-name"></th><td><input type="text" inputmode="decimal" name="cell" value="" sid="fun-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="45" sid="fun-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="fun-mar"></td><td class="sum"><output>45</output></td></tr>
+</tbody><tfoot><tr sid="totals"><th scope="row">Total</th><td class="sum"><output>1570</output></td><td class="sum"><output>1530</output></td><td class="sum"><output>1200</output></td><td class="sum"><output>4300</output></td></tr></tfoot></table>
+
+--- edit: clear-groceries-feb
+kind: form-state, text-edit
+actor: user
+note: Clears the February groceries cell; the totals shrink.
+---
+<table class="sheet" sid="sheet"><thead><tr><th>Category</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Q1</th></tr></thead><tbody>
+<tr sid="rent"><th scope="row"><input type="text" name="cat" value="Rent" sid="rent-name"></th><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-mar"></td><td class="sum"><output>3600</output></td></tr>
+<tr sid="groc"><th scope="row"><input type="text" name="cat" value="Groceries" sid="groc-name"></th><td><input type="text" inputmode="decimal" name="cell" value="310" sid="groc-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="groc-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="groc-mar"></td><td class="sum"><output>310</output></td></tr>
+<tr sid="trans"><th scope="row"><input type="text" name="cat" value="Transport" sid="trans-name"></th><td><input type="text" inputmode="decimal" name="cell" value="60" sid="trans-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="trans-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="trans-mar"></td><td class="sum"><output>60</output></td></tr>
+<tr sid="fun"><th scope="row"><input type="text" name="cat" value="Fun" sid="fun-name"></th><td><input type="text" inputmode="decimal" name="cell" value="" sid="fun-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="fun-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="fun-mar"></td><td class="sum"><output>0</output></td></tr>
+</tbody><tfoot><tr sid="totals"><th scope="row">Total</th><td class="sum"><output>1570</output></td><td class="sum"><output>1200</output></td><td class="sum"><output>1200</output></td><td class="sum"><output>3970</output></td></tr></tfoot></table>
+
+--- edit: add-savings-row
+kind: insert-element
+actor: user
+note: Adds a Savings row cloned from the template: a blank name and three empty cells.
+---
+<table class="sheet" sid="sheet"><thead><tr><th>Category</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Q1</th></tr></thead><tbody>
+<tr sid="rent"><th scope="row"><input type="text" name="cat" value="Rent" sid="rent-name"></th><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-mar"></td><td class="sum"><output>3600</output></td></tr>
+<tr sid="groc"><th scope="row"><input type="text" name="cat" value="Groceries" sid="groc-name"></th><td><input type="text" inputmode="decimal" name="cell" value="310" sid="groc-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="285" sid="groc-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="groc-mar"></td><td class="sum"><output>595</output></td></tr>
+<tr sid="trans"><th scope="row"><input type="text" name="cat" value="Transport" sid="trans-name"></th><td><input type="text" inputmode="decimal" name="cell" value="60" sid="trans-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="trans-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="trans-mar"></td><td class="sum"><output>60</output></td></tr>
+<tr sid="fun"><th scope="row"><input type="text" name="cat" value="Fun" sid="fun-name"></th><td><input type="text" inputmode="decimal" name="cell" value="" sid="fun-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="fun-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="fun-mar"></td><td class="sum"><output>0</output></td></tr>
+<tr sid="sav"><th scope="row"><input type="text" name="cat" value="" sid="sav-name"></th><td><input type="text" inputmode="decimal" name="cell" value="" sid="sav-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="sav-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="sav-mar"></td><td class="sum"><output>0</output></td></tr>
+</tbody><tfoot><tr sid="totals"><th scope="row">Total</th><td class="sum"><output>1570</output></td><td class="sum"><output>1485</output></td><td class="sum"><output>1200</output></td><td class="sum"><output>4255</output></td></tr></tfoot></table>
+
+--- edit: delete-transport-row
+kind: delete-element, text-edit
+actor: user
+note: Deletes the Transport row; the January and grand totals drop by 60.
+---
+<table class="sheet" sid="sheet"><thead><tr><th>Category</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Q1</th></tr></thead><tbody>
+<tr sid="rent"><th scope="row"><input type="text" name="cat" value="Rent" sid="rent-name"></th><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-mar"></td><td class="sum"><output>3600</output></td></tr>
+<tr sid="groc"><th scope="row"><input type="text" name="cat" value="Groceries" sid="groc-name"></th><td><input type="text" inputmode="decimal" name="cell" value="310" sid="groc-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="285" sid="groc-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="groc-mar"></td><td class="sum"><output>595</output></td></tr>
+<tr sid="fun"><th scope="row"><input type="text" name="cat" value="Fun" sid="fun-name"></th><td><input type="text" inputmode="decimal" name="cell" value="" sid="fun-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="fun-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="fun-mar"></td><td class="sum"><output>0</output></td></tr>
+</tbody><tfoot><tr sid="totals"><th scope="row">Total</th><td class="sum"><output>1510</output></td><td class="sum"><output>1485</output></td><td class="sum"><output>1200</output></td><td class="sum"><output>4195</output></td></tr></tfoot></table>
+
+--- edit: agent-prefill-fun
+kind: form-state, text-edit, multi
+actor: agent
+note: An agent fills the whole Fun row with 40, 45 and 50, so the February value equals what a user typed.
+---
+<table class="sheet" sid="sheet"><thead><tr><th>Category</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Q1</th></tr></thead><tbody>
+<tr sid="rent"><th scope="row"><input type="text" name="cat" value="Rent" sid="rent-name"></th><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-mar"></td><td class="sum"><output>3600</output></td></tr>
+<tr sid="groc"><th scope="row"><input type="text" name="cat" value="Groceries" sid="groc-name"></th><td><input type="text" inputmode="decimal" name="cell" value="310" sid="groc-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="285" sid="groc-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="groc-mar"></td><td class="sum"><output>595</output></td></tr>
+<tr sid="trans"><th scope="row"><input type="text" name="cat" value="Transport" sid="trans-name"></th><td><input type="text" inputmode="decimal" name="cell" value="60" sid="trans-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="trans-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="trans-mar"></td><td class="sum"><output>60</output></td></tr>
+<tr sid="fun"><th scope="row"><input type="text" name="cat" value="Fun" sid="fun-name"></th><td><input type="text" inputmode="decimal" name="cell" value="40" sid="fun-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="45" sid="fun-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="50" sid="fun-mar"></td><td class="sum"><output>135</output></td></tr>
+</tbody><tfoot><tr sid="totals"><th scope="row">Total</th><td class="sum"><output>1610</output></td><td class="sum"><output>1530</output></td><td class="sum"><output>1250</output></td><td class="sum"><output>4390</output></td></tr></tfoot></table>
+
+--- edit: editor-april-column
+kind: insert-element, multi
+actor: editor
+note: An editor adds an April column: a header, an empty input in every row and an empty total cell.
+---
+<table class="sheet" sid="sheet"><thead><tr><th>Category</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>Q1</th></tr></thead><tbody>
+<tr sid="rent"><th scope="row"><input type="text" name="cat" value="Rent" sid="rent-name"></th><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-mar"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="rent-apr"></td><td class="sum"><output>3600</output></td></tr>
+<tr sid="groc"><th scope="row"><input type="text" name="cat" value="Groceries" sid="groc-name"></th><td><input type="text" inputmode="decimal" name="cell" value="310" sid="groc-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="285" sid="groc-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="groc-mar"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="groc-apr"></td><td class="sum"><output>595</output></td></tr>
+<tr sid="trans"><th scope="row"><input type="text" name="cat" value="Transport" sid="trans-name"></th><td><input type="text" inputmode="decimal" name="cell" value="60" sid="trans-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="trans-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="trans-mar"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="trans-apr"></td><td class="sum"><output>60</output></td></tr>
+<tr sid="fun"><th scope="row"><input type="text" name="cat" value="Fun" sid="fun-name"></th><td><input type="text" inputmode="decimal" name="cell" value="" sid="fun-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="fun-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="fun-mar"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="fun-apr"></td><td class="sum"><output>0</output></td></tr>
+</tbody><tfoot><tr sid="totals"><th scope="row">Total</th><td class="sum"><output>1570</output></td><td class="sum"><output>1485</output></td><td class="sum"><output>1200</output></td><td class="sum"><output>0</output></td><td class="sum"><output>4255</output></td></tr></tfoot></table>
+
+--- both: type-fun-feb + delete-transport-row
+<table class="sheet" sid="sheet"><thead><tr><th>Category</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Q1</th></tr></thead><tbody>
+<tr sid="rent"><th scope="row"><input type="text" name="cat" value="Rent" sid="rent-name"></th><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="1200" sid="rent-mar"></td><td class="sum"><output>3600</output></td></tr>
+<tr sid="groc"><th scope="row"><input type="text" name="cat" value="Groceries" sid="groc-name"></th><td><input type="text" inputmode="decimal" name="cell" value="310" sid="groc-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="285" sid="groc-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="groc-mar"></td><td class="sum"><output>595</output></td></tr>
+<tr sid="fun"><th scope="row"><input type="text" name="cat" value="Fun" sid="fun-name"></th><td><input type="text" inputmode="decimal" name="cell" value="" sid="fun-jan"></td><td><input type="text" inputmode="decimal" name="cell" value="45" sid="fun-feb"></td><td><input type="text" inputmode="decimal" name="cell" value="" sid="fun-mar"></td><td class="sum"><output>45</output></td></tr>
+</tbody><tfoot><tr sid="totals"><th scope="row">Total</th><td class="sum"><output>1510</output></td><td class="sum"><output>1530</output></td><td class="sum"><output>1200</output></td><td class="sum"><output>4240</output></td></tr></tfoot></table>
+
+=== base: gradebook-editable-cells
+context: Teacher gradebook: a table of students and scores in contenteditable cells, with computed averages. Student names are in Thai, Vietnamese, Chinese and Arabic-English.
+tags: forms, tables, contenteditable, cjk-text, repeated-siblings, derived-values, pretty-printed
+
+--- before
+<table class="gradebook" sid="gradebook">
+  <thead>
+    <tr><th>Student</th><th>Quiz 1</th><th>Quiz 2</th><th>Project</th><th>Exam</th><th>Average</th></tr>
+  </thead>
+  <tbody>
+    <tr class="student" sid="st-somchai">
+      <th scope="row" contenteditable>สมชาย ใจดี</th><td contenteditable>82</td><td contenteditable>90</td><td contenteditable>88</td><td contenteditable>76</td><td class="avg">84.0</td>
+    </tr>
+    <tr class="student" sid="st-mai">
+      <th scope="row" contenteditable>Nguyễn Thị Mai</th><td contenteditable>95</td><td contenteditable>91</td><td contenteditable>97</td><td contenteditable>93</td><td class="avg">94.0</td>
+    </tr>
+    <tr class="student" sid="st-liming">
+      <th scope="row" contenteditable>李明</th><td contenteditable>70</td><td contenteditable>65</td><td contenteditable>80</td><td contenteditable>72</td><td class="avg">71.8</td>
+    </tr>
+    <tr class="student" sid="st-fatima">
+      <th scope="row" contenteditable>Fatima Al-Sayed</th><td contenteditable>88</td><td contenteditable>79</td><td contenteditable>85</td><td contenteditable>90</td><td class="avg">85.5</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr class="class-avg" sid="class-avg"><th scope="row">Class average</th><td colspan="4"></td><td class="avg">83.8</td></tr>
+  </tfoot>
+</table>
+
+--- edit: liming-quiz2
+kind: text-edit
+actor: user
+note: Corrects 李明's Quiz 2 score from 65 to 75; his average and the class average change.
+---
+<table class="gradebook" sid="gradebook">
+  <thead>
+    <tr><th>Student</th><th>Quiz 1</th><th>Quiz 2</th><th>Project</th><th>Exam</th><th>Average</th></tr>
+  </thead>
+  <tbody>
+    <tr class="student" sid="st-somchai">
+      <th scope="row" contenteditable>สมชาย ใจดี</th><td contenteditable>82</td><td contenteditable>90</td><td contenteditable>88</td><td contenteditable>76</td><td class="avg">84.0</td>
+    </tr>
+    <tr class="student" sid="st-mai">
+      <th scope="row" contenteditable>Nguyễn Thị Mai</th><td contenteditable>95</td><td contenteditable>91</td><td contenteditable>97</td><td contenteditable>93</td><td class="avg">94.0</td>
+    </tr>
+    <tr class="student" sid="st-liming">
+      <th scope="row" contenteditable>李明</th><td contenteditable>70</td><td contenteditable>75</td><td contenteditable>80</td><td contenteditable>72</td><td class="avg">74.3</td>
+    </tr>
+    <tr class="student" sid="st-fatima">
+      <th scope="row" contenteditable>Fatima Al-Sayed</th><td contenteditable>88</td><td contenteditable>79</td><td contenteditable>85</td><td contenteditable>90</td><td class="avg">85.5</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr class="class-avg" sid="class-avg"><th scope="row">Class average</th><td colspan="4"></td><td class="avg">84.4</td></tr>
+  </tfoot>
+</table>
+
+--- edit: add-student-row
+kind: insert-element
+actor: user
+note: Adds a blank student row at the end; every cell is empty.
+---
+<table class="gradebook" sid="gradebook">
+  <thead>
+    <tr><th>Student</th><th>Quiz 1</th><th>Quiz 2</th><th>Project</th><th>Exam</th><th>Average</th></tr>
+  </thead>
+  <tbody>
+    <tr class="student" sid="st-somchai">
+      <th scope="row" contenteditable>สมชาย ใจดี</th><td contenteditable>82</td><td contenteditable>90</td><td contenteditable>88</td><td contenteditable>76</td><td class="avg">84.0</td>
+    </tr>
+    <tr class="student" sid="st-mai">
+      <th scope="row" contenteditable>Nguyễn Thị Mai</th><td contenteditable>95</td><td contenteditable>91</td><td contenteditable>97</td><td contenteditable>93</td><td class="avg">94.0</td>
+    </tr>
+    <tr class="student" sid="st-liming">
+      <th scope="row" contenteditable>李明</th><td contenteditable>70</td><td contenteditable>65</td><td contenteditable>80</td><td contenteditable>72</td><td class="avg">71.8</td>
+    </tr>
+    <tr class="student" sid="st-fatima">
+      <th scope="row" contenteditable>Fatima Al-Sayed</th><td contenteditable>88</td><td contenteditable>79</td><td contenteditable>85</td><td contenteditable>90</td><td class="avg">85.5</td>
+    </tr>
+    <tr class="student" sid="st-new">
+      <th scope="row" contenteditable></th><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td class="avg"></td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr class="class-avg" sid="class-avg"><th scope="row">Class average</th><td colspan="4"></td><td class="avg">83.8</td></tr>
+  </tfoot>
+</table>
+
+--- edit: delete-fatima
+kind: delete-element, text-edit
+actor: user
+note: Removes Fatima Al-Sayed from the class; the class average is recomputed.
+---
+<table class="gradebook" sid="gradebook">
+  <thead>
+    <tr><th>Student</th><th>Quiz 1</th><th>Quiz 2</th><th>Project</th><th>Exam</th><th>Average</th></tr>
+  </thead>
+  <tbody>
+    <tr class="student" sid="st-somchai">
+      <th scope="row" contenteditable>สมชาย ใจดี</th><td contenteditable>82</td><td contenteditable>90</td><td contenteditable>88</td><td contenteditable>76</td><td class="avg">84.0</td>
+    </tr>
+    <tr class="student" sid="st-mai">
+      <th scope="row" contenteditable>Nguyễn Thị Mai</th><td contenteditable>95</td><td contenteditable>91</td><td contenteditable>97</td><td contenteditable>93</td><td class="avg">94.0</td>
+    </tr>
+    <tr class="student" sid="st-liming">
+      <th scope="row" contenteditable>李明</th><td contenteditable>70</td><td contenteditable>65</td><td contenteditable>80</td><td contenteditable>72</td><td class="avg">71.8</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr class="class-avg" sid="class-avg"><th scope="row">Class average</th><td colspan="4"></td><td class="avg">83.3</td></tr>
+  </tfoot>
+</table>
+
+--- edit: sort-by-average
+kind: reorder
+actor: user
+note: Sorts the rows by average, highest first.
+---
+<table class="gradebook" sid="gradebook">
+  <thead>
+    <tr><th>Student</th><th>Quiz 1</th><th>Quiz 2</th><th>Project</th><th>Exam</th><th>Average</th></tr>
+  </thead>
+  <tbody>
+    <tr class="student" sid="st-mai">
+      <th scope="row" contenteditable>Nguyễn Thị Mai</th><td contenteditable>95</td><td contenteditable>91</td><td contenteditable>97</td><td contenteditable>93</td><td class="avg">94.0</td>
+    </tr>
+    <tr class="student" sid="st-fatima">
+      <th scope="row" contenteditable>Fatima Al-Sayed</th><td contenteditable>88</td><td contenteditable>79</td><td contenteditable>85</td><td contenteditable>90</td><td class="avg">85.5</td>
+    </tr>
+    <tr class="student" sid="st-somchai">
+      <th scope="row" contenteditable>สมชาย ใจดี</th><td contenteditable>82</td><td contenteditable>90</td><td contenteditable>88</td><td contenteditable>76</td><td class="avg">84.0</td>
+    </tr>
+    <tr class="student" sid="st-liming">
+      <th scope="row" contenteditable>李明</th><td contenteditable>70</td><td contenteditable>65</td><td contenteditable>80</td><td contenteditable>72</td><td class="avg">71.8</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr class="class-avg" sid="class-avg"><th scope="row">Class average</th><td colspan="4"></td><td class="avg">83.8</td></tr>
+  </tfoot>
+</table>
+
+--- edit: agent-curve-exam
+kind: text-edit, multi
+actor: agent
+note: An agent adds 5 points to every exam score and recomputes all averages.
+---
+<table class="gradebook" sid="gradebook">
+  <thead>
+    <tr><th>Student</th><th>Quiz 1</th><th>Quiz 2</th><th>Project</th><th>Exam</th><th>Average</th></tr>
+  </thead>
+  <tbody>
+    <tr class="student" sid="st-somchai">
+      <th scope="row" contenteditable>สมชาย ใจดี</th><td contenteditable>82</td><td contenteditable>90</td><td contenteditable>88</td><td contenteditable>81</td><td class="avg">85.3</td>
+    </tr>
+    <tr class="student" sid="st-mai">
+      <th scope="row" contenteditable>Nguyễn Thị Mai</th><td contenteditable>95</td><td contenteditable>91</td><td contenteditable>97</td><td contenteditable>98</td><td class="avg">95.3</td>
+    </tr>
+    <tr class="student" sid="st-liming">
+      <th scope="row" contenteditable>李明</th><td contenteditable>70</td><td contenteditable>65</td><td contenteditable>80</td><td contenteditable>77</td><td class="avg">73.0</td>
+    </tr>
+    <tr class="student" sid="st-fatima">
+      <th scope="row" contenteditable>Fatima Al-Sayed</th><td contenteditable>88</td><td contenteditable>79</td><td contenteditable>85</td><td contenteditable>95</td><td class="avg">86.8</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr class="class-avg" sid="class-avg"><th scope="row">Class average</th><td colspan="4"></td><td class="avg">85.1</td></tr>
+  </tfoot>
+</table>
+
+--- edit: editor-header-scope
+kind: attr-change, text-edit
+actor: editor
+note: An editor adds scope="col" to every header cell and renames Project to Group project.
+---
+<table class="gradebook" sid="gradebook">
+  <thead>
+    <tr><th scope="col">Student</th><th scope="col">Quiz 1</th><th scope="col">Quiz 2</th><th scope="col">Group project</th><th scope="col">Exam</th><th scope="col">Average</th></tr>
+  </thead>
+  <tbody>
+    <tr class="student" sid="st-somchai">
+      <th scope="row" contenteditable>สมชาย ใจดี</th><td contenteditable>82</td><td contenteditable>90</td><td contenteditable>88</td><td contenteditable>76</td><td class="avg">84.0</td>
+    </tr>
+    <tr class="student" sid="st-mai">
+      <th scope="row" contenteditable>Nguyễn Thị Mai</th><td contenteditable>95</td><td contenteditable>91</td><td contenteditable>97</td><td contenteditable>93</td><td class="avg">94.0</td>
+    </tr>
+    <tr class="student" sid="st-liming">
+      <th scope="row" contenteditable>李明</th><td contenteditable>70</td><td contenteditable>65</td><td contenteditable>80</td><td contenteditable>72</td><td class="avg">71.8</td>
+    </tr>
+    <tr class="student" sid="st-fatima">
+      <th scope="row" contenteditable>Fatima Al-Sayed</th><td contenteditable>88</td><td contenteditable>79</td><td contenteditable>85</td><td contenteditable>90</td><td class="avg">85.5</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr class="class-avg" sid="class-avg"><th scope="row">Class average</th><td colspan="4"></td><td class="avg">83.8</td></tr>
+  </tfoot>
+</table>
+
+--- both: add-student-row + editor-header-scope
+<table class="gradebook" sid="gradebook">
+  <thead>
+    <tr><th scope="col">Student</th><th scope="col">Quiz 1</th><th scope="col">Quiz 2</th><th scope="col">Group project</th><th scope="col">Exam</th><th scope="col">Average</th></tr>
+  </thead>
+  <tbody>
+    <tr class="student" sid="st-somchai">
+      <th scope="row" contenteditable>สมชาย ใจดี</th><td contenteditable>82</td><td contenteditable>90</td><td contenteditable>88</td><td contenteditable>76</td><td class="avg">84.0</td>
+    </tr>
+    <tr class="student" sid="st-mai">
+      <th scope="row" contenteditable>Nguyễn Thị Mai</th><td contenteditable>95</td><td contenteditable>91</td><td contenteditable>97</td><td contenteditable>93</td><td class="avg">94.0</td>
+    </tr>
+    <tr class="student" sid="st-liming">
+      <th scope="row" contenteditable>李明</th><td contenteditable>70</td><td contenteditable>65</td><td contenteditable>80</td><td contenteditable>72</td><td class="avg">71.8</td>
+    </tr>
+    <tr class="student" sid="st-fatima">
+      <th scope="row" contenteditable>Fatima Al-Sayed</th><td contenteditable>88</td><td contenteditable>79</td><td contenteditable>85</td><td contenteditable>90</td><td class="avg">85.5</td>
+    </tr>
+    <tr class="student" sid="st-new">
+      <th scope="row" contenteditable></th><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td class="avg"></td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr class="class-avg" sid="class-avg"><th scope="row">Class average</th><td colspan="4"></td><td class="avg">83.8</td></tr>
+  </tfoot>
+</table>
+
+=== base: shift-roster-selects
+context: Weekly staff roster: a row per person and a shift select in every day cell (most cells are identical selects), with shift counts per person and per day. Compact markup.
+tags: forms, tables, compact, identical-cells, derived-values, cjk-text, form-state
+
+--- before
+<table class="roster" sid="roster"><thead><tr><th>Staff</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Shifts</th></tr></thead><tbody>
+<tr sid="p-ana"><th scope="row"><input type="text" name="staff" value="Ana"></th><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td class="n"><output>3</output></td></tr>
+<tr sid="p-bilal"><th scope="row"><input type="text" name="staff" value="Bilal"></th><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td class="n"><output>3</output></td></tr>
+<tr sid="p-chen"><th scope="row"><input type="text" name="staff" value="陈伟"></th><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td class="n"><output>2</output></td></tr>
+<tr sid="p-dara"><th scope="row"><input type="text" name="staff" value="Dara"></th><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td class="n"><output>2</output></td></tr>
+</tbody><tfoot><tr sid="cover"><th scope="row">On shift</th><td class="n"><output>3</output></td><td class="n"><output>2</output></td><td class="n"><output>2</output></td><td class="n"><output>3</output></td><td></td></tr></tfoot></table>
+
+--- edit: chen-monday-early
+kind: form-state, text-edit
+actor: user
+note: Gives 陈伟 an Early shift on Monday; his shift count and the Monday cover count rise.
+---
+<table class="roster" sid="roster"><thead><tr><th>Staff</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Shifts</th></tr></thead><tbody>
+<tr sid="p-ana"><th scope="row"><input type="text" name="staff" value="Ana"></th><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td class="n"><output>3</output></td></tr>
+<tr sid="p-bilal"><th scope="row"><input type="text" name="staff" value="Bilal"></th><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td class="n"><output>3</output></td></tr>
+<tr sid="p-chen"><th scope="row"><input type="text" name="staff" value="陈伟"></th><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td class="n"><output>3</output></td></tr>
+<tr sid="p-dara"><th scope="row"><input type="text" name="staff" value="Dara"></th><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td class="n"><output>2</output></td></tr>
+</tbody><tfoot><tr sid="cover"><th scope="row">On shift</th><td class="n"><output>4</output></td><td class="n"><output>2</output></td><td class="n"><output>2</output></td><td class="n"><output>3</output></td><td></td></tr></tfoot></table>
+
+--- edit: dara-first
+kind: reorder
+actor: user
+note: Drags the Dara row to the top of the roster.
+---
+<table class="roster" sid="roster"><thead><tr><th>Staff</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Shifts</th></tr></thead><tbody>
+<tr sid="p-dara"><th scope="row"><input type="text" name="staff" value="Dara"></th><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td class="n"><output>2</output></td></tr>
+<tr sid="p-ana"><th scope="row"><input type="text" name="staff" value="Ana"></th><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td class="n"><output>3</output></td></tr>
+<tr sid="p-bilal"><th scope="row"><input type="text" name="staff" value="Bilal"></th><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td class="n"><output>3</output></td></tr>
+<tr sid="p-chen"><th scope="row"><input type="text" name="staff" value="陈伟"></th><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td class="n"><output>2</output></td></tr>
+</tbody><tfoot><tr sid="cover"><th scope="row">On shift</th><td class="n"><output>3</output></td><td class="n"><output>2</output></td><td class="n"><output>2</output></td><td class="n"><output>3</output></td><td></td></tr></tfoot></table>
+
+--- edit: agent-add-friday
+kind: insert-element, multi
+actor: agent
+note: An agent adds a Friday column: a header, an Off select in every row and a cover count.
+---
+<table class="roster" sid="roster"><thead><tr><th>Staff</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Shifts</th></tr></thead><tbody>
+<tr sid="p-ana"><th scope="row"><input type="text" name="staff" value="Ana"></th><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td class="n"><output>3</output></td></tr>
+<tr sid="p-bilal"><th scope="row"><input type="text" name="staff" value="Bilal"></th><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td class="n"><output>3</output></td></tr>
+<tr sid="p-chen"><th scope="row"><input type="text" name="staff" value="陈伟"></th><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td class="n"><output>2</output></td></tr>
+<tr sid="p-dara"><th scope="row"><input type="text" name="staff" value="Dara"></th><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td class="n"><output>2</output></td></tr>
+</tbody><tfoot><tr sid="cover"><th scope="row">On shift</th><td class="n"><output>3</output></td><td class="n"><output>2</output></td><td class="n"><output>2</output></td><td class="n"><output>3</output></td><td class="n"><output>0</output></td><td></td></tr></tfoot></table>
+
+--- edit: delete-bilal
+kind: delete-element, text-edit
+actor: user
+note: Removes the Bilal row; the day cover counts drop.
+---
+<table class="roster" sid="roster"><thead><tr><th>Staff</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Shifts</th></tr></thead><tbody>
+<tr sid="p-ana"><th scope="row"><input type="text" name="staff" value="Ana"></th><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td class="n"><output>3</output></td></tr>
+<tr sid="p-chen"><th scope="row"><input type="text" name="staff" value="陈伟"></th><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td class="n"><output>2</output></td></tr>
+<tr sid="p-dara"><th scope="row"><input type="text" name="staff" value="Dara"></th><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td class="n"><output>2</output></td></tr>
+</tbody><tfoot><tr sid="cover"><th scope="row">On shift</th><td class="n"><output>2</output></td><td class="n"><output>2</output></td><td class="n"><output>1</output></td><td class="n"><output>2</output></td><td></td></tr></tfoot></table>
+
+--- edit: add-person-row
+kind: insert-element
+actor: user
+note: Adds a new person row cloned from the template: an empty name and four Off selects.
+---
+<table class="roster" sid="roster"><thead><tr><th>Staff</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Shifts</th></tr></thead><tbody>
+<tr sid="p-ana"><th scope="row"><input type="text" name="staff" value="Ana"></th><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td class="n"><output>3</output></td></tr>
+<tr sid="p-bilal"><th scope="row"><input type="text" name="staff" value="Bilal"></th><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td class="n"><output>3</output></td></tr>
+<tr sid="p-chen"><th scope="row"><input type="text" name="staff" value="陈伟"></th><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td class="n"><output>2</output></td></tr>
+<tr sid="p-dara"><th scope="row"><input type="text" name="staff" value="Dara"></th><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td class="n"><output>2</output></td></tr>
+<tr sid="p-new"><th scope="row"><input type="text" name="staff" value=""></th><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td class="n"><output>0</output></td></tr>
+</tbody><tfoot><tr sid="cover"><th scope="row">On shift</th><td class="n"><output>3</output></td><td class="n"><output>2</output></td><td class="n"><output>2</output></td><td class="n"><output>3</output></td><td></td></tr></tfoot></table>
+
+--- edit: editor-pretty
+kind: reformat
+actor: editor
+note: An editor formats the table with one tag per line and indentation.
+---
+<table class="roster" sid="roster">
+  <thead>
+    <tr>
+      <th>Staff</th>
+      <th>Mon</th>
+      <th>Tue</th>
+      <th>Wed</th>
+      <th>Thu</th>
+      <th>Shifts</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr sid="p-ana">
+      <th scope="row"><input type="text" name="staff" value="Ana"></th>
+      <td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td>
+      <td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td>
+      <td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td>
+      <td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td>
+      <td class="n"><output>3</output></td>
+    </tr>
+    <tr sid="p-bilal">
+      <th scope="row"><input type="text" name="staff" value="Bilal"></th>
+      <td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td>
+      <td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td>
+      <td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td>
+      <td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td>
+      <td class="n"><output>3</output></td>
+    </tr>
+    <tr sid="p-chen">
+      <th scope="row"><input type="text" name="staff" value="陈伟"></th>
+      <td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td>
+      <td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td>
+      <td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td>
+      <td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td>
+      <td class="n"><output>2</output></td>
+    </tr>
+    <tr sid="p-dara">
+      <th scope="row"><input type="text" name="staff" value="Dara"></th>
+      <td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td>
+      <td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td>
+      <td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td>
+      <td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td>
+      <td class="n"><output>2</output></td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr sid="cover">
+      <th scope="row">On shift</th>
+      <td class="n"><output>3</output></td>
+      <td class="n"><output>2</output></td>
+      <td class="n"><output>2</output></td>
+      <td class="n"><output>3</output></td>
+      <td></td>
+    </tr>
+  </tfoot>
+</table>
+
+--- both: chen-monday-early + add-person-row
+<table class="roster" sid="roster"><thead><tr><th>Staff</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Shifts</th></tr></thead><tbody>
+<tr sid="p-ana"><th scope="row"><input type="text" name="staff" value="Ana"></th><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td class="n"><output>3</output></td></tr>
+<tr sid="p-bilal"><th scope="row"><input type="text" name="staff" value="Bilal"></th><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td class="n"><output>3</output></td></tr>
+<tr sid="p-chen"><th scope="row"><input type="text" name="staff" value="陈伟"></th><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td class="n"><output>3</output></td></tr>
+<tr sid="p-dara"><th scope="row"><input type="text" name="staff" value="Dara"></th><td><select name="shift"><option>Off</option><option selected>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option>Off</option><option>Early</option><option selected>Late</option></select></td><td class="n"><output>2</output></td></tr>
+<tr sid="p-new"><th scope="row"><input type="text" name="staff" value=""></th><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td><select name="shift"><option selected>Off</option><option>Early</option><option>Late</option></select></td><td class="n"><output>0</output></td></tr>
+</tbody><tfoot><tr sid="cover"><th scope="row">On shift</th><td class="n"><output>4</output></td><td class="n"><output>2</output></td><td class="n"><output>2</output></td><td class="n"><output>3</output></td><td></td></tr></tfoot></table>
+
+=== base: invoice-list-bulk-select
+context: Invoice list with a checkbox per row, a select-all box in the header, a bulk toolbar whose buttons disable at zero selected, and a status select per row.
+tags: forms, tables, form-state, repeated-siblings, derived-values, disabled-state, pretty-printed
+
+--- before
+<div class="bulk" sid="bulk">
+  <div class="bulk__bar" sid="bar"><span class="bulk__count" sid="count">1 selected</span><button type="button" class="btn" sid="b-archive">Archive</button><button type="button" class="btn" sid="b-delete">Delete</button></div>
+  <table class="invoices" sid="table">
+    <thead><tr><th><input type="checkbox" name="all" aria-label="Select all"></th><th>Invoice</th><th>Client</th><th>Amount</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr sid="i-1041"><td><input type="checkbox" name="pick" value="1041"></td><td>INV-1041</td><td>Fernhill Bakery</td><td class="num">$1,240.00</td><td><select name="status"><option selected>Draft</option><option>Sent</option><option>Paid</option></select></td></tr>
+      <tr sid="i-1042"><td><input type="checkbox" name="pick" value="1042"></td><td>INV-1042</td><td>Harbour Lodge</td><td class="num">$860.00</td><td><select name="status"><option>Draft</option><option selected>Sent</option><option>Paid</option></select></td></tr>
+      <tr sid="i-1043"><td><input type="checkbox" name="pick" value="1043" checked></td><td>INV-1043</td><td>Linden Clinic</td><td class="num">$2,115.50</td><td><select name="status"><option>Draft</option><option selected>Sent</option><option>Paid</option></select></td></tr>
+      <tr sid="i-1044"><td><input type="checkbox" name="pick" value="1044"></td><td>INV-1044</td><td>Tidewater Books</td><td class="num">$432.00</td><td><select name="status"><option>Draft</option><option>Sent</option><option selected>Paid</option></select></td></tr>
+      <tr sid="i-1045"><td><input type="checkbox" name="pick" value="1045"></td><td>INV-1045</td><td>Alder &amp; Co</td><td class="num">$1,975.00</td><td><select name="status"><option selected>Draft</option><option>Sent</option><option>Paid</option></select></td></tr>
+    </tbody>
+  </table>
+</div>
+
+--- edit: tick-1041
+kind: form-state, text-edit
+actor: user
+note: Ticks the first row; the toolbar count reads 2 selected.
+---
+<div class="bulk" sid="bulk">
+  <div class="bulk__bar" sid="bar"><span class="bulk__count" sid="count">2 selected</span><button type="button" class="btn" sid="b-archive">Archive</button><button type="button" class="btn" sid="b-delete">Delete</button></div>
+  <table class="invoices" sid="table">
+    <thead><tr><th><input type="checkbox" name="all" aria-label="Select all"></th><th>Invoice</th><th>Client</th><th>Amount</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr sid="i-1041"><td><input type="checkbox" name="pick" value="1041" checked></td><td>INV-1041</td><td>Fernhill Bakery</td><td class="num">$1,240.00</td><td><select name="status"><option selected>Draft</option><option>Sent</option><option>Paid</option></select></td></tr>
+      <tr sid="i-1042"><td><input type="checkbox" name="pick" value="1042"></td><td>INV-1042</td><td>Harbour Lodge</td><td class="num">$860.00</td><td><select name="status"><option>Draft</option><option selected>Sent</option><option>Paid</option></select></td></tr>
+      <tr sid="i-1043"><td><input type="checkbox" name="pick" value="1043" checked></td><td>INV-1043</td><td>Linden Clinic</td><td class="num">$2,115.50</td><td><select name="status"><option>Draft</option><option selected>Sent</option><option>Paid</option></select></td></tr>
+      <tr sid="i-1044"><td><input type="checkbox" name="pick" value="1044"></td><td>INV-1044</td><td>Tidewater Books</td><td class="num">$432.00</td><td><select name="status"><option>Draft</option><option>Sent</option><option selected>Paid</option></select></td></tr>
+      <tr sid="i-1045"><td><input type="checkbox" name="pick" value="1045"></td><td>INV-1045</td><td>Alder &amp; Co</td><td class="num">$1,975.00</td><td><select name="status"><option selected>Draft</option><option>Sent</option><option>Paid</option></select></td></tr>
+    </tbody>
+  </table>
+</div>
+
+--- edit: select-all
+kind: form-state, text-edit
+actor: user
+note: Ticks the select-all box; every row box and the header box become checked and the count reads 5.
+---
+<div class="bulk" sid="bulk">
+  <div class="bulk__bar" sid="bar"><span class="bulk__count" sid="count">5 selected</span><button type="button" class="btn" sid="b-archive">Archive</button><button type="button" class="btn" sid="b-delete">Delete</button></div>
+  <table class="invoices" sid="table">
+    <thead><tr><th><input type="checkbox" name="all" aria-label="Select all" checked></th><th>Invoice</th><th>Client</th><th>Amount</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr sid="i-1041"><td><input type="checkbox" name="pick" value="1041" checked></td><td>INV-1041</td><td>Fernhill Bakery</td><td class="num">$1,240.00</td><td><select name="status"><option selected>Draft</option><option>Sent</option><option>Paid</option></select></td></tr>
+      <tr sid="i-1042"><td><input type="checkbox" name="pick" value="1042" checked></td><td>INV-1042</td><td>Harbour Lodge</td><td class="num">$860.00</td><td><select name="status"><option>Draft</option><option selected>Sent</option><option>Paid</option></select></td></tr>
+      <tr sid="i-1043"><td><input type="checkbox" name="pick" value="1043" checked></td><td>INV-1043</td><td>Linden Clinic</td><td class="num">$2,115.50</td><td><select name="status"><option>Draft</option><option selected>Sent</option><option>Paid</option></select></td></tr>
+      <tr sid="i-1044"><td><input type="checkbox" name="pick" value="1044" checked></td><td>INV-1044</td><td>Tidewater Books</td><td class="num">$432.00</td><td><select name="status"><option>Draft</option><option>Sent</option><option selected>Paid</option></select></td></tr>
+      <tr sid="i-1045"><td><input type="checkbox" name="pick" value="1045" checked></td><td>INV-1045</td><td>Alder &amp; Co</td><td class="num">$1,975.00</td><td><select name="status"><option selected>Draft</option><option>Sent</option><option>Paid</option></select></td></tr>
+    </tbody>
+  </table>
+</div>
+
+--- edit: untick-1043
+kind: form-state, attr-change, text-edit
+actor: user
+note: Unticks the only selected row; the count reads 0 selected and both toolbar buttons become disabled.
+---
+<div class="bulk" sid="bulk">
+  <div class="bulk__bar" sid="bar"><span class="bulk__count" sid="count">0 selected</span><button type="button" class="btn" sid="b-archive" disabled>Archive</button><button type="button" class="btn" sid="b-delete" disabled>Delete</button></div>
+  <table class="invoices" sid="table">
+    <thead><tr><th><input type="checkbox" name="all" aria-label="Select all"></th><th>Invoice</th><th>Client</th><th>Amount</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr sid="i-1041"><td><input type="checkbox" name="pick" value="1041"></td><td>INV-1041</td><td>Fernhill Bakery</td><td class="num">$1,240.00</td><td><select name="status"><option selected>Draft</option><option>Sent</option><option>Paid</option></select></td></tr>
+      <tr sid="i-1042"><td><input type="checkbox" name="pick" value="1042"></td><td>INV-1042</td><td>Harbour Lodge</td><td class="num">$860.00</td><td><select name="status"><option>Draft</option><option selected>Sent</option><option>Paid</option></select></td></tr>
+      <tr sid="i-1043"><td><input type="checkbox" name="pick" value="1043"></td><td>INV-1043</td><td>Linden Clinic</td><td class="num">$2,115.50</td><td><select name="status"><option>Draft</option><option selected>Sent</option><option>Paid</option></select></td></tr>
+      <tr sid="i-1044"><td><input type="checkbox" name="pick" value="1044"></td><td>INV-1044</td><td>Tidewater Books</td><td class="num">$432.00</td><td><select name="status"><option>Draft</option><option>Sent</option><option selected>Paid</option></select></td></tr>
+      <tr sid="i-1045"><td><input type="checkbox" name="pick" value="1045"></td><td>INV-1045</td><td>Alder &amp; Co</td><td class="num">$1,975.00</td><td><select name="status"><option selected>Draft</option><option>Sent</option><option>Paid</option></select></td></tr>
+    </tbody>
+  </table>
+</div>
+
+--- edit: status-paid-1042
+kind: form-state, class-toggle
+actor: user
+note: Changes the status of invoice 1042 to Paid; the row gets an is-paid class.
+---
+<div class="bulk" sid="bulk">
+  <div class="bulk__bar" sid="bar"><span class="bulk__count" sid="count">1 selected</span><button type="button" class="btn" sid="b-archive">Archive</button><button type="button" class="btn" sid="b-delete">Delete</button></div>
+  <table class="invoices" sid="table">
+    <thead><tr><th><input type="checkbox" name="all" aria-label="Select all"></th><th>Invoice</th><th>Client</th><th>Amount</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr sid="i-1041"><td><input type="checkbox" name="pick" value="1041"></td><td>INV-1041</td><td>Fernhill Bakery</td><td class="num">$1,240.00</td><td><select name="status"><option selected>Draft</option><option>Sent</option><option>Paid</option></select></td></tr>
+      <tr sid="i-1042" class="is-paid"><td><input type="checkbox" name="pick" value="1042"></td><td>INV-1042</td><td>Harbour Lodge</td><td class="num">$860.00</td><td><select name="status"><option>Draft</option><option>Sent</option><option selected>Paid</option></select></td></tr>
+      <tr sid="i-1043"><td><input type="checkbox" name="pick" value="1043" checked></td><td>INV-1043</td><td>Linden Clinic</td><td class="num">$2,115.50</td><td><select name="status"><option>Draft</option><option selected>Sent</option><option>Paid</option></select></td></tr>
+      <tr sid="i-1044"><td><input type="checkbox" name="pick" value="1044"></td><td>INV-1044</td><td>Tidewater Books</td><td class="num">$432.00</td><td><select name="status"><option>Draft</option><option>Sent</option><option selected>Paid</option></select></td></tr>
+      <tr sid="i-1045"><td><input type="checkbox" name="pick" value="1045"></td><td>INV-1045</td><td>Alder &amp; Co</td><td class="num">$1,975.00</td><td><select name="status"><option selected>Draft</option><option>Sent</option><option>Paid</option></select></td></tr>
+    </tbody>
+  </table>
+</div>
+
+--- edit: archive-selected
+kind: delete-element, attr-change, text-edit
+actor: app
+note: Archive runs on the selected row: invoice 1043 disappears, the count reads 0 selected and the buttons are disabled.
+---
+<div class="bulk" sid="bulk">
+  <div class="bulk__bar" sid="bar"><span class="bulk__count" sid="count">0 selected</span><button type="button" class="btn" sid="b-archive" disabled>Archive</button><button type="button" class="btn" sid="b-delete" disabled>Delete</button></div>
+  <table class="invoices" sid="table">
+    <thead><tr><th><input type="checkbox" name="all" aria-label="Select all"></th><th>Invoice</th><th>Client</th><th>Amount</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr sid="i-1041"><td><input type="checkbox" name="pick" value="1041"></td><td>INV-1041</td><td>Fernhill Bakery</td><td class="num">$1,240.00</td><td><select name="status"><option selected>Draft</option><option>Sent</option><option>Paid</option></select></td></tr>
+      <tr sid="i-1042"><td><input type="checkbox" name="pick" value="1042"></td><td>INV-1042</td><td>Harbour Lodge</td><td class="num">$860.00</td><td><select name="status"><option>Draft</option><option selected>Sent</option><option>Paid</option></select></td></tr>
+      <tr sid="i-1044"><td><input type="checkbox" name="pick" value="1044"></td><td>INV-1044</td><td>Tidewater Books</td><td class="num">$432.00</td><td><select name="status"><option>Draft</option><option>Sent</option><option selected>Paid</option></select></td></tr>
+      <tr sid="i-1045"><td><input type="checkbox" name="pick" value="1045"></td><td>INV-1045</td><td>Alder &amp; Co</td><td class="num">$1,975.00</td><td><select name="status"><option selected>Draft</option><option>Sent</option><option>Paid</option></select></td></tr>
+    </tbody>
+  </table>
+</div>
+
+--- edit: agent-sort-amount
+kind: reorder
+actor: agent
+note: An agent sorts the table by amount, largest first.
+---
+<div class="bulk" sid="bulk">
+  <div class="bulk__bar" sid="bar"><span class="bulk__count" sid="count">1 selected</span><button type="button" class="btn" sid="b-archive">Archive</button><button type="button" class="btn" sid="b-delete">Delete</button></div>
+  <table class="invoices" sid="table">
+    <thead><tr><th><input type="checkbox" name="all" aria-label="Select all"></th><th>Invoice</th><th>Client</th><th>Amount</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr sid="i-1043"><td><input type="checkbox" name="pick" value="1043" checked></td><td>INV-1043</td><td>Linden Clinic</td><td class="num">$2,115.50</td><td><select name="status"><option>Draft</option><option selected>Sent</option><option>Paid</option></select></td></tr>
+      <tr sid="i-1045"><td><input type="checkbox" name="pick" value="1045"></td><td>INV-1045</td><td>Alder &amp; Co</td><td class="num">$1,975.00</td><td><select name="status"><option selected>Draft</option><option>Sent</option><option>Paid</option></select></td></tr>
+      <tr sid="i-1041"><td><input type="checkbox" name="pick" value="1041"></td><td>INV-1041</td><td>Fernhill Bakery</td><td class="num">$1,240.00</td><td><select name="status"><option selected>Draft</option><option>Sent</option><option>Paid</option></select></td></tr>
+      <tr sid="i-1042"><td><input type="checkbox" name="pick" value="1042"></td><td>INV-1042</td><td>Harbour Lodge</td><td class="num">$860.00</td><td><select name="status"><option>Draft</option><option selected>Sent</option><option>Paid</option></select></td></tr>
+      <tr sid="i-1044"><td><input type="checkbox" name="pick" value="1044"></td><td>INV-1044</td><td>Tidewater Books</td><td class="num">$432.00</td><td><select name="status"><option>Draft</option><option>Sent</option><option selected>Paid</option></select></td></tr>
+    </tbody>
+  </table>
+</div>
+
+--- both: tick-1041 + status-paid-1042
+<div class="bulk" sid="bulk">
+  <div class="bulk__bar" sid="bar"><span class="bulk__count" sid="count">2 selected</span><button type="button" class="btn" sid="b-archive">Archive</button><button type="button" class="btn" sid="b-delete">Delete</button></div>
+  <table class="invoices" sid="table">
+    <thead><tr><th><input type="checkbox" name="all" aria-label="Select all"></th><th>Invoice</th><th>Client</th><th>Amount</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr sid="i-1041"><td><input type="checkbox" name="pick" value="1041" checked></td><td>INV-1041</td><td>Fernhill Bakery</td><td class="num">$1,240.00</td><td><select name="status"><option selected>Draft</option><option>Sent</option><option>Paid</option></select></td></tr>
+      <tr sid="i-1042" class="is-paid"><td><input type="checkbox" name="pick" value="1042"></td><td>INV-1042</td><td>Harbour Lodge</td><td class="num">$860.00</td><td><select name="status"><option>Draft</option><option>Sent</option><option selected>Paid</option></select></td></tr>
+      <tr sid="i-1043"><td><input type="checkbox" name="pick" value="1043" checked></td><td>INV-1043</td><td>Linden Clinic</td><td class="num">$2,115.50</td><td><select name="status"><option>Draft</option><option selected>Sent</option><option>Paid</option></select></td></tr>
+      <tr sid="i-1044"><td><input type="checkbox" name="pick" value="1044"></td><td>INV-1044</td><td>Tidewater Books</td><td class="num">$432.00</td><td><select name="status"><option>Draft</option><option>Sent</option><option selected>Paid</option></select></td></tr>
+      <tr sid="i-1045"><td><input type="checkbox" name="pick" value="1045"></td><td>INV-1045</td><td>Alder &amp; Co</td><td class="num">$1,975.00</td><td><select name="status"><option selected>Draft</option><option>Sent</option><option>Paid</option></select></td></tr>
+    </tbody>
+  </table>
+</div>

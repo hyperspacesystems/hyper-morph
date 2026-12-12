@@ -1,0 +1,534 @@
+=== base: job-search-skeleton-results
+context: Job search results that load in two steps: two real results whose titles differ by one word, followed by three identical skeleton placeholders while the rest load.
+tags: near-identical-siblings, skeleton-loader, compact, identical-siblings, echoes
+
+--- before
+<div class="results" aria-busy="true"><article class="result" sid="r-4410"><h3 class="result__title"><a href="/jobs/4410">Line cook, full time</a></h3><p class="result__meta">Brasserie Lune · Ghent</p><button class="save" aria-pressed="false">Save</button></article><article class="result" sid="r-4411"><h3 class="result__title"><a href="/jobs/4411">Line cook, part time</a></h3><p class="result__meta">Brasserie Lune · Ghent</p><button class="save" aria-pressed="false">Save</button></article><div class="result result--skeleton" sid="sk-1" aria-hidden="true"><div class="sk sk--title"></div><div class="sk sk--meta"></div></div><div class="result result--skeleton" sid="sk-2" aria-hidden="true"><div class="sk sk--title"></div><div class="sk sk--meta"></div></div><div class="result result--skeleton" sid="sk-3" aria-hidden="true"><div class="sk sk--title"></div><div class="sk sk--meta"></div></div><p class="results__count">2 of 5 loaded</p></div>
+
+--- edit: app-fills-skeletons
+kind: replace-subtree, delete-element, insert-element, attr-change
+actor: app
+note: The remaining three results arrive: the skeletons are replaced by real results (one has the same title as the first), aria-busy becomes false and the count reads 5 of 5.
+---
+<div class="results" aria-busy="false"><article class="result" sid="r-4410"><h3 class="result__title"><a href="/jobs/4410">Line cook, full time</a></h3><p class="result__meta">Brasserie Lune · Ghent</p><button class="save" aria-pressed="false">Save</button></article><article class="result" sid="r-4411"><h3 class="result__title"><a href="/jobs/4411">Line cook, part time</a></h3><p class="result__meta">Brasserie Lune · Ghent</p><button class="save" aria-pressed="false">Save</button></article><article class="result" sid="r-4415"><h3 class="result__title"><a href="/jobs/4415">Line cook, weekends</a></h3><p class="result__meta">Café Noord · Ghent</p><button class="save" aria-pressed="false">Save</button></article><article class="result" sid="r-4416"><h3 class="result__title"><a href="/jobs/4416">Prep cook</a></h3><p class="result__meta">Brasserie Lune · Ghent</p><button class="save" aria-pressed="false">Save</button></article><article class="result" sid="r-4417"><h3 class="result__title"><a href="/jobs/4417">Line cook, full time</a></h3><p class="result__meta">De Vitrine · Ghent</p><button class="save" aria-pressed="false">Save</button></article><p class="results__count">5 of 5 loaded</p></div>
+
+--- edit: other-tab-gets-two-results
+kind: replace-subtree, delete-element, insert-element, attr-change
+actor: app
+note: In another tab the same request returned only two of those results, so all skeletons go and the count reads 4 of 4.
+---
+<div class="results" aria-busy="false"><article class="result" sid="r-4410"><h3 class="result__title"><a href="/jobs/4410">Line cook, full time</a></h3><p class="result__meta">Brasserie Lune · Ghent</p><button class="save" aria-pressed="false">Save</button></article><article class="result" sid="r-4411"><h3 class="result__title"><a href="/jobs/4411">Line cook, part time</a></h3><p class="result__meta">Brasserie Lune · Ghent</p><button class="save" aria-pressed="false">Save</button></article><article class="result" sid="r-4415"><h3 class="result__title"><a href="/jobs/4415">Line cook, weekends</a></h3><p class="result__meta">Café Noord · Ghent</p><button class="save" aria-pressed="false">Save</button></article><article class="result" sid="r-4416"><h3 class="result__title"><a href="/jobs/4416">Prep cook</a></h3><p class="result__meta">Brasserie Lune · Ghent</p><button class="save" aria-pressed="false">Save</button></article><p class="results__count">4 of 4 loaded</p></div>
+
+--- edit: save-part-time-job
+kind: attr-change, text-edit
+actor: user
+note: Clicks Save on "Line cook, part time"; the button becomes pressed and says Saved.
+---
+<div class="results" aria-busy="true"><article class="result" sid="r-4410"><h3 class="result__title"><a href="/jobs/4410">Line cook, full time</a></h3><p class="result__meta">Brasserie Lune · Ghent</p><button class="save" aria-pressed="false">Save</button></article><article class="result" sid="r-4411"><h3 class="result__title"><a href="/jobs/4411">Line cook, part time</a></h3><p class="result__meta">Brasserie Lune · Ghent</p><button class="save" aria-pressed="true">Saved</button></article><div class="result result--skeleton" sid="sk-1" aria-hidden="true"><div class="sk sk--title"></div><div class="sk sk--meta"></div></div><div class="result result--skeleton" sid="sk-2" aria-hidden="true"><div class="sk sk--title"></div><div class="sk sk--meta"></div></div><div class="result result--skeleton" sid="sk-3" aria-hidden="true"><div class="sk sk--title"></div><div class="sk sk--meta"></div></div><p class="results__count">2 of 5 loaded</p></div>
+
+--- edit: dismiss-full-time-job
+kind: delete-element, text-edit
+actor: user
+note: Dismisses "Line cook, full time" as not interesting; it is removed and the count reads 1 of 4.
+---
+<div class="results" aria-busy="true"><article class="result" sid="r-4411"><h3 class="result__title"><a href="/jobs/4411">Line cook, part time</a></h3><p class="result__meta">Brasserie Lune · Ghent</p><button class="save" aria-pressed="false">Save</button></article><div class="result result--skeleton" sid="sk-1" aria-hidden="true"><div class="sk sk--title"></div><div class="sk sk--meta"></div></div><div class="result result--skeleton" sid="sk-2" aria-hidden="true"><div class="sk sk--title"></div><div class="sk sk--meta"></div></div><div class="result result--skeleton" sid="sk-3" aria-hidden="true"><div class="sk sk--title"></div><div class="sk sk--meta"></div></div><p class="results__count">1 of 4 loaded</p></div>
+
+--- edit: agent-renames-skeleton-classes
+kind: attr-change
+actor: agent
+note: An agent renames the skeleton bar classes to skeleton-line, the same change on all three identical placeholders.
+---
+<div class="results" aria-busy="true"><article class="result" sid="r-4410"><h3 class="result__title"><a href="/jobs/4410">Line cook, full time</a></h3><p class="result__meta">Brasserie Lune · Ghent</p><button class="save" aria-pressed="false">Save</button></article><article class="result" sid="r-4411"><h3 class="result__title"><a href="/jobs/4411">Line cook, part time</a></h3><p class="result__meta">Brasserie Lune · Ghent</p><button class="save" aria-pressed="false">Save</button></article><div class="result result--skeleton" sid="sk-1" aria-hidden="true"><div class="skeleton-line skeleton-line--wide"></div><div class="skeleton-line skeleton-line--narrow"></div></div><div class="result result--skeleton" sid="sk-2" aria-hidden="true"><div class="skeleton-line skeleton-line--wide"></div><div class="skeleton-line skeleton-line--narrow"></div></div><div class="result result--skeleton" sid="sk-3" aria-hidden="true"><div class="skeleton-line skeleton-line--wide"></div><div class="skeleton-line skeleton-line--narrow"></div></div><p class="results__count">2 of 5 loaded</p></div>
+
+--- edit: swap-two-results
+kind: reorder
+actor: user
+note: Changes the sort to "newest first", which puts the part-time result above the full-time one; the skeletons stay below.
+---
+<div class="results" aria-busy="true"><article class="result" sid="r-4411"><h3 class="result__title"><a href="/jobs/4411">Line cook, part time</a></h3><p class="result__meta">Brasserie Lune · Ghent</p><button class="save" aria-pressed="false">Save</button></article><article class="result" sid="r-4410"><h3 class="result__title"><a href="/jobs/4410">Line cook, full time</a></h3><p class="result__meta">Brasserie Lune · Ghent</p><button class="save" aria-pressed="false">Save</button></article><div class="result result--skeleton" sid="sk-1" aria-hidden="true"><div class="sk sk--title"></div><div class="sk sk--meta"></div></div><div class="result result--skeleton" sid="sk-2" aria-hidden="true"><div class="sk sk--title"></div><div class="sk sk--meta"></div></div><div class="result result--skeleton" sid="sk-3" aria-hidden="true"><div class="sk sk--title"></div><div class="sk sk--meta"></div></div><p class="results__count">2 of 5 loaded</p></div>
+
+--- both: save-part-time-job + agent-renames-skeleton-classes
+<div class="results" aria-busy="true"><article class="result" sid="r-4410"><h3 class="result__title"><a href="/jobs/4410">Line cook, full time</a></h3><p class="result__meta">Brasserie Lune · Ghent</p><button class="save" aria-pressed="false">Save</button></article><article class="result" sid="r-4411"><h3 class="result__title"><a href="/jobs/4411">Line cook, part time</a></h3><p class="result__meta">Brasserie Lune · Ghent</p><button class="save" aria-pressed="true">Saved</button></article><div class="result result--skeleton" sid="sk-1" aria-hidden="true"><div class="skeleton-line skeleton-line--wide"></div><div class="skeleton-line skeleton-line--narrow"></div></div><div class="result result--skeleton" sid="sk-2" aria-hidden="true"><div class="skeleton-line skeleton-line--wide"></div><div class="skeleton-line skeleton-line--narrow"></div></div><div class="result result--skeleton" sid="sk-3" aria-hidden="true"><div class="skeleton-line skeleton-line--wide"></div><div class="skeleton-line skeleton-line--narrow"></div></div><p class="results__count">2 of 5 loaded</p></div>
+
+=== base: rsvp-blank-guest-rows
+context: An RSVP form with one filled guest row and four identical blank rows, each with a name input, a diet select and a remove button.
+tags: near-identical-siblings, blank-placeholders, forms, form-state, pretty-printed, derived-counts
+
+--- before
+<form class="guests" action="/rsvp" method="post">
+  <fieldset class="guests__party">
+    <legend>Who is coming?</legend>
+    <ol class="guests__rows">
+      <li class="guest" sid="g-1"><label>Name <input type="text" name="guest[]" value="Marisol Vega"></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-2"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-3"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-4"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-5"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+    </ol>
+    <button type="button" class="guests__add">Add another guest</button>
+  </fieldset>
+  <p class="guests__count">1 guest</p>
+</form>
+
+--- edit: type-name-in-row-3
+kind: form-state, text-edit
+actor: user
+note: Types "Tomasz Wójcik" into the third row (the second blank one); the form writes the value attribute and the count says 2 guests.
+---
+<form class="guests" action="/rsvp" method="post">
+  <fieldset class="guests__party">
+    <legend>Who is coming?</legend>
+    <ol class="guests__rows">
+      <li class="guest" sid="g-1"><label>Name <input type="text" name="guest[]" value="Marisol Vega"></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-2"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-3"><label>Name <input type="text" name="guest[]" value="Tomasz Wójcik"></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-4"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-5"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+    </ol>
+    <button type="button" class="guests__add">Add another guest</button>
+  </fieldset>
+  <p class="guests__count">2 guests</p>
+</form>
+
+--- edit: remove-blank-row-2
+kind: delete-element
+actor: user
+note: Clicks × on the second row, the first of the four identical blank rows.
+---
+<form class="guests" action="/rsvp" method="post">
+  <fieldset class="guests__party">
+    <legend>Who is coming?</legend>
+    <ol class="guests__rows">
+      <li class="guest" sid="g-1"><label>Name <input type="text" name="guest[]" value="Marisol Vega"></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-3"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-4"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-5"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+    </ol>
+    <button type="button" class="guests__add">Add another guest</button>
+  </fieldset>
+  <p class="guests__count">1 guest</p>
+</form>
+
+--- edit: add-another-blank-row
+kind: insert-element
+actor: user
+note: Clicks "Add another guest", which appends a sixth row identical to the other blank rows.
+---
+<form class="guests" action="/rsvp" method="post">
+  <fieldset class="guests__party">
+    <legend>Who is coming?</legend>
+    <ol class="guests__rows">
+      <li class="guest" sid="g-1"><label>Name <input type="text" name="guest[]" value="Marisol Vega"></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-2"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-3"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-4"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-5"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-6"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+    </ol>
+    <button type="button" class="guests__add">Add another guest</button>
+  </fieldset>
+  <p class="guests__count">1 guest</p>
+</form>
+
+--- edit: vegan-for-first-guest
+kind: form-state
+actor: user
+note: Chooses Vegan for Marisol; selected moves to the Vegan option in the first row.
+---
+<form class="guests" action="/rsvp" method="post">
+  <fieldset class="guests__party">
+    <legend>Who is coming?</legend>
+    <ol class="guests__rows">
+      <li class="guest" sid="g-1"><label>Name <input type="text" name="guest[]" value="Marisol Vega"></label><select name="diet[]" aria-label="Diet"><option>Any</option><option>Vegetarian</option><option selected>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-2"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-3"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-4"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-5"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+    </ol>
+    <button type="button" class="guests__add">Add another guest</button>
+  </fieldset>
+  <p class="guests__count">1 guest</p>
+</form>
+
+--- edit: agent-trims-blank-rows
+kind: delete-element
+actor: agent
+note: An agent "tidies" the form by deleting the third, fourth and fifth rows, leaving a single blank row.
+---
+<form class="guests" action="/rsvp" method="post">
+  <fieldset class="guests__party">
+    <legend>Who is coming?</legend>
+    <ol class="guests__rows">
+      <li class="guest" sid="g-1"><label>Name <input type="text" name="guest[]" value="Marisol Vega"></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-2"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+    </ol>
+    <button type="button" class="guests__add">Add another guest</button>
+  </fieldset>
+  <p class="guests__count">1 guest</p>
+</form>
+
+--- edit: editor-renames-field-names
+kind: attr-change
+actor: editor
+note: A developer renames the field names to guests[][name] and guests[][diet] with find-and-replace, touching every row.
+---
+<form class="guests" action="/rsvp" method="post">
+  <fieldset class="guests__party">
+    <legend>Who is coming?</legend>
+    <ol class="guests__rows">
+      <li class="guest" sid="g-1"><label>Name <input type="text" name="guests[][name]" value="Marisol Vega"></label><select name="guests[][diet]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-2"><label>Name <input type="text" name="guests[][name]" value=""></label><select name="guests[][diet]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-3"><label>Name <input type="text" name="guests[][name]" value=""></label><select name="guests[][diet]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-4"><label>Name <input type="text" name="guests[][name]" value=""></label><select name="guests[][diet]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-5"><label>Name <input type="text" name="guests[][name]" value=""></label><select name="guests[][diet]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+    </ol>
+    <button type="button" class="guests__add">Add another guest</button>
+  </fieldset>
+  <p class="guests__count">1 guest</p>
+</form>
+
+--- both: type-name-in-row-3 + vegan-for-first-guest
+<form class="guests" action="/rsvp" method="post">
+  <fieldset class="guests__party">
+    <legend>Who is coming?</legend>
+    <ol class="guests__rows">
+      <li class="guest" sid="g-1"><label>Name <input type="text" name="guest[]" value="Marisol Vega"></label><select name="diet[]" aria-label="Diet"><option>Any</option><option>Vegetarian</option><option selected>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-2"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-3"><label>Name <input type="text" name="guest[]" value="Tomasz Wójcik"></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-4"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+      <li class="guest" sid="g-5"><label>Name <input type="text" name="guest[]" value=""></label><select name="diet[]" aria-label="Diet"><option selected>Any</option><option>Vegetarian</option><option>Vegan</option></select><button type="button" class="guest__remove" aria-label="Remove guest">×</button></li>
+    </ol>
+    <button type="button" class="guests__add">Add another guest</button>
+  </fieldset>
+  <p class="guests__count">2 guests</p>
+</form>
+
+=== base: gym-terms-duplicate-clauses
+context: Membership terms page of a climbing gym, edited through a CMS: a numbered list of clauses containing one exact duplicate pair and one pair that differs by a single digit.
+tags: near-identical-siblings, identical-siblings, inline-formatting, pretty-printed, numbers
+
+--- before
+<article class="terms">
+  <h2>Membership terms</h2>
+  <ol class="clauses">
+    <li class="clause" sid="cl-1"><p>Membership runs for twelve months from the date of payment.</p></li>
+    <li class="clause" sid="cl-2"><p>Members may bring one guest per visit.</p></li>
+    <li class="clause" sid="cl-3"><p>Members may bring one guest per visit.</p></li>
+    <li class="clause" sid="cl-4"><p>Guests must sign in at the front desk.</p></li>
+    <li class="clause" sid="cl-5"><p>Lockers are emptied every night at 23:00.</p></li>
+    <li class="clause" sid="cl-6"><p>Lockers are emptied every night at 23:30.</p></li>
+  </ol>
+  <p class="terms__updated">Last updated 3 November 2026</p>
+</article>
+
+--- edit: editor-deletes-second-copy
+kind: delete-element
+actor: editor
+note: A developer notices the duplicated guest clause in the source and deletes the second copy.
+---
+<article class="terms">
+  <h2>Membership terms</h2>
+  <ol class="clauses">
+    <li class="clause" sid="cl-1"><p>Membership runs for twelve months from the date of payment.</p></li>
+    <li class="clause" sid="cl-2"><p>Members may bring one guest per visit.</p></li>
+    <li class="clause" sid="cl-4"><p>Guests must sign in at the front desk.</p></li>
+    <li class="clause" sid="cl-5"><p>Lockers are emptied every night at 23:00.</p></li>
+    <li class="clause" sid="cl-6"><p>Lockers are emptied every night at 23:30.</p></li>
+  </ol>
+  <p class="terms__updated">Last updated 3 November 2026</p>
+</article>
+
+--- edit: lawyer-rewords-second-copy
+kind: text-edit
+actor: user
+note: At the same time the gym's lawyer, in the CMS, rewords the second copy to allow up to two guests.
+---
+<article class="terms">
+  <h2>Membership terms</h2>
+  <ol class="clauses">
+    <li class="clause" sid="cl-1"><p>Membership runs for twelve months from the date of payment.</p></li>
+    <li class="clause" sid="cl-2"><p>Members may bring one guest per visit.</p></li>
+    <li class="clause" sid="cl-3"><p>Members may bring up to two guests per visit.</p></li>
+    <li class="clause" sid="cl-4"><p>Guests must sign in at the front desk.</p></li>
+    <li class="clause" sid="cl-5"><p>Lockers are emptied every night at 23:00.</p></li>
+    <li class="clause" sid="cl-6"><p>Lockers are emptied every night at 23:30.</p></li>
+  </ol>
+  <p class="terms__updated">Last updated 3 November 2026</p>
+</article>
+
+--- edit: agent-dedupes-and-merges-lockers
+kind: multi, delete-element, text-edit
+actor: agent
+note: An agent removes the first copy of the guest clause (keeping the second), deletes the 23:00 locker clause in favour of the 23:30 one, and updates the date.
+---
+<article class="terms">
+  <h2>Membership terms</h2>
+  <ol class="clauses">
+    <li class="clause" sid="cl-1"><p>Membership runs for twelve months from the date of payment.</p></li>
+    <li class="clause" sid="cl-3"><p>Members may bring one guest per visit.</p></li>
+    <li class="clause" sid="cl-4"><p>Guests must sign in at the front desk.</p></li>
+    <li class="clause" sid="cl-6"><p>Lockers are emptied every night at 23:30.</p></li>
+  </ol>
+  <p class="terms__updated">Last updated 11 December 2026</p>
+</article>
+
+--- edit: enter-adds-age-rule
+kind: split-block, text-insert
+actor: user
+note: Puts the caret at the end of the sign-in clause, presses Enter and types a second paragraph, so that clause now holds two paragraphs.
+---
+<article class="terms">
+  <h2>Membership terms</h2>
+  <ol class="clauses">
+    <li class="clause" sid="cl-1"><p>Membership runs for twelve months from the date of payment.</p></li>
+    <li class="clause" sid="cl-2"><p>Members may bring one guest per visit.</p></li>
+    <li class="clause" sid="cl-3"><p>Members may bring one guest per visit.</p></li>
+    <li class="clause" sid="cl-4"><p>Guests must sign in at the front desk.</p><p>Guests must be 18 or over.</p></li>
+    <li class="clause" sid="cl-5"><p>Lockers are emptied every night at 23:00.</p></li>
+    <li class="clause" sid="cl-6"><p>Lockers are emptied every night at 23:30.</p></li>
+  </ol>
+  <p class="terms__updated">Last updated 3 November 2026</p>
+</article>
+
+--- edit: cms-numbers-clauses
+kind: attr-change
+actor: app
+note: On save the CMS writes a data-clause number on every clause.
+---
+<article class="terms">
+  <h2>Membership terms</h2>
+  <ol class="clauses">
+    <li class="clause" data-clause="1" sid="cl-1"><p>Membership runs for twelve months from the date of payment.</p></li>
+    <li class="clause" data-clause="2" sid="cl-2"><p>Members may bring one guest per visit.</p></li>
+    <li class="clause" data-clause="3" sid="cl-3"><p>Members may bring one guest per visit.</p></li>
+    <li class="clause" data-clause="4" sid="cl-4"><p>Guests must sign in at the front desk.</p></li>
+    <li class="clause" data-clause="5" sid="cl-5"><p>Lockers are emptied every night at 23:00.</p></li>
+    <li class="clause" data-clause="6" sid="cl-6"><p>Lockers are emptied every night at 23:30.</p></li>
+  </ol>
+  <p class="terms__updated">Last updated 3 November 2026</p>
+</article>
+
+--- edit: bold-first-locker-time
+kind: format-inline
+actor: user
+note: Selects "23:00" in the first locker clause and presses Ctrl+B; the browser wraps it in a b element.
+---
+<article class="terms">
+  <h2>Membership terms</h2>
+  <ol class="clauses">
+    <li class="clause" sid="cl-1"><p>Membership runs for twelve months from the date of payment.</p></li>
+    <li class="clause" sid="cl-2"><p>Members may bring one guest per visit.</p></li>
+    <li class="clause" sid="cl-3"><p>Members may bring one guest per visit.</p></li>
+    <li class="clause" sid="cl-4"><p>Guests must sign in at the front desk.</p></li>
+    <li class="clause" sid="cl-5"><p>Lockers are emptied every night at <b>23:00</b>.</p></li>
+    <li class="clause" sid="cl-6"><p>Lockers are emptied every night at 23:30.</p></li>
+  </ol>
+  <p class="terms__updated">Last updated 3 November 2026</p>
+</article>
+
+--- both: lawyer-rewords-second-copy + bold-first-locker-time
+<article class="terms">
+  <h2>Membership terms</h2>
+  <ol class="clauses">
+    <li class="clause" sid="cl-1"><p>Membership runs for twelve months from the date of payment.</p></li>
+    <li class="clause" sid="cl-2"><p>Members may bring one guest per visit.</p></li>
+    <li class="clause" sid="cl-3"><p>Members may bring up to two guests per visit.</p></li>
+    <li class="clause" sid="cl-4"><p>Guests must sign in at the front desk.</p></li>
+    <li class="clause" sid="cl-5"><p>Lockers are emptied every night at <b>23:00</b>.</p></li>
+    <li class="clause" sid="cl-6"><p>Lockers are emptied every night at 23:30.</p></li>
+  </ol>
+  <p class="terms__updated">Last updated 3 November 2026</p>
+</article>
+
+=== base: hex-bolt-size-variants
+context: Size picker on a hardware shop product page: radio-button variants of the same hex bolt whose labels differ by one digit, with a box price that follows the selection.
+tags: near-identical-siblings, forms, form-state, compact, utility-classes, numbers
+
+--- before
+<form class="buy"><fieldset class="variants grid grid-cols-2 gap-2"><legend class="text-sm font-medium">Size</legend>
+<label class="variant rounded border p-2" sid="v-m6-20"><input type="radio" name="size" value="M6x20" checked> <span class="variant__name">Hex bolt M6×20</span> <span class="variant__price">€0.18</span></label>
+<label class="variant rounded border p-2" sid="v-m6-25"><input type="radio" name="size" value="M6x25"> <span class="variant__name">Hex bolt M6×25</span> <span class="variant__price">€0.19</span></label>
+<label class="variant rounded border p-2" sid="v-m8-20"><input type="radio" name="size" value="M8x20"> <span class="variant__name">Hex bolt M8×20</span> <span class="variant__price">€0.27</span></label>
+<label class="variant rounded border p-2" sid="v-m8-25"><input type="radio" name="size" value="M8x25"> <span class="variant__name">Hex bolt M8×25</span> <span class="variant__price">€0.29</span></label>
+<label class="variant rounded border p-2" sid="v-m8-30"><input type="radio" name="size" value="M8x30"> <span class="variant__name">Hex bolt M8×30</span> <span class="variant__price">€0.31</span></label>
+</fieldset><p class="buy__total">Box of 100: <output>€18.00</output></p></form>
+
+--- edit: select-m8x25
+kind: form-state, text-edit
+actor: user
+note: Picks M8×25; the checked attribute moves to that radio and the box price becomes €29.00.
+---
+<form class="buy"><fieldset class="variants grid grid-cols-2 gap-2"><legend class="text-sm font-medium">Size</legend>
+<label class="variant rounded border p-2" sid="v-m6-20"><input type="radio" name="size" value="M6x20"> <span class="variant__name">Hex bolt M6×20</span> <span class="variant__price">€0.18</span></label>
+<label class="variant rounded border p-2" sid="v-m6-25"><input type="radio" name="size" value="M6x25"> <span class="variant__name">Hex bolt M6×25</span> <span class="variant__price">€0.19</span></label>
+<label class="variant rounded border p-2" sid="v-m8-20"><input type="radio" name="size" value="M8x20"> <span class="variant__name">Hex bolt M8×20</span> <span class="variant__price">€0.27</span></label>
+<label class="variant rounded border p-2" sid="v-m8-25"><input type="radio" name="size" value="M8x25" checked> <span class="variant__name">Hex bolt M8×25</span> <span class="variant__price">€0.29</span></label>
+<label class="variant rounded border p-2" sid="v-m8-30"><input type="radio" name="size" value="M8x30"> <span class="variant__name">Hex bolt M8×30</span> <span class="variant__price">€0.31</span></label>
+</fieldset><p class="buy__total">Box of 100: <output>€29.00</output></p></form>
+
+--- edit: select-m6x25-other-tab
+kind: form-state, text-edit
+actor: user
+note: In another tab the same customer picks M6×25 instead, one digit away from the default.
+---
+<form class="buy"><fieldset class="variants grid grid-cols-2 gap-2"><legend class="text-sm font-medium">Size</legend>
+<label class="variant rounded border p-2" sid="v-m6-20"><input type="radio" name="size" value="M6x20"> <span class="variant__name">Hex bolt M6×20</span> <span class="variant__price">€0.18</span></label>
+<label class="variant rounded border p-2" sid="v-m6-25"><input type="radio" name="size" value="M6x25" checked> <span class="variant__name">Hex bolt M6×25</span> <span class="variant__price">€0.19</span></label>
+<label class="variant rounded border p-2" sid="v-m8-20"><input type="radio" name="size" value="M8x20"> <span class="variant__name">Hex bolt M8×20</span> <span class="variant__price">€0.27</span></label>
+<label class="variant rounded border p-2" sid="v-m8-25"><input type="radio" name="size" value="M8x25"> <span class="variant__name">Hex bolt M8×25</span> <span class="variant__price">€0.29</span></label>
+<label class="variant rounded border p-2" sid="v-m8-30"><input type="radio" name="size" value="M8x30"> <span class="variant__name">Hex bolt M8×30</span> <span class="variant__price">€0.31</span></label>
+</fieldset><p class="buy__total">Box of 100: <output>€19.00</output></p></form>
+
+--- edit: m8x30-out-of-stock
+kind: attr-change, class-toggle
+actor: app
+note: Stock sync marks M8×30 as out of stock: its radio is disabled and its label is greyed with two classes.
+---
+<form class="buy"><fieldset class="variants grid grid-cols-2 gap-2"><legend class="text-sm font-medium">Size</legend>
+<label class="variant rounded border p-2" sid="v-m6-20"><input type="radio" name="size" value="M6x20" checked> <span class="variant__name">Hex bolt M6×20</span> <span class="variant__price">€0.18</span></label>
+<label class="variant rounded border p-2" sid="v-m6-25"><input type="radio" name="size" value="M6x25"> <span class="variant__name">Hex bolt M6×25</span> <span class="variant__price">€0.19</span></label>
+<label class="variant rounded border p-2" sid="v-m8-20"><input type="radio" name="size" value="M8x20"> <span class="variant__name">Hex bolt M8×20</span> <span class="variant__price">€0.27</span></label>
+<label class="variant rounded border p-2" sid="v-m8-25"><input type="radio" name="size" value="M8x25"> <span class="variant__name">Hex bolt M8×25</span> <span class="variant__price">€0.29</span></label>
+<label class="variant rounded border p-2 is-out opacity-50" sid="v-m8-30"><input type="radio" name="size" value="M8x30" disabled> <span class="variant__name">Hex bolt M8×30</span> <span class="variant__price">€0.31</span></label>
+</fieldset><p class="buy__total">Box of 100: <output>€18.00</output></p></form>
+
+--- edit: agent-radios-to-select
+kind: retag, restructure
+actor: agent
+note: An agent replaces the radio group with a select whose options carry the same labels and prices, keeping the box price line.
+---
+<form class="buy"><label class="variants text-sm font-medium">Size <select name="size"><option value="M6x20" selected sid="v-m6-20">Hex bolt M6×20 · €0.18</option><option value="M6x25" sid="v-m6-25">Hex bolt M6×25 · €0.19</option><option value="M8x20" sid="v-m8-20">Hex bolt M8×20 · €0.27</option><option value="M8x25" sid="v-m8-25">Hex bolt M8×25 · €0.29</option><option value="M8x30" sid="v-m8-30">Hex bolt M8×30 · €0.31</option></select></label><p class="buy__total">Box of 100: <output>€18.00</output></p></form>
+
+--- edit: editor-m8x30-becomes-m8x35
+kind: text-edit, attr-change
+actor: editor
+note: The catalogue was wrong: a developer changes M8×30 to M8×35 in both the label and the radio value.
+---
+<form class="buy"><fieldset class="variants grid grid-cols-2 gap-2"><legend class="text-sm font-medium">Size</legend>
+<label class="variant rounded border p-2" sid="v-m6-20"><input type="radio" name="size" value="M6x20" checked> <span class="variant__name">Hex bolt M6×20</span> <span class="variant__price">€0.18</span></label>
+<label class="variant rounded border p-2" sid="v-m6-25"><input type="radio" name="size" value="M6x25"> <span class="variant__name">Hex bolt M6×25</span> <span class="variant__price">€0.19</span></label>
+<label class="variant rounded border p-2" sid="v-m8-20"><input type="radio" name="size" value="M8x20"> <span class="variant__name">Hex bolt M8×20</span> <span class="variant__price">€0.27</span></label>
+<label class="variant rounded border p-2" sid="v-m8-25"><input type="radio" name="size" value="M8x25"> <span class="variant__name">Hex bolt M8×25</span> <span class="variant__price">€0.29</span></label>
+<label class="variant rounded border p-2" sid="v-m8-30"><input type="radio" name="size" value="M8x35"> <span class="variant__name">Hex bolt M8×35</span> <span class="variant__price">€0.31</span></label>
+</fieldset><p class="buy__total">Box of 100: <output>€18.00</output></p></form>
+
+--- edit: sort-largest-first
+kind: reorder
+actor: user
+note: Switches the sort to "largest first", which reverses the order of the variants.
+---
+<form class="buy"><fieldset class="variants grid grid-cols-2 gap-2"><legend class="text-sm font-medium">Size</legend>
+<label class="variant rounded border p-2" sid="v-m8-30"><input type="radio" name="size" value="M8x30"> <span class="variant__name">Hex bolt M8×30</span> <span class="variant__price">€0.31</span></label>
+<label class="variant rounded border p-2" sid="v-m8-25"><input type="radio" name="size" value="M8x25"> <span class="variant__name">Hex bolt M8×25</span> <span class="variant__price">€0.29</span></label>
+<label class="variant rounded border p-2" sid="v-m8-20"><input type="radio" name="size" value="M8x20"> <span class="variant__name">Hex bolt M8×20</span> <span class="variant__price">€0.27</span></label>
+<label class="variant rounded border p-2" sid="v-m6-25"><input type="radio" name="size" value="M6x25"> <span class="variant__name">Hex bolt M6×25</span> <span class="variant__price">€0.19</span></label>
+<label class="variant rounded border p-2" sid="v-m6-20"><input type="radio" name="size" value="M6x20" checked> <span class="variant__name">Hex bolt M6×20</span> <span class="variant__price">€0.18</span></label>
+</fieldset><p class="buy__total">Box of 100: <output>€18.00</output></p></form>
+
+--- both: m8x30-out-of-stock + select-m6x25-other-tab
+<form class="buy"><fieldset class="variants grid grid-cols-2 gap-2"><legend class="text-sm font-medium">Size</legend>
+<label class="variant rounded border p-2" sid="v-m6-20"><input type="radio" name="size" value="M6x20"> <span class="variant__name">Hex bolt M6×20</span> <span class="variant__price">€0.18</span></label>
+<label class="variant rounded border p-2" sid="v-m6-25"><input type="radio" name="size" value="M6x25" checked> <span class="variant__name">Hex bolt M6×25</span> <span class="variant__price">€0.19</span></label>
+<label class="variant rounded border p-2" sid="v-m8-20"><input type="radio" name="size" value="M8x20"> <span class="variant__name">Hex bolt M8×20</span> <span class="variant__price">€0.27</span></label>
+<label class="variant rounded border p-2" sid="v-m8-25"><input type="radio" name="size" value="M8x25"> <span class="variant__name">Hex bolt M8×25</span> <span class="variant__price">€0.29</span></label>
+<label class="variant rounded border p-2 is-out opacity-50" sid="v-m8-30"><input type="radio" name="size" value="M8x30" disabled> <span class="variant__name">Hex bolt M8×30</span> <span class="variant__price">€0.31</span></label>
+</fieldset><p class="buy__total">Box of 100: <output>€19.00</output></p></form>
+
+=== base: top-five-empty-slots
+context: A "top five films" list on a profile page with one filled slot and four identical empty slots.
+tags: near-identical-siblings, minimal, identical-siblings, blank-placeholders
+
+--- before
+<ol class="picks" aria-label="Top films of 2026">
+  <li class="pick is-filled" sid="slot-1"><span class="pick__title">Perfect Days</span></li>
+  <li class="pick" sid="slot-2"></li>
+  <li class="pick" sid="slot-3"></li>
+  <li class="pick" sid="slot-4"></li>
+  <li class="pick" sid="slot-5"></li>
+</ol>
+
+--- edit: fill-slot-2-past-lives
+kind: insert-element, class-toggle
+actor: user
+note: Picks "Past Lives" for the second slot, the first empty one.
+---
+<ol class="picks" aria-label="Top films of 2026">
+  <li class="pick is-filled" sid="slot-1"><span class="pick__title">Perfect Days</span></li>
+  <li class="pick is-filled" sid="slot-2"><span class="pick__title">Past Lives</span></li>
+  <li class="pick" sid="slot-3"></li>
+  <li class="pick" sid="slot-4"></li>
+  <li class="pick" sid="slot-5"></li>
+</ol>
+
+--- edit: fill-slot-2-aftersun
+kind: insert-element, class-toggle
+actor: user
+note: On a phone at the same time, the same person picks "Aftersun" for that same second slot.
+---
+<ol class="picks" aria-label="Top films of 2026">
+  <li class="pick is-filled" sid="slot-1"><span class="pick__title">Perfect Days</span></li>
+  <li class="pick is-filled" sid="slot-2"><span class="pick__title">Aftersun</span></li>
+  <li class="pick" sid="slot-3"></li>
+  <li class="pick" sid="slot-4"></li>
+  <li class="pick" sid="slot-5"></li>
+</ol>
+
+--- edit: drag-filled-to-last
+kind: reorder
+actor: user
+note: Drags the filled first slot to the end, so the four empty slots come first.
+---
+<ol class="picks" aria-label="Top films of 2026">
+  <li class="pick" sid="slot-2"></li>
+  <li class="pick" sid="slot-3"></li>
+  <li class="pick" sid="slot-4"></li>
+  <li class="pick" sid="slot-5"></li>
+  <li class="pick is-filled" sid="slot-1"><span class="pick__title">Perfect Days</span></li>
+</ol>
+
+--- edit: remove-empty-slot-4
+kind: delete-element
+actor: user
+note: Removes the fourth slot, one of the identical empty ones, making it a top four.
+---
+<ol class="picks" aria-label="Top films of 2026">
+  <li class="pick is-filled" sid="slot-1"><span class="pick__title">Perfect Days</span></li>
+  <li class="pick" sid="slot-2"></li>
+  <li class="pick" sid="slot-3"></li>
+  <li class="pick" sid="slot-5"></li>
+</ol>
+
+--- edit: app-writes-ranks
+kind: attr-change
+actor: app
+note: The page script writes a data-rank number on every slot.
+---
+<ol class="picks" aria-label="Top films of 2026">
+  <li class="pick is-filled" data-rank="1" sid="slot-1"><span class="pick__title">Perfect Days</span></li>
+  <li class="pick" data-rank="2" sid="slot-2"></li>
+  <li class="pick" data-rank="3" sid="slot-3"></li>
+  <li class="pick" data-rank="4" sid="slot-4"></li>
+  <li class="pick" data-rank="5" sid="slot-5"></li>
+</ol>
+
+--- edit: agent-adds-placeholder-text
+kind: insert-element
+actor: agent
+note: An agent puts an "Add a film" placeholder span in every empty slot.
+---
+<ol class="picks" aria-label="Top films of 2026">
+  <li class="pick is-filled" sid="slot-1"><span class="pick__title">Perfect Days</span></li>
+  <li class="pick" sid="slot-2"><span class="pick__empty">Add a film</span></li>
+  <li class="pick" sid="slot-3"><span class="pick__empty">Add a film</span></li>
+  <li class="pick" sid="slot-4"><span class="pick__empty">Add a film</span></li>
+  <li class="pick" sid="slot-5"><span class="pick__empty">Add a film</span></li>
+</ol>
+
+--- both: fill-slot-2-past-lives + app-writes-ranks
+<ol class="picks" aria-label="Top films of 2026">
+  <li class="pick is-filled" data-rank="1" sid="slot-1"><span class="pick__title">Perfect Days</span></li>
+  <li class="pick is-filled" data-rank="2" sid="slot-2"><span class="pick__title">Past Lives</span></li>
+  <li class="pick" data-rank="3" sid="slot-3"></li>
+  <li class="pick" data-rank="4" sid="slot-4"></li>
+  <li class="pick" data-rank="5" sid="slot-5"></li>
+</ol>

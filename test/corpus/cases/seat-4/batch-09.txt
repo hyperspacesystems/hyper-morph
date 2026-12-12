@@ -1,0 +1,544 @@
+=== base: review-thread-skeleton-loading
+context: Comments panel on a document review page while loading: three grey skeleton rows inside a busy section, an empty count and a reply form underneath.
+tags: rerender, skeleton, loading-state, aria-state, repeated-siblings, pretty-printed
+
+--- before
+<section class="comments" aria-busy="true" data-state="loading" sid="comments">
+  <header class="comments__head" sid="c-head"><h2 sid="c-title">Comments</h2><span class="comments__count" sid="c-count"></span></header>
+  <ul class="thread" sid="thread">
+    <li class="comment comment--skeleton" aria-hidden="true" sid="sk-1"><span class="skeleton skeleton--avatar"></span><div class="comment__body"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--short"></span></div></li>
+    <li class="comment comment--skeleton" aria-hidden="true" sid="sk-2"><span class="skeleton skeleton--avatar"></span><div class="comment__body"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--short"></span></div></li>
+    <li class="comment comment--skeleton" aria-hidden="true" sid="sk-3"><span class="skeleton skeleton--avatar"></span><div class="comment__body"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--short"></span></div></li>
+  </ul>
+  <form class="composer" sid="composer">
+    <textarea name="body" rows="2" placeholder="Write a comment" sid="composer-text"></textarea>
+    <button type="submit" class="btn btn--primary" sid="post-btn">Post</button>
+  </form>
+</section>
+
+--- edit: comments-load
+kind: replace-subtree, attr-change, text-edit
+actor: app
+note: The comments arrive: the three skeleton rows are replaced by three real comments, the section is no longer busy and the count reads 3 comments.
+---
+<section class="comments" aria-busy="false" data-state="ready" sid="comments">
+  <header class="comments__head" sid="c-head"><h2 sid="c-title">Comments</h2><span class="comments__count" sid="c-count">3 comments</span></header>
+  <ul class="thread" sid="thread">
+    <li class="comment" data-key="c-101" sid="cm-1"><img class="avatar" src="/u/ines.jpg" alt="" width="32" height="32"><div class="comment__body"><p class="comment__meta"><strong>Ines Ferrari</strong> <time>2 hours ago</time></p><p class="comment__text">The totals on page 3 do not match the summary table.</p></div></li>
+    <li class="comment" data-key="c-102" sid="cm-2"><img class="avatar" src="/u/dev.jpg" alt="" width="32" height="32"><div class="comment__body"><p class="comment__meta"><strong>Dev Anand</strong> <time>1 hour ago</time></p><p class="comment__text">Fixed in the latest draft, please refresh.</p></div></li>
+    <li class="comment" data-key="c-103" sid="cm-3"><img class="avatar" src="/u/ines.jpg" alt="" width="32" height="32"><div class="comment__body"><p class="comment__meta"><strong>Ines Ferrari</strong> <time>45 minutes ago</time></p><p class="comment__text">Confirmed, thanks!</p></div></li>
+  </ul>
+  <form class="composer" sid="composer">
+    <textarea name="body" rows="2" placeholder="Write a comment" sid="composer-text"></textarea>
+    <button type="submit" class="btn btn--primary" sid="post-btn">Post</button>
+  </form>
+</section>
+
+--- edit: comments-fail-to-load
+kind: replace-subtree, attr-change
+actor: app
+note: The request fails: the skeleton rows are replaced by one error row with a Try again button, and the section is marked as an error.
+---
+<section class="comments" aria-busy="false" data-state="error" sid="comments">
+  <header class="comments__head" sid="c-head"><h2 sid="c-title">Comments</h2><span class="comments__count" sid="c-count"></span></header>
+  <ul class="thread" sid="thread">
+    <li class="comment comment--error" role="alert" sid="err"><p class="comment__text" sid="err-text">Comments could not be loaded.</p><button type="button" class="link" data-act="retry" sid="retry">Try again</button></li>
+  </ul>
+  <form class="composer" sid="composer">
+    <textarea name="body" rows="2" placeholder="Write a comment" sid="composer-text"></textarea>
+    <button type="submit" class="btn btn--primary" sid="post-btn">Post</button>
+  </form>
+</section>
+
+--- edit: type-reply-draft
+kind: form-state, text-insert
+actor: user
+note: Starts typing a reply into the textarea while the comments are still loading.
+---
+<section class="comments" aria-busy="true" data-state="loading" sid="comments">
+  <header class="comments__head" sid="c-head"><h2 sid="c-title">Comments</h2><span class="comments__count" sid="c-count"></span></header>
+  <ul class="thread" sid="thread">
+    <li class="comment comment--skeleton" aria-hidden="true" sid="sk-1"><span class="skeleton skeleton--avatar"></span><div class="comment__body"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--short"></span></div></li>
+    <li class="comment comment--skeleton" aria-hidden="true" sid="sk-2"><span class="skeleton skeleton--avatar"></span><div class="comment__body"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--short"></span></div></li>
+    <li class="comment comment--skeleton" aria-hidden="true" sid="sk-3"><span class="skeleton skeleton--avatar"></span><div class="comment__body"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--short"></span></div></li>
+  </ul>
+  <form class="composer" sid="composer">
+    <textarea name="body" rows="2" placeholder="Write a comment" sid="composer-text">Looks right to me, thanks for checking.</textarea>
+    <button type="submit" class="btn btn--primary" sid="post-btn">Post</button>
+  </form>
+</section>
+
+--- edit: agent-spinner-instead-of-skeleton
+kind: replace-subtree, delete-element, insert-element
+actor: agent
+note: An agent replaces the three skeleton rows with a single spinner row that says Loading comments.
+---
+<section class="comments" aria-busy="true" data-state="loading" sid="comments">
+  <header class="comments__head" sid="c-head"><h2 sid="c-title">Comments</h2><span class="comments__count" sid="c-count"></span></header>
+  <ul class="thread" sid="thread">
+    <li class="thread__loading" sid="loading"><span class="spinner" role="status">Loading comments</span></li>
+  </ul>
+  <form class="composer" sid="composer">
+    <textarea name="body" rows="2" placeholder="Write a comment" sid="composer-text"></textarea>
+    <button type="submit" class="btn btn--primary" sid="post-btn">Post</button>
+  </form>
+</section>
+
+--- edit: editor-rename-skeleton-classes
+kind: class-toggle, attr-change
+actor: editor
+note: A developer renames comment--skeleton to is-skeleton and skeleton--short to skeleton--w60 on every skeleton row.
+---
+<section class="comments" aria-busy="true" data-state="loading" sid="comments">
+  <header class="comments__head" sid="c-head"><h2 sid="c-title">Comments</h2><span class="comments__count" sid="c-count"></span></header>
+  <ul class="thread" sid="thread">
+    <li class="comment is-skeleton" aria-hidden="true" sid="sk-1"><span class="skeleton skeleton--avatar"></span><div class="comment__body"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--w60"></span></div></li>
+    <li class="comment is-skeleton" aria-hidden="true" sid="sk-2"><span class="skeleton skeleton--avatar"></span><div class="comment__body"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--w60"></span></div></li>
+    <li class="comment is-skeleton" aria-hidden="true" sid="sk-3"><span class="skeleton skeleton--avatar"></span><div class="comment__body"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--w60"></span></div></li>
+  </ul>
+  <form class="composer" sid="composer">
+    <textarea name="body" rows="2" placeholder="Write a comment" sid="composer-text"></textarea>
+    <button type="submit" class="btn btn--primary" sid="post-btn">Post</button>
+  </form>
+</section>
+
+--- edit: post-while-loading
+kind: insert-element, attr-change
+actor: user
+note: Posts a comment before the thread has loaded: a pending comment is appended after the skeleton rows and the Post button is disabled.
+---
+<section class="comments" aria-busy="true" data-state="loading" sid="comments">
+  <header class="comments__head" sid="c-head"><h2 sid="c-title">Comments</h2><span class="comments__count" sid="c-count"></span></header>
+  <ul class="thread" sid="thread">
+    <li class="comment comment--skeleton" aria-hidden="true" sid="sk-1"><span class="skeleton skeleton--avatar"></span><div class="comment__body"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--short"></span></div></li>
+    <li class="comment comment--skeleton" aria-hidden="true" sid="sk-2"><span class="skeleton skeleton--avatar"></span><div class="comment__body"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--short"></span></div></li>
+    <li class="comment comment--skeleton" aria-hidden="true" sid="sk-3"><span class="skeleton skeleton--avatar"></span><div class="comment__body"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--short"></span></div></li>
+    <li class="comment comment--pending" data-key="tmp-1" aria-busy="true" sid="cm-new"><img class="avatar" src="/u/marta.jpg" alt="" width="32" height="32"><div class="comment__body"><p class="comment__meta"><strong>Marta Quinn</strong> <time>just now</time></p><p class="comment__text">Is the appendix included in the count?</p></div></li>
+  </ul>
+  <form class="composer" sid="composer">
+    <textarea name="body" rows="2" placeholder="Write a comment" sid="composer-text"></textarea>
+    <button type="submit" class="btn btn--primary" disabled sid="post-btn">Post</button>
+  </form>
+</section>
+
+--- both: type-reply-draft + comments-load
+<section class="comments" aria-busy="false" data-state="ready" sid="comments">
+  <header class="comments__head" sid="c-head"><h2 sid="c-title">Comments</h2><span class="comments__count" sid="c-count">3 comments</span></header>
+  <ul class="thread" sid="thread">
+    <li class="comment" data-key="c-101" sid="cm-1"><img class="avatar" src="/u/ines.jpg" alt="" width="32" height="32"><div class="comment__body"><p class="comment__meta"><strong>Ines Ferrari</strong> <time>2 hours ago</time></p><p class="comment__text">The totals on page 3 do not match the summary table.</p></div></li>
+    <li class="comment" data-key="c-102" sid="cm-2"><img class="avatar" src="/u/dev.jpg" alt="" width="32" height="32"><div class="comment__body"><p class="comment__meta"><strong>Dev Anand</strong> <time>1 hour ago</time></p><p class="comment__text">Fixed in the latest draft, please refresh.</p></div></li>
+    <li class="comment" data-key="c-103" sid="cm-3"><img class="avatar" src="/u/ines.jpg" alt="" width="32" height="32"><div class="comment__body"><p class="comment__meta"><strong>Ines Ferrari</strong> <time>45 minutes ago</time></p><p class="comment__text">Confirmed, thanks!</p></div></li>
+  </ul>
+  <form class="composer" sid="composer">
+    <textarea name="body" rows="2" placeholder="Write a comment" sid="composer-text">Looks right to me, thanks for checking.</textarea>
+    <button type="submit" class="btn btn--primary" sid="post-btn">Post</button>
+  </form>
+</section>
+
+=== base: garage-tasks-optimistic-item
+context: Task list for a small garage with an add form, three saved tasks and one optimistic task still marked as saving, plus a summary line that only counts saved tasks.
+tags: rerender, optimistic-ui, form-state, derived-values, aria-state, compact
+
+--- before
+<div class="todos" data-state="idle" sid="todos"><form class="todos__add" sid="add"><input type="text" name="title" placeholder="Add a task" aria-label="New task" sid="add-input"><button type="submit" class="btn" sid="add-btn">Add</button></form><ul class="todos__list" sid="list"><li class="todo" data-key="t-18" sid="t-18"><label><input type="checkbox"><span>Renew the van insurance</span></label><button type="button" class="icon-btn" aria-label="Delete task" sid="del-18">×</button></li><li class="todo" data-key="t-19" sid="t-19"><label><input type="checkbox"><span>Book the MOT test</span></label><button type="button" class="icon-btn" aria-label="Delete task" sid="del-19">×</button></li><li class="todo" data-key="t-20" sid="t-20"><label><input type="checkbox" checked><span>Order new tyres</span></label><button type="button" class="icon-btn" aria-label="Delete task" sid="del-20">×</button></li><li class="todo is-pending" data-key="tmp-7" aria-busy="true" sid="t-new"><label><input type="checkbox" disabled><span>Call the garage about the brakes</span></label><span class="todo__status" sid="st-new">Saving...</span></li></ul><p class="todos__summary" sid="summary">3 tasks, 1 done</p></div>
+
+--- edit: server-confirms-new-task
+kind: replace-subtree, attr-change, text-edit
+actor: app
+note: The server confirms the task: the pending item is replaced by a normal item with a real key and a delete button, and the summary counts 4 tasks.
+---
+<div class="todos" data-state="idle" sid="todos"><form class="todos__add" sid="add"><input type="text" name="title" placeholder="Add a task" aria-label="New task" sid="add-input"><button type="submit" class="btn" sid="add-btn">Add</button></form><ul class="todos__list" sid="list"><li class="todo" data-key="t-18" sid="t-18"><label><input type="checkbox"><span>Renew the van insurance</span></label><button type="button" class="icon-btn" aria-label="Delete task" sid="del-18">×</button></li><li class="todo" data-key="t-19" sid="t-19"><label><input type="checkbox"><span>Book the MOT test</span></label><button type="button" class="icon-btn" aria-label="Delete task" sid="del-19">×</button></li><li class="todo" data-key="t-20" sid="t-20"><label><input type="checkbox" checked><span>Order new tyres</span></label><button type="button" class="icon-btn" aria-label="Delete task" sid="del-20">×</button></li><li class="todo" data-key="t-21" sid="t-new"><label><input type="checkbox"><span>Call the garage about the brakes</span></label><button type="button" class="icon-btn" aria-label="Delete task" sid="del-new">×</button></li></ul><p class="todos__summary" sid="summary">4 tasks, 1 done</p></div>
+
+--- edit: server-rejects-new-task
+kind: delete-element, insert-element
+actor: app
+note: The server rejects the task: the pending item is removed and an error message appears under the list.
+---
+<div class="todos" data-state="idle" sid="todos"><form class="todos__add" sid="add"><input type="text" name="title" placeholder="Add a task" aria-label="New task" sid="add-input"><button type="submit" class="btn" sid="add-btn">Add</button></form><ul class="todos__list" sid="list"><li class="todo" data-key="t-18" sid="t-18"><label><input type="checkbox"><span>Renew the van insurance</span></label><button type="button" class="icon-btn" aria-label="Delete task" sid="del-18">×</button></li><li class="todo" data-key="t-19" sid="t-19"><label><input type="checkbox"><span>Book the MOT test</span></label><button type="button" class="icon-btn" aria-label="Delete task" sid="del-19">×</button></li><li class="todo" data-key="t-20" sid="t-20"><label><input type="checkbox" checked><span>Order new tyres</span></label><button type="button" class="icon-btn" aria-label="Delete task" sid="del-20">×</button></li></ul><p class="todos__error" role="alert" sid="err">Could not save "Call the garage about the brakes". Try again.</p><p class="todos__summary" sid="summary">3 tasks, 1 done</p></div>
+
+--- edit: tick-mot-test
+kind: form-state, text-edit
+actor: user
+note: Ticks the Book the MOT test task, so the checkbox gets a checked attribute and the summary counts 2 done.
+---
+<div class="todos" data-state="idle" sid="todos"><form class="todos__add" sid="add"><input type="text" name="title" placeholder="Add a task" aria-label="New task" sid="add-input"><button type="submit" class="btn" sid="add-btn">Add</button></form><ul class="todos__list" sid="list"><li class="todo" data-key="t-18" sid="t-18"><label><input type="checkbox"><span>Renew the van insurance</span></label><button type="button" class="icon-btn" aria-label="Delete task" sid="del-18">×</button></li><li class="todo" data-key="t-19" sid="t-19"><label><input type="checkbox" checked><span>Book the MOT test</span></label><button type="button" class="icon-btn" aria-label="Delete task" sid="del-19">×</button></li><li class="todo" data-key="t-20" sid="t-20"><label><input type="checkbox" checked><span>Order new tyres</span></label><button type="button" class="icon-btn" aria-label="Delete task" sid="del-20">×</button></li><li class="todo is-pending" data-key="tmp-7" aria-busy="true" sid="t-new"><label><input type="checkbox" disabled><span>Call the garage about the brakes</span></label><span class="todo__status" sid="st-new">Saving...</span></li></ul><p class="todos__summary" sid="summary">3 tasks, 2 done</p></div>
+
+--- edit: delete-van-insurance
+kind: delete-element, text-edit
+actor: user
+note: Deletes the Renew the van insurance task, and the summary drops to 2 tasks.
+---
+<div class="todos" data-state="idle" sid="todos"><form class="todos__add" sid="add"><input type="text" name="title" placeholder="Add a task" aria-label="New task" sid="add-input"><button type="submit" class="btn" sid="add-btn">Add</button></form><ul class="todos__list" sid="list"><li class="todo" data-key="t-19" sid="t-19"><label><input type="checkbox"><span>Book the MOT test</span></label><button type="button" class="icon-btn" aria-label="Delete task" sid="del-19">×</button></li><li class="todo" data-key="t-20" sid="t-20"><label><input type="checkbox" checked><span>Order new tyres</span></label><button type="button" class="icon-btn" aria-label="Delete task" sid="del-20">×</button></li><li class="todo is-pending" data-key="tmp-7" aria-busy="true" sid="t-new"><label><input type="checkbox" disabled><span>Call the garage about the brakes</span></label><span class="todo__status" sid="st-new">Saving...</span></li></ul><p class="todos__summary" sid="summary">2 tasks, 1 done</p></div>
+
+--- edit: agent-due-dates
+kind: insert-element, text-edit
+actor: agent
+note: An agent adds a due date label before the delete button on the first two tasks and renames the Add button to Add task.
+---
+<div class="todos" data-state="idle" sid="todos"><form class="todos__add" sid="add"><input type="text" name="title" placeholder="Add a task" aria-label="New task" sid="add-input"><button type="submit" class="btn" sid="add-btn">Add task</button></form><ul class="todos__list" sid="list"><li class="todo" data-key="t-18" sid="t-18"><label><input type="checkbox"><span>Renew the van insurance</span></label><span class="todo__due" sid="due-18">Fri 18 Dec</span><button type="button" class="icon-btn" aria-label="Delete task" sid="del-18">×</button></li><li class="todo" data-key="t-19" sid="t-19"><label><input type="checkbox"><span>Book the MOT test</span></label><span class="todo__due" sid="due-19">Mon 21 Dec</span><button type="button" class="icon-btn" aria-label="Delete task" sid="del-19">×</button></li><li class="todo" data-key="t-20" sid="t-20"><label><input type="checkbox" checked><span>Order new tyres</span></label><button type="button" class="icon-btn" aria-label="Delete task" sid="del-20">×</button></li><li class="todo is-pending" data-key="tmp-7" aria-busy="true" sid="t-new"><label><input type="checkbox" disabled><span>Call the garage about the brakes</span></label><span class="todo__status" sid="st-new">Saving...</span></li></ul><p class="todos__summary" sid="summary">3 tasks, 1 done</p></div>
+
+--- edit: editor-data-key-first
+kind: reformat
+actor: editor
+note: A developer puts data-key and aria-busy before class on every list item. Only the attribute order changes.
+---
+<div class="todos" data-state="idle" sid="todos"><form class="todos__add" sid="add"><input type="text" name="title" placeholder="Add a task" aria-label="New task" sid="add-input"><button type="submit" class="btn" sid="add-btn">Add</button></form><ul class="todos__list" sid="list"><li data-key="t-18" class="todo" sid="t-18"><label><input type="checkbox"><span>Renew the van insurance</span></label><button type="button" class="icon-btn" aria-label="Delete task" sid="del-18">×</button></li><li data-key="t-19" class="todo" sid="t-19"><label><input type="checkbox"><span>Book the MOT test</span></label><button type="button" class="icon-btn" aria-label="Delete task" sid="del-19">×</button></li><li data-key="t-20" class="todo" sid="t-20"><label><input type="checkbox" checked><span>Order new tyres</span></label><button type="button" class="icon-btn" aria-label="Delete task" sid="del-20">×</button></li><li data-key="tmp-7" aria-busy="true" class="todo is-pending" sid="t-new"><label><input type="checkbox" disabled><span>Call the garage about the brakes</span></label><span class="todo__status" sid="st-new">Saving...</span></li></ul><p class="todos__summary" sid="summary">3 tasks, 1 done</p></div>
+
+--- both: tick-mot-test + agent-due-dates
+<div class="todos" data-state="idle" sid="todos"><form class="todos__add" sid="add"><input type="text" name="title" placeholder="Add a task" aria-label="New task" sid="add-input"><button type="submit" class="btn" sid="add-btn">Add task</button></form><ul class="todos__list" sid="list"><li class="todo" data-key="t-18" sid="t-18"><label><input type="checkbox"><span>Renew the van insurance</span></label><span class="todo__due" sid="due-18">Fri 18 Dec</span><button type="button" class="icon-btn" aria-label="Delete task" sid="del-18">×</button></li><li class="todo" data-key="t-19" sid="t-19"><label><input type="checkbox" checked><span>Book the MOT test</span></label><span class="todo__due" sid="due-19">Mon 21 Dec</span><button type="button" class="icon-btn" aria-label="Delete task" sid="del-19">×</button></li><li class="todo" data-key="t-20" sid="t-20"><label><input type="checkbox" checked><span>Order new tyres</span></label><button type="button" class="icon-btn" aria-label="Delete task" sid="del-20">×</button></li><li class="todo is-pending" data-key="tmp-7" aria-busy="true" sid="t-new"><label><input type="checkbox" disabled><span>Call the garage about the brakes</span></label><span class="todo__status" sid="st-new">Saving...</span></li></ul><p class="todos__summary" sid="summary">3 tasks, 2 done</p></div>
+
+=== base: seedling-shelf-list-rerender
+context: Plant nursery shop shelf rendered by a script: four seedling cards with name, price, stock text and an add button, two of them for the same pepper in different pot sizes.
+tags: rerender, repeated-siblings, near-identical-cards, derived-values, pretty-printed
+
+--- before
+<section class="shelf" sid="shelf">
+  <header class="shelf__head" sid="sh-head"><h2 sid="sh-title">Spring seedlings</h2><span class="shelf__count" sid="sh-count">4 items</span></header>
+  <div class="shelf__list" data-render="1" sid="list">
+    <article class="sprout" data-sku="TOM-12" sid="p-tomato"><h3 class="sprout__name" sid="n-tomato">Sungold tomato</h3><p class="sprout__price" sid="pr-tomato">$4.50</p><p class="sprout__stock" sid="st-tomato">12 in stock</p><button type="button" class="btn btn--small" data-act="add" sid="add-tomato">Add to basket</button></article>
+    <article class="sprout" data-sku="BAS-03" sid="p-basil"><h3 class="sprout__name" sid="n-basil">Genovese basil</h3><p class="sprout__price" sid="pr-basil">$3.25</p><p class="sprout__stock" sid="st-basil">5 in stock</p><button type="button" class="btn btn--small" data-act="add" sid="add-basil">Add to basket</button></article>
+    <article class="sprout" data-sku="PEP-09" sid="p-jal9"><h3 class="sprout__name" sid="n-jal9">Jalapeno pepper, 9 cm pot</h3><p class="sprout__price" sid="pr-jal9">$4.00</p><p class="sprout__stock" sid="st-jal9">8 in stock</p><button type="button" class="btn btn--small" data-act="add" sid="add-jal9">Add to basket</button></article>
+    <article class="sprout" data-sku="PEP-13" sid="p-jal13"><h3 class="sprout__name" sid="n-jal13">Jalapeno pepper, 13 cm pot</h3><p class="sprout__price" sid="pr-jal13">$6.50</p><p class="sprout__stock" sid="st-jal13">Sold out</p><button type="button" class="btn btn--small" data-act="add" disabled sid="add-jal13">Sold out</button></article>
+  </div>
+</section>
+
+--- edit: script-rerenders-list
+kind: replace-subtree, reformat, wrap
+actor: app
+note: The list script re-renders the whole shelf with the same content: attributes appear in a different order, each card gets an inner wrapper div and the render counter goes up.
+---
+<section class="shelf" sid="shelf">
+  <header class="shelf__head" sid="sh-head"><h2 sid="sh-title">Spring seedlings</h2><span class="shelf__count" sid="sh-count">4 items</span></header>
+  <div class="shelf__list" data-render="2" sid="list">
+    <article data-sku="TOM-12" class="sprout" sid="p-tomato"><div class="sprout__inner"><h3 class="sprout__name" sid="n-tomato">Sungold tomato</h3><p class="sprout__price" sid="pr-tomato">$4.50</p><p class="sprout__stock" sid="st-tomato">12 in stock</p><button class="btn btn--small" type="button" data-act="add" sid="add-tomato">Add to basket</button></div></article>
+    <article data-sku="BAS-03" class="sprout" sid="p-basil"><div class="sprout__inner"><h3 class="sprout__name" sid="n-basil">Genovese basil</h3><p class="sprout__price" sid="pr-basil">$3.25</p><p class="sprout__stock" sid="st-basil">5 in stock</p><button class="btn btn--small" type="button" data-act="add" sid="add-basil">Add to basket</button></div></article>
+    <article data-sku="PEP-09" class="sprout" sid="p-jal9"><div class="sprout__inner"><h3 class="sprout__name" sid="n-jal9">Jalapeno pepper, 9 cm pot</h3><p class="sprout__price" sid="pr-jal9">$4.00</p><p class="sprout__stock" sid="st-jal9">8 in stock</p><button class="btn btn--small" type="button" data-act="add" sid="add-jal9">Add to basket</button></div></article>
+    <article data-sku="PEP-13" class="sprout" sid="p-jal13"><div class="sprout__inner"><h3 class="sprout__name" sid="n-jal13">Jalapeno pepper, 13 cm pot</h3><p class="sprout__price" sid="pr-jal13">$6.50</p><p class="sprout__stock" sid="st-jal13">Sold out</p><button class="btn btn--small" type="button" data-act="add" disabled sid="add-jal13">Sold out</button></div></article>
+  </div>
+</section>
+
+--- edit: tomato-stock-drops
+kind: text-edit
+actor: app
+note: Another customer buys a tomato plant, so the stock text for Sungold tomato goes from 12 to 11.
+---
+<section class="shelf" sid="shelf">
+  <header class="shelf__head" sid="sh-head"><h2 sid="sh-title">Spring seedlings</h2><span class="shelf__count" sid="sh-count">4 items</span></header>
+  <div class="shelf__list" data-render="1" sid="list">
+    <article class="sprout" data-sku="TOM-12" sid="p-tomato"><h3 class="sprout__name" sid="n-tomato">Sungold tomato</h3><p class="sprout__price" sid="pr-tomato">$4.50</p><p class="sprout__stock" sid="st-tomato">11 in stock</p><button type="button" class="btn btn--small" data-act="add" sid="add-tomato">Add to basket</button></article>
+    <article class="sprout" data-sku="BAS-03" sid="p-basil"><h3 class="sprout__name" sid="n-basil">Genovese basil</h3><p class="sprout__price" sid="pr-basil">$3.25</p><p class="sprout__stock" sid="st-basil">5 in stock</p><button type="button" class="btn btn--small" data-act="add" sid="add-basil">Add to basket</button></article>
+    <article class="sprout" data-sku="PEP-09" sid="p-jal9"><h3 class="sprout__name" sid="n-jal9">Jalapeno pepper, 9 cm pot</h3><p class="sprout__price" sid="pr-jal9">$4.00</p><p class="sprout__stock" sid="st-jal9">8 in stock</p><button type="button" class="btn btn--small" data-act="add" sid="add-jal9">Add to basket</button></article>
+    <article class="sprout" data-sku="PEP-13" sid="p-jal13"><h3 class="sprout__name" sid="n-jal13">Jalapeno pepper, 13 cm pot</h3><p class="sprout__price" sid="pr-jal13">$6.50</p><p class="sprout__stock" sid="st-jal13">Sold out</p><button type="button" class="btn btn--small" data-act="add" disabled sid="add-jal13">Sold out</button></article>
+  </div>
+</section>
+
+--- edit: add-basil-to-basket
+kind: form-state, text-edit, class-toggle
+actor: user
+note: Clicks Add to basket on the basil: the button becomes a disabled Added button and the stock text drops from 5 to 4.
+---
+<section class="shelf" sid="shelf">
+  <header class="shelf__head" sid="sh-head"><h2 sid="sh-title">Spring seedlings</h2><span class="shelf__count" sid="sh-count">4 items</span></header>
+  <div class="shelf__list" data-render="1" sid="list">
+    <article class="sprout" data-sku="TOM-12" sid="p-tomato"><h3 class="sprout__name" sid="n-tomato">Sungold tomato</h3><p class="sprout__price" sid="pr-tomato">$4.50</p><p class="sprout__stock" sid="st-tomato">12 in stock</p><button type="button" class="btn btn--small" data-act="add" sid="add-tomato">Add to basket</button></article>
+    <article class="sprout" data-sku="BAS-03" sid="p-basil"><h3 class="sprout__name" sid="n-basil">Genovese basil</h3><p class="sprout__price" sid="pr-basil">$3.25</p><p class="sprout__stock" sid="st-basil">4 in stock</p><button type="button" class="btn btn--small is-added" data-act="add" disabled sid="add-basil">Added</button></article>
+    <article class="sprout" data-sku="PEP-09" sid="p-jal9"><h3 class="sprout__name" sid="n-jal9">Jalapeno pepper, 9 cm pot</h3><p class="sprout__price" sid="pr-jal9">$4.00</p><p class="sprout__stock" sid="st-jal9">8 in stock</p><button type="button" class="btn btn--small" data-act="add" sid="add-jal9">Add to basket</button></article>
+    <article class="sprout" data-sku="PEP-13" sid="p-jal13"><h3 class="sprout__name" sid="n-jal13">Jalapeno pepper, 13 cm pot</h3><p class="sprout__price" sid="pr-jal13">$6.50</p><p class="sprout__stock" sid="st-jal13">Sold out</p><button type="button" class="btn btn--small" data-act="add" disabled sid="add-jal13">Sold out</button></article>
+  </div>
+</section>
+
+--- edit: sort-cheapest-first
+kind: reorder
+actor: user
+note: Sorts the shelf by price, lowest first: basil moves to the top and the 9 cm jalapeno moves above the tomato.
+---
+<section class="shelf" sid="shelf">
+  <header class="shelf__head" sid="sh-head"><h2 sid="sh-title">Spring seedlings</h2><span class="shelf__count" sid="sh-count">4 items</span></header>
+  <div class="shelf__list" data-render="1" sid="list">
+    <article class="sprout" data-sku="BAS-03" sid="p-basil"><h3 class="sprout__name" sid="n-basil">Genovese basil</h3><p class="sprout__price" sid="pr-basil">$3.25</p><p class="sprout__stock" sid="st-basil">5 in stock</p><button type="button" class="btn btn--small" data-act="add" sid="add-basil">Add to basket</button></article>
+    <article class="sprout" data-sku="PEP-09" sid="p-jal9"><h3 class="sprout__name" sid="n-jal9">Jalapeno pepper, 9 cm pot</h3><p class="sprout__price" sid="pr-jal9">$4.00</p><p class="sprout__stock" sid="st-jal9">8 in stock</p><button type="button" class="btn btn--small" data-act="add" sid="add-jal9">Add to basket</button></article>
+    <article class="sprout" data-sku="TOM-12" sid="p-tomato"><h3 class="sprout__name" sid="n-tomato">Sungold tomato</h3><p class="sprout__price" sid="pr-tomato">$4.50</p><p class="sprout__stock" sid="st-tomato">12 in stock</p><button type="button" class="btn btn--small" data-act="add" sid="add-tomato">Add to basket</button></article>
+    <article class="sprout" data-sku="PEP-13" sid="p-jal13"><h3 class="sprout__name" sid="n-jal13">Jalapeno pepper, 13 cm pot</h3><p class="sprout__price" sid="pr-jal13">$6.50</p><p class="sprout__stock" sid="st-jal13">Sold out</p><button type="button" class="btn btn--small" data-act="add" disabled sid="add-jal13">Sold out</button></article>
+  </div>
+</section>
+
+--- edit: agent-list-semantics-and-badge
+kind: retag, wrap, insert-element, multi
+actor: agent
+note: An agent turns the card container into an unordered list, wraps every card in a list item and adds a Low stock badge after the basil name.
+---
+<section class="shelf" sid="shelf">
+  <header class="shelf__head" sid="sh-head"><h2 sid="sh-title">Spring seedlings</h2><span class="shelf__count" sid="sh-count">4 items</span></header>
+  <ul class="shelf__list" data-render="1" sid="list">
+    <li class="shelf__item" sid="li-tomato"><article class="sprout" data-sku="TOM-12" sid="p-tomato"><h3 class="sprout__name" sid="n-tomato">Sungold tomato</h3><p class="sprout__price" sid="pr-tomato">$4.50</p><p class="sprout__stock" sid="st-tomato">12 in stock</p><button type="button" class="btn btn--small" data-act="add" sid="add-tomato">Add to basket</button></article></li>
+    <li class="shelf__item" sid="li-basil"><article class="sprout" data-sku="BAS-03" sid="p-basil"><h3 class="sprout__name" sid="n-basil">Genovese basil</h3><span class="badge" sid="badge-basil">Low stock</span><p class="sprout__price" sid="pr-basil">$3.25</p><p class="sprout__stock" sid="st-basil">5 in stock</p><button type="button" class="btn btn--small" data-act="add" sid="add-basil">Add to basket</button></article></li>
+    <li class="shelf__item" sid="li-jal9"><article class="sprout" data-sku="PEP-09" sid="p-jal9"><h3 class="sprout__name" sid="n-jal9">Jalapeno pepper, 9 cm pot</h3><p class="sprout__price" sid="pr-jal9">$4.00</p><p class="sprout__stock" sid="st-jal9">8 in stock</p><button type="button" class="btn btn--small" data-act="add" sid="add-jal9">Add to basket</button></article></li>
+    <li class="shelf__item" sid="li-jal13"><article class="sprout" data-sku="PEP-13" sid="p-jal13"><h3 class="sprout__name" sid="n-jal13">Jalapeno pepper, 13 cm pot</h3><p class="sprout__price" sid="pr-jal13">$6.50</p><p class="sprout__stock" sid="st-jal13">Sold out</p><button type="button" class="btn btn--small" data-act="add" disabled sid="add-jal13">Sold out</button></article></li>
+  </ul>
+</section>
+
+--- edit: editor-rename-sprout-to-seedling
+kind: class-toggle, attr-change
+actor: editor
+note: A developer renames the sprout class prefix to seedling on every card element.
+---
+<section class="shelf" sid="shelf">
+  <header class="shelf__head" sid="sh-head"><h2 sid="sh-title">Spring seedlings</h2><span class="shelf__count" sid="sh-count">4 items</span></header>
+  <div class="shelf__list" data-render="1" sid="list">
+    <article class="seedling" data-sku="TOM-12" sid="p-tomato"><h3 class="seedling__name" sid="n-tomato">Sungold tomato</h3><p class="seedling__price" sid="pr-tomato">$4.50</p><p class="seedling__stock" sid="st-tomato">12 in stock</p><button type="button" class="btn btn--small" data-act="add" sid="add-tomato">Add to basket</button></article>
+    <article class="seedling" data-sku="BAS-03" sid="p-basil"><h3 class="seedling__name" sid="n-basil">Genovese basil</h3><p class="seedling__price" sid="pr-basil">$3.25</p><p class="seedling__stock" sid="st-basil">5 in stock</p><button type="button" class="btn btn--small" data-act="add" sid="add-basil">Add to basket</button></article>
+    <article class="seedling" data-sku="PEP-09" sid="p-jal9"><h3 class="seedling__name" sid="n-jal9">Jalapeno pepper, 9 cm pot</h3><p class="seedling__price" sid="pr-jal9">$4.00</p><p class="seedling__stock" sid="st-jal9">8 in stock</p><button type="button" class="btn btn--small" data-act="add" sid="add-jal9">Add to basket</button></article>
+    <article class="seedling" data-sku="PEP-13" sid="p-jal13"><h3 class="seedling__name" sid="n-jal13">Jalapeno pepper, 13 cm pot</h3><p class="seedling__price" sid="pr-jal13">$6.50</p><p class="seedling__stock" sid="st-jal13">Sold out</p><button type="button" class="btn btn--small" data-act="add" disabled sid="add-jal13">Sold out</button></article>
+  </div>
+</section>
+
+--- both: tomato-stock-drops + sort-cheapest-first
+<section class="shelf" sid="shelf">
+  <header class="shelf__head" sid="sh-head"><h2 sid="sh-title">Spring seedlings</h2><span class="shelf__count" sid="sh-count">4 items</span></header>
+  <div class="shelf__list" data-render="1" sid="list">
+    <article class="sprout" data-sku="BAS-03" sid="p-basil"><h3 class="sprout__name" sid="n-basil">Genovese basil</h3><p class="sprout__price" sid="pr-basil">$3.25</p><p class="sprout__stock" sid="st-basil">5 in stock</p><button type="button" class="btn btn--small" data-act="add" sid="add-basil">Add to basket</button></article>
+    <article class="sprout" data-sku="PEP-09" sid="p-jal9"><h3 class="sprout__name" sid="n-jal9">Jalapeno pepper, 9 cm pot</h3><p class="sprout__price" sid="pr-jal9">$4.00</p><p class="sprout__stock" sid="st-jal9">8 in stock</p><button type="button" class="btn btn--small" data-act="add" sid="add-jal9">Add to basket</button></article>
+    <article class="sprout" data-sku="TOM-12" sid="p-tomato"><h3 class="sprout__name" sid="n-tomato">Sungold tomato</h3><p class="sprout__price" sid="pr-tomato">$4.50</p><p class="sprout__stock" sid="st-tomato">11 in stock</p><button type="button" class="btn btn--small" data-act="add" sid="add-tomato">Add to basket</button></article>
+    <article class="sprout" data-sku="PEP-13" sid="p-jal13"><h3 class="sprout__name" sid="n-jal13">Jalapeno pepper, 13 cm pot</h3><p class="sprout__price" sid="pr-jal13">$6.50</p><p class="sprout__stock" sid="st-jal13">Sold out</p><button type="button" class="btn btn--small" data-act="add" disabled sid="add-jal13">Sold out</button></article>
+  </div>
+</section>
+
+=== base: delivery-crew-chat-log
+context: Group chat panel for a delivery crew: a header, a live log with incoming and outgoing messages (the outgoing ones are the same text twice), a typing indicator and a send form.
+tags: rerender, chat, repeated-siblings, near-identical-rows, aria-state, compact
+
+--- before
+<section class="chat" sid="chat"><header class="chat__head" sid="head"><h2 sid="room">Delivery crew</h2><span class="chat__status" sid="online">3 online</span></header><div class="chatlog" aria-live="polite" sid="log"><div class="msg msg--in" data-time="09:12" sid="m1"><span class="msg__who" sid="w1">Priya</span><p class="msg__text" sid="t1">Is the van loaded?</p></div><div class="msg msg--in" data-time="09:12" sid="m2"><span class="msg__who" sid="w2">Priya</span><p class="msg__text" sid="t2">We leave at ten.</p></div><div class="msg msg--out" data-time="09:13" sid="m3"><p class="msg__text" sid="t3">On it.</p></div><div class="msg msg--out" data-time="09:13" sid="m4"><p class="msg__text" sid="t4">On it.</p></div><div class="typing" aria-label="Priya is typing" sid="typing"><span></span><span></span><span></span></div></div><form class="chat__form" sid="form"><input type="text" name="message" placeholder="Message" aria-label="Message" sid="msg-input"><button type="submit" sid="send">Send</button></form></section>
+
+--- edit: typing-becomes-message
+kind: replace-subtree, insert-element
+actor: app
+note: Priya sends her message: the typing indicator is replaced by a real incoming message.
+---
+<section class="chat" sid="chat"><header class="chat__head" sid="head"><h2 sid="room">Delivery crew</h2><span class="chat__status" sid="online">3 online</span></header><div class="chatlog" aria-live="polite" sid="log"><div class="msg msg--in" data-time="09:12" sid="m1"><span class="msg__who" sid="w1">Priya</span><p class="msg__text" sid="t1">Is the van loaded?</p></div><div class="msg msg--in" data-time="09:12" sid="m2"><span class="msg__who" sid="w2">Priya</span><p class="msg__text" sid="t2">We leave at ten.</p></div><div class="msg msg--out" data-time="09:13" sid="m3"><p class="msg__text" sid="t3">On it.</p></div><div class="msg msg--out" data-time="09:13" sid="m4"><p class="msg__text" sid="t4">On it.</p></div><div class="msg msg--in" data-time="09:14" sid="m5"><span class="msg__who" sid="w5">Priya</span><p class="msg__text" sid="t5">Great, see you there.</p></div></div><form class="chat__form" sid="form"><input type="text" name="message" placeholder="Message" aria-label="Message" sid="msg-input"><button type="submit" sid="send">Send</button></form></section>
+
+--- edit: regroup-same-sender
+kind: wrap, delete-element, restructure
+actor: app
+note: The log script groups consecutive messages from the same sender: each run of messages gets a group wrapper and the repeated sender name is dropped.
+---
+<section class="chat" sid="chat"><header class="chat__head" sid="head"><h2 sid="room">Delivery crew</h2><span class="chat__status" sid="online">3 online</span></header><div class="chatlog" aria-live="polite" sid="log"><div class="group group--in" sid="g1"><div class="msg msg--in" data-time="09:12" sid="m1"><span class="msg__who" sid="w1">Priya</span><p class="msg__text" sid="t1">Is the van loaded?</p></div><div class="msg msg--in" data-time="09:12" sid="m2"><p class="msg__text" sid="t2">We leave at ten.</p></div></div><div class="group group--out" sid="g2"><div class="msg msg--out" data-time="09:13" sid="m3"><p class="msg__text" sid="t3">On it.</p></div><div class="msg msg--out" data-time="09:13" sid="m4"><p class="msg__text" sid="t4">On it.</p></div></div><div class="typing" aria-label="Priya is typing" sid="typing"><span></span><span></span><span></span></div></div><form class="chat__form" sid="form"><input type="text" name="message" placeholder="Message" aria-label="Message" sid="msg-input"><button type="submit" sid="send">Send</button></form></section>
+
+--- edit: send-leaving-now
+kind: insert-element
+actor: user
+note: Sends a new message, which is added to the log just before the typing indicator.
+---
+<section class="chat" sid="chat"><header class="chat__head" sid="head"><h2 sid="room">Delivery crew</h2><span class="chat__status" sid="online">3 online</span></header><div class="chatlog" aria-live="polite" sid="log"><div class="msg msg--in" data-time="09:12" sid="m1"><span class="msg__who" sid="w1">Priya</span><p class="msg__text" sid="t1">Is the van loaded?</p></div><div class="msg msg--in" data-time="09:12" sid="m2"><span class="msg__who" sid="w2">Priya</span><p class="msg__text" sid="t2">We leave at ten.</p></div><div class="msg msg--out" data-time="09:13" sid="m3"><p class="msg__text" sid="t3">On it.</p></div><div class="msg msg--out" data-time="09:13" sid="m4"><p class="msg__text" sid="t4">On it.</p></div><div class="msg msg--out" data-time="09:14" sid="m5me"><p class="msg__text" sid="t5me">Leaving now.</p></div><div class="typing" aria-label="Priya is typing" sid="typing"><span></span><span></span><span></span></div></div><form class="chat__form" sid="form"><input type="text" name="message" placeholder="Message" aria-label="Message" sid="msg-input"><button type="submit" sid="send">Send</button></form></section>
+
+--- edit: delete-second-on-it
+kind: delete-element
+actor: user
+note: Deletes the second of the two identical On it. messages that were sent twice by accident.
+---
+<section class="chat" sid="chat"><header class="chat__head" sid="head"><h2 sid="room">Delivery crew</h2><span class="chat__status" sid="online">3 online</span></header><div class="chatlog" aria-live="polite" sid="log"><div class="msg msg--in" data-time="09:12" sid="m1"><span class="msg__who" sid="w1">Priya</span><p class="msg__text" sid="t1">Is the van loaded?</p></div><div class="msg msg--in" data-time="09:12" sid="m2"><span class="msg__who" sid="w2">Priya</span><p class="msg__text" sid="t2">We leave at ten.</p></div><div class="msg msg--out" data-time="09:13" sid="m3"><p class="msg__text" sid="t3">On it.</p></div><div class="typing" aria-label="Priya is typing" sid="typing"><span></span><span></span><span></span></div></div><form class="chat__form" sid="form"><input type="text" name="message" placeholder="Message" aria-label="Message" sid="msg-input"><button type="submit" sid="send">Send</button></form></section>
+
+--- edit: agent-chat-as-list
+kind: retag, attr-change, multi
+actor: agent
+note: An agent turns the log into an ordered list with the log role, every message and the typing indicator into list items, and the sender name into a strong element.
+---
+<section class="chat" sid="chat"><header class="chat__head" sid="head"><h2 sid="room">Delivery crew</h2><span class="chat__status" sid="online">3 online</span></header><ol class="chatlog" role="log" aria-live="polite" sid="log"><li class="msg msg--in" data-time="09:12" sid="m1"><strong class="msg__who" sid="w1">Priya</strong><p class="msg__text" sid="t1">Is the van loaded?</p></li><li class="msg msg--in" data-time="09:12" sid="m2"><strong class="msg__who" sid="w2">Priya</strong><p class="msg__text" sid="t2">We leave at ten.</p></li><li class="msg msg--out" data-time="09:13" sid="m3"><p class="msg__text" sid="t3">On it.</p></li><li class="msg msg--out" data-time="09:13" sid="m4"><p class="msg__text" sid="t4">On it.</p></li><li class="typing" aria-label="Priya is typing" sid="typing"><span></span><span></span><span></span></li></ol><form class="chat__form" sid="form"><input type="text" name="message" placeholder="Message" aria-label="Message" sid="msg-input"><button type="submit" sid="send">Send</button></form></section>
+
+--- edit: editor-rename-data-time
+kind: attr-change
+actor: editor
+note: A developer renames the data-time attribute to data-sent on every message.
+---
+<section class="chat" sid="chat"><header class="chat__head" sid="head"><h2 sid="room">Delivery crew</h2><span class="chat__status" sid="online">3 online</span></header><div class="chatlog" aria-live="polite" sid="log"><div class="msg msg--in" data-sent="09:12" sid="m1"><span class="msg__who" sid="w1">Priya</span><p class="msg__text" sid="t1">Is the van loaded?</p></div><div class="msg msg--in" data-sent="09:12" sid="m2"><span class="msg__who" sid="w2">Priya</span><p class="msg__text" sid="t2">We leave at ten.</p></div><div class="msg msg--out" data-sent="09:13" sid="m3"><p class="msg__text" sid="t3">On it.</p></div><div class="msg msg--out" data-sent="09:13" sid="m4"><p class="msg__text" sid="t4">On it.</p></div><div class="typing" aria-label="Priya is typing" sid="typing"><span></span><span></span><span></span></div></div><form class="chat__form" sid="form"><input type="text" name="message" placeholder="Message" aria-label="Message" sid="msg-input"><button type="submit" sid="send">Send</button></form></section>
+
+--- both: delete-second-on-it + typing-becomes-message
+<section class="chat" sid="chat"><header class="chat__head" sid="head"><h2 sid="room">Delivery crew</h2><span class="chat__status" sid="online">3 online</span></header><div class="chatlog" aria-live="polite" sid="log"><div class="msg msg--in" data-time="09:12" sid="m1"><span class="msg__who" sid="w1">Priya</span><p class="msg__text" sid="t1">Is the van loaded?</p></div><div class="msg msg--in" data-time="09:12" sid="m2"><span class="msg__who" sid="w2">Priya</span><p class="msg__text" sid="t2">We leave at ten.</p></div><div class="msg msg--out" data-time="09:13" sid="m3"><p class="msg__text" sid="t3">On it.</p></div><div class="msg msg--in" data-time="09:14" sid="m5"><span class="msg__who" sid="w5">Priya</span><p class="msg__text" sid="t5">Great, see you there.</p></div></div><form class="chat__form" sid="form"><input type="text" name="message" placeholder="Message" aria-label="Message" sid="msg-input"><button type="submit" sid="send">Send</button></form></section>
+
+=== base: shop-dashboard-widget-states
+context: Shop owner dashboard with four widgets in different load states: one ready with sales numbers, one still loading with a spinner, one failed with a Retry button, and one ready with a short ticket list.
+tags: rerender, loading-state, aria-state, repeated-siblings, pretty-printed
+
+--- before
+<div class="board" sid="board">
+  <section class="widget" data-state="ready" sid="w-sales">
+    <header class="widget__head"><h2 sid="h-sales">Sales today</h2><button type="button" class="icon-btn" aria-label="Refresh sales today" data-act="refresh" sid="r-sales">↻</button></header>
+    <div class="widget__body" sid="b-sales"><p class="big" sid="big-sales">$2,184</p><p class="muted" sid="orders-sales">34 orders</p></div>
+  </section>
+  <section class="widget" data-state="loading" aria-busy="true" sid="w-stock">
+    <header class="widget__head"><h2 sid="h-stock">Low stock</h2><button type="button" class="icon-btn" aria-label="Refresh low stock" data-act="refresh" sid="r-stock">↻</button></header>
+    <div class="widget__body" sid="b-stock"><div class="spinner" role="status" aria-label="Loading" sid="spin-stock"></div></div>
+  </section>
+  <section class="widget" data-state="error" sid="w-visits">
+    <header class="widget__head"><h2 sid="h-visits">Site visits</h2><button type="button" class="icon-btn" aria-label="Refresh site visits" data-act="refresh" sid="r-visits">↻</button></header>
+    <div class="widget__body" sid="b-visits"><p class="widget__error" role="alert" sid="err-visits">Could not load visits.</p><button type="button" class="btn btn--small" data-act="retry" sid="retry-visits">Retry</button></div>
+  </section>
+  <section class="widget" data-state="ready" sid="w-support">
+    <header class="widget__head"><h2 sid="h-support">Open tickets</h2><button type="button" class="icon-btn" aria-label="Refresh open tickets" data-act="refresh" sid="r-support">↻</button></header>
+    <div class="widget__body" sid="b-support"><p class="big" sid="big-support">7</p><ul class="list" sid="list-support"><li sid="tk-1">Refund request, Dana M.</li><li sid="tk-2">Delivery late, Hiro T.</li></ul></div>
+  </section>
+</div>
+
+--- edit: stock-widget-loads
+kind: replace-subtree, attr-change
+actor: app
+note: The stock data arrives: the widget is ready, no longer busy, and its spinner is replaced by a list of low stock items.
+---
+<div class="board" sid="board">
+  <section class="widget" data-state="ready" sid="w-sales">
+    <header class="widget__head"><h2 sid="h-sales">Sales today</h2><button type="button" class="icon-btn" aria-label="Refresh sales today" data-act="refresh" sid="r-sales">↻</button></header>
+    <div class="widget__body" sid="b-sales"><p class="big" sid="big-sales">$2,184</p><p class="muted" sid="orders-sales">34 orders</p></div>
+  </section>
+  <section class="widget" data-state="ready" sid="w-stock">
+    <header class="widget__head"><h2 sid="h-stock">Low stock</h2><button type="button" class="icon-btn" aria-label="Refresh low stock" data-act="refresh" sid="r-stock">↻</button></header>
+    <div class="widget__body" sid="b-stock"><ul class="list" sid="list-stock"><li sid="ls-1">Sungold seedlings, 3 left</li><li sid="ls-2">Terracotta pots, 5 left</li></ul></div>
+  </section>
+  <section class="widget" data-state="error" sid="w-visits">
+    <header class="widget__head"><h2 sid="h-visits">Site visits</h2><button type="button" class="icon-btn" aria-label="Refresh site visits" data-act="refresh" sid="r-visits">↻</button></header>
+    <div class="widget__body" sid="b-visits"><p class="widget__error" role="alert" sid="err-visits">Could not load visits.</p><button type="button" class="btn btn--small" data-act="retry" sid="retry-visits">Retry</button></div>
+  </section>
+  <section class="widget" data-state="ready" sid="w-support">
+    <header class="widget__head"><h2 sid="h-support">Open tickets</h2><button type="button" class="icon-btn" aria-label="Refresh open tickets" data-act="refresh" sid="r-support">↻</button></header>
+    <div class="widget__body" sid="b-support"><p class="big" sid="big-support">7</p><ul class="list" sid="list-support"><li sid="tk-1">Refund request, Dana M.</li><li sid="tk-2">Delivery late, Hiro T.</li></ul></div>
+  </section>
+</div>
+
+--- edit: retry-visits
+kind: attr-change, replace-subtree
+actor: user
+note: Clicks Retry on the visits widget: it goes back to loading, is marked busy, and its error message and button are replaced by a spinner.
+---
+<div class="board" sid="board">
+  <section class="widget" data-state="ready" sid="w-sales">
+    <header class="widget__head"><h2 sid="h-sales">Sales today</h2><button type="button" class="icon-btn" aria-label="Refresh sales today" data-act="refresh" sid="r-sales">↻</button></header>
+    <div class="widget__body" sid="b-sales"><p class="big" sid="big-sales">$2,184</p><p class="muted" sid="orders-sales">34 orders</p></div>
+  </section>
+  <section class="widget" data-state="loading" aria-busy="true" sid="w-stock">
+    <header class="widget__head"><h2 sid="h-stock">Low stock</h2><button type="button" class="icon-btn" aria-label="Refresh low stock" data-act="refresh" sid="r-stock">↻</button></header>
+    <div class="widget__body" sid="b-stock"><div class="spinner" role="status" aria-label="Loading" sid="spin-stock"></div></div>
+  </section>
+  <section class="widget" data-state="loading" aria-busy="true" sid="w-visits">
+    <header class="widget__head"><h2 sid="h-visits">Site visits</h2><button type="button" class="icon-btn" aria-label="Refresh site visits" data-act="refresh" sid="r-visits">↻</button></header>
+    <div class="widget__body" sid="b-visits"><div class="spinner" role="status" aria-label="Loading" sid="spin-visits"></div></div>
+  </section>
+  <section class="widget" data-state="ready" sid="w-support">
+    <header class="widget__head"><h2 sid="h-support">Open tickets</h2><button type="button" class="icon-btn" aria-label="Refresh open tickets" data-act="refresh" sid="r-support">↻</button></header>
+    <div class="widget__body" sid="b-support"><p class="big" sid="big-support">7</p><ul class="list" sid="list-support"><li sid="tk-1">Refund request, Dana M.</li><li sid="tk-2">Delivery late, Hiro T.</li></ul></div>
+  </section>
+</div>
+
+--- edit: sales-refresh-result
+kind: text-edit
+actor: app
+note: A scheduled refresh updates the sales widget to $2,260 and 35 orders.
+---
+<div class="board" sid="board">
+  <section class="widget" data-state="ready" sid="w-sales">
+    <header class="widget__head"><h2 sid="h-sales">Sales today</h2><button type="button" class="icon-btn" aria-label="Refresh sales today" data-act="refresh" sid="r-sales">↻</button></header>
+    <div class="widget__body" sid="b-sales"><p class="big" sid="big-sales">$2,260</p><p class="muted" sid="orders-sales">35 orders</p></div>
+  </section>
+  <section class="widget" data-state="loading" aria-busy="true" sid="w-stock">
+    <header class="widget__head"><h2 sid="h-stock">Low stock</h2><button type="button" class="icon-btn" aria-label="Refresh low stock" data-act="refresh" sid="r-stock">↻</button></header>
+    <div class="widget__body" sid="b-stock"><div class="spinner" role="status" aria-label="Loading" sid="spin-stock"></div></div>
+  </section>
+  <section class="widget" data-state="error" sid="w-visits">
+    <header class="widget__head"><h2 sid="h-visits">Site visits</h2><button type="button" class="icon-btn" aria-label="Refresh site visits" data-act="refresh" sid="r-visits">↻</button></header>
+    <div class="widget__body" sid="b-visits"><p class="widget__error" role="alert" sid="err-visits">Could not load visits.</p><button type="button" class="btn btn--small" data-act="retry" sid="retry-visits">Retry</button></div>
+  </section>
+  <section class="widget" data-state="ready" sid="w-support">
+    <header class="widget__head"><h2 sid="h-support">Open tickets</h2><button type="button" class="icon-btn" aria-label="Refresh open tickets" data-act="refresh" sid="r-support">↻</button></header>
+    <div class="widget__body" sid="b-support"><p class="big" sid="big-support">7</p><ul class="list" sid="list-support"><li sid="tk-1">Refund request, Dana M.</li><li sid="tk-2">Delivery late, Hiro T.</li></ul></div>
+  </section>
+</div>
+
+--- edit: agent-region-roles-and-status
+kind: attr-change, multi
+actor: agent
+note: An agent renames data-state to data-status on every widget and gives each widget a region role with an aria-label.
+---
+<div class="board" sid="board">
+  <section class="widget" role="region" aria-label="Sales today" data-status="ready" sid="w-sales">
+    <header class="widget__head"><h2 sid="h-sales">Sales today</h2><button type="button" class="icon-btn" aria-label="Refresh sales today" data-act="refresh" sid="r-sales">↻</button></header>
+    <div class="widget__body" sid="b-sales"><p class="big" sid="big-sales">$2,184</p><p class="muted" sid="orders-sales">34 orders</p></div>
+  </section>
+  <section class="widget" role="region" aria-label="Low stock" data-status="loading" aria-busy="true" sid="w-stock">
+    <header class="widget__head"><h2 sid="h-stock">Low stock</h2><button type="button" class="icon-btn" aria-label="Refresh low stock" data-act="refresh" sid="r-stock">↻</button></header>
+    <div class="widget__body" sid="b-stock"><div class="spinner" role="status" aria-label="Loading" sid="spin-stock"></div></div>
+  </section>
+  <section class="widget" role="region" aria-label="Site visits" data-status="error" sid="w-visits">
+    <header class="widget__head"><h2 sid="h-visits">Site visits</h2><button type="button" class="icon-btn" aria-label="Refresh site visits" data-act="refresh" sid="r-visits">↻</button></header>
+    <div class="widget__body" sid="b-visits"><p class="widget__error" role="alert" sid="err-visits">Could not load visits.</p><button type="button" class="btn btn--small" data-act="retry" sid="retry-visits">Retry</button></div>
+  </section>
+  <section class="widget" role="region" aria-label="Open tickets" data-status="ready" sid="w-support">
+    <header class="widget__head"><h2 sid="h-support">Open tickets</h2><button type="button" class="icon-btn" aria-label="Refresh open tickets" data-act="refresh" sid="r-support">↻</button></header>
+    <div class="widget__body" sid="b-support"><p class="big" sid="big-support">7</p><ul class="list" sid="list-support"><li sid="tk-1">Refund request, Dana M.</li><li sid="tk-2">Delivery late, Hiro T.</li></ul></div>
+  </section>
+</div>
+
+--- edit: drag-support-first
+kind: reorder
+actor: user
+note: Drags the open tickets widget to the top of the dashboard.
+---
+<div class="board" sid="board">
+  <section class="widget" data-state="ready" sid="w-support">
+    <header class="widget__head"><h2 sid="h-support">Open tickets</h2><button type="button" class="icon-btn" aria-label="Refresh open tickets" data-act="refresh" sid="r-support">↻</button></header>
+    <div class="widget__body" sid="b-support"><p class="big" sid="big-support">7</p><ul class="list" sid="list-support"><li sid="tk-1">Refund request, Dana M.</li><li sid="tk-2">Delivery late, Hiro T.</li></ul></div>
+  </section>
+  <section class="widget" data-state="ready" sid="w-sales">
+    <header class="widget__head"><h2 sid="h-sales">Sales today</h2><button type="button" class="icon-btn" aria-label="Refresh sales today" data-act="refresh" sid="r-sales">↻</button></header>
+    <div class="widget__body" sid="b-sales"><p class="big" sid="big-sales">$2,184</p><p class="muted" sid="orders-sales">34 orders</p></div>
+  </section>
+  <section class="widget" data-state="loading" aria-busy="true" sid="w-stock">
+    <header class="widget__head"><h2 sid="h-stock">Low stock</h2><button type="button" class="icon-btn" aria-label="Refresh low stock" data-act="refresh" sid="r-stock">↻</button></header>
+    <div class="widget__body" sid="b-stock"><div class="spinner" role="status" aria-label="Loading" sid="spin-stock"></div></div>
+  </section>
+  <section class="widget" data-state="error" sid="w-visits">
+    <header class="widget__head"><h2 sid="h-visits">Site visits</h2><button type="button" class="icon-btn" aria-label="Refresh site visits" data-act="refresh" sid="r-visits">↻</button></header>
+    <div class="widget__body" sid="b-visits"><p class="widget__error" role="alert" sid="err-visits">Could not load visits.</p><button type="button" class="btn btn--small" data-act="retry" sid="retry-visits">Retry</button></div>
+  </section>
+</div>
+
+--- edit: editor-refresh-glyph-to-svg
+kind: replace-subtree, restructure
+actor: editor
+note: A developer replaces the circular arrow text character in every refresh button with an inline SVG icon.
+---
+<div class="board" sid="board">
+  <section class="widget" data-state="ready" sid="w-sales">
+    <header class="widget__head"><h2 sid="h-sales">Sales today</h2><button type="button" class="icon-btn" aria-label="Refresh sales today" data-act="refresh" sid="r-sales"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2v3h-3"/></svg></button></header>
+    <div class="widget__body" sid="b-sales"><p class="big" sid="big-sales">$2,184</p><p class="muted" sid="orders-sales">34 orders</p></div>
+  </section>
+  <section class="widget" data-state="loading" aria-busy="true" sid="w-stock">
+    <header class="widget__head"><h2 sid="h-stock">Low stock</h2><button type="button" class="icon-btn" aria-label="Refresh low stock" data-act="refresh" sid="r-stock"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2v3h-3"/></svg></button></header>
+    <div class="widget__body" sid="b-stock"><div class="spinner" role="status" aria-label="Loading" sid="spin-stock"></div></div>
+  </section>
+  <section class="widget" data-state="error" sid="w-visits">
+    <header class="widget__head"><h2 sid="h-visits">Site visits</h2><button type="button" class="icon-btn" aria-label="Refresh site visits" data-act="refresh" sid="r-visits"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2v3h-3"/></svg></button></header>
+    <div class="widget__body" sid="b-visits"><p class="widget__error" role="alert" sid="err-visits">Could not load visits.</p><button type="button" class="btn btn--small" data-act="retry" sid="retry-visits">Retry</button></div>
+  </section>
+  <section class="widget" data-state="ready" sid="w-support">
+    <header class="widget__head"><h2 sid="h-support">Open tickets</h2><button type="button" class="icon-btn" aria-label="Refresh open tickets" data-act="refresh" sid="r-support"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2v3h-3"/></svg></button></header>
+    <div class="widget__body" sid="b-support"><p class="big" sid="big-support">7</p><ul class="list" sid="list-support"><li sid="tk-1">Refund request, Dana M.</li><li sid="tk-2">Delivery late, Hiro T.</li></ul></div>
+  </section>
+</div>
+
+--- both: sales-refresh-result + stock-widget-loads
+<div class="board" sid="board">
+  <section class="widget" data-state="ready" sid="w-sales">
+    <header class="widget__head"><h2 sid="h-sales">Sales today</h2><button type="button" class="icon-btn" aria-label="Refresh sales today" data-act="refresh" sid="r-sales">↻</button></header>
+    <div class="widget__body" sid="b-sales"><p class="big" sid="big-sales">$2,260</p><p class="muted" sid="orders-sales">35 orders</p></div>
+  </section>
+  <section class="widget" data-state="ready" sid="w-stock">
+    <header class="widget__head"><h2 sid="h-stock">Low stock</h2><button type="button" class="icon-btn" aria-label="Refresh low stock" data-act="refresh" sid="r-stock">↻</button></header>
+    <div class="widget__body" sid="b-stock"><ul class="list" sid="list-stock"><li sid="ls-1">Sungold seedlings, 3 left</li><li sid="ls-2">Terracotta pots, 5 left</li></ul></div>
+  </section>
+  <section class="widget" data-state="error" sid="w-visits">
+    <header class="widget__head"><h2 sid="h-visits">Site visits</h2><button type="button" class="icon-btn" aria-label="Refresh site visits" data-act="refresh" sid="r-visits">↻</button></header>
+    <div class="widget__body" sid="b-visits"><p class="widget__error" role="alert" sid="err-visits">Could not load visits.</p><button type="button" class="btn btn--small" data-act="retry" sid="retry-visits">Retry</button></div>
+  </section>
+  <section class="widget" data-state="ready" sid="w-support">
+    <header class="widget__head"><h2 sid="h-support">Open tickets</h2><button type="button" class="icon-btn" aria-label="Refresh open tickets" data-act="refresh" sid="r-support">↻</button></header>
+    <div class="widget__body" sid="b-support"><p class="big" sid="big-support">7</p><ul class="list" sid="list-support"><li sid="tk-1">Refund request, Dana M.</li><li sid="tk-2">Delivery late, Hiro T.</li></ul></div>
+  </section>
+</div>

@@ -1,0 +1,923 @@
+=== base: loan-wizard-summary-step
+context: Three-step loan application wizard: a progress list, one visible step at a time, and a review step that repeats the values typed earlier.
+tags: forms, form-state, mirrored-content, repeated-siblings, pretty-printed
+
+--- before
+<form class="wizard" sid="wizard">
+  <ol class="progress" sid="progress">
+    <li class="progress__item progress__item--done" sid="pr-1"><span class="progress__n">1</span> Your details</li>
+    <li class="progress__item progress__item--current" aria-current="step" sid="pr-2"><span class="progress__n">2</span> Income</li>
+    <li class="progress__item" sid="pr-3"><span class="progress__n">3</span> Review</li>
+  </ol>
+  <section class="step" data-step="1" hidden sid="step-1">
+    <h3>Your details</h3>
+    <label class="field"><span>Full name</span><input type="text" name="name" value="Amara Okafor" sid="in-name"></label>
+    <label class="field"><span>Loan amount</span><input type="number" name="amount" value="12000" sid="in-amount"></label>
+  </section>
+  <section class="step" data-step="2" sid="step-2">
+    <h3>Income</h3>
+    <label class="field"><span>Monthly income (after tax)</span><input type="number" name="income" value="" sid="in-income"></label>
+    <label class="field"><span>Employment</span><select name="employment" sid="in-emp"><option selected>Employed</option><option>Self-employed</option><option>Retired</option></select></label>
+  </section>
+  <section class="step" data-step="3" hidden sid="step-3">
+    <h3>Review</h3>
+    <dl class="summary" sid="summary">
+      <dt>Name</dt><dd data-for="name">Amara Okafor</dd>
+      <dt>Amount</dt><dd data-for="amount">12000</dd>
+      <dt>Income</dt><dd data-for="income"></dd>
+      <dt>Employment</dt><dd data-for="employment">Employed</dd>
+    </dl>
+  </section>
+  <footer class="wizard__nav" sid="nav">
+    <button type="button" data-act="back">Back</button><span class="wizard__count" sid="count">Step 2 of 3</span><button type="button" data-act="next">Next</button>
+  </footer>
+</form>
+
+--- edit: go-to-review
+kind: attr-change, class-toggle, text-edit
+actor: user
+note: Presses Next on the Income step; the Review step is shown, the progress list moves on and the button reads Submit.
+---
+<form class="wizard" sid="wizard">
+  <ol class="progress" sid="progress">
+    <li class="progress__item progress__item--done" sid="pr-1"><span class="progress__n">1</span> Your details</li>
+    <li class="progress__item progress__item--done" sid="pr-2"><span class="progress__n">2</span> Income</li>
+    <li class="progress__item progress__item--current" aria-current="step" sid="pr-3"><span class="progress__n">3</span> Review</li>
+  </ol>
+  <section class="step" data-step="1" hidden sid="step-1">
+    <h3>Your details</h3>
+    <label class="field"><span>Full name</span><input type="text" name="name" value="Amara Okafor" sid="in-name"></label>
+    <label class="field"><span>Loan amount</span><input type="number" name="amount" value="12000" sid="in-amount"></label>
+  </section>
+  <section class="step" data-step="2" hidden sid="step-2">
+    <h3>Income</h3>
+    <label class="field"><span>Monthly income (after tax)</span><input type="number" name="income" value="" sid="in-income"></label>
+    <label class="field"><span>Employment</span><select name="employment" sid="in-emp"><option selected>Employed</option><option>Self-employed</option><option>Retired</option></select></label>
+  </section>
+  <section class="step" data-step="3" sid="step-3">
+    <h3>Review</h3>
+    <dl class="summary" sid="summary">
+      <dt>Name</dt><dd data-for="name">Amara Okafor</dd>
+      <dt>Amount</dt><dd data-for="amount">12000</dd>
+      <dt>Income</dt><dd data-for="income"></dd>
+      <dt>Employment</dt><dd data-for="employment">Employed</dd>
+    </dl>
+  </section>
+  <footer class="wizard__nav" sid="nav">
+    <button type="button" data-act="back">Back</button><span class="wizard__count" sid="count">Step 3 of 3</span><button type="button" data-act="next">Submit</button>
+  </footer>
+</form>
+
+--- edit: go-back
+kind: attr-change, class-toggle, text-edit
+actor: user
+note: Presses Back; step 1 is shown again and Back becomes disabled.
+---
+<form class="wizard" sid="wizard">
+  <ol class="progress" sid="progress">
+    <li class="progress__item progress__item--current" aria-current="step" sid="pr-1"><span class="progress__n">1</span> Your details</li>
+    <li class="progress__item" sid="pr-2"><span class="progress__n">2</span> Income</li>
+    <li class="progress__item" sid="pr-3"><span class="progress__n">3</span> Review</li>
+  </ol>
+  <section class="step" data-step="1" sid="step-1">
+    <h3>Your details</h3>
+    <label class="field"><span>Full name</span><input type="text" name="name" value="Amara Okafor" sid="in-name"></label>
+    <label class="field"><span>Loan amount</span><input type="number" name="amount" value="12000" sid="in-amount"></label>
+  </section>
+  <section class="step" data-step="2" hidden sid="step-2">
+    <h3>Income</h3>
+    <label class="field"><span>Monthly income (after tax)</span><input type="number" name="income" value="" sid="in-income"></label>
+    <label class="field"><span>Employment</span><select name="employment" sid="in-emp"><option selected>Employed</option><option>Self-employed</option><option>Retired</option></select></label>
+  </section>
+  <section class="step" data-step="3" hidden sid="step-3">
+    <h3>Review</h3>
+    <dl class="summary" sid="summary">
+      <dt>Name</dt><dd data-for="name">Amara Okafor</dd>
+      <dt>Amount</dt><dd data-for="amount">12000</dd>
+      <dt>Income</dt><dd data-for="income"></dd>
+      <dt>Employment</dt><dd data-for="employment">Employed</dd>
+    </dl>
+  </section>
+  <footer class="wizard__nav" sid="nav">
+    <button type="button" data-act="back" disabled>Back</button><span class="wizard__count" sid="count">Step 1 of 3</span><button type="button" data-act="next">Next</button>
+  </footer>
+</form>
+
+--- edit: type-income
+kind: form-state, text-edit
+actor: user
+note: Types 3400 as monthly income; the review list repeats it.
+---
+<form class="wizard" sid="wizard">
+  <ol class="progress" sid="progress">
+    <li class="progress__item progress__item--done" sid="pr-1"><span class="progress__n">1</span> Your details</li>
+    <li class="progress__item progress__item--current" aria-current="step" sid="pr-2"><span class="progress__n">2</span> Income</li>
+    <li class="progress__item" sid="pr-3"><span class="progress__n">3</span> Review</li>
+  </ol>
+  <section class="step" data-step="1" hidden sid="step-1">
+    <h3>Your details</h3>
+    <label class="field"><span>Full name</span><input type="text" name="name" value="Amara Okafor" sid="in-name"></label>
+    <label class="field"><span>Loan amount</span><input type="number" name="amount" value="12000" sid="in-amount"></label>
+  </section>
+  <section class="step" data-step="2" sid="step-2">
+    <h3>Income</h3>
+    <label class="field"><span>Monthly income (after tax)</span><input type="number" name="income" value="3400" sid="in-income"></label>
+    <label class="field"><span>Employment</span><select name="employment" sid="in-emp"><option selected>Employed</option><option>Self-employed</option><option>Retired</option></select></label>
+  </section>
+  <section class="step" data-step="3" hidden sid="step-3">
+    <h3>Review</h3>
+    <dl class="summary" sid="summary">
+      <dt>Name</dt><dd data-for="name">Amara Okafor</dd>
+      <dt>Amount</dt><dd data-for="amount">12000</dd>
+      <dt>Income</dt><dd data-for="income">3400</dd>
+      <dt>Employment</dt><dd data-for="employment">Employed</dd>
+    </dl>
+  </section>
+  <footer class="wizard__nav" sid="nav">
+    <button type="button" data-act="back">Back</button><span class="wizard__count" sid="count">Step 2 of 3</span><button type="button" data-act="next">Next</button>
+  </footer>
+</form>
+
+--- edit: self-employed
+kind: form-state, text-edit
+actor: user
+note: Chooses Self-employed; the review list repeats it.
+---
+<form class="wizard" sid="wizard">
+  <ol class="progress" sid="progress">
+    <li class="progress__item progress__item--done" sid="pr-1"><span class="progress__n">1</span> Your details</li>
+    <li class="progress__item progress__item--current" aria-current="step" sid="pr-2"><span class="progress__n">2</span> Income</li>
+    <li class="progress__item" sid="pr-3"><span class="progress__n">3</span> Review</li>
+  </ol>
+  <section class="step" data-step="1" hidden sid="step-1">
+    <h3>Your details</h3>
+    <label class="field"><span>Full name</span><input type="text" name="name" value="Amara Okafor" sid="in-name"></label>
+    <label class="field"><span>Loan amount</span><input type="number" name="amount" value="12000" sid="in-amount"></label>
+  </section>
+  <section class="step" data-step="2" sid="step-2">
+    <h3>Income</h3>
+    <label class="field"><span>Monthly income (after tax)</span><input type="number" name="income" value="" sid="in-income"></label>
+    <label class="field"><span>Employment</span><select name="employment" sid="in-emp"><option>Employed</option><option selected>Self-employed</option><option>Retired</option></select></label>
+  </section>
+  <section class="step" data-step="3" hidden sid="step-3">
+    <h3>Review</h3>
+    <dl class="summary" sid="summary">
+      <dt>Name</dt><dd data-for="name">Amara Okafor</dd>
+      <dt>Amount</dt><dd data-for="amount">12000</dd>
+      <dt>Income</dt><dd data-for="income"></dd>
+      <dt>Employment</dt><dd data-for="employment">Self-employed</dd>
+    </dl>
+  </section>
+  <footer class="wizard__nav" sid="nav">
+    <button type="button" data-act="back">Back</button><span class="wizard__count" sid="count">Step 2 of 3</span><button type="button" data-act="next">Next</button>
+  </footer>
+</form>
+
+--- edit: agent-add-documents-step
+kind: insert-element, restructure, text-edit
+actor: agent
+note: An agent inserts a Documents step before Review; the progress list now has four items and the counter reads Step 2 of 4.
+---
+<form class="wizard" sid="wizard">
+  <ol class="progress" sid="progress">
+    <li class="progress__item progress__item--done" sid="pr-1"><span class="progress__n">1</span> Your details</li>
+    <li class="progress__item progress__item--current" aria-current="step" sid="pr-2"><span class="progress__n">2</span> Income</li>
+    <li class="progress__item" sid="pr-docs"><span class="progress__n">3</span> Documents</li>
+    <li class="progress__item" sid="pr-3"><span class="progress__n">4</span> Review</li>
+  </ol>
+  <section class="step" data-step="1" hidden sid="step-1">
+    <h3>Your details</h3>
+    <label class="field"><span>Full name</span><input type="text" name="name" value="Amara Okafor" sid="in-name"></label>
+    <label class="field"><span>Loan amount</span><input type="number" name="amount" value="12000" sid="in-amount"></label>
+  </section>
+  <section class="step" data-step="2" sid="step-2">
+    <h3>Income</h3>
+    <label class="field"><span>Monthly income (after tax)</span><input type="number" name="income" value="" sid="in-income"></label>
+    <label class="field"><span>Employment</span><select name="employment" sid="in-emp"><option selected>Employed</option><option>Self-employed</option><option>Retired</option></select></label>
+  </section>
+  <section class="step" data-step="3" hidden sid="step-docs">
+    <h3>Documents</h3>
+    <label class="field"><span>Latest payslip</span><input type="file" name="payslip"></label>
+  </section>
+  <section class="step" data-step="4" hidden sid="step-3">
+    <h3>Review</h3>
+    <dl class="summary" sid="summary">
+      <dt>Name</dt><dd data-for="name">Amara Okafor</dd>
+      <dt>Amount</dt><dd data-for="amount">12000</dd>
+      <dt>Income</dt><dd data-for="income"></dd>
+      <dt>Employment</dt><dd data-for="employment">Employed</dd>
+    </dl>
+  </section>
+  <footer class="wizard__nav" sid="nav">
+    <button type="button" data-act="back">Back</button><span class="wizard__count" sid="count">Step 2 of 4</span><button type="button" data-act="next">Next</button>
+  </footer>
+</form>
+
+--- edit: editor-fix-name
+kind: text-edit
+actor: editor
+note: An editor changes the name to "Amara N. Okafor" in the input and in the review list.
+---
+<form class="wizard" sid="wizard">
+  <ol class="progress" sid="progress">
+    <li class="progress__item progress__item--done" sid="pr-1"><span class="progress__n">1</span> Your details</li>
+    <li class="progress__item progress__item--current" aria-current="step" sid="pr-2"><span class="progress__n">2</span> Income</li>
+    <li class="progress__item" sid="pr-3"><span class="progress__n">3</span> Review</li>
+  </ol>
+  <section class="step" data-step="1" hidden sid="step-1">
+    <h3>Your details</h3>
+    <label class="field"><span>Full name</span><input type="text" name="name" value="Amara N. Okafor" sid="in-name"></label>
+    <label class="field"><span>Loan amount</span><input type="number" name="amount" value="12000" sid="in-amount"></label>
+  </section>
+  <section class="step" data-step="2" sid="step-2">
+    <h3>Income</h3>
+    <label class="field"><span>Monthly income (after tax)</span><input type="number" name="income" value="" sid="in-income"></label>
+    <label class="field"><span>Employment</span><select name="employment" sid="in-emp"><option selected>Employed</option><option>Self-employed</option><option>Retired</option></select></label>
+  </section>
+  <section class="step" data-step="3" hidden sid="step-3">
+    <h3>Review</h3>
+    <dl class="summary" sid="summary">
+      <dt>Name</dt><dd data-for="name">Amara N. Okafor</dd>
+      <dt>Amount</dt><dd data-for="amount">12000</dd>
+      <dt>Income</dt><dd data-for="income"></dd>
+      <dt>Employment</dt><dd data-for="employment">Employed</dd>
+    </dl>
+  </section>
+  <footer class="wizard__nav" sid="nav">
+    <button type="button" data-act="back">Back</button><span class="wizard__count" sid="count">Step 2 of 3</span><button type="button" data-act="next">Next</button>
+  </footer>
+</form>
+
+--- both: type-income + editor-fix-name
+<form class="wizard" sid="wizard">
+  <ol class="progress" sid="progress">
+    <li class="progress__item progress__item--done" sid="pr-1"><span class="progress__n">1</span> Your details</li>
+    <li class="progress__item progress__item--current" aria-current="step" sid="pr-2"><span class="progress__n">2</span> Income</li>
+    <li class="progress__item" sid="pr-3"><span class="progress__n">3</span> Review</li>
+  </ol>
+  <section class="step" data-step="1" hidden sid="step-1">
+    <h3>Your details</h3>
+    <label class="field"><span>Full name</span><input type="text" name="name" value="Amara N. Okafor" sid="in-name"></label>
+    <label class="field"><span>Loan amount</span><input type="number" name="amount" value="12000" sid="in-amount"></label>
+  </section>
+  <section class="step" data-step="2" sid="step-2">
+    <h3>Income</h3>
+    <label class="field"><span>Monthly income (after tax)</span><input type="number" name="income" value="3400" sid="in-income"></label>
+    <label class="field"><span>Employment</span><select name="employment" sid="in-emp"><option selected>Employed</option><option>Self-employed</option><option>Retired</option></select></label>
+  </section>
+  <section class="step" data-step="3" hidden sid="step-3">
+    <h3>Review</h3>
+    <dl class="summary" sid="summary">
+      <dt>Name</dt><dd data-for="name">Amara N. Okafor</dd>
+      <dt>Amount</dt><dd data-for="amount">12000</dd>
+      <dt>Income</dt><dd data-for="income">3400</dd>
+      <dt>Employment</dt><dd data-for="employment">Employed</dd>
+    </dl>
+  </section>
+  <footer class="wizard__nav" sid="nav">
+    <button type="button" data-act="back">Back</button><span class="wizard__count" sid="count">Step 2 of 3</span><button type="button" data-act="next">Next</button>
+  </footer>
+</form>
+
+=== base: profile-tabs-panels
+context: Account settings with a tab list and three tab panels (profile fields, notification boxes, team invite); switching tabs flips aria-selected, a class and the hidden attribute. Compact markup.
+tags: forms, form-state, compact, hidden-state, framework-attrs
+
+--- before
+<div class="tabs" sid="tabs"><div class="tablist" role="tablist" sid="tablist"><button role="tab" aria-selected="true" class="tab is-active" sid="tab-profile">Profile</button><button role="tab" aria-selected="false" class="tab" sid="tab-notify">Notifications</button><button role="tab" aria-selected="false" class="tab" sid="tab-team">Team</button></div>
+<section role="tabpanel" class="panel" sid="panel-profile"><label class="field"><span>Display name</span><input type="text" name="display" value="Jo Marsh" sid="in-display"></label><label class="field"><span>Bio</span><textarea name="bio" sid="in-bio">Pastry chef and amateur cartographer.</textarea></label><label class="field"><span>Time zone</span><select name="tz" sid="in-tz"><option>Europe/London</option><option selected>Europe/Dublin</option><option>Europe/Lisbon</option></select></label></section>
+<section role="tabpanel" class="panel" hidden sid="panel-notify"><label class="check"><input type="checkbox" name="n_mail" checked> Email me about replies</label><label class="check"><input type="checkbox" name="n_push"> Push notifications</label></section>
+<section role="tabpanel" class="panel" hidden sid="panel-team"><label class="field"><span>Invite by email</span><input type="email" name="invite" value="" sid="in-invite"></label><ul class="members"><li>Jo Marsh (you)</li><li>Priya Nair</li></ul></section></div>
+
+--- edit: open-notifications
+kind: attr-change, class-toggle
+actor: user
+note: Clicks the Notifications tab; the selected tab and the visible panel change.
+---
+<div class="tabs" sid="tabs"><div class="tablist" role="tablist" sid="tablist"><button role="tab" aria-selected="false" class="tab" sid="tab-profile">Profile</button><button role="tab" aria-selected="true" class="tab is-active" sid="tab-notify">Notifications</button><button role="tab" aria-selected="false" class="tab" sid="tab-team">Team</button></div>
+<section role="tabpanel" class="panel" hidden sid="panel-profile"><label class="field"><span>Display name</span><input type="text" name="display" value="Jo Marsh" sid="in-display"></label><label class="field"><span>Bio</span><textarea name="bio" sid="in-bio">Pastry chef and amateur cartographer.</textarea></label><label class="field"><span>Time zone</span><select name="tz" sid="in-tz"><option>Europe/London</option><option selected>Europe/Dublin</option><option>Europe/Lisbon</option></select></label></section>
+<section role="tabpanel" class="panel" sid="panel-notify"><label class="check"><input type="checkbox" name="n_mail" checked> Email me about replies</label><label class="check"><input type="checkbox" name="n_push"> Push notifications</label></section>
+<section role="tabpanel" class="panel" hidden sid="panel-team"><label class="field"><span>Invite by email</span><input type="email" name="invite" value="" sid="in-invite"></label><ul class="members"><li>Jo Marsh (you)</li><li>Priya Nair</li></ul></section></div>
+
+--- edit: open-team-and-invite
+kind: attr-change, class-toggle, form-state, multi
+actor: user
+note: Clicks the Team tab and types an email address into the invite field.
+---
+<div class="tabs" sid="tabs"><div class="tablist" role="tablist" sid="tablist"><button role="tab" aria-selected="false" class="tab" sid="tab-profile">Profile</button><button role="tab" aria-selected="false" class="tab" sid="tab-notify">Notifications</button><button role="tab" aria-selected="true" class="tab is-active" sid="tab-team">Team</button></div>
+<section role="tabpanel" class="panel" hidden sid="panel-profile"><label class="field"><span>Display name</span><input type="text" name="display" value="Jo Marsh" sid="in-display"></label><label class="field"><span>Bio</span><textarea name="bio" sid="in-bio">Pastry chef and amateur cartographer.</textarea></label><label class="field"><span>Time zone</span><select name="tz" sid="in-tz"><option>Europe/London</option><option selected>Europe/Dublin</option><option>Europe/Lisbon</option></select></label></section>
+<section role="tabpanel" class="panel" hidden sid="panel-notify"><label class="check"><input type="checkbox" name="n_mail" checked> Email me about replies</label><label class="check"><input type="checkbox" name="n_push"> Push notifications</label></section>
+<section role="tabpanel" class="panel" sid="panel-team"><label class="field"><span>Invite by email</span><input type="email" name="invite" value="priya.nair@example.com" sid="in-invite"></label><ul class="members"><li>Jo Marsh (you)</li><li>Priya Nair</li></ul></section></div>
+
+--- edit: bio-append
+kind: text-insert
+actor: user
+note: Adds a sentence to the end of the bio textarea.
+---
+<div class="tabs" sid="tabs"><div class="tablist" role="tablist" sid="tablist"><button role="tab" aria-selected="true" class="tab is-active" sid="tab-profile">Profile</button><button role="tab" aria-selected="false" class="tab" sid="tab-notify">Notifications</button><button role="tab" aria-selected="false" class="tab" sid="tab-team">Team</button></div>
+<section role="tabpanel" class="panel" sid="panel-profile"><label class="field"><span>Display name</span><input type="text" name="display" value="Jo Marsh" sid="in-display"></label><label class="field"><span>Bio</span><textarea name="bio" sid="in-bio">Pastry chef and amateur cartographer. Currently mapping every bakery in Cork.</textarea></label><label class="field"><span>Time zone</span><select name="tz" sid="in-tz"><option>Europe/London</option><option selected>Europe/Dublin</option><option>Europe/Lisbon</option></select></label></section>
+<section role="tabpanel" class="panel" hidden sid="panel-notify"><label class="check"><input type="checkbox" name="n_mail" checked> Email me about replies</label><label class="check"><input type="checkbox" name="n_push"> Push notifications</label></section>
+<section role="tabpanel" class="panel" hidden sid="panel-team"><label class="field"><span>Invite by email</span><input type="email" name="invite" value="" sid="in-invite"></label><ul class="members"><li>Jo Marsh (you)</li><li>Priya Nair</li></ul></section></div>
+
+--- edit: timezone-lisbon
+kind: form-state
+actor: user
+note: Changes the time zone select from Dublin to Lisbon.
+---
+<div class="tabs" sid="tabs"><div class="tablist" role="tablist" sid="tablist"><button role="tab" aria-selected="true" class="tab is-active" sid="tab-profile">Profile</button><button role="tab" aria-selected="false" class="tab" sid="tab-notify">Notifications</button><button role="tab" aria-selected="false" class="tab" sid="tab-team">Team</button></div>
+<section role="tabpanel" class="panel" sid="panel-profile"><label class="field"><span>Display name</span><input type="text" name="display" value="Jo Marsh" sid="in-display"></label><label class="field"><span>Bio</span><textarea name="bio" sid="in-bio">Pastry chef and amateur cartographer.</textarea></label><label class="field"><span>Time zone</span><select name="tz" sid="in-tz"><option>Europe/London</option><option>Europe/Dublin</option><option selected>Europe/Lisbon</option></select></label></section>
+<section role="tabpanel" class="panel" hidden sid="panel-notify"><label class="check"><input type="checkbox" name="n_mail" checked> Email me about replies</label><label class="check"><input type="checkbox" name="n_push"> Push notifications</label></section>
+<section role="tabpanel" class="panel" hidden sid="panel-team"><label class="field"><span>Invite by email</span><input type="email" name="invite" value="" sid="in-invite"></label><ul class="members"><li>Jo Marsh (you)</li><li>Priya Nair</li></ul></section></div>
+
+--- edit: agent-bio-contenteditable
+kind: retag, restructure
+actor: agent
+note: An agent swaps the bio textarea for a contenteditable div.
+---
+<div class="tabs" sid="tabs"><div class="tablist" role="tablist" sid="tablist"><button role="tab" aria-selected="true" class="tab is-active" sid="tab-profile">Profile</button><button role="tab" aria-selected="false" class="tab" sid="tab-notify">Notifications</button><button role="tab" aria-selected="false" class="tab" sid="tab-team">Team</button></div>
+<section role="tabpanel" class="panel" sid="panel-profile"><label class="field"><span>Display name</span><input type="text" name="display" value="Jo Marsh" sid="in-display"></label><label class="field"><span>Bio</span><div class="textarea" contenteditable sid="in-bio">Pastry chef and amateur cartographer.</div></label><label class="field"><span>Time zone</span><select name="tz" sid="in-tz"><option>Europe/London</option><option selected>Europe/Dublin</option><option>Europe/Lisbon</option></select></label></section>
+<section role="tabpanel" class="panel" hidden sid="panel-notify"><label class="check"><input type="checkbox" name="n_mail" checked> Email me about replies</label><label class="check"><input type="checkbox" name="n_push"> Push notifications</label></section>
+<section role="tabpanel" class="panel" hidden sid="panel-team"><label class="field"><span>Invite by email</span><input type="email" name="invite" value="" sid="in-invite"></label><ul class="members"><li>Jo Marsh (you)</li><li>Priya Nair</li></ul></section></div>
+
+--- edit: editor-swap-tabs
+kind: reorder
+actor: editor
+note: An editor swaps the Notifications and Team tabs, and their panels, in the source.
+---
+<div class="tabs" sid="tabs"><div class="tablist" role="tablist" sid="tablist"><button role="tab" aria-selected="true" class="tab is-active" sid="tab-profile">Profile</button><button role="tab" aria-selected="false" class="tab" sid="tab-team">Team</button><button role="tab" aria-selected="false" class="tab" sid="tab-notify">Notifications</button></div>
+<section role="tabpanel" class="panel" sid="panel-profile"><label class="field"><span>Display name</span><input type="text" name="display" value="Jo Marsh" sid="in-display"></label><label class="field"><span>Bio</span><textarea name="bio" sid="in-bio">Pastry chef and amateur cartographer.</textarea></label><label class="field"><span>Time zone</span><select name="tz" sid="in-tz"><option>Europe/London</option><option selected>Europe/Dublin</option><option>Europe/Lisbon</option></select></label></section>
+<section role="tabpanel" class="panel" hidden sid="panel-team"><label class="field"><span>Invite by email</span><input type="email" name="invite" value="" sid="in-invite"></label><ul class="members"><li>Jo Marsh (you)</li><li>Priya Nair</li></ul></section>
+<section role="tabpanel" class="panel" hidden sid="panel-notify"><label class="check"><input type="checkbox" name="n_mail" checked> Email me about replies</label><label class="check"><input type="checkbox" name="n_push"> Push notifications</label></section></div>
+
+--- both: bio-append + timezone-lisbon
+<div class="tabs" sid="tabs"><div class="tablist" role="tablist" sid="tablist"><button role="tab" aria-selected="true" class="tab is-active" sid="tab-profile">Profile</button><button role="tab" aria-selected="false" class="tab" sid="tab-notify">Notifications</button><button role="tab" aria-selected="false" class="tab" sid="tab-team">Team</button></div>
+<section role="tabpanel" class="panel" sid="panel-profile"><label class="field"><span>Display name</span><input type="text" name="display" value="Jo Marsh" sid="in-display"></label><label class="field"><span>Bio</span><textarea name="bio" sid="in-bio">Pastry chef and amateur cartographer. Currently mapping every bakery in Cork.</textarea></label><label class="field"><span>Time zone</span><select name="tz" sid="in-tz"><option>Europe/London</option><option>Europe/Dublin</option><option selected>Europe/Lisbon</option></select></label></section>
+<section role="tabpanel" class="panel" hidden sid="panel-notify"><label class="check"><input type="checkbox" name="n_mail" checked> Email me about replies</label><label class="check"><input type="checkbox" name="n_push"> Push notifications</label></section>
+<section role="tabpanel" class="panel" hidden sid="panel-team"><label class="field"><span>Invite by email</span><input type="email" name="invite" value="" sid="in-invite"></label><ul class="members"><li>Jo Marsh (you)</li><li>Priya Nair</li></ul></section></div>
+
+=== base: trip-planner-wizard-basket
+context: Trip booking wizard with radio-card steps for flight and hotel, checkbox extras, a step list and a basket that repeats every choice with prices and a total. Compact markup, currently on the Hotel step.
+tags: forms, form-state, compact, mirrored-content, derived-values, hidden-state
+
+--- before
+<form class="trip" sid="trip"><ol class="steps" sid="steps"><li sid="s-flight">Flight</li><li class="is-current" sid="s-hotel">Hotel</li><li sid="s-extras">Extras</li><li sid="s-summary">Summary</li></ol>
+<fieldset class="pane" hidden sid="pane-flight"><legend>Choose your flight</legend><label class="card" sid="fl-early"><input type="radio" name="flight" value="early" checked><b>Early 06:40</b><span class="price">$212</span></label><label class="card" sid="fl-mid"><input type="radio" name="flight" value="mid"><b>Midday 12:15</b><span class="price">$189</span></label><label class="card" sid="fl-late"><input type="radio" name="flight" value="late"><b>Evening 19:50</b><span class="price">$164</span></label></fieldset>
+<fieldset class="pane" sid="pane-hotel"><legend>Choose your hotel</legend><label class="card" sid="ho-harbour"><input type="radio" name="hotel" value="harbour" checked><b>Harbour View</b><span class="price">$140 / night</span></label><label class="card" sid="ho-town"><input type="radio" name="hotel" value="town"><b>Old Town Inn</b><span class="price">$95 / night</span></label></fieldset>
+<fieldset class="pane" hidden sid="pane-extras"><legend>Add extras</legend><label class="card" sid="ex-transfer"><input type="checkbox" name="extras" value="transfer"><b>Airport transfer</b><span class="price">$35</span></label><label class="card" sid="ex-insurance"><input type="checkbox" name="extras" value="insurance" checked><b>Travel insurance</b><span class="price">$22</span></label><label class="card" sid="ex-museum"><input type="checkbox" name="extras" value="museum"><b>Museum pass</b><span class="price">$48</span></label></fieldset>
+<aside class="basket" sid="basket"><h4>Your trip</h4><ul><li sid="b-flight">Early 06:40 <span>$212</span></li><li sid="b-hotel">Harbour View, 3 nights <span>$420</span></li><li sid="b-insurance">Travel insurance <span>$22</span></li></ul><p class="total" sid="total">Total <output>$654</output></p></aside><div class="nav"><button type="button">Back</button><button type="button">Next</button></div></form>
+
+--- edit: hotel-old-town
+kind: form-state, text-edit
+actor: user
+note: Picks the Old Town Inn; the basket line and the total change.
+---
+<form class="trip" sid="trip"><ol class="steps" sid="steps"><li sid="s-flight">Flight</li><li class="is-current" sid="s-hotel">Hotel</li><li sid="s-extras">Extras</li><li sid="s-summary">Summary</li></ol>
+<fieldset class="pane" hidden sid="pane-flight"><legend>Choose your flight</legend><label class="card" sid="fl-early"><input type="radio" name="flight" value="early" checked><b>Early 06:40</b><span class="price">$212</span></label><label class="card" sid="fl-mid"><input type="radio" name="flight" value="mid"><b>Midday 12:15</b><span class="price">$189</span></label><label class="card" sid="fl-late"><input type="radio" name="flight" value="late"><b>Evening 19:50</b><span class="price">$164</span></label></fieldset>
+<fieldset class="pane" sid="pane-hotel"><legend>Choose your hotel</legend><label class="card" sid="ho-harbour"><input type="radio" name="hotel" value="harbour"><b>Harbour View</b><span class="price">$140 / night</span></label><label class="card" sid="ho-town"><input type="radio" name="hotel" value="town" checked><b>Old Town Inn</b><span class="price">$95 / night</span></label></fieldset>
+<fieldset class="pane" hidden sid="pane-extras"><legend>Add extras</legend><label class="card" sid="ex-transfer"><input type="checkbox" name="extras" value="transfer"><b>Airport transfer</b><span class="price">$35</span></label><label class="card" sid="ex-insurance"><input type="checkbox" name="extras" value="insurance" checked><b>Travel insurance</b><span class="price">$22</span></label><label class="card" sid="ex-museum"><input type="checkbox" name="extras" value="museum"><b>Museum pass</b><span class="price">$48</span></label></fieldset>
+<aside class="basket" sid="basket"><h4>Your trip</h4><ul><li sid="b-flight">Early 06:40 <span>$212</span></li><li sid="b-hotel">Old Town Inn, 3 nights <span>$285</span></li><li sid="b-insurance">Travel insurance <span>$22</span></li></ul><p class="total" sid="total">Total <output>$519</output></p></aside><div class="nav"><button type="button">Back</button><button type="button">Next</button></div></form>
+
+--- edit: next-to-extras
+kind: class-toggle, attr-change
+actor: user
+note: Presses Next; the Extras pane is shown and the step list highlights Extras.
+---
+<form class="trip" sid="trip"><ol class="steps" sid="steps"><li sid="s-flight">Flight</li><li sid="s-hotel">Hotel</li><li class="is-current" sid="s-extras">Extras</li><li sid="s-summary">Summary</li></ol>
+<fieldset class="pane" hidden sid="pane-flight"><legend>Choose your flight</legend><label class="card" sid="fl-early"><input type="radio" name="flight" value="early" checked><b>Early 06:40</b><span class="price">$212</span></label><label class="card" sid="fl-mid"><input type="radio" name="flight" value="mid"><b>Midday 12:15</b><span class="price">$189</span></label><label class="card" sid="fl-late"><input type="radio" name="flight" value="late"><b>Evening 19:50</b><span class="price">$164</span></label></fieldset>
+<fieldset class="pane" hidden sid="pane-hotel"><legend>Choose your hotel</legend><label class="card" sid="ho-harbour"><input type="radio" name="hotel" value="harbour" checked><b>Harbour View</b><span class="price">$140 / night</span></label><label class="card" sid="ho-town"><input type="radio" name="hotel" value="town"><b>Old Town Inn</b><span class="price">$95 / night</span></label></fieldset>
+<fieldset class="pane" sid="pane-extras"><legend>Add extras</legend><label class="card" sid="ex-transfer"><input type="checkbox" name="extras" value="transfer"><b>Airport transfer</b><span class="price">$35</span></label><label class="card" sid="ex-insurance"><input type="checkbox" name="extras" value="insurance" checked><b>Travel insurance</b><span class="price">$22</span></label><label class="card" sid="ex-museum"><input type="checkbox" name="extras" value="museum"><b>Museum pass</b><span class="price">$48</span></label></fieldset>
+<aside class="basket" sid="basket"><h4>Your trip</h4><ul><li sid="b-flight">Early 06:40 <span>$212</span></li><li sid="b-hotel">Harbour View, 3 nights <span>$420</span></li><li sid="b-insurance">Travel insurance <span>$22</span></li></ul><p class="total" sid="total">Total <output>$654</output></p></aside><div class="nav"><button type="button">Back</button><button type="button">Next</button></div></form>
+
+--- edit: back-and-late-flight
+kind: class-toggle, attr-change, form-state, text-edit, multi
+actor: user
+note: Goes back to the Flight step and picks the evening flight; the basket and total change.
+---
+<form class="trip" sid="trip"><ol class="steps" sid="steps"><li class="is-current" sid="s-flight">Flight</li><li sid="s-hotel">Hotel</li><li sid="s-extras">Extras</li><li sid="s-summary">Summary</li></ol>
+<fieldset class="pane" sid="pane-flight"><legend>Choose your flight</legend><label class="card" sid="fl-early"><input type="radio" name="flight" value="early"><b>Early 06:40</b><span class="price">$212</span></label><label class="card" sid="fl-mid"><input type="radio" name="flight" value="mid"><b>Midday 12:15</b><span class="price">$189</span></label><label class="card" sid="fl-late"><input type="radio" name="flight" value="late" checked><b>Evening 19:50</b><span class="price">$164</span></label></fieldset>
+<fieldset class="pane" hidden sid="pane-hotel"><legend>Choose your hotel</legend><label class="card" sid="ho-harbour"><input type="radio" name="hotel" value="harbour" checked><b>Harbour View</b><span class="price">$140 / night</span></label><label class="card" sid="ho-town"><input type="radio" name="hotel" value="town"><b>Old Town Inn</b><span class="price">$95 / night</span></label></fieldset>
+<fieldset class="pane" hidden sid="pane-extras"><legend>Add extras</legend><label class="card" sid="ex-transfer"><input type="checkbox" name="extras" value="transfer"><b>Airport transfer</b><span class="price">$35</span></label><label class="card" sid="ex-insurance"><input type="checkbox" name="extras" value="insurance" checked><b>Travel insurance</b><span class="price">$22</span></label><label class="card" sid="ex-museum"><input type="checkbox" name="extras" value="museum"><b>Museum pass</b><span class="price">$48</span></label></fieldset>
+<aside class="basket" sid="basket"><h4>Your trip</h4><ul><li sid="b-flight">Evening 19:50 <span>$164</span></li><li sid="b-hotel">Harbour View, 3 nights <span>$420</span></li><li sid="b-insurance">Travel insurance <span>$22</span></li></ul><p class="total" sid="total">Total <output>$606</output></p></aside><div class="nav"><button type="button">Back</button><button type="button">Next</button></div></form>
+
+--- edit: agent-preselect-museum
+kind: form-state, insert-element, text-edit
+actor: agent
+note: An agent pre-ticks the Museum pass in the hidden Extras pane and adds it to the basket.
+---
+<form class="trip" sid="trip"><ol class="steps" sid="steps"><li sid="s-flight">Flight</li><li class="is-current" sid="s-hotel">Hotel</li><li sid="s-extras">Extras</li><li sid="s-summary">Summary</li></ol>
+<fieldset class="pane" hidden sid="pane-flight"><legend>Choose your flight</legend><label class="card" sid="fl-early"><input type="radio" name="flight" value="early" checked><b>Early 06:40</b><span class="price">$212</span></label><label class="card" sid="fl-mid"><input type="radio" name="flight" value="mid"><b>Midday 12:15</b><span class="price">$189</span></label><label class="card" sid="fl-late"><input type="radio" name="flight" value="late"><b>Evening 19:50</b><span class="price">$164</span></label></fieldset>
+<fieldset class="pane" sid="pane-hotel"><legend>Choose your hotel</legend><label class="card" sid="ho-harbour"><input type="radio" name="hotel" value="harbour" checked><b>Harbour View</b><span class="price">$140 / night</span></label><label class="card" sid="ho-town"><input type="radio" name="hotel" value="town"><b>Old Town Inn</b><span class="price">$95 / night</span></label></fieldset>
+<fieldset class="pane" hidden sid="pane-extras"><legend>Add extras</legend><label class="card" sid="ex-transfer"><input type="checkbox" name="extras" value="transfer"><b>Airport transfer</b><span class="price">$35</span></label><label class="card" sid="ex-insurance"><input type="checkbox" name="extras" value="insurance" checked><b>Travel insurance</b><span class="price">$22</span></label><label class="card" sid="ex-museum"><input type="checkbox" name="extras" value="museum" checked><b>Museum pass</b><span class="price">$48</span></label></fieldset>
+<aside class="basket" sid="basket"><h4>Your trip</h4><ul><li sid="b-flight">Early 06:40 <span>$212</span></li><li sid="b-hotel">Harbour View, 3 nights <span>$420</span></li><li sid="b-insurance">Travel insurance <span>$22</span></li><li sid="b-museum">Museum pass <span>$48</span></li></ul><p class="total" sid="total">Total <output>$702</output></p></aside><div class="nav"><button type="button">Back</button><button type="button">Next</button></div></form>
+
+--- edit: agent-basket-table
+kind: replace-subtree, retag
+actor: agent
+note: An agent rebuilds the basket list as a two-column table.
+---
+<form class="trip" sid="trip"><ol class="steps" sid="steps"><li sid="s-flight">Flight</li><li class="is-current" sid="s-hotel">Hotel</li><li sid="s-extras">Extras</li><li sid="s-summary">Summary</li></ol>
+<fieldset class="pane" hidden sid="pane-flight"><legend>Choose your flight</legend><label class="card" sid="fl-early"><input type="radio" name="flight" value="early" checked><b>Early 06:40</b><span class="price">$212</span></label><label class="card" sid="fl-mid"><input type="radio" name="flight" value="mid"><b>Midday 12:15</b><span class="price">$189</span></label><label class="card" sid="fl-late"><input type="radio" name="flight" value="late"><b>Evening 19:50</b><span class="price">$164</span></label></fieldset>
+<fieldset class="pane" sid="pane-hotel"><legend>Choose your hotel</legend><label class="card" sid="ho-harbour"><input type="radio" name="hotel" value="harbour" checked><b>Harbour View</b><span class="price">$140 / night</span></label><label class="card" sid="ho-town"><input type="radio" name="hotel" value="town"><b>Old Town Inn</b><span class="price">$95 / night</span></label></fieldset>
+<fieldset class="pane" hidden sid="pane-extras"><legend>Add extras</legend><label class="card" sid="ex-transfer"><input type="checkbox" name="extras" value="transfer"><b>Airport transfer</b><span class="price">$35</span></label><label class="card" sid="ex-insurance"><input type="checkbox" name="extras" value="insurance" checked><b>Travel insurance</b><span class="price">$22</span></label><label class="card" sid="ex-museum"><input type="checkbox" name="extras" value="museum"><b>Museum pass</b><span class="price">$48</span></label></fieldset>
+<aside class="basket" sid="basket"><h4>Your trip</h4><table><tbody><tr sid="b-flight"><td>Early 06:40</td><td>$212</td></tr><tr sid="b-hotel"><td>Harbour View, 3 nights</td><td>$420</td></tr><tr sid="b-insurance"><td>Travel insurance</td><td>$22</td></tr></tbody></table><p class="total" sid="total">Total <output>$654</output></p></aside><div class="nav"><button type="button">Back</button><button type="button">Next</button></div></form>
+
+--- edit: editor-rename-labels
+kind: text-edit
+actor: editor
+note: An editor renames the last step to "Review and pay" and the Next button to "Continue".
+---
+<form class="trip" sid="trip"><ol class="steps" sid="steps"><li sid="s-flight">Flight</li><li class="is-current" sid="s-hotel">Hotel</li><li sid="s-extras">Extras</li><li sid="s-summary">Review and pay</li></ol>
+<fieldset class="pane" hidden sid="pane-flight"><legend>Choose your flight</legend><label class="card" sid="fl-early"><input type="radio" name="flight" value="early" checked><b>Early 06:40</b><span class="price">$212</span></label><label class="card" sid="fl-mid"><input type="radio" name="flight" value="mid"><b>Midday 12:15</b><span class="price">$189</span></label><label class="card" sid="fl-late"><input type="radio" name="flight" value="late"><b>Evening 19:50</b><span class="price">$164</span></label></fieldset>
+<fieldset class="pane" sid="pane-hotel"><legend>Choose your hotel</legend><label class="card" sid="ho-harbour"><input type="radio" name="hotel" value="harbour" checked><b>Harbour View</b><span class="price">$140 / night</span></label><label class="card" sid="ho-town"><input type="radio" name="hotel" value="town"><b>Old Town Inn</b><span class="price">$95 / night</span></label></fieldset>
+<fieldset class="pane" hidden sid="pane-extras"><legend>Add extras</legend><label class="card" sid="ex-transfer"><input type="checkbox" name="extras" value="transfer"><b>Airport transfer</b><span class="price">$35</span></label><label class="card" sid="ex-insurance"><input type="checkbox" name="extras" value="insurance" checked><b>Travel insurance</b><span class="price">$22</span></label><label class="card" sid="ex-museum"><input type="checkbox" name="extras" value="museum"><b>Museum pass</b><span class="price">$48</span></label></fieldset>
+<aside class="basket" sid="basket"><h4>Your trip</h4><ul><li sid="b-flight">Early 06:40 <span>$212</span></li><li sid="b-hotel">Harbour View, 3 nights <span>$420</span></li><li sid="b-insurance">Travel insurance <span>$22</span></li></ul><p class="total" sid="total">Total <output>$654</output></p></aside><div class="nav"><button type="button">Back</button><button type="button">Continue</button></div></form>
+
+--- both: hotel-old-town + editor-rename-labels
+<form class="trip" sid="trip"><ol class="steps" sid="steps"><li sid="s-flight">Flight</li><li class="is-current" sid="s-hotel">Hotel</li><li sid="s-extras">Extras</li><li sid="s-summary">Review and pay</li></ol>
+<fieldset class="pane" hidden sid="pane-flight"><legend>Choose your flight</legend><label class="card" sid="fl-early"><input type="radio" name="flight" value="early" checked><b>Early 06:40</b><span class="price">$212</span></label><label class="card" sid="fl-mid"><input type="radio" name="flight" value="mid"><b>Midday 12:15</b><span class="price">$189</span></label><label class="card" sid="fl-late"><input type="radio" name="flight" value="late"><b>Evening 19:50</b><span class="price">$164</span></label></fieldset>
+<fieldset class="pane" sid="pane-hotel"><legend>Choose your hotel</legend><label class="card" sid="ho-harbour"><input type="radio" name="hotel" value="harbour"><b>Harbour View</b><span class="price">$140 / night</span></label><label class="card" sid="ho-town"><input type="radio" name="hotel" value="town" checked><b>Old Town Inn</b><span class="price">$95 / night</span></label></fieldset>
+<fieldset class="pane" hidden sid="pane-extras"><legend>Add extras</legend><label class="card" sid="ex-transfer"><input type="checkbox" name="extras" value="transfer"><b>Airport transfer</b><span class="price">$35</span></label><label class="card" sid="ex-insurance"><input type="checkbox" name="extras" value="insurance" checked><b>Travel insurance</b><span class="price">$22</span></label><label class="card" sid="ex-museum"><input type="checkbox" name="extras" value="museum"><b>Museum pass</b><span class="price">$48</span></label></fieldset>
+<aside class="basket" sid="basket"><h4>Your trip</h4><ul><li sid="b-flight">Early 06:40 <span>$212</span></li><li sid="b-hotel">Old Town Inn, 3 nights <span>$285</span></li><li sid="b-insurance">Travel insurance <span>$22</span></li></ul><p class="total" sid="total">Total <output>$519</output></p></aside><div class="nav"><button type="button">Back</button><button type="button">Continue</button></div></form>
+
+=== base: tax-return-stepper-ids
+context: Tax return stepper with a numbered nav, three panes shown one at a time, deduction checkboxes that enable their amount fields, and a taxable-income summary. Uses ids for aria-controls and label for.
+tags: forms, form-state, ids, disabled-state, derived-values, pretty-printed
+
+--- before
+<div class="stepper" sid="stepper">
+  <nav class="stepper__nav" aria-label="Steps" sid="nav">
+    <button type="button" class="stepper__btn is-done" aria-controls="step-income" sid="nb-income">Income</button>
+    <button type="button" class="stepper__btn is-current" aria-controls="step-deductions" aria-current="step" sid="nb-ded">Deductions</button>
+    <button type="button" class="stepper__btn" aria-controls="step-submit" sid="nb-submit">Submit</button>
+  </nav>
+  <section class="stepper__pane" id="step-income" hidden sid="pane-income">
+    <label for="wages">Wages</label>
+    <input id="wages" type="number" name="wages" value="48200" sid="in-wages">
+    <label for="interest">Interest</label>
+    <input id="interest" type="number" name="interest" value="35" sid="in-interest">
+  </section>
+  <section class="stepper__pane" id="step-deductions" sid="pane-ded">
+    <fieldset sid="ded-set">
+      <legend>Deductions</legend>
+      <div class="ded" sid="d-home"><label><input type="checkbox" name="ded" value="home" checked> Home office</label><input type="number" name="home_amt" value="600"></div>
+      <div class="ded" sid="d-charity"><label><input type="checkbox" name="ded" value="charity"> Charity gifts</label><input type="number" name="charity_amt" value="" disabled></div>
+      <div class="ded" sid="d-union"><label><input type="checkbox" name="ded" value="union" checked> Union dues</label><input type="number" name="union_amt" value="180"></div>
+    </fieldset>
+  </section>
+  <section class="stepper__pane" id="step-submit" hidden sid="pane-submit">
+    <p class="summary" sid="summary">Taxable income: <output>$47,455</output></p>
+    <label><input type="checkbox" name="declare"> I declare this return is accurate</label>
+    <button type="button" class="btn" disabled sid="file">File return</button>
+  </section>
+</div>
+
+--- edit: tick-charity
+kind: form-state, attr-change, text-edit
+actor: user
+note: Ticks Charity gifts and types 250; its amount field is enabled and the taxable income drops.
+---
+<div class="stepper" sid="stepper">
+  <nav class="stepper__nav" aria-label="Steps" sid="nav">
+    <button type="button" class="stepper__btn is-done" aria-controls="step-income" sid="nb-income">Income</button>
+    <button type="button" class="stepper__btn is-current" aria-controls="step-deductions" aria-current="step" sid="nb-ded">Deductions</button>
+    <button type="button" class="stepper__btn" aria-controls="step-submit" sid="nb-submit">Submit</button>
+  </nav>
+  <section class="stepper__pane" id="step-income" hidden sid="pane-income">
+    <label for="wages">Wages</label>
+    <input id="wages" type="number" name="wages" value="48200" sid="in-wages">
+    <label for="interest">Interest</label>
+    <input id="interest" type="number" name="interest" value="35" sid="in-interest">
+  </section>
+  <section class="stepper__pane" id="step-deductions" sid="pane-ded">
+    <fieldset sid="ded-set">
+      <legend>Deductions</legend>
+      <div class="ded" sid="d-home"><label><input type="checkbox" name="ded" value="home" checked> Home office</label><input type="number" name="home_amt" value="600"></div>
+      <div class="ded" sid="d-charity"><label><input type="checkbox" name="ded" value="charity" checked> Charity gifts</label><input type="number" name="charity_amt" value="250"></div>
+      <div class="ded" sid="d-union"><label><input type="checkbox" name="ded" value="union" checked> Union dues</label><input type="number" name="union_amt" value="180"></div>
+    </fieldset>
+  </section>
+  <section class="stepper__pane" id="step-submit" hidden sid="pane-submit">
+    <p class="summary" sid="summary">Taxable income: <output>$47,205</output></p>
+    <label><input type="checkbox" name="declare"> I declare this return is accurate</label>
+    <button type="button" class="btn" disabled sid="file">File return</button>
+  </section>
+</div>
+
+--- edit: untick-home-office
+kind: form-state, attr-change, text-edit
+actor: user
+note: Unticks Home office; its amount field is disabled and the taxable income rises by 600.
+---
+<div class="stepper" sid="stepper">
+  <nav class="stepper__nav" aria-label="Steps" sid="nav">
+    <button type="button" class="stepper__btn is-done" aria-controls="step-income" sid="nb-income">Income</button>
+    <button type="button" class="stepper__btn is-current" aria-controls="step-deductions" aria-current="step" sid="nb-ded">Deductions</button>
+    <button type="button" class="stepper__btn" aria-controls="step-submit" sid="nb-submit">Submit</button>
+  </nav>
+  <section class="stepper__pane" id="step-income" hidden sid="pane-income">
+    <label for="wages">Wages</label>
+    <input id="wages" type="number" name="wages" value="48200" sid="in-wages">
+    <label for="interest">Interest</label>
+    <input id="interest" type="number" name="interest" value="35" sid="in-interest">
+  </section>
+  <section class="stepper__pane" id="step-deductions" sid="pane-ded">
+    <fieldset sid="ded-set">
+      <legend>Deductions</legend>
+      <div class="ded" sid="d-home"><label><input type="checkbox" name="ded" value="home"> Home office</label><input type="number" name="home_amt" value="600" disabled></div>
+      <div class="ded" sid="d-charity"><label><input type="checkbox" name="ded" value="charity"> Charity gifts</label><input type="number" name="charity_amt" value="" disabled></div>
+      <div class="ded" sid="d-union"><label><input type="checkbox" name="ded" value="union" checked> Union dues</label><input type="number" name="union_amt" value="180"></div>
+    </fieldset>
+  </section>
+  <section class="stepper__pane" id="step-submit" hidden sid="pane-submit">
+    <p class="summary" sid="summary">Taxable income: <output>$48,055</output></p>
+    <label><input type="checkbox" name="declare"> I declare this return is accurate</label>
+    <button type="button" class="btn" disabled sid="file">File return</button>
+  </section>
+</div>
+
+--- edit: go-submit
+kind: class-toggle, attr-change
+actor: user
+note: Presses Next; the Submit pane is shown and the nav highlights Submit.
+---
+<div class="stepper" sid="stepper">
+  <nav class="stepper__nav" aria-label="Steps" sid="nav">
+    <button type="button" class="stepper__btn is-done" aria-controls="step-income" sid="nb-income">Income</button>
+    <button type="button" class="stepper__btn is-done" aria-controls="step-deductions" sid="nb-ded">Deductions</button>
+    <button type="button" class="stepper__btn is-current" aria-controls="step-submit" aria-current="step" sid="nb-submit">Submit</button>
+  </nav>
+  <section class="stepper__pane" id="step-income" hidden sid="pane-income">
+    <label for="wages">Wages</label>
+    <input id="wages" type="number" name="wages" value="48200" sid="in-wages">
+    <label for="interest">Interest</label>
+    <input id="interest" type="number" name="interest" value="35" sid="in-interest">
+  </section>
+  <section class="stepper__pane" id="step-deductions" hidden sid="pane-ded">
+    <fieldset sid="ded-set">
+      <legend>Deductions</legend>
+      <div class="ded" sid="d-home"><label><input type="checkbox" name="ded" value="home" checked> Home office</label><input type="number" name="home_amt" value="600"></div>
+      <div class="ded" sid="d-charity"><label><input type="checkbox" name="ded" value="charity"> Charity gifts</label><input type="number" name="charity_amt" value="" disabled></div>
+      <div class="ded" sid="d-union"><label><input type="checkbox" name="ded" value="union" checked> Union dues</label><input type="number" name="union_amt" value="180"></div>
+    </fieldset>
+  </section>
+  <section class="stepper__pane" id="step-submit" sid="pane-submit">
+    <p class="summary" sid="summary">Taxable income: <output>$47,455</output></p>
+    <label><input type="checkbox" name="declare"> I declare this return is accurate</label>
+    <button type="button" class="btn" disabled sid="file">File return</button>
+  </section>
+</div>
+
+--- edit: payroll-import
+kind: form-state, text-edit
+actor: app
+note: A payroll import fills the Wages field with 51000 in the hidden Income pane; the summary repeats the new taxable income.
+---
+<div class="stepper" sid="stepper">
+  <nav class="stepper__nav" aria-label="Steps" sid="nav">
+    <button type="button" class="stepper__btn is-done" aria-controls="step-income" sid="nb-income">Income</button>
+    <button type="button" class="stepper__btn is-current" aria-controls="step-deductions" aria-current="step" sid="nb-ded">Deductions</button>
+    <button type="button" class="stepper__btn" aria-controls="step-submit" sid="nb-submit">Submit</button>
+  </nav>
+  <section class="stepper__pane" id="step-income" hidden sid="pane-income">
+    <label for="wages">Wages</label>
+    <input id="wages" type="number" name="wages" value="51000" sid="in-wages">
+    <label for="interest">Interest</label>
+    <input id="interest" type="number" name="interest" value="35" sid="in-interest">
+  </section>
+  <section class="stepper__pane" id="step-deductions" sid="pane-ded">
+    <fieldset sid="ded-set">
+      <legend>Deductions</legend>
+      <div class="ded" sid="d-home"><label><input type="checkbox" name="ded" value="home" checked> Home office</label><input type="number" name="home_amt" value="600"></div>
+      <div class="ded" sid="d-charity"><label><input type="checkbox" name="ded" value="charity"> Charity gifts</label><input type="number" name="charity_amt" value="" disabled></div>
+      <div class="ded" sid="d-union"><label><input type="checkbox" name="ded" value="union" checked> Union dues</label><input type="number" name="union_amt" value="180"></div>
+    </fieldset>
+  </section>
+  <section class="stepper__pane" id="step-submit" hidden sid="pane-submit">
+    <p class="summary" sid="summary">Taxable income: <output>$50,255</output></p>
+    <label><input type="checkbox" name="declare"> I declare this return is accurate</label>
+    <button type="button" class="btn" disabled sid="file">File return</button>
+  </section>
+</div>
+
+--- edit: agent-drop-ids
+kind: id-change, restructure
+actor: agent
+note: An agent removes every id and aria-controls, and wraps each input in its label.
+---
+<div class="stepper" sid="stepper">
+  <nav class="stepper__nav" aria-label="Steps" sid="nav">
+    <button type="button" data-step class="stepper__btn is-done" sid="nb-income">Income</button>
+    <button type="button" data-step class="stepper__btn is-current" aria-current="step" sid="nb-ded">Deductions</button>
+    <button type="button" data-step class="stepper__btn" sid="nb-submit">Submit</button>
+  </nav>
+  <section class="stepper__pane" hidden sid="pane-income">
+    <label>Wages <input type="number" name="wages" value="48200" sid="in-wages"></label>
+    <label>Interest <input type="number" name="interest" value="35" sid="in-interest"></label>
+  </section>
+  <section class="stepper__pane" sid="pane-ded">
+    <fieldset sid="ded-set">
+      <legend>Deductions</legend>
+      <div class="ded" sid="d-home"><label><input type="checkbox" name="ded" value="home" checked> Home office</label><input type="number" name="home_amt" value="600"></div>
+      <div class="ded" sid="d-charity"><label><input type="checkbox" name="ded" value="charity"> Charity gifts</label><input type="number" name="charity_amt" value="" disabled></div>
+      <div class="ded" sid="d-union"><label><input type="checkbox" name="ded" value="union" checked> Union dues</label><input type="number" name="union_amt" value="180"></div>
+    </fieldset>
+  </section>
+  <section class="stepper__pane" hidden sid="pane-submit">
+    <p class="summary" sid="summary">Taxable income: <output>$47,455</output></p>
+    <label><input type="checkbox" name="declare"> I declare this return is accurate</label>
+    <button type="button" class="btn" disabled sid="file">File return</button>
+  </section>
+</div>
+
+--- edit: editor-rename-deductions
+kind: text-edit
+actor: editor
+note: An editor renames Deductions to "Deductions and credits" in the nav button and the legend.
+---
+<div class="stepper" sid="stepper">
+  <nav class="stepper__nav" aria-label="Steps" sid="nav">
+    <button type="button" class="stepper__btn is-done" aria-controls="step-income" sid="nb-income">Income</button>
+    <button type="button" class="stepper__btn is-current" aria-controls="step-deductions" aria-current="step" sid="nb-ded">Deductions and credits</button>
+    <button type="button" class="stepper__btn" aria-controls="step-submit" sid="nb-submit">Submit</button>
+  </nav>
+  <section class="stepper__pane" id="step-income" hidden sid="pane-income">
+    <label for="wages">Wages</label>
+    <input id="wages" type="number" name="wages" value="48200" sid="in-wages">
+    <label for="interest">Interest</label>
+    <input id="interest" type="number" name="interest" value="35" sid="in-interest">
+  </section>
+  <section class="stepper__pane" id="step-deductions" sid="pane-ded">
+    <fieldset sid="ded-set">
+      <legend>Deductions and credits</legend>
+      <div class="ded" sid="d-home"><label><input type="checkbox" name="ded" value="home" checked> Home office</label><input type="number" name="home_amt" value="600"></div>
+      <div class="ded" sid="d-charity"><label><input type="checkbox" name="ded" value="charity"> Charity gifts</label><input type="number" name="charity_amt" value="" disabled></div>
+      <div class="ded" sid="d-union"><label><input type="checkbox" name="ded" value="union" checked> Union dues</label><input type="number" name="union_amt" value="180"></div>
+    </fieldset>
+  </section>
+  <section class="stepper__pane" id="step-submit" hidden sid="pane-submit">
+    <p class="summary" sid="summary">Taxable income: <output>$47,455</output></p>
+    <label><input type="checkbox" name="declare"> I declare this return is accurate</label>
+    <button type="button" class="btn" disabled sid="file">File return</button>
+  </section>
+</div>
+
+--- both: tick-charity + editor-rename-deductions
+<div class="stepper" sid="stepper">
+  <nav class="stepper__nav" aria-label="Steps" sid="nav">
+    <button type="button" class="stepper__btn is-done" aria-controls="step-income" sid="nb-income">Income</button>
+    <button type="button" class="stepper__btn is-current" aria-controls="step-deductions" aria-current="step" sid="nb-ded">Deductions and credits</button>
+    <button type="button" class="stepper__btn" aria-controls="step-submit" sid="nb-submit">Submit</button>
+  </nav>
+  <section class="stepper__pane" id="step-income" hidden sid="pane-income">
+    <label for="wages">Wages</label>
+    <input id="wages" type="number" name="wages" value="48200" sid="in-wages">
+    <label for="interest">Interest</label>
+    <input id="interest" type="number" name="interest" value="35" sid="in-interest">
+  </section>
+  <section class="stepper__pane" id="step-deductions" sid="pane-ded">
+    <fieldset sid="ded-set">
+      <legend>Deductions and credits</legend>
+      <div class="ded" sid="d-home"><label><input type="checkbox" name="ded" value="home" checked> Home office</label><input type="number" name="home_amt" value="600"></div>
+      <div class="ded" sid="d-charity"><label><input type="checkbox" name="ded" value="charity" checked> Charity gifts</label><input type="number" name="charity_amt" value="250"></div>
+      <div class="ded" sid="d-union"><label><input type="checkbox" name="ded" value="union" checked> Union dues</label><input type="number" name="union_amt" value="180"></div>
+    </fieldset>
+  </section>
+  <section class="stepper__pane" id="step-submit" hidden sid="pane-submit">
+    <p class="summary" sid="summary">Taxable income: <output>$47,205</output></p>
+    <label><input type="checkbox" name="declare"> I declare this return is accurate</label>
+    <button type="button" class="btn" disabled sid="file">File return</button>
+  </section>
+</div>
+
+=== base: wedding-rsvp-guest-meals
+context: Wedding RSVP wizard: guest names typed in step 1 are repeated in the meal step and in the confirmation list, so every name appears three times. Currently on the meals step.
+tags: forms, form-state, mirrored-content, repeated-siblings, hidden-state, derived-values, pretty-printed
+
+--- before
+<form class="rsvp" sid="rsvp">
+  <p class="rsvp__step" sid="step-label">Step 2 of 3: meals</p>
+  <section class="rsvp__pane" hidden sid="pane-guests">
+    <ul class="guests" sid="guests">
+      <li class="guest" sid="g1"><input type="text" name="guest" value="Tomás Herrera"><button type="button" aria-label="Remove guest">&times;</button></li>
+      <li class="guest" sid="g2"><input type="text" name="guest" value="Lucía Herrera"><button type="button" aria-label="Remove guest">&times;</button></li>
+      <li class="guest" sid="g3"><input type="text" name="guest" value="Mateo Herrera (age 6)"><button type="button" aria-label="Remove guest">&times;</button></li>
+    </ul>
+    <button type="button" class="link" sid="add-guest">Add a guest</button>
+  </section>
+  <section class="rsvp__pane" sid="pane-meals">
+    <div class="meal" sid="m-g1"><span class="meal__name">Tomás Herrera</span><select name="meal_1"><option>Beef</option><option selected>Fish</option><option>Vegetarian</option></select></div>
+    <div class="meal" sid="m-g2"><span class="meal__name">Lucía Herrera</span><select name="meal_2"><option>Beef</option><option>Fish</option><option selected>Vegetarian</option></select></div>
+    <div class="meal" sid="m-g3"><span class="meal__name">Mateo Herrera (age 6)</span><select name="meal_3"><option>Beef</option><option>Fish</option><option selected>Vegetarian</option></select></div>
+  </section>
+  <section class="rsvp__pane" hidden sid="pane-confirm">
+    <p>We have <b class="n">3</b> guests.</p>
+    <ul class="confirm">
+      <li sid="c-g1">Tomás Herrera: Fish</li>
+      <li sid="c-g2">Lucía Herrera: Vegetarian</li>
+      <li sid="c-g3">Mateo Herrera (age 6): Vegetarian</li>
+    </ul>
+  </section>
+</form>
+
+--- edit: lucia-fish
+kind: form-state, text-edit
+actor: user
+note: Changes Lucía's meal from Vegetarian to Fish; the confirmation list repeats it.
+---
+<form class="rsvp" sid="rsvp">
+  <p class="rsvp__step" sid="step-label">Step 2 of 3: meals</p>
+  <section class="rsvp__pane" hidden sid="pane-guests">
+    <ul class="guests" sid="guests">
+      <li class="guest" sid="g1"><input type="text" name="guest" value="Tomás Herrera"><button type="button" aria-label="Remove guest">&times;</button></li>
+      <li class="guest" sid="g2"><input type="text" name="guest" value="Lucía Herrera"><button type="button" aria-label="Remove guest">&times;</button></li>
+      <li class="guest" sid="g3"><input type="text" name="guest" value="Mateo Herrera (age 6)"><button type="button" aria-label="Remove guest">&times;</button></li>
+    </ul>
+    <button type="button" class="link" sid="add-guest">Add a guest</button>
+  </section>
+  <section class="rsvp__pane" sid="pane-meals">
+    <div class="meal" sid="m-g1"><span class="meal__name">Tomás Herrera</span><select name="meal_1"><option>Beef</option><option selected>Fish</option><option>Vegetarian</option></select></div>
+    <div class="meal" sid="m-g2"><span class="meal__name">Lucía Herrera</span><select name="meal_2"><option>Beef</option><option selected>Fish</option><option>Vegetarian</option></select></div>
+    <div class="meal" sid="m-g3"><span class="meal__name">Mateo Herrera (age 6)</span><select name="meal_3"><option>Beef</option><option>Fish</option><option selected>Vegetarian</option></select></div>
+  </section>
+  <section class="rsvp__pane" hidden sid="pane-confirm">
+    <p>We have <b class="n">3</b> guests.</p>
+    <ul class="confirm">
+      <li sid="c-g1">Tomás Herrera: Fish</li>
+      <li sid="c-g2">Lucía Herrera: Fish</li>
+      <li sid="c-g3">Mateo Herrera (age 6): Vegetarian</li>
+    </ul>
+  </section>
+</form>
+
+--- edit: next-to-confirm
+kind: attr-change, text-edit
+actor: user
+note: Presses Next; the confirmation pane is shown and the step label changes.
+---
+<form class="rsvp" sid="rsvp">
+  <p class="rsvp__step" sid="step-label">Step 3 of 3: check and send</p>
+  <section class="rsvp__pane" hidden sid="pane-guests">
+    <ul class="guests" sid="guests">
+      <li class="guest" sid="g1"><input type="text" name="guest" value="Tomás Herrera"><button type="button" aria-label="Remove guest">&times;</button></li>
+      <li class="guest" sid="g2"><input type="text" name="guest" value="Lucía Herrera"><button type="button" aria-label="Remove guest">&times;</button></li>
+      <li class="guest" sid="g3"><input type="text" name="guest" value="Mateo Herrera (age 6)"><button type="button" aria-label="Remove guest">&times;</button></li>
+    </ul>
+    <button type="button" class="link" sid="add-guest">Add a guest</button>
+  </section>
+  <section class="rsvp__pane" hidden sid="pane-meals">
+    <div class="meal" sid="m-g1"><span class="meal__name">Tomás Herrera</span><select name="meal_1"><option>Beef</option><option selected>Fish</option><option>Vegetarian</option></select></div>
+    <div class="meal" sid="m-g2"><span class="meal__name">Lucía Herrera</span><select name="meal_2"><option>Beef</option><option>Fish</option><option selected>Vegetarian</option></select></div>
+    <div class="meal" sid="m-g3"><span class="meal__name">Mateo Herrera (age 6)</span><select name="meal_3"><option>Beef</option><option>Fish</option><option selected>Vegetarian</option></select></div>
+  </section>
+  <section class="rsvp__pane" sid="pane-confirm">
+    <p>We have <b class="n">3</b> guests.</p>
+    <ul class="confirm">
+      <li sid="c-g1">Tomás Herrera: Fish</li>
+      <li sid="c-g2">Lucía Herrera: Vegetarian</li>
+      <li sid="c-g3">Mateo Herrera (age 6): Vegetarian</li>
+    </ul>
+  </section>
+</form>
+
+--- edit: back-and-add-ines
+kind: attr-change, insert-element, text-edit, multi
+actor: user
+note: Goes back to step 1 and adds a fourth guest, Inés Herrera; she appears in all three panes with the first meal option.
+---
+<form class="rsvp" sid="rsvp">
+  <p class="rsvp__step" sid="step-label">Step 1 of 3: who is coming</p>
+  <section class="rsvp__pane" sid="pane-guests">
+    <ul class="guests" sid="guests">
+      <li class="guest" sid="g1"><input type="text" name="guest" value="Tomás Herrera"><button type="button" aria-label="Remove guest">&times;</button></li>
+      <li class="guest" sid="g2"><input type="text" name="guest" value="Lucía Herrera"><button type="button" aria-label="Remove guest">&times;</button></li>
+      <li class="guest" sid="g3"><input type="text" name="guest" value="Mateo Herrera (age 6)"><button type="button" aria-label="Remove guest">&times;</button></li>
+      <li class="guest" sid="g4"><input type="text" name="guest" value="Inés Herrera"><button type="button" aria-label="Remove guest">&times;</button></li>
+    </ul>
+    <button type="button" class="link" sid="add-guest">Add a guest</button>
+  </section>
+  <section class="rsvp__pane" hidden sid="pane-meals">
+    <div class="meal" sid="m-g1"><span class="meal__name">Tomás Herrera</span><select name="meal_1"><option>Beef</option><option selected>Fish</option><option>Vegetarian</option></select></div>
+    <div class="meal" sid="m-g2"><span class="meal__name">Lucía Herrera</span><select name="meal_2"><option>Beef</option><option>Fish</option><option selected>Vegetarian</option></select></div>
+    <div class="meal" sid="m-g3"><span class="meal__name">Mateo Herrera (age 6)</span><select name="meal_3"><option>Beef</option><option>Fish</option><option selected>Vegetarian</option></select></div>
+    <div class="meal" sid="m-g4"><span class="meal__name">Inés Herrera</span><select name="meal_4"><option selected>Beef</option><option>Fish</option><option>Vegetarian</option></select></div>
+  </section>
+  <section class="rsvp__pane" hidden sid="pane-confirm">
+    <p>We have <b class="n">4</b> guests.</p>
+    <ul class="confirm">
+      <li sid="c-g1">Tomás Herrera: Fish</li>
+      <li sid="c-g2">Lucía Herrera: Vegetarian</li>
+      <li sid="c-g3">Mateo Herrera (age 6): Vegetarian</li>
+      <li sid="c-g4">Inés Herrera: Beef</li>
+    </ul>
+  </section>
+</form>
+
+--- edit: agent-rename-lucia
+kind: text-edit
+actor: agent
+note: An agent corrects Lucía's name to "Lucía Herrera-Díaz" in the three places it appears.
+---
+<form class="rsvp" sid="rsvp">
+  <p class="rsvp__step" sid="step-label">Step 2 of 3: meals</p>
+  <section class="rsvp__pane" hidden sid="pane-guests">
+    <ul class="guests" sid="guests">
+      <li class="guest" sid="g1"><input type="text" name="guest" value="Tomás Herrera"><button type="button" aria-label="Remove guest">&times;</button></li>
+      <li class="guest" sid="g2"><input type="text" name="guest" value="Lucía Herrera-Díaz"><button type="button" aria-label="Remove guest">&times;</button></li>
+      <li class="guest" sid="g3"><input type="text" name="guest" value="Mateo Herrera (age 6)"><button type="button" aria-label="Remove guest">&times;</button></li>
+    </ul>
+    <button type="button" class="link" sid="add-guest">Add a guest</button>
+  </section>
+  <section class="rsvp__pane" sid="pane-meals">
+    <div class="meal" sid="m-g1"><span class="meal__name">Tomás Herrera</span><select name="meal_1"><option>Beef</option><option selected>Fish</option><option>Vegetarian</option></select></div>
+    <div class="meal" sid="m-g2"><span class="meal__name">Lucía Herrera-Díaz</span><select name="meal_2"><option>Beef</option><option>Fish</option><option selected>Vegetarian</option></select></div>
+    <div class="meal" sid="m-g3"><span class="meal__name">Mateo Herrera (age 6)</span><select name="meal_3"><option>Beef</option><option>Fish</option><option selected>Vegetarian</option></select></div>
+  </section>
+  <section class="rsvp__pane" hidden sid="pane-confirm">
+    <p>We have <b class="n">3</b> guests.</p>
+    <ul class="confirm">
+      <li sid="c-g1">Tomás Herrera: Fish</li>
+      <li sid="c-g2">Lucía Herrera-Díaz: Vegetarian</li>
+      <li sid="c-g3">Mateo Herrera (age 6): Vegetarian</li>
+    </ul>
+  </section>
+</form>
+
+--- edit: editor-remove-mateo
+kind: delete-element, text-edit
+actor: editor
+note: An editor deletes Mateo from the guest list, the meal list and the confirmation list; the count reads 2.
+---
+<form class="rsvp" sid="rsvp">
+  <p class="rsvp__step" sid="step-label">Step 2 of 3: meals</p>
+  <section class="rsvp__pane" hidden sid="pane-guests">
+    <ul class="guests" sid="guests">
+      <li class="guest" sid="g1"><input type="text" name="guest" value="Tomás Herrera"><button type="button" aria-label="Remove guest">&times;</button></li>
+      <li class="guest" sid="g2"><input type="text" name="guest" value="Lucía Herrera"><button type="button" aria-label="Remove guest">&times;</button></li>
+    </ul>
+    <button type="button" class="link" sid="add-guest">Add a guest</button>
+  </section>
+  <section class="rsvp__pane" sid="pane-meals">
+    <div class="meal" sid="m-g1"><span class="meal__name">Tomás Herrera</span><select name="meal_1"><option>Beef</option><option selected>Fish</option><option>Vegetarian</option></select></div>
+    <div class="meal" sid="m-g2"><span class="meal__name">Lucía Herrera</span><select name="meal_2"><option>Beef</option><option>Fish</option><option selected>Vegetarian</option></select></div>
+  </section>
+  <section class="rsvp__pane" hidden sid="pane-confirm">
+    <p>We have <b class="n">2</b> guests.</p>
+    <ul class="confirm">
+      <li sid="c-g1">Tomás Herrera: Fish</li>
+      <li sid="c-g2">Lucía Herrera: Vegetarian</li>
+    </ul>
+  </section>
+</form>
+
+--- edit: agent-kids-menu
+kind: form-state, insert-element, text-edit
+actor: agent
+note: An agent adds a Kids' menu option to every meal select and gives Mateo that meal.
+---
+<form class="rsvp" sid="rsvp">
+  <p class="rsvp__step" sid="step-label">Step 2 of 3: meals</p>
+  <section class="rsvp__pane" hidden sid="pane-guests">
+    <ul class="guests" sid="guests">
+      <li class="guest" sid="g1"><input type="text" name="guest" value="Tomás Herrera"><button type="button" aria-label="Remove guest">&times;</button></li>
+      <li class="guest" sid="g2"><input type="text" name="guest" value="Lucía Herrera"><button type="button" aria-label="Remove guest">&times;</button></li>
+      <li class="guest" sid="g3"><input type="text" name="guest" value="Mateo Herrera (age 6)"><button type="button" aria-label="Remove guest">&times;</button></li>
+    </ul>
+    <button type="button" class="link" sid="add-guest">Add a guest</button>
+  </section>
+  <section class="rsvp__pane" sid="pane-meals">
+    <div class="meal" sid="m-g1"><span class="meal__name">Tomás Herrera</span><select name="meal_1"><option>Beef</option><option selected>Fish</option><option>Vegetarian</option><option>Kids' menu</option></select></div>
+    <div class="meal" sid="m-g2"><span class="meal__name">Lucía Herrera</span><select name="meal_2"><option>Beef</option><option>Fish</option><option selected>Vegetarian</option><option>Kids' menu</option></select></div>
+    <div class="meal" sid="m-g3"><span class="meal__name">Mateo Herrera (age 6)</span><select name="meal_3"><option>Beef</option><option>Fish</option><option>Vegetarian</option><option selected>Kids' menu</option></select></div>
+  </section>
+  <section class="rsvp__pane" hidden sid="pane-confirm">
+    <p>We have <b class="n">3</b> guests.</p>
+    <ul class="confirm">
+      <li sid="c-g1">Tomás Herrera: Fish</li>
+      <li sid="c-g2">Lucía Herrera: Vegetarian</li>
+      <li sid="c-g3">Mateo Herrera (age 6): Kids' menu</li>
+    </ul>
+  </section>
+</form>
+
+--- both: lucia-fish + editor-remove-mateo
+<form class="rsvp" sid="rsvp">
+  <p class="rsvp__step" sid="step-label">Step 2 of 3: meals</p>
+  <section class="rsvp__pane" hidden sid="pane-guests">
+    <ul class="guests" sid="guests">
+      <li class="guest" sid="g1"><input type="text" name="guest" value="Tomás Herrera"><button type="button" aria-label="Remove guest">&times;</button></li>
+      <li class="guest" sid="g2"><input type="text" name="guest" value="Lucía Herrera"><button type="button" aria-label="Remove guest">&times;</button></li>
+    </ul>
+    <button type="button" class="link" sid="add-guest">Add a guest</button>
+  </section>
+  <section class="rsvp__pane" sid="pane-meals">
+    <div class="meal" sid="m-g1"><span class="meal__name">Tomás Herrera</span><select name="meal_1"><option>Beef</option><option selected>Fish</option><option>Vegetarian</option></select></div>
+    <div class="meal" sid="m-g2"><span class="meal__name">Lucía Herrera</span><select name="meal_2"><option>Beef</option><option selected>Fish</option><option>Vegetarian</option></select></div>
+  </section>
+  <section class="rsvp__pane" hidden sid="pane-confirm">
+    <p>We have <b class="n">2</b> guests.</p>
+    <ul class="confirm">
+      <li sid="c-g1">Tomás Herrera: Fish</li>
+      <li sid="c-g2">Lucía Herrera: Fish</li>
+    </ul>
+  </section>
+</form>

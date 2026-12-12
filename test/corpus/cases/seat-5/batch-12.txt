@@ -1,0 +1,953 @@
+=== base: rainfall-svg-chart-gradient
+context: An inline SVG bar chart of monthly rainfall with a gradient in defs and one nested group per bar.
+tags: svg, nested-groups, derived-values, pretty-printed
+
+--- before
+<figure class="chart" sid="chart">
+  <svg viewBox="0 0 320 180" role="img">
+    <title>Rainfall at Seathwaite in millimetres, autumn 2025</title>
+    <defs>
+      <linearGradient id="rain-fill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3D6E9E"/>
+        <stop offset="1" stop-color="#9BB8D3"/>
+      </linearGradient>
+    </defs>
+    <g class="axis" transform="translate(30,160)">
+      <line x1="0" y1="0" x2="280" y2="0" stroke="#8A8F98"/>
+    </g>
+    <g class="bars" transform="translate(30,0)" fill="url(#rain-fill)">
+      <g class="bar" sid="sep"><rect x="10" y="89" width="50" height="71"/><text x="35" y="176">Sep</text><text class="val" x="35" y="83">212</text></g>
+      <g class="bar" sid="oct"><rect x="80" y="40" width="50" height="120"/><text x="105" y="176">Oct</text><text class="val" x="105" y="34">356</text></g>
+      <g class="bar" sid="nov"><rect x="150" y="22" width="50" height="138"/><text x="175" y="176">Nov</text><text class="val" x="175" y="16">410</text></g>
+      <g class="bar" sid="dec"><rect x="220" y="60" width="50" height="100"/><text x="245" y="176">Dec</text><text class="val" x="245" y="54">297</text></g>
+    </g>
+  </svg>
+  <figcaption sid="caption">November was the wettest month there since 2009.</figcaption>
+</figure>
+
+--- edit: app-revises-december
+kind: attr-change, text-edit
+actor: app
+note: The data feed revises December from 297 to 338 mm; the script redraws that bar's height, its y position and its value label.
+---
+<figure class="chart" sid="chart">
+  <svg viewBox="0 0 320 180" role="img">
+    <title>Rainfall at Seathwaite in millimetres, autumn 2025</title>
+    <defs>
+      <linearGradient id="rain-fill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3D6E9E"/>
+        <stop offset="1" stop-color="#9BB8D3"/>
+      </linearGradient>
+    </defs>
+    <g class="axis" transform="translate(30,160)">
+      <line x1="0" y1="0" x2="280" y2="0" stroke="#8A8F98"/>
+    </g>
+    <g class="bars" transform="translate(30,0)" fill="url(#rain-fill)">
+      <g class="bar" sid="sep"><rect x="10" y="89" width="50" height="71"/><text x="35" y="176">Sep</text><text class="val" x="35" y="83">212</text></g>
+      <g class="bar" sid="oct"><rect x="80" y="40" width="50" height="120"/><text x="105" y="176">Oct</text><text class="val" x="105" y="34">356</text></g>
+      <g class="bar" sid="nov"><rect x="150" y="22" width="50" height="138"/><text x="175" y="176">Nov</text><text class="val" x="175" y="16">410</text></g>
+      <g class="bar" sid="dec"><rect x="220" y="46" width="50" height="114"/><text x="245" y="176">Dec</text><text class="val" x="245" y="40">338</text></g>
+    </g>
+  </svg>
+  <figcaption sid="caption">November was the wettest month there since 2009.</figcaption>
+</figure>
+
+--- edit: user-edits-caption
+kind: text-edit
+actor: user
+note: The writer rewrites the figure caption.
+---
+<figure class="chart" sid="chart">
+  <svg viewBox="0 0 320 180" role="img">
+    <title>Rainfall at Seathwaite in millimetres, autumn 2025</title>
+    <defs>
+      <linearGradient id="rain-fill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3D6E9E"/>
+        <stop offset="1" stop-color="#9BB8D3"/>
+      </linearGradient>
+    </defs>
+    <g class="axis" transform="translate(30,160)">
+      <line x1="0" y1="0" x2="280" y2="0" stroke="#8A8F98"/>
+    </g>
+    <g class="bars" transform="translate(30,0)" fill="url(#rain-fill)">
+      <g class="bar" sid="sep"><rect x="10" y="89" width="50" height="71"/><text x="35" y="176">Sep</text><text class="val" x="35" y="83">212</text></g>
+      <g class="bar" sid="oct"><rect x="80" y="40" width="50" height="120"/><text x="105" y="176">Oct</text><text class="val" x="105" y="34">356</text></g>
+      <g class="bar" sid="nov"><rect x="150" y="22" width="50" height="138"/><text x="175" y="176">Nov</text><text class="val" x="175" y="16">410</text></g>
+      <g class="bar" sid="dec"><rect x="220" y="60" width="50" height="100"/><text x="245" y="176">Dec</text><text class="val" x="245" y="54">297</text></g>
+    </g>
+  </svg>
+  <figcaption sid="caption">November brought 410 mm, the most since 2009.</figcaption>
+</figure>
+
+--- edit: agent-restyles-gradient
+kind: attr-change, insert-element, id-change
+actor: agent
+note: An agent gives the gradient new colours and a middle stop and renames its id, updating the url reference on the bars group.
+---
+<figure class="chart" sid="chart">
+  <svg viewBox="0 0 320 180" role="img">
+    <title>Rainfall at Seathwaite in millimetres, autumn 2025</title>
+    <defs>
+      <linearGradient id="bar-gradient" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1F4E79"/>
+        <stop offset="0.6" stop-color="#4F7FAF"/>
+        <stop offset="1" stop-color="#B7CCE0"/>
+      </linearGradient>
+    </defs>
+    <g class="axis" transform="translate(30,160)">
+      <line x1="0" y1="0" x2="280" y2="0" stroke="#8A8F98"/>
+    </g>
+    <g class="bars" transform="translate(30,0)" fill="url(#bar-gradient)">
+      <g class="bar" sid="sep"><rect x="10" y="89" width="50" height="71"/><text x="35" y="176">Sep</text><text class="val" x="35" y="83">212</text></g>
+      <g class="bar" sid="oct"><rect x="80" y="40" width="50" height="120"/><text x="105" y="176">Oct</text><text class="val" x="105" y="34">356</text></g>
+      <g class="bar" sid="nov"><rect x="150" y="22" width="50" height="138"/><text x="175" y="176">Nov</text><text class="val" x="175" y="16">410</text></g>
+      <g class="bar" sid="dec"><rect x="220" y="60" width="50" height="100"/><text x="245" y="176">Dec</text><text class="val" x="245" y="54">297</text></g>
+    </g>
+  </svg>
+  <figcaption sid="caption">November was the wettest month there since 2009.</figcaption>
+</figure>
+
+--- edit: editor-draws-november-last
+kind: reorder
+actor: editor
+note: Someone moves the November group to the end so it paints on top; the bars keep their x positions, so the picture does not change.
+---
+<figure class="chart" sid="chart">
+  <svg viewBox="0 0 320 180" role="img">
+    <title>Rainfall at Seathwaite in millimetres, autumn 2025</title>
+    <defs>
+      <linearGradient id="rain-fill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3D6E9E"/>
+        <stop offset="1" stop-color="#9BB8D3"/>
+      </linearGradient>
+    </defs>
+    <g class="axis" transform="translate(30,160)">
+      <line x1="0" y1="0" x2="280" y2="0" stroke="#8A8F98"/>
+    </g>
+    <g class="bars" transform="translate(30,0)" fill="url(#rain-fill)">
+      <g class="bar" sid="sep"><rect x="10" y="89" width="50" height="71"/><text x="35" y="176">Sep</text><text class="val" x="35" y="83">212</text></g>
+      <g class="bar" sid="oct"><rect x="80" y="40" width="50" height="120"/><text x="105" y="176">Oct</text><text class="val" x="105" y="34">356</text></g>
+      <g class="bar" sid="dec"><rect x="220" y="60" width="50" height="100"/><text x="245" y="176">Dec</text><text class="val" x="245" y="54">297</text></g>
+      <g class="bar" sid="nov"><rect x="150" y="22" width="50" height="138"/><text x="175" y="176">Nov</text><text class="val" x="175" y="16">410</text></g>
+    </g>
+  </svg>
+  <figcaption sid="caption">November was the wettest month there since 2009.</figcaption>
+</figure>
+
+--- edit: user-selects-november
+kind: class-toggle
+actor: user
+note: The reader clicks the November bar and the script adds is-selected to its group.
+---
+<figure class="chart" sid="chart">
+  <svg viewBox="0 0 320 180" role="img">
+    <title>Rainfall at Seathwaite in millimetres, autumn 2025</title>
+    <defs>
+      <linearGradient id="rain-fill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3D6E9E"/>
+        <stop offset="1" stop-color="#9BB8D3"/>
+      </linearGradient>
+    </defs>
+    <g class="axis" transform="translate(30,160)">
+      <line x1="0" y1="0" x2="280" y2="0" stroke="#8A8F98"/>
+    </g>
+    <g class="bars" transform="translate(30,0)" fill="url(#rain-fill)">
+      <g class="bar" sid="sep"><rect x="10" y="89" width="50" height="71"/><text x="35" y="176">Sep</text><text class="val" x="35" y="83">212</text></g>
+      <g class="bar" sid="oct"><rect x="80" y="40" width="50" height="120"/><text x="105" y="176">Oct</text><text class="val" x="105" y="34">356</text></g>
+      <g class="bar is-selected" sid="nov"><rect x="150" y="22" width="50" height="138"/><text x="175" y="176">Nov</text><text class="val" x="175" y="16">410</text></g>
+      <g class="bar" sid="dec"><rect x="220" y="60" width="50" height="100"/><text x="245" y="176">Dec</text><text class="val" x="245" y="54">297</text></g>
+    </g>
+  </svg>
+  <figcaption sid="caption">November was the wettest month there since 2009.</figcaption>
+</figure>
+
+--- edit: app-adds-january
+kind: insert-element, attr-change
+actor: app
+note: January data arrives: a fifth bar group is added and the viewBox and axis line are widened.
+---
+<figure class="chart" sid="chart">
+  <svg viewBox="0 0 390 180" role="img">
+    <title>Rainfall at Seathwaite in millimetres, autumn 2025</title>
+    <defs>
+      <linearGradient id="rain-fill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3D6E9E"/>
+        <stop offset="1" stop-color="#9BB8D3"/>
+      </linearGradient>
+    </defs>
+    <g class="axis" transform="translate(30,160)">
+      <line x1="0" y1="0" x2="350" y2="0" stroke="#8A8F98"/>
+    </g>
+    <g class="bars" transform="translate(30,0)" fill="url(#rain-fill)">
+      <g class="bar" sid="sep"><rect x="10" y="89" width="50" height="71"/><text x="35" y="176">Sep</text><text class="val" x="35" y="83">212</text></g>
+      <g class="bar" sid="oct"><rect x="80" y="40" width="50" height="120"/><text x="105" y="176">Oct</text><text class="val" x="105" y="34">356</text></g>
+      <g class="bar" sid="nov"><rect x="150" y="22" width="50" height="138"/><text x="175" y="176">Nov</text><text class="val" x="175" y="16">410</text></g>
+      <g class="bar" sid="dec"><rect x="220" y="60" width="50" height="100"/><text x="245" y="176">Dec</text><text class="val" x="245" y="54">297</text></g>
+      <g class="bar" sid="jan"><rect x="290" y="71" width="50" height="89"/><text x="315" y="176">Jan</text><text class="val" x="315" y="65">265</text></g>
+    </g>
+  </svg>
+  <figcaption sid="caption">November was the wettest month there since 2009.</figcaption>
+</figure>
+
+--- both: user-edits-caption + user-selects-november
+<figure class="chart" sid="chart">
+  <svg viewBox="0 0 320 180" role="img">
+    <title>Rainfall at Seathwaite in millimetres, autumn 2025</title>
+    <defs>
+      <linearGradient id="rain-fill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3D6E9E"/>
+        <stop offset="1" stop-color="#9BB8D3"/>
+      </linearGradient>
+    </defs>
+    <g class="axis" transform="translate(30,160)">
+      <line x1="0" y1="0" x2="280" y2="0" stroke="#8A8F98"/>
+    </g>
+    <g class="bars" transform="translate(30,0)" fill="url(#rain-fill)">
+      <g class="bar" sid="sep"><rect x="10" y="89" width="50" height="71"/><text x="35" y="176">Sep</text><text class="val" x="35" y="83">212</text></g>
+      <g class="bar" sid="oct"><rect x="80" y="40" width="50" height="120"/><text x="105" y="176">Oct</text><text class="val" x="105" y="34">356</text></g>
+      <g class="bar is-selected" sid="nov"><rect x="150" y="22" width="50" height="138"/><text x="175" y="176">Nov</text><text class="val" x="175" y="16">410</text></g>
+      <g class="bar" sid="dec"><rect x="220" y="60" width="50" height="100"/><text x="245" y="176">Dec</text><text class="val" x="245" y="54">297</text></g>
+    </g>
+  </svg>
+  <figcaption sid="caption">November brought 410 mm, the most since 2009.</figcaption>
+</figure>
+
+=== base: quadratics-worksheet-mathml
+context: A maths worksheet with three quadratic equations written in MathML and a details hint holding the quadratic formula.
+tags: mathml, foreign-content, near-identical-siblings, pretty-printed
+
+--- before
+<section class="worksheet">
+  <h3 sid="title">Quadratics, set B</h3>
+  <ol class="questions">
+    <li sid="q1"><p>Solve for <math><mi>x</mi></math>:</p>
+      <math display="block"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>6</mn><mo>=</mo><mn>0</mn></mrow></math>
+    </li>
+    <li sid="q2"><p>Use the formula to solve:</p>
+      <math display="block"><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>2</mn><mo>=</mo><mn>0</mn></mrow></math>
+    </li>
+    <li sid="q3"><p>Where does the curve cross the <math><mi>y</mi></math>-axis?</p>
+      <math display="block"><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>12</mn></mrow></math>
+    </li>
+  </ol>
+  <details class="hint" sid="hint"><summary>Formula</summary>
+    <math display="block"><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math>
+  </details>
+</section>
+
+--- edit: user-changes-q1-constant
+kind: text-edit
+actor: user
+note: The teacher changes the constant in question 1 from 6 to 4, one mn element deep in MathML.
+---
+<section class="worksheet">
+  <h3 sid="title">Quadratics, set B</h3>
+  <ol class="questions">
+    <li sid="q1"><p>Solve for <math><mi>x</mi></math>:</p>
+      <math display="block"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>4</mn><mo>=</mo><mn>0</mn></mrow></math>
+    </li>
+    <li sid="q2"><p>Use the formula to solve:</p>
+      <math display="block"><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>2</mn><mo>=</mo><mn>0</mn></mrow></math>
+    </li>
+    <li sid="q3"><p>Where does the curve cross the <math><mi>y</mi></math>-axis?</p>
+      <math display="block"><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>12</mn></mrow></math>
+    </li>
+  </ol>
+  <details class="hint" sid="hint"><summary>Formula</summary>
+    <math display="block"><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math>
+  </details>
+</section>
+
+--- edit: agent-converts-mathml-to-tex
+kind: replace-subtree, retag
+actor: agent
+note: An agent replaces every block math element with a span of TeX for a script to render.
+---
+<section class="worksheet">
+  <h3 sid="title">Quadratics, set B</h3>
+  <ol class="questions">
+    <li sid="q1"><p>Solve for <math><mi>x</mi></math>:</p>
+      <span class="tex">\(x^2 - 5x + 6 = 0\)</span>
+    </li>
+    <li sid="q2"><p>Use the formula to solve:</p>
+      <span class="tex">\(2x^2 + 3x - 2 = 0\)</span>
+    </li>
+    <li sid="q3"><p>Where does the curve cross the <math><mi>y</mi></math>-axis?</p>
+      <span class="tex">\(y = x^2 + 4x - 12\)</span>
+    </li>
+  </ol>
+  <details class="hint" sid="hint"><summary>Formula</summary>
+    <span class="tex">\(x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}\)</span>
+  </details>
+</section>
+
+--- edit: editor-copies-q3-as-q4
+kind: duplicate, text-edit
+actor: editor
+note: Someone copies question 3, pastes it as question 4 and changes the axis and the equation.
+---
+<section class="worksheet">
+  <h3 sid="title">Quadratics, set B</h3>
+  <ol class="questions">
+    <li sid="q1"><p>Solve for <math><mi>x</mi></math>:</p>
+      <math display="block"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>6</mn><mo>=</mo><mn>0</mn></mrow></math>
+    </li>
+    <li sid="q2"><p>Use the formula to solve:</p>
+      <math display="block"><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>2</mn><mo>=</mo><mn>0</mn></mrow></math>
+    </li>
+    <li sid="q3"><p>Where does the curve cross the <math><mi>y</mi></math>-axis?</p>
+      <math display="block"><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>12</mn></mrow></math>
+    </li>
+    <li sid="q4"><p>Where does the curve cross the <math><mi>x</mi></math>-axis?</p>
+      <math display="block"><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn></mrow></math>
+    </li>
+  </ol>
+  <details class="hint" sid="hint"><summary>Formula</summary>
+    <math display="block"><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math>
+  </details>
+</section>
+
+--- edit: user-opens-formula-hint
+kind: attr-change
+actor: user
+note: A student opens the Formula hint and the page saves the open attribute.
+---
+<section class="worksheet">
+  <h3 sid="title">Quadratics, set B</h3>
+  <ol class="questions">
+    <li sid="q1"><p>Solve for <math><mi>x</mi></math>:</p>
+      <math display="block"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>6</mn><mo>=</mo><mn>0</mn></mrow></math>
+    </li>
+    <li sid="q2"><p>Use the formula to solve:</p>
+      <math display="block"><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>2</mn><mo>=</mo><mn>0</mn></mrow></math>
+    </li>
+    <li sid="q3"><p>Where does the curve cross the <math><mi>y</mi></math>-axis?</p>
+      <math display="block"><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>12</mn></mrow></math>
+    </li>
+  </ol>
+  <details class="hint" sid="hint" open><summary>Formula</summary>
+    <math display="block"><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math>
+  </details>
+</section>
+
+--- edit: app-adds-answer-boxes
+kind: insert-element
+actor: app
+note: The worksheet script adds an answer input under each equation.
+---
+<section class="worksheet">
+  <h3 sid="title">Quadratics, set B</h3>
+  <ol class="questions">
+    <li sid="q1"><p>Solve for <math><mi>x</mi></math>:</p>
+      <math display="block"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>6</mn><mo>=</mo><mn>0</mn></mrow></math>
+      <input class="answer" aria-label="Your answer">
+    </li>
+    <li sid="q2"><p>Use the formula to solve:</p>
+      <math display="block"><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>2</mn><mo>=</mo><mn>0</mn></mrow></math>
+      <input class="answer" aria-label="Your answer">
+    </li>
+    <li sid="q3"><p>Where does the curve cross the <math><mi>y</mi></math>-axis?</p>
+      <math display="block"><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>12</mn></mrow></math>
+      <input class="answer" aria-label="Your answer">
+    </li>
+  </ol>
+  <details class="hint" sid="hint"><summary>Formula</summary>
+    <math display="block"><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math>
+  </details>
+</section>
+
+--- edit: user-swaps-first-two-questions
+kind: reorder
+actor: user
+note: The teacher drags question 2 above question 1; both have the same MathML shape.
+---
+<section class="worksheet">
+  <h3 sid="title">Quadratics, set B</h3>
+  <ol class="questions">
+    <li sid="q2"><p>Use the formula to solve:</p>
+      <math display="block"><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>2</mn><mo>=</mo><mn>0</mn></mrow></math>
+    </li>
+    <li sid="q1"><p>Solve for <math><mi>x</mi></math>:</p>
+      <math display="block"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>6</mn><mo>=</mo><mn>0</mn></mrow></math>
+    </li>
+    <li sid="q3"><p>Where does the curve cross the <math><mi>y</mi></math>-axis?</p>
+      <math display="block"><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>12</mn></mrow></math>
+    </li>
+  </ol>
+  <details class="hint" sid="hint"><summary>Formula</summary>
+    <math display="block"><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math>
+  </details>
+</section>
+
+--- both: user-opens-formula-hint + user-changes-q1-constant
+<section class="worksheet">
+  <h3 sid="title">Quadratics, set B</h3>
+  <ol class="questions">
+    <li sid="q1"><p>Solve for <math><mi>x</mi></math>:</p>
+      <math display="block"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>4</mn><mo>=</mo><mn>0</mn></mrow></math>
+    </li>
+    <li sid="q2"><p>Use the formula to solve:</p>
+      <math display="block"><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>2</mn><mo>=</mo><mn>0</mn></mrow></math>
+    </li>
+    <li sid="q3"><p>Where does the curve cross the <math><mi>y</mi></math>-axis?</p>
+      <math display="block"><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>12</mn></mrow></math>
+    </li>
+  </ol>
+  <details class="hint" sid="hint" open><summary>Formula</summary>
+    <math display="block"><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math>
+  </details>
+</section>
+
+=== base: plant-care-cards-template-slots
+context: Plant care cards in a garden centre page built from a custom element, with a template holding slots and fallback text.
+tags: template-element, slots, custom-elements, near-identical-siblings, pretty-printed
+
+--- before
+<div class="care-guide">
+  <template class="plant-card-tpl">
+    <style>:host { display: block; border: 1px solid #D5DBC8; padding: 12px; }</style>
+    <h4 class="name"><slot name="name">Unnamed plant</slot></h4>
+    <p class="light"><slot name="light">Light: not set</slot></p>
+    <p class="water"><slot name="water">Water: not set</slot></p>
+  </template>
+  <plant-card sid="fern">
+    <span slot="name">Boston fern</span>
+    <span slot="light">Bright, indirect light</span>
+    <span slot="water">Keep the soil damp; mist weekly</span>
+  </plant-card>
+  <plant-card sid="snake">
+    <span slot="name">Snake plant</span>
+    <span slot="light">Any light, even a dim hallway</span>
+    <span slot="water">Every three weeks; less in winter</span>
+  </plant-card>
+  <plant-card sid="calathea">
+    <span slot="name">Calathea</span>
+    <span slot="light">Bright, indirect light</span>
+  </plant-card>
+</div>
+
+--- edit: user-adds-calathea-watering
+kind: insert-element
+actor: user
+note: Staff add the missing watering line to the Calathea card.
+---
+<div class="care-guide">
+  <template class="plant-card-tpl">
+    <style>:host { display: block; border: 1px solid #D5DBC8; padding: 12px; }</style>
+    <h4 class="name"><slot name="name">Unnamed plant</slot></h4>
+    <p class="light"><slot name="light">Light: not set</slot></p>
+    <p class="water"><slot name="water">Water: not set</slot></p>
+  </template>
+  <plant-card sid="fern">
+    <span slot="name">Boston fern</span>
+    <span slot="light">Bright, indirect light</span>
+    <span slot="water">Keep the soil damp; mist weekly</span>
+  </plant-card>
+  <plant-card sid="snake">
+    <span slot="name">Snake plant</span>
+    <span slot="light">Any light, even a dim hallway</span>
+    <span slot="water">Every three weeks; less in winter</span>
+  </plant-card>
+  <plant-card sid="calathea">
+    <span slot="name">Calathea</span>
+    <span slot="light">Bright, indirect light</span>
+    <span slot="water">Rainwater only; never let it dry out</span>
+  </plant-card>
+</div>
+
+--- edit: editor-edits-template-fallback
+kind: text-edit
+actor: editor
+note: Someone changes the fallback text of the water slot inside the template.
+---
+<div class="care-guide">
+  <template class="plant-card-tpl">
+    <style>:host { display: block; border: 1px solid #D5DBC8; padding: 12px; }</style>
+    <h4 class="name"><slot name="name">Unnamed plant</slot></h4>
+    <p class="light"><slot name="light">Light: not set</slot></p>
+    <p class="water"><slot name="water">Water: ask in store</slot></p>
+  </template>
+  <plant-card sid="fern">
+    <span slot="name">Boston fern</span>
+    <span slot="light">Bright, indirect light</span>
+    <span slot="water">Keep the soil damp; mist weekly</span>
+  </plant-card>
+  <plant-card sid="snake">
+    <span slot="name">Snake plant</span>
+    <span slot="light">Any light, even a dim hallway</span>
+    <span slot="water">Every three weeks; less in winter</span>
+  </plant-card>
+  <plant-card sid="calathea">
+    <span slot="name">Calathea</span>
+    <span slot="light">Bright, indirect light</span>
+  </plant-card>
+</div>
+
+--- edit: agent-renames-element-and-slots
+kind: retag, attr-change, multi
+actor: agent
+note: An agent renames the custom element to care-card and renames two slots, in the template and in every card.
+---
+<div class="care-guide">
+  <template class="care-card-tpl">
+    <style>:host { display: block; border: 1px solid #D5DBC8; padding: 12px; }</style>
+    <h4 class="name"><slot name="title">Unnamed plant</slot></h4>
+    <p class="light"><slot name="sun">Light: not set</slot></p>
+    <p class="water"><slot name="water">Water: not set</slot></p>
+  </template>
+  <care-card sid="fern">
+    <span slot="title">Boston fern</span>
+    <span slot="sun">Bright, indirect light</span>
+    <span slot="water">Keep the soil damp; mist weekly</span>
+  </care-card>
+  <care-card sid="snake">
+    <span slot="title">Snake plant</span>
+    <span slot="sun">Any light, even a dim hallway</span>
+    <span slot="water">Every three weeks; less in winter</span>
+  </care-card>
+  <care-card sid="calathea">
+    <span slot="title">Calathea</span>
+    <span slot="sun">Bright, indirect light</span>
+  </care-card>
+</div>
+
+--- edit: user-edits-fern-light
+kind: text-insert
+actor: user
+note: Staff add no direct sun to the fern light line; the Calathea has the identical line and keeps it.
+---
+<div class="care-guide">
+  <template class="plant-card-tpl">
+    <style>:host { display: block; border: 1px solid #D5DBC8; padding: 12px; }</style>
+    <h4 class="name"><slot name="name">Unnamed plant</slot></h4>
+    <p class="light"><slot name="light">Light: not set</slot></p>
+    <p class="water"><slot name="water">Water: not set</slot></p>
+  </template>
+  <plant-card sid="fern">
+    <span slot="name">Boston fern</span>
+    <span slot="light">Bright, indirect light; no direct sun</span>
+    <span slot="water">Keep the soil damp; mist weekly</span>
+  </plant-card>
+  <plant-card sid="snake">
+    <span slot="name">Snake plant</span>
+    <span slot="light">Any light, even a dim hallway</span>
+    <span slot="water">Every three weeks; less in winter</span>
+  </plant-card>
+  <plant-card sid="calathea">
+    <span slot="name">Calathea</span>
+    <span slot="light">Bright, indirect light</span>
+  </plant-card>
+</div>
+
+--- edit: app-upgrades-components
+kind: attr-change
+actor: app
+note: The custom elements upgrade and each host gets role and data-upgraded attributes before the page is saved.
+---
+<div class="care-guide">
+  <template class="plant-card-tpl">
+    <style>:host { display: block; border: 1px solid #D5DBC8; padding: 12px; }</style>
+    <h4 class="name"><slot name="name">Unnamed plant</slot></h4>
+    <p class="light"><slot name="light">Light: not set</slot></p>
+    <p class="water"><slot name="water">Water: not set</slot></p>
+  </template>
+  <plant-card role="article" data-upgraded sid="fern">
+    <span slot="name">Boston fern</span>
+    <span slot="light">Bright, indirect light</span>
+    <span slot="water">Keep the soil damp; mist weekly</span>
+  </plant-card>
+  <plant-card role="article" data-upgraded sid="snake">
+    <span slot="name">Snake plant</span>
+    <span slot="light">Any light, even a dim hallway</span>
+    <span slot="water">Every three weeks; less in winter</span>
+  </plant-card>
+  <plant-card role="article" data-upgraded sid="calathea">
+    <span slot="name">Calathea</span>
+    <span slot="light">Bright, indirect light</span>
+  </plant-card>
+</div>
+
+--- edit: user-drags-snake-plant-first
+kind: reorder
+actor: user
+note: Staff drag the snake plant card to the top.
+---
+<div class="care-guide">
+  <template class="plant-card-tpl">
+    <style>:host { display: block; border: 1px solid #D5DBC8; padding: 12px; }</style>
+    <h4 class="name"><slot name="name">Unnamed plant</slot></h4>
+    <p class="light"><slot name="light">Light: not set</slot></p>
+    <p class="water"><slot name="water">Water: not set</slot></p>
+  </template>
+  <plant-card sid="snake">
+    <span slot="name">Snake plant</span>
+    <span slot="light">Any light, even a dim hallway</span>
+    <span slot="water">Every three weeks; less in winter</span>
+  </plant-card>
+  <plant-card sid="fern">
+    <span slot="name">Boston fern</span>
+    <span slot="light">Bright, indirect light</span>
+    <span slot="water">Keep the soil damp; mist weekly</span>
+  </plant-card>
+  <plant-card sid="calathea">
+    <span slot="name">Calathea</span>
+    <span slot="light">Bright, indirect light</span>
+  </plant-card>
+</div>
+
+--- both: user-adds-calathea-watering + editor-edits-template-fallback
+<div class="care-guide">
+  <template class="plant-card-tpl">
+    <style>:host { display: block; border: 1px solid #D5DBC8; padding: 12px; }</style>
+    <h4 class="name"><slot name="name">Unnamed plant</slot></h4>
+    <p class="light"><slot name="light">Light: not set</slot></p>
+    <p class="water"><slot name="water">Water: ask in store</slot></p>
+  </template>
+  <plant-card sid="fern">
+    <span slot="name">Boston fern</span>
+    <span slot="light">Bright, indirect light</span>
+    <span slot="water">Keep the soil damp; mist weekly</span>
+  </plant-card>
+  <plant-card sid="snake">
+    <span slot="name">Snake plant</span>
+    <span slot="light">Any light, even a dim hallway</span>
+    <span slot="water">Every three weeks; less in winter</span>
+  </plant-card>
+  <plant-card sid="calathea">
+    <span slot="name">Calathea</span>
+    <span slot="light">Bright, indirect light</span>
+    <span slot="water">Rainwater only; never let it dry out</span>
+  </plant-card>
+</div>
+
+=== base: tarp-product-page-hidden-state
+context: An outdoor gear product page with a picture element, two details panels, an embedded video iframe, a noscript note and a dialog.
+tags: hidden-state, details, dialog, iframe, picture, pretty-printed
+
+--- before
+<main class="shop" data-shop="ridgeback">
+<article class="product">
+  <picture class="product__photo" sid="photo">
+    <source srcset="/img/tarp-800.avif 800w, /img/tarp-1600.avif 1600w" type="image/avif">
+    <source srcset="/img/tarp-800.webp 800w, /img/tarp-1600.webp 1600w" type="image/webp">
+    <img src="/img/tarp-800.jpg" alt="Grey-green tarp pitched between two birches" width="800" height="600">
+  </picture>
+  <h1 sid="name">Ridgeback 3 × 3 m tarp</h1>
+  <p class="price" sid="price">£89</p>
+  <details class="spec" sid="spec-weight" open><summary>Weight and size</summary><p>540 g with guylines. Packs to 22 × 12 cm.</p></details>
+  <details class="spec" sid="spec-fabric"><summary>Fabric</summary><p>20D ripstop nylon, silicone coated both sides.</p></details>
+  <div class="video" sid="video"><iframe src="https://player.vimeo.com/video/882913441" title="Pitching the Ridgeback in an A-frame" loading="lazy" allowfullscreen></iframe></div>
+  <noscript><p class="noscript">Turn on JavaScript to choose a colour.</p></noscript>
+  <dialog class="size-guide" sid="guide"><h2>Which size?</h2><p>3 × 3 m covers two people and their packs.</p><button class="close">Close</button></dialog>
+</article>
+</main>
+
+--- edit: user-toggles-spec-panels
+kind: attr-change
+actor: user
+note: The shopper closes Weight and size and opens Fabric; the page saves the open attributes.
+---
+<main class="shop" data-shop="ridgeback">
+<article class="product">
+  <picture class="product__photo" sid="photo">
+    <source srcset="/img/tarp-800.avif 800w, /img/tarp-1600.avif 1600w" type="image/avif">
+    <source srcset="/img/tarp-800.webp 800w, /img/tarp-1600.webp 1600w" type="image/webp">
+    <img src="/img/tarp-800.jpg" alt="Grey-green tarp pitched between two birches" width="800" height="600">
+  </picture>
+  <h1 sid="name">Ridgeback 3 × 3 m tarp</h1>
+  <p class="price" sid="price">£89</p>
+  <details class="spec" sid="spec-weight"><summary>Weight and size</summary><p>540 g with guylines. Packs to 22 × 12 cm.</p></details>
+  <details class="spec" sid="spec-fabric" open><summary>Fabric</summary><p>20D ripstop nylon, silicone coated both sides.</p></details>
+  <div class="video" sid="video"><iframe src="https://player.vimeo.com/video/882913441" title="Pitching the Ridgeback in an A-frame" loading="lazy" allowfullscreen></iframe></div>
+  <noscript><p class="noscript">Turn on JavaScript to choose a colour.</p></noscript>
+  <dialog class="size-guide" sid="guide"><h2>Which size?</h2><p>3 × 3 m covers two people and their packs.</p><button class="close">Close</button></dialog>
+</article>
+</main>
+
+--- edit: app-opens-size-guide
+kind: attr-change
+actor: app
+note: A script opens the size guide dialog, which adds the open attribute.
+---
+<main class="shop" data-shop="ridgeback">
+<article class="product">
+  <picture class="product__photo" sid="photo">
+    <source srcset="/img/tarp-800.avif 800w, /img/tarp-1600.avif 1600w" type="image/avif">
+    <source srcset="/img/tarp-800.webp 800w, /img/tarp-1600.webp 1600w" type="image/webp">
+    <img src="/img/tarp-800.jpg" alt="Grey-green tarp pitched between two birches" width="800" height="600">
+  </picture>
+  <h1 sid="name">Ridgeback 3 × 3 m tarp</h1>
+  <p class="price" sid="price">£89</p>
+  <details class="spec" sid="spec-weight" open><summary>Weight and size</summary><p>540 g with guylines. Packs to 22 × 12 cm.</p></details>
+  <details class="spec" sid="spec-fabric"><summary>Fabric</summary><p>20D ripstop nylon, silicone coated both sides.</p></details>
+  <div class="video" sid="video"><iframe src="https://player.vimeo.com/video/882913441" title="Pitching the Ridgeback in an A-frame" loading="lazy" allowfullscreen></iframe></div>
+  <noscript><p class="noscript">Turn on JavaScript to choose a colour.</p></noscript>
+  <dialog class="size-guide" sid="guide" open><h2>Which size?</h2><p>3 × 3 m covers two people and their packs.</p><button class="close">Close</button></dialog>
+</article>
+</main>
+
+--- edit: agent-moves-video-wraps-specs
+kind: reorder, wrap
+actor: agent
+note: An agent moves the video above the specs and wraps the two details elements in a section; the playing iframe must stay the same element.
+---
+<main class="shop" data-shop="ridgeback">
+<article class="product">
+  <picture class="product__photo" sid="photo">
+    <source srcset="/img/tarp-800.avif 800w, /img/tarp-1600.avif 1600w" type="image/avif">
+    <source srcset="/img/tarp-800.webp 800w, /img/tarp-1600.webp 1600w" type="image/webp">
+    <img src="/img/tarp-800.jpg" alt="Grey-green tarp pitched between two birches" width="800" height="600">
+  </picture>
+  <h1 sid="name">Ridgeback 3 × 3 m tarp</h1>
+  <p class="price" sid="price">£89</p>
+  <div class="video" sid="video"><iframe src="https://player.vimeo.com/video/882913441" title="Pitching the Ridgeback in an A-frame" loading="lazy" allowfullscreen></iframe></div>
+  <section class="specs" sid="specs">
+    <details class="spec" sid="spec-weight" open><summary>Weight and size</summary><p>540 g with guylines. Packs to 22 × 12 cm.</p></details>
+    <details class="spec" sid="spec-fabric"><summary>Fabric</summary><p>20D ripstop nylon, silicone coated both sides.</p></details>
+  </section>
+  <noscript><p class="noscript">Turn on JavaScript to choose a colour.</p></noscript>
+  <dialog class="size-guide" sid="guide"><h2>Which size?</h2><p>3 × 3 m covers two people and their packs.</p><button class="close">Close</button></dialog>
+</article>
+</main>
+
+--- edit: user-puts-tarp-on-sale
+kind: text-edit, insert-element
+actor: user
+note: The shop owner puts the tarp on sale: the price becomes £79 with the old price struck through.
+---
+<main class="shop" data-shop="ridgeback">
+<article class="product">
+  <picture class="product__photo" sid="photo">
+    <source srcset="/img/tarp-800.avif 800w, /img/tarp-1600.avif 1600w" type="image/avif">
+    <source srcset="/img/tarp-800.webp 800w, /img/tarp-1600.webp 1600w" type="image/webp">
+    <img src="/img/tarp-800.jpg" alt="Grey-green tarp pitched between two birches" width="800" height="600">
+  </picture>
+  <h1 sid="name">Ridgeback 3 × 3 m tarp</h1>
+  <p class="price" sid="price">£79 <s>£89</s></p>
+  <details class="spec" sid="spec-weight" open><summary>Weight and size</summary><p>540 g with guylines. Packs to 22 × 12 cm.</p></details>
+  <details class="spec" sid="spec-fabric"><summary>Fabric</summary><p>20D ripstop nylon, silicone coated both sides.</p></details>
+  <div class="video" sid="video"><iframe src="https://player.vimeo.com/video/882913441" title="Pitching the Ridgeback in an A-frame" loading="lazy" allowfullscreen></iframe></div>
+  <noscript><p class="noscript">Turn on JavaScript to choose a colour.</p></noscript>
+  <dialog class="size-guide" sid="guide"><h2>Which size?</h2><p>3 × 3 m covers two people and their packs.</p><button class="close">Close</button></dialog>
+</article>
+</main>
+
+--- edit: app-rewrites-image-cdn
+kind: attr-change
+actor: app
+note: The image CDN plugin rewrites every image URL in the picture to an absolute CDN address.
+---
+<main class="shop" data-shop="ridgeback">
+<article class="product">
+  <picture class="product__photo" sid="photo">
+    <source srcset="https://cdn.ridgeback.co/img/tarp-800.avif 800w, https://cdn.ridgeback.co/img/tarp-1600.avif 1600w" type="image/avif">
+    <source srcset="https://cdn.ridgeback.co/img/tarp-800.webp 800w, https://cdn.ridgeback.co/img/tarp-1600.webp 1600w" type="image/webp">
+    <img src="https://cdn.ridgeback.co/img/tarp-800.jpg" alt="Grey-green tarp pitched between two birches" width="800" height="600">
+  </picture>
+  <h1 sid="name">Ridgeback 3 × 3 m tarp</h1>
+  <p class="price" sid="price">£89</p>
+  <details class="spec" sid="spec-weight" open><summary>Weight and size</summary><p>540 g with guylines. Packs to 22 × 12 cm.</p></details>
+  <details class="spec" sid="spec-fabric"><summary>Fabric</summary><p>20D ripstop nylon, silicone coated both sides.</p></details>
+  <div class="video" sid="video"><iframe src="https://player.vimeo.com/video/882913441" title="Pitching the Ridgeback in an A-frame" loading="lazy" allowfullscreen></iframe></div>
+  <noscript><p class="noscript">Turn on JavaScript to choose a colour.</p></noscript>
+  <dialog class="size-guide" sid="guide"><h2>Which size?</h2><p>3 × 3 m covers two people and their packs.</p><button class="close">Close</button></dialog>
+</article>
+</main>
+
+--- edit: editor-swaps-video-id
+kind: attr-change
+actor: editor
+note: Someone replaces the embedded video with a newer one by changing the id in the iframe src.
+---
+<main class="shop" data-shop="ridgeback">
+<article class="product">
+  <picture class="product__photo" sid="photo">
+    <source srcset="/img/tarp-800.avif 800w, /img/tarp-1600.avif 1600w" type="image/avif">
+    <source srcset="/img/tarp-800.webp 800w, /img/tarp-1600.webp 1600w" type="image/webp">
+    <img src="/img/tarp-800.jpg" alt="Grey-green tarp pitched between two birches" width="800" height="600">
+  </picture>
+  <h1 sid="name">Ridgeback 3 × 3 m tarp</h1>
+  <p class="price" sid="price">£89</p>
+  <details class="spec" sid="spec-weight" open><summary>Weight and size</summary><p>540 g with guylines. Packs to 22 × 12 cm.</p></details>
+  <details class="spec" sid="spec-fabric"><summary>Fabric</summary><p>20D ripstop nylon, silicone coated both sides.</p></details>
+  <div class="video" sid="video"><iframe src="https://player.vimeo.com/video/913307288" title="Pitching the Ridgeback in an A-frame" loading="lazy" allowfullscreen></iframe></div>
+  <noscript><p class="noscript">Turn on JavaScript to choose a colour.</p></noscript>
+  <dialog class="size-guide" sid="guide"><h2>Which size?</h2><p>3 × 3 m covers two people and their packs.</p><button class="close">Close</button></dialog>
+</article>
+</main>
+
+--- both: user-puts-tarp-on-sale + app-opens-size-guide
+<main class="shop" data-shop="ridgeback">
+<article class="product">
+  <picture class="product__photo" sid="photo">
+    <source srcset="/img/tarp-800.avif 800w, /img/tarp-1600.avif 1600w" type="image/avif">
+    <source srcset="/img/tarp-800.webp 800w, /img/tarp-1600.webp 1600w" type="image/webp">
+    <img src="/img/tarp-800.jpg" alt="Grey-green tarp pitched between two birches" width="800" height="600">
+  </picture>
+  <h1 sid="name">Ridgeback 3 × 3 m tarp</h1>
+  <p class="price" sid="price">£79 <s>£89</s></p>
+  <details class="spec" sid="spec-weight" open><summary>Weight and size</summary><p>540 g with guylines. Packs to 22 × 12 cm.</p></details>
+  <details class="spec" sid="spec-fabric"><summary>Fabric</summary><p>20D ripstop nylon, silicone coated both sides.</p></details>
+  <div class="video" sid="video"><iframe src="https://player.vimeo.com/video/882913441" title="Pitching the Ridgeback in an A-frame" loading="lazy" allowfullscreen></iframe></div>
+  <noscript><p class="noscript">Turn on JavaScript to choose a colour.</p></noscript>
+  <dialog class="size-guide" sid="guide" open><h2>Which size?</h2><p>3 × 3 m covers two people and their packs.</p><button class="close">Close</button></dialog>
+</article>
+</main>
+
+=== base: temple-garden-image-map-ruby
+context: A temple garden visitor map with an image map of clickable areas and a legend whose Japanese names carry ruby readings.
+tags: image-map, ruby, cjk, pretty-printed
+
+--- before
+<div class="garden-map">
+  <h2 sid="title"><ruby>龍安寺<rt>りょうあんじ</rt></ruby> visitor map</h2>
+  <img src="/maps/ryoanji.png" alt="Map of the temple grounds" usemap="#grounds" width="600" height="400" sid="map-img">
+  <map name="grounds" sid="map">
+    <area shape="rect" coords="40,60,220,160" href="#rock-garden" alt="Rock garden (石庭)" sid="a-rock">
+    <area shape="circle" coords="420,240,70" href="#pond" alt="Kyōyōchi pond (鏡容池)" sid="a-pond">
+    <area shape="poly" coords="250,300,330,280,360,360,270,380" href="#tea" alt="Tea house" sid="a-tea">
+  </map>
+  <ul class="legend">
+    <li sid="l-rock"><ruby>石庭<rt>せきてい</rt></ruby> Rock garden, 15 stones</li>
+    <li sid="l-pond"><ruby>鏡容池<rt>きょうようち</rt></ruby> Pond, mandarin ducks in winter</li>
+    <li sid="l-tea"><ruby>茶室<rt>ちゃしつ</rt></ruby> Tea house, closed on Mondays</li>
+  </ul>
+</div>
+
+--- edit: user-adjusts-pond-hotspot
+kind: attr-change
+actor: user
+note: The editor drags the pond hotspot slightly in the map tool; three numbers in its coords change.
+---
+<div class="garden-map">
+  <h2 sid="title"><ruby>龍安寺<rt>りょうあんじ</rt></ruby> visitor map</h2>
+  <img src="/maps/ryoanji.png" alt="Map of the temple grounds" usemap="#grounds" width="600" height="400" sid="map-img">
+  <map name="grounds" sid="map">
+    <area shape="rect" coords="40,60,220,160" href="#rock-garden" alt="Rock garden (石庭)" sid="a-rock">
+    <area shape="circle" coords="430,236,74" href="#pond" alt="Kyōyōchi pond (鏡容池)" sid="a-pond">
+    <area shape="poly" coords="250,300,330,280,360,360,270,380" href="#tea" alt="Tea house" sid="a-tea">
+  </map>
+  <ul class="legend">
+    <li sid="l-rock"><ruby>石庭<rt>せきてい</rt></ruby> Rock garden, 15 stones</li>
+    <li sid="l-pond"><ruby>鏡容池<rt>きょうようち</rt></ruby> Pond, mandarin ducks in winter</li>
+    <li sid="l-tea"><ruby>茶室<rt>ちゃしつ</rt></ruby> Tea house, closed on Mondays</li>
+  </ul>
+</div>
+
+--- edit: agent-adds-ruby-fallbacks
+kind: insert-element, format-inline
+actor: agent
+note: An agent adds rp parentheses around every rt for browsers without ruby support.
+---
+<div class="garden-map">
+  <h2 sid="title"><ruby>龍安寺<rp>(</rp><rt>りょうあんじ</rt><rp>)</rp></ruby> visitor map</h2>
+  <img src="/maps/ryoanji.png" alt="Map of the temple grounds" usemap="#grounds" width="600" height="400" sid="map-img">
+  <map name="grounds" sid="map">
+    <area shape="rect" coords="40,60,220,160" href="#rock-garden" alt="Rock garden (石庭)" sid="a-rock">
+    <area shape="circle" coords="420,240,70" href="#pond" alt="Kyōyōchi pond (鏡容池)" sid="a-pond">
+    <area shape="poly" coords="250,300,330,280,360,360,270,380" href="#tea" alt="Tea house" sid="a-tea">
+  </map>
+  <ul class="legend">
+    <li sid="l-rock"><ruby>石庭<rp>(</rp><rt>せきてい</rt><rp>)</rp></ruby> Rock garden, 15 stones</li>
+    <li sid="l-pond"><ruby>鏡容池<rp>(</rp><rt>きょうようち</rt><rp>)</rp></ruby> Pond, mandarin ducks in winter</li>
+    <li sid="l-tea"><ruby>茶室<rp>(</rp><rt>ちゃしつ</rt><rp>)</rp></ruby> Tea house, closed on Mondays</li>
+  </ul>
+</div>
+
+--- edit: editor-adds-gate
+kind: insert-element
+actor: editor
+note: Someone adds a main gate hotspot to the map and a matching legend line.
+---
+<div class="garden-map">
+  <h2 sid="title"><ruby>龍安寺<rt>りょうあんじ</rt></ruby> visitor map</h2>
+  <img src="/maps/ryoanji.png" alt="Map of the temple grounds" usemap="#grounds" width="600" height="400" sid="map-img">
+  <map name="grounds" sid="map">
+    <area shape="rect" coords="40,60,220,160" href="#rock-garden" alt="Rock garden (石庭)" sid="a-rock">
+    <area shape="circle" coords="420,240,70" href="#pond" alt="Kyōyōchi pond (鏡容池)" sid="a-pond">
+    <area shape="poly" coords="250,300,330,280,360,360,270,380" href="#tea" alt="Tea house" sid="a-tea">
+    <area shape="rect" coords="520,330,590,390" href="#gate" alt="Main gate (山門)" sid="a-gate">
+  </map>
+  <ul class="legend">
+    <li sid="l-rock"><ruby>石庭<rt>せきてい</rt></ruby> Rock garden, 15 stones</li>
+    <li sid="l-pond"><ruby>鏡容池<rt>きょうようち</rt></ruby> Pond, mandarin ducks in winter</li>
+    <li sid="l-tea"><ruby>茶室<rt>ちゃしつ</rt></ruby> Tea house, closed on Mondays</li>
+    <li sid="l-gate"><ruby>山門<rt>さんもん</rt></ruby> Main gate, tickets here</li>
+  </ul>
+</div>
+
+--- edit: user-edits-tea-house-hours
+kind: text-edit
+actor: user
+note: The editor changes the tea house closing day from Monday to Tuesday.
+---
+<div class="garden-map">
+  <h2 sid="title"><ruby>龍安寺<rt>りょうあんじ</rt></ruby> visitor map</h2>
+  <img src="/maps/ryoanji.png" alt="Map of the temple grounds" usemap="#grounds" width="600" height="400" sid="map-img">
+  <map name="grounds" sid="map">
+    <area shape="rect" coords="40,60,220,160" href="#rock-garden" alt="Rock garden (石庭)" sid="a-rock">
+    <area shape="circle" coords="420,240,70" href="#pond" alt="Kyōyōchi pond (鏡容池)" sid="a-pond">
+    <area shape="poly" coords="250,300,330,280,360,360,270,380" href="#tea" alt="Tea house" sid="a-tea">
+  </map>
+  <ul class="legend">
+    <li sid="l-rock"><ruby>石庭<rt>せきてい</rt></ruby> Rock garden, 15 stones</li>
+    <li sid="l-pond"><ruby>鏡容池<rt>きょうようち</rt></ruby> Pond, mandarin ducks in winter</li>
+    <li sid="l-tea"><ruby>茶室<rt>ちゃしつ</rt></ruby> Tea house, closed on Tuesdays</li>
+  </ul>
+</div>
+
+--- edit: app-switches-readings-to-romaji
+kind: text-edit
+actor: app
+note: The language switcher changes every ruby reading from hiragana to romaji.
+---
+<div class="garden-map">
+  <h2 sid="title"><ruby>龍安寺<rt>ryōanji</rt></ruby> visitor map</h2>
+  <img src="/maps/ryoanji.png" alt="Map of the temple grounds" usemap="#grounds" width="600" height="400" sid="map-img">
+  <map name="grounds" sid="map">
+    <area shape="rect" coords="40,60,220,160" href="#rock-garden" alt="Rock garden (石庭)" sid="a-rock">
+    <area shape="circle" coords="420,240,70" href="#pond" alt="Kyōyōchi pond (鏡容池)" sid="a-pond">
+    <area shape="poly" coords="250,300,330,280,360,360,270,380" href="#tea" alt="Tea house" sid="a-tea">
+  </map>
+  <ul class="legend">
+    <li sid="l-rock"><ruby>石庭<rt>sekitei</rt></ruby> Rock garden, 15 stones</li>
+    <li sid="l-pond"><ruby>鏡容池<rt>kyōyōchi</rt></ruby> Pond, mandarin ducks in winter</li>
+    <li sid="l-tea"><ruby>茶室<rt>chashitsu</rt></ruby> Tea house, closed on Mondays</li>
+  </ul>
+</div>
+
+--- edit: user-drags-pond-first
+kind: reorder
+actor: user
+note: The editor drags the pond line to the top of the legend; the map areas stay in their order.
+---
+<div class="garden-map">
+  <h2 sid="title"><ruby>龍安寺<rt>りょうあんじ</rt></ruby> visitor map</h2>
+  <img src="/maps/ryoanji.png" alt="Map of the temple grounds" usemap="#grounds" width="600" height="400" sid="map-img">
+  <map name="grounds" sid="map">
+    <area shape="rect" coords="40,60,220,160" href="#rock-garden" alt="Rock garden (石庭)" sid="a-rock">
+    <area shape="circle" coords="420,240,70" href="#pond" alt="Kyōyōchi pond (鏡容池)" sid="a-pond">
+    <area shape="poly" coords="250,300,330,280,360,360,270,380" href="#tea" alt="Tea house" sid="a-tea">
+  </map>
+  <ul class="legend">
+    <li sid="l-pond"><ruby>鏡容池<rt>きょうようち</rt></ruby> Pond, mandarin ducks in winter</li>
+    <li sid="l-rock"><ruby>石庭<rt>せきてい</rt></ruby> Rock garden, 15 stones</li>
+    <li sid="l-tea"><ruby>茶室<rt>ちゃしつ</rt></ruby> Tea house, closed on Mondays</li>
+  </ul>
+</div>
+
+--- both: user-adjusts-pond-hotspot + user-edits-tea-house-hours
+<div class="garden-map">
+  <h2 sid="title"><ruby>龍安寺<rt>りょうあんじ</rt></ruby> visitor map</h2>
+  <img src="/maps/ryoanji.png" alt="Map of the temple grounds" usemap="#grounds" width="600" height="400" sid="map-img">
+  <map name="grounds" sid="map">
+    <area shape="rect" coords="40,60,220,160" href="#rock-garden" alt="Rock garden (石庭)" sid="a-rock">
+    <area shape="circle" coords="430,236,74" href="#pond" alt="Kyōyōchi pond (鏡容池)" sid="a-pond">
+    <area shape="poly" coords="250,300,330,280,360,360,270,380" href="#tea" alt="Tea house" sid="a-tea">
+  </map>
+  <ul class="legend">
+    <li sid="l-rock"><ruby>石庭<rt>せきてい</rt></ruby> Rock garden, 15 stones</li>
+    <li sid="l-pond"><ruby>鏡容池<rt>きょうようち</rt></ruby> Pond, mandarin ducks in winter</li>
+    <li sid="l-tea"><ruby>茶室<rt>ちゃしつ</rt></ruby> Tea house, closed on Tuesdays</li>
+  </ul>
+</div>

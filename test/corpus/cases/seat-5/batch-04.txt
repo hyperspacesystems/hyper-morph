@@ -1,0 +1,817 @@
+=== base: settings-duplicate-section-ids
+context: An account settings page where the notifications section was copied to make an email digest section and kept the same ids.
+tags: duplicate-ids, forms, form-state, pretty-printed
+
+--- before
+<div class="settings">
+  <nav class="settings__nav">
+    <a href="#profile" sid="nav-profile">Profile</a>
+    <a href="#notifications" sid="nav-push">Notifications</a>
+    <a href="#notifications" sid="nav-digest">Email digests</a>
+  </nav>
+  <section id="profile" class="panel" sid="profile">
+    <h2>Profile</h2>
+    <label class="row" sid="name-row">Display name <input id="display-name" value="Kofi Mensah"></label>
+  </section>
+  <section id="notifications" class="panel" sid="push">
+    <h2>Notifications</h2>
+    <label class="row" sid="push-mentions"><input type="checkbox" id="notify-mentions" checked> Mentions</label>
+    <label class="row" sid="push-replies"><input type="checkbox" id="notify-replies"> Replies</label>
+  </section>
+  <section id="notifications" class="panel" sid="digest">
+    <h2>Email digests</h2>
+    <label class="row" sid="digest-mentions"><input type="checkbox" id="notify-mentions"> Mentions</label>
+    <label class="row" sid="digest-replies"><input type="checkbox" id="notify-replies" checked> Replies</label>
+  </section>
+</div>
+
+--- edit: agent-dedupes-ids
+kind: id-change, attr-change
+actor: agent
+note: An agent renames the copied section and its two checkboxes to unique ids and points the third nav link at the new section id.
+---
+<div class="settings">
+  <nav class="settings__nav">
+    <a href="#profile" sid="nav-profile">Profile</a>
+    <a href="#notifications" sid="nav-push">Notifications</a>
+    <a href="#email-digests" sid="nav-digest">Email digests</a>
+  </nav>
+  <section id="profile" class="panel" sid="profile">
+    <h2>Profile</h2>
+    <label class="row" sid="name-row">Display name <input id="display-name" value="Kofi Mensah"></label>
+  </section>
+  <section id="notifications" class="panel" sid="push">
+    <h2>Notifications</h2>
+    <label class="row" sid="push-mentions"><input type="checkbox" id="notify-mentions" checked> Mentions</label>
+    <label class="row" sid="push-replies"><input type="checkbox" id="notify-replies"> Replies</label>
+  </section>
+  <section id="email-digests" class="panel" sid="digest">
+    <h2>Email digests</h2>
+    <label class="row" sid="digest-mentions"><input type="checkbox" id="digest-mentions"> Mentions</label>
+    <label class="row" sid="digest-replies"><input type="checkbox" id="digest-replies" checked> Replies</label>
+  </section>
+</div>
+
+--- edit: user-ticks-digest-mentions
+kind: form-state
+actor: user
+note: The user ticks Mentions in the Email digests section, the second element with id notify-mentions.
+---
+<div class="settings">
+  <nav class="settings__nav">
+    <a href="#profile" sid="nav-profile">Profile</a>
+    <a href="#notifications" sid="nav-push">Notifications</a>
+    <a href="#notifications" sid="nav-digest">Email digests</a>
+  </nav>
+  <section id="profile" class="panel" sid="profile">
+    <h2>Profile</h2>
+    <label class="row" sid="name-row">Display name <input id="display-name" value="Kofi Mensah"></label>
+  </section>
+  <section id="notifications" class="panel" sid="push">
+    <h2>Notifications</h2>
+    <label class="row" sid="push-mentions"><input type="checkbox" id="notify-mentions" checked> Mentions</label>
+    <label class="row" sid="push-replies"><input type="checkbox" id="notify-replies"> Replies</label>
+  </section>
+  <section id="notifications" class="panel" sid="digest">
+    <h2>Email digests</h2>
+    <label class="row" sid="digest-mentions"><input type="checkbox" id="notify-mentions" checked> Mentions</label>
+    <label class="row" sid="digest-replies"><input type="checkbox" id="notify-replies" checked> Replies</label>
+  </section>
+</div>
+
+--- edit: user-unticks-push-mentions
+kind: form-state
+actor: user
+note: The user unticks Mentions in the first Notifications section, the first element with id notify-mentions.
+---
+<div class="settings">
+  <nav class="settings__nav">
+    <a href="#profile" sid="nav-profile">Profile</a>
+    <a href="#notifications" sid="nav-push">Notifications</a>
+    <a href="#notifications" sid="nav-digest">Email digests</a>
+  </nav>
+  <section id="profile" class="panel" sid="profile">
+    <h2>Profile</h2>
+    <label class="row" sid="name-row">Display name <input id="display-name" value="Kofi Mensah"></label>
+  </section>
+  <section id="notifications" class="panel" sid="push">
+    <h2>Notifications</h2>
+    <label class="row" sid="push-mentions"><input type="checkbox" id="notify-mentions"> Mentions</label>
+    <label class="row" sid="push-replies"><input type="checkbox" id="notify-replies"> Replies</label>
+  </section>
+  <section id="notifications" class="panel" sid="digest">
+    <h2>Email digests</h2>
+    <label class="row" sid="digest-mentions"><input type="checkbox" id="notify-mentions"> Mentions</label>
+    <label class="row" sid="digest-replies"><input type="checkbox" id="notify-replies" checked> Replies</label>
+  </section>
+</div>
+
+--- edit: editor-deletes-digest-replies
+kind: delete-element
+actor: editor
+note: Someone deletes the Replies row from the Email digests section.
+---
+<div class="settings">
+  <nav class="settings__nav">
+    <a href="#profile" sid="nav-profile">Profile</a>
+    <a href="#notifications" sid="nav-push">Notifications</a>
+    <a href="#notifications" sid="nav-digest">Email digests</a>
+  </nav>
+  <section id="profile" class="panel" sid="profile">
+    <h2>Profile</h2>
+    <label class="row" sid="name-row">Display name <input id="display-name" value="Kofi Mensah"></label>
+  </section>
+  <section id="notifications" class="panel" sid="push">
+    <h2>Notifications</h2>
+    <label class="row" sid="push-mentions"><input type="checkbox" id="notify-mentions" checked> Mentions</label>
+    <label class="row" sid="push-replies"><input type="checkbox" id="notify-replies"> Replies</label>
+  </section>
+  <section id="notifications" class="panel" sid="digest">
+    <h2>Email digests</h2>
+    <label class="row" sid="digest-mentions"><input type="checkbox" id="notify-mentions"> Mentions</label>
+  </section>
+</div>
+
+--- edit: user-edits-display-name
+kind: form-state
+actor: user
+note: The user changes the display name and the page writes the new value attribute.
+---
+<div class="settings">
+  <nav class="settings__nav">
+    <a href="#profile" sid="nav-profile">Profile</a>
+    <a href="#notifications" sid="nav-push">Notifications</a>
+    <a href="#notifications" sid="nav-digest">Email digests</a>
+  </nav>
+  <section id="profile" class="panel" sid="profile">
+    <h2>Profile</h2>
+    <label class="row" sid="name-row">Display name <input id="display-name" value="Kofi A. Mensah"></label>
+  </section>
+  <section id="notifications" class="panel" sid="push">
+    <h2>Notifications</h2>
+    <label class="row" sid="push-mentions"><input type="checkbox" id="notify-mentions" checked> Mentions</label>
+    <label class="row" sid="push-replies"><input type="checkbox" id="notify-replies"> Replies</label>
+  </section>
+  <section id="notifications" class="panel" sid="digest">
+    <h2>Email digests</h2>
+    <label class="row" sid="digest-mentions"><input type="checkbox" id="notify-mentions"> Mentions</label>
+    <label class="row" sid="digest-replies"><input type="checkbox" id="notify-replies" checked> Replies</label>
+  </section>
+</div>
+
+--- edit: agent-merges-into-grid
+kind: replace-subtree, restructure, id-change
+actor: agent
+note: An agent rebuilds both notification sections as one section with a two-column table, renames the section id and drops the duplicate checkbox ids.
+---
+<div class="settings">
+  <nav class="settings__nav">
+    <a href="#profile" sid="nav-profile">Profile</a>
+    <a href="#alerts" sid="nav-push">Notifications</a>
+    <a href="#alerts" sid="nav-digest">Email digests</a>
+  </nav>
+  <section id="profile" class="panel" sid="profile">
+    <h2>Profile</h2>
+    <label class="row" sid="name-row">Display name <input id="display-name" value="Kofi Mensah"></label>
+  </section>
+  <section id="alerts" class="panel" sid="push">
+    <h2>Notifications</h2>
+    <table class="alert-grid">
+      <thead><tr><th></th><th>Push</th><th>Email digest</th></tr></thead>
+      <tbody>
+        <tr><th>Mentions</th><td sid="push-mentions"><input type="checkbox" checked></td><td sid="digest-mentions"><input type="checkbox"></td></tr>
+        <tr><th>Replies</th><td sid="push-replies"><input type="checkbox"></td><td sid="digest-replies"><input type="checkbox" checked></td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+--- both: user-ticks-digest-mentions + user-unticks-push-mentions
+<div class="settings">
+  <nav class="settings__nav">
+    <a href="#profile" sid="nav-profile">Profile</a>
+    <a href="#notifications" sid="nav-push">Notifications</a>
+    <a href="#notifications" sid="nav-digest">Email digests</a>
+  </nav>
+  <section id="profile" class="panel" sid="profile">
+    <h2>Profile</h2>
+    <label class="row" sid="name-row">Display name <input id="display-name" value="Kofi Mensah"></label>
+  </section>
+  <section id="notifications" class="panel" sid="push">
+    <h2>Notifications</h2>
+    <label class="row" sid="push-mentions"><input type="checkbox" id="notify-mentions"> Mentions</label>
+    <label class="row" sid="push-replies"><input type="checkbox" id="notify-replies"> Replies</label>
+  </section>
+  <section id="notifications" class="panel" sid="digest">
+    <h2>Email digests</h2>
+    <label class="row" sid="digest-mentions"><input type="checkbox" id="notify-mentions" checked> Mentions</label>
+    <label class="row" sid="digest-replies"><input type="checkbox" id="notify-replies" checked> Replies</label>
+  </section>
+</div>
+
+=== base: darkroom-kanban-swapped-data-ids
+context: A two-column kanban board for a community darkroom, with data-id on every list and card and two near-identical film cards.
+tags: swapped-ids, data-id, repeated-siblings, derived-values, flat-source
+
+--- before
+<main class="board">
+<section class="list" data-id="l-doing"><h2 class="list-title">Doing</h2><span class="count">3</span><ol class="cards">
+<li class="card" data-id="c-12" sid="c12"><div class="card-face"><p class="card-title">Order more 35mm film</p><span class="label" data-color="amber">Supplies</span></div></li>
+<li class="card" data-id="c-13" sid="c13"><div class="card-face"><p class="card-title">Order more 120 film</p><span class="label" data-color="amber">Supplies</span></div></li>
+<li class="card" data-id="c-14" sid="c14"><div class="card-face"><p class="card-title">Fix the enlarger timer</p><span class="label" data-color="red">Repair</span></div></li>
+</ol></section>
+<section class="list" data-id="l-done"><h2 class="list-title">Done</h2><span class="count">1</span><ol class="cards">
+<li class="card" data-id="c-9" sid="c9"><div class="card-face"><p class="card-title">Mix fresh fixer</p><span class="label" data-color="teal">Chemistry</span></div></li>
+</ol></section>
+</main>
+
+--- edit: editor-swaps-film-ids
+kind: id-change
+actor: editor
+note: A bad hand merge leaves the two film cards with each other's data-id; their content stays where it was.
+---
+<main class="board">
+<section class="list" data-id="l-doing"><h2 class="list-title">Doing</h2><span class="count">3</span><ol class="cards">
+<li class="card" data-id="c-13" sid="c12"><div class="card-face"><p class="card-title">Order more 35mm film</p><span class="label" data-color="amber">Supplies</span></div></li>
+<li class="card" data-id="c-12" sid="c13"><div class="card-face"><p class="card-title">Order more 120 film</p><span class="label" data-color="amber">Supplies</span></div></li>
+<li class="card" data-id="c-14" sid="c14"><div class="card-face"><p class="card-title">Fix the enlarger timer</p><span class="label" data-color="red">Repair</span></div></li>
+</ol></section>
+<section class="list" data-id="l-done"><h2 class="list-title">Done</h2><span class="count">1</span><ol class="cards">
+<li class="card" data-id="c-9" sid="c9"><div class="card-face"><p class="card-title">Mix fresh fixer</p><span class="label" data-color="teal">Chemistry</span></div></li>
+</ol></section>
+</main>
+
+--- edit: user-retitles-120-card
+kind: text-edit
+actor: user
+note: The user adds the film stock to the 120 film card title.
+---
+<main class="board">
+<section class="list" data-id="l-doing"><h2 class="list-title">Doing</h2><span class="count">3</span><ol class="cards">
+<li class="card" data-id="c-12" sid="c12"><div class="card-face"><p class="card-title">Order more 35mm film</p><span class="label" data-color="amber">Supplies</span></div></li>
+<li class="card" data-id="c-13" sid="c13"><div class="card-face"><p class="card-title">Order more 120 film, Portra 400</p><span class="label" data-color="amber">Supplies</span></div></li>
+<li class="card" data-id="c-14" sid="c14"><div class="card-face"><p class="card-title">Fix the enlarger timer</p><span class="label" data-color="red">Repair</span></div></li>
+</ol></section>
+<section class="list" data-id="l-done"><h2 class="list-title">Done</h2><span class="count">1</span><ol class="cards">
+<li class="card" data-id="c-9" sid="c9"><div class="card-face"><p class="card-title">Mix fresh fixer</p><span class="label" data-color="teal">Chemistry</span></div></li>
+</ol></section>
+</main>
+
+--- edit: user-moves-35mm-to-done
+kind: move-cross-parent, text-edit
+actor: user
+note: The user drags the 35mm film card to the top of Done and both list counts update.
+---
+<main class="board">
+<section class="list" data-id="l-doing"><h2 class="list-title">Doing</h2><span class="count">2</span><ol class="cards">
+<li class="card" data-id="c-13" sid="c13"><div class="card-face"><p class="card-title">Order more 120 film</p><span class="label" data-color="amber">Supplies</span></div></li>
+<li class="card" data-id="c-14" sid="c14"><div class="card-face"><p class="card-title">Fix the enlarger timer</p><span class="label" data-color="red">Repair</span></div></li>
+</ol></section>
+<section class="list" data-id="l-done"><h2 class="list-title">Done</h2><span class="count">2</span><ol class="cards">
+<li class="card" data-id="c-12" sid="c12"><div class="card-face"><p class="card-title">Order more 35mm film</p><span class="label" data-color="amber">Supplies</span></div></li>
+<li class="card" data-id="c-9" sid="c9"><div class="card-face"><p class="card-title">Mix fresh fixer</p><span class="label" data-color="teal">Chemistry</span></div></li>
+</ol></section>
+</main>
+
+--- edit: app-rekeys-all-cards
+kind: id-change
+actor: app
+note: The app imports the board again and gives every card a new random data-id; nothing else changes.
+---
+<main class="board">
+<section class="list" data-id="l-doing"><h2 class="list-title">Doing</h2><span class="count">3</span><ol class="cards">
+<li class="card" data-id="c-k3v9q2" sid="c12"><div class="card-face"><p class="card-title">Order more 35mm film</p><span class="label" data-color="amber">Supplies</span></div></li>
+<li class="card" data-id="c-p81zxa" sid="c13"><div class="card-face"><p class="card-title">Order more 120 film</p><span class="label" data-color="amber">Supplies</span></div></li>
+<li class="card" data-id="c-7mt0re" sid="c14"><div class="card-face"><p class="card-title">Fix the enlarger timer</p><span class="label" data-color="red">Repair</span></div></li>
+</ol></section>
+<section class="list" data-id="l-done"><h2 class="list-title">Done</h2><span class="count">1</span><ol class="cards">
+<li class="card" data-id="c-ub2n4w" sid="c9"><div class="card-face"><p class="card-title">Mix fresh fixer</p><span class="label" data-color="teal">Chemistry</span></div></li>
+</ol></section>
+</main>
+
+--- edit: agent-merges-film-cards
+kind: delete-element, text-edit
+actor: agent
+note: An agent merges the two film cards into one, keeping the 35mm card's data-id, and updates the count.
+---
+<main class="board">
+<section class="list" data-id="l-doing"><h2 class="list-title">Doing</h2><span class="count">2</span><ol class="cards">
+<li class="card" data-id="c-12" sid="c12"><div class="card-face"><p class="card-title">Order more 35mm and 120 film</p><span class="label" data-color="amber">Supplies</span></div></li>
+<li class="card" data-id="c-14" sid="c14"><div class="card-face"><p class="card-title">Fix the enlarger timer</p><span class="label" data-color="red">Repair</span></div></li>
+</ol></section>
+<section class="list" data-id="l-done"><h2 class="list-title">Done</h2><span class="count">1</span><ol class="cards">
+<li class="card" data-id="c-9" sid="c9"><div class="card-face"><p class="card-title">Mix fresh fixer</p><span class="label" data-color="teal">Chemistry</span></div></li>
+</ol></section>
+</main>
+
+--- edit: user-adds-sleeves-card
+kind: insert-element, text-edit
+actor: user
+note: The user adds a new card at the end of Doing and the count goes to 4.
+---
+<main class="board">
+<section class="list" data-id="l-doing"><h2 class="list-title">Doing</h2><span class="count">4</span><ol class="cards">
+<li class="card" data-id="c-12" sid="c12"><div class="card-face"><p class="card-title">Order more 35mm film</p><span class="label" data-color="amber">Supplies</span></div></li>
+<li class="card" data-id="c-13" sid="c13"><div class="card-face"><p class="card-title">Order more 120 film</p><span class="label" data-color="amber">Supplies</span></div></li>
+<li class="card" data-id="c-14" sid="c14"><div class="card-face"><p class="card-title">Fix the enlarger timer</p><span class="label" data-color="red">Repair</span></div></li>
+<li class="card" data-id="c-15" sid="c15"><div class="card-face"><p class="card-title">Label the negative sleeves</p><span class="label" data-color="slate">Admin</span></div></li>
+</ol></section>
+<section class="list" data-id="l-done"><h2 class="list-title">Done</h2><span class="count">1</span><ol class="cards">
+<li class="card" data-id="c-9" sid="c9"><div class="card-face"><p class="card-title">Mix fresh fixer</p><span class="label" data-color="teal">Chemistry</span></div></li>
+</ol></section>
+</main>
+
+--- both: user-retitles-120-card + user-moves-35mm-to-done
+<main class="board">
+<section class="list" data-id="l-doing"><h2 class="list-title">Doing</h2><span class="count">2</span><ol class="cards">
+<li class="card" data-id="c-13" sid="c13"><div class="card-face"><p class="card-title">Order more 120 film, Portra 400</p><span class="label" data-color="amber">Supplies</span></div></li>
+<li class="card" data-id="c-14" sid="c14"><div class="card-face"><p class="card-title">Fix the enlarger timer</p><span class="label" data-color="red">Repair</span></div></li>
+</ol></section>
+<section class="list" data-id="l-done"><h2 class="list-title">Done</h2><span class="count">2</span><ol class="cards">
+<li class="card" data-id="c-12" sid="c12"><div class="card-face"><p class="card-title">Order more 35mm film</p><span class="label" data-color="amber">Supplies</span></div></li>
+<li class="card" data-id="c-9" sid="c9"><div class="card-face"><p class="card-title">Mix fresh fixer</p><span class="label" data-color="teal">Chemistry</span></div></li>
+</ol></section>
+</main>
+
+=== base: tide-docs-heading-ids-and-toc
+context: A documentation page for a tide-table library with three headings that carry ids and a contents list linking to them.
+tags: renamed-ids, moved-ids, pretty-printed, links
+
+--- before
+<div class="docs">
+  <nav class="toc" aria-label="On this page">
+    <ol>
+      <li sid="toc-install"><a href="#install">Install</a></li>
+      <li sid="toc-config"><a href="#configure">Configure</a></li>
+      <li sid="toc-deploy"><a href="#deploy">Deploy</a></li>
+    </ol>
+  </nav>
+  <article class="prose">
+    <h2 id="install" sid="h-install">Install</h2>
+    <p sid="p-install">Run <code>npm install tidewater</code> in your project folder.</p>
+    <h2 id="configure" sid="h-config">Configure</h2>
+    <p sid="p-config">Copy <code>tidewater.example.json</code> to <code>tidewater.json</code> and set your station code.</p>
+    <h2 id="deploy" sid="h-deploy">Deploy</h2>
+    <p sid="p-deploy">Any static host works. The build writes to <code>dist/</code>.</p>
+  </article>
+</div>
+
+--- edit: agent-prefixes-heading-ids
+kind: id-change, attr-change
+actor: agent
+note: An agent prefixes every heading id with docs- and updates the three table of contents links to match.
+---
+<div class="docs">
+  <nav class="toc" aria-label="On this page">
+    <ol>
+      <li sid="toc-install"><a href="#docs-install">Install</a></li>
+      <li sid="toc-config"><a href="#docs-configure">Configure</a></li>
+      <li sid="toc-deploy"><a href="#docs-deploy">Deploy</a></li>
+    </ol>
+  </nav>
+  <article class="prose">
+    <h2 id="docs-install" sid="h-install">Install</h2>
+    <p sid="p-install">Run <code>npm install tidewater</code> in your project folder.</p>
+    <h2 id="docs-configure" sid="h-config">Configure</h2>
+    <p sid="p-config">Copy <code>tidewater.example.json</code> to <code>tidewater.json</code> and set your station code.</p>
+    <h2 id="docs-deploy" sid="h-deploy">Deploy</h2>
+    <p sid="p-deploy">Any static host works. The build writes to <code>dist/</code>.</p>
+  </article>
+</div>
+
+--- edit: user-renames-configure-heading
+kind: text-edit
+actor: user
+note: The writer renames the Configure heading in the page; its id stays configure.
+---
+<div class="docs">
+  <nav class="toc" aria-label="On this page">
+    <ol>
+      <li sid="toc-install"><a href="#install">Install</a></li>
+      <li sid="toc-config"><a href="#configure">Configure</a></li>
+      <li sid="toc-deploy"><a href="#deploy">Deploy</a></li>
+    </ol>
+  </nav>
+  <article class="prose">
+    <h2 id="install" sid="h-install">Install</h2>
+    <p sid="p-install">Run <code>npm install tidewater</code> in your project folder.</p>
+    <h2 id="configure" sid="h-config">Set up your station</h2>
+    <p sid="p-config">Copy <code>tidewater.example.json</code> to <code>tidewater.json</code> and set your station code.</p>
+    <h2 id="deploy" sid="h-deploy">Deploy</h2>
+    <p sid="p-deploy">Any static host works. The build writes to <code>dist/</code>.</p>
+  </article>
+</div>
+
+--- edit: app-adds-anchor-links
+kind: insert-element
+actor: app
+note: The docs build appends a # anchor link inside each heading, pointing at the heading id.
+---
+<div class="docs">
+  <nav class="toc" aria-label="On this page">
+    <ol>
+      <li sid="toc-install"><a href="#install">Install</a></li>
+      <li sid="toc-config"><a href="#configure">Configure</a></li>
+      <li sid="toc-deploy"><a href="#deploy">Deploy</a></li>
+    </ol>
+  </nav>
+  <article class="prose">
+    <h2 id="install" sid="h-install">Install <a class="anchor" href="#install" aria-hidden="true">#</a></h2>
+    <p sid="p-install">Run <code>npm install tidewater</code> in your project folder.</p>
+    <h2 id="configure" sid="h-config">Configure <a class="anchor" href="#configure" aria-hidden="true">#</a></h2>
+    <p sid="p-config">Copy <code>tidewater.example.json</code> to <code>tidewater.json</code> and set your station code.</p>
+    <h2 id="deploy" sid="h-deploy">Deploy <a class="anchor" href="#deploy" aria-hidden="true">#</a></h2>
+    <p sid="p-deploy">Any static host works. The build writes to <code>dist/</code>.</p>
+  </article>
+</div>
+
+--- edit: editor-adds-upgrade-section
+kind: insert-element
+actor: editor
+note: Someone adds an Upgrade section with its own id between Configure and Deploy, and a matching contents entry.
+---
+<div class="docs">
+  <nav class="toc" aria-label="On this page">
+    <ol>
+      <li sid="toc-install"><a href="#install">Install</a></li>
+      <li sid="toc-config"><a href="#configure">Configure</a></li>
+      <li sid="toc-upgrade"><a href="#upgrade">Upgrade</a></li>
+      <li sid="toc-deploy"><a href="#deploy">Deploy</a></li>
+    </ol>
+  </nav>
+  <article class="prose">
+    <h2 id="install" sid="h-install">Install</h2>
+    <p sid="p-install">Run <code>npm install tidewater</code> in your project folder.</p>
+    <h2 id="configure" sid="h-config">Configure</h2>
+    <p sid="p-config">Copy <code>tidewater.example.json</code> to <code>tidewater.json</code> and set your station code.</p>
+    <h2 id="upgrade" sid="h-upgrade">Upgrade</h2>
+    <p sid="p-upgrade">Read the changelog first: version 3 renamed <code>station</code> to <code>stationId</code>.</p>
+    <h2 id="deploy" sid="h-deploy">Deploy</h2>
+    <p sid="p-deploy">Any static host works. The build writes to <code>dist/</code>.</p>
+  </article>
+</div>
+
+--- edit: user-drags-deploy-above-configure
+kind: reorder
+actor: user
+note: The writer drags Deploy above Configure in the sortable contents list, and the page moves the matching heading and paragraph too.
+---
+<div class="docs">
+  <nav class="toc" aria-label="On this page">
+    <ol>
+      <li sid="toc-install"><a href="#install">Install</a></li>
+      <li sid="toc-deploy"><a href="#deploy">Deploy</a></li>
+      <li sid="toc-config"><a href="#configure">Configure</a></li>
+    </ol>
+  </nav>
+  <article class="prose">
+    <h2 id="install" sid="h-install">Install</h2>
+    <p sid="p-install">Run <code>npm install tidewater</code> in your project folder.</p>
+    <h2 id="deploy" sid="h-deploy">Deploy</h2>
+    <p sid="p-deploy">Any static host works. The build writes to <code>dist/</code>.</p>
+    <h2 id="configure" sid="h-config">Configure</h2>
+    <p sid="p-config">Copy <code>tidewater.example.json</code> to <code>tidewater.json</code> and set your station code.</p>
+  </article>
+</div>
+
+--- edit: agent-wraps-sections-moves-ids
+kind: wrap, id-change, restructure
+actor: agent
+note: An agent wraps each heading and paragraph in a section and moves the id from the heading to the section.
+---
+<div class="docs">
+  <nav class="toc" aria-label="On this page">
+    <ol>
+      <li sid="toc-install"><a href="#install">Install</a></li>
+      <li sid="toc-config"><a href="#configure">Configure</a></li>
+      <li sid="toc-deploy"><a href="#deploy">Deploy</a></li>
+    </ol>
+  </nav>
+  <article class="prose">
+    <section id="install" sid="s-install">
+      <h2 sid="h-install">Install</h2>
+      <p sid="p-install">Run <code>npm install tidewater</code> in your project folder.</p>
+    </section>
+    <section id="configure" sid="s-config">
+      <h2 sid="h-config">Configure</h2>
+      <p sid="p-config">Copy <code>tidewater.example.json</code> to <code>tidewater.json</code> and set your station code.</p>
+    </section>
+    <section id="deploy" sid="s-deploy">
+      <h2 sid="h-deploy">Deploy</h2>
+      <p sid="p-deploy">Any static host works. The build writes to <code>dist/</code>.</p>
+    </section>
+  </article>
+</div>
+
+--- both: editor-adds-upgrade-section + user-renames-configure-heading
+<div class="docs">
+  <nav class="toc" aria-label="On this page">
+    <ol>
+      <li sid="toc-install"><a href="#install">Install</a></li>
+      <li sid="toc-config"><a href="#configure">Configure</a></li>
+      <li sid="toc-upgrade"><a href="#upgrade">Upgrade</a></li>
+      <li sid="toc-deploy"><a href="#deploy">Deploy</a></li>
+    </ol>
+  </nav>
+  <article class="prose">
+    <h2 id="install" sid="h-install">Install</h2>
+    <p sid="p-install">Run <code>npm install tidewater</code> in your project folder.</p>
+    <h2 id="configure" sid="h-config">Set up your station</h2>
+    <p sid="p-config">Copy <code>tidewater.example.json</code> to <code>tidewater.json</code> and set your station code.</p>
+    <h2 id="upgrade" sid="h-upgrade">Upgrade</h2>
+    <p sid="p-upgrade">Read the changelog first: version 3 renamed <code>station</code> to <code>stationId</code>.</p>
+    <h2 id="deploy" sid="h-deploy">Deploy</h2>
+    <p sid="p-deploy">Any static host works. The build writes to <code>dist/</code>.</p>
+  </article>
+</div>
+
+=== base: mapo-tofu-ids-added-later
+context: A recipe card ingredient list that has no ids until an agent adds them, either by position or by name.
+tags: added-ids, positional-ids, derived-values, pretty-printed
+
+--- before
+<section class="recipe-card">
+  <header class="recipe-card__head">
+    <h2>Mapo tofu</h2>
+    <p class="serves">Serves <span class="n">4</span></p>
+  </header>
+  <ul class="ingredients">
+    <li class="ing" sid="tofu"><span class="qty">400 g</span> <span class="what">silken tofu</span></li>
+    <li class="ing" sid="pork"><span class="qty">150 g</span> <span class="what">minced pork</span></li>
+    <li class="ing" sid="doubanjiang"><span class="qty">2 tbsp</span> <span class="what">doubanjiang</span></li>
+    <li class="ing" sid="peppercorns"><span class="qty">1 tsp</span> <span class="what">Sichuan peppercorns</span></li>
+    <li class="ing" sid="stock"><span class="qty">200 ml</span> <span class="what">chicken stock</span></li>
+    <li class="ing" sid="cornflour"><span class="qty">1 tsp</span> <span class="what">cornflour</span></li>
+  </ul>
+</section>
+
+--- edit: agent-adds-positional-ids
+kind: id-change
+actor: agent
+note: An agent gives every ingredient an id numbered by its position, ing-1 to ing-6.
+---
+<section class="recipe-card">
+  <header class="recipe-card__head">
+    <h2>Mapo tofu</h2>
+    <p class="serves">Serves <span class="n">4</span></p>
+  </header>
+  <ul class="ingredients">
+    <li class="ing" id="ing-1" sid="tofu"><span class="qty">400 g</span> <span class="what">silken tofu</span></li>
+    <li class="ing" id="ing-2" sid="pork"><span class="qty">150 g</span> <span class="what">minced pork</span></li>
+    <li class="ing" id="ing-3" sid="doubanjiang"><span class="qty">2 tbsp</span> <span class="what">doubanjiang</span></li>
+    <li class="ing" id="ing-4" sid="peppercorns"><span class="qty">1 tsp</span> <span class="what">Sichuan peppercorns</span></li>
+    <li class="ing" id="ing-5" sid="stock"><span class="qty">200 ml</span> <span class="what">chicken stock</span></li>
+    <li class="ing" id="ing-6" sid="cornflour"><span class="qty">1 tsp</span> <span class="what">cornflour</span></li>
+  </ul>
+</section>
+
+--- edit: user-drags-stock-second
+kind: reorder
+actor: user
+note: The cook drags the chicken stock up to second place.
+---
+<section class="recipe-card">
+  <header class="recipe-card__head">
+    <h2>Mapo tofu</h2>
+    <p class="serves">Serves <span class="n">4</span></p>
+  </header>
+  <ul class="ingredients">
+    <li class="ing" sid="tofu"><span class="qty">400 g</span> <span class="what">silken tofu</span></li>
+    <li class="ing" sid="stock"><span class="qty">200 ml</span> <span class="what">chicken stock</span></li>
+    <li class="ing" sid="pork"><span class="qty">150 g</span> <span class="what">minced pork</span></li>
+    <li class="ing" sid="doubanjiang"><span class="qty">2 tbsp</span> <span class="what">doubanjiang</span></li>
+    <li class="ing" sid="peppercorns"><span class="qty">1 tsp</span> <span class="what">Sichuan peppercorns</span></li>
+    <li class="ing" sid="cornflour"><span class="qty">1 tsp</span> <span class="what">cornflour</span></li>
+  </ul>
+</section>
+
+--- edit: user-doubles-servings
+kind: text-edit
+actor: user
+note: The cook changes servings from 4 to 8 and the app doubles every quantity.
+---
+<section class="recipe-card">
+  <header class="recipe-card__head">
+    <h2>Mapo tofu</h2>
+    <p class="serves">Serves <span class="n">8</span></p>
+  </header>
+  <ul class="ingredients">
+    <li class="ing" sid="tofu"><span class="qty">800 g</span> <span class="what">silken tofu</span></li>
+    <li class="ing" sid="pork"><span class="qty">300 g</span> <span class="what">minced pork</span></li>
+    <li class="ing" sid="doubanjiang"><span class="qty">4 tbsp</span> <span class="what">doubanjiang</span></li>
+    <li class="ing" sid="peppercorns"><span class="qty">2 tsp</span> <span class="what">Sichuan peppercorns</span></li>
+    <li class="ing" sid="stock"><span class="qty">400 ml</span> <span class="what">chicken stock</span></li>
+    <li class="ing" sid="cornflour"><span class="qty">2 tsp</span> <span class="what">cornflour</span></li>
+  </ul>
+</section>
+
+--- edit: editor-adds-garlic
+kind: insert-element
+actor: editor
+note: Someone adds garlic after the pork.
+---
+<section class="recipe-card">
+  <header class="recipe-card__head">
+    <h2>Mapo tofu</h2>
+    <p class="serves">Serves <span class="n">4</span></p>
+  </header>
+  <ul class="ingredients">
+    <li class="ing" sid="tofu"><span class="qty">400 g</span> <span class="what">silken tofu</span></li>
+    <li class="ing" sid="pork"><span class="qty">150 g</span> <span class="what">minced pork</span></li>
+    <li class="ing" sid="garlic"><span class="qty">3 cloves</span> <span class="what">garlic, sliced</span></li>
+    <li class="ing" sid="doubanjiang"><span class="qty">2 tbsp</span> <span class="what">doubanjiang</span></li>
+    <li class="ing" sid="peppercorns"><span class="qty">1 tsp</span> <span class="what">Sichuan peppercorns</span></li>
+    <li class="ing" sid="stock"><span class="qty">200 ml</span> <span class="what">chicken stock</span></li>
+    <li class="ing" sid="cornflour"><span class="qty">1 tsp</span> <span class="what">cornflour</span></li>
+  </ul>
+</section>
+
+--- edit: agent-adds-name-ids-reindents
+kind: id-change, reformat
+actor: agent
+note: A different agent run gives each ingredient an id made from its name and re-indents the card with four spaces.
+---
+<section class="recipe-card">
+    <header class="recipe-card__head">
+        <h2>Mapo tofu</h2>
+        <p class="serves">Serves <span class="n">4</span></p>
+    </header>
+    <ul class="ingredients">
+        <li class="ing" id="ing-tofu" sid="tofu"><span class="qty">400 g</span> <span class="what">silken tofu</span></li>
+        <li class="ing" id="ing-pork" sid="pork"><span class="qty">150 g</span> <span class="what">minced pork</span></li>
+        <li class="ing" id="ing-doubanjiang" sid="doubanjiang"><span class="qty">2 tbsp</span> <span class="what">doubanjiang</span></li>
+        <li class="ing" id="ing-peppercorns" sid="peppercorns"><span class="qty">1 tsp</span> <span class="what">Sichuan peppercorns</span></li>
+        <li class="ing" id="ing-stock" sid="stock"><span class="qty">200 ml</span> <span class="what">chicken stock</span></li>
+        <li class="ing" id="ing-cornflour" sid="cornflour"><span class="qty">1 tsp</span> <span class="what">cornflour</span></li>
+    </ul>
+</section>
+
+--- edit: user-deletes-peppercorns
+kind: delete-element
+actor: user
+note: The cook deletes the Sichuan peppercorns line.
+---
+<section class="recipe-card">
+  <header class="recipe-card__head">
+    <h2>Mapo tofu</h2>
+    <p class="serves">Serves <span class="n">4</span></p>
+  </header>
+  <ul class="ingredients">
+    <li class="ing" sid="tofu"><span class="qty">400 g</span> <span class="what">silken tofu</span></li>
+    <li class="ing" sid="pork"><span class="qty">150 g</span> <span class="what">minced pork</span></li>
+    <li class="ing" sid="doubanjiang"><span class="qty">2 tbsp</span> <span class="what">doubanjiang</span></li>
+    <li class="ing" sid="stock"><span class="qty">200 ml</span> <span class="what">chicken stock</span></li>
+    <li class="ing" sid="cornflour"><span class="qty">1 tsp</span> <span class="what">cornflour</span></li>
+  </ul>
+</section>
+
+--- both: user-doubles-servings + editor-adds-garlic
+<section class="recipe-card">
+  <header class="recipe-card__head">
+    <h2>Mapo tofu</h2>
+    <p class="serves">Serves <span class="n">8</span></p>
+  </header>
+  <ul class="ingredients">
+    <li class="ing" sid="tofu"><span class="qty">800 g</span> <span class="what">silken tofu</span></li>
+    <li class="ing" sid="pork"><span class="qty">300 g</span> <span class="what">minced pork</span></li>
+    <li class="ing" sid="garlic"><span class="qty">3 cloves</span> <span class="what">garlic, sliced</span></li>
+    <li class="ing" sid="doubanjiang"><span class="qty">4 tbsp</span> <span class="what">doubanjiang</span></li>
+    <li class="ing" sid="peppercorns"><span class="qty">2 tsp</span> <span class="what">Sichuan peppercorns</span></li>
+    <li class="ing" sid="stock"><span class="qty">400 ml</span> <span class="what">chicken stock</span></li>
+    <li class="ing" sid="cornflour"><span class="qty">2 tsp</span> <span class="what">cornflour</span></li>
+  </ul>
+</section>
+
+=== base: bouldering-ranks-positional-ids
+context: A bouldering league leaderboard whose row ids are positions (rank-1 to rank-5), so a re-sort leaves the ids in place and moves the content.
+tags: positional-ids, tables, derived-values, pretty-printed
+
+--- before
+<table class="board" id="leaderboard">
+  <caption>Bouldering league, round 3</caption>
+  <thead><tr><th>#</th><th>Climber</th><th>Tops</th><th>Zones</th></tr></thead>
+  <tbody>
+    <tr id="rank-1" sid="yuki"><td>1</td><td>Yuki Tanaka</td><td>7</td><td>8</td></tr>
+    <tr id="rank-2" sid="sam"><td>2</td><td>Sam Oyelaran</td><td>6</td><td>8</td></tr>
+    <tr id="rank-3" sid="lea"><td>3</td><td>Léa Martin</td><td>6</td><td>7</td></tr>
+    <tr id="rank-4" sid="dev"><td>4</td><td>Dev Kapoor</td><td>5</td><td>8</td></tr>
+    <tr id="rank-5" sid="ola"><td>5</td><td>Ola Berg</td><td>5</td><td>6</td></tr>
+  </tbody>
+</table>
+
+--- edit: app-reranks-after-new-top
+kind: reorder, text-edit
+actor: app
+note: Léa tops two more problems and the app re-renders the table sorted; the positional row ids stay in place, so rank-1 now sits on Léa's row.
+---
+<table class="board" id="leaderboard">
+  <caption>Bouldering league, round 3</caption>
+  <thead><tr><th>#</th><th>Climber</th><th>Tops</th><th>Zones</th></tr></thead>
+  <tbody>
+    <tr id="rank-1" sid="lea"><td>1</td><td>Léa Martin</td><td>8</td><td>8</td></tr>
+    <tr id="rank-2" sid="yuki"><td>2</td><td>Yuki Tanaka</td><td>7</td><td>8</td></tr>
+    <tr id="rank-3" sid="sam"><td>3</td><td>Sam Oyelaran</td><td>6</td><td>8</td></tr>
+    <tr id="rank-4" sid="dev"><td>4</td><td>Dev Kapoor</td><td>5</td><td>8</td></tr>
+    <tr id="rank-5" sid="ola"><td>5</td><td>Ola Berg</td><td>5</td><td>6</td></tr>
+  </tbody>
+</table>
+
+--- edit: user-fixes-ola-surname
+kind: text-edit
+actor: user
+note: The organiser corrects Ola's surname in the table.
+---
+<table class="board" id="leaderboard">
+  <caption>Bouldering league, round 3</caption>
+  <thead><tr><th>#</th><th>Climber</th><th>Tops</th><th>Zones</th></tr></thead>
+  <tbody>
+    <tr id="rank-1" sid="yuki"><td>1</td><td>Yuki Tanaka</td><td>7</td><td>8</td></tr>
+    <tr id="rank-2" sid="sam"><td>2</td><td>Sam Oyelaran</td><td>6</td><td>8</td></tr>
+    <tr id="rank-3" sid="lea"><td>3</td><td>Léa Martin</td><td>6</td><td>7</td></tr>
+    <tr id="rank-4" sid="dev"><td>4</td><td>Dev Kapoor</td><td>5</td><td>8</td></tr>
+    <tr id="rank-5" sid="ola"><td>5</td><td>Ola Bergström</td><td>5</td><td>6</td></tr>
+  </tbody>
+</table>
+
+--- edit: app-adds-late-climber
+kind: insert-element, id-change, text-edit
+actor: app
+note: A late scorecard adds Mina at fifth place; rank-5 moves to her row and Ola's row becomes rank-6.
+---
+<table class="board" id="leaderboard">
+  <caption>Bouldering league, round 3</caption>
+  <thead><tr><th>#</th><th>Climber</th><th>Tops</th><th>Zones</th></tr></thead>
+  <tbody>
+    <tr id="rank-1" sid="yuki"><td>1</td><td>Yuki Tanaka</td><td>7</td><td>8</td></tr>
+    <tr id="rank-2" sid="sam"><td>2</td><td>Sam Oyelaran</td><td>6</td><td>8</td></tr>
+    <tr id="rank-3" sid="lea"><td>3</td><td>Léa Martin</td><td>6</td><td>7</td></tr>
+    <tr id="rank-4" sid="dev"><td>4</td><td>Dev Kapoor</td><td>5</td><td>8</td></tr>
+    <tr id="rank-5" sid="mina"><td>5</td><td>Mina Choi</td><td>5</td><td>7</td></tr>
+    <tr id="rank-6" sid="ola"><td>6</td><td>Ola Berg</td><td>5</td><td>6</td></tr>
+  </tbody>
+</table>
+
+--- edit: agent-swaps-to-stable-data-ids
+kind: id-change, attr-change
+actor: agent
+note: An agent replaces the positional row ids with stable data-id values built from each climber's name.
+---
+<table class="board" id="leaderboard">
+  <caption>Bouldering league, round 3</caption>
+  <thead><tr><th>#</th><th>Climber</th><th>Tops</th><th>Zones</th></tr></thead>
+  <tbody>
+    <tr data-id="climber-yuki" sid="yuki"><td>1</td><td>Yuki Tanaka</td><td>7</td><td>8</td></tr>
+    <tr data-id="climber-sam" sid="sam"><td>2</td><td>Sam Oyelaran</td><td>6</td><td>8</td></tr>
+    <tr data-id="climber-lea" sid="lea"><td>3</td><td>Léa Martin</td><td>6</td><td>7</td></tr>
+    <tr data-id="climber-dev" sid="dev"><td>4</td><td>Dev Kapoor</td><td>5</td><td>8</td></tr>
+    <tr data-id="climber-ola" sid="ola"><td>5</td><td>Ola Berg</td><td>5</td><td>6</td></tr>
+  </tbody>
+</table>
+
+--- edit: user-corrects-sam-zones
+kind: text-edit
+actor: user
+note: The organiser corrects Sam's zones from 8 to 9; his rank does not change.
+---
+<table class="board" id="leaderboard">
+  <caption>Bouldering league, round 3</caption>
+  <thead><tr><th>#</th><th>Climber</th><th>Tops</th><th>Zones</th></tr></thead>
+  <tbody>
+    <tr id="rank-1" sid="yuki"><td>1</td><td>Yuki Tanaka</td><td>7</td><td>8</td></tr>
+    <tr id="rank-2" sid="sam"><td>2</td><td>Sam Oyelaran</td><td>6</td><td>9</td></tr>
+    <tr id="rank-3" sid="lea"><td>3</td><td>Léa Martin</td><td>6</td><td>7</td></tr>
+    <tr id="rank-4" sid="dev"><td>4</td><td>Dev Kapoor</td><td>5</td><td>8</td></tr>
+    <tr id="rank-5" sid="ola"><td>5</td><td>Ola Berg</td><td>5</td><td>6</td></tr>
+  </tbody>
+</table>
+
+--- edit: editor-drops-table-id-adds-footer
+kind: id-change, insert-element
+actor: editor
+note: Someone removes the id from the table element and adds a footer row with the update time.
+---
+<table class="board">
+  <caption>Bouldering league, round 3</caption>
+  <thead><tr><th>#</th><th>Climber</th><th>Tops</th><th>Zones</th></tr></thead>
+  <tbody>
+    <tr id="rank-1" sid="yuki"><td>1</td><td>Yuki Tanaka</td><td>7</td><td>8</td></tr>
+    <tr id="rank-2" sid="sam"><td>2</td><td>Sam Oyelaran</td><td>6</td><td>8</td></tr>
+    <tr id="rank-3" sid="lea"><td>3</td><td>Léa Martin</td><td>6</td><td>7</td></tr>
+    <tr id="rank-4" sid="dev"><td>4</td><td>Dev Kapoor</td><td>5</td><td>8</td></tr>
+    <tr id="rank-5" sid="ola"><td>5</td><td>Ola Berg</td><td>5</td><td>6</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="4">Scores updated 21:40 by the route setters</td></tr></tfoot>
+</table>
+
+--- both: user-fixes-ola-surname + user-corrects-sam-zones
+<table class="board" id="leaderboard">
+  <caption>Bouldering league, round 3</caption>
+  <thead><tr><th>#</th><th>Climber</th><th>Tops</th><th>Zones</th></tr></thead>
+  <tbody>
+    <tr id="rank-1" sid="yuki"><td>1</td><td>Yuki Tanaka</td><td>7</td><td>8</td></tr>
+    <tr id="rank-2" sid="sam"><td>2</td><td>Sam Oyelaran</td><td>6</td><td>9</td></tr>
+    <tr id="rank-3" sid="lea"><td>3</td><td>Léa Martin</td><td>6</td><td>7</td></tr>
+    <tr id="rank-4" sid="dev"><td>4</td><td>Dev Kapoor</td><td>5</td><td>8</td></tr>
+    <tr id="rank-5" sid="ola"><td>5</td><td>Ola Bergström</td><td>5</td><td>6</td></tr>
+  </tbody>
+</table>

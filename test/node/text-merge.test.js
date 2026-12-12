@@ -79,10 +79,15 @@ test("T-T2 overlapping edits by policy", () => {
   );
 });
 
-test("T-T3 two insertions at the same point: local first, no conflict", () => {
-  const r = merge3Text("a b", "a X b", "a Y b");
-  assert.equal(r.text, "a X Y b");
-  assert.equal(r.conflicts.length, 0);
+test("T-T3 two insertions at the same point: ordered by their text on every tab, no conflict", () => {
+  for (const [l, r] of [
+    ["a X b", "a Y b"],
+    ["a Y b", "a X b"],
+  ]) {
+    const m = merge3Text("a b", l, r);
+    assert.equal(m.text, "a X Y b");
+    assert.equal(m.conflicts.length, 0);
+  }
 });
 
 test("T-T3b two edits inside one word conflict", () => {

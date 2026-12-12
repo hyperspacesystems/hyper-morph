@@ -1,0 +1,1072 @@
+=== base: notification-switches
+context: Notification settings screen: one section per channel with a master switch, and per-topic checkboxes that are disabled while the channel is off.
+tags: forms, form-state, repeated-siblings, disabled-state, pretty-printed
+
+--- before
+<form class="prefs" sid="prefs">
+  <section class="channel" sid="ch-email">
+    <header class="channel__head">
+      <h3>Email</h3>
+      <label class="switch" sid="ch-email-sw"><input type="checkbox" role="switch" name="email_on" checked><span class="switch__track"></span></label>
+    </header>
+    <ul class="channel__opts">
+      <li sid="ch-email-comments"><label><input type="checkbox" name="email_comments" checked> Comments on my pages</label></li>
+      <li sid="ch-email-mentions"><label><input type="checkbox" name="email_mentions" checked> Mentions</label></li>
+      <li sid="ch-email-digest"><label>Weekly digest <select name="email_digest"><option value="off">Off</option><option value="mon" selected>Mondays</option><option value="fri">Fridays</option></select></label></li>
+    </ul>
+  </section>
+  <section class="channel" sid="ch-push">
+    <header class="channel__head">
+      <h3>Push</h3>
+      <label class="switch" sid="ch-push-sw"><input type="checkbox" role="switch" name="push_on" checked><span class="switch__track"></span></label>
+    </header>
+    <ul class="channel__opts">
+      <li sid="ch-push-comments"><label><input type="checkbox" name="push_comments" checked> Comments on my pages</label></li>
+      <li sid="ch-push-mentions"><label><input type="checkbox" name="push_mentions" checked> Mentions</label></li>
+    </ul>
+  </section>
+  <section class="channel" sid="ch-sms">
+    <header class="channel__head">
+      <h3>SMS</h3>
+      <label class="switch" sid="ch-sms-sw"><input type="checkbox" role="switch" name="sms_on"><span class="switch__track"></span></label>
+    </header>
+    <ul class="channel__opts">
+      <li sid="ch-sms-comments"><label><input type="checkbox" name="sms_comments" disabled> Comments on my pages</label></li>
+      <li sid="ch-sms-mentions"><label><input type="checkbox" name="sms_mentions" disabled> Mentions</label></li>
+    </ul>
+  </section>
+</form>
+
+--- edit: sms-on
+kind: form-state, attr-change
+actor: user
+note: Turns the SMS master switch on; the two SMS options lose their disabled attribute.
+---
+<form class="prefs" sid="prefs">
+  <section class="channel" sid="ch-email">
+    <header class="channel__head">
+      <h3>Email</h3>
+      <label class="switch" sid="ch-email-sw"><input type="checkbox" role="switch" name="email_on" checked><span class="switch__track"></span></label>
+    </header>
+    <ul class="channel__opts">
+      <li sid="ch-email-comments"><label><input type="checkbox" name="email_comments" checked> Comments on my pages</label></li>
+      <li sid="ch-email-mentions"><label><input type="checkbox" name="email_mentions" checked> Mentions</label></li>
+      <li sid="ch-email-digest"><label>Weekly digest <select name="email_digest"><option value="off">Off</option><option value="mon" selected>Mondays</option><option value="fri">Fridays</option></select></label></li>
+    </ul>
+  </section>
+  <section class="channel" sid="ch-push">
+    <header class="channel__head">
+      <h3>Push</h3>
+      <label class="switch" sid="ch-push-sw"><input type="checkbox" role="switch" name="push_on" checked><span class="switch__track"></span></label>
+    </header>
+    <ul class="channel__opts">
+      <li sid="ch-push-comments"><label><input type="checkbox" name="push_comments" checked> Comments on my pages</label></li>
+      <li sid="ch-push-mentions"><label><input type="checkbox" name="push_mentions" checked> Mentions</label></li>
+    </ul>
+  </section>
+  <section class="channel" sid="ch-sms">
+    <header class="channel__head">
+      <h3>SMS</h3>
+      <label class="switch" sid="ch-sms-sw"><input type="checkbox" role="switch" name="sms_on" checked><span class="switch__track"></span></label>
+    </header>
+    <ul class="channel__opts">
+      <li sid="ch-sms-comments"><label><input type="checkbox" name="sms_comments"> Comments on my pages</label></li>
+      <li sid="ch-sms-mentions"><label><input type="checkbox" name="sms_mentions"> Mentions</label></li>
+    </ul>
+  </section>
+</form>
+
+--- edit: push-off
+kind: form-state, attr-change
+actor: user
+note: Turns the Push master switch off; its options become disabled but keep their ticks.
+---
+<form class="prefs" sid="prefs">
+  <section class="channel" sid="ch-email">
+    <header class="channel__head">
+      <h3>Email</h3>
+      <label class="switch" sid="ch-email-sw"><input type="checkbox" role="switch" name="email_on" checked><span class="switch__track"></span></label>
+    </header>
+    <ul class="channel__opts">
+      <li sid="ch-email-comments"><label><input type="checkbox" name="email_comments" checked> Comments on my pages</label></li>
+      <li sid="ch-email-mentions"><label><input type="checkbox" name="email_mentions" checked> Mentions</label></li>
+      <li sid="ch-email-digest"><label>Weekly digest <select name="email_digest"><option value="off">Off</option><option value="mon" selected>Mondays</option><option value="fri">Fridays</option></select></label></li>
+    </ul>
+  </section>
+  <section class="channel" sid="ch-push">
+    <header class="channel__head">
+      <h3>Push</h3>
+      <label class="switch" sid="ch-push-sw"><input type="checkbox" role="switch" name="push_on"><span class="switch__track"></span></label>
+    </header>
+    <ul class="channel__opts">
+      <li sid="ch-push-comments"><label><input type="checkbox" name="push_comments" checked disabled> Comments on my pages</label></li>
+      <li sid="ch-push-mentions"><label><input type="checkbox" name="push_mentions" checked disabled> Mentions</label></li>
+    </ul>
+  </section>
+  <section class="channel" sid="ch-sms">
+    <header class="channel__head">
+      <h3>SMS</h3>
+      <label class="switch" sid="ch-sms-sw"><input type="checkbox" role="switch" name="sms_on"><span class="switch__track"></span></label>
+    </header>
+    <ul class="channel__opts">
+      <li sid="ch-sms-comments"><label><input type="checkbox" name="sms_comments" disabled> Comments on my pages</label></li>
+      <li sid="ch-sms-mentions"><label><input type="checkbox" name="sms_mentions" disabled> Mentions</label></li>
+    </ul>
+  </section>
+</form>
+
+--- edit: digest-friday
+kind: form-state
+actor: user
+note: Changes the email weekly digest from Mondays to Fridays.
+---
+<form class="prefs" sid="prefs">
+  <section class="channel" sid="ch-email">
+    <header class="channel__head">
+      <h3>Email</h3>
+      <label class="switch" sid="ch-email-sw"><input type="checkbox" role="switch" name="email_on" checked><span class="switch__track"></span></label>
+    </header>
+    <ul class="channel__opts">
+      <li sid="ch-email-comments"><label><input type="checkbox" name="email_comments" checked> Comments on my pages</label></li>
+      <li sid="ch-email-mentions"><label><input type="checkbox" name="email_mentions" checked> Mentions</label></li>
+      <li sid="ch-email-digest"><label>Weekly digest <select name="email_digest"><option value="off">Off</option><option value="mon">Mondays</option><option value="fri" selected>Fridays</option></select></label></li>
+    </ul>
+  </section>
+  <section class="channel" sid="ch-push">
+    <header class="channel__head">
+      <h3>Push</h3>
+      <label class="switch" sid="ch-push-sw"><input type="checkbox" role="switch" name="push_on" checked><span class="switch__track"></span></label>
+    </header>
+    <ul class="channel__opts">
+      <li sid="ch-push-comments"><label><input type="checkbox" name="push_comments" checked> Comments on my pages</label></li>
+      <li sid="ch-push-mentions"><label><input type="checkbox" name="push_mentions" checked> Mentions</label></li>
+    </ul>
+  </section>
+  <section class="channel" sid="ch-sms">
+    <header class="channel__head">
+      <h3>SMS</h3>
+      <label class="switch" sid="ch-sms-sw"><input type="checkbox" role="switch" name="sms_on"><span class="switch__track"></span></label>
+    </header>
+    <ul class="channel__opts">
+      <li sid="ch-sms-comments"><label><input type="checkbox" name="sms_comments" disabled> Comments on my pages</label></li>
+      <li sid="ch-sms-mentions"><label><input type="checkbox" name="sms_mentions" disabled> Mentions</label></li>
+    </ul>
+  </section>
+</form>
+
+--- edit: email-mentions-off
+kind: form-state
+actor: user
+note: Unticks Mentions under Email.
+---
+<form class="prefs" sid="prefs">
+  <section class="channel" sid="ch-email">
+    <header class="channel__head">
+      <h3>Email</h3>
+      <label class="switch" sid="ch-email-sw"><input type="checkbox" role="switch" name="email_on" checked><span class="switch__track"></span></label>
+    </header>
+    <ul class="channel__opts">
+      <li sid="ch-email-comments"><label><input type="checkbox" name="email_comments" checked> Comments on my pages</label></li>
+      <li sid="ch-email-mentions"><label><input type="checkbox" name="email_mentions"> Mentions</label></li>
+      <li sid="ch-email-digest"><label>Weekly digest <select name="email_digest"><option value="off">Off</option><option value="mon" selected>Mondays</option><option value="fri">Fridays</option></select></label></li>
+    </ul>
+  </section>
+  <section class="channel" sid="ch-push">
+    <header class="channel__head">
+      <h3>Push</h3>
+      <label class="switch" sid="ch-push-sw"><input type="checkbox" role="switch" name="push_on" checked><span class="switch__track"></span></label>
+    </header>
+    <ul class="channel__opts">
+      <li sid="ch-push-comments"><label><input type="checkbox" name="push_comments" checked> Comments on my pages</label></li>
+      <li sid="ch-push-mentions"><label><input type="checkbox" name="push_mentions" checked> Mentions</label></li>
+    </ul>
+  </section>
+  <section class="channel" sid="ch-sms">
+    <header class="channel__head">
+      <h3>SMS</h3>
+      <label class="switch" sid="ch-sms-sw"><input type="checkbox" role="switch" name="sms_on"><span class="switch__track"></span></label>
+    </header>
+    <ul class="channel__opts">
+      <li sid="ch-sms-comments"><label><input type="checkbox" name="sms_comments" disabled> Comments on my pages</label></li>
+      <li sid="ch-sms-mentions"><label><input type="checkbox" name="sms_mentions" disabled> Mentions</label></li>
+    </ul>
+  </section>
+</form>
+
+--- edit: agent-fieldsets
+kind: retag, restructure, reformat
+actor: agent
+note: An agent turns each channel section into a fieldset with a legend and moves the switch out of the header.
+---
+<form class="prefs" sid="prefs">
+  <fieldset class="channel" sid="ch-email">
+    <legend>Email</legend>
+    <label class="switch" sid="ch-email-sw"><input type="checkbox" role="switch" name="email_on" checked><span class="switch__track"></span></label>
+    <ul class="channel__opts">
+      <li sid="ch-email-comments"><label><input type="checkbox" name="email_comments" checked> Comments on my pages</label></li>
+      <li sid="ch-email-mentions"><label><input type="checkbox" name="email_mentions" checked> Mentions</label></li>
+      <li sid="ch-email-digest"><label>Weekly digest <select name="email_digest"><option value="off">Off</option><option value="mon" selected>Mondays</option><option value="fri">Fridays</option></select></label></li>
+    </ul>
+  </fieldset>
+  <fieldset class="channel" sid="ch-push">
+    <legend>Push</legend>
+    <label class="switch" sid="ch-push-sw"><input type="checkbox" role="switch" name="push_on" checked><span class="switch__track"></span></label>
+    <ul class="channel__opts">
+      <li sid="ch-push-comments"><label><input type="checkbox" name="push_comments" checked> Comments on my pages</label></li>
+      <li sid="ch-push-mentions"><label><input type="checkbox" name="push_mentions" checked> Mentions</label></li>
+    </ul>
+  </fieldset>
+  <fieldset class="channel" sid="ch-sms">
+    <legend>SMS</legend>
+    <label class="switch" sid="ch-sms-sw"><input type="checkbox" role="switch" name="sms_on"><span class="switch__track"></span></label>
+    <ul class="channel__opts">
+      <li sid="ch-sms-comments"><label><input type="checkbox" name="sms_comments" disabled> Comments on my pages</label></li>
+      <li sid="ch-sms-mentions"><label><input type="checkbox" name="sms_mentions" disabled> Mentions</label></li>
+    </ul>
+  </fieldset>
+</form>
+
+--- edit: editor-sms-before-push
+kind: reorder
+actor: editor
+note: An editor moves the SMS section above the Push section.
+---
+<form class="prefs" sid="prefs">
+  <section class="channel" sid="ch-email">
+    <header class="channel__head">
+      <h3>Email</h3>
+      <label class="switch" sid="ch-email-sw"><input type="checkbox" role="switch" name="email_on" checked><span class="switch__track"></span></label>
+    </header>
+    <ul class="channel__opts">
+      <li sid="ch-email-comments"><label><input type="checkbox" name="email_comments" checked> Comments on my pages</label></li>
+      <li sid="ch-email-mentions"><label><input type="checkbox" name="email_mentions" checked> Mentions</label></li>
+      <li sid="ch-email-digest"><label>Weekly digest <select name="email_digest"><option value="off">Off</option><option value="mon" selected>Mondays</option><option value="fri">Fridays</option></select></label></li>
+    </ul>
+  </section>
+  <section class="channel" sid="ch-sms">
+    <header class="channel__head">
+      <h3>SMS</h3>
+      <label class="switch" sid="ch-sms-sw"><input type="checkbox" role="switch" name="sms_on"><span class="switch__track"></span></label>
+    </header>
+    <ul class="channel__opts">
+      <li sid="ch-sms-comments"><label><input type="checkbox" name="sms_comments" disabled> Comments on my pages</label></li>
+      <li sid="ch-sms-mentions"><label><input type="checkbox" name="sms_mentions" disabled> Mentions</label></li>
+    </ul>
+  </section>
+  <section class="channel" sid="ch-push">
+    <header class="channel__head">
+      <h3>Push</h3>
+      <label class="switch" sid="ch-push-sw"><input type="checkbox" role="switch" name="push_on" checked><span class="switch__track"></span></label>
+    </header>
+    <ul class="channel__opts">
+      <li sid="ch-push-comments"><label><input type="checkbox" name="push_comments" checked> Comments on my pages</label></li>
+      <li sid="ch-push-mentions"><label><input type="checkbox" name="push_mentions" checked> Mentions</label></li>
+    </ul>
+  </section>
+</form>
+
+--- both: push-off + digest-friday
+<form class="prefs" sid="prefs">
+  <section class="channel" sid="ch-email">
+    <header class="channel__head">
+      <h3>Email</h3>
+      <label class="switch" sid="ch-email-sw"><input type="checkbox" role="switch" name="email_on" checked><span class="switch__track"></span></label>
+    </header>
+    <ul class="channel__opts">
+      <li sid="ch-email-comments"><label><input type="checkbox" name="email_comments" checked> Comments on my pages</label></li>
+      <li sid="ch-email-mentions"><label><input type="checkbox" name="email_mentions" checked> Mentions</label></li>
+      <li sid="ch-email-digest"><label>Weekly digest <select name="email_digest"><option value="off">Off</option><option value="mon">Mondays</option><option value="fri" selected>Fridays</option></select></label></li>
+    </ul>
+  </section>
+  <section class="channel" sid="ch-push">
+    <header class="channel__head">
+      <h3>Push</h3>
+      <label class="switch" sid="ch-push-sw"><input type="checkbox" role="switch" name="push_on"><span class="switch__track"></span></label>
+    </header>
+    <ul class="channel__opts">
+      <li sid="ch-push-comments"><label><input type="checkbox" name="push_comments" checked disabled> Comments on my pages</label></li>
+      <li sid="ch-push-mentions"><label><input type="checkbox" name="push_mentions" checked disabled> Mentions</label></li>
+    </ul>
+  </section>
+  <section class="channel" sid="ch-sms">
+    <header class="channel__head">
+      <h3>SMS</h3>
+      <label class="switch" sid="ch-sms-sw"><input type="checkbox" role="switch" name="sms_on"><span class="switch__track"></span></label>
+    </header>
+    <ul class="channel__opts">
+      <li sid="ch-sms-comments"><label><input type="checkbox" name="sms_comments" disabled> Comments on my pages</label></li>
+      <li sid="ch-sms-mentions"><label><input type="checkbox" name="sms_mentions" disabled> Mentions</label></li>
+    </ul>
+  </section>
+</form>
+
+=== base: privacy-settings-cards
+context: Privacy settings page with three cards: profile visibility, direct message rules and data actions. Compact generated markup.
+tags: forms, form-state, compact, repeated-siblings
+
+--- before
+<div class="privacy" sid="privacy"><h2>Privacy</h2>
+<section class="card" sid="profile"><h3>Profile</h3><label class="row" sid="vis"><span>Who can see my profile</span><select name="profile_vis"><option value="everyone">Everyone</option><option value="members" selected>Members only</option><option value="nobody">Only me</option></select></label><label class="row" sid="show-email"><span>Show my email address</span><input type="checkbox" name="show_email" role="switch"></label><label class="row" sid="show-online"><span>Show when I was last online</span><input type="checkbox" name="show_online" role="switch" checked></label></section>
+<section class="card" sid="messages"><h3>Messages</h3><fieldset class="radios" sid="dm"><label><input type="radio" name="dm" value="all"> Anyone</label><label><input type="radio" name="dm" value="follow" checked> People I follow</label><label><input type="radio" name="dm" value="none"> No one</label></fieldset><label class="row" sid="dm-links"><span>Filter messages with links</span><input type="checkbox" name="dm_links" role="switch" checked></label></section>
+<section class="card" sid="data"><h3>Your data</h3><p class="muted">Last export: 3 March 2027</p><button type="button" class="btn" sid="export">Request a new export</button><button type="button" class="btn btn--danger" sid="delete">Delete my account</button></section></div>
+
+--- edit: visible-to-everyone
+kind: form-state
+actor: user
+note: Changes profile visibility from Members only to Everyone.
+---
+<div class="privacy" sid="privacy"><h2>Privacy</h2>
+<section class="card" sid="profile"><h3>Profile</h3><label class="row" sid="vis"><span>Who can see my profile</span><select name="profile_vis"><option value="everyone" selected>Everyone</option><option value="members">Members only</option><option value="nobody">Only me</option></select></label><label class="row" sid="show-email"><span>Show my email address</span><input type="checkbox" name="show_email" role="switch"></label><label class="row" sid="show-online"><span>Show when I was last online</span><input type="checkbox" name="show_online" role="switch" checked></label></section>
+<section class="card" sid="messages"><h3>Messages</h3><fieldset class="radios" sid="dm"><label><input type="radio" name="dm" value="all"> Anyone</label><label><input type="radio" name="dm" value="follow" checked> People I follow</label><label><input type="radio" name="dm" value="none"> No one</label></fieldset><label class="row" sid="dm-links"><span>Filter messages with links</span><input type="checkbox" name="dm_links" role="switch" checked></label></section>
+<section class="card" sid="data"><h3>Your data</h3><p class="muted">Last export: 3 March 2027</p><button type="button" class="btn" sid="export">Request a new export</button><button type="button" class="btn btn--danger" sid="delete">Delete my account</button></section></div>
+
+--- edit: show-email-on
+kind: form-state
+actor: user
+note: Turns on "Show my email address".
+---
+<div class="privacy" sid="privacy"><h2>Privacy</h2>
+<section class="card" sid="profile"><h3>Profile</h3><label class="row" sid="vis"><span>Who can see my profile</span><select name="profile_vis"><option value="everyone">Everyone</option><option value="members" selected>Members only</option><option value="nobody">Only me</option></select></label><label class="row" sid="show-email"><span>Show my email address</span><input type="checkbox" name="show_email" role="switch" checked></label><label class="row" sid="show-online"><span>Show when I was last online</span><input type="checkbox" name="show_online" role="switch" checked></label></section>
+<section class="card" sid="messages"><h3>Messages</h3><fieldset class="radios" sid="dm"><label><input type="radio" name="dm" value="all"> Anyone</label><label><input type="radio" name="dm" value="follow" checked> People I follow</label><label><input type="radio" name="dm" value="none"> No one</label></fieldset><label class="row" sid="dm-links"><span>Filter messages with links</span><input type="checkbox" name="dm_links" role="switch" checked></label></section>
+<section class="card" sid="data"><h3>Your data</h3><p class="muted">Last export: 3 March 2027</p><button type="button" class="btn" sid="export">Request a new export</button><button type="button" class="btn btn--danger" sid="delete">Delete my account</button></section></div>
+
+--- edit: dm-no-one
+kind: form-state
+actor: user
+note: Picks "No one" for direct messages.
+---
+<div class="privacy" sid="privacy"><h2>Privacy</h2>
+<section class="card" sid="profile"><h3>Profile</h3><label class="row" sid="vis"><span>Who can see my profile</span><select name="profile_vis"><option value="everyone">Everyone</option><option value="members" selected>Members only</option><option value="nobody">Only me</option></select></label><label class="row" sid="show-email"><span>Show my email address</span><input type="checkbox" name="show_email" role="switch"></label><label class="row" sid="show-online"><span>Show when I was last online</span><input type="checkbox" name="show_online" role="switch" checked></label></section>
+<section class="card" sid="messages"><h3>Messages</h3><fieldset class="radios" sid="dm"><label><input type="radio" name="dm" value="all"> Anyone</label><label><input type="radio" name="dm" value="follow"> People I follow</label><label><input type="radio" name="dm" value="none" checked> No one</label></fieldset><label class="row" sid="dm-links"><span>Filter messages with links</span><input type="checkbox" name="dm_links" role="switch" checked></label></section>
+<section class="card" sid="data"><h3>Your data</h3><p class="muted">Last export: 3 March 2027</p><button type="button" class="btn" sid="export">Request a new export</button><button type="button" class="btn btn--danger" sid="delete">Delete my account</button></section></div>
+
+--- edit: agent-search-card
+kind: insert-element, text-edit
+actor: agent
+note: An agent adds a Search engines card with one switch between Messages and Your data, and rewords the export button.
+---
+<div class="privacy" sid="privacy"><h2>Privacy</h2>
+<section class="card" sid="profile"><h3>Profile</h3><label class="row" sid="vis"><span>Who can see my profile</span><select name="profile_vis"><option value="everyone">Everyone</option><option value="members" selected>Members only</option><option value="nobody">Only me</option></select></label><label class="row" sid="show-email"><span>Show my email address</span><input type="checkbox" name="show_email" role="switch"></label><label class="row" sid="show-online"><span>Show when I was last online</span><input type="checkbox" name="show_online" role="switch" checked></label></section>
+<section class="card" sid="messages"><h3>Messages</h3><fieldset class="radios" sid="dm"><label><input type="radio" name="dm" value="all"> Anyone</label><label><input type="radio" name="dm" value="follow" checked> People I follow</label><label><input type="radio" name="dm" value="none"> No one</label></fieldset><label class="row" sid="dm-links"><span>Filter messages with links</span><input type="checkbox" name="dm_links" role="switch" checked></label></section>
+<section class="card" sid="search"><h3>Search engines</h3><label class="row" sid="indexable"><span>Let search engines list my profile</span><input type="checkbox" name="indexable" role="switch"></label></section>
+<section class="card" sid="data"><h3>Your data</h3><p class="muted">Last export: 3 March 2027</p><button type="button" class="btn" sid="export">Export my data</button><button type="button" class="btn btn--danger" sid="delete">Delete my account</button></section></div>
+
+--- edit: editor-pretty-print
+kind: reformat
+actor: editor
+note: An editor runs a formatter that puts every card, row and option on its own indented line.
+---
+<div class="privacy" sid="privacy">
+  <h2>Privacy</h2>
+  <section class="card" sid="profile">
+    <h3>Profile</h3>
+    <label class="row" sid="vis"><span>Who can see my profile</span><select name="profile_vis"><option value="everyone">Everyone</option><option value="members" selected>Members only</option><option value="nobody">Only me</option></select></label>
+    <label class="row" sid="show-email"><span>Show my email address</span><input type="checkbox" name="show_email" role="switch"></label>
+    <label class="row" sid="show-online"><span>Show when I was last online</span><input type="checkbox" name="show_online" role="switch" checked></label>
+  </section>
+  <section class="card" sid="messages">
+    <h3>Messages</h3>
+    <fieldset class="radios" sid="dm">
+      <label><input type="radio" name="dm" value="all"> Anyone</label>
+      <label><input type="radio" name="dm" value="follow" checked> People I follow</label>
+      <label><input type="radio" name="dm" value="none"> No one</label>
+    </fieldset>
+    <label class="row" sid="dm-links"><span>Filter messages with links</span><input type="checkbox" name="dm_links" role="switch" checked></label>
+  </section>
+  <section class="card" sid="data">
+    <h3>Your data</h3>
+    <p class="muted">Last export: 3 March 2027</p>
+    <button type="button" class="btn" sid="export">Request a new export</button>
+    <button type="button" class="btn btn--danger" sid="delete">Delete my account</button>
+  </section>
+</div>
+
+--- edit: online-off-and-link-filter
+kind: form-state, multi
+actor: user
+note: Turns off "Show when I was last online" and also turns off the link filter in Messages.
+---
+<div class="privacy" sid="privacy"><h2>Privacy</h2>
+<section class="card" sid="profile"><h3>Profile</h3><label class="row" sid="vis"><span>Who can see my profile</span><select name="profile_vis"><option value="everyone">Everyone</option><option value="members" selected>Members only</option><option value="nobody">Only me</option></select></label><label class="row" sid="show-email"><span>Show my email address</span><input type="checkbox" name="show_email" role="switch"></label><label class="row" sid="show-online"><span>Show when I was last online</span><input type="checkbox" name="show_online" role="switch"></label></section>
+<section class="card" sid="messages"><h3>Messages</h3><fieldset class="radios" sid="dm"><label><input type="radio" name="dm" value="all"> Anyone</label><label><input type="radio" name="dm" value="follow" checked> People I follow</label><label><input type="radio" name="dm" value="none"> No one</label></fieldset><label class="row" sid="dm-links"><span>Filter messages with links</span><input type="checkbox" name="dm_links" role="switch"></label></section>
+<section class="card" sid="data"><h3>Your data</h3><p class="muted">Last export: 3 March 2027</p><button type="button" class="btn" sid="export">Request a new export</button><button type="button" class="btn btn--danger" sid="delete">Delete my account</button></section></div>
+
+--- both: show-email-on + dm-no-one
+<div class="privacy" sid="privacy"><h2>Privacy</h2>
+<section class="card" sid="profile"><h3>Profile</h3><label class="row" sid="vis"><span>Who can see my profile</span><select name="profile_vis"><option value="everyone">Everyone</option><option value="members" selected>Members only</option><option value="nobody">Only me</option></select></label><label class="row" sid="show-email"><span>Show my email address</span><input type="checkbox" name="show_email" role="switch" checked></label><label class="row" sid="show-online"><span>Show when I was last online</span><input type="checkbox" name="show_online" role="switch" checked></label></section>
+<section class="card" sid="messages"><h3>Messages</h3><fieldset class="radios" sid="dm"><label><input type="radio" name="dm" value="all"> Anyone</label><label><input type="radio" name="dm" value="follow"> People I follow</label><label><input type="radio" name="dm" value="none" checked> No one</label></fieldset><label class="row" sid="dm-links"><span>Filter messages with links</span><input type="checkbox" name="dm_links" role="switch" checked></label></section>
+<section class="card" sid="data"><h3>Your data</h3><p class="muted">Last export: 3 March 2027</p><button type="button" class="btn" sid="export">Request a new export</button><button type="button" class="btn btn--danger" sid="delete">Delete my account</button></section></div>
+
+=== base: appearance-preferences-panel
+context: Appearance preferences of a notes app: theme cards, accent swatches (radio inputs), a text-size range, a density select and a motion switch. Persisted by the page.
+tags: forms, form-state, repeated-siblings, clay-style, pretty-printed
+
+--- before
+<section class="appearance" sap persist sid="appearance">
+  <h2>Appearance</h2>
+  <fieldset class="themes" sid="themes">
+    <legend>Theme</legend>
+    <label class="theme-card" sid="th-light"><input type="radio" name="theme" value="light" checked><span class="theme-card__preview theme-card__preview--light"></span> Light</label>
+    <label class="theme-card" sid="th-dark"><input type="radio" name="theme" value="dark"><span class="theme-card__preview theme-card__preview--dark"></span> Dark</label>
+    <label class="theme-card" sid="th-auto"><input type="radio" name="theme" value="auto"><span class="theme-card__preview theme-card__preview--auto"></span> System</label>
+  </fieldset>
+  <fieldset class="accents" sid="accents">
+    <legend>Accent colour</legend>
+    <label class="swatch" sid="ac-blue" style="--swatch: #3b6fd4"><input type="radio" name="accent" value="blue" checked><span class="visually-hidden">Blue</span></label>
+    <label class="swatch" sid="ac-green" style="--swatch: #2f8f5b"><input type="radio" name="accent" value="green"><span class="visually-hidden">Green</span></label>
+    <label class="swatch" sid="ac-amber" style="--swatch: #c98a1b"><input type="radio" name="accent" value="amber"><span class="visually-hidden">Amber</span></label>
+    <label class="swatch" sid="ac-rose" style="--swatch: #c4435f"><input type="radio" name="accent" value="rose"><span class="visually-hidden">Rose</span></label>
+  </fieldset>
+  <label class="row" sid="fontsize"><span>Text size</span><input type="range" name="fontsize" min="12" max="22" value="16"><output>16 px</output></label>
+  <label class="row" sid="density"><span>Density</span><select name="density"><option value="roomy">Roomy</option><option value="normal" selected>Normal</option><option value="compact">Compact</option></select></label>
+  <label class="row" sid="motion"><span>Reduce motion</span><input type="checkbox" name="motion" role="switch"></label>
+</section>
+
+--- edit: theme-dark
+kind: form-state
+actor: user
+note: Picks the Dark theme card.
+---
+<section class="appearance" sap persist sid="appearance">
+  <h2>Appearance</h2>
+  <fieldset class="themes" sid="themes">
+    <legend>Theme</legend>
+    <label class="theme-card" sid="th-light"><input type="radio" name="theme" value="light"><span class="theme-card__preview theme-card__preview--light"></span> Light</label>
+    <label class="theme-card" sid="th-dark"><input type="radio" name="theme" value="dark" checked><span class="theme-card__preview theme-card__preview--dark"></span> Dark</label>
+    <label class="theme-card" sid="th-auto"><input type="radio" name="theme" value="auto"><span class="theme-card__preview theme-card__preview--auto"></span> System</label>
+  </fieldset>
+  <fieldset class="accents" sid="accents">
+    <legend>Accent colour</legend>
+    <label class="swatch" sid="ac-blue" style="--swatch: #3b6fd4"><input type="radio" name="accent" value="blue" checked><span class="visually-hidden">Blue</span></label>
+    <label class="swatch" sid="ac-green" style="--swatch: #2f8f5b"><input type="radio" name="accent" value="green"><span class="visually-hidden">Green</span></label>
+    <label class="swatch" sid="ac-amber" style="--swatch: #c98a1b"><input type="radio" name="accent" value="amber"><span class="visually-hidden">Amber</span></label>
+    <label class="swatch" sid="ac-rose" style="--swatch: #c4435f"><input type="radio" name="accent" value="rose"><span class="visually-hidden">Rose</span></label>
+  </fieldset>
+  <label class="row" sid="fontsize"><span>Text size</span><input type="range" name="fontsize" min="12" max="22" value="16"><output>16 px</output></label>
+  <label class="row" sid="density"><span>Density</span><select name="density"><option value="roomy">Roomy</option><option value="normal" selected>Normal</option><option value="compact">Compact</option></select></label>
+  <label class="row" sid="motion"><span>Reduce motion</span><input type="checkbox" name="motion" role="switch"></label>
+</section>
+
+--- edit: accent-rose
+kind: form-state
+actor: user
+note: Picks the rose accent swatch.
+---
+<section class="appearance" sap persist sid="appearance">
+  <h2>Appearance</h2>
+  <fieldset class="themes" sid="themes">
+    <legend>Theme</legend>
+    <label class="theme-card" sid="th-light"><input type="radio" name="theme" value="light" checked><span class="theme-card__preview theme-card__preview--light"></span> Light</label>
+    <label class="theme-card" sid="th-dark"><input type="radio" name="theme" value="dark"><span class="theme-card__preview theme-card__preview--dark"></span> Dark</label>
+    <label class="theme-card" sid="th-auto"><input type="radio" name="theme" value="auto"><span class="theme-card__preview theme-card__preview--auto"></span> System</label>
+  </fieldset>
+  <fieldset class="accents" sid="accents">
+    <legend>Accent colour</legend>
+    <label class="swatch" sid="ac-blue" style="--swatch: #3b6fd4"><input type="radio" name="accent" value="blue"><span class="visually-hidden">Blue</span></label>
+    <label class="swatch" sid="ac-green" style="--swatch: #2f8f5b"><input type="radio" name="accent" value="green"><span class="visually-hidden">Green</span></label>
+    <label class="swatch" sid="ac-amber" style="--swatch: #c98a1b"><input type="radio" name="accent" value="amber"><span class="visually-hidden">Amber</span></label>
+    <label class="swatch" sid="ac-rose" style="--swatch: #c4435f"><input type="radio" name="accent" value="rose" checked><span class="visually-hidden">Rose</span></label>
+  </fieldset>
+  <label class="row" sid="fontsize"><span>Text size</span><input type="range" name="fontsize" min="12" max="22" value="16"><output>16 px</output></label>
+  <label class="row" sid="density"><span>Density</span><select name="density"><option value="roomy">Roomy</option><option value="normal" selected>Normal</option><option value="compact">Compact</option></select></label>
+  <label class="row" sid="motion"><span>Reduce motion</span><input type="checkbox" name="motion" role="switch"></label>
+</section>
+
+--- edit: font-eighteen
+kind: form-state, text-edit
+actor: user
+note: Drags the text size slider to 18; the output label follows.
+---
+<section class="appearance" sap persist sid="appearance">
+  <h2>Appearance</h2>
+  <fieldset class="themes" sid="themes">
+    <legend>Theme</legend>
+    <label class="theme-card" sid="th-light"><input type="radio" name="theme" value="light" checked><span class="theme-card__preview theme-card__preview--light"></span> Light</label>
+    <label class="theme-card" sid="th-dark"><input type="radio" name="theme" value="dark"><span class="theme-card__preview theme-card__preview--dark"></span> Dark</label>
+    <label class="theme-card" sid="th-auto"><input type="radio" name="theme" value="auto"><span class="theme-card__preview theme-card__preview--auto"></span> System</label>
+  </fieldset>
+  <fieldset class="accents" sid="accents">
+    <legend>Accent colour</legend>
+    <label class="swatch" sid="ac-blue" style="--swatch: #3b6fd4"><input type="radio" name="accent" value="blue" checked><span class="visually-hidden">Blue</span></label>
+    <label class="swatch" sid="ac-green" style="--swatch: #2f8f5b"><input type="radio" name="accent" value="green"><span class="visually-hidden">Green</span></label>
+    <label class="swatch" sid="ac-amber" style="--swatch: #c98a1b"><input type="radio" name="accent" value="amber"><span class="visually-hidden">Amber</span></label>
+    <label class="swatch" sid="ac-rose" style="--swatch: #c4435f"><input type="radio" name="accent" value="rose"><span class="visually-hidden">Rose</span></label>
+  </fieldset>
+  <label class="row" sid="fontsize"><span>Text size</span><input type="range" name="fontsize" min="12" max="22" value="18"><output>18 px</output></label>
+  <label class="row" sid="density"><span>Density</span><select name="density"><option value="roomy">Roomy</option><option value="normal" selected>Normal</option><option value="compact">Compact</option></select></label>
+  <label class="row" sid="motion"><span>Reduce motion</span><input type="checkbox" name="motion" role="switch"></label>
+</section>
+
+--- edit: density-compact
+kind: form-state
+actor: user
+note: Chooses Compact density.
+---
+<section class="appearance" sap persist sid="appearance">
+  <h2>Appearance</h2>
+  <fieldset class="themes" sid="themes">
+    <legend>Theme</legend>
+    <label class="theme-card" sid="th-light"><input type="radio" name="theme" value="light" checked><span class="theme-card__preview theme-card__preview--light"></span> Light</label>
+    <label class="theme-card" sid="th-dark"><input type="radio" name="theme" value="dark"><span class="theme-card__preview theme-card__preview--dark"></span> Dark</label>
+    <label class="theme-card" sid="th-auto"><input type="radio" name="theme" value="auto"><span class="theme-card__preview theme-card__preview--auto"></span> System</label>
+  </fieldset>
+  <fieldset class="accents" sid="accents">
+    <legend>Accent colour</legend>
+    <label class="swatch" sid="ac-blue" style="--swatch: #3b6fd4"><input type="radio" name="accent" value="blue" checked><span class="visually-hidden">Blue</span></label>
+    <label class="swatch" sid="ac-green" style="--swatch: #2f8f5b"><input type="radio" name="accent" value="green"><span class="visually-hidden">Green</span></label>
+    <label class="swatch" sid="ac-amber" style="--swatch: #c98a1b"><input type="radio" name="accent" value="amber"><span class="visually-hidden">Amber</span></label>
+    <label class="swatch" sid="ac-rose" style="--swatch: #c4435f"><input type="radio" name="accent" value="rose"><span class="visually-hidden">Rose</span></label>
+  </fieldset>
+  <label class="row" sid="fontsize"><span>Text size</span><input type="range" name="fontsize" min="12" max="22" value="16"><output>16 px</output></label>
+  <label class="row" sid="density"><span>Density</span><select name="density"><option value="roomy">Roomy</option><option value="normal">Normal</option><option value="compact" selected>Compact</option></select></label>
+  <label class="row" sid="motion"><span>Reduce motion</span><input type="checkbox" name="motion" role="switch"></label>
+</section>
+
+--- edit: agent-sort-swatches
+kind: reorder, text-edit
+actor: agent
+note: An agent sorts the swatches alphabetically by colour name and switches the legend to American spelling.
+---
+<section class="appearance" sap persist sid="appearance">
+  <h2>Appearance</h2>
+  <fieldset class="themes" sid="themes">
+    <legend>Theme</legend>
+    <label class="theme-card" sid="th-light"><input type="radio" name="theme" value="light" checked><span class="theme-card__preview theme-card__preview--light"></span> Light</label>
+    <label class="theme-card" sid="th-dark"><input type="radio" name="theme" value="dark"><span class="theme-card__preview theme-card__preview--dark"></span> Dark</label>
+    <label class="theme-card" sid="th-auto"><input type="radio" name="theme" value="auto"><span class="theme-card__preview theme-card__preview--auto"></span> System</label>
+  </fieldset>
+  <fieldset class="accents" sid="accents">
+    <legend>Accent color</legend>
+    <label class="swatch" sid="ac-amber" style="--swatch: #c98a1b"><input type="radio" name="accent" value="amber"><span class="visually-hidden">Amber</span></label>
+    <label class="swatch" sid="ac-blue" style="--swatch: #3b6fd4"><input type="radio" name="accent" value="blue" checked><span class="visually-hidden">Blue</span></label>
+    <label class="swatch" sid="ac-green" style="--swatch: #2f8f5b"><input type="radio" name="accent" value="green"><span class="visually-hidden">Green</span></label>
+    <label class="swatch" sid="ac-rose" style="--swatch: #c4435f"><input type="radio" name="accent" value="rose"><span class="visually-hidden">Rose</span></label>
+  </fieldset>
+  <label class="row" sid="fontsize"><span>Text size</span><input type="range" name="fontsize" min="12" max="22" value="16"><output>16 px</output></label>
+  <label class="row" sid="density"><span>Density</span><select name="density"><option value="roomy">Roomy</option><option value="normal" selected>Normal</option><option value="compact">Compact</option></select></label>
+  <label class="row" sid="motion"><span>Reduce motion</span><input type="checkbox" name="motion" role="switch"></label>
+</section>
+
+--- edit: os-went-dark
+kind: form-state, class-toggle
+actor: app
+note: The page follows the operating system: it ticks System, and adds an is-dark class to the section.
+---
+<section class="appearance is-dark" sap persist sid="appearance">
+  <h2>Appearance</h2>
+  <fieldset class="themes" sid="themes">
+    <legend>Theme</legend>
+    <label class="theme-card" sid="th-light"><input type="radio" name="theme" value="light"><span class="theme-card__preview theme-card__preview--light"></span> Light</label>
+    <label class="theme-card" sid="th-dark"><input type="radio" name="theme" value="dark"><span class="theme-card__preview theme-card__preview--dark"></span> Dark</label>
+    <label class="theme-card" sid="th-auto"><input type="radio" name="theme" value="auto" checked><span class="theme-card__preview theme-card__preview--auto"></span> System</label>
+  </fieldset>
+  <fieldset class="accents" sid="accents">
+    <legend>Accent colour</legend>
+    <label class="swatch" sid="ac-blue" style="--swatch: #3b6fd4"><input type="radio" name="accent" value="blue" checked><span class="visually-hidden">Blue</span></label>
+    <label class="swatch" sid="ac-green" style="--swatch: #2f8f5b"><input type="radio" name="accent" value="green"><span class="visually-hidden">Green</span></label>
+    <label class="swatch" sid="ac-amber" style="--swatch: #c98a1b"><input type="radio" name="accent" value="amber"><span class="visually-hidden">Amber</span></label>
+    <label class="swatch" sid="ac-rose" style="--swatch: #c4435f"><input type="radio" name="accent" value="rose"><span class="visually-hidden">Rose</span></label>
+  </fieldset>
+  <label class="row" sid="fontsize"><span>Text size</span><input type="range" name="fontsize" min="12" max="22" value="16"><output>16 px</output></label>
+  <label class="row" sid="density"><span>Density</span><select name="density"><option value="roomy">Roomy</option><option value="normal" selected>Normal</option><option value="compact">Compact</option></select></label>
+  <label class="row" sid="motion"><span>Reduce motion</span><input type="checkbox" name="motion" role="switch"></label>
+</section>
+
+--- both: font-eighteen + density-compact
+<section class="appearance" sap persist sid="appearance">
+  <h2>Appearance</h2>
+  <fieldset class="themes" sid="themes">
+    <legend>Theme</legend>
+    <label class="theme-card" sid="th-light"><input type="radio" name="theme" value="light" checked><span class="theme-card__preview theme-card__preview--light"></span> Light</label>
+    <label class="theme-card" sid="th-dark"><input type="radio" name="theme" value="dark"><span class="theme-card__preview theme-card__preview--dark"></span> Dark</label>
+    <label class="theme-card" sid="th-auto"><input type="radio" name="theme" value="auto"><span class="theme-card__preview theme-card__preview--auto"></span> System</label>
+  </fieldset>
+  <fieldset class="accents" sid="accents">
+    <legend>Accent colour</legend>
+    <label class="swatch" sid="ac-blue" style="--swatch: #3b6fd4"><input type="radio" name="accent" value="blue" checked><span class="visually-hidden">Blue</span></label>
+    <label class="swatch" sid="ac-green" style="--swatch: #2f8f5b"><input type="radio" name="accent" value="green"><span class="visually-hidden">Green</span></label>
+    <label class="swatch" sid="ac-amber" style="--swatch: #c98a1b"><input type="radio" name="accent" value="amber"><span class="visually-hidden">Amber</span></label>
+    <label class="swatch" sid="ac-rose" style="--swatch: #c4435f"><input type="radio" name="accent" value="rose"><span class="visually-hidden">Rose</span></label>
+  </fieldset>
+  <label class="row" sid="fontsize"><span>Text size</span><input type="range" name="fontsize" min="12" max="22" value="18"><output>18 px</output></label>
+  <label class="row" sid="density"><span>Density</span><select name="density"><option value="roomy">Roomy</option><option value="normal">Normal</option><option value="compact" selected>Compact</option></select></label>
+  <label class="row" sid="motion"><span>Reduce motion</span><input type="checkbox" name="motion" role="switch"></label>
+</section>
+
+=== base: thermostat-room-settings
+context: Heating app settings: a card per room with an on switch, a target temperature and a schedule select, plus an away switch that disables everything.
+tags: forms, form-state, disabled-state, repeated-siblings, derived-values, pretty-printed
+
+--- before
+<form class="climate" sid="climate">
+  <label class="away" sid="away"><input type="checkbox" role="switch" name="away"> Away mode <small>Pauses every schedule</small></label>
+  <div class="rooms" sid="rooms">
+    <article class="room" sid="room-living">
+      <h3>Living room</h3>
+      <label class="switch"><input type="checkbox" name="living_on" checked> On</label>
+      <label class="temp">Target <input type="number" name="living_target" value="21" min="10" max="28" step="0.5"> °C</label>
+      <label class="sched">Schedule <select name="living_sched"><option value="weekday" selected>Weekdays</option><option value="always">Always</option><option value="evenings">Evenings</option></select></label>
+    </article>
+    <article class="room" sid="room-bed">
+      <h3>Bedroom</h3>
+      <label class="switch"><input type="checkbox" name="bed_on" checked> On</label>
+      <label class="temp">Target <input type="number" name="bed_target" value="18" min="10" max="28" step="0.5"> °C</label>
+      <label class="sched">Schedule <select name="bed_sched"><option value="weekday">Weekdays</option><option value="always">Always</option><option value="evenings" selected>Evenings</option></select></label>
+    </article>
+    <article class="room" sid="room-study">
+      <h3>Study</h3>
+      <label class="switch"><input type="checkbox" name="study_on"> On</label>
+      <label class="temp">Target <input type="number" name="study_target" value="20" min="10" max="28" step="0.5" disabled> °C</label>
+      <label class="sched">Schedule <select name="study_sched" disabled><option value="weekday" selected>Weekdays</option><option value="always">Always</option><option value="evenings">Evenings</option></select></label>
+    </article>
+  </div>
+  <p class="climate__summary" sid="summary"><output>2</output> of 3 rooms active</p>
+</form>
+
+--- edit: away-on
+kind: form-state, attr-change, text-edit, multi
+actor: user
+note: Turns Away mode on; every room control gets disabled and the summary reads 0 of 3.
+---
+<form class="climate" sid="climate">
+  <label class="away" sid="away"><input type="checkbox" role="switch" name="away" checked> Away mode <small>Pauses every schedule</small></label>
+  <div class="rooms" sid="rooms">
+    <article class="room" sid="room-living">
+      <h3>Living room</h3>
+      <label class="switch"><input type="checkbox" name="living_on" checked disabled> On</label>
+      <label class="temp">Target <input type="number" name="living_target" value="21" min="10" max="28" step="0.5" disabled> °C</label>
+      <label class="sched">Schedule <select name="living_sched" disabled><option value="weekday" selected>Weekdays</option><option value="always">Always</option><option value="evenings">Evenings</option></select></label>
+    </article>
+    <article class="room" sid="room-bed">
+      <h3>Bedroom</h3>
+      <label class="switch"><input type="checkbox" name="bed_on" checked disabled> On</label>
+      <label class="temp">Target <input type="number" name="bed_target" value="18" min="10" max="28" step="0.5" disabled> °C</label>
+      <label class="sched">Schedule <select name="bed_sched" disabled><option value="weekday">Weekdays</option><option value="always">Always</option><option value="evenings" selected>Evenings</option></select></label>
+    </article>
+    <article class="room" sid="room-study">
+      <h3>Study</h3>
+      <label class="switch"><input type="checkbox" name="study_on" disabled> On</label>
+      <label class="temp">Target <input type="number" name="study_target" value="20" min="10" max="28" step="0.5" disabled> °C</label>
+      <label class="sched">Schedule <select name="study_sched" disabled><option value="weekday" selected>Weekdays</option><option value="always">Always</option><option value="evenings">Evenings</option></select></label>
+    </article>
+  </div>
+  <p class="climate__summary" sid="summary"><output>0</output> of 3 rooms active</p>
+</form>
+
+--- edit: study-on
+kind: form-state, attr-change, text-edit
+actor: user
+note: Switches the Study on; its fields become editable and the summary reads 3 of 3.
+---
+<form class="climate" sid="climate">
+  <label class="away" sid="away"><input type="checkbox" role="switch" name="away"> Away mode <small>Pauses every schedule</small></label>
+  <div class="rooms" sid="rooms">
+    <article class="room" sid="room-living">
+      <h3>Living room</h3>
+      <label class="switch"><input type="checkbox" name="living_on" checked> On</label>
+      <label class="temp">Target <input type="number" name="living_target" value="21" min="10" max="28" step="0.5"> °C</label>
+      <label class="sched">Schedule <select name="living_sched"><option value="weekday" selected>Weekdays</option><option value="always">Always</option><option value="evenings">Evenings</option></select></label>
+    </article>
+    <article class="room" sid="room-bed">
+      <h3>Bedroom</h3>
+      <label class="switch"><input type="checkbox" name="bed_on" checked> On</label>
+      <label class="temp">Target <input type="number" name="bed_target" value="18" min="10" max="28" step="0.5"> °C</label>
+      <label class="sched">Schedule <select name="bed_sched"><option value="weekday">Weekdays</option><option value="always">Always</option><option value="evenings" selected>Evenings</option></select></label>
+    </article>
+    <article class="room" sid="room-study">
+      <h3>Study</h3>
+      <label class="switch"><input type="checkbox" name="study_on" checked> On</label>
+      <label class="temp">Target <input type="number" name="study_target" value="20" min="10" max="28" step="0.5"> °C</label>
+      <label class="sched">Schedule <select name="study_sched"><option value="weekday" selected>Weekdays</option><option value="always">Always</option><option value="evenings">Evenings</option></select></label>
+    </article>
+  </div>
+  <p class="climate__summary" sid="summary"><output>3</output> of 3 rooms active</p>
+</form>
+
+--- edit: bedroom-off
+kind: form-state, attr-change, text-edit
+actor: user
+note: Switches the Bedroom off; its fields become disabled and the summary reads 1 of 3.
+---
+<form class="climate" sid="climate">
+  <label class="away" sid="away"><input type="checkbox" role="switch" name="away"> Away mode <small>Pauses every schedule</small></label>
+  <div class="rooms" sid="rooms">
+    <article class="room" sid="room-living">
+      <h3>Living room</h3>
+      <label class="switch"><input type="checkbox" name="living_on" checked> On</label>
+      <label class="temp">Target <input type="number" name="living_target" value="21" min="10" max="28" step="0.5"> °C</label>
+      <label class="sched">Schedule <select name="living_sched"><option value="weekday" selected>Weekdays</option><option value="always">Always</option><option value="evenings">Evenings</option></select></label>
+    </article>
+    <article class="room" sid="room-bed">
+      <h3>Bedroom</h3>
+      <label class="switch"><input type="checkbox" name="bed_on"> On</label>
+      <label class="temp">Target <input type="number" name="bed_target" value="18" min="10" max="28" step="0.5" disabled> °C</label>
+      <label class="sched">Schedule <select name="bed_sched" disabled><option value="weekday">Weekdays</option><option value="always">Always</option><option value="evenings" selected>Evenings</option></select></label>
+    </article>
+    <article class="room" sid="room-study">
+      <h3>Study</h3>
+      <label class="switch"><input type="checkbox" name="study_on"> On</label>
+      <label class="temp">Target <input type="number" name="study_target" value="20" min="10" max="28" step="0.5" disabled> °C</label>
+      <label class="sched">Schedule <select name="study_sched" disabled><option value="weekday" selected>Weekdays</option><option value="always">Always</option><option value="evenings">Evenings</option></select></label>
+    </article>
+  </div>
+  <p class="climate__summary" sid="summary"><output>1</output> of 3 rooms active</p>
+</form>
+
+--- edit: living-warmer
+kind: form-state
+actor: user
+note: Raises the Living room target from 21 to 22.5.
+---
+<form class="climate" sid="climate">
+  <label class="away" sid="away"><input type="checkbox" role="switch" name="away"> Away mode <small>Pauses every schedule</small></label>
+  <div class="rooms" sid="rooms">
+    <article class="room" sid="room-living">
+      <h3>Living room</h3>
+      <label class="switch"><input type="checkbox" name="living_on" checked> On</label>
+      <label class="temp">Target <input type="number" name="living_target" value="22.5" min="10" max="28" step="0.5"> °C</label>
+      <label class="sched">Schedule <select name="living_sched"><option value="weekday" selected>Weekdays</option><option value="always">Always</option><option value="evenings">Evenings</option></select></label>
+    </article>
+    <article class="room" sid="room-bed">
+      <h3>Bedroom</h3>
+      <label class="switch"><input type="checkbox" name="bed_on" checked> On</label>
+      <label class="temp">Target <input type="number" name="bed_target" value="18" min="10" max="28" step="0.5"> °C</label>
+      <label class="sched">Schedule <select name="bed_sched"><option value="weekday">Weekdays</option><option value="always">Always</option><option value="evenings" selected>Evenings</option></select></label>
+    </article>
+    <article class="room" sid="room-study">
+      <h3>Study</h3>
+      <label class="switch"><input type="checkbox" name="study_on"> On</label>
+      <label class="temp">Target <input type="number" name="study_target" value="20" min="10" max="28" step="0.5" disabled> °C</label>
+      <label class="sched">Schedule <select name="study_sched" disabled><option value="weekday" selected>Weekdays</option><option value="always">Always</option><option value="evenings">Evenings</option></select></label>
+    </article>
+  </div>
+  <p class="climate__summary" sid="summary"><output>2</output> of 3 rooms active</p>
+</form>
+
+--- edit: agent-add-kitchen
+kind: insert-element, text-edit
+actor: agent
+note: An agent adds a Kitchen room card at the end; the summary reads 3 of 4.
+---
+<form class="climate" sid="climate">
+  <label class="away" sid="away"><input type="checkbox" role="switch" name="away"> Away mode <small>Pauses every schedule</small></label>
+  <div class="rooms" sid="rooms">
+    <article class="room" sid="room-living">
+      <h3>Living room</h3>
+      <label class="switch"><input type="checkbox" name="living_on" checked> On</label>
+      <label class="temp">Target <input type="number" name="living_target" value="21" min="10" max="28" step="0.5"> °C</label>
+      <label class="sched">Schedule <select name="living_sched"><option value="weekday" selected>Weekdays</option><option value="always">Always</option><option value="evenings">Evenings</option></select></label>
+    </article>
+    <article class="room" sid="room-bed">
+      <h3>Bedroom</h3>
+      <label class="switch"><input type="checkbox" name="bed_on" checked> On</label>
+      <label class="temp">Target <input type="number" name="bed_target" value="18" min="10" max="28" step="0.5"> °C</label>
+      <label class="sched">Schedule <select name="bed_sched"><option value="weekday">Weekdays</option><option value="always">Always</option><option value="evenings" selected>Evenings</option></select></label>
+    </article>
+    <article class="room" sid="room-study">
+      <h3>Study</h3>
+      <label class="switch"><input type="checkbox" name="study_on"> On</label>
+      <label class="temp">Target <input type="number" name="study_target" value="20" min="10" max="28" step="0.5" disabled> °C</label>
+      <label class="sched">Schedule <select name="study_sched" disabled><option value="weekday" selected>Weekdays</option><option value="always">Always</option><option value="evenings">Evenings</option></select></label>
+    </article>
+    <article class="room" sid="room-kitchen">
+      <h3>Kitchen</h3>
+      <label class="switch"><input type="checkbox" name="kitchen_on" checked> On</label>
+      <label class="temp">Target <input type="number" name="kitchen_target" value="20" min="10" max="28" step="0.5"> °C</label>
+      <label class="sched">Schedule <select name="kitchen_sched"><option value="weekday">Weekdays</option><option value="always" selected>Always</option><option value="evenings">Evenings</option></select></label>
+    </article>
+  </div>
+  <p class="climate__summary" sid="summary"><output>3</output> of 4 rooms active</p>
+</form>
+
+--- edit: editor-alphabetical
+kind: reorder
+actor: editor
+note: An editor sorts the room cards alphabetically: Bedroom, Living room, Study.
+---
+<form class="climate" sid="climate">
+  <label class="away" sid="away"><input type="checkbox" role="switch" name="away"> Away mode <small>Pauses every schedule</small></label>
+  <div class="rooms" sid="rooms">
+    <article class="room" sid="room-bed">
+      <h3>Bedroom</h3>
+      <label class="switch"><input type="checkbox" name="bed_on" checked> On</label>
+      <label class="temp">Target <input type="number" name="bed_target" value="18" min="10" max="28" step="0.5"> °C</label>
+      <label class="sched">Schedule <select name="bed_sched"><option value="weekday">Weekdays</option><option value="always">Always</option><option value="evenings" selected>Evenings</option></select></label>
+    </article>
+    <article class="room" sid="room-living">
+      <h3>Living room</h3>
+      <label class="switch"><input type="checkbox" name="living_on" checked> On</label>
+      <label class="temp">Target <input type="number" name="living_target" value="21" min="10" max="28" step="0.5"> °C</label>
+      <label class="sched">Schedule <select name="living_sched"><option value="weekday" selected>Weekdays</option><option value="always">Always</option><option value="evenings">Evenings</option></select></label>
+    </article>
+    <article class="room" sid="room-study">
+      <h3>Study</h3>
+      <label class="switch"><input type="checkbox" name="study_on"> On</label>
+      <label class="temp">Target <input type="number" name="study_target" value="20" min="10" max="28" step="0.5" disabled> °C</label>
+      <label class="sched">Schedule <select name="study_sched" disabled><option value="weekday" selected>Weekdays</option><option value="always">Always</option><option value="evenings">Evenings</option></select></label>
+    </article>
+  </div>
+  <p class="climate__summary" sid="summary"><output>2</output> of 3 rooms active</p>
+</form>
+
+--- both: living-warmer + bedroom-off
+<form class="climate" sid="climate">
+  <label class="away" sid="away"><input type="checkbox" role="switch" name="away"> Away mode <small>Pauses every schedule</small></label>
+  <div class="rooms" sid="rooms">
+    <article class="room" sid="room-living">
+      <h3>Living room</h3>
+      <label class="switch"><input type="checkbox" name="living_on" checked> On</label>
+      <label class="temp">Target <input type="number" name="living_target" value="22.5" min="10" max="28" step="0.5"> °C</label>
+      <label class="sched">Schedule <select name="living_sched"><option value="weekday" selected>Weekdays</option><option value="always">Always</option><option value="evenings">Evenings</option></select></label>
+    </article>
+    <article class="room" sid="room-bed">
+      <h3>Bedroom</h3>
+      <label class="switch"><input type="checkbox" name="bed_on"> On</label>
+      <label class="temp">Target <input type="number" name="bed_target" value="18" min="10" max="28" step="0.5" disabled> °C</label>
+      <label class="sched">Schedule <select name="bed_sched" disabled><option value="weekday">Weekdays</option><option value="always">Always</option><option value="evenings" selected>Evenings</option></select></label>
+    </article>
+    <article class="room" sid="room-study">
+      <h3>Study</h3>
+      <label class="switch"><input type="checkbox" name="study_on"> On</label>
+      <label class="temp">Target <input type="number" name="study_target" value="20" min="10" max="28" step="0.5" disabled> °C</label>
+      <label class="sched">Schedule <select name="study_sched" disabled><option value="weekday" selected>Weekdays</option><option value="always">Always</option><option value="evenings">Evenings</option></select></label>
+    </article>
+  </div>
+  <p class="climate__summary" sid="summary"><output>1</output> of 3 rooms active</p>
+</form>
+
+=== base: workspace-billing-settings
+context: Billing settings of a team workspace: plan select and seat count with a monthly total, an auto-renew switch that disables the renewal date, and invoice contact fields. Labels use for and id.
+tags: forms, form-state, disabled-state, derived-values, ids, pretty-printed
+
+--- before
+<form class="billing" sid="billing">
+  <section class="panel" sid="plan">
+    <h3>Plan</h3>
+    <label for="plan-select">Plan</label>
+    <select id="plan-select" name="plan"><option value="free">Free</option><option value="team" selected>Team ($12 per seat)</option><option value="business">Business ($24 per seat)</option></select>
+    <label for="seats">Seats</label>
+    <input id="seats" type="number" name="seats" value="8" min="1">
+    <p class="panel__total" sid="plan-total">Monthly total <output>$96</output></p>
+  </section>
+  <section class="panel" sid="renewal">
+    <h3>Renewal</h3>
+    <label class="switch"><input id="auto-renew" type="checkbox" name="auto_renew" checked> <span>Renew automatically</span></label>
+    <label for="renew-date">Next renewal</label>
+    <input id="renew-date" type="date" name="renew_date" value="2027-04-01">
+  </section>
+  <section class="panel" sid="invoices">
+    <h3>Invoices</h3>
+    <label for="bill-email">Send invoices to</label>
+    <input id="bill-email" type="email" name="bill_email" value="accounts@fernhill.example">
+    <label><input type="checkbox" name="copy_owner" checked> Copy the workspace owner</label>
+    <label for="tax-id">Tax ID</label>
+    <input id="tax-id" type="text" name="tax_id" value="" placeholder="GB123456789">
+  </section>
+</form>
+
+--- edit: seats-ten
+kind: form-state, text-edit
+actor: user
+note: Changes seats from 8 to 10; the monthly total becomes $120.
+---
+<form class="billing" sid="billing">
+  <section class="panel" sid="plan">
+    <h3>Plan</h3>
+    <label for="plan-select">Plan</label>
+    <select id="plan-select" name="plan"><option value="free">Free</option><option value="team" selected>Team ($12 per seat)</option><option value="business">Business ($24 per seat)</option></select>
+    <label for="seats">Seats</label>
+    <input id="seats" type="number" name="seats" value="10" min="1">
+    <p class="panel__total" sid="plan-total">Monthly total <output>$120</output></p>
+  </section>
+  <section class="panel" sid="renewal">
+    <h3>Renewal</h3>
+    <label class="switch"><input id="auto-renew" type="checkbox" name="auto_renew" checked> <span>Renew automatically</span></label>
+    <label for="renew-date">Next renewal</label>
+    <input id="renew-date" type="date" name="renew_date" value="2027-04-01">
+  </section>
+  <section class="panel" sid="invoices">
+    <h3>Invoices</h3>
+    <label for="bill-email">Send invoices to</label>
+    <input id="bill-email" type="email" name="bill_email" value="accounts@fernhill.example">
+    <label><input type="checkbox" name="copy_owner" checked> Copy the workspace owner</label>
+    <label for="tax-id">Tax ID</label>
+    <input id="tax-id" type="text" name="tax_id" value="" placeholder="GB123456789">
+  </section>
+</form>
+
+--- edit: plan-business
+kind: form-state, text-edit
+actor: user
+note: Switches the plan to Business; the monthly total becomes $192.
+---
+<form class="billing" sid="billing">
+  <section class="panel" sid="plan">
+    <h3>Plan</h3>
+    <label for="plan-select">Plan</label>
+    <select id="plan-select" name="plan"><option value="free">Free</option><option value="team">Team ($12 per seat)</option><option value="business" selected>Business ($24 per seat)</option></select>
+    <label for="seats">Seats</label>
+    <input id="seats" type="number" name="seats" value="8" min="1">
+    <p class="panel__total" sid="plan-total">Monthly total <output>$192</output></p>
+  </section>
+  <section class="panel" sid="renewal">
+    <h3>Renewal</h3>
+    <label class="switch"><input id="auto-renew" type="checkbox" name="auto_renew" checked> <span>Renew automatically</span></label>
+    <label for="renew-date">Next renewal</label>
+    <input id="renew-date" type="date" name="renew_date" value="2027-04-01">
+  </section>
+  <section class="panel" sid="invoices">
+    <h3>Invoices</h3>
+    <label for="bill-email">Send invoices to</label>
+    <input id="bill-email" type="email" name="bill_email" value="accounts@fernhill.example">
+    <label><input type="checkbox" name="copy_owner" checked> Copy the workspace owner</label>
+    <label for="tax-id">Tax ID</label>
+    <input id="tax-id" type="text" name="tax_id" value="" placeholder="GB123456789">
+  </section>
+</form>
+
+--- edit: auto-renew-off
+kind: form-state, attr-change
+actor: user
+note: Turns off automatic renewal; the renewal date field becomes disabled.
+---
+<form class="billing" sid="billing">
+  <section class="panel" sid="plan">
+    <h3>Plan</h3>
+    <label for="plan-select">Plan</label>
+    <select id="plan-select" name="plan"><option value="free">Free</option><option value="team" selected>Team ($12 per seat)</option><option value="business">Business ($24 per seat)</option></select>
+    <label for="seats">Seats</label>
+    <input id="seats" type="number" name="seats" value="8" min="1">
+    <p class="panel__total" sid="plan-total">Monthly total <output>$96</output></p>
+  </section>
+  <section class="panel" sid="renewal">
+    <h3>Renewal</h3>
+    <label class="switch"><input id="auto-renew" type="checkbox" name="auto_renew"> <span>Renew automatically</span></label>
+    <label for="renew-date">Next renewal</label>
+    <input id="renew-date" type="date" name="renew_date" value="2027-04-01" disabled>
+  </section>
+  <section class="panel" sid="invoices">
+    <h3>Invoices</h3>
+    <label for="bill-email">Send invoices to</label>
+    <input id="bill-email" type="email" name="bill_email" value="accounts@fernhill.example">
+    <label><input type="checkbox" name="copy_owner" checked> Copy the workspace owner</label>
+    <label for="tax-id">Tax ID</label>
+    <input id="tax-id" type="text" name="tax_id" value="" placeholder="GB123456789">
+  </section>
+</form>
+
+--- edit: tax-id-typed
+kind: form-state
+actor: user
+note: Types a tax ID into the empty field.
+---
+<form class="billing" sid="billing">
+  <section class="panel" sid="plan">
+    <h3>Plan</h3>
+    <label for="plan-select">Plan</label>
+    <select id="plan-select" name="plan"><option value="free">Free</option><option value="team" selected>Team ($12 per seat)</option><option value="business">Business ($24 per seat)</option></select>
+    <label for="seats">Seats</label>
+    <input id="seats" type="number" name="seats" value="8" min="1">
+    <p class="panel__total" sid="plan-total">Monthly total <output>$96</output></p>
+  </section>
+  <section class="panel" sid="renewal">
+    <h3>Renewal</h3>
+    <label class="switch"><input id="auto-renew" type="checkbox" name="auto_renew" checked> <span>Renew automatically</span></label>
+    <label for="renew-date">Next renewal</label>
+    <input id="renew-date" type="date" name="renew_date" value="2027-04-01">
+  </section>
+  <section class="panel" sid="invoices">
+    <h3>Invoices</h3>
+    <label for="bill-email">Send invoices to</label>
+    <input id="bill-email" type="email" name="bill_email" value="accounts@fernhill.example">
+    <label><input type="checkbox" name="copy_owner" checked> Copy the workspace owner</label>
+    <label for="tax-id">Tax ID</label>
+    <input id="tax-id" type="text" name="tax_id" value="GB204118753" placeholder="GB123456789">
+  </section>
+</form>
+
+--- edit: agent-wrap-labels
+kind: restructure, id-change, retag
+actor: agent
+note: An agent wraps every input in its label and removes the for and id attributes.
+---
+<form class="billing" sid="billing">
+  <section class="panel" sid="plan">
+    <h3>Plan</h3>
+    <label class="field"><span>Plan</span>
+    <select name="plan"><option value="free">Free</option><option value="team" selected>Team ($12 per seat)</option><option value="business">Business ($24 per seat)</option></select></label>
+    <label class="field"><span>Seats</span>
+    <input type="number" name="seats" value="8" min="1"></label>
+    <p class="panel__total" sid="plan-total">Monthly total <output>$96</output></p>
+  </section>
+  <section class="panel" sid="renewal">
+    <h3>Renewal</h3>
+    <label class="switch"><input type="checkbox" name="auto_renew" checked> <span>Renew automatically</span></label>
+    <label class="field"><span>Next renewal</span>
+    <input type="date" name="renew_date" value="2027-04-01"></label>
+  </section>
+  <section class="panel" sid="invoices">
+    <h3>Invoices</h3>
+    <label class="field"><span>Send invoices to</span>
+    <input type="email" name="bill_email" value="accounts@fernhill.example"></label>
+    <label><input type="checkbox" name="copy_owner" checked> Copy the workspace owner</label>
+    <label class="field"><span>Tax ID</span>
+    <input type="text" name="tax_id" value="" placeholder="GB123456789"></label>
+  </section>
+</form>
+
+--- edit: editor-renewal-first
+kind: reorder
+actor: editor
+note: An editor moves the Renewal section above the Plan section.
+---
+<form class="billing" sid="billing">
+  <section class="panel" sid="renewal">
+    <h3>Renewal</h3>
+    <label class="switch"><input id="auto-renew" type="checkbox" name="auto_renew" checked> <span>Renew automatically</span></label>
+    <label for="renew-date">Next renewal</label>
+    <input id="renew-date" type="date" name="renew_date" value="2027-04-01">
+  </section>
+  <section class="panel" sid="plan">
+    <h3>Plan</h3>
+    <label for="plan-select">Plan</label>
+    <select id="plan-select" name="plan"><option value="free">Free</option><option value="team" selected>Team ($12 per seat)</option><option value="business">Business ($24 per seat)</option></select>
+    <label for="seats">Seats</label>
+    <input id="seats" type="number" name="seats" value="8" min="1">
+    <p class="panel__total" sid="plan-total">Monthly total <output>$96</output></p>
+  </section>
+  <section class="panel" sid="invoices">
+    <h3>Invoices</h3>
+    <label for="bill-email">Send invoices to</label>
+    <input id="bill-email" type="email" name="bill_email" value="accounts@fernhill.example">
+    <label><input type="checkbox" name="copy_owner" checked> Copy the workspace owner</label>
+    <label for="tax-id">Tax ID</label>
+    <input id="tax-id" type="text" name="tax_id" value="" placeholder="GB123456789">
+  </section>
+</form>
+
+--- both: seats-ten + tax-id-typed
+<form class="billing" sid="billing">
+  <section class="panel" sid="plan">
+    <h3>Plan</h3>
+    <label for="plan-select">Plan</label>
+    <select id="plan-select" name="plan"><option value="free">Free</option><option value="team" selected>Team ($12 per seat)</option><option value="business">Business ($24 per seat)</option></select>
+    <label for="seats">Seats</label>
+    <input id="seats" type="number" name="seats" value="10" min="1">
+    <p class="panel__total" sid="plan-total">Monthly total <output>$120</output></p>
+  </section>
+  <section class="panel" sid="renewal">
+    <h3>Renewal</h3>
+    <label class="switch"><input id="auto-renew" type="checkbox" name="auto_renew" checked> <span>Renew automatically</span></label>
+    <label for="renew-date">Next renewal</label>
+    <input id="renew-date" type="date" name="renew_date" value="2027-04-01">
+  </section>
+  <section class="panel" sid="invoices">
+    <h3>Invoices</h3>
+    <label for="bill-email">Send invoices to</label>
+    <input id="bill-email" type="email" name="bill_email" value="accounts@fernhill.example">
+    <label><input type="checkbox" name="copy_owner" checked> Copy the workspace owner</label>
+    <label for="tax-id">Tax ID</label>
+    <input id="tax-id" type="text" name="tax_id" value="GB204118753" placeholder="GB123456789">
+  </section>
+</form>

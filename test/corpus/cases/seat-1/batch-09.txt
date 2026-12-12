@@ -1,0 +1,695 @@
+=== base: create-webhook-endpoint-reference
+context: API reference section for one endpoint: a heading with an anchor id, a parameter table with code cells, a note box and a JSON example in a pre block. The two headings have ids.
+tags: technical-docs, ids, table, pre-code, whitespace-sensitive, pretty-printed
+
+--- before
+<section class="endpoint" sid="endpoint">
+  <h2 id="create-webhook" sid="h">POST /v2/webhooks</h2>
+  <p sid="intro">Registers a URL that will receive an event whenever a board changes. The <code>secret</code> is used to sign each delivery.</p>
+  <table class="params" sid="params">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr sid="p-url"><td><code>url</code></td><td>string</td><td>Yes</td><td>HTTPS address that receives the events.</td></tr>
+      <tr sid="p-events"><td><code>events</code></td><td>array</td><td>Yes</td><td>One or more of <code>board.created</code>, <code>board.updated</code>, <code>board.deleted</code>.</td></tr>
+      <tr sid="p-secret"><td><code>secret</code></td><td>string</td><td>No</td><td>Shared secret, 16 to 64 characters.</td></tr>
+      <tr sid="p-active"><td><code>active</code></td><td>boolean</td><td>No</td><td>Defaults to <code>true</code>.</td></tr>
+    </tbody>
+  </table>
+  <div class="admonition note" sid="note"><p class="admonition-title">Note</p><p>Deliveries time out after 10 seconds. Return a <code>2xx</code> status quickly and do the work later.</p></div>
+  <h3 id="create-webhook-example" sid="ex-h">Example request</h3>
+  <pre sid="ex"><code class="language-json">{
+  "url": "https://hooks.example.com/boards",
+  "events": ["board.created", "board.updated"],
+  "secret": "k3Jx9sPq2LmN7vTa",
+  "active": true
+}</code></pre>
+</section>
+
+--- edit: add-description-param
+kind: insert-element
+actor: user
+note: Adds a new row for an optional "description" parameter between secret and active.
+---
+<section class="endpoint" sid="endpoint">
+  <h2 id="create-webhook" sid="h">POST /v2/webhooks</h2>
+  <p sid="intro">Registers a URL that will receive an event whenever a board changes. The <code>secret</code> is used to sign each delivery.</p>
+  <table class="params" sid="params">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr sid="p-url"><td><code>url</code></td><td>string</td><td>Yes</td><td>HTTPS address that receives the events.</td></tr>
+      <tr sid="p-events"><td><code>events</code></td><td>array</td><td>Yes</td><td>One or more of <code>board.created</code>, <code>board.updated</code>, <code>board.deleted</code>.</td></tr>
+      <tr sid="p-secret"><td><code>secret</code></td><td>string</td><td>No</td><td>Shared secret, 16 to 64 characters.</td></tr>
+      <tr sid="p-desc"><td><code>description</code></td><td>string</td><td>No</td><td>Free-text label shown in the dashboard.</td></tr>
+      <tr sid="p-active"><td><code>active</code></td><td>boolean</td><td>No</td><td>Defaults to <code>true</code>.</td></tr>
+    </tbody>
+  </table>
+  <div class="admonition note" sid="note"><p class="admonition-title">Note</p><p>Deliveries time out after 10 seconds. Return a <code>2xx</code> status quickly and do the work later.</p></div>
+  <h3 id="create-webhook-example" sid="ex-h">Example request</h3>
+  <pre sid="ex"><code class="language-json">{
+  "url": "https://hooks.example.com/boards",
+  "events": ["board.created", "board.updated"],
+  "secret": "k3Jx9sPq2LmN7vTa",
+  "active": true
+}</code></pre>
+</section>
+
+--- edit: edit-json-example
+kind: text-edit
+actor: user
+note: Edits two lines of the JSON example inside the pre block: the path of the URL and the value of "active".
+---
+<section class="endpoint" sid="endpoint">
+  <h2 id="create-webhook" sid="h">POST /v2/webhooks</h2>
+  <p sid="intro">Registers a URL that will receive an event whenever a board changes. The <code>secret</code> is used to sign each delivery.</p>
+  <table class="params" sid="params">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr sid="p-url"><td><code>url</code></td><td>string</td><td>Yes</td><td>HTTPS address that receives the events.</td></tr>
+      <tr sid="p-events"><td><code>events</code></td><td>array</td><td>Yes</td><td>One or more of <code>board.created</code>, <code>board.updated</code>, <code>board.deleted</code>.</td></tr>
+      <tr sid="p-secret"><td><code>secret</code></td><td>string</td><td>No</td><td>Shared secret, 16 to 64 characters.</td></tr>
+      <tr sid="p-active"><td><code>active</code></td><td>boolean</td><td>No</td><td>Defaults to <code>true</code>.</td></tr>
+    </tbody>
+  </table>
+  <div class="admonition note" sid="note"><p class="admonition-title">Note</p><p>Deliveries time out after 10 seconds. Return a <code>2xx</code> status quickly and do the work later.</p></div>
+  <h3 id="create-webhook-example" sid="ex-h">Example request</h3>
+  <pre sid="ex"><code class="language-json">{
+  "url": "https://hooks.example.com/v2/boards",
+  "events": ["board.created", "board.updated"],
+  "secret": "k3Jx9sPq2LmN7vTa",
+  "active": false
+}</code></pre>
+</section>
+
+--- edit: drag-active-above-secret
+kind: reorder
+actor: user
+note: Drags the "active" row above the "secret" row.
+---
+<section class="endpoint" sid="endpoint">
+  <h2 id="create-webhook" sid="h">POST /v2/webhooks</h2>
+  <p sid="intro">Registers a URL that will receive an event whenever a board changes. The <code>secret</code> is used to sign each delivery.</p>
+  <table class="params" sid="params">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr sid="p-url"><td><code>url</code></td><td>string</td><td>Yes</td><td>HTTPS address that receives the events.</td></tr>
+      <tr sid="p-events"><td><code>events</code></td><td>array</td><td>Yes</td><td>One or more of <code>board.created</code>, <code>board.updated</code>, <code>board.deleted</code>.</td></tr>
+      <tr sid="p-active"><td><code>active</code></td><td>boolean</td><td>No</td><td>Defaults to <code>true</code>.</td></tr>
+      <tr sid="p-secret"><td><code>secret</code></td><td>string</td><td>No</td><td>Shared secret, 16 to 64 characters.</td></tr>
+    </tbody>
+  </table>
+  <div class="admonition note" sid="note"><p class="admonition-title">Note</p><p>Deliveries time out after 10 seconds. Return a <code>2xx</code> status quickly and do the work later.</p></div>
+  <h3 id="create-webhook-example" sid="ex-h">Example request</h3>
+  <pre sid="ex"><code class="language-json">{
+  "url": "https://hooks.example.com/boards",
+  "events": ["board.created", "board.updated"],
+  "secret": "k3Jx9sPq2LmN7vTa",
+  "active": true
+}</code></pre>
+</section>
+
+--- edit: agent-reword-note-and-intro
+kind: multi, retag, text-edit
+actor: agent
+note: An AI agent rewrites the note as an aside element with a friendlier title, and rewrites the first sentence of the intro.
+---
+<section class="endpoint" sid="endpoint">
+  <h2 id="create-webhook" sid="h">POST /v2/webhooks</h2>
+  <p sid="intro">Creates a webhook: Tidal will send an HTTPS request to your URL every time a board changes. The <code>secret</code> is used to sign each delivery.</p>
+  <table class="params" sid="params">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr sid="p-url"><td><code>url</code></td><td>string</td><td>Yes</td><td>HTTPS address that receives the events.</td></tr>
+      <tr sid="p-events"><td><code>events</code></td><td>array</td><td>Yes</td><td>One or more of <code>board.created</code>, <code>board.updated</code>, <code>board.deleted</code>.</td></tr>
+      <tr sid="p-secret"><td><code>secret</code></td><td>string</td><td>No</td><td>Shared secret, 16 to 64 characters.</td></tr>
+      <tr sid="p-active"><td><code>active</code></td><td>boolean</td><td>No</td><td>Defaults to <code>true</code>.</td></tr>
+    </tbody>
+  </table>
+  <aside class="admonition note" role="note" sid="note"><p class="admonition-title">Good to know</p><p>We stop waiting for a delivery after 10 seconds. Reply with a <code>2xx</code> status right away and process the event in the background.</p></aside>
+  <h3 id="create-webhook-example" sid="ex-h">Example request</h3>
+  <pre sid="ex"><code class="language-json">{
+  "url": "https://hooks.example.com/boards",
+  "events": ["board.created", "board.updated"],
+  "secret": "k3Jx9sPq2LmN7vTa",
+  "active": true
+}</code></pre>
+</section>
+
+--- edit: editor-rename-anchors
+kind: id-change, attr-change
+actor: editor
+note: Find and replace renames the anchor ids from "create-webhook" to "create-a-webhook" on both headings.
+---
+<section class="endpoint" sid="endpoint">
+  <h2 id="create-a-webhook" sid="h">POST /v2/webhooks</h2>
+  <p sid="intro">Registers a URL that will receive an event whenever a board changes. The <code>secret</code> is used to sign each delivery.</p>
+  <table class="params" sid="params">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr sid="p-url"><td><code>url</code></td><td>string</td><td>Yes</td><td>HTTPS address that receives the events.</td></tr>
+      <tr sid="p-events"><td><code>events</code></td><td>array</td><td>Yes</td><td>One or more of <code>board.created</code>, <code>board.updated</code>, <code>board.deleted</code>.</td></tr>
+      <tr sid="p-secret"><td><code>secret</code></td><td>string</td><td>No</td><td>Shared secret, 16 to 64 characters.</td></tr>
+      <tr sid="p-active"><td><code>active</code></td><td>boolean</td><td>No</td><td>Defaults to <code>true</code>.</td></tr>
+    </tbody>
+  </table>
+  <div class="admonition note" sid="note"><p class="admonition-title">Note</p><p>Deliveries time out after 10 seconds. Return a <code>2xx</code> status quickly and do the work later.</p></div>
+  <h3 id="create-a-webhook-example" sid="ex-h">Example request</h3>
+  <pre sid="ex"><code class="language-json">{
+  "url": "https://hooks.example.com/boards",
+  "events": ["board.created", "board.updated"],
+  "secret": "k3Jx9sPq2LmN7vTa",
+  "active": true
+}</code></pre>
+</section>
+
+--- edit: enter-before-secret-sentence
+kind: split-block
+actor: user
+note: Presses Enter before "The secret is used to sign", which splits the intro in two paragraphs. The second one contains the inline code.
+---
+<section class="endpoint" sid="endpoint">
+  <h2 id="create-webhook" sid="h">POST /v2/webhooks</h2>
+  <p sid="intro">Registers a URL that will receive an event whenever a board changes.</p>
+  <p sid="intro2">The <code>secret</code> is used to sign each delivery.</p>
+  <table class="params" sid="params">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr sid="p-url"><td><code>url</code></td><td>string</td><td>Yes</td><td>HTTPS address that receives the events.</td></tr>
+      <tr sid="p-events"><td><code>events</code></td><td>array</td><td>Yes</td><td>One or more of <code>board.created</code>, <code>board.updated</code>, <code>board.deleted</code>.</td></tr>
+      <tr sid="p-secret"><td><code>secret</code></td><td>string</td><td>No</td><td>Shared secret, 16 to 64 characters.</td></tr>
+      <tr sid="p-active"><td><code>active</code></td><td>boolean</td><td>No</td><td>Defaults to <code>true</code>.</td></tr>
+    </tbody>
+  </table>
+  <div class="admonition note" sid="note"><p class="admonition-title">Note</p><p>Deliveries time out after 10 seconds. Return a <code>2xx</code> status quickly and do the work later.</p></div>
+  <h3 id="create-webhook-example" sid="ex-h">Example request</h3>
+  <pre sid="ex"><code class="language-json">{
+  "url": "https://hooks.example.com/boards",
+  "events": ["board.created", "board.updated"],
+  "secret": "k3Jx9sPq2LmN7vTa",
+  "active": true
+}</code></pre>
+</section>
+
+--- both: add-description-param + edit-json-example
+<section class="endpoint" sid="endpoint">
+  <h2 id="create-webhook" sid="h">POST /v2/webhooks</h2>
+  <p sid="intro">Registers a URL that will receive an event whenever a board changes. The <code>secret</code> is used to sign each delivery.</p>
+  <table class="params" sid="params">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr sid="p-url"><td><code>url</code></td><td>string</td><td>Yes</td><td>HTTPS address that receives the events.</td></tr>
+      <tr sid="p-events"><td><code>events</code></td><td>array</td><td>Yes</td><td>One or more of <code>board.created</code>, <code>board.updated</code>, <code>board.deleted</code>.</td></tr>
+      <tr sid="p-secret"><td><code>secret</code></td><td>string</td><td>No</td><td>Shared secret, 16 to 64 characters.</td></tr>
+      <tr sid="p-desc"><td><code>description</code></td><td>string</td><td>No</td><td>Free-text label shown in the dashboard.</td></tr>
+      <tr sid="p-active"><td><code>active</code></td><td>boolean</td><td>No</td><td>Defaults to <code>true</code>.</td></tr>
+    </tbody>
+  </table>
+  <div class="admonition note" sid="note"><p class="admonition-title">Note</p><p>Deliveries time out after 10 seconds. Return a <code>2xx</code> status quickly and do the work later.</p></div>
+  <h3 id="create-webhook-example" sid="ex-h">Example request</h3>
+  <pre sid="ex"><code class="language-json">{
+  "url": "https://hooks.example.com/v2/boards",
+  "events": ["board.created", "board.updated"],
+  "secret": "k3Jx9sPq2LmN7vTa",
+  "active": false
+}</code></pre>
+</section>
+
+=== base: editor-shortcuts-reference
+context: A keyboard shortcut reference built as a definition list, saved compact. Each shortcut is a dt with kbd keys and a dd with its action. No ids.
+tags: technical-docs, definition-list, kbd, compact, no-whitespace, repeated-siblings
+
+--- before
+<div class="docs" sid="docs"><h2 sid="title">Keyboard shortcuts</h2><dl class="shortcuts" sid="dl"><dt sid="t-save"><kbd>Ctrl</kbd>+<kbd>S</kbd></dt><dd sid="d-save">Save the document</dd><dt sid="t-find"><kbd>Ctrl</kbd>+<kbd>F</kbd></dt><dd sid="d-find">Find in the current file</dd><dt sid="t-palette"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></dt><dd sid="d-palette">Open the command palette</dd><dt sid="t-split"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>→</kbd></dt><dd sid="d-split">Split the editor to the right</dd><dt sid="t-comment"><kbd>Ctrl</kbd>+<kbd>/</kbd></dt><dd sid="d-comment">Toggle a line comment</dd></dl><p class="hint" sid="hint">On macOS use <kbd>⌘</kbd> instead of <kbd>Ctrl</kbd>.</p></div>
+
+--- edit: save-as-copy
+kind: text-edit, insert-element
+actor: user
+note: Changes the save shortcut to Ctrl+Shift+S and rewrites its description to "Save a copy of the document".
+---
+<div class="docs" sid="docs"><h2 sid="title">Keyboard shortcuts</h2><dl class="shortcuts" sid="dl"><dt sid="t-save"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></dt><dd sid="d-save">Save a copy of the document</dd><dt sid="t-find"><kbd>Ctrl</kbd>+<kbd>F</kbd></dt><dd sid="d-find">Find in the current file</dd><dt sid="t-palette"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></dt><dd sid="d-palette">Open the command palette</dd><dt sid="t-split"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>→</kbd></dt><dd sid="d-split">Split the editor to the right</dd><dt sid="t-comment"><kbd>Ctrl</kbd>+<kbd>/</kbd></dt><dd sid="d-comment">Toggle a line comment</dd></dl><p class="hint" sid="hint">On macOS use <kbd>⌘</kbd> instead of <kbd>Ctrl</kbd>.</p></div>
+
+--- edit: add-sidebar-shortcut
+kind: insert-element
+actor: user
+note: Adds a new shortcut Ctrl+B, "Show or hide the sidebar", right after the find shortcut. It is a dt and a dd.
+---
+<div class="docs" sid="docs"><h2 sid="title">Keyboard shortcuts</h2><dl class="shortcuts" sid="dl"><dt sid="t-save"><kbd>Ctrl</kbd>+<kbd>S</kbd></dt><dd sid="d-save">Save the document</dd><dt sid="t-find"><kbd>Ctrl</kbd>+<kbd>F</kbd></dt><dd sid="d-find">Find in the current file</dd><dt sid="t-sidebar"><kbd>Ctrl</kbd>+<kbd>B</kbd></dt><dd sid="d-sidebar">Show or hide the sidebar</dd><dt sid="t-palette"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></dt><dd sid="d-palette">Open the command palette</dd><dt sid="t-split"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>→</kbd></dt><dd sid="d-split">Split the editor to the right</dd><dt sid="t-comment"><kbd>Ctrl</kbd>+<kbd>/</kbd></dt><dd sid="d-comment">Toggle a line comment</dd></dl><p class="hint" sid="hint">On macOS use <kbd>⌘</kbd> instead of <kbd>Ctrl</kbd>.</p></div>
+
+--- edit: delete-comment-shortcut
+kind: delete-element
+actor: user
+note: Deletes the line comment shortcut, both its dt and its dd.
+---
+<div class="docs" sid="docs"><h2 sid="title">Keyboard shortcuts</h2><dl class="shortcuts" sid="dl"><dt sid="t-save"><kbd>Ctrl</kbd>+<kbd>S</kbd></dt><dd sid="d-save">Save the document</dd><dt sid="t-find"><kbd>Ctrl</kbd>+<kbd>F</kbd></dt><dd sid="d-find">Find in the current file</dd><dt sid="t-palette"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></dt><dd sid="d-palette">Open the command palette</dd><dt sid="t-split"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>→</kbd></dt><dd sid="d-split">Split the editor to the right</dd></dl><p class="hint" sid="hint">On macOS use <kbd>⌘</kbd> instead of <kbd>Ctrl</kbd>.</p></div>
+
+--- edit: agent-dl-to-table
+kind: restructure, retag, replace-subtree
+actor: agent
+note: An AI agent turns the definition list into a two-column table with a header row. Each dt becomes a cell and each dd becomes the cell next to it.
+---
+<div class="docs" sid="docs"><h2 sid="title">Keyboard shortcuts</h2><table class="shortcuts" sid="dl"><thead><tr><th>Shortcut</th><th>Action</th></tr></thead><tbody><tr><td sid="t-save"><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td sid="d-save">Save the document</td></tr><tr><td sid="t-find"><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td sid="d-find">Find in the current file</td></tr><tr><td sid="t-palette"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td><td sid="d-palette">Open the command palette</td></tr><tr><td sid="t-split"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>→</kbd></td><td sid="d-split">Split the editor to the right</td></tr><tr><td sid="t-comment"><kbd>Ctrl</kbd>+<kbd>/</kbd></td><td sid="d-comment">Toggle a line comment</td></tr></tbody></table><p class="hint" sid="hint">On macOS use <kbd>⌘</kbd> instead of <kbd>Ctrl</kbd>.</p></div>
+
+--- edit: palette-above-find
+kind: reorder
+actor: user
+note: Drags the command palette shortcut above the find shortcut. The dt and dd move together.
+---
+<div class="docs" sid="docs"><h2 sid="title">Keyboard shortcuts</h2><dl class="shortcuts" sid="dl"><dt sid="t-save"><kbd>Ctrl</kbd>+<kbd>S</kbd></dt><dd sid="d-save">Save the document</dd><dt sid="t-palette"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></dt><dd sid="d-palette">Open the command palette</dd><dt sid="t-find"><kbd>Ctrl</kbd>+<kbd>F</kbd></dt><dd sid="d-find">Find in the current file</dd><dt sid="t-split"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>→</kbd></dt><dd sid="d-split">Split the editor to the right</dd><dt sid="t-comment"><kbd>Ctrl</kbd>+<kbd>/</kbd></dt><dd sid="d-comment">Toggle a line comment</dd></dl><p class="hint" sid="hint">On macOS use <kbd>⌘</kbd> instead of <kbd>Ctrl</kbd>.</p></div>
+
+--- edit: editor-ctrl-to-cmd
+kind: text-edit
+actor: editor
+note: Find and replace turns every "Ctrl" into "Cmd", including the one in the hint at the bottom, which now reads "use ⌘ instead of Cmd".
+---
+<div class="docs" sid="docs"><h2 sid="title">Keyboard shortcuts</h2><dl class="shortcuts" sid="dl"><dt sid="t-save"><kbd>Cmd</kbd>+<kbd>S</kbd></dt><dd sid="d-save">Save the document</dd><dt sid="t-find"><kbd>Cmd</kbd>+<kbd>F</kbd></dt><dd sid="d-find">Find in the current file</dd><dt sid="t-palette"><kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></dt><dd sid="d-palette">Open the command palette</dd><dt sid="t-split"><kbd>Cmd</kbd>+<kbd>Alt</kbd>+<kbd>→</kbd></dt><dd sid="d-split">Split the editor to the right</dd><dt sid="t-comment"><kbd>Cmd</kbd>+<kbd>/</kbd></dt><dd sid="d-comment">Toggle a line comment</dd></dl><p class="hint" sid="hint">On macOS use <kbd>⌘</kbd> instead of <kbd>Cmd</kbd>.</p></div>
+
+--- both: add-sidebar-shortcut + delete-comment-shortcut
+<div class="docs" sid="docs"><h2 sid="title">Keyboard shortcuts</h2><dl class="shortcuts" sid="dl"><dt sid="t-save"><kbd>Ctrl</kbd>+<kbd>S</kbd></dt><dd sid="d-save">Save the document</dd><dt sid="t-find"><kbd>Ctrl</kbd>+<kbd>F</kbd></dt><dd sid="d-find">Find in the current file</dd><dt sid="t-sidebar"><kbd>Ctrl</kbd>+<kbd>B</kbd></dt><dd sid="d-sidebar">Show or hide the sidebar</dd><dt sid="t-palette"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></dt><dd sid="d-palette">Open the command palette</dd><dt sid="t-split"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>→</kbd></dt><dd sid="d-split">Split the editor to the right</dd></dl><p class="hint" sid="hint">On macOS use <kbd>⌘</kbd> instead of <kbd>Ctrl</kbd>.</p></div>
+
+=== base: tidal-cli-install-steps
+context: An install guide with three numbered steps, each with a multi-line shell command in a pre block, a sample output and a warning box. Whitespace inside the pre blocks matters. No ids.
+tags: technical-docs, pre-code, whitespace-sensitive, admonition, kbd, pretty-printed, nested-lists
+
+--- before
+<article class="guide" sid="guide">
+  <h2 sid="title">Install the CLI</h2>
+  <ol class="steps" sid="steps">
+    <li sid="s-download">
+      <p>Download the latest release for your platform:</p>
+      <pre sid="code-dl"><code class="language-bash">curl -LO https://example.com/releases/tidal-linux-amd64.tar.gz
+tar -xzf tidal-linux-amd64.tar.gz
+sudo mv tidal /usr/local/bin/</code></pre>
+    </li>
+    <li sid="s-verify">
+      <p>Check that the binary runs:</p>
+      <pre sid="code-verify"><code class="language-bash">tidal --version</code></pre>
+      <p>You should see output like <samp>tidal 4.2.0</samp>.</p>
+    </li>
+    <li sid="s-login">
+      <p>Sign in with your API key:</p>
+      <pre sid="code-login"><code class="language-bash">tidal login --key $TIDAL_KEY
+tidal whoami</code></pre>
+    </li>
+  </ol>
+  <div class="admonition warning" sid="warn"><p class="admonition-title">Warning</p><p>Never commit your API key. Store it in <code>~/.config/tidal/key</code> with mode <kbd>600</kbd>.</p></div>
+</article>
+
+--- edit: switch-to-arm64
+kind: text-edit
+actor: user
+note: Changes the download from the amd64 build to the arm64 build, on the curl line and the tar line of the same pre block.
+---
+<article class="guide" sid="guide">
+  <h2 sid="title">Install the CLI</h2>
+  <ol class="steps" sid="steps">
+    <li sid="s-download">
+      <p>Download the latest release for your platform:</p>
+      <pre sid="code-dl"><code class="language-bash">curl -LO https://example.com/releases/tidal-linux-arm64.tar.gz
+tar -xzf tidal-linux-arm64.tar.gz
+sudo mv tidal /usr/local/bin/</code></pre>
+    </li>
+    <li sid="s-verify">
+      <p>Check that the binary runs:</p>
+      <pre sid="code-verify"><code class="language-bash">tidal --version</code></pre>
+      <p>You should see output like <samp>tidal 4.2.0</samp>.</p>
+    </li>
+    <li sid="s-login">
+      <p>Sign in with your API key:</p>
+      <pre sid="code-login"><code class="language-bash">tidal login --key $TIDAL_KEY
+tidal whoami</code></pre>
+    </li>
+  </ol>
+  <div class="admonition warning" sid="warn"><p class="admonition-title">Warning</p><p>Never commit your API key. Store it in <code>~/.config/tidal/key</code> with mode <kbd>600</kbd>.</p></div>
+</article>
+
+--- edit: add-chmod-line
+kind: text-insert
+actor: user
+note: Types a new line "chmod +x tidal" inside the first pre block, between the tar line and the sudo line.
+---
+<article class="guide" sid="guide">
+  <h2 sid="title">Install the CLI</h2>
+  <ol class="steps" sid="steps">
+    <li sid="s-download">
+      <p>Download the latest release for your platform:</p>
+      <pre sid="code-dl"><code class="language-bash">curl -LO https://example.com/releases/tidal-linux-amd64.tar.gz
+tar -xzf tidal-linux-amd64.tar.gz
+chmod +x tidal
+sudo mv tidal /usr/local/bin/</code></pre>
+    </li>
+    <li sid="s-verify">
+      <p>Check that the binary runs:</p>
+      <pre sid="code-verify"><code class="language-bash">tidal --version</code></pre>
+      <p>You should see output like <samp>tidal 4.2.0</samp>.</p>
+    </li>
+    <li sid="s-login">
+      <p>Sign in with your API key:</p>
+      <pre sid="code-login"><code class="language-bash">tidal login --key $TIDAL_KEY
+tidal whoami</code></pre>
+    </li>
+  </ol>
+  <div class="admonition warning" sid="warn"><p class="admonition-title">Warning</p><p>Never commit your API key. Store it in <code>~/.config/tidal/key</code> with mode <kbd>600</kbd>.</p></div>
+</article>
+
+--- edit: login-before-verify
+kind: reorder
+actor: user
+note: Drags the sign-in step above the verify step.
+---
+<article class="guide" sid="guide">
+  <h2 sid="title">Install the CLI</h2>
+  <ol class="steps" sid="steps">
+    <li sid="s-download">
+      <p>Download the latest release for your platform:</p>
+      <pre sid="code-dl"><code class="language-bash">curl -LO https://example.com/releases/tidal-linux-amd64.tar.gz
+tar -xzf tidal-linux-amd64.tar.gz
+sudo mv tidal /usr/local/bin/</code></pre>
+    </li>
+    <li sid="s-login">
+      <p>Sign in with your API key:</p>
+      <pre sid="code-login"><code class="language-bash">tidal login --key $TIDAL_KEY
+tidal whoami</code></pre>
+    </li>
+    <li sid="s-verify">
+      <p>Check that the binary runs:</p>
+      <pre sid="code-verify"><code class="language-bash">tidal --version</code></pre>
+      <p>You should see output like <samp>tidal 4.2.0</samp>.</p>
+    </li>
+  </ol>
+  <div class="admonition warning" sid="warn"><p class="admonition-title">Warning</p><p>Never commit your API key. Store it in <code>~/.config/tidal/key</code> with mode <kbd>600</kbd>.</p></div>
+</article>
+
+--- edit: agent-code-block-headers
+kind: wrap, insert-element
+actor: agent
+note: An AI agent wraps every pre block in a div with a small header that shows the language and a Copy button. The code text stays as it was.
+---
+<article class="guide" sid="guide">
+  <h2 sid="title">Install the CLI</h2>
+  <ol class="steps" sid="steps">
+    <li sid="s-download">
+      <p>Download the latest release for your platform:</p>
+      <div class="code-block"><div class="code-header"><span class="lang">bash</span><button type="button" class="copy">Copy</button></div><pre sid="code-dl"><code class="language-bash">curl -LO https://example.com/releases/tidal-linux-amd64.tar.gz
+tar -xzf tidal-linux-amd64.tar.gz
+sudo mv tidal /usr/local/bin/</code></pre></div>
+    </li>
+    <li sid="s-verify">
+      <p>Check that the binary runs:</p>
+      <div class="code-block"><div class="code-header"><span class="lang">bash</span><button type="button" class="copy">Copy</button></div><pre sid="code-verify"><code class="language-bash">tidal --version</code></pre></div>
+      <p>You should see output like <samp>tidal 4.2.0</samp>.</p>
+    </li>
+    <li sid="s-login">
+      <p>Sign in with your API key:</p>
+      <div class="code-block"><div class="code-header"><span class="lang">bash</span><button type="button" class="copy">Copy</button></div><pre sid="code-login"><code class="language-bash">tidal login --key $TIDAL_KEY
+tidal whoami</code></pre></div>
+    </li>
+  </ol>
+  <div class="admonition warning" sid="warn"><p class="admonition-title">Warning</p><p>Never commit your API key. Store it in <code>~/.config/tidal/key</code> with mode <kbd>600</kbd>.</p></div>
+</article>
+
+--- edit: editor-double-indent
+kind: reformat
+actor: editor
+note: A formatter doubles the indentation of the markup lines. The lines inside the pre blocks start at column 0 and do not change.
+---
+<article class="guide" sid="guide">
+    <h2 sid="title">Install the CLI</h2>
+    <ol class="steps" sid="steps">
+        <li sid="s-download">
+            <p>Download the latest release for your platform:</p>
+            <pre sid="code-dl"><code class="language-bash">curl -LO https://example.com/releases/tidal-linux-amd64.tar.gz
+tar -xzf tidal-linux-amd64.tar.gz
+sudo mv tidal /usr/local/bin/</code></pre>
+        </li>
+        <li sid="s-verify">
+            <p>Check that the binary runs:</p>
+            <pre sid="code-verify"><code class="language-bash">tidal --version</code></pre>
+            <p>You should see output like <samp>tidal 4.2.0</samp>.</p>
+        </li>
+        <li sid="s-login">
+            <p>Sign in with your API key:</p>
+            <pre sid="code-login"><code class="language-bash">tidal login --key $TIDAL_KEY
+tidal whoami</code></pre>
+        </li>
+    </ol>
+    <div class="admonition warning" sid="warn"><p class="admonition-title">Warning</p><p>Never commit your API key. Store it in <code>~/.config/tidal/key</code> with mode <kbd>600</kbd>.</p></div>
+</article>
+
+--- edit: mode-0600
+kind: text-edit
+actor: user
+note: Changes the file mode in the warning from 600 to 0600.
+---
+<article class="guide" sid="guide">
+  <h2 sid="title">Install the CLI</h2>
+  <ol class="steps" sid="steps">
+    <li sid="s-download">
+      <p>Download the latest release for your platform:</p>
+      <pre sid="code-dl"><code class="language-bash">curl -LO https://example.com/releases/tidal-linux-amd64.tar.gz
+tar -xzf tidal-linux-amd64.tar.gz
+sudo mv tidal /usr/local/bin/</code></pre>
+    </li>
+    <li sid="s-verify">
+      <p>Check that the binary runs:</p>
+      <pre sid="code-verify"><code class="language-bash">tidal --version</code></pre>
+      <p>You should see output like <samp>tidal 4.2.0</samp>.</p>
+    </li>
+    <li sid="s-login">
+      <p>Sign in with your API key:</p>
+      <pre sid="code-login"><code class="language-bash">tidal login --key $TIDAL_KEY
+tidal whoami</code></pre>
+    </li>
+  </ol>
+  <div class="admonition warning" sid="warn"><p class="admonition-title">Warning</p><p>Never commit your API key. Store it in <code>~/.config/tidal/key</code> with mode <kbd>0600</kbd>.</p></div>
+</article>
+
+--- both: switch-to-arm64 + mode-0600
+<article class="guide" sid="guide">
+  <h2 sid="title">Install the CLI</h2>
+  <ol class="steps" sid="steps">
+    <li sid="s-download">
+      <p>Download the latest release for your platform:</p>
+      <pre sid="code-dl"><code class="language-bash">curl -LO https://example.com/releases/tidal-linux-arm64.tar.gz
+tar -xzf tidal-linux-arm64.tar.gz
+sudo mv tidal /usr/local/bin/</code></pre>
+    </li>
+    <li sid="s-verify">
+      <p>Check that the binary runs:</p>
+      <pre sid="code-verify"><code class="language-bash">tidal --version</code></pre>
+      <p>You should see output like <samp>tidal 4.2.0</samp>.</p>
+    </li>
+    <li sid="s-login">
+      <p>Sign in with your API key:</p>
+      <pre sid="code-login"><code class="language-bash">tidal login --key $TIDAL_KEY
+tidal whoami</code></pre>
+    </li>
+  </ol>
+  <div class="admonition warning" sid="warn"><p class="admonition-title">Warning</p><p>Never commit your API key. Store it in <code>~/.config/tidal/key</code> with mode <kbd>0600</kbd>.</p></div>
+</article>
+
+=== base: server-options-reference
+context: A configuration reference written as nested definition lists: each option is a dt with code and a type, each dd explains it, and one option contains a nested list of sub-options. No ids.
+tags: technical-docs, definition-list, deep-nesting, compact, no-whitespace, repeated-siblings
+
+--- before
+<section class="ref" sid="ref"><h2 sid="title">Server options</h2><dl class="options" sid="opts"><dt sid="o-port"><code>port</code> <span class="type">number</span></dt><dd sid="od-port">Port to listen on. Default: <code>8080</code>.</dd><dt sid="o-tls"><code>tls</code> <span class="type">object</span></dt><dd sid="od-tls">TLS settings.<dl class="options"><dt sid="o-tls-cert"><code>tls.cert</code> <span class="type">string</span></dt><dd sid="od-tls-cert">Path to the certificate file.</dd><dt sid="o-tls-key"><code>tls.key</code> <span class="type">string</span></dt><dd sid="od-tls-key">Path to the private key file.</dd></dl></dd><dt sid="o-log"><code>log</code> <span class="type">string</span></dt><dd sid="od-log">One of <code>debug</code>, <code>info</code> or <code>error</code>. Default: <code>info</code>.</dd><dt sid="o-timeout"><code>timeout</code> <span class="type">number</span></dt><dd sid="od-timeout">Request timeout in seconds. Default: <code>30</code>.</dd></dl></section>
+
+--- edit: change-port-default
+kind: text-edit
+actor: user
+note: Changes the documented default port from 8080 to 3000.
+---
+<section class="ref" sid="ref"><h2 sid="title">Server options</h2><dl class="options" sid="opts"><dt sid="o-port"><code>port</code> <span class="type">number</span></dt><dd sid="od-port">Port to listen on. Default: <code>3000</code>.</dd><dt sid="o-tls"><code>tls</code> <span class="type">object</span></dt><dd sid="od-tls">TLS settings.<dl class="options"><dt sid="o-tls-cert"><code>tls.cert</code> <span class="type">string</span></dt><dd sid="od-tls-cert">Path to the certificate file.</dd><dt sid="o-tls-key"><code>tls.key</code> <span class="type">string</span></dt><dd sid="od-tls-key">Path to the private key file.</dd></dl></dd><dt sid="o-log"><code>log</code> <span class="type">string</span></dt><dd sid="od-log">One of <code>debug</code>, <code>info</code> or <code>error</code>. Default: <code>info</code>.</dd><dt sid="o-timeout"><code>timeout</code> <span class="type">number</span></dt><dd sid="od-timeout">Request timeout in seconds. Default: <code>30</code>.</dd></dl></section>
+
+--- edit: add-cors-option
+kind: insert-element
+actor: user
+note: Adds a new option "cors" at the end of the list, a dt and a dd.
+---
+<section class="ref" sid="ref"><h2 sid="title">Server options</h2><dl class="options" sid="opts"><dt sid="o-port"><code>port</code> <span class="type">number</span></dt><dd sid="od-port">Port to listen on. Default: <code>8080</code>.</dd><dt sid="o-tls"><code>tls</code> <span class="type">object</span></dt><dd sid="od-tls">TLS settings.<dl class="options"><dt sid="o-tls-cert"><code>tls.cert</code> <span class="type">string</span></dt><dd sid="od-tls-cert">Path to the certificate file.</dd><dt sid="o-tls-key"><code>tls.key</code> <span class="type">string</span></dt><dd sid="od-tls-key">Path to the private key file.</dd></dl></dd><dt sid="o-log"><code>log</code> <span class="type">string</span></dt><dd sid="od-log">One of <code>debug</code>, <code>info</code> or <code>error</code>. Default: <code>info</code>.</dd><dt sid="o-timeout"><code>timeout</code> <span class="type">number</span></dt><dd sid="od-timeout">Request timeout in seconds. Default: <code>30</code>.</dd><dt sid="o-cors"><code>cors</code> <span class="type">boolean</span></dt><dd sid="od-cors">Allow cross-origin requests. Default: <code>false</code>.</dd></dl></section>
+
+--- edit: log-above-tls
+kind: reorder
+actor: user
+note: Drags the "log" option, its dt and dd, above the "tls" option.
+---
+<section class="ref" sid="ref"><h2 sid="title">Server options</h2><dl class="options" sid="opts"><dt sid="o-port"><code>port</code> <span class="type">number</span></dt><dd sid="od-port">Port to listen on. Default: <code>8080</code>.</dd><dt sid="o-log"><code>log</code> <span class="type">string</span></dt><dd sid="od-log">One of <code>debug</code>, <code>info</code> or <code>error</code>. Default: <code>info</code>.</dd><dt sid="o-tls"><code>tls</code> <span class="type">object</span></dt><dd sid="od-tls">TLS settings.<dl class="options"><dt sid="o-tls-cert"><code>tls.cert</code> <span class="type">string</span></dt><dd sid="od-tls-cert">Path to the certificate file.</dd><dt sid="o-tls-key"><code>tls.key</code> <span class="type">string</span></dt><dd sid="od-tls-key">Path to the private key file.</dd></dl></dd><dt sid="o-timeout"><code>timeout</code> <span class="type">number</span></dt><dd sid="od-timeout">Request timeout in seconds. Default: <code>30</code>.</dd></dl></section>
+
+--- edit: agent-required-badges
+kind: multi, insert-element, retag
+actor: agent
+note: An AI agent adds a "required" badge after the type of the two TLS sub-options and changes every type span into an em element.
+---
+<section class="ref" sid="ref"><h2 sid="title">Server options</h2><dl class="options" sid="opts"><dt sid="o-port"><code>port</code> <em class="type">number</em></dt><dd sid="od-port">Port to listen on. Default: <code>8080</code>.</dd><dt sid="o-tls"><code>tls</code> <em class="type">object</em></dt><dd sid="od-tls">TLS settings.<dl class="options"><dt sid="o-tls-cert"><code>tls.cert</code> <em class="type">string</em> <span class="badge">required</span></dt><dd sid="od-tls-cert">Path to the certificate file.</dd><dt sid="o-tls-key"><code>tls.key</code> <em class="type">string</em> <span class="badge">required</span></dt><dd sid="od-tls-key">Path to the private key file.</dd></dl></dd><dt sid="o-log"><code>log</code> <em class="type">string</em></dt><dd sid="od-log">One of <code>debug</code>, <code>info</code> or <code>error</code>. Default: <code>info</code>.</dd><dt sid="o-timeout"><code>timeout</code> <em class="type">number</em></dt><dd sid="od-timeout">Request timeout in seconds. Default: <code>30</code>.</dd></dl></section>
+
+--- edit: editor-timeout-milliseconds
+kind: text-edit
+actor: editor
+note: A person documents the timeout in milliseconds instead of seconds, changing the unit and the default value in the same sentence.
+---
+<section class="ref" sid="ref"><h2 sid="title">Server options</h2><dl class="options" sid="opts"><dt sid="o-port"><code>port</code> <span class="type">number</span></dt><dd sid="od-port">Port to listen on. Default: <code>8080</code>.</dd><dt sid="o-tls"><code>tls</code> <span class="type">object</span></dt><dd sid="od-tls">TLS settings.<dl class="options"><dt sid="o-tls-cert"><code>tls.cert</code> <span class="type">string</span></dt><dd sid="od-tls-cert">Path to the certificate file.</dd><dt sid="o-tls-key"><code>tls.key</code> <span class="type">string</span></dt><dd sid="od-tls-key">Path to the private key file.</dd></dl></dd><dt sid="o-log"><code>log</code> <span class="type">string</span></dt><dd sid="od-log">One of <code>debug</code>, <code>info</code> or <code>error</code>. Default: <code>info</code>.</dd><dt sid="o-timeout"><code>timeout</code> <span class="type">number</span></dt><dd sid="od-timeout">Request timeout in milliseconds. Default: <code>30000</code>.</dd></dl></section>
+
+--- edit: promote-tls-key
+kind: move-cross-parent
+actor: user
+note: Moves the "tls.key" option, dt and dd, out of the nested list so it sits at the top level right after "tls".
+---
+<section class="ref" sid="ref"><h2 sid="title">Server options</h2><dl class="options" sid="opts"><dt sid="o-port"><code>port</code> <span class="type">number</span></dt><dd sid="od-port">Port to listen on. Default: <code>8080</code>.</dd><dt sid="o-tls"><code>tls</code> <span class="type">object</span></dt><dd sid="od-tls">TLS settings.<dl class="options"><dt sid="o-tls-cert"><code>tls.cert</code> <span class="type">string</span></dt><dd sid="od-tls-cert">Path to the certificate file.</dd></dl></dd><dt sid="o-tls-key"><code>tls.key</code> <span class="type">string</span></dt><dd sid="od-tls-key">Path to the private key file.</dd><dt sid="o-log"><code>log</code> <span class="type">string</span></dt><dd sid="od-log">One of <code>debug</code>, <code>info</code> or <code>error</code>. Default: <code>info</code>.</dd><dt sid="o-timeout"><code>timeout</code> <span class="type">number</span></dt><dd sid="od-timeout">Request timeout in seconds. Default: <code>30</code>.</dd></dl></section>
+
+--- both: change-port-default + add-cors-option
+<section class="ref" sid="ref"><h2 sid="title">Server options</h2><dl class="options" sid="opts"><dt sid="o-port"><code>port</code> <span class="type">number</span></dt><dd sid="od-port">Port to listen on. Default: <code>3000</code>.</dd><dt sid="o-tls"><code>tls</code> <span class="type">object</span></dt><dd sid="od-tls">TLS settings.<dl class="options"><dt sid="o-tls-cert"><code>tls.cert</code> <span class="type">string</span></dt><dd sid="od-tls-cert">Path to the certificate file.</dd><dt sid="o-tls-key"><code>tls.key</code> <span class="type">string</span></dt><dd sid="od-tls-key">Path to the private key file.</dd></dl></dd><dt sid="o-log"><code>log</code> <span class="type">string</span></dt><dd sid="od-log">One of <code>debug</code>, <code>info</code> or <code>error</code>. Default: <code>info</code>.</dd><dt sid="o-timeout"><code>timeout</code> <span class="type">number</span></dt><dd sid="od-timeout">Request timeout in seconds. Default: <code>30</code>.</dd><dt sid="o-cors"><code>cors</code> <span class="type">boolean</span></dt><dd sid="od-cors">Allow cross-origin requests. Default: <code>false</code>.</dd></dl></section>
+
+=== base: word-count-python-tutorial
+context: A tutorial section with a Python function in a pre block where indentation is part of the code, a sample output in a second pre, inline code, and a collapsible tip. No ids.
+tags: technical-docs, pre-code, whitespace-sensitive, hidden-state, inline-code, pretty-printed
+
+--- before
+<article class="tutorial" sid="tutorial">
+  <h2 sid="title">Counting words</h2>
+  <p sid="p1">Start with a function that takes a string and returns a dictionary of word counts. Use <code>str.split()</code> so that runs of spaces do not create empty words.</p>
+  <pre sid="code"><code class="language-python">def count_words(text):
+    counts = {}
+    for word in text.lower().split():
+        counts[word] = counts.get(word, 0) + 1
+    return counts
+
+print(count_words("the cat and the hat"))</code></pre>
+  <p sid="p2">Running it prints:</p>
+  <pre sid="out"><samp>{'the': 2, 'cat': 1, 'and': 1, 'hat': 1}</samp></pre>
+  <details class="tip" sid="tip"><summary>Tip: use <code>collections.Counter</code></summary><p>The standard library already has a class for this. <code>Counter(text.lower().split())</code> gives the same result in one line.</p></details>
+</article>
+
+--- edit: rename-counts-in-code
+kind: text-edit
+actor: user
+note: Renames the variable "counts" to "totals" on every line of the code block. The word "counts" in the paragraph above stays.
+---
+<article class="tutorial" sid="tutorial">
+  <h2 sid="title">Counting words</h2>
+  <p sid="p1">Start with a function that takes a string and returns a dictionary of word counts. Use <code>str.split()</code> so that runs of spaces do not create empty words.</p>
+  <pre sid="code"><code class="language-python">def count_words(text):
+    totals = {}
+    for word in text.lower().split():
+        totals[word] = totals.get(word, 0) + 1
+    return totals
+
+print(count_words("the cat and the hat"))</code></pre>
+  <p sid="p2">Running it prints:</p>
+  <pre sid="out"><samp>{'the': 2, 'cat': 1, 'and': 1, 'hat': 1}</samp></pre>
+  <details class="tip" sid="tip"><summary>Tip: use <code>collections.Counter</code></summary><p>The standard library already has a class for this. <code>Counter(text.lower().split())</code> gives the same result in one line.</p></details>
+</article>
+
+--- edit: add-docstring-line
+kind: text-insert
+actor: user
+note: Types a docstring line under the def line, with the same four-space indent as the body.
+---
+<article class="tutorial" sid="tutorial">
+  <h2 sid="title">Counting words</h2>
+  <p sid="p1">Start with a function that takes a string and returns a dictionary of word counts. Use <code>str.split()</code> so that runs of spaces do not create empty words.</p>
+  <pre sid="code"><code class="language-python">def count_words(text):
+    """Return a dict of word counts."""
+    counts = {}
+    for word in text.lower().split():
+        counts[word] = counts.get(word, 0) + 1
+    return counts
+
+print(count_words("the cat and the hat"))</code></pre>
+  <p sid="p2">Running it prints:</p>
+  <pre sid="out"><samp>{'the': 2, 'cat': 1, 'and': 1, 'hat': 1}</samp></pre>
+  <details class="tip" sid="tip"><summary>Tip: use <code>collections.Counter</code></summary><p>The standard library already has a class for this. <code>Counter(text.lower().split())</code> gives the same result in one line.</p></details>
+</article>
+
+--- edit: reword-p1-spaces
+kind: text-edit
+actor: user
+note: Rewords the end of the first paragraph: "runs of spaces do not create" becomes "repeated spaces never create".
+---
+<article class="tutorial" sid="tutorial">
+  <h2 sid="title">Counting words</h2>
+  <p sid="p1">Start with a function that takes a string and returns a dictionary of word counts. Use <code>str.split()</code> so that repeated spaces never create empty words.</p>
+  <pre sid="code"><code class="language-python">def count_words(text):
+    counts = {}
+    for word in text.lower().split():
+        counts[word] = counts.get(word, 0) + 1
+    return counts
+
+print(count_words("the cat and the hat"))</code></pre>
+  <p sid="p2">Running it prints:</p>
+  <pre sid="out"><samp>{'the': 2, 'cat': 1, 'and': 1, 'hat': 1}</samp></pre>
+  <details class="tip" sid="tip"><summary>Tip: use <code>collections.Counter</code></summary><p>The standard library already has a class for this. <code>Counter(text.lower().split())</code> gives the same result in one line.</p></details>
+</article>
+
+--- edit: agent-counter-rewrite
+kind: multi, replace-subtree, text-edit, delete-element
+actor: agent
+note: An AI agent rewrites the tutorial to use Counter: new code block, new sample output, a rewritten first paragraph, and the tip is removed because it is now the main text.
+---
+<article class="tutorial" sid="tutorial">
+  <h2 sid="title">Counting words</h2>
+  <p sid="p1">Write a function that returns how often each word appears. Splitting with <code>str.split()</code> ignores repeated spaces, and <code>Counter</code> does the counting.</p>
+  <pre sid="code"><code class="language-python">from collections import Counter
+
+def count_words(text):
+    return Counter(text.lower().split())
+
+print(count_words("the cat and the hat"))</code></pre>
+  <p sid="p2">Running it prints:</p>
+  <pre sid="out"><samp>Counter({'the': 2, 'cat': 1, 'and': 1, 'hat': 1})</samp></pre>
+</article>
+
+--- edit: open-counter-tip
+kind: attr-change
+actor: user
+note: Clicks the tip summary and the browser adds the open attribute.
+---
+<article class="tutorial" sid="tutorial">
+  <h2 sid="title">Counting words</h2>
+  <p sid="p1">Start with a function that takes a string and returns a dictionary of word counts. Use <code>str.split()</code> so that runs of spaces do not create empty words.</p>
+  <pre sid="code"><code class="language-python">def count_words(text):
+    counts = {}
+    for word in text.lower().split():
+        counts[word] = counts.get(word, 0) + 1
+    return counts
+
+print(count_words("the cat and the hat"))</code></pre>
+  <p sid="p2">Running it prints:</p>
+  <pre sid="out"><samp>{'the': 2, 'cat': 1, 'and': 1, 'hat': 1}</samp></pre>
+  <details class="tip" open sid="tip"><summary>Tip: use <code>collections.Counter</code></summary><p>The standard library already has a class for this. <code>Counter(text.lower().split())</code> gives the same result in one line.</p></details>
+</article>
+
+--- edit: editor-spaces-to-tabs
+kind: reformat
+actor: editor
+note: A person converts the four-space indentation in the code block to tabs, which changes only the whitespace inside the pre.
+---
+<article class="tutorial" sid="tutorial">
+  <h2 sid="title">Counting words</h2>
+  <p sid="p1">Start with a function that takes a string and returns a dictionary of word counts. Use <code>str.split()</code> so that runs of spaces do not create empty words.</p>
+  <pre sid="code"><code class="language-python">def count_words(text):
+	counts = {}
+	for word in text.lower().split():
+		counts[word] = counts.get(word, 0) + 1
+	return counts
+
+print(count_words("the cat and the hat"))</code></pre>
+  <p sid="p2">Running it prints:</p>
+  <pre sid="out"><samp>{'the': 2, 'cat': 1, 'and': 1, 'hat': 1}</samp></pre>
+  <details class="tip" sid="tip"><summary>Tip: use <code>collections.Counter</code></summary><p>The standard library already has a class for this. <code>Counter(text.lower().split())</code> gives the same result in one line.</p></details>
+</article>
+
+--- both: reword-p1-spaces + open-counter-tip
+<article class="tutorial" sid="tutorial">
+  <h2 sid="title">Counting words</h2>
+  <p sid="p1">Start with a function that takes a string and returns a dictionary of word counts. Use <code>str.split()</code> so that repeated spaces never create empty words.</p>
+  <pre sid="code"><code class="language-python">def count_words(text):
+    counts = {}
+    for word in text.lower().split():
+        counts[word] = counts.get(word, 0) + 1
+    return counts
+
+print(count_words("the cat and the hat"))</code></pre>
+  <p sid="p2">Running it prints:</p>
+  <pre sid="out"><samp>{'the': 2, 'cat': 1, 'and': 1, 'hat': 1}</samp></pre>
+  <details class="tip" open sid="tip"><summary>Tip: use <code>collections.Counter</code></summary><p>The standard library already has a class for this. <code>Counter(text.lower().split())</code> gives the same result in one line.</p></details>
+</article>
+

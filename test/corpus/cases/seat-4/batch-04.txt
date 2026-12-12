@@ -1,0 +1,857 @@
+=== base: shipping-settings-tab-panels
+context: Shipping settings in a store admin: a tab list of three tabs, each controlling a panel of rates, delivery zones or packaging options, with the inactive panels hidden.
+tags: tabs, aria-state, forms, tables, repeated-siblings, pretty-printed
+
+--- before
+<section class="tabs" data-active="rates" sid="tabs">
+  <div class="tabs__list" role="tablist" aria-label="Shipping settings" sid="tablist">
+    <button type="button" class="tab is-active" role="tab" aria-selected="true" tabindex="0" data-tab="rates" sid="tab-rates">Rates</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-tab="zones" sid="tab-zones">Zones</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-tab="packaging" sid="tab-packaging">Packaging</button>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="rates" sid="panel-rates">
+    <table class="rates">
+      <thead><tr><th>Weight</th><th>Ground</th><th>Express</th></tr></thead>
+      <tbody>
+        <tr sid="rate-1"><td>Up to 1 kg</td><td>$6.50</td><td>$14.00</td></tr>
+        <tr sid="rate-2"><td>Up to 5 kg</td><td>$9.75</td><td>$21.00</td></tr>
+        <tr sid="rate-3"><td>Up to 20 kg</td><td>$18.40</td><td>$39.50</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="zones" hidden sid="panel-zones">
+    <ul class="zones">
+      <li sid="zone-1">Zone 1: Metro area, 1 day</li>
+      <li sid="zone-2">Zone 2: Rest of the state, 2 days</li>
+      <li sid="zone-3">Zone 3: Other states, 3 to 5 days</li>
+    </ul>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="packaging" hidden sid="panel-packaging">
+    <label class="field"><span>Default box</span> <select name="box" sid="box-select"><option value="s">Small, 20 x 15 x 10 cm</option><option value="m" selected>Medium, 30 x 25 x 15 cm</option><option value="l">Large, 45 x 35 x 25 cm</option></select></label>
+    <label class="field field--check"><input type="checkbox" name="gift" checked sid="gift-box"> <span>Offer gift wrapping</span></label>
+  </div>
+</section>
+
+--- edit: switch-to-zones
+kind: attr-change, class-toggle
+actor: user
+note: Clicks the Zones tab: the Rates tab loses its active class and is deselected, the Zones tab is selected, and the panels swap their hidden attributes.
+---
+<section class="tabs" data-active="zones" sid="tabs">
+  <div class="tabs__list" role="tablist" aria-label="Shipping settings" sid="tablist">
+    <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-tab="rates" sid="tab-rates">Rates</button>
+    <button type="button" class="tab is-active" role="tab" aria-selected="true" tabindex="0" data-tab="zones" sid="tab-zones">Zones</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-tab="packaging" sid="tab-packaging">Packaging</button>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="rates" hidden sid="panel-rates">
+    <table class="rates">
+      <thead><tr><th>Weight</th><th>Ground</th><th>Express</th></tr></thead>
+      <tbody>
+        <tr sid="rate-1"><td>Up to 1 kg</td><td>$6.50</td><td>$14.00</td></tr>
+        <tr sid="rate-2"><td>Up to 5 kg</td><td>$9.75</td><td>$21.00</td></tr>
+        <tr sid="rate-3"><td>Up to 20 kg</td><td>$18.40</td><td>$39.50</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="zones" sid="panel-zones">
+    <ul class="zones">
+      <li sid="zone-1">Zone 1: Metro area, 1 day</li>
+      <li sid="zone-2">Zone 2: Rest of the state, 2 days</li>
+      <li sid="zone-3">Zone 3: Other states, 3 to 5 days</li>
+    </ul>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="packaging" hidden sid="panel-packaging">
+    <label class="field"><span>Default box</span> <select name="box" sid="box-select"><option value="s">Small, 20 x 15 x 10 cm</option><option value="m" selected>Medium, 30 x 25 x 15 cm</option><option value="l">Large, 45 x 35 x 25 cm</option></select></label>
+    <label class="field field--check"><input type="checkbox" name="gift" checked sid="gift-box"> <span>Offer gift wrapping</span></label>
+  </div>
+</section>
+
+--- edit: switch-to-packaging
+kind: attr-change, class-toggle
+actor: user
+note: Clicks the Packaging tab instead: the same set of tab and panel attributes flip, but for Packaging.
+---
+<section class="tabs" data-active="packaging" sid="tabs">
+  <div class="tabs__list" role="tablist" aria-label="Shipping settings" sid="tablist">
+    <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-tab="rates" sid="tab-rates">Rates</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-tab="zones" sid="tab-zones">Zones</button>
+    <button type="button" class="tab is-active" role="tab" aria-selected="true" tabindex="0" data-tab="packaging" sid="tab-packaging">Packaging</button>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="rates" hidden sid="panel-rates">
+    <table class="rates">
+      <thead><tr><th>Weight</th><th>Ground</th><th>Express</th></tr></thead>
+      <tbody>
+        <tr sid="rate-1"><td>Up to 1 kg</td><td>$6.50</td><td>$14.00</td></tr>
+        <tr sid="rate-2"><td>Up to 5 kg</td><td>$9.75</td><td>$21.00</td></tr>
+        <tr sid="rate-3"><td>Up to 20 kg</td><td>$18.40</td><td>$39.50</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="zones" hidden sid="panel-zones">
+    <ul class="zones">
+      <li sid="zone-1">Zone 1: Metro area, 1 day</li>
+      <li sid="zone-2">Zone 2: Rest of the state, 2 days</li>
+      <li sid="zone-3">Zone 3: Other states, 3 to 5 days</li>
+    </ul>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="packaging" sid="panel-packaging">
+    <label class="field"><span>Default box</span> <select name="box" sid="box-select"><option value="s">Small, 20 x 15 x 10 cm</option><option value="m" selected>Medium, 30 x 25 x 15 cm</option><option value="l">Large, 45 x 35 x 25 cm</option></select></label>
+    <label class="field field--check"><input type="checkbox" name="gift" checked sid="gift-box"> <span>Offer gift wrapping</span></label>
+  </div>
+</section>
+
+--- edit: edit-express-5kg
+kind: text-edit
+actor: user
+note: Edits the express price for up to 5 kg from $21.00 to $22.50 in the visible rates table.
+---
+<section class="tabs" data-active="rates" sid="tabs">
+  <div class="tabs__list" role="tablist" aria-label="Shipping settings" sid="tablist">
+    <button type="button" class="tab is-active" role="tab" aria-selected="true" tabindex="0" data-tab="rates" sid="tab-rates">Rates</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-tab="zones" sid="tab-zones">Zones</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-tab="packaging" sid="tab-packaging">Packaging</button>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="rates" sid="panel-rates">
+    <table class="rates">
+      <thead><tr><th>Weight</th><th>Ground</th><th>Express</th></tr></thead>
+      <tbody>
+        <tr sid="rate-1"><td>Up to 1 kg</td><td>$6.50</td><td>$14.00</td></tr>
+        <tr sid="rate-2"><td>Up to 5 kg</td><td>$9.75</td><td>$22.50</td></tr>
+        <tr sid="rate-3"><td>Up to 20 kg</td><td>$18.40</td><td>$39.50</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="zones" hidden sid="panel-zones">
+    <ul class="zones">
+      <li sid="zone-1">Zone 1: Metro area, 1 day</li>
+      <li sid="zone-2">Zone 2: Rest of the state, 2 days</li>
+      <li sid="zone-3">Zone 3: Other states, 3 to 5 days</li>
+    </ul>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="packaging" hidden sid="panel-packaging">
+    <label class="field"><span>Default box</span> <select name="box" sid="box-select"><option value="s">Small, 20 x 15 x 10 cm</option><option value="m" selected>Medium, 30 x 25 x 15 cm</option><option value="l">Large, 45 x 35 x 25 cm</option></select></label>
+    <label class="field field--check"><input type="checkbox" name="gift" checked sid="gift-box"> <span>Offer gift wrapping</span></label>
+  </div>
+</section>
+
+--- edit: sync-packaging-defaults
+kind: form-state
+actor: app
+note: Saved preferences load from the server: the default box changes from Medium to Large and gift wrapping is switched off.
+---
+<section class="tabs" data-active="rates" sid="tabs">
+  <div class="tabs__list" role="tablist" aria-label="Shipping settings" sid="tablist">
+    <button type="button" class="tab is-active" role="tab" aria-selected="true" tabindex="0" data-tab="rates" sid="tab-rates">Rates</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-tab="zones" sid="tab-zones">Zones</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-tab="packaging" sid="tab-packaging">Packaging</button>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="rates" sid="panel-rates">
+    <table class="rates">
+      <thead><tr><th>Weight</th><th>Ground</th><th>Express</th></tr></thead>
+      <tbody>
+        <tr sid="rate-1"><td>Up to 1 kg</td><td>$6.50</td><td>$14.00</td></tr>
+        <tr sid="rate-2"><td>Up to 5 kg</td><td>$9.75</td><td>$21.00</td></tr>
+        <tr sid="rate-3"><td>Up to 20 kg</td><td>$18.40</td><td>$39.50</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="zones" hidden sid="panel-zones">
+    <ul class="zones">
+      <li sid="zone-1">Zone 1: Metro area, 1 day</li>
+      <li sid="zone-2">Zone 2: Rest of the state, 2 days</li>
+      <li sid="zone-3">Zone 3: Other states, 3 to 5 days</li>
+    </ul>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="packaging" hidden sid="panel-packaging">
+    <label class="field"><span>Default box</span> <select name="box" sid="box-select"><option value="s">Small, 20 x 15 x 10 cm</option><option value="m">Medium, 30 x 25 x 15 cm</option><option value="l" selected>Large, 45 x 35 x 25 cm</option></select></label>
+    <label class="field field--check"><input type="checkbox" name="gift" sid="gift-box"> <span>Offer gift wrapping</span></label>
+  </div>
+</section>
+
+--- edit: agent-add-returns-tab
+kind: insert-element, text-edit, multi
+actor: agent
+note: An agent adds a fourth tab called Returns with its own hidden panel and a return window select, and widens the tab list label.
+---
+<section class="tabs" data-active="rates" sid="tabs">
+  <div class="tabs__list" role="tablist" aria-label="Shipping and returns settings" sid="tablist">
+    <button type="button" class="tab is-active" role="tab" aria-selected="true" tabindex="0" data-tab="rates" sid="tab-rates">Rates</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-tab="zones" sid="tab-zones">Zones</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-tab="packaging" sid="tab-packaging">Packaging</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-tab="returns" sid="tab-returns">Returns</button>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="rates" sid="panel-rates">
+    <table class="rates">
+      <thead><tr><th>Weight</th><th>Ground</th><th>Express</th></tr></thead>
+      <tbody>
+        <tr sid="rate-1"><td>Up to 1 kg</td><td>$6.50</td><td>$14.00</td></tr>
+        <tr sid="rate-2"><td>Up to 5 kg</td><td>$9.75</td><td>$21.00</td></tr>
+        <tr sid="rate-3"><td>Up to 20 kg</td><td>$18.40</td><td>$39.50</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="zones" hidden sid="panel-zones">
+    <ul class="zones">
+      <li sid="zone-1">Zone 1: Metro area, 1 day</li>
+      <li sid="zone-2">Zone 2: Rest of the state, 2 days</li>
+      <li sid="zone-3">Zone 3: Other states, 3 to 5 days</li>
+    </ul>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="packaging" hidden sid="panel-packaging">
+    <label class="field"><span>Default box</span> <select name="box" sid="box-select"><option value="s">Small, 20 x 15 x 10 cm</option><option value="m" selected>Medium, 30 x 25 x 15 cm</option><option value="l">Large, 45 x 35 x 25 cm</option></select></label>
+    <label class="field field--check"><input type="checkbox" name="gift" checked sid="gift-box"> <span>Offer gift wrapping</span></label>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="returns" hidden sid="panel-returns">
+    <label class="field"><span>Return window</span> <select name="window" sid="window-select"><option value="14">14 days</option><option value="30" selected>30 days</option></select></label>
+  </div>
+</section>
+
+--- edit: editor-move-packaging-up
+kind: reorder
+actor: editor
+note: A developer cuts the Packaging tab and its panel and pastes them before the Zones tab and the Zones panel.
+---
+<section class="tabs" data-active="rates" sid="tabs">
+  <div class="tabs__list" role="tablist" aria-label="Shipping settings" sid="tablist">
+    <button type="button" class="tab is-active" role="tab" aria-selected="true" tabindex="0" data-tab="rates" sid="tab-rates">Rates</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-tab="packaging" sid="tab-packaging">Packaging</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-tab="zones" sid="tab-zones">Zones</button>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="rates" sid="panel-rates">
+    <table class="rates">
+      <thead><tr><th>Weight</th><th>Ground</th><th>Express</th></tr></thead>
+      <tbody>
+        <tr sid="rate-1"><td>Up to 1 kg</td><td>$6.50</td><td>$14.00</td></tr>
+        <tr sid="rate-2"><td>Up to 5 kg</td><td>$9.75</td><td>$21.00</td></tr>
+        <tr sid="rate-3"><td>Up to 20 kg</td><td>$18.40</td><td>$39.50</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="packaging" hidden sid="panel-packaging">
+    <label class="field"><span>Default box</span> <select name="box" sid="box-select"><option value="s">Small, 20 x 15 x 10 cm</option><option value="m" selected>Medium, 30 x 25 x 15 cm</option><option value="l">Large, 45 x 35 x 25 cm</option></select></label>
+    <label class="field field--check"><input type="checkbox" name="gift" checked sid="gift-box"> <span>Offer gift wrapping</span></label>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="zones" hidden sid="panel-zones">
+    <ul class="zones">
+      <li sid="zone-1">Zone 1: Metro area, 1 day</li>
+      <li sid="zone-2">Zone 2: Rest of the state, 2 days</li>
+      <li sid="zone-3">Zone 3: Other states, 3 to 5 days</li>
+    </ul>
+  </div>
+</section>
+
+--- both: edit-express-5kg + agent-add-returns-tab
+<section class="tabs" data-active="rates" sid="tabs">
+  <div class="tabs__list" role="tablist" aria-label="Shipping and returns settings" sid="tablist">
+    <button type="button" class="tab is-active" role="tab" aria-selected="true" tabindex="0" data-tab="rates" sid="tab-rates">Rates</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-tab="zones" sid="tab-zones">Zones</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-tab="packaging" sid="tab-packaging">Packaging</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-tab="returns" sid="tab-returns">Returns</button>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="rates" sid="panel-rates">
+    <table class="rates">
+      <thead><tr><th>Weight</th><th>Ground</th><th>Express</th></tr></thead>
+      <tbody>
+        <tr sid="rate-1"><td>Up to 1 kg</td><td>$6.50</td><td>$14.00</td></tr>
+        <tr sid="rate-2"><td>Up to 5 kg</td><td>$9.75</td><td>$22.50</td></tr>
+        <tr sid="rate-3"><td>Up to 20 kg</td><td>$18.40</td><td>$39.50</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="zones" hidden sid="panel-zones">
+    <ul class="zones">
+      <li sid="zone-1">Zone 1: Metro area, 1 day</li>
+      <li sid="zone-2">Zone 2: Rest of the state, 2 days</li>
+      <li sid="zone-3">Zone 3: Other states, 3 to 5 days</li>
+    </ul>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="packaging" hidden sid="panel-packaging">
+    <label class="field"><span>Default box</span> <select name="box" sid="box-select"><option value="s">Small, 20 x 15 x 10 cm</option><option value="m" selected>Medium, 30 x 25 x 15 cm</option><option value="l">Large, 45 x 35 x 25 cm</option></select></label>
+    <label class="field field--check"><input type="checkbox" name="gift" checked sid="gift-box"> <span>Offer gift wrapping</span></label>
+  </div>
+  <div class="tabs__panel" role="tabpanel" data-panel="returns" hidden sid="panel-returns">
+    <label class="field"><span>Return window</span> <select name="window" sid="window-select"><option value="14">14 days</option><option value="30" selected>30 days</option></select></label>
+  </div>
+</section>
+
+=== base: library-faq-accordion
+context: FAQ accordion on a public library page: a heading and four question buttons with aria-expanded and aria-controls, where only one answer is open at a time and one answer is empty until first opened.
+tags: accordion, aria-state, ids, repeated-siblings, lazy-content, pretty-printed
+
+--- before
+<div class="accordion" data-multi="false" sid="faq">
+  <h2 class="accordion__title" sid="faq-title">Using the Elm Street Library</h2>
+  <div class="acc-item is-open" sid="q-hours">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="true" aria-controls="faq-hours" id="faq-hours-btn">When are you open?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-hours-btn" id="faq-hours" sid="a-hours"><p>Monday to Thursday 9 am to 8 pm, Friday and Saturday 9 am to 5 pm. Closed on Sundays and public holidays.</p></div>
+  </div>
+  <div class="acc-item" sid="q-fines">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="faq-fines" id="faq-fines-btn">Do you charge late fines?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-fines-btn" id="faq-fines" hidden sid="a-fines"></div>
+  </div>
+  <div class="acc-item" sid="q-rooms">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="faq-rooms" id="faq-rooms-btn">Can I book a study room?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-rooms-btn" id="faq-rooms" hidden sid="a-rooms"><p>Yes. Study rooms seat up to six and can be booked for two hours at a time at the front desk or online.</p></div>
+  </div>
+  <div class="acc-item" sid="q-printing">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="faq-printing" id="faq-printing-btn">How much does printing cost?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-printing-btn" id="faq-printing" hidden sid="a-printing"><p>Black and white pages cost 10 cents and colour pages cost 50 cents. You can pay by card at the print station.</p></div>
+  </div>
+</div>
+
+--- edit: open-fines-first-time
+kind: attr-change, class-toggle, insert-element
+actor: user
+note: Opens the fines question for the first time: the hours answer closes, the fines button is expanded, and its empty panel gets the answer text inserted.
+---
+<div class="accordion" data-multi="false" sid="faq">
+  <h2 class="accordion__title" sid="faq-title">Using the Elm Street Library</h2>
+  <div class="acc-item" sid="q-hours">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="faq-hours" id="faq-hours-btn">When are you open?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-hours-btn" id="faq-hours" hidden sid="a-hours"><p>Monday to Thursday 9 am to 8 pm, Friday and Saturday 9 am to 5 pm. Closed on Sundays and public holidays.</p></div>
+  </div>
+  <div class="acc-item is-open" sid="q-fines">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="true" aria-controls="faq-fines" id="faq-fines-btn">Do you charge late fines?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-fines-btn" id="faq-fines" sid="a-fines"><p>Fines are 25 cents a day for each item, up to a maximum of $5. Children's books never earn fines.</p></div>
+  </div>
+  <div class="acc-item" sid="q-rooms">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="faq-rooms" id="faq-rooms-btn">Can I book a study room?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-rooms-btn" id="faq-rooms" hidden sid="a-rooms"><p>Yes. Study rooms seat up to six and can be booked for two hours at a time at the front desk or online.</p></div>
+  </div>
+  <div class="acc-item" sid="q-printing">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="faq-printing" id="faq-printing-btn">How much does printing cost?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-printing-btn" id="faq-printing" hidden sid="a-printing"><p>Black and white pages cost 10 cents and colour pages cost 50 cents. You can pay by card at the print station.</p></div>
+  </div>
+</div>
+
+--- edit: open-rooms
+kind: attr-change, class-toggle
+actor: user
+note: Opens the study room question, which closes the hours answer because only one answer may be open.
+---
+<div class="accordion" data-multi="false" sid="faq">
+  <h2 class="accordion__title" sid="faq-title">Using the Elm Street Library</h2>
+  <div class="acc-item" sid="q-hours">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="faq-hours" id="faq-hours-btn">When are you open?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-hours-btn" id="faq-hours" hidden sid="a-hours"><p>Monday to Thursday 9 am to 8 pm, Friday and Saturday 9 am to 5 pm. Closed on Sundays and public holidays.</p></div>
+  </div>
+  <div class="acc-item" sid="q-fines">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="faq-fines" id="faq-fines-btn">Do you charge late fines?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-fines-btn" id="faq-fines" hidden sid="a-fines"></div>
+  </div>
+  <div class="acc-item is-open" sid="q-rooms">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="true" aria-controls="faq-rooms" id="faq-rooms-btn">Can I book a study room?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-rooms-btn" id="faq-rooms" sid="a-rooms"><p>Yes. Study rooms seat up to six and can be booked for two hours at a time at the front desk or online.</p></div>
+  </div>
+  <div class="acc-item" sid="q-printing">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="faq-printing" id="faq-printing-btn">How much does printing cost?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-printing-btn" id="faq-printing" hidden sid="a-printing"><p>Black and white pages cost 10 cents and colour pages cost 50 cents. You can pay by card at the print station.</p></div>
+  </div>
+</div>
+
+--- edit: cms-refreshes-hours
+kind: text-edit
+actor: app
+note: The page reloads the opening hours from the library calendar, which now include evenings until 9 pm and short Sunday hours.
+---
+<div class="accordion" data-multi="false" sid="faq">
+  <h2 class="accordion__title" sid="faq-title">Using the Elm Street Library</h2>
+  <div class="acc-item is-open" sid="q-hours">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="true" aria-controls="faq-hours" id="faq-hours-btn">When are you open?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-hours-btn" id="faq-hours" sid="a-hours"><p>Monday to Thursday 9 am to 9 pm, Friday and Saturday 9 am to 5 pm, Sunday 1 pm to 5 pm. Closed on public holidays.</p></div>
+  </div>
+  <div class="acc-item" sid="q-fines">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="faq-fines" id="faq-fines-btn">Do you charge late fines?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-fines-btn" id="faq-fines" hidden sid="a-fines"></div>
+  </div>
+  <div class="acc-item" sid="q-rooms">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="faq-rooms" id="faq-rooms-btn">Can I book a study room?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-rooms-btn" id="faq-rooms" hidden sid="a-rooms"><p>Yes. Study rooms seat up to six and can be booked for two hours at a time at the front desk or online.</p></div>
+  </div>
+  <div class="acc-item" sid="q-printing">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="faq-printing" id="faq-printing-btn">How much does printing cost?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-printing-btn" id="faq-printing" hidden sid="a-printing"><p>Black and white pages cost 10 cents and colour pages cost 50 cents. You can pay by card at the print station.</p></div>
+  </div>
+</div>
+
+--- edit: agent-add-library-card-question
+kind: insert-element, text-edit
+actor: agent
+note: An agent adds a new first question about getting a library card, with its own ids, and rewrites the heading above the list.
+---
+<div class="accordion" data-multi="false" sid="faq">
+  <h2 class="accordion__title" sid="faq-title">Elm Street Library: common questions</h2>
+  <div class="acc-item" sid="q-card">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="faq-card" id="faq-card-btn">How do I get a library card?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-card-btn" id="faq-card" hidden sid="a-card"><p>Bring photo ID and proof of address to the front desk. Cards are free for residents.</p></div>
+  </div>
+  <div class="acc-item is-open" sid="q-hours">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="true" aria-controls="faq-hours" id="faq-hours-btn">When are you open?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-hours-btn" id="faq-hours" sid="a-hours"><p>Monday to Thursday 9 am to 8 pm, Friday and Saturday 9 am to 5 pm. Closed on Sundays and public holidays.</p></div>
+  </div>
+  <div class="acc-item" sid="q-fines">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="faq-fines" id="faq-fines-btn">Do you charge late fines?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-fines-btn" id="faq-fines" hidden sid="a-fines"></div>
+  </div>
+  <div class="acc-item" sid="q-rooms">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="faq-rooms" id="faq-rooms-btn">Can I book a study room?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-rooms-btn" id="faq-rooms" hidden sid="a-rooms"><p>Yes. Study rooms seat up to six and can be booked for two hours at a time at the front desk or online.</p></div>
+  </div>
+  <div class="acc-item" sid="q-printing">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="faq-printing" id="faq-printing-btn">How much does printing cost?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-printing-btn" id="faq-printing" hidden sid="a-printing"><p>Black and white pages cost 10 cents and colour pages cost 50 cents. You can pay by card at the print station.</p></div>
+  </div>
+</div>
+
+--- edit: drag-printing-above-fines
+kind: reorder
+actor: user
+note: Drags the printing question above the fines question.
+---
+<div class="accordion" data-multi="false" sid="faq">
+  <h2 class="accordion__title" sid="faq-title">Using the Elm Street Library</h2>
+  <div class="acc-item is-open" sid="q-hours">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="true" aria-controls="faq-hours" id="faq-hours-btn">When are you open?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-hours-btn" id="faq-hours" sid="a-hours"><p>Monday to Thursday 9 am to 8 pm, Friday and Saturday 9 am to 5 pm. Closed on Sundays and public holidays.</p></div>
+  </div>
+  <div class="acc-item" sid="q-printing">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="faq-printing" id="faq-printing-btn">How much does printing cost?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-printing-btn" id="faq-printing" hidden sid="a-printing"><p>Black and white pages cost 10 cents and colour pages cost 50 cents. You can pay by card at the print station.</p></div>
+  </div>
+  <div class="acc-item" sid="q-fines">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="faq-fines" id="faq-fines-btn">Do you charge late fines?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-fines-btn" id="faq-fines" hidden sid="a-fines"></div>
+  </div>
+  <div class="acc-item" sid="q-rooms">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="faq-rooms" id="faq-rooms-btn">Can I book a study room?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-rooms-btn" id="faq-rooms" hidden sid="a-rooms"><p>Yes. Study rooms seat up to six and can be booked for two hours at a time at the front desk or online.</p></div>
+  </div>
+</div>
+
+--- edit: editor-prefix-faq-ids
+kind: id-change
+actor: editor
+note: A developer renames every id from faq-* to lib-faq-*, and updates each aria-controls and aria-labelledby that points at them.
+---
+<div class="accordion" data-multi="false" sid="faq">
+  <h2 class="accordion__title" sid="faq-title">Using the Elm Street Library</h2>
+  <div class="acc-item is-open" sid="q-hours">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="true" aria-controls="lib-faq-hours" id="lib-faq-hours-btn">When are you open?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="lib-faq-hours-btn" id="lib-faq-hours" sid="a-hours"><p>Monday to Thursday 9 am to 8 pm, Friday and Saturday 9 am to 5 pm. Closed on Sundays and public holidays.</p></div>
+  </div>
+  <div class="acc-item" sid="q-fines">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="lib-faq-fines" id="lib-faq-fines-btn">Do you charge late fines?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="lib-faq-fines-btn" id="lib-faq-fines" hidden sid="a-fines"></div>
+  </div>
+  <div class="acc-item" sid="q-rooms">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="lib-faq-rooms" id="lib-faq-rooms-btn">Can I book a study room?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="lib-faq-rooms-btn" id="lib-faq-rooms" hidden sid="a-rooms"><p>Yes. Study rooms seat up to six and can be booked for two hours at a time at the front desk or online.</p></div>
+  </div>
+  <div class="acc-item" sid="q-printing">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="lib-faq-printing" id="lib-faq-printing-btn">How much does printing cost?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="lib-faq-printing-btn" id="lib-faq-printing" hidden sid="a-printing"><p>Black and white pages cost 10 cents and colour pages cost 50 cents. You can pay by card at the print station.</p></div>
+  </div>
+</div>
+
+--- both: cms-refreshes-hours + drag-printing-above-fines
+<div class="accordion" data-multi="false" sid="faq">
+  <h2 class="accordion__title" sid="faq-title">Using the Elm Street Library</h2>
+  <div class="acc-item is-open" sid="q-hours">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="true" aria-controls="faq-hours" id="faq-hours-btn">When are you open?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-hours-btn" id="faq-hours" sid="a-hours"><p>Monday to Thursday 9 am to 9 pm, Friday and Saturday 9 am to 5 pm, Sunday 1 pm to 5 pm. Closed on public holidays.</p></div>
+  </div>
+  <div class="acc-item" sid="q-printing">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="faq-printing" id="faq-printing-btn">How much does printing cost?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-printing-btn" id="faq-printing" hidden sid="a-printing"><p>Black and white pages cost 10 cents and colour pages cost 50 cents. You can pay by card at the print station.</p></div>
+  </div>
+  <div class="acc-item" sid="q-fines">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="faq-fines" id="faq-fines-btn">Do you charge late fines?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-fines-btn" id="faq-fines" hidden sid="a-fines"></div>
+  </div>
+  <div class="acc-item" sid="q-rooms">
+    <h3 class="acc-item__head"><button type="button" class="acc-item__btn" aria-expanded="false" aria-controls="faq-rooms" id="faq-rooms-btn">Can I book a study room?</button></h3>
+    <div class="acc-item__panel" role="region" aria-labelledby="faq-rooms-btn" id="faq-rooms" hidden sid="a-rooms"><p>Yes. Study rooms seat up to six and can be booked for two hours at a time at the front desk or online.</p></div>
+  </div>
+</div>
+
+=== base: field-app-release-notes
+context: Release notes page for a field inspection app: four versions as details elements that share a name so only one is open at a time, each with a short list of changes.
+tags: accordion, details, repeated-siblings, nested-lists, compact
+
+--- before
+<section class="notes" sid="notes"><h2 sid="notes-title">Release notes</h2><details class="release" name="release" open sid="rel-420"><summary sid="sum-420"><span class="release__ver">4.2.0</span> <time class="release__date">3 December</time><span class="tag tag--new" sid="tag-420">New</span></summary><ul class="release__list" sid="list-420"><li sid="n-420-1">Offline mode for the field inspection form</li><li sid="n-420-2">Faster photo uploads on slow connections</li></ul></details><details class="release" name="release" sid="rel-412"><summary sid="sum-412"><span class="release__ver">4.1.2</span> <time class="release__date">19 November</time></summary><ul class="release__list" sid="list-412"><li sid="n-412-1">Fixed a crash when rotating the tablet during signature capture</li></ul></details><details class="release" name="release" sid="rel-410"><summary sid="sum-410"><span class="release__ver">4.1.0</span> <time class="release__date">29 October</time></summary><ul class="release__list" sid="list-410"><li sid="n-410-1">Added barcode scanning for equipment tags</li><li sid="n-410-2">Inspection forms can now be duplicated</li></ul></details><details class="release" name="release" sid="rel-400"><summary sid="sum-400"><span class="release__ver">4.0.0</span> <time class="release__date">8 October</time></summary><ul class="release__list" sid="list-400"><li sid="n-400-1">New home screen with today's jobs first</li><li sid="n-400-2">Dark mode</li></ul></details></section>
+
+--- edit: open-4-1-2
+kind: attr-change
+actor: user
+note: Opens the 4.1.2 notes, and because the details share a name the browser closes 4.2.0 by removing its open attribute.
+---
+<section class="notes" sid="notes"><h2 sid="notes-title">Release notes</h2><details class="release" name="release" sid="rel-420"><summary sid="sum-420"><span class="release__ver">4.2.0</span> <time class="release__date">3 December</time><span class="tag tag--new" sid="tag-420">New</span></summary><ul class="release__list" sid="list-420"><li sid="n-420-1">Offline mode for the field inspection form</li><li sid="n-420-2">Faster photo uploads on slow connections</li></ul></details><details class="release" name="release" open sid="rel-412"><summary sid="sum-412"><span class="release__ver">4.1.2</span> <time class="release__date">19 November</time></summary><ul class="release__list" sid="list-412"><li sid="n-412-1">Fixed a crash when rotating the tablet during signature capture</li></ul></details><details class="release" name="release" sid="rel-410"><summary sid="sum-410"><span class="release__ver">4.1.0</span> <time class="release__date">29 October</time></summary><ul class="release__list" sid="list-410"><li sid="n-410-1">Added barcode scanning for equipment tags</li><li sid="n-410-2">Inspection forms can now be duplicated</li></ul></details><details class="release" name="release" sid="rel-400"><summary sid="sum-400"><span class="release__ver">4.0.0</span> <time class="release__date">8 October</time></summary><ul class="release__list" sid="list-400"><li sid="n-400-1">New home screen with today's jobs first</li><li sid="n-400-2">Dark mode</li></ul></details></section>
+
+--- edit: release-430-lands
+kind: insert-element, attr-change, delete-element
+actor: app
+note: Version 4.3.0 is published: it appears first and open with a New tag, while 4.2.0 is closed and loses its New tag.
+---
+<section class="notes" sid="notes"><h2 sid="notes-title">Release notes</h2><details class="release" name="release" open sid="rel-430"><summary sid="sum-430"><span class="release__ver">4.3.0</span> <time class="release__date">16 December</time><span class="tag tag--new" sid="tag-430">New</span></summary><ul class="release__list" sid="list-430"><li sid="n-430-1">Shared inspection templates</li><li sid="n-430-2">Export reports as PDF</li></ul></details><details class="release" name="release" sid="rel-420"><summary sid="sum-420"><span class="release__ver">4.2.0</span> <time class="release__date">3 December</time></summary><ul class="release__list" sid="list-420"><li sid="n-420-1">Offline mode for the field inspection form</li><li sid="n-420-2">Faster photo uploads on slow connections</li></ul></details><details class="release" name="release" sid="rel-412"><summary sid="sum-412"><span class="release__ver">4.1.2</span> <time class="release__date">19 November</time></summary><ul class="release__list" sid="list-412"><li sid="n-412-1">Fixed a crash when rotating the tablet during signature capture</li></ul></details><details class="release" name="release" sid="rel-410"><summary sid="sum-410"><span class="release__ver">4.1.0</span> <time class="release__date">29 October</time></summary><ul class="release__list" sid="list-410"><li sid="n-410-1">Added barcode scanning for equipment tags</li><li sid="n-410-2">Inspection forms can now be duplicated</li></ul></details><details class="release" name="release" sid="rel-400"><summary sid="sum-400"><span class="release__ver">4.0.0</span> <time class="release__date">8 October</time></summary><ul class="release__list" sid="list-400"><li sid="n-400-1">New home screen with today's jobs first</li><li sid="n-400-2">Dark mode</li></ul></details></section>
+
+--- edit: add-fix-to-420
+kind: insert-element, text-insert
+actor: user
+note: Adds a third bullet to the 4.2.0 list about the date format on the summary page.
+---
+<section class="notes" sid="notes"><h2 sid="notes-title">Release notes</h2><details class="release" name="release" open sid="rel-420"><summary sid="sum-420"><span class="release__ver">4.2.0</span> <time class="release__date">3 December</time><span class="tag tag--new" sid="tag-420">New</span></summary><ul class="release__list" sid="list-420"><li sid="n-420-1">Offline mode for the field inspection form</li><li sid="n-420-2">Faster photo uploads on slow connections</li></ul><li sid="n-420-3">Fixed the date format on the summary page</li></details><details class="release" name="release" sid="rel-412"><summary sid="sum-412"><span class="release__ver">4.1.2</span> <time class="release__date">19 November</time></summary><ul class="release__list" sid="list-412"><li sid="n-412-1">Fixed a crash when rotating the tablet during signature capture</li></ul></details><details class="release" name="release" sid="rel-410"><summary sid="sum-410"><span class="release__ver">4.1.0</span> <time class="release__date">29 October</time></summary><ul class="release__list" sid="list-410"><li sid="n-410-1">Added barcode scanning for equipment tags</li><li sid="n-410-2">Inspection forms can now be duplicated</li></ul></details><details class="release" name="release" sid="rel-400"><summary sid="sum-400"><span class="release__ver">4.0.0</span> <time class="release__date">8 October</time></summary><ul class="release__list" sid="list-400"><li sid="n-400-1">New home screen with today's jobs first</li><li sid="n-400-2">Dark mode</li></ul></details></section>
+
+--- edit: agent-breaking-badge-and-lead
+kind: insert-element, text-edit, attr-change, multi
+actor: agent
+note: An agent adds a lead sentence under the heading, a Breaking tag on 4.0.0, rewords one 4.1.0 bullet and renames the shared name of every details element.
+---
+<section class="notes" sid="notes"><h2 sid="notes-title">Release notes</h2><p class="notes__lead" sid="notes-lead">What changed in each version of the field app.</p><details class="release" name="release-notes" open sid="rel-420"><summary sid="sum-420"><span class="release__ver">4.2.0</span> <time class="release__date">3 December</time><span class="tag tag--new" sid="tag-420">New</span></summary><ul class="release__list" sid="list-420"><li sid="n-420-1">Offline mode for the field inspection form</li><li sid="n-420-2">Faster photo uploads on slow connections</li></ul></details><details class="release" name="release-notes" sid="rel-412"><summary sid="sum-412"><span class="release__ver">4.1.2</span> <time class="release__date">19 November</time></summary><ul class="release__list" sid="list-412"><li sid="n-412-1">Fixed a crash when rotating the tablet during signature capture</li></ul></details><details class="release" name="release-notes" sid="rel-410"><summary sid="sum-410"><span class="release__ver">4.1.0</span> <time class="release__date">29 October</time></summary><ul class="release__list" sid="list-410"><li sid="n-410-1">Added barcode scanning for equipment tags</li><li sid="n-410-2">Inspection forms can be duplicated from the job menu</li></ul></details><details class="release" name="release-notes" sid="rel-400"><summary sid="sum-400"><span class="release__ver">4.0.0</span> <time class="release__date">8 October</time><span class="tag tag--breaking" sid="tag-400">Breaking</span></summary><ul class="release__list" sid="list-400"><li sid="n-400-1">New home screen with today's jobs first</li><li sid="n-400-2">Dark mode</li></ul></details></section>
+
+--- edit: editor-move-400-up
+kind: reorder
+actor: editor
+note: A developer cuts the 4.0.0 block and pastes it above 4.1.0, which puts the versions out of order.
+---
+<section class="notes" sid="notes"><h2 sid="notes-title">Release notes</h2><details class="release" name="release" open sid="rel-420"><summary sid="sum-420"><span class="release__ver">4.2.0</span> <time class="release__date">3 December</time><span class="tag tag--new" sid="tag-420">New</span></summary><ul class="release__list" sid="list-420"><li sid="n-420-1">Offline mode for the field inspection form</li><li sid="n-420-2">Faster photo uploads on slow connections</li></ul></details><details class="release" name="release" sid="rel-412"><summary sid="sum-412"><span class="release__ver">4.1.2</span> <time class="release__date">19 November</time></summary><ul class="release__list" sid="list-412"><li sid="n-412-1">Fixed a crash when rotating the tablet during signature capture</li></ul></details><details class="release" name="release" sid="rel-400"><summary sid="sum-400"><span class="release__ver">4.0.0</span> <time class="release__date">8 October</time></summary><ul class="release__list" sid="list-400"><li sid="n-400-1">New home screen with today's jobs first</li><li sid="n-400-2">Dark mode</li></ul></details><details class="release" name="release" sid="rel-410"><summary sid="sum-410"><span class="release__ver">4.1.0</span> <time class="release__date">29 October</time></summary><ul class="release__list" sid="list-410"><li sid="n-410-1">Added barcode scanning for equipment tags</li><li sid="n-410-2">Inspection forms can now be duplicated</li></ul></details></section>
+
+--- edit: delete-410
+kind: delete-element
+actor: user
+note: Deletes the 4.1.0 release block from the page.
+---
+<section class="notes" sid="notes"><h2 sid="notes-title">Release notes</h2><details class="release" name="release" open sid="rel-420"><summary sid="sum-420"><span class="release__ver">4.2.0</span> <time class="release__date">3 December</time><span class="tag tag--new" sid="tag-420">New</span></summary><ul class="release__list" sid="list-420"><li sid="n-420-1">Offline mode for the field inspection form</li><li sid="n-420-2">Faster photo uploads on slow connections</li></ul></details><details class="release" name="release" sid="rel-412"><summary sid="sum-412"><span class="release__ver">4.1.2</span> <time class="release__date">19 November</time></summary><ul class="release__list" sid="list-412"><li sid="n-412-1">Fixed a crash when rotating the tablet during signature capture</li></ul></details><details class="release" name="release" sid="rel-400"><summary sid="sum-400"><span class="release__ver">4.0.0</span> <time class="release__date">8 October</time></summary><ul class="release__list" sid="list-400"><li sid="n-400-1">New home screen with today's jobs first</li><li sid="n-400-2">Dark mode</li></ul></details></section>
+
+--- both: add-fix-to-420 + delete-410
+<section class="notes" sid="notes"><h2 sid="notes-title">Release notes</h2><details class="release" name="release" open sid="rel-420"><summary sid="sum-420"><span class="release__ver">4.2.0</span> <time class="release__date">3 December</time><span class="tag tag--new" sid="tag-420">New</span></summary><ul class="release__list" sid="list-420"><li sid="n-420-1">Offline mode for the field inspection form</li><li sid="n-420-2">Faster photo uploads on slow connections</li></ul><li sid="n-420-3">Fixed the date format on the summary page</li></details><details class="release" name="release" sid="rel-412"><summary sid="sum-412"><span class="release__ver">4.1.2</span> <time class="release__date">19 November</time></summary><ul class="release__list" sid="list-412"><li sid="n-412-1">Fixed a crash when rotating the tablet during signature capture</li></ul></details><details class="release" name="release" sid="rel-400"><summary sid="sum-400"><span class="release__ver">4.0.0</span> <time class="release__date">8 October</time></summary><ul class="release__list" sid="list-400"><li sid="n-400-1">New home screen with today's jobs first</li><li sid="n-400-2">Dark mode</li></ul></details></section>
+
+=== base: patient-record-lazy-tabs
+context: Patient record screen in a clinic app: a header, three tab links and three panes, where the lab results pane shows a loading line until the tab is opened for the first time.
+tags: tabs, aria-state, lazy-content, definition-list, pretty-printed
+
+--- before
+<article class="record" sid="record">
+  <header class="record__head" sid="rec-head">
+    <h2 sid="rec-name">Ahmed Siddiqui</h2>
+    <p class="record__meta" sid="rec-meta">Born 14 March 1971, patient 20417</p>
+  </header>
+  <ul class="tabbar" role="tablist" sid="tabbar">
+    <li role="presentation" sid="ti-summary"><a href="#summary" class="tabbar__link is-selected" role="tab" aria-selected="true" data-target="summary" sid="tl-summary">Summary</a></li>
+    <li role="presentation" sid="ti-meds"><a href="#meds" class="tabbar__link" role="tab" aria-selected="false" data-target="meds" sid="tl-meds">Medications</a></li>
+    <li role="presentation" sid="ti-labs"><a href="#labs" class="tabbar__link" role="tab" aria-selected="false" data-target="labs" sid="tl-labs">Lab results</a></li>
+  </ul>
+  <div class="panes" sid="panes">
+    <section class="pane is-visible" role="tabpanel" data-pane="summary" sid="pane-summary">
+      <dl class="facts" sid="facts">
+        <dt sid="k-allergy">Allergies</dt><dd sid="v-allergy">Penicillin</dd>
+        <dt sid="k-bp">Blood pressure</dt><dd sid="v-bp">128/82 mmHg</dd>
+        <dt sid="k-last">Last visit</dt><dd sid="v-last">2 November</dd>
+      </dl>
+    </section>
+    <section class="pane" role="tabpanel" data-pane="meds" hidden sid="pane-meds">
+      <ul class="meds" sid="meds">
+        <li sid="med-1">Lisinopril 10 mg, once daily</li>
+        <li sid="med-2">Metformin 500 mg, twice daily</li>
+      </ul>
+    </section>
+    <section class="pane" role="tabpanel" data-pane="labs" hidden data-loaded="false" sid="pane-labs">
+      <p class="pane__loading" sid="labs-loading">Loading lab results...</p>
+    </section>
+  </div>
+</article>
+
+--- edit: open-labs-first-time
+kind: class-toggle, attr-change, replace-subtree, multi
+actor: user
+note: Opens the Lab results tab for the first time: the tab and pane states flip, the pane is marked loaded, and the loading line is replaced by a results table.
+---
+<article class="record" sid="record">
+  <header class="record__head" sid="rec-head">
+    <h2 sid="rec-name">Ahmed Siddiqui</h2>
+    <p class="record__meta" sid="rec-meta">Born 14 March 1971, patient 20417</p>
+  </header>
+  <ul class="tabbar" role="tablist" sid="tabbar">
+    <li role="presentation" sid="ti-summary"><a href="#summary" class="tabbar__link" role="tab" aria-selected="false" data-target="summary" sid="tl-summary">Summary</a></li>
+    <li role="presentation" sid="ti-meds"><a href="#meds" class="tabbar__link" role="tab" aria-selected="false" data-target="meds" sid="tl-meds">Medications</a></li>
+    <li role="presentation" sid="ti-labs"><a href="#labs" class="tabbar__link is-selected" role="tab" aria-selected="true" data-target="labs" sid="tl-labs">Lab results</a></li>
+  </ul>
+  <div class="panes" sid="panes">
+    <section class="pane" role="tabpanel" data-pane="summary" hidden sid="pane-summary">
+      <dl class="facts" sid="facts">
+        <dt sid="k-allergy">Allergies</dt><dd sid="v-allergy">Penicillin</dd>
+        <dt sid="k-bp">Blood pressure</dt><dd sid="v-bp">128/82 mmHg</dd>
+        <dt sid="k-last">Last visit</dt><dd sid="v-last">2 November</dd>
+      </dl>
+    </section>
+    <section class="pane" role="tabpanel" data-pane="meds" hidden sid="pane-meds">
+      <ul class="meds" sid="meds">
+        <li sid="med-1">Lisinopril 10 mg, once daily</li>
+        <li sid="med-2">Metformin 500 mg, twice daily</li>
+      </ul>
+    </section>
+    <section class="pane is-visible" role="tabpanel" data-pane="labs" data-loaded="true" sid="pane-labs">
+      <table class="labs" sid="labs-table"><tbody><tr sid="lab-1"><td>HbA1c</td><td>6.8 %</td></tr><tr sid="lab-2"><td>LDL cholesterol</td><td>2.9 mmol/L</td></tr></tbody></table>
+    </section>
+  </div>
+</article>
+
+--- edit: open-meds-tab
+kind: class-toggle, attr-change
+actor: user
+note: Opens the Medications tab: the Summary tab and pane are deselected and hidden, and the Medications tab and pane are shown.
+---
+<article class="record" sid="record">
+  <header class="record__head" sid="rec-head">
+    <h2 sid="rec-name">Ahmed Siddiqui</h2>
+    <p class="record__meta" sid="rec-meta">Born 14 March 1971, patient 20417</p>
+  </header>
+  <ul class="tabbar" role="tablist" sid="tabbar">
+    <li role="presentation" sid="ti-summary"><a href="#summary" class="tabbar__link" role="tab" aria-selected="false" data-target="summary" sid="tl-summary">Summary</a></li>
+    <li role="presentation" sid="ti-meds"><a href="#meds" class="tabbar__link is-selected" role="tab" aria-selected="true" data-target="meds" sid="tl-meds">Medications</a></li>
+    <li role="presentation" sid="ti-labs"><a href="#labs" class="tabbar__link" role="tab" aria-selected="false" data-target="labs" sid="tl-labs">Lab results</a></li>
+  </ul>
+  <div class="panes" sid="panes">
+    <section class="pane" role="tabpanel" data-pane="summary" hidden sid="pane-summary">
+      <dl class="facts" sid="facts">
+        <dt sid="k-allergy">Allergies</dt><dd sid="v-allergy">Penicillin</dd>
+        <dt sid="k-bp">Blood pressure</dt><dd sid="v-bp">128/82 mmHg</dd>
+        <dt sid="k-last">Last visit</dt><dd sid="v-last">2 November</dd>
+      </dl>
+    </section>
+    <section class="pane is-visible" role="tabpanel" data-pane="meds" sid="pane-meds">
+      <ul class="meds" sid="meds">
+        <li sid="med-1">Lisinopril 10 mg, once daily</li>
+        <li sid="med-2">Metformin 500 mg, twice daily</li>
+      </ul>
+    </section>
+    <section class="pane" role="tabpanel" data-pane="labs" hidden data-loaded="false" sid="pane-labs">
+      <p class="pane__loading" sid="labs-loading">Loading lab results...</p>
+    </section>
+  </div>
+</article>
+
+--- edit: nurse-edits-blood-pressure
+kind: text-edit
+actor: user
+note: The nurse types a new blood pressure reading, 124/80 mmHg, over the old one in the summary.
+---
+<article class="record" sid="record">
+  <header class="record__head" sid="rec-head">
+    <h2 sid="rec-name">Ahmed Siddiqui</h2>
+    <p class="record__meta" sid="rec-meta">Born 14 March 1971, patient 20417</p>
+  </header>
+  <ul class="tabbar" role="tablist" sid="tabbar">
+    <li role="presentation" sid="ti-summary"><a href="#summary" class="tabbar__link is-selected" role="tab" aria-selected="true" data-target="summary" sid="tl-summary">Summary</a></li>
+    <li role="presentation" sid="ti-meds"><a href="#meds" class="tabbar__link" role="tab" aria-selected="false" data-target="meds" sid="tl-meds">Medications</a></li>
+    <li role="presentation" sid="ti-labs"><a href="#labs" class="tabbar__link" role="tab" aria-selected="false" data-target="labs" sid="tl-labs">Lab results</a></li>
+  </ul>
+  <div class="panes" sid="panes">
+    <section class="pane is-visible" role="tabpanel" data-pane="summary" sid="pane-summary">
+      <dl class="facts" sid="facts">
+        <dt sid="k-allergy">Allergies</dt><dd sid="v-allergy">Penicillin</dd>
+        <dt sid="k-bp">Blood pressure</dt><dd sid="v-bp">124/80 mmHg</dd>
+        <dt sid="k-last">Last visit</dt><dd sid="v-last">2 November</dd>
+      </dl>
+    </section>
+    <section class="pane" role="tabpanel" data-pane="meds" hidden sid="pane-meds">
+      <ul class="meds" sid="meds">
+        <li sid="med-1">Lisinopril 10 mg, once daily</li>
+        <li sid="med-2">Metformin 500 mg, twice daily</li>
+      </ul>
+    </section>
+    <section class="pane" role="tabpanel" data-pane="labs" hidden data-loaded="false" sid="pane-labs">
+      <p class="pane__loading" sid="labs-loading">Loading lab results...</p>
+    </section>
+  </div>
+</article>
+
+--- edit: pharmacy-sync-adds-medication
+kind: insert-element
+actor: app
+note: A pharmacy sync adds a third medication to the hidden Medications list.
+---
+<article class="record" sid="record">
+  <header class="record__head" sid="rec-head">
+    <h2 sid="rec-name">Ahmed Siddiqui</h2>
+    <p class="record__meta" sid="rec-meta">Born 14 March 1971, patient 20417</p>
+  </header>
+  <ul class="tabbar" role="tablist" sid="tabbar">
+    <li role="presentation" sid="ti-summary"><a href="#summary" class="tabbar__link is-selected" role="tab" aria-selected="true" data-target="summary" sid="tl-summary">Summary</a></li>
+    <li role="presentation" sid="ti-meds"><a href="#meds" class="tabbar__link" role="tab" aria-selected="false" data-target="meds" sid="tl-meds">Medications</a></li>
+    <li role="presentation" sid="ti-labs"><a href="#labs" class="tabbar__link" role="tab" aria-selected="false" data-target="labs" sid="tl-labs">Lab results</a></li>
+  </ul>
+  <div class="panes" sid="panes">
+    <section class="pane is-visible" role="tabpanel" data-pane="summary" sid="pane-summary">
+      <dl class="facts" sid="facts">
+        <dt sid="k-allergy">Allergies</dt><dd sid="v-allergy">Penicillin</dd>
+        <dt sid="k-bp">Blood pressure</dt><dd sid="v-bp">128/82 mmHg</dd>
+        <dt sid="k-last">Last visit</dt><dd sid="v-last">2 November</dd>
+      </dl>
+    </section>
+    <section class="pane" role="tabpanel" data-pane="meds" hidden sid="pane-meds">
+      <ul class="meds" sid="meds">
+        <li sid="med-1">Lisinopril 10 mg, once daily</li>
+        <li sid="med-2">Metformin 500 mg, twice daily</li>
+        <li sid="med-3">Atorvastatin 20 mg, at night</li>
+      </ul>
+    </section>
+    <section class="pane" role="tabpanel" data-pane="labs" hidden data-loaded="false" sid="pane-labs">
+      <p class="pane__loading" sid="labs-loading">Loading lab results...</p>
+    </section>
+  </div>
+</article>
+
+--- edit: agent-wrap-fact-pairs
+kind: wrap, text-edit
+actor: agent
+note: An agent wraps each term and its description in a div with a facts__row class and rewords the Blood pressure label.
+---
+<article class="record" sid="record">
+  <header class="record__head" sid="rec-head">
+    <h2 sid="rec-name">Ahmed Siddiqui</h2>
+    <p class="record__meta" sid="rec-meta">Born 14 March 1971, patient 20417</p>
+  </header>
+  <ul class="tabbar" role="tablist" sid="tabbar">
+    <li role="presentation" sid="ti-summary"><a href="#summary" class="tabbar__link is-selected" role="tab" aria-selected="true" data-target="summary" sid="tl-summary">Summary</a></li>
+    <li role="presentation" sid="ti-meds"><a href="#meds" class="tabbar__link" role="tab" aria-selected="false" data-target="meds" sid="tl-meds">Medications</a></li>
+    <li role="presentation" sid="ti-labs"><a href="#labs" class="tabbar__link" role="tab" aria-selected="false" data-target="labs" sid="tl-labs">Lab results</a></li>
+  </ul>
+  <div class="panes" sid="panes">
+    <section class="pane is-visible" role="tabpanel" data-pane="summary" sid="pane-summary">
+      <dl class="facts" sid="facts">
+        <div class="facts__row" sid="row-allergy"><dt sid="k-allergy">Allergies</dt><dd sid="v-allergy">Penicillin</dd></div>
+        <div class="facts__row" sid="row-bp"><dt sid="k-bp">Blood pressure (latest)</dt><dd sid="v-bp">128/82 mmHg</dd></div>
+        <div class="facts__row" sid="row-last"><dt sid="k-last">Last visit</dt><dd sid="v-last">2 November</dd></div>
+      </dl>
+    </section>
+    <section class="pane" role="tabpanel" data-pane="meds" hidden sid="pane-meds">
+      <ul class="meds" sid="meds">
+        <li sid="med-1">Lisinopril 10 mg, once daily</li>
+        <li sid="med-2">Metformin 500 mg, twice daily</li>
+      </ul>
+    </section>
+    <section class="pane" role="tabpanel" data-pane="labs" hidden data-loaded="false" sid="pane-labs">
+      <p class="pane__loading" sid="labs-loading">Loading lab results...</p>
+    </section>
+  </div>
+</article>
+
+--- edit: editor-hidden-attribute-to-class
+kind: attr-change, class-toggle
+actor: editor
+note: A developer replaces the hidden attribute on the Medications and Lab results panes with an is-hidden class.
+---
+<article class="record" sid="record">
+  <header class="record__head" sid="rec-head">
+    <h2 sid="rec-name">Ahmed Siddiqui</h2>
+    <p class="record__meta" sid="rec-meta">Born 14 March 1971, patient 20417</p>
+  </header>
+  <ul class="tabbar" role="tablist" sid="tabbar">
+    <li role="presentation" sid="ti-summary"><a href="#summary" class="tabbar__link is-selected" role="tab" aria-selected="true" data-target="summary" sid="tl-summary">Summary</a></li>
+    <li role="presentation" sid="ti-meds"><a href="#meds" class="tabbar__link" role="tab" aria-selected="false" data-target="meds" sid="tl-meds">Medications</a></li>
+    <li role="presentation" sid="ti-labs"><a href="#labs" class="tabbar__link" role="tab" aria-selected="false" data-target="labs" sid="tl-labs">Lab results</a></li>
+  </ul>
+  <div class="panes" sid="panes">
+    <section class="pane is-visible" role="tabpanel" data-pane="summary" sid="pane-summary">
+      <dl class="facts" sid="facts">
+        <dt sid="k-allergy">Allergies</dt><dd sid="v-allergy">Penicillin</dd>
+        <dt sid="k-bp">Blood pressure</dt><dd sid="v-bp">128/82 mmHg</dd>
+        <dt sid="k-last">Last visit</dt><dd sid="v-last">2 November</dd>
+      </dl>
+    </section>
+    <section class="pane is-hidden" role="tabpanel" data-pane="meds" sid="pane-meds">
+      <ul class="meds" sid="meds">
+        <li sid="med-1">Lisinopril 10 mg, once daily</li>
+        <li sid="med-2">Metformin 500 mg, twice daily</li>
+      </ul>
+    </section>
+    <section class="pane is-hidden" role="tabpanel" data-pane="labs" data-loaded="false" sid="pane-labs">
+      <p class="pane__loading" sid="labs-loading">Loading lab results...</p>
+    </section>
+  </div>
+</article>
+
+--- both: nurse-edits-blood-pressure + pharmacy-sync-adds-medication
+<article class="record" sid="record">
+  <header class="record__head" sid="rec-head">
+    <h2 sid="rec-name">Ahmed Siddiqui</h2>
+    <p class="record__meta" sid="rec-meta">Born 14 March 1971, patient 20417</p>
+  </header>
+  <ul class="tabbar" role="tablist" sid="tabbar">
+    <li role="presentation" sid="ti-summary"><a href="#summary" class="tabbar__link is-selected" role="tab" aria-selected="true" data-target="summary" sid="tl-summary">Summary</a></li>
+    <li role="presentation" sid="ti-meds"><a href="#meds" class="tabbar__link" role="tab" aria-selected="false" data-target="meds" sid="tl-meds">Medications</a></li>
+    <li role="presentation" sid="ti-labs"><a href="#labs" class="tabbar__link" role="tab" aria-selected="false" data-target="labs" sid="tl-labs">Lab results</a></li>
+  </ul>
+  <div class="panes" sid="panes">
+    <section class="pane is-visible" role="tabpanel" data-pane="summary" sid="pane-summary">
+      <dl class="facts" sid="facts">
+        <dt sid="k-allergy">Allergies</dt><dd sid="v-allergy">Penicillin</dd>
+        <dt sid="k-bp">Blood pressure</dt><dd sid="v-bp">124/80 mmHg</dd>
+        <dt sid="k-last">Last visit</dt><dd sid="v-last">2 November</dd>
+      </dl>
+    </section>
+    <section class="pane" role="tabpanel" data-pane="meds" hidden sid="pane-meds">
+      <ul class="meds" sid="meds">
+        <li sid="med-1">Lisinopril 10 mg, once daily</li>
+        <li sid="med-2">Metformin 500 mg, twice daily</li>
+        <li sid="med-3">Atorvastatin 20 mg, at night</li>
+      </ul>
+    </section>
+    <section class="pane" role="tabpanel" data-pane="labs" hidden data-loaded="false" sid="pane-labs">
+      <p class="pane__loading" sid="labs-loading">Loading lab results...</p>
+    </section>
+  </div>
+</article>
+
+=== base: help-centre-nested-details
+context: Help centre page for a software product: three topics as details elements, each containing two question details that open independently.
+tags: accordion, details, nested-lists, near-identical-siblings, compact
+
+--- before
+<div class="help" sid="help"><h2 sid="help-title">Help centre</h2><details class="topic" open sid="topic-billing"><summary sid="sum-billing">Billing</summary><details class="question" sid="q-invoices"><summary sid="s-invoices">Where do I find my invoices?</summary><p sid="a-invoices">Open Settings, then Billing, then Invoices. Each invoice can be downloaded as a PDF.</p></details><details class="question" sid="q-refunds"><summary sid="s-refunds">How do refunds work?</summary><p sid="a-refunds">Refunds go back to the original card within 5 to 10 business days.</p></details></details><details class="topic" sid="topic-account"><summary sid="sum-account">Account</summary><details class="question" sid="q-password"><summary sid="s-password">How do I change my password?</summary><p sid="a-password">Open Settings, then Security, then choose Change password.</p></details><details class="question" sid="q-2fa"><summary sid="s-2fa">How do I turn on two-factor sign-in?</summary><p sid="a-2fa">Open Settings, then Security, then choose Two-factor sign-in.</p></details></details><details class="topic" sid="topic-teams"><summary sid="sum-teams">Teams</summary><details class="question" sid="q-invite"><summary sid="s-invite">How do I invite a teammate?</summary><p sid="a-invite">Open Settings, then Team, then choose Invite member.</p></details><details class="question" sid="q-roles"><summary sid="s-roles">What can each role do?</summary><p sid="a-roles">Open Settings, then Team, then choose a role for each member.</p></details></details></div>
+
+--- edit: open-refunds-question
+kind: attr-change
+actor: user
+note: Opens the refunds question inside the Billing topic by adding the open attribute.
+---
+<div class="help" sid="help"><h2 sid="help-title">Help centre</h2><details class="topic" open sid="topic-billing"><summary sid="sum-billing">Billing</summary><details class="question" sid="q-invoices"><summary sid="s-invoices">Where do I find my invoices?</summary><p sid="a-invoices">Open Settings, then Billing, then Invoices. Each invoice can be downloaded as a PDF.</p></details><details class="question" open sid="q-refunds"><summary sid="s-refunds">How do refunds work?</summary><p sid="a-refunds">Refunds go back to the original card within 5 to 10 business days.</p></details></details><details class="topic" sid="topic-account"><summary sid="sum-account">Account</summary><details class="question" sid="q-password"><summary sid="s-password">How do I change my password?</summary><p sid="a-password">Open Settings, then Security, then choose Change password.</p></details><details class="question" sid="q-2fa"><summary sid="s-2fa">How do I turn on two-factor sign-in?</summary><p sid="a-2fa">Open Settings, then Security, then choose Two-factor sign-in.</p></details></details><details class="topic" sid="topic-teams"><summary sid="sum-teams">Teams</summary><details class="question" sid="q-invite"><summary sid="s-invite">How do I invite a teammate?</summary><p sid="a-invite">Open Settings, then Team, then choose Invite member.</p></details><details class="question" sid="q-roles"><summary sid="s-roles">What can each role do?</summary><p sid="a-roles">Open Settings, then Team, then choose a role for each member.</p></details></details></div>
+
+--- edit: open-account-and-2fa
+kind: attr-change
+actor: user
+note: Opens the Account topic and then its two-factor question, so both get the open attribute.
+---
+<div class="help" sid="help"><h2 sid="help-title">Help centre</h2><details class="topic" open sid="topic-billing"><summary sid="sum-billing">Billing</summary><details class="question" sid="q-invoices"><summary sid="s-invoices">Where do I find my invoices?</summary><p sid="a-invoices">Open Settings, then Billing, then Invoices. Each invoice can be downloaded as a PDF.</p></details><details class="question" sid="q-refunds"><summary sid="s-refunds">How do refunds work?</summary><p sid="a-refunds">Refunds go back to the original card within 5 to 10 business days.</p></details></details><details class="topic" open sid="topic-account"><summary sid="sum-account">Account</summary><details class="question" sid="q-password"><summary sid="s-password">How do I change my password?</summary><p sid="a-password">Open Settings, then Security, then choose Change password.</p></details><details class="question" open sid="q-2fa"><summary sid="s-2fa">How do I turn on two-factor sign-in?</summary><p sid="a-2fa">Open Settings, then Security, then choose Two-factor sign-in.</p></details></details><details class="topic" sid="topic-teams"><summary sid="sum-teams">Teams</summary><details class="question" sid="q-invite"><summary sid="s-invite">How do I invite a teammate?</summary><p sid="a-invite">Open Settings, then Team, then choose Invite member.</p></details><details class="question" sid="q-roles"><summary sid="s-roles">What can each role do?</summary><p sid="a-roles">Open Settings, then Team, then choose a role for each member.</p></details></details></div>
+
+--- edit: collapse-billing-topic
+kind: attr-change
+actor: user
+note: Closes the Billing topic by removing its open attribute, while its questions keep their own state.
+---
+<div class="help" sid="help"><h2 sid="help-title">Help centre</h2><details class="topic" sid="topic-billing"><summary sid="sum-billing">Billing</summary><details class="question" sid="q-invoices"><summary sid="s-invoices">Where do I find my invoices?</summary><p sid="a-invoices">Open Settings, then Billing, then Invoices. Each invoice can be downloaded as a PDF.</p></details><details class="question" sid="q-refunds"><summary sid="s-refunds">How do refunds work?</summary><p sid="a-refunds">Refunds go back to the original card within 5 to 10 business days.</p></details></details><details class="topic" sid="topic-account"><summary sid="sum-account">Account</summary><details class="question" sid="q-password"><summary sid="s-password">How do I change my password?</summary><p sid="a-password">Open Settings, then Security, then choose Change password.</p></details><details class="question" sid="q-2fa"><summary sid="s-2fa">How do I turn on two-factor sign-in?</summary><p sid="a-2fa">Open Settings, then Security, then choose Two-factor sign-in.</p></details></details><details class="topic" sid="topic-teams"><summary sid="sum-teams">Teams</summary><details class="question" sid="q-invite"><summary sid="s-invite">How do I invite a teammate?</summary><p sid="a-invite">Open Settings, then Team, then choose Invite member.</p></details><details class="question" sid="q-roles"><summary sid="s-roles">What can each role do?</summary><p sid="a-roles">Open Settings, then Team, then choose a role for each member.</p></details></details></div>
+
+--- edit: agent-add-passkey-question
+kind: insert-element, text-edit, reorder, multi
+actor: agent
+note: An agent adds a passkey question to the Account topic, renames the topic to Account and security, moves the two-factor question above the password question and extends the two-factor answer.
+---
+<div class="help" sid="help"><h2 sid="help-title">Help centre</h2><details class="topic" open sid="topic-billing"><summary sid="sum-billing">Billing</summary><details class="question" sid="q-invoices"><summary sid="s-invoices">Where do I find my invoices?</summary><p sid="a-invoices">Open Settings, then Billing, then Invoices. Each invoice can be downloaded as a PDF.</p></details><details class="question" sid="q-refunds"><summary sid="s-refunds">How do refunds work?</summary><p sid="a-refunds">Refunds go back to the original card within 5 to 10 business days.</p></details></details><details class="topic" sid="topic-account"><summary sid="sum-account">Account and security</summary><details class="question" sid="q-2fa"><summary sid="s-2fa">How do I turn on two-factor sign-in?</summary><p sid="a-2fa">Open Settings, then Security, then choose Two-factor sign-in and scan the code with an authenticator app.</p></details><details class="question" sid="q-password"><summary sid="s-password">How do I change my password?</summary><p sid="a-password">Open Settings, then Security, then choose Change password.</p></details><details class="question" sid="q-passkey"><summary sid="s-passkey">Can I sign in with a passkey?</summary><p sid="a-passkey">Open Settings, then Security, then choose Add a passkey.</p></details></details><details class="topic" sid="topic-teams"><summary sid="sum-teams">Teams</summary><details class="question" sid="q-invite"><summary sid="s-invite">How do I invite a teammate?</summary><p sid="a-invite">Open Settings, then Team, then choose Invite member.</p></details><details class="question" sid="q-roles"><summary sid="s-roles">What can each role do?</summary><p sid="a-roles">Open Settings, then Team, then choose a role for each member.</p></details></details></div>
+
+--- edit: editor-refunds-above-invoices
+kind: reorder
+actor: editor
+note: A developer moves the refunds question above the invoices question inside Billing.
+---
+<div class="help" sid="help"><h2 sid="help-title">Help centre</h2><details class="topic" open sid="topic-billing"><summary sid="sum-billing">Billing</summary><details class="question" sid="q-refunds"><summary sid="s-refunds">How do refunds work?</summary><p sid="a-refunds">Refunds go back to the original card within 5 to 10 business days.</p></details><details class="question" sid="q-invoices"><summary sid="s-invoices">Where do I find my invoices?</summary><p sid="a-invoices">Open Settings, then Billing, then Invoices. Each invoice can be downloaded as a PDF.</p></details></details><details class="topic" sid="topic-account"><summary sid="sum-account">Account</summary><details class="question" sid="q-password"><summary sid="s-password">How do I change my password?</summary><p sid="a-password">Open Settings, then Security, then choose Change password.</p></details><details class="question" sid="q-2fa"><summary sid="s-2fa">How do I turn on two-factor sign-in?</summary><p sid="a-2fa">Open Settings, then Security, then choose Two-factor sign-in.</p></details></details><details class="topic" sid="topic-teams"><summary sid="sum-teams">Teams</summary><details class="question" sid="q-invite"><summary sid="s-invite">How do I invite a teammate?</summary><p sid="a-invite">Open Settings, then Team, then choose Invite member.</p></details><details class="question" sid="q-roles"><summary sid="s-roles">What can each role do?</summary><p sid="a-roles">Open Settings, then Team, then choose a role for each member.</p></details></details></div>
+
+--- edit: hash-opens-password-question
+kind: attr-change
+actor: app
+note: The page script reads the URL hash and opens the Account topic and its password question.
+---
+<div class="help" sid="help"><h2 sid="help-title">Help centre</h2><details class="topic" open sid="topic-billing"><summary sid="sum-billing">Billing</summary><details class="question" sid="q-invoices"><summary sid="s-invoices">Where do I find my invoices?</summary><p sid="a-invoices">Open Settings, then Billing, then Invoices. Each invoice can be downloaded as a PDF.</p></details><details class="question" sid="q-refunds"><summary sid="s-refunds">How do refunds work?</summary><p sid="a-refunds">Refunds go back to the original card within 5 to 10 business days.</p></details></details><details class="topic" open sid="topic-account"><summary sid="sum-account">Account</summary><details class="question" open sid="q-password"><summary sid="s-password">How do I change my password?</summary><p sid="a-password">Open Settings, then Security, then choose Change password.</p></details><details class="question" sid="q-2fa"><summary sid="s-2fa">How do I turn on two-factor sign-in?</summary><p sid="a-2fa">Open Settings, then Security, then choose Two-factor sign-in.</p></details></details><details class="topic" sid="topic-teams"><summary sid="sum-teams">Teams</summary><details class="question" sid="q-invite"><summary sid="s-invite">How do I invite a teammate?</summary><p sid="a-invite">Open Settings, then Team, then choose Invite member.</p></details><details class="question" sid="q-roles"><summary sid="s-roles">What can each role do?</summary><p sid="a-roles">Open Settings, then Team, then choose a role for each member.</p></details></details></div>
+
+--- both: open-refunds-question + hash-opens-password-question
+<div class="help" sid="help"><h2 sid="help-title">Help centre</h2><details class="topic" open sid="topic-billing"><summary sid="sum-billing">Billing</summary><details class="question" sid="q-invoices"><summary sid="s-invoices">Where do I find my invoices?</summary><p sid="a-invoices">Open Settings, then Billing, then Invoices. Each invoice can be downloaded as a PDF.</p></details><details class="question" open sid="q-refunds"><summary sid="s-refunds">How do refunds work?</summary><p sid="a-refunds">Refunds go back to the original card within 5 to 10 business days.</p></details></details><details class="topic" open sid="topic-account"><summary sid="sum-account">Account</summary><details class="question" open sid="q-password"><summary sid="s-password">How do I change my password?</summary><p sid="a-password">Open Settings, then Security, then choose Change password.</p></details><details class="question" sid="q-2fa"><summary sid="s-2fa">How do I turn on two-factor sign-in?</summary><p sid="a-2fa">Open Settings, then Security, then choose Two-factor sign-in.</p></details></details><details class="topic" sid="topic-teams"><summary sid="sum-teams">Teams</summary><details class="question" sid="q-invite"><summary sid="s-invite">How do I invite a teammate?</summary><p sid="a-invite">Open Settings, then Team, then choose Invite member.</p></details><details class="question" sid="q-roles"><summary sid="s-roles">What can each role do?</summary><p sid="a-roles">Open Settings, then Team, then choose a role for each member.</p></details></details></div>

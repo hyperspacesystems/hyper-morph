@@ -1,0 +1,676 @@
+=== base: party-planner-hidden-json-state
+context: Planner app that keeps its whole state as JSON in a hidden input (inside an attribute value with quote entities) and also in visible fields, so every change appears twice.
+tags: forms, form-state, hidden-inputs, json-in-attribute, mirrored-content, derived-values, clay-style, pretty-printed
+
+--- before
+<form class="planner" sap persist sid="planner">
+  <input type="hidden" name="state" value="{&quot;step&quot;:2,&quot;guests&quot;:[&quot;Aiko&quot;,&quot;Ben&quot;],&quot;budget&quot;:1500}" sid="state">
+  <h2>Dinner party planner</h2>
+  <p class="planner__step" sid="stepline">Step 2 of 4</p>
+  <label class="field" sid="f-budget"><span>Budget ($)</span><input type="number" name="budget" value="1500" step="50"></label>
+  <ul class="guests" sid="guests">
+    <li class="guest" sid="g-g1"><input type="text" name="guest" value="Aiko" placeholder="Guest name"><input type="hidden" name="guest_id" value="g1"></li>
+    <li class="guest" sid="g-g2"><input type="text" name="guest" value="Ben" placeholder="Guest name"><input type="hidden" name="guest_id" value="g2"></li>
+  </ul>
+  <button type="button" class="btn" sid="add-guest">Add guest</button>
+  <p class="summary" sid="summary"><output>2</output> guests, $750 per head</p>
+</form>
+
+--- edit: add-guest-clara
+kind: insert-element, form-state, text-edit, multi
+actor: user
+note: Adds a guest and types "Clara"; the new row, the hidden JSON list and the summary all change.
+---
+<form class="planner" sap persist sid="planner">
+  <input type="hidden" name="state" value="{&quot;step&quot;:2,&quot;guests&quot;:[&quot;Aiko&quot;,&quot;Ben&quot;,&quot;Clara&quot;],&quot;budget&quot;:1500}" sid="state">
+  <h2>Dinner party planner</h2>
+  <p class="planner__step" sid="stepline">Step 2 of 4</p>
+  <label class="field" sid="f-budget"><span>Budget ($)</span><input type="number" name="budget" value="1500" step="50"></label>
+  <ul class="guests" sid="guests">
+    <li class="guest" sid="g-g1"><input type="text" name="guest" value="Aiko" placeholder="Guest name"><input type="hidden" name="guest_id" value="g1"></li>
+    <li class="guest" sid="g-g2"><input type="text" name="guest" value="Ben" placeholder="Guest name"><input type="hidden" name="guest_id" value="g2"></li>
+    <li class="guest" sid="g-g3"><input type="text" name="guest" value="Clara" placeholder="Guest name"><input type="hidden" name="guest_id" value="g3"></li>
+  </ul>
+  <button type="button" class="btn" sid="add-guest">Add guest</button>
+  <p class="summary" sid="summary"><output>3</output> guests, $500 per head</p>
+</form>
+
+--- edit: budget-two-thousand
+kind: form-state, text-edit
+actor: user
+note: Changes the budget to 2000; the hidden JSON and the per-head amount change.
+---
+<form class="planner" sap persist sid="planner">
+  <input type="hidden" name="state" value="{&quot;step&quot;:2,&quot;guests&quot;:[&quot;Aiko&quot;,&quot;Ben&quot;],&quot;budget&quot;:2000}" sid="state">
+  <h2>Dinner party planner</h2>
+  <p class="planner__step" sid="stepline">Step 2 of 4</p>
+  <label class="field" sid="f-budget"><span>Budget ($)</span><input type="number" name="budget" value="2000" step="50"></label>
+  <ul class="guests" sid="guests">
+    <li class="guest" sid="g-g1"><input type="text" name="guest" value="Aiko" placeholder="Guest name"><input type="hidden" name="guest_id" value="g1"></li>
+    <li class="guest" sid="g-g2"><input type="text" name="guest" value="Ben" placeholder="Guest name"><input type="hidden" name="guest_id" value="g2"></li>
+  </ul>
+  <button type="button" class="btn" sid="add-guest">Add guest</button>
+  <p class="summary" sid="summary"><output>2</output> guests, $1000 per head</p>
+</form>
+
+--- edit: remove-ben
+kind: delete-element, text-edit
+actor: user
+note: Removes Ben; the JSON, the guest list and the summary change.
+---
+<form class="planner" sap persist sid="planner">
+  <input type="hidden" name="state" value="{&quot;step&quot;:2,&quot;guests&quot;:[&quot;Aiko&quot;],&quot;budget&quot;:1500}" sid="state">
+  <h2>Dinner party planner</h2>
+  <p class="planner__step" sid="stepline">Step 2 of 4</p>
+  <label class="field" sid="f-budget"><span>Budget ($)</span><input type="number" name="budget" value="1500" step="50"></label>
+  <ul class="guests" sid="guests">
+    <li class="guest" sid="g-g1"><input type="text" name="guest" value="Aiko" placeholder="Guest name"><input type="hidden" name="guest_id" value="g1"></li>
+  </ul>
+  <button type="button" class="btn" sid="add-guest">Add guest</button>
+  <p class="summary" sid="summary"><output>1</output> guest, $1500 per head</p>
+</form>
+
+--- edit: app-advance-step
+kind: form-state, text-edit
+actor: app
+note: The app moves on to step 3; only the step inside the JSON and the step line change.
+---
+<form class="planner" sap persist sid="planner">
+  <input type="hidden" name="state" value="{&quot;step&quot;:3,&quot;guests&quot;:[&quot;Aiko&quot;,&quot;Ben&quot;],&quot;budget&quot;:1500}" sid="state">
+  <h2>Dinner party planner</h2>
+  <p class="planner__step" sid="stepline">Step 3 of 4</p>
+  <label class="field" sid="f-budget"><span>Budget ($)</span><input type="number" name="budget" value="1500" step="50"></label>
+  <ul class="guests" sid="guests">
+    <li class="guest" sid="g-g1"><input type="text" name="guest" value="Aiko" placeholder="Guest name"><input type="hidden" name="guest_id" value="g1"></li>
+    <li class="guest" sid="g-g2"><input type="text" name="guest" value="Ben" placeholder="Guest name"><input type="hidden" name="guest_id" value="g2"></li>
+  </ul>
+  <button type="button" class="btn" sid="add-guest">Add guest</button>
+  <p class="summary" sid="summary"><output>2</output> guests, $750 per head</p>
+</form>
+
+--- edit: agent-pretty-json
+kind: reformat, attr-change
+actor: agent
+note: An agent re-serialises the JSON in the hidden input with spaces after colons and commas.
+---
+<form class="planner" sap persist sid="planner">
+  <input type="hidden" name="state" value="{&quot;step&quot;: 2, &quot;guests&quot;: [&quot;Aiko&quot;, &quot;Ben&quot;], &quot;budget&quot;: 1500}" sid="state">
+  <h2>Dinner party planner</h2>
+  <p class="planner__step" sid="stepline">Step 2 of 4</p>
+  <label class="field" sid="f-budget"><span>Budget ($)</span><input type="number" name="budget" value="1500" step="50"></label>
+  <ul class="guests" sid="guests">
+    <li class="guest" sid="g-g1"><input type="text" name="guest" value="Aiko" placeholder="Guest name"><input type="hidden" name="guest_id" value="g1"></li>
+    <li class="guest" sid="g-g2"><input type="text" name="guest" value="Ben" placeholder="Guest name"><input type="hidden" name="guest_id" value="g2"></li>
+  </ul>
+  <button type="button" class="btn" sid="add-guest">Add guest</button>
+  <p class="summary" sid="summary"><output>2</output> guests, $750 per head</p>
+</form>
+
+--- edit: editor-ben-first
+kind: reorder
+actor: editor
+note: An editor moves Ben above Aiko in the guest list; the JSON order is left alone.
+---
+<form class="planner" sap persist sid="planner">
+  <input type="hidden" name="state" value="{&quot;step&quot;:2,&quot;guests&quot;:[&quot;Aiko&quot;,&quot;Ben&quot;],&quot;budget&quot;:1500}" sid="state">
+  <h2>Dinner party planner</h2>
+  <p class="planner__step" sid="stepline">Step 2 of 4</p>
+  <label class="field" sid="f-budget"><span>Budget ($)</span><input type="number" name="budget" value="1500" step="50"></label>
+  <ul class="guests" sid="guests">
+    <li class="guest" sid="g-g2"><input type="text" name="guest" value="Ben" placeholder="Guest name"><input type="hidden" name="guest_id" value="g2"></li>
+    <li class="guest" sid="g-g1"><input type="text" name="guest" value="Aiko" placeholder="Guest name"><input type="hidden" name="guest_id" value="g1"></li>
+  </ul>
+  <button type="button" class="btn" sid="add-guest">Add guest</button>
+  <p class="summary" sid="summary"><output>2</output> guests, $750 per head</p>
+</form>
+
+--- both: budget-two-thousand + app-advance-step
+<form class="planner" sap persist sid="planner">
+  <input type="hidden" name="state" value="{&quot;step&quot;:3,&quot;guests&quot;:[&quot;Aiko&quot;,&quot;Ben&quot;],&quot;budget&quot;:2000}" sid="state">
+  <h2>Dinner party planner</h2>
+  <p class="planner__step" sid="stepline">Step 3 of 4</p>
+  <label class="field" sid="f-budget"><span>Budget ($)</span><input type="number" name="budget" value="2000" step="50"></label>
+  <ul class="guests" sid="guests">
+    <li class="guest" sid="g-g1"><input type="text" name="guest" value="Aiko" placeholder="Guest name"><input type="hidden" name="guest_id" value="g1"></li>
+    <li class="guest" sid="g-g2"><input type="text" name="guest" value="Ben" placeholder="Guest name"><input type="hidden" name="guest_id" value="g2"></li>
+  </ul>
+  <button type="button" class="btn" sid="add-guest">Add guest</button>
+  <p class="summary" sid="summary"><output>2</output> guests, $1000 per head</p>
+</form>
+
+=== base: enrolment-boolean-attribute-styles
+context: Course enrolment form in which the same boolean attributes (checked, disabled, readonly, required) are written three different ways by different tools: bare, empty string and name equals name.
+tags: forms, form-state, boolean-attributes, disabled-state, repeated-siblings, pretty-printed
+
+--- before
+<form class="enrol" sid="enrol">
+  <fieldset sid="student"><legend>Student</legend>
+    <label class="field" sid="f-id"><span>Student ID</span><input type="text" name="sid" value="S-20418" readonly="readonly"></label>
+    <label class="field" sid="f-name"><span>Name</span><input type="text" name="name" value="Dimitri Volkov" required></label>
+    <label class="field" sid="f-email"><span>Email</span><input type="email" name="email" value="d.volkov@uni.example" required=""></label>
+  </fieldset>
+  <fieldset sid="modules"><legend>Modules</legend>
+    <label class="check" sid="m-chem"><input type="checkbox" name="mod" value="chem101" checked="checked"> Chemistry 101</label>
+    <label class="check" sid="m-lab"><input type="checkbox" name="mod" value="lab110" checked=""> Laboratory skills</label>
+    <label class="check" sid="m-stats"><input type="checkbox" name="mod" value="stat120" checked> Statistics</label>
+    <label class="check" sid="m-ethics"><input type="checkbox" name="mod" value="eth200" disabled="disabled"> Research ethics (full)</label>
+    <label class="check" sid="m-seminar"><input type="checkbox" name="mod" value="sem300" disabled=""> Seminar (opens in May)</label>
+    <label class="check" sid="m-field"><input type="checkbox" name="mod" value="fld210" disabled> Field trip (closed)</label>
+  </fieldset>
+  <label class="check" sid="agree"><input type="checkbox" name="agree" required> I confirm these details</label>
+  <button type="submit" class="btn" sid="submit" disabled="disabled">Enrol</button>
+</form>
+
+--- edit: agree-and-submit
+kind: form-state, attr-change
+actor: user
+note: Ticks the confirmation box (written as checked="") and the Enrol button loses its disabled attribute.
+---
+<form class="enrol" sid="enrol">
+  <fieldset sid="student"><legend>Student</legend>
+    <label class="field" sid="f-id"><span>Student ID</span><input type="text" name="sid" value="S-20418" readonly="readonly"></label>
+    <label class="field" sid="f-name"><span>Name</span><input type="text" name="name" value="Dimitri Volkov" required></label>
+    <label class="field" sid="f-email"><span>Email</span><input type="email" name="email" value="d.volkov@uni.example" required=""></label>
+  </fieldset>
+  <fieldset sid="modules"><legend>Modules</legend>
+    <label class="check" sid="m-chem"><input type="checkbox" name="mod" value="chem101" checked="checked"> Chemistry 101</label>
+    <label class="check" sid="m-lab"><input type="checkbox" name="mod" value="lab110" checked=""> Laboratory skills</label>
+    <label class="check" sid="m-stats"><input type="checkbox" name="mod" value="stat120" checked> Statistics</label>
+    <label class="check" sid="m-ethics"><input type="checkbox" name="mod" value="eth200" disabled="disabled"> Research ethics (full)</label>
+    <label class="check" sid="m-seminar"><input type="checkbox" name="mod" value="sem300" disabled=""> Seminar (opens in May)</label>
+    <label class="check" sid="m-field"><input type="checkbox" name="mod" value="fld210" disabled> Field trip (closed)</label>
+  </fieldset>
+  <label class="check" sid="agree"><input type="checkbox" name="agree" required checked=""> I confirm these details</label>
+  <button type="submit" class="btn" sid="submit">Enrol</button>
+</form>
+
+--- edit: untick-stats
+kind: form-state
+actor: user
+note: Unticks Statistics (a bare checked attribute is removed).
+---
+<form class="enrol" sid="enrol">
+  <fieldset sid="student"><legend>Student</legend>
+    <label class="field" sid="f-id"><span>Student ID</span><input type="text" name="sid" value="S-20418" readonly="readonly"></label>
+    <label class="field" sid="f-name"><span>Name</span><input type="text" name="name" value="Dimitri Volkov" required></label>
+    <label class="field" sid="f-email"><span>Email</span><input type="email" name="email" value="d.volkov@uni.example" required=""></label>
+  </fieldset>
+  <fieldset sid="modules"><legend>Modules</legend>
+    <label class="check" sid="m-chem"><input type="checkbox" name="mod" value="chem101" checked="checked"> Chemistry 101</label>
+    <label class="check" sid="m-lab"><input type="checkbox" name="mod" value="lab110" checked=""> Laboratory skills</label>
+    <label class="check" sid="m-stats"><input type="checkbox" name="mod" value="stat120"> Statistics</label>
+    <label class="check" sid="m-ethics"><input type="checkbox" name="mod" value="eth200" disabled="disabled"> Research ethics (full)</label>
+    <label class="check" sid="m-seminar"><input type="checkbox" name="mod" value="sem300" disabled=""> Seminar (opens in May)</label>
+    <label class="check" sid="m-field"><input type="checkbox" name="mod" value="fld210" disabled> Field trip (closed)</label>
+  </fieldset>
+  <label class="check" sid="agree"><input type="checkbox" name="agree" required> I confirm these details</label>
+  <button type="submit" class="btn" sid="submit" disabled="disabled">Enrol</button>
+</form>
+
+--- edit: untick-chem
+kind: form-state
+actor: user
+note: Unticks Chemistry 101 (a checked="checked" attribute is removed).
+---
+<form class="enrol" sid="enrol">
+  <fieldset sid="student"><legend>Student</legend>
+    <label class="field" sid="f-id"><span>Student ID</span><input type="text" name="sid" value="S-20418" readonly="readonly"></label>
+    <label class="field" sid="f-name"><span>Name</span><input type="text" name="name" value="Dimitri Volkov" required></label>
+    <label class="field" sid="f-email"><span>Email</span><input type="email" name="email" value="d.volkov@uni.example" required=""></label>
+  </fieldset>
+  <fieldset sid="modules"><legend>Modules</legend>
+    <label class="check" sid="m-chem"><input type="checkbox" name="mod" value="chem101"> Chemistry 101</label>
+    <label class="check" sid="m-lab"><input type="checkbox" name="mod" value="lab110" checked=""> Laboratory skills</label>
+    <label class="check" sid="m-stats"><input type="checkbox" name="mod" value="stat120" checked> Statistics</label>
+    <label class="check" sid="m-ethics"><input type="checkbox" name="mod" value="eth200" disabled="disabled"> Research ethics (full)</label>
+    <label class="check" sid="m-seminar"><input type="checkbox" name="mod" value="sem300" disabled=""> Seminar (opens in May)</label>
+    <label class="check" sid="m-field"><input type="checkbox" name="mod" value="fld210" disabled> Field trip (closed)</label>
+  </fieldset>
+  <label class="check" sid="agree"><input type="checkbox" name="agree" required> I confirm these details</label>
+  <button type="submit" class="btn" sid="submit" disabled="disabled">Enrol</button>
+</form>
+
+--- edit: editor-bare-booleans
+kind: reformat
+actor: editor
+note: An editor rewrites every boolean attribute in the bare style: checked, disabled, readonly and required.
+---
+<form class="enrol" sid="enrol">
+  <fieldset sid="student"><legend>Student</legend>
+    <label class="field" sid="f-id"><span>Student ID</span><input type="text" name="sid" value="S-20418" readonly></label>
+    <label class="field" sid="f-name"><span>Name</span><input type="text" name="name" value="Dimitri Volkov" required></label>
+    <label class="field" sid="f-email"><span>Email</span><input type="email" name="email" value="d.volkov@uni.example" required></label>
+  </fieldset>
+  <fieldset sid="modules"><legend>Modules</legend>
+    <label class="check" sid="m-chem"><input type="checkbox" name="mod" value="chem101" checked> Chemistry 101</label>
+    <label class="check" sid="m-lab"><input type="checkbox" name="mod" value="lab110" checked> Laboratory skills</label>
+    <label class="check" sid="m-stats"><input type="checkbox" name="mod" value="stat120" checked> Statistics</label>
+    <label class="check" sid="m-ethics"><input type="checkbox" name="mod" value="eth200" disabled> Research ethics (full)</label>
+    <label class="check" sid="m-seminar"><input type="checkbox" name="mod" value="sem300" disabled> Seminar (opens in May)</label>
+    <label class="check" sid="m-field"><input type="checkbox" name="mod" value="fld210" disabled> Field trip (closed)</label>
+  </fieldset>
+  <label class="check" sid="agree"><input type="checkbox" name="agree" required> I confirm these details</label>
+  <button type="submit" class="btn" sid="submit" disabled>Enrol</button>
+</form>
+
+--- edit: agent-open-seminar
+kind: attr-change, text-edit
+actor: agent
+note: An agent opens the seminar: it removes the disabled attribute and rewords the label.
+---
+<form class="enrol" sid="enrol">
+  <fieldset sid="student"><legend>Student</legend>
+    <label class="field" sid="f-id"><span>Student ID</span><input type="text" name="sid" value="S-20418" readonly="readonly"></label>
+    <label class="field" sid="f-name"><span>Name</span><input type="text" name="name" value="Dimitri Volkov" required></label>
+    <label class="field" sid="f-email"><span>Email</span><input type="email" name="email" value="d.volkov@uni.example" required=""></label>
+  </fieldset>
+  <fieldset sid="modules"><legend>Modules</legend>
+    <label class="check" sid="m-chem"><input type="checkbox" name="mod" value="chem101" checked="checked"> Chemistry 101</label>
+    <label class="check" sid="m-lab"><input type="checkbox" name="mod" value="lab110" checked=""> Laboratory skills</label>
+    <label class="check" sid="m-stats"><input type="checkbox" name="mod" value="stat120" checked> Statistics</label>
+    <label class="check" sid="m-ethics"><input type="checkbox" name="mod" value="eth200" disabled="disabled"> Research ethics (full)</label>
+    <label class="check" sid="m-seminar"><input type="checkbox" name="mod" value="sem300"> Seminar (open now)</label>
+    <label class="check" sid="m-field"><input type="checkbox" name="mod" value="fld210" disabled> Field trip (closed)</label>
+  </fieldset>
+  <label class="check" sid="agree"><input type="checkbox" name="agree" required> I confirm these details</label>
+  <button type="submit" class="btn" sid="submit" disabled="disabled">Enrol</button>
+</form>
+
+--- edit: ethics-reopened
+kind: attr-change, text-edit
+actor: app
+note: The booking system frees a place: Research ethics loses its disabled attribute and the label changes.
+---
+<form class="enrol" sid="enrol">
+  <fieldset sid="student"><legend>Student</legend>
+    <label class="field" sid="f-id"><span>Student ID</span><input type="text" name="sid" value="S-20418" readonly="readonly"></label>
+    <label class="field" sid="f-name"><span>Name</span><input type="text" name="name" value="Dimitri Volkov" required></label>
+    <label class="field" sid="f-email"><span>Email</span><input type="email" name="email" value="d.volkov@uni.example" required=""></label>
+  </fieldset>
+  <fieldset sid="modules"><legend>Modules</legend>
+    <label class="check" sid="m-chem"><input type="checkbox" name="mod" value="chem101" checked="checked"> Chemistry 101</label>
+    <label class="check" sid="m-lab"><input type="checkbox" name="mod" value="lab110" checked=""> Laboratory skills</label>
+    <label class="check" sid="m-stats"><input type="checkbox" name="mod" value="stat120" checked> Statistics</label>
+    <label class="check" sid="m-ethics"><input type="checkbox" name="mod" value="eth200"> Research ethics (2 places left)</label>
+    <label class="check" sid="m-seminar"><input type="checkbox" name="mod" value="sem300" disabled=""> Seminar (opens in May)</label>
+    <label class="check" sid="m-field"><input type="checkbox" name="mod" value="fld210" disabled> Field trip (closed)</label>
+  </fieldset>
+  <label class="check" sid="agree"><input type="checkbox" name="agree" required> I confirm these details</label>
+  <button type="submit" class="btn" sid="submit" disabled="disabled">Enrol</button>
+</form>
+
+--- both: untick-stats + agent-open-seminar
+<form class="enrol" sid="enrol">
+  <fieldset sid="student"><legend>Student</legend>
+    <label class="field" sid="f-id"><span>Student ID</span><input type="text" name="sid" value="S-20418" readonly="readonly"></label>
+    <label class="field" sid="f-name"><span>Name</span><input type="text" name="name" value="Dimitri Volkov" required></label>
+    <label class="field" sid="f-email"><span>Email</span><input type="email" name="email" value="d.volkov@uni.example" required=""></label>
+  </fieldset>
+  <fieldset sid="modules"><legend>Modules</legend>
+    <label class="check" sid="m-chem"><input type="checkbox" name="mod" value="chem101" checked="checked"> Chemistry 101</label>
+    <label class="check" sid="m-lab"><input type="checkbox" name="mod" value="lab110" checked=""> Laboratory skills</label>
+    <label class="check" sid="m-stats"><input type="checkbox" name="mod" value="stat120"> Statistics</label>
+    <label class="check" sid="m-ethics"><input type="checkbox" name="mod" value="eth200" disabled="disabled"> Research ethics (full)</label>
+    <label class="check" sid="m-seminar"><input type="checkbox" name="mod" value="sem300"> Seminar (open now)</label>
+    <label class="check" sid="m-field"><input type="checkbox" name="mod" value="fld210" disabled> Field trip (closed)</label>
+  </fieldset>
+  <label class="check" sid="agree"><input type="checkbox" name="agree" required> I confirm these details</label>
+  <button type="submit" class="btn" sid="submit" disabled="disabled">Enrol</button>
+</form>
+
+=== base: autosaved-grant-draft-persist
+context: Grant application draft with persisted fields: a title, a textarea body, a required contact email, a lock button that makes everything readonly, an autosave stamp, a word count and a hidden revision number.
+tags: forms, form-state, readonly-state, hidden-inputs, textarea, derived-values, clay-style, pretty-printed
+
+--- before
+<section class="draft" sap persist sid="draft">
+  <header class="draft__bar" sid="bar">
+    <input type="text" class="draft__title" name="title" value="Grant application: summary" required sid="title">
+    <span class="draft__status" role="status" sid="status">Saved 10:42</span>
+    <button type="button" class="btn" data-act="lock" sid="lock">Lock</button>
+  </header>
+  <div class="draft__fields" sid="fields">
+    <label class="field" sid="f-body"><span class="visually-hidden">Draft</span>
+      <textarea name="body" rows="6" persist>We propose to restore the Millbrook community orchard, planting forty heritage apple and pear trees and running monthly pruning workshops for local families.</textarea></label>
+    <label class="field" sid="f-contact"><span>Contact email</span><input type="email" name="contact" value="" required persist></label>
+  </div>
+  <p class="draft__meta" sid="meta"><output>23</output> words</p>
+  <input type="hidden" name="draft_rev" value="14" sid="rev">
+</section>
+
+--- edit: autosave-tick
+kind: text-edit, form-state
+actor: app
+note: The autosave script updates the saved stamp to 10:43 and raises the hidden revision number to 15.
+---
+<section class="draft" sap persist sid="draft">
+  <header class="draft__bar" sid="bar">
+    <input type="text" class="draft__title" name="title" value="Grant application: summary" required sid="title">
+    <span class="draft__status" role="status" sid="status">Saved 10:43</span>
+    <button type="button" class="btn" data-act="lock" sid="lock">Lock</button>
+  </header>
+  <div class="draft__fields" sid="fields">
+    <label class="field" sid="f-body"><span class="visually-hidden">Draft</span>
+      <textarea name="body" rows="6" persist>We propose to restore the Millbrook community orchard, planting forty heritage apple and pear trees and running monthly pruning workshops for local families.</textarea></label>
+    <label class="field" sid="f-contact"><span>Contact email</span><input type="email" name="contact" value="" required persist></label>
+  </div>
+  <p class="draft__meta" sid="meta"><output>23</output> words</p>
+  <input type="hidden" name="draft_rev" value="15" sid="rev">
+</section>
+
+--- edit: lock-draft
+kind: attr-change, text-edit, class-toggle, multi
+actor: user
+note: Presses Lock; the title, the body and the contact field gain readonly, the button reads Unlock and the section gets is-locked.
+---
+<section class="draft is-locked" sap persist sid="draft">
+  <header class="draft__bar" sid="bar">
+    <input type="text" class="draft__title" name="title" value="Grant application: summary" required readonly sid="title">
+    <span class="draft__status" role="status" sid="status">Saved 10:42</span>
+    <button type="button" class="btn" data-act="lock" sid="lock">Unlock</button>
+  </header>
+  <div class="draft__fields" sid="fields">
+    <label class="field" sid="f-body"><span class="visually-hidden">Draft</span>
+      <textarea name="body" rows="6" readonly persist>We propose to restore the Millbrook community orchard, planting forty heritage apple and pear trees and running monthly pruning workshops for local families.</textarea></label>
+    <label class="field" sid="f-contact"><span>Contact email</span><input type="email" name="contact" value="" required readonly persist></label>
+  </div>
+  <p class="draft__meta" sid="meta"><output>23</output> words</p>
+  <input type="hidden" name="draft_rev" value="14" sid="rev">
+</section>
+
+--- edit: type-contact
+kind: form-state
+actor: user
+note: Types the contact email address.
+---
+<section class="draft" sap persist sid="draft">
+  <header class="draft__bar" sid="bar">
+    <input type="text" class="draft__title" name="title" value="Grant application: summary" required sid="title">
+    <span class="draft__status" role="status" sid="status">Saved 10:42</span>
+    <button type="button" class="btn" data-act="lock" sid="lock">Lock</button>
+  </header>
+  <div class="draft__fields" sid="fields">
+    <label class="field" sid="f-body"><span class="visually-hidden">Draft</span>
+      <textarea name="body" rows="6" persist>We propose to restore the Millbrook community orchard, planting forty heritage apple and pear trees and running monthly pruning workshops for local families.</textarea></label>
+    <label class="field" sid="f-contact"><span>Contact email</span><input type="email" name="contact" value="orchard@millbrook.example" required persist></label>
+  </div>
+  <p class="draft__meta" sid="meta"><output>23</output> words</p>
+  <input type="hidden" name="draft_rev" value="14" sid="rev">
+</section>
+
+--- edit: append-sentence
+kind: text-insert, text-edit
+actor: user
+note: Adds a sentence to the end of the draft; the word count grows.
+---
+<section class="draft" sap persist sid="draft">
+  <header class="draft__bar" sid="bar">
+    <input type="text" class="draft__title" name="title" value="Grant application: summary" required sid="title">
+    <span class="draft__status" role="status" sid="status">Saved 10:42</span>
+    <button type="button" class="btn" data-act="lock" sid="lock">Lock</button>
+  </header>
+  <div class="draft__fields" sid="fields">
+    <label class="field" sid="f-body"><span class="visually-hidden">Draft</span>
+      <textarea name="body" rows="6" persist>We propose to restore the Millbrook community orchard, planting forty heritage apple and pear trees and running monthly pruning workshops for local families. Volunteers will receive free training.</textarea></label>
+    <label class="field" sid="f-contact"><span>Contact email</span><input type="email" name="contact" value="" required persist></label>
+  </div>
+  <p class="draft__meta" sid="meta"><output>28</output> words</p>
+  <input type="hidden" name="draft_rev" value="14" sid="rev">
+</section>
+
+--- edit: agent-move-required
+kind: attr-change
+actor: agent
+note: An agent moves the required attribute: the title and contact field lose it and the body textarea gains it.
+---
+<section class="draft" sap persist sid="draft">
+  <header class="draft__bar" sid="bar">
+    <input type="text" class="draft__title" name="title" value="Grant application: summary" sid="title">
+    <span class="draft__status" role="status" sid="status">Saved 10:42</span>
+    <button type="button" class="btn" data-act="lock" sid="lock">Lock</button>
+  </header>
+  <div class="draft__fields" sid="fields">
+    <label class="field" sid="f-body"><span class="visually-hidden">Draft</span>
+      <textarea name="body" rows="6" required persist>We propose to restore the Millbrook community orchard, planting forty heritage apple and pear trees and running monthly pruning workshops for local families.</textarea></label>
+    <label class="field" sid="f-contact"><span>Contact email</span><input type="email" name="contact" value="" persist></label>
+  </div>
+  <p class="draft__meta" sid="meta"><output>23</output> words</p>
+  <input type="hidden" name="draft_rev" value="14" sid="rev">
+</section>
+
+--- edit: restore-previous-version
+kind: text-edit, form-state
+actor: app
+note: Restore previous version replaces the body with the shorter older text and lowers the revision to 13; the word count follows.
+---
+<section class="draft" sap persist sid="draft">
+  <header class="draft__bar" sid="bar">
+    <input type="text" class="draft__title" name="title" value="Grant application: summary" required sid="title">
+    <span class="draft__status" role="status" sid="status">Saved 10:42</span>
+    <button type="button" class="btn" data-act="lock" sid="lock">Lock</button>
+  </header>
+  <div class="draft__fields" sid="fields">
+    <label class="field" sid="f-body"><span class="visually-hidden">Draft</span>
+      <textarea name="body" rows="6" persist>We propose to restore the Millbrook community orchard and run monthly pruning workshops.</textarea></label>
+    <label class="field" sid="f-contact"><span>Contact email</span><input type="email" name="contact" value="" required persist></label>
+  </div>
+  <p class="draft__meta" sid="meta"><output>13</output> words</p>
+  <input type="hidden" name="draft_rev" value="13" sid="rev">
+</section>
+
+--- both: type-contact + autosave-tick
+<section class="draft" sap persist sid="draft">
+  <header class="draft__bar" sid="bar">
+    <input type="text" class="draft__title" name="title" value="Grant application: summary" required sid="title">
+    <span class="draft__status" role="status" sid="status">Saved 10:43</span>
+    <button type="button" class="btn" data-act="lock" sid="lock">Lock</button>
+  </header>
+  <div class="draft__fields" sid="fields">
+    <label class="field" sid="f-body"><span class="visually-hidden">Draft</span>
+      <textarea name="body" rows="6" persist>We propose to restore the Millbrook community orchard, planting forty heritage apple and pear trees and running monthly pruning workshops for local families.</textarea></label>
+    <label class="field" sid="f-contact"><span>Contact email</span><input type="email" name="contact" value="orchard@millbrook.example" required persist></label>
+  </div>
+  <p class="draft__meta" sid="meta"><output>23</output> words</p>
+  <input type="hidden" name="draft_rev" value="15" sid="rev">
+</section>
+
+=== base: exam-attempt-timer-state
+context: Online exam page whose state is spread over hidden inputs (attempt id, seconds remaining), a visible timer, radio answers, flag boxes and a readonly student ID. Compact markup.
+tags: forms, compact, form-state, hidden-inputs, readonly-state, disabled-state, mirrored-content, repeated-siblings
+
+--- before
+<form class="exam" sid="exam"><input type="hidden" name="attempt" value="a-90412" sid="attempt"><input type="hidden" name="remaining" value="1423" sid="remaining"><header class="exam__head"><h2>Biology midterm</h2><span class="exam__timer" sid="timer">23:43 left</span></header><ol class="questions" sid="questions"><li class="q" sid="q1"><p>Which organelle makes most of the cell's ATP?</p><label><input type="radio" name="q1" value="a"> Ribosome</label><label><input type="radio" name="q1" value="b" checked> Mitochondrion</label><label><input type="radio" name="q1" value="c"> Golgi apparatus</label><label class="flag"><input type="checkbox" name="flag1"> Flag for review</label></li><li class="q" sid="q2"><p>What carries amino acids to the ribosome?</p><label><input type="radio" name="q2" value="a"> tRNA</label><label><input type="radio" name="q2" value="b"> mRNA</label><label><input type="radio" name="q2" value="c"> DNA polymerase</label><label class="flag"><input type="checkbox" name="flag2"> Flag for review</label></li><li class="q" sid="q3"><p>Which stage of mitosis aligns chromosomes at the equator?</p><label><input type="radio" name="q3" value="a"> Prophase</label><label><input type="radio" name="q3" value="b"> Metaphase</label><label><input type="radio" name="q3" value="c"> Telophase</label><label class="flag"><input type="checkbox" name="flag3"> Flag for review</label></li></ol><label class="field" sid="f-id"><span>Student ID</span><input type="text" name="student" value="B-77120" readonly></label><button type="submit" class="btn" sid="submit">Submit exam</button></form>
+
+--- edit: timer-tick
+kind: form-state, text-edit
+actor: app
+note: One second passes: the hidden remaining value drops to 1422 and the visible timer reads 23:42 left.
+---
+<form class="exam" sid="exam"><input type="hidden" name="attempt" value="a-90412" sid="attempt"><input type="hidden" name="remaining" value="1422" sid="remaining"><header class="exam__head"><h2>Biology midterm</h2><span class="exam__timer" sid="timer">23:42 left</span></header><ol class="questions" sid="questions"><li class="q" sid="q1"><p>Which organelle makes most of the cell's ATP?</p><label><input type="radio" name="q1" value="a"> Ribosome</label><label><input type="radio" name="q1" value="b" checked> Mitochondrion</label><label><input type="radio" name="q1" value="c"> Golgi apparatus</label><label class="flag"><input type="checkbox" name="flag1"> Flag for review</label></li><li class="q" sid="q2"><p>What carries amino acids to the ribosome?</p><label><input type="radio" name="q2" value="a"> tRNA</label><label><input type="radio" name="q2" value="b"> mRNA</label><label><input type="radio" name="q2" value="c"> DNA polymerase</label><label class="flag"><input type="checkbox" name="flag2"> Flag for review</label></li><li class="q" sid="q3"><p>Which stage of mitosis aligns chromosomes at the equator?</p><label><input type="radio" name="q3" value="a"> Prophase</label><label><input type="radio" name="q3" value="b"> Metaphase</label><label><input type="radio" name="q3" value="c"> Telophase</label><label class="flag"><input type="checkbox" name="flag3"> Flag for review</label></li></ol><label class="field" sid="f-id"><span>Student ID</span><input type="text" name="student" value="B-77120" readonly></label><button type="submit" class="btn" sid="submit">Submit exam</button></form>
+
+--- edit: answer-q2
+kind: form-state
+actor: user
+note: Answers question 2 with tRNA.
+---
+<form class="exam" sid="exam"><input type="hidden" name="attempt" value="a-90412" sid="attempt"><input type="hidden" name="remaining" value="1423" sid="remaining"><header class="exam__head"><h2>Biology midterm</h2><span class="exam__timer" sid="timer">23:43 left</span></header><ol class="questions" sid="questions"><li class="q" sid="q1"><p>Which organelle makes most of the cell's ATP?</p><label><input type="radio" name="q1" value="a"> Ribosome</label><label><input type="radio" name="q1" value="b" checked> Mitochondrion</label><label><input type="radio" name="q1" value="c"> Golgi apparatus</label><label class="flag"><input type="checkbox" name="flag1"> Flag for review</label></li><li class="q" sid="q2"><p>What carries amino acids to the ribosome?</p><label><input type="radio" name="q2" value="a" checked> tRNA</label><label><input type="radio" name="q2" value="b"> mRNA</label><label><input type="radio" name="q2" value="c"> DNA polymerase</label><label class="flag"><input type="checkbox" name="flag2"> Flag for review</label></li><li class="q" sid="q3"><p>Which stage of mitosis aligns chromosomes at the equator?</p><label><input type="radio" name="q3" value="a"> Prophase</label><label><input type="radio" name="q3" value="b"> Metaphase</label><label><input type="radio" name="q3" value="c"> Telophase</label><label class="flag"><input type="checkbox" name="flag3"> Flag for review</label></li></ol><label class="field" sid="f-id"><span>Student ID</span><input type="text" name="student" value="B-77120" readonly></label><button type="submit" class="btn" sid="submit">Submit exam</button></form>
+
+--- edit: flag-q3
+kind: form-state, class-toggle
+actor: user
+note: Ticks Flag for review on question 3; the question gets a flagged class.
+---
+<form class="exam" sid="exam"><input type="hidden" name="attempt" value="a-90412" sid="attempt"><input type="hidden" name="remaining" value="1423" sid="remaining"><header class="exam__head"><h2>Biology midterm</h2><span class="exam__timer" sid="timer">23:43 left</span></header><ol class="questions" sid="questions"><li class="q" sid="q1"><p>Which organelle makes most of the cell's ATP?</p><label><input type="radio" name="q1" value="a"> Ribosome</label><label><input type="radio" name="q1" value="b" checked> Mitochondrion</label><label><input type="radio" name="q1" value="c"> Golgi apparatus</label><label class="flag"><input type="checkbox" name="flag1"> Flag for review</label></li><li class="q" sid="q2"><p>What carries amino acids to the ribosome?</p><label><input type="radio" name="q2" value="a"> tRNA</label><label><input type="radio" name="q2" value="b"> mRNA</label><label><input type="radio" name="q2" value="c"> DNA polymerase</label><label class="flag"><input type="checkbox" name="flag2"> Flag for review</label></li><li class="q q--flagged" sid="q3"><p>Which stage of mitosis aligns chromosomes at the equator?</p><label><input type="radio" name="q3" value="a"> Prophase</label><label><input type="radio" name="q3" value="b"> Metaphase</label><label><input type="radio" name="q3" value="c"> Telophase</label><label class="flag"><input type="checkbox" name="flag3" checked> Flag for review</label></li></ol><label class="field" sid="f-id"><span>Student ID</span><input type="text" name="student" value="B-77120" readonly></label><button type="submit" class="btn" sid="submit">Submit exam</button></form>
+
+--- edit: time-up-lock
+kind: attr-change, form-state, insert-element, text-edit, multi
+actor: app
+note: Time runs out: remaining is 0, the timer reads Time is up, a hidden submitted input appears and every control and the submit button become disabled.
+---
+<form class="exam" sid="exam"><input type="hidden" name="attempt" value="a-90412" sid="attempt"><input type="hidden" name="remaining" value="0" sid="remaining"><input type="hidden" name="submitted" value="1" sid="submitted"><header class="exam__head"><h2>Biology midterm</h2><span class="exam__timer" sid="timer">Time is up</span></header><ol class="questions" sid="questions"><li class="q" sid="q1"><p>Which organelle makes most of the cell's ATP?</p><label><input type="radio" name="q1" value="a" disabled> Ribosome</label><label><input type="radio" name="q1" value="b" checked disabled> Mitochondrion</label><label><input type="radio" name="q1" value="c" disabled> Golgi apparatus</label><label class="flag"><input type="checkbox" name="flag1" disabled> Flag for review</label></li><li class="q" sid="q2"><p>What carries amino acids to the ribosome?</p><label><input type="radio" name="q2" value="a" disabled> tRNA</label><label><input type="radio" name="q2" value="b" disabled> mRNA</label><label><input type="radio" name="q2" value="c" disabled> DNA polymerase</label><label class="flag"><input type="checkbox" name="flag2" disabled> Flag for review</label></li><li class="q" sid="q3"><p>Which stage of mitosis aligns chromosomes at the equator?</p><label><input type="radio" name="q3" value="a" disabled> Prophase</label><label><input type="radio" name="q3" value="b" disabled> Metaphase</label><label><input type="radio" name="q3" value="c" disabled> Telophase</label><label class="flag"><input type="checkbox" name="flag3" disabled> Flag for review</label></li></ol><label class="field" sid="f-id"><span>Student ID</span><input type="text" name="student" value="B-77120" readonly></label><button type="submit" class="btn" sid="submit" disabled>Submit exam</button></form>
+
+--- edit: agent-require-radios
+kind: attr-change, multi
+actor: agent
+note: An agent adds the required attribute to every radio button.
+---
+<form class="exam" sid="exam"><input type="hidden" name="attempt" value="a-90412" sid="attempt"><input type="hidden" name="remaining" value="1423" sid="remaining"><header class="exam__head"><h2>Biology midterm</h2><span class="exam__timer" sid="timer">23:43 left</span></header><ol class="questions" sid="questions"><li class="q" sid="q1"><p>Which organelle makes most of the cell's ATP?</p><label><input type="radio" name="q1" value="a" required> Ribosome</label><label><input type="radio" name="q1" value="b" checked required> Mitochondrion</label><label><input type="radio" name="q1" value="c" required> Golgi apparatus</label><label class="flag"><input type="checkbox" name="flag1"> Flag for review</label></li><li class="q" sid="q2"><p>What carries amino acids to the ribosome?</p><label><input type="radio" name="q2" value="a" required> tRNA</label><label><input type="radio" name="q2" value="b" required> mRNA</label><label><input type="radio" name="q2" value="c" required> DNA polymerase</label><label class="flag"><input type="checkbox" name="flag2"> Flag for review</label></li><li class="q" sid="q3"><p>Which stage of mitosis aligns chromosomes at the equator?</p><label><input type="radio" name="q3" value="a" required> Prophase</label><label><input type="radio" name="q3" value="b" required> Metaphase</label><label><input type="radio" name="q3" value="c" required> Telophase</label><label class="flag"><input type="checkbox" name="flag3"> Flag for review</label></li></ol><label class="field" sid="f-id"><span>Student ID</span><input type="text" name="student" value="B-77120" readonly></label><button type="submit" class="btn" sid="submit">Submit exam</button></form>
+
+--- edit: editor-swap-q2-q3
+kind: reorder
+actor: editor
+note: An editor swaps questions 2 and 3 in the source.
+---
+<form class="exam" sid="exam"><input type="hidden" name="attempt" value="a-90412" sid="attempt"><input type="hidden" name="remaining" value="1423" sid="remaining"><header class="exam__head"><h2>Biology midterm</h2><span class="exam__timer" sid="timer">23:43 left</span></header><ol class="questions" sid="questions"><li class="q" sid="q1"><p>Which organelle makes most of the cell's ATP?</p><label><input type="radio" name="q1" value="a"> Ribosome</label><label><input type="radio" name="q1" value="b" checked> Mitochondrion</label><label><input type="radio" name="q1" value="c"> Golgi apparatus</label><label class="flag"><input type="checkbox" name="flag1"> Flag for review</label></li><li class="q" sid="q3"><p>Which stage of mitosis aligns chromosomes at the equator?</p><label><input type="radio" name="q3" value="a"> Prophase</label><label><input type="radio" name="q3" value="b"> Metaphase</label><label><input type="radio" name="q3" value="c"> Telophase</label><label class="flag"><input type="checkbox" name="flag3"> Flag for review</label></li><li class="q" sid="q2"><p>What carries amino acids to the ribosome?</p><label><input type="radio" name="q2" value="a"> tRNA</label><label><input type="radio" name="q2" value="b"> mRNA</label><label><input type="radio" name="q2" value="c"> DNA polymerase</label><label class="flag"><input type="checkbox" name="flag2"> Flag for review</label></li></ol><label class="field" sid="f-id"><span>Student ID</span><input type="text" name="student" value="B-77120" readonly></label><button type="submit" class="btn" sid="submit">Submit exam</button></form>
+
+--- both: answer-q2 + flag-q3
+<form class="exam" sid="exam"><input type="hidden" name="attempt" value="a-90412" sid="attempt"><input type="hidden" name="remaining" value="1423" sid="remaining"><header class="exam__head"><h2>Biology midterm</h2><span class="exam__timer" sid="timer">23:43 left</span></header><ol class="questions" sid="questions"><li class="q" sid="q1"><p>Which organelle makes most of the cell's ATP?</p><label><input type="radio" name="q1" value="a"> Ribosome</label><label><input type="radio" name="q1" value="b" checked> Mitochondrion</label><label><input type="radio" name="q1" value="c"> Golgi apparatus</label><label class="flag"><input type="checkbox" name="flag1"> Flag for review</label></li><li class="q" sid="q2"><p>What carries amino acids to the ribosome?</p><label><input type="radio" name="q2" value="a" checked> tRNA</label><label><input type="radio" name="q2" value="b"> mRNA</label><label><input type="radio" name="q2" value="c"> DNA polymerase</label><label class="flag"><input type="checkbox" name="flag2"> Flag for review</label></li><li class="q q--flagged" sid="q3"><p>Which stage of mitosis aligns chromosomes at the equator?</p><label><input type="radio" name="q3" value="a"> Prophase</label><label><input type="radio" name="q3" value="b"> Metaphase</label><label><input type="radio" name="q3" value="c"> Telophase</label><label class="flag"><input type="checkbox" name="flag3" checked> Flag for review</label></li></ol><label class="field" sid="f-id"><span>Student ID</span><input type="text" name="student" value="B-77120" readonly></label><button type="submit" class="btn" sid="submit">Submit exam</button></form>
+
+=== base: launch-checklist-persist-booleans
+context: Launch checklist whose checkboxes are persisted by the page; a hidden JSON input and a progress line repeat what is ticked, and two ticked boxes already use different boolean attribute spellings.
+tags: forms, form-state, boolean-attributes, hidden-inputs, mirrored-content, derived-values, clay-style, pretty-printed
+
+--- before
+<section class="launch" sap persist sid="launch">
+  <h2>Launch checklist</h2>
+  <input type="hidden" name="done_json" value="[&quot;copy&quot;,&quot;seo&quot;]" sid="done-json">
+  <ul class="checklist" sid="list">
+    <li class="item" sid="i-copy"><label><input type="checkbox" name="task" value="copy" checked="" persist> Final copy approved</label></li>
+    <li class="item" sid="i-seo"><label><input type="checkbox" name="task" value="seo" checked="checked" persist> SEO titles and descriptions</label></li>
+    <li class="item" sid="i-analytics"><label><input type="checkbox" name="task" value="analytics" persist> Analytics installed</label></li>
+    <li class="item" sid="i-backup"><label><input type="checkbox" name="task" value="backup" persist> Backup taken</label></li>
+    <li class="item" sid="i-dns"><label><input type="checkbox" name="task" value="dns" persist> DNS switched</label><input type="text" name="dns_note" value="" placeholder="Note" persist></li>
+  </ul>
+  <p class="launch__progress" sid="progress"><output>2</output> of 5 done</p>
+  <button type="button" class="btn" sid="ship" disabled>Go live</button>
+</section>
+
+--- edit: tick-analytics
+kind: form-state, text-edit
+actor: user
+note: Ticks Analytics; the page writes checked="", adds it to the hidden JSON and the progress reads 3 of 5.
+---
+<section class="launch" sap persist sid="launch">
+  <h2>Launch checklist</h2>
+  <input type="hidden" name="done_json" value="[&quot;copy&quot;,&quot;seo&quot;,&quot;analytics&quot;]" sid="done-json">
+  <ul class="checklist" sid="list">
+    <li class="item" sid="i-copy"><label><input type="checkbox" name="task" value="copy" checked="" persist> Final copy approved</label></li>
+    <li class="item" sid="i-seo"><label><input type="checkbox" name="task" value="seo" checked="checked" persist> SEO titles and descriptions</label></li>
+    <li class="item" sid="i-analytics"><label><input type="checkbox" name="task" value="analytics" checked="" persist> Analytics installed</label></li>
+    <li class="item" sid="i-backup"><label><input type="checkbox" name="task" value="backup" persist> Backup taken</label></li>
+    <li class="item" sid="i-dns"><label><input type="checkbox" name="task" value="dns" persist> DNS switched</label><input type="text" name="dns_note" value="" placeholder="Note" persist></li>
+  </ul>
+  <p class="launch__progress" sid="progress"><output>3</output> of 5 done</p>
+  <button type="button" class="btn" sid="ship" disabled>Go live</button>
+</section>
+
+--- edit: tick-everything
+kind: form-state, attr-change, text-edit, multi
+actor: user
+note: Ticks every box; the JSON lists all five, progress reads 5 of 5 and Go live is enabled.
+---
+<section class="launch" sap persist sid="launch">
+  <h2>Launch checklist</h2>
+  <input type="hidden" name="done_json" value="[&quot;copy&quot;,&quot;seo&quot;,&quot;analytics&quot;,&quot;backup&quot;,&quot;dns&quot;]" sid="done-json">
+  <ul class="checklist" sid="list">
+    <li class="item" sid="i-copy"><label><input type="checkbox" name="task" value="copy" checked="" persist> Final copy approved</label></li>
+    <li class="item" sid="i-seo"><label><input type="checkbox" name="task" value="seo" checked="checked" persist> SEO titles and descriptions</label></li>
+    <li class="item" sid="i-analytics"><label><input type="checkbox" name="task" value="analytics" checked="" persist> Analytics installed</label></li>
+    <li class="item" sid="i-backup"><label><input type="checkbox" name="task" value="backup" checked="" persist> Backup taken</label></li>
+    <li class="item" sid="i-dns"><label><input type="checkbox" name="task" value="dns" checked="" persist> DNS switched</label><input type="text" name="dns_note" value="" placeholder="Note" persist></li>
+  </ul>
+  <p class="launch__progress" sid="progress"><output>5</output> of 5 done</p>
+  <button type="button" class="btn" sid="ship">Go live</button>
+</section>
+
+--- edit: untick-seo
+kind: form-state, text-edit
+actor: user
+note: Unticks the SEO box (a checked="checked" attribute goes); the JSON and the progress follow.
+---
+<section class="launch" sap persist sid="launch">
+  <h2>Launch checklist</h2>
+  <input type="hidden" name="done_json" value="[&quot;copy&quot;]" sid="done-json">
+  <ul class="checklist" sid="list">
+    <li class="item" sid="i-copy"><label><input type="checkbox" name="task" value="copy" checked="" persist> Final copy approved</label></li>
+    <li class="item" sid="i-seo"><label><input type="checkbox" name="task" value="seo" persist> SEO titles and descriptions</label></li>
+    <li class="item" sid="i-analytics"><label><input type="checkbox" name="task" value="analytics" persist> Analytics installed</label></li>
+    <li class="item" sid="i-backup"><label><input type="checkbox" name="task" value="backup" persist> Backup taken</label></li>
+    <li class="item" sid="i-dns"><label><input type="checkbox" name="task" value="dns" persist> DNS switched</label><input type="text" name="dns_note" value="" placeholder="Note" persist></li>
+  </ul>
+  <p class="launch__progress" sid="progress"><output>1</output> of 5 done</p>
+  <button type="button" class="btn" sid="ship" disabled>Go live</button>
+</section>
+
+--- edit: type-dns-note
+kind: form-state
+actor: user
+note: Types a note next to the DNS task.
+---
+<section class="launch" sap persist sid="launch">
+  <h2>Launch checklist</h2>
+  <input type="hidden" name="done_json" value="[&quot;copy&quot;,&quot;seo&quot;]" sid="done-json">
+  <ul class="checklist" sid="list">
+    <li class="item" sid="i-copy"><label><input type="checkbox" name="task" value="copy" checked="" persist> Final copy approved</label></li>
+    <li class="item" sid="i-seo"><label><input type="checkbox" name="task" value="seo" checked="checked" persist> SEO titles and descriptions</label></li>
+    <li class="item" sid="i-analytics"><label><input type="checkbox" name="task" value="analytics" persist> Analytics installed</label></li>
+    <li class="item" sid="i-backup"><label><input type="checkbox" name="task" value="backup" persist> Backup taken</label></li>
+    <li class="item" sid="i-dns"><label><input type="checkbox" name="task" value="dns" persist> DNS switched</label><input type="text" name="dns_note" value="Waiting on registrar" placeholder="Note" persist></li>
+  </ul>
+  <p class="launch__progress" sid="progress"><output>2</output> of 5 done</p>
+  <button type="button" class="btn" sid="ship" disabled>Go live</button>
+</section>
+
+--- edit: agent-add-privacy-task
+kind: insert-element, text-edit
+actor: agent
+note: An agent adds a "Privacy policy linked" task, unticked and written with a checked="checked" convention for later; progress reads 2 of 6.
+---
+<section class="launch" sap persist sid="launch">
+  <h2>Launch checklist</h2>
+  <input type="hidden" name="done_json" value="[&quot;copy&quot;,&quot;seo&quot;]" sid="done-json">
+  <ul class="checklist" sid="list">
+    <li class="item" sid="i-copy"><label><input type="checkbox" name="task" value="copy" checked="" persist> Final copy approved</label></li>
+    <li class="item" sid="i-seo"><label><input type="checkbox" name="task" value="seo" checked="checked" persist> SEO titles and descriptions</label></li>
+    <li class="item" sid="i-analytics"><label><input type="checkbox" name="task" value="analytics" persist> Analytics installed</label></li>
+    <li class="item" sid="i-backup"><label><input type="checkbox" name="task" value="backup" persist> Backup taken</label></li>
+    <li class="item" sid="i-privacy"><label><input type="checkbox" name="task" value="privacy" persist> Privacy policy linked</label></li>
+    <li class="item" sid="i-dns"><label><input type="checkbox" name="task" value="dns" persist> DNS switched</label><input type="text" name="dns_note" value="" placeholder="Note" persist></li>
+  </ul>
+  <p class="launch__progress" sid="progress"><output>2</output> of 6 done</p>
+  <button type="button" class="btn" sid="ship" disabled>Go live</button>
+</section>
+
+--- edit: editor-bare-checked
+kind: reformat
+actor: editor
+note: An editor rewrites the two checked attributes in the bare style.
+---
+<section class="launch" sap persist sid="launch">
+  <h2>Launch checklist</h2>
+  <input type="hidden" name="done_json" value="[&quot;copy&quot;,&quot;seo&quot;]" sid="done-json">
+  <ul class="checklist" sid="list">
+    <li class="item" sid="i-copy"><label><input type="checkbox" name="task" value="copy" checked persist> Final copy approved</label></li>
+    <li class="item" sid="i-seo"><label><input type="checkbox" name="task" value="seo" checked persist> SEO titles and descriptions</label></li>
+    <li class="item" sid="i-analytics"><label><input type="checkbox" name="task" value="analytics" persist> Analytics installed</label></li>
+    <li class="item" sid="i-backup"><label><input type="checkbox" name="task" value="backup" persist> Backup taken</label></li>
+    <li class="item" sid="i-dns"><label><input type="checkbox" name="task" value="dns" persist> DNS switched</label><input type="text" name="dns_note" value="" placeholder="Note" persist></li>
+  </ul>
+  <p class="launch__progress" sid="progress"><output>2</output> of 5 done</p>
+  <button type="button" class="btn" sid="ship" disabled>Go live</button>
+</section>
+
+--- both: untick-seo + type-dns-note
+<section class="launch" sap persist sid="launch">
+  <h2>Launch checklist</h2>
+  <input type="hidden" name="done_json" value="[&quot;copy&quot;]" sid="done-json">
+  <ul class="checklist" sid="list">
+    <li class="item" sid="i-copy"><label><input type="checkbox" name="task" value="copy" checked="" persist> Final copy approved</label></li>
+    <li class="item" sid="i-seo"><label><input type="checkbox" name="task" value="seo" persist> SEO titles and descriptions</label></li>
+    <li class="item" sid="i-analytics"><label><input type="checkbox" name="task" value="analytics" persist> Analytics installed</label></li>
+    <li class="item" sid="i-backup"><label><input type="checkbox" name="task" value="backup" persist> Backup taken</label></li>
+    <li class="item" sid="i-dns"><label><input type="checkbox" name="task" value="dns" persist> DNS switched</label><input type="text" name="dns_note" value="Waiting on registrar" placeholder="Note" persist></li>
+  </ul>
+  <p class="launch__progress" sid="progress"><output>1</output> of 5 done</p>
+  <button type="button" class="btn" sid="ship" disabled>Go live</button>
+</section>

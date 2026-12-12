@@ -1,0 +1,665 @@
+=== base: permissions-checkbox-matrix
+context: Roles and permissions table: a checkbox for every role and permission, a select-all box in each column header and a footer that counts what each role is allowed.
+tags: forms, tables, form-state, identical-cells, derived-values, pretty-printed
+
+--- before
+<form class="perms" sid="perms">
+  <table class="matrix" sid="matrix">
+    <thead>
+      <tr><th>Permission</th><th>Viewer<label class="all"><input type="checkbox" data-col="viewer" aria-label="Select all for Viewer"></label></th><th>Editor<label class="all"><input type="checkbox" data-col="editor" aria-label="Select all for Editor"></label></th><th>Admin<label class="all"><input type="checkbox" data-col="admin" aria-label="Select all for Admin" checked></label></th></tr>
+    </thead>
+    <tbody>
+      <tr sid="p-view"><th scope="row">View pages</th><td><input type="checkbox" name="viewer" value="view" checked></td><td><input type="checkbox" name="editor" value="view" checked></td><td><input type="checkbox" name="admin" value="view" checked></td></tr>
+      <tr sid="p-comment"><th scope="row">Comment</th><td><input type="checkbox" name="viewer" value="comment"></td><td><input type="checkbox" name="editor" value="comment" checked></td><td><input type="checkbox" name="admin" value="comment" checked></td></tr>
+      <tr sid="p-edit"><th scope="row">Edit pages</th><td><input type="checkbox" name="viewer" value="edit"></td><td><input type="checkbox" name="editor" value="edit" checked></td><td><input type="checkbox" name="admin" value="edit" checked></td></tr>
+      <tr sid="p-delete"><th scope="row">Delete pages</th><td><input type="checkbox" name="viewer" value="delete"></td><td><input type="checkbox" name="editor" value="delete"></td><td><input type="checkbox" name="admin" value="delete" checked></td></tr>
+      <tr sid="p-members"><th scope="row">Manage members</th><td><input type="checkbox" name="viewer" value="members"></td><td><input type="checkbox" name="editor" value="members"></td><td><input type="checkbox" name="admin" value="members" checked></td></tr>
+    </tbody>
+    <tfoot>
+      <tr sid="counts"><th scope="row">Allowed</th><td>1 of 5</td><td>3 of 5</td><td>5 of 5</td></tr>
+    </tfoot>
+  </table>
+</form>
+
+--- edit: viewer-can-comment
+kind: form-state, text-edit
+actor: user
+note: Ticks Comment for the Viewer role; the Viewer count reads 2 of 5.
+---
+<form class="perms" sid="perms">
+  <table class="matrix" sid="matrix">
+    <thead>
+      <tr><th>Permission</th><th>Viewer<label class="all"><input type="checkbox" data-col="viewer" aria-label="Select all for Viewer"></label></th><th>Editor<label class="all"><input type="checkbox" data-col="editor" aria-label="Select all for Editor"></label></th><th>Admin<label class="all"><input type="checkbox" data-col="admin" aria-label="Select all for Admin" checked></label></th></tr>
+    </thead>
+    <tbody>
+      <tr sid="p-view"><th scope="row">View pages</th><td><input type="checkbox" name="viewer" value="view" checked></td><td><input type="checkbox" name="editor" value="view" checked></td><td><input type="checkbox" name="admin" value="view" checked></td></tr>
+      <tr sid="p-comment"><th scope="row">Comment</th><td><input type="checkbox" name="viewer" value="comment" checked></td><td><input type="checkbox" name="editor" value="comment" checked></td><td><input type="checkbox" name="admin" value="comment" checked></td></tr>
+      <tr sid="p-edit"><th scope="row">Edit pages</th><td><input type="checkbox" name="viewer" value="edit"></td><td><input type="checkbox" name="editor" value="edit" checked></td><td><input type="checkbox" name="admin" value="edit" checked></td></tr>
+      <tr sid="p-delete"><th scope="row">Delete pages</th><td><input type="checkbox" name="viewer" value="delete"></td><td><input type="checkbox" name="editor" value="delete"></td><td><input type="checkbox" name="admin" value="delete" checked></td></tr>
+      <tr sid="p-members"><th scope="row">Manage members</th><td><input type="checkbox" name="viewer" value="members"></td><td><input type="checkbox" name="editor" value="members"></td><td><input type="checkbox" name="admin" value="members" checked></td></tr>
+    </tbody>
+    <tfoot>
+      <tr sid="counts"><th scope="row">Allowed</th><td>2 of 5</td><td>3 of 5</td><td>5 of 5</td></tr>
+    </tfoot>
+  </table>
+</form>
+
+--- edit: select-all-editor
+kind: form-state, text-edit
+actor: user
+note: Ticks the select-all box in the Editor header; every Editor cell and the header box become checked.
+---
+<form class="perms" sid="perms">
+  <table class="matrix" sid="matrix">
+    <thead>
+      <tr><th>Permission</th><th>Viewer<label class="all"><input type="checkbox" data-col="viewer" aria-label="Select all for Viewer"></label></th><th>Editor<label class="all"><input type="checkbox" data-col="editor" aria-label="Select all for Editor" checked></label></th><th>Admin<label class="all"><input type="checkbox" data-col="admin" aria-label="Select all for Admin" checked></label></th></tr>
+    </thead>
+    <tbody>
+      <tr sid="p-view"><th scope="row">View pages</th><td><input type="checkbox" name="viewer" value="view" checked></td><td><input type="checkbox" name="editor" value="view" checked></td><td><input type="checkbox" name="admin" value="view" checked></td></tr>
+      <tr sid="p-comment"><th scope="row">Comment</th><td><input type="checkbox" name="viewer" value="comment"></td><td><input type="checkbox" name="editor" value="comment" checked></td><td><input type="checkbox" name="admin" value="comment" checked></td></tr>
+      <tr sid="p-edit"><th scope="row">Edit pages</th><td><input type="checkbox" name="viewer" value="edit"></td><td><input type="checkbox" name="editor" value="edit" checked></td><td><input type="checkbox" name="admin" value="edit" checked></td></tr>
+      <tr sid="p-delete"><th scope="row">Delete pages</th><td><input type="checkbox" name="viewer" value="delete"></td><td><input type="checkbox" name="editor" value="delete" checked></td><td><input type="checkbox" name="admin" value="delete" checked></td></tr>
+      <tr sid="p-members"><th scope="row">Manage members</th><td><input type="checkbox" name="viewer" value="members"></td><td><input type="checkbox" name="editor" value="members" checked></td><td><input type="checkbox" name="admin" value="members" checked></td></tr>
+    </tbody>
+    <tfoot>
+      <tr sid="counts"><th scope="row">Allowed</th><td>1 of 5</td><td>5 of 5</td><td>5 of 5</td></tr>
+    </tfoot>
+  </table>
+</form>
+
+--- edit: admin-no-delete
+kind: form-state, text-edit
+actor: user
+note: Unticks Delete pages for Admin; the Admin select-all box clears and the count reads 4 of 5.
+---
+<form class="perms" sid="perms">
+  <table class="matrix" sid="matrix">
+    <thead>
+      <tr><th>Permission</th><th>Viewer<label class="all"><input type="checkbox" data-col="viewer" aria-label="Select all for Viewer"></label></th><th>Editor<label class="all"><input type="checkbox" data-col="editor" aria-label="Select all for Editor"></label></th><th>Admin<label class="all"><input type="checkbox" data-col="admin" aria-label="Select all for Admin"></label></th></tr>
+    </thead>
+    <tbody>
+      <tr sid="p-view"><th scope="row">View pages</th><td><input type="checkbox" name="viewer" value="view" checked></td><td><input type="checkbox" name="editor" value="view" checked></td><td><input type="checkbox" name="admin" value="view" checked></td></tr>
+      <tr sid="p-comment"><th scope="row">Comment</th><td><input type="checkbox" name="viewer" value="comment"></td><td><input type="checkbox" name="editor" value="comment" checked></td><td><input type="checkbox" name="admin" value="comment" checked></td></tr>
+      <tr sid="p-edit"><th scope="row">Edit pages</th><td><input type="checkbox" name="viewer" value="edit"></td><td><input type="checkbox" name="editor" value="edit" checked></td><td><input type="checkbox" name="admin" value="edit" checked></td></tr>
+      <tr sid="p-delete"><th scope="row">Delete pages</th><td><input type="checkbox" name="viewer" value="delete"></td><td><input type="checkbox" name="editor" value="delete"></td><td><input type="checkbox" name="admin" value="delete"></td></tr>
+      <tr sid="p-members"><th scope="row">Manage members</th><td><input type="checkbox" name="viewer" value="members"></td><td><input type="checkbox" name="editor" value="members"></td><td><input type="checkbox" name="admin" value="members" checked></td></tr>
+    </tbody>
+    <tfoot>
+      <tr sid="counts"><th scope="row">Allowed</th><td>1 of 5</td><td>3 of 5</td><td>4 of 5</td></tr>
+    </tfoot>
+  </table>
+</form>
+
+--- edit: add-export-row
+kind: insert-element, text-edit
+actor: user
+note: Adds an Export data permission row with every box unticked; counts now read "of 6".
+---
+<form class="perms" sid="perms">
+  <table class="matrix" sid="matrix">
+    <thead>
+      <tr><th>Permission</th><th>Viewer<label class="all"><input type="checkbox" data-col="viewer" aria-label="Select all for Viewer"></label></th><th>Editor<label class="all"><input type="checkbox" data-col="editor" aria-label="Select all for Editor"></label></th><th>Admin<label class="all"><input type="checkbox" data-col="admin" aria-label="Select all for Admin"></label></th></tr>
+    </thead>
+    <tbody>
+      <tr sid="p-view"><th scope="row">View pages</th><td><input type="checkbox" name="viewer" value="view" checked></td><td><input type="checkbox" name="editor" value="view" checked></td><td><input type="checkbox" name="admin" value="view" checked></td></tr>
+      <tr sid="p-comment"><th scope="row">Comment</th><td><input type="checkbox" name="viewer" value="comment"></td><td><input type="checkbox" name="editor" value="comment" checked></td><td><input type="checkbox" name="admin" value="comment" checked></td></tr>
+      <tr sid="p-edit"><th scope="row">Edit pages</th><td><input type="checkbox" name="viewer" value="edit"></td><td><input type="checkbox" name="editor" value="edit" checked></td><td><input type="checkbox" name="admin" value="edit" checked></td></tr>
+      <tr sid="p-delete"><th scope="row">Delete pages</th><td><input type="checkbox" name="viewer" value="delete"></td><td><input type="checkbox" name="editor" value="delete"></td><td><input type="checkbox" name="admin" value="delete" checked></td></tr>
+      <tr sid="p-members"><th scope="row">Manage members</th><td><input type="checkbox" name="viewer" value="members"></td><td><input type="checkbox" name="editor" value="members"></td><td><input type="checkbox" name="admin" value="members" checked></td></tr>
+      <tr sid="p-export"><th scope="row">Export data</th><td><input type="checkbox" name="viewer" value="export"></td><td><input type="checkbox" name="editor" value="export"></td><td><input type="checkbox" name="admin" value="export"></td></tr>
+    </tbody>
+    <tfoot>
+      <tr sid="counts"><th scope="row">Allowed</th><td>1 of 6</td><td>3 of 6</td><td>5 of 6</td></tr>
+    </tfoot>
+  </table>
+</form>
+
+--- edit: agent-add-owner-column
+kind: insert-element, restructure, multi
+actor: agent
+note: An agent adds an Owner column with every permission ticked, in the header, every row and the footer.
+---
+<form class="perms" sid="perms">
+  <table class="matrix" sid="matrix">
+    <thead>
+      <tr><th>Permission</th><th>Viewer<label class="all"><input type="checkbox" data-col="viewer" aria-label="Select all for Viewer"></label></th><th>Editor<label class="all"><input type="checkbox" data-col="editor" aria-label="Select all for Editor"></label></th><th>Admin<label class="all"><input type="checkbox" data-col="admin" aria-label="Select all for Admin" checked></label></th><th>Owner<label class="all"><input type="checkbox" data-col="owner" aria-label="Select all for Owner" checked></label></th></tr>
+    </thead>
+    <tbody>
+      <tr sid="p-view"><th scope="row">View pages</th><td><input type="checkbox" name="viewer" value="view" checked></td><td><input type="checkbox" name="editor" value="view" checked></td><td><input type="checkbox" name="admin" value="view" checked></td><td><input type="checkbox" name="owner" value="view" checked></td></tr>
+      <tr sid="p-comment"><th scope="row">Comment</th><td><input type="checkbox" name="viewer" value="comment"></td><td><input type="checkbox" name="editor" value="comment" checked></td><td><input type="checkbox" name="admin" value="comment" checked></td><td><input type="checkbox" name="owner" value="comment" checked></td></tr>
+      <tr sid="p-edit"><th scope="row">Edit pages</th><td><input type="checkbox" name="viewer" value="edit"></td><td><input type="checkbox" name="editor" value="edit" checked></td><td><input type="checkbox" name="admin" value="edit" checked></td><td><input type="checkbox" name="owner" value="edit" checked></td></tr>
+      <tr sid="p-delete"><th scope="row">Delete pages</th><td><input type="checkbox" name="viewer" value="delete"></td><td><input type="checkbox" name="editor" value="delete"></td><td><input type="checkbox" name="admin" value="delete" checked></td><td><input type="checkbox" name="owner" value="delete" checked></td></tr>
+      <tr sid="p-members"><th scope="row">Manage members</th><td><input type="checkbox" name="viewer" value="members"></td><td><input type="checkbox" name="editor" value="members"></td><td><input type="checkbox" name="admin" value="members" checked></td><td><input type="checkbox" name="owner" value="members" checked></td></tr>
+    </tbody>
+    <tfoot>
+      <tr sid="counts"><th scope="row">Allowed</th><td>1 of 5</td><td>3 of 5</td><td>5 of 5</td><td>5 of 5</td></tr>
+    </tfoot>
+  </table>
+</form>
+
+--- edit: editor-delete-before-edit
+kind: reorder
+actor: editor
+note: An editor moves the Delete pages row above Edit pages.
+---
+<form class="perms" sid="perms">
+  <table class="matrix" sid="matrix">
+    <thead>
+      <tr><th>Permission</th><th>Viewer<label class="all"><input type="checkbox" data-col="viewer" aria-label="Select all for Viewer"></label></th><th>Editor<label class="all"><input type="checkbox" data-col="editor" aria-label="Select all for Editor"></label></th><th>Admin<label class="all"><input type="checkbox" data-col="admin" aria-label="Select all for Admin" checked></label></th></tr>
+    </thead>
+    <tbody>
+      <tr sid="p-view"><th scope="row">View pages</th><td><input type="checkbox" name="viewer" value="view" checked></td><td><input type="checkbox" name="editor" value="view" checked></td><td><input type="checkbox" name="admin" value="view" checked></td></tr>
+      <tr sid="p-comment"><th scope="row">Comment</th><td><input type="checkbox" name="viewer" value="comment"></td><td><input type="checkbox" name="editor" value="comment" checked></td><td><input type="checkbox" name="admin" value="comment" checked></td></tr>
+      <tr sid="p-delete"><th scope="row">Delete pages</th><td><input type="checkbox" name="viewer" value="delete"></td><td><input type="checkbox" name="editor" value="delete"></td><td><input type="checkbox" name="admin" value="delete" checked></td></tr>
+      <tr sid="p-edit"><th scope="row">Edit pages</th><td><input type="checkbox" name="viewer" value="edit"></td><td><input type="checkbox" name="editor" value="edit" checked></td><td><input type="checkbox" name="admin" value="edit" checked></td></tr>
+      <tr sid="p-members"><th scope="row">Manage members</th><td><input type="checkbox" name="viewer" value="members"></td><td><input type="checkbox" name="editor" value="members"></td><td><input type="checkbox" name="admin" value="members" checked></td></tr>
+    </tbody>
+    <tfoot>
+      <tr sid="counts"><th scope="row">Allowed</th><td>1 of 5</td><td>3 of 5</td><td>5 of 5</td></tr>
+    </tfoot>
+  </table>
+</form>
+
+--- both: viewer-can-comment + admin-no-delete
+<form class="perms" sid="perms">
+  <table class="matrix" sid="matrix">
+    <thead>
+      <tr><th>Permission</th><th>Viewer<label class="all"><input type="checkbox" data-col="viewer" aria-label="Select all for Viewer"></label></th><th>Editor<label class="all"><input type="checkbox" data-col="editor" aria-label="Select all for Editor"></label></th><th>Admin<label class="all"><input type="checkbox" data-col="admin" aria-label="Select all for Admin"></label></th></tr>
+    </thead>
+    <tbody>
+      <tr sid="p-view"><th scope="row">View pages</th><td><input type="checkbox" name="viewer" value="view" checked></td><td><input type="checkbox" name="editor" value="view" checked></td><td><input type="checkbox" name="admin" value="view" checked></td></tr>
+      <tr sid="p-comment"><th scope="row">Comment</th><td><input type="checkbox" name="viewer" value="comment" checked></td><td><input type="checkbox" name="editor" value="comment" checked></td><td><input type="checkbox" name="admin" value="comment" checked></td></tr>
+      <tr sid="p-edit"><th scope="row">Edit pages</th><td><input type="checkbox" name="viewer" value="edit"></td><td><input type="checkbox" name="editor" value="edit" checked></td><td><input type="checkbox" name="admin" value="edit" checked></td></tr>
+      <tr sid="p-delete"><th scope="row">Delete pages</th><td><input type="checkbox" name="viewer" value="delete"></td><td><input type="checkbox" name="editor" value="delete"></td><td><input type="checkbox" name="admin" value="delete"></td></tr>
+      <tr sid="p-members"><th scope="row">Manage members</th><td><input type="checkbox" name="viewer" value="members"></td><td><input type="checkbox" name="editor" value="members"></td><td><input type="checkbox" name="admin" value="members" checked></td></tr>
+    </tbody>
+    <tfoot>
+      <tr sid="counts"><th scope="row">Allowed</th><td>2 of 5</td><td>3 of 5</td><td>4 of 5</td></tr>
+    </tfoot>
+  </table>
+</form>
+
+=== base: likert-radio-matrix
+context: Employee survey grid: five statements, each with five radio buttons sharing a name, and a progress counter. Compact markup.
+tags: forms, tables, compact, form-state, identical-cells, derived-values
+
+--- before
+<form class="likert" sid="likert"><h3>How much do you agree?</h3><table class="scale" sid="scale"><thead><tr><th></th><th>Strongly disagree</th><th>Disagree</th><th>Neutral</th><th>Agree</th><th>Strongly agree</th></tr></thead><tbody>
+<tr sid="s1"><th scope="row">My manager gives clear feedback</th><td><input type="radio" name="s1" value="1"></td><td><input type="radio" name="s1" value="2"></td><td><input type="radio" name="s1" value="3"></td><td><input type="radio" name="s1" value="4" checked></td><td><input type="radio" name="s1" value="5"></td></tr>
+<tr sid="s2"><th scope="row">I have the tools I need to do my job</th><td><input type="radio" name="s2" value="1"></td><td><input type="radio" name="s2" value="2"></td><td><input type="radio" name="s2" value="3"></td><td><input type="radio" name="s2" value="4"></td><td><input type="radio" name="s2" value="5" checked></td></tr>
+<tr sid="s3"><th scope="row">My workload is manageable</th><td><input type="radio" name="s3" value="1"></td><td><input type="radio" name="s3" value="2"></td><td><input type="radio" name="s3" value="3"></td><td><input type="radio" name="s3" value="4"></td><td><input type="radio" name="s3" value="5"></td></tr>
+<tr sid="s4"><th scope="row">I understand how my work supports the company</th><td><input type="radio" name="s4" value="1"></td><td><input type="radio" name="s4" value="2"></td><td><input type="radio" name="s4" value="3"></td><td><input type="radio" name="s4" value="4"></td><td><input type="radio" name="s4" value="5"></td></tr>
+<tr sid="s5"><th scope="row">I would recommend this team to a friend</th><td><input type="radio" name="s5" value="1"></td><td><input type="radio" name="s5" value="2"></td><td><input type="radio" name="s5" value="3"></td><td><input type="radio" name="s5" value="4"></td><td><input type="radio" name="s5" value="5"></td></tr>
+</tbody></table><p class="progress" sid="progress"><output>2</output> of 5 answered</p></form>
+
+--- edit: answer-s3
+kind: form-state, text-edit
+actor: user
+note: Answers the third statement with Neutral; the counter reads 3 of 5.
+---
+<form class="likert" sid="likert"><h3>How much do you agree?</h3><table class="scale" sid="scale"><thead><tr><th></th><th>Strongly disagree</th><th>Disagree</th><th>Neutral</th><th>Agree</th><th>Strongly agree</th></tr></thead><tbody>
+<tr sid="s1"><th scope="row">My manager gives clear feedback</th><td><input type="radio" name="s1" value="1"></td><td><input type="radio" name="s1" value="2"></td><td><input type="radio" name="s1" value="3"></td><td><input type="radio" name="s1" value="4" checked></td><td><input type="radio" name="s1" value="5"></td></tr>
+<tr sid="s2"><th scope="row">I have the tools I need to do my job</th><td><input type="radio" name="s2" value="1"></td><td><input type="radio" name="s2" value="2"></td><td><input type="radio" name="s2" value="3"></td><td><input type="radio" name="s2" value="4"></td><td><input type="radio" name="s2" value="5" checked></td></tr>
+<tr sid="s3"><th scope="row">My workload is manageable</th><td><input type="radio" name="s3" value="1"></td><td><input type="radio" name="s3" value="2"></td><td><input type="radio" name="s3" value="3" checked></td><td><input type="radio" name="s3" value="4"></td><td><input type="radio" name="s3" value="5"></td></tr>
+<tr sid="s4"><th scope="row">I understand how my work supports the company</th><td><input type="radio" name="s4" value="1"></td><td><input type="radio" name="s4" value="2"></td><td><input type="radio" name="s4" value="3"></td><td><input type="radio" name="s4" value="4"></td><td><input type="radio" name="s4" value="5"></td></tr>
+<tr sid="s5"><th scope="row">I would recommend this team to a friend</th><td><input type="radio" name="s5" value="1"></td><td><input type="radio" name="s5" value="2"></td><td><input type="radio" name="s5" value="3"></td><td><input type="radio" name="s5" value="4"></td><td><input type="radio" name="s5" value="5"></td></tr>
+</tbody></table><p class="progress" sid="progress"><output>3</output> of 5 answered</p></form>
+
+--- edit: change-s1
+kind: form-state
+actor: user
+note: Changes the answer to the first statement from Agree to Disagree.
+---
+<form class="likert" sid="likert"><h3>How much do you agree?</h3><table class="scale" sid="scale"><thead><tr><th></th><th>Strongly disagree</th><th>Disagree</th><th>Neutral</th><th>Agree</th><th>Strongly agree</th></tr></thead><tbody>
+<tr sid="s1"><th scope="row">My manager gives clear feedback</th><td><input type="radio" name="s1" value="1"></td><td><input type="radio" name="s1" value="2" checked></td><td><input type="radio" name="s1" value="3"></td><td><input type="radio" name="s1" value="4"></td><td><input type="radio" name="s1" value="5"></td></tr>
+<tr sid="s2"><th scope="row">I have the tools I need to do my job</th><td><input type="radio" name="s2" value="1"></td><td><input type="radio" name="s2" value="2"></td><td><input type="radio" name="s2" value="3"></td><td><input type="radio" name="s2" value="4"></td><td><input type="radio" name="s2" value="5" checked></td></tr>
+<tr sid="s3"><th scope="row">My workload is manageable</th><td><input type="radio" name="s3" value="1"></td><td><input type="radio" name="s3" value="2"></td><td><input type="radio" name="s3" value="3"></td><td><input type="radio" name="s3" value="4"></td><td><input type="radio" name="s3" value="5"></td></tr>
+<tr sid="s4"><th scope="row">I understand how my work supports the company</th><td><input type="radio" name="s4" value="1"></td><td><input type="radio" name="s4" value="2"></td><td><input type="radio" name="s4" value="3"></td><td><input type="radio" name="s4" value="4"></td><td><input type="radio" name="s4" value="5"></td></tr>
+<tr sid="s5"><th scope="row">I would recommend this team to a friend</th><td><input type="radio" name="s5" value="1"></td><td><input type="radio" name="s5" value="2"></td><td><input type="radio" name="s5" value="3"></td><td><input type="radio" name="s5" value="4"></td><td><input type="radio" name="s5" value="5"></td></tr>
+</tbody></table><p class="progress" sid="progress"><output>2</output> of 5 answered</p></form>
+
+--- edit: clear-s2
+kind: form-state, text-edit
+actor: user
+note: Clears the answer to the second statement; the counter reads 1 of 5.
+---
+<form class="likert" sid="likert"><h3>How much do you agree?</h3><table class="scale" sid="scale"><thead><tr><th></th><th>Strongly disagree</th><th>Disagree</th><th>Neutral</th><th>Agree</th><th>Strongly agree</th></tr></thead><tbody>
+<tr sid="s1"><th scope="row">My manager gives clear feedback</th><td><input type="radio" name="s1" value="1"></td><td><input type="radio" name="s1" value="2"></td><td><input type="radio" name="s1" value="3"></td><td><input type="radio" name="s1" value="4" checked></td><td><input type="radio" name="s1" value="5"></td></tr>
+<tr sid="s2"><th scope="row">I have the tools I need to do my job</th><td><input type="radio" name="s2" value="1"></td><td><input type="radio" name="s2" value="2"></td><td><input type="radio" name="s2" value="3"></td><td><input type="radio" name="s2" value="4"></td><td><input type="radio" name="s2" value="5"></td></tr>
+<tr sid="s3"><th scope="row">My workload is manageable</th><td><input type="radio" name="s3" value="1"></td><td><input type="radio" name="s3" value="2"></td><td><input type="radio" name="s3" value="3"></td><td><input type="radio" name="s3" value="4"></td><td><input type="radio" name="s3" value="5"></td></tr>
+<tr sid="s4"><th scope="row">I understand how my work supports the company</th><td><input type="radio" name="s4" value="1"></td><td><input type="radio" name="s4" value="2"></td><td><input type="radio" name="s4" value="3"></td><td><input type="radio" name="s4" value="4"></td><td><input type="radio" name="s4" value="5"></td></tr>
+<tr sid="s5"><th scope="row">I would recommend this team to a friend</th><td><input type="radio" name="s5" value="1"></td><td><input type="radio" name="s5" value="2"></td><td><input type="radio" name="s5" value="3"></td><td><input type="radio" name="s5" value="4"></td><td><input type="radio" name="s5" value="5"></td></tr>
+</tbody></table><p class="progress" sid="progress"><output>1</output> of 5 answered</p></form>
+
+--- edit: agent-rename-groups
+kind: attr-change, multi
+actor: agent
+note: An agent renames every radio group from s1..s5 to eng_1..eng_5.
+---
+<form class="likert" sid="likert"><h3>How much do you agree?</h3><table class="scale" sid="scale"><thead><tr><th></th><th>Strongly disagree</th><th>Disagree</th><th>Neutral</th><th>Agree</th><th>Strongly agree</th></tr></thead><tbody>
+<tr sid="s1"><th scope="row">My manager gives clear feedback</th><td><input type="radio" name="eng_1" value="1"></td><td><input type="radio" name="eng_1" value="2"></td><td><input type="radio" name="eng_1" value="3"></td><td><input type="radio" name="eng_1" value="4" checked></td><td><input type="radio" name="eng_1" value="5"></td></tr>
+<tr sid="s2"><th scope="row">I have the tools I need to do my job</th><td><input type="radio" name="eng_2" value="1"></td><td><input type="radio" name="eng_2" value="2"></td><td><input type="radio" name="eng_2" value="3"></td><td><input type="radio" name="eng_2" value="4"></td><td><input type="radio" name="eng_2" value="5" checked></td></tr>
+<tr sid="s3"><th scope="row">My workload is manageable</th><td><input type="radio" name="eng_3" value="1"></td><td><input type="radio" name="eng_3" value="2"></td><td><input type="radio" name="eng_3" value="3"></td><td><input type="radio" name="eng_3" value="4"></td><td><input type="radio" name="eng_3" value="5"></td></tr>
+<tr sid="s4"><th scope="row">I understand how my work supports the company</th><td><input type="radio" name="eng_4" value="1"></td><td><input type="radio" name="eng_4" value="2"></td><td><input type="radio" name="eng_4" value="3"></td><td><input type="radio" name="eng_4" value="4"></td><td><input type="radio" name="eng_4" value="5"></td></tr>
+<tr sid="s5"><th scope="row">I would recommend this team to a friend</th><td><input type="radio" name="eng_5" value="1"></td><td><input type="radio" name="eng_5" value="2"></td><td><input type="radio" name="eng_5" value="3"></td><td><input type="radio" name="eng_5" value="4"></td><td><input type="radio" name="eng_5" value="5"></td></tr>
+</tbody></table><p class="progress" sid="progress"><output>2</output> of 5 answered</p></form>
+
+--- edit: delete-s4
+kind: delete-element, text-edit
+actor: user
+note: Deletes the fourth statement; the counter reads 2 of 4.
+---
+<form class="likert" sid="likert"><h3>How much do you agree?</h3><table class="scale" sid="scale"><thead><tr><th></th><th>Strongly disagree</th><th>Disagree</th><th>Neutral</th><th>Agree</th><th>Strongly agree</th></tr></thead><tbody>
+<tr sid="s1"><th scope="row">My manager gives clear feedback</th><td><input type="radio" name="s1" value="1"></td><td><input type="radio" name="s1" value="2"></td><td><input type="radio" name="s1" value="3"></td><td><input type="radio" name="s1" value="4" checked></td><td><input type="radio" name="s1" value="5"></td></tr>
+<tr sid="s2"><th scope="row">I have the tools I need to do my job</th><td><input type="radio" name="s2" value="1"></td><td><input type="radio" name="s2" value="2"></td><td><input type="radio" name="s2" value="3"></td><td><input type="radio" name="s2" value="4"></td><td><input type="radio" name="s2" value="5" checked></td></tr>
+<tr sid="s3"><th scope="row">My workload is manageable</th><td><input type="radio" name="s3" value="1"></td><td><input type="radio" name="s3" value="2"></td><td><input type="radio" name="s3" value="3"></td><td><input type="radio" name="s3" value="4"></td><td><input type="radio" name="s3" value="5"></td></tr>
+<tr sid="s5"><th scope="row">I would recommend this team to a friend</th><td><input type="radio" name="s5" value="1"></td><td><input type="radio" name="s5" value="2"></td><td><input type="radio" name="s5" value="3"></td><td><input type="radio" name="s5" value="4"></td><td><input type="radio" name="s5" value="5"></td></tr>
+</tbody></table><p class="progress" sid="progress"><output>2</output> of 4 answered</p></form>
+
+--- edit: editor-s5-first
+kind: reorder
+actor: editor
+note: An editor moves the "recommend" statement to the top.
+---
+<form class="likert" sid="likert"><h3>How much do you agree?</h3><table class="scale" sid="scale"><thead><tr><th></th><th>Strongly disagree</th><th>Disagree</th><th>Neutral</th><th>Agree</th><th>Strongly agree</th></tr></thead><tbody>
+<tr sid="s5"><th scope="row">I would recommend this team to a friend</th><td><input type="radio" name="s5" value="1"></td><td><input type="radio" name="s5" value="2"></td><td><input type="radio" name="s5" value="3"></td><td><input type="radio" name="s5" value="4"></td><td><input type="radio" name="s5" value="5"></td></tr>
+<tr sid="s1"><th scope="row">My manager gives clear feedback</th><td><input type="radio" name="s1" value="1"></td><td><input type="radio" name="s1" value="2"></td><td><input type="radio" name="s1" value="3"></td><td><input type="radio" name="s1" value="4" checked></td><td><input type="radio" name="s1" value="5"></td></tr>
+<tr sid="s2"><th scope="row">I have the tools I need to do my job</th><td><input type="radio" name="s2" value="1"></td><td><input type="radio" name="s2" value="2"></td><td><input type="radio" name="s2" value="3"></td><td><input type="radio" name="s2" value="4"></td><td><input type="radio" name="s2" value="5" checked></td></tr>
+<tr sid="s3"><th scope="row">My workload is manageable</th><td><input type="radio" name="s3" value="1"></td><td><input type="radio" name="s3" value="2"></td><td><input type="radio" name="s3" value="3"></td><td><input type="radio" name="s3" value="4"></td><td><input type="radio" name="s3" value="5"></td></tr>
+<tr sid="s4"><th scope="row">I understand how my work supports the company</th><td><input type="radio" name="s4" value="1"></td><td><input type="radio" name="s4" value="2"></td><td><input type="radio" name="s4" value="3"></td><td><input type="radio" name="s4" value="4"></td><td><input type="radio" name="s4" value="5"></td></tr>
+</tbody></table><p class="progress" sid="progress"><output>2</output> of 5 answered</p></form>
+
+--- both: change-s1 + editor-s5-first
+<form class="likert" sid="likert"><h3>How much do you agree?</h3><table class="scale" sid="scale"><thead><tr><th></th><th>Strongly disagree</th><th>Disagree</th><th>Neutral</th><th>Agree</th><th>Strongly agree</th></tr></thead><tbody>
+<tr sid="s5"><th scope="row">I would recommend this team to a friend</th><td><input type="radio" name="s5" value="1"></td><td><input type="radio" name="s5" value="2"></td><td><input type="radio" name="s5" value="3"></td><td><input type="radio" name="s5" value="4"></td><td><input type="radio" name="s5" value="5"></td></tr>
+<tr sid="s1"><th scope="row">My manager gives clear feedback</th><td><input type="radio" name="s1" value="1"></td><td><input type="radio" name="s1" value="2" checked></td><td><input type="radio" name="s1" value="3"></td><td><input type="radio" name="s1" value="4"></td><td><input type="radio" name="s1" value="5"></td></tr>
+<tr sid="s2"><th scope="row">I have the tools I need to do my job</th><td><input type="radio" name="s2" value="1"></td><td><input type="radio" name="s2" value="2"></td><td><input type="radio" name="s2" value="3"></td><td><input type="radio" name="s2" value="4"></td><td><input type="radio" name="s2" value="5" checked></td></tr>
+<tr sid="s3"><th scope="row">My workload is manageable</th><td><input type="radio" name="s3" value="1"></td><td><input type="radio" name="s3" value="2"></td><td><input type="radio" name="s3" value="3"></td><td><input type="radio" name="s3" value="4"></td><td><input type="radio" name="s3" value="5"></td></tr>
+<tr sid="s4"><th scope="row">I understand how my work supports the company</th><td><input type="radio" name="s4" value="1"></td><td><input type="radio" name="s4" value="2"></td><td><input type="radio" name="s4" value="3"></td><td><input type="radio" name="s4" value="4"></td><td><input type="radio" name="s4" value="5"></td></tr>
+</tbody></table><p class="progress" sid="progress"><output>2</output> of 5 answered</p></form>
+
+=== base: volunteer-availability-grid
+context: Volunteer sign-up grid: three time-of-day rows by five weekday checkboxes, a select-all box per row and a count of chosen slots. Compact markup.
+tags: forms, compact, form-state, identical-cells, derived-values, repeated-siblings
+
+--- before
+<form class="avail" sid="avail"><h3>When can you volunteer?</h3><div class="grid" role="group" aria-label="Availability" sid="grid"><div class="grid__row grid__row--head"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>All</span></div>
+<div class="grid__row" sid="row-am"><span class="grid__label">Morning</span><label><input type="checkbox" name="slot" value="mon-am" aria-label="Mon morning" checked></label><label><input type="checkbox" name="slot" value="tue-am" aria-label="Tue morning"></label><label><input type="checkbox" name="slot" value="wed-am" aria-label="Wed morning" checked></label><label><input type="checkbox" name="slot" value="thu-am" aria-label="Thu morning"></label><label><input type="checkbox" name="slot" value="fri-am" aria-label="Fri morning"></label><label class="all"><input type="checkbox" name="all-am" aria-label="Select all mornings"></label></div>
+<div class="grid__row" sid="row-pm"><span class="grid__label">Afternoon</span><label><input type="checkbox" name="slot" value="mon-pm" aria-label="Mon afternoon"></label><label><input type="checkbox" name="slot" value="tue-pm" aria-label="Tue afternoon" checked></label><label><input type="checkbox" name="slot" value="wed-pm" aria-label="Wed afternoon"></label><label><input type="checkbox" name="slot" value="thu-pm" aria-label="Thu afternoon" checked></label><label><input type="checkbox" name="slot" value="fri-pm" aria-label="Fri afternoon"></label><label class="all"><input type="checkbox" name="all-pm" aria-label="Select all afternoons"></label></div>
+<div class="grid__row" sid="row-eve"><span class="grid__label">Evening</span><label><input type="checkbox" name="slot" value="mon-eve" aria-label="Mon evening"></label><label><input type="checkbox" name="slot" value="tue-eve" aria-label="Tue evening" checked></label><label><input type="checkbox" name="slot" value="wed-eve" aria-label="Wed evening"></label><label><input type="checkbox" name="slot" value="thu-eve" aria-label="Thu evening"></label><label><input type="checkbox" name="slot" value="fri-eve" aria-label="Fri evening" checked></label><label class="all"><input type="checkbox" name="all-eve" aria-label="Select all evenings"></label></div>
+</div><p class="avail__count" sid="count"><output>6</output> slots chosen</p></form>
+
+--- edit: tick-wed-evening
+kind: form-state, text-edit
+actor: user
+note: Ticks Wednesday evening; the count reads 7.
+---
+<form class="avail" sid="avail"><h3>When can you volunteer?</h3><div class="grid" role="group" aria-label="Availability" sid="grid"><div class="grid__row grid__row--head"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>All</span></div>
+<div class="grid__row" sid="row-am"><span class="grid__label">Morning</span><label><input type="checkbox" name="slot" value="mon-am" aria-label="Mon morning" checked></label><label><input type="checkbox" name="slot" value="tue-am" aria-label="Tue morning"></label><label><input type="checkbox" name="slot" value="wed-am" aria-label="Wed morning" checked></label><label><input type="checkbox" name="slot" value="thu-am" aria-label="Thu morning"></label><label><input type="checkbox" name="slot" value="fri-am" aria-label="Fri morning"></label><label class="all"><input type="checkbox" name="all-am" aria-label="Select all mornings"></label></div>
+<div class="grid__row" sid="row-pm"><span class="grid__label">Afternoon</span><label><input type="checkbox" name="slot" value="mon-pm" aria-label="Mon afternoon"></label><label><input type="checkbox" name="slot" value="tue-pm" aria-label="Tue afternoon" checked></label><label><input type="checkbox" name="slot" value="wed-pm" aria-label="Wed afternoon"></label><label><input type="checkbox" name="slot" value="thu-pm" aria-label="Thu afternoon" checked></label><label><input type="checkbox" name="slot" value="fri-pm" aria-label="Fri afternoon"></label><label class="all"><input type="checkbox" name="all-pm" aria-label="Select all afternoons"></label></div>
+<div class="grid__row" sid="row-eve"><span class="grid__label">Evening</span><label><input type="checkbox" name="slot" value="mon-eve" aria-label="Mon evening"></label><label><input type="checkbox" name="slot" value="tue-eve" aria-label="Tue evening" checked></label><label><input type="checkbox" name="slot" value="wed-eve" aria-label="Wed evening" checked></label><label><input type="checkbox" name="slot" value="thu-eve" aria-label="Thu evening"></label><label><input type="checkbox" name="slot" value="fri-eve" aria-label="Fri evening" checked></label><label class="all"><input type="checkbox" name="all-eve" aria-label="Select all evenings"></label></div>
+</div><p class="avail__count" sid="count"><output>7</output> slots chosen</p></form>
+
+--- edit: select-all-mornings
+kind: form-state, text-edit
+actor: user
+note: Ticks the select-all box on the Morning row; all five morning boxes become checked and the count reads 9.
+---
+<form class="avail" sid="avail"><h3>When can you volunteer?</h3><div class="grid" role="group" aria-label="Availability" sid="grid"><div class="grid__row grid__row--head"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>All</span></div>
+<div class="grid__row" sid="row-am"><span class="grid__label">Morning</span><label><input type="checkbox" name="slot" value="mon-am" aria-label="Mon morning" checked></label><label><input type="checkbox" name="slot" value="tue-am" aria-label="Tue morning" checked></label><label><input type="checkbox" name="slot" value="wed-am" aria-label="Wed morning" checked></label><label><input type="checkbox" name="slot" value="thu-am" aria-label="Thu morning" checked></label><label><input type="checkbox" name="slot" value="fri-am" aria-label="Fri morning" checked></label><label class="all"><input type="checkbox" name="all-am" aria-label="Select all mornings" checked></label></div>
+<div class="grid__row" sid="row-pm"><span class="grid__label">Afternoon</span><label><input type="checkbox" name="slot" value="mon-pm" aria-label="Mon afternoon"></label><label><input type="checkbox" name="slot" value="tue-pm" aria-label="Tue afternoon" checked></label><label><input type="checkbox" name="slot" value="wed-pm" aria-label="Wed afternoon"></label><label><input type="checkbox" name="slot" value="thu-pm" aria-label="Thu afternoon" checked></label><label><input type="checkbox" name="slot" value="fri-pm" aria-label="Fri afternoon"></label><label class="all"><input type="checkbox" name="all-pm" aria-label="Select all afternoons"></label></div>
+<div class="grid__row" sid="row-eve"><span class="grid__label">Evening</span><label><input type="checkbox" name="slot" value="mon-eve" aria-label="Mon evening"></label><label><input type="checkbox" name="slot" value="tue-eve" aria-label="Tue evening" checked></label><label><input type="checkbox" name="slot" value="wed-eve" aria-label="Wed evening"></label><label><input type="checkbox" name="slot" value="thu-eve" aria-label="Thu evening"></label><label><input type="checkbox" name="slot" value="fri-eve" aria-label="Fri evening" checked></label><label class="all"><input type="checkbox" name="all-eve" aria-label="Select all evenings"></label></div>
+</div><p class="avail__count" sid="count"><output>9</output> slots chosen</p></form>
+
+--- edit: clear-afternoons
+kind: form-state, text-edit
+actor: user
+note: Unticks every Afternoon box; the count reads 4.
+---
+<form class="avail" sid="avail"><h3>When can you volunteer?</h3><div class="grid" role="group" aria-label="Availability" sid="grid"><div class="grid__row grid__row--head"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>All</span></div>
+<div class="grid__row" sid="row-am"><span class="grid__label">Morning</span><label><input type="checkbox" name="slot" value="mon-am" aria-label="Mon morning" checked></label><label><input type="checkbox" name="slot" value="tue-am" aria-label="Tue morning"></label><label><input type="checkbox" name="slot" value="wed-am" aria-label="Wed morning" checked></label><label><input type="checkbox" name="slot" value="thu-am" aria-label="Thu morning"></label><label><input type="checkbox" name="slot" value="fri-am" aria-label="Fri morning"></label><label class="all"><input type="checkbox" name="all-am" aria-label="Select all mornings"></label></div>
+<div class="grid__row" sid="row-pm"><span class="grid__label">Afternoon</span><label><input type="checkbox" name="slot" value="mon-pm" aria-label="Mon afternoon"></label><label><input type="checkbox" name="slot" value="tue-pm" aria-label="Tue afternoon"></label><label><input type="checkbox" name="slot" value="wed-pm" aria-label="Wed afternoon"></label><label><input type="checkbox" name="slot" value="thu-pm" aria-label="Thu afternoon"></label><label><input type="checkbox" name="slot" value="fri-pm" aria-label="Fri afternoon"></label><label class="all"><input type="checkbox" name="all-pm" aria-label="Select all afternoons"></label></div>
+<div class="grid__row" sid="row-eve"><span class="grid__label">Evening</span><label><input type="checkbox" name="slot" value="mon-eve" aria-label="Mon evening"></label><label><input type="checkbox" name="slot" value="tue-eve" aria-label="Tue evening" checked></label><label><input type="checkbox" name="slot" value="wed-eve" aria-label="Wed evening"></label><label><input type="checkbox" name="slot" value="thu-eve" aria-label="Thu evening"></label><label><input type="checkbox" name="slot" value="fri-eve" aria-label="Fri evening" checked></label><label class="all"><input type="checkbox" name="all-eve" aria-label="Select all evenings"></label></div>
+</div><p class="avail__count" sid="count"><output>4</output> slots chosen</p></form>
+
+--- edit: agent-prefill-typical-week
+kind: form-state, text-edit, multi
+actor: agent
+note: An agent prefills a typical week from the volunteer's last sign-up: every morning, Monday, Wednesday and Friday afternoons, and Tuesday and Thursday evenings (ten boxes).
+---
+<form class="avail" sid="avail"><h3>When can you volunteer?</h3><div class="grid" role="group" aria-label="Availability" sid="grid"><div class="grid__row grid__row--head"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>All</span></div>
+<div class="grid__row" sid="row-am"><span class="grid__label">Morning</span><label><input type="checkbox" name="slot" value="mon-am" aria-label="Mon morning" checked></label><label><input type="checkbox" name="slot" value="tue-am" aria-label="Tue morning" checked></label><label><input type="checkbox" name="slot" value="wed-am" aria-label="Wed morning" checked></label><label><input type="checkbox" name="slot" value="thu-am" aria-label="Thu morning" checked></label><label><input type="checkbox" name="slot" value="fri-am" aria-label="Fri morning" checked></label><label class="all"><input type="checkbox" name="all-am" aria-label="Select all mornings" checked></label></div>
+<div class="grid__row" sid="row-pm"><span class="grid__label">Afternoon</span><label><input type="checkbox" name="slot" value="mon-pm" aria-label="Mon afternoon" checked></label><label><input type="checkbox" name="slot" value="tue-pm" aria-label="Tue afternoon"></label><label><input type="checkbox" name="slot" value="wed-pm" aria-label="Wed afternoon" checked></label><label><input type="checkbox" name="slot" value="thu-pm" aria-label="Thu afternoon"></label><label><input type="checkbox" name="slot" value="fri-pm" aria-label="Fri afternoon" checked></label><label class="all"><input type="checkbox" name="all-pm" aria-label="Select all afternoons"></label></div>
+<div class="grid__row" sid="row-eve"><span class="grid__label">Evening</span><label><input type="checkbox" name="slot" value="mon-eve" aria-label="Mon evening"></label><label><input type="checkbox" name="slot" value="tue-eve" aria-label="Tue evening" checked></label><label><input type="checkbox" name="slot" value="wed-eve" aria-label="Wed evening"></label><label><input type="checkbox" name="slot" value="thu-eve" aria-label="Thu evening" checked></label><label><input type="checkbox" name="slot" value="fri-eve" aria-label="Fri evening"></label><label class="all"><input type="checkbox" name="all-eve" aria-label="Select all evenings"></label></div>
+</div><p class="avail__count" sid="count"><output>10</output> slots chosen</p></form>
+
+--- edit: agent-add-saturday
+kind: insert-element, multi
+actor: agent
+note: An agent adds a Saturday column with an unticked box in each row.
+---
+<form class="avail" sid="avail"><h3>When can you volunteer?</h3><div class="grid" role="group" aria-label="Availability" sid="grid"><div class="grid__row grid__row--head"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>All</span></div>
+<div class="grid__row" sid="row-am"><span class="grid__label">Morning</span><label><input type="checkbox" name="slot" value="mon-am" aria-label="Mon morning" checked></label><label><input type="checkbox" name="slot" value="tue-am" aria-label="Tue morning"></label><label><input type="checkbox" name="slot" value="wed-am" aria-label="Wed morning" checked></label><label><input type="checkbox" name="slot" value="thu-am" aria-label="Thu morning"></label><label><input type="checkbox" name="slot" value="fri-am" aria-label="Fri morning"></label><label><input type="checkbox" name="slot" value="sat-am" aria-label="Sat morning"></label><label class="all"><input type="checkbox" name="all-am" aria-label="Select all mornings"></label></div>
+<div class="grid__row" sid="row-pm"><span class="grid__label">Afternoon</span><label><input type="checkbox" name="slot" value="mon-pm" aria-label="Mon afternoon"></label><label><input type="checkbox" name="slot" value="tue-pm" aria-label="Tue afternoon" checked></label><label><input type="checkbox" name="slot" value="wed-pm" aria-label="Wed afternoon"></label><label><input type="checkbox" name="slot" value="thu-pm" aria-label="Thu afternoon" checked></label><label><input type="checkbox" name="slot" value="fri-pm" aria-label="Fri afternoon"></label><label><input type="checkbox" name="slot" value="sat-pm" aria-label="Sat afternoon"></label><label class="all"><input type="checkbox" name="all-pm" aria-label="Select all afternoons"></label></div>
+<div class="grid__row" sid="row-eve"><span class="grid__label">Evening</span><label><input type="checkbox" name="slot" value="mon-eve" aria-label="Mon evening"></label><label><input type="checkbox" name="slot" value="tue-eve" aria-label="Tue evening" checked></label><label><input type="checkbox" name="slot" value="wed-eve" aria-label="Wed evening"></label><label><input type="checkbox" name="slot" value="thu-eve" aria-label="Thu evening"></label><label><input type="checkbox" name="slot" value="fri-eve" aria-label="Fri evening" checked></label><label><input type="checkbox" name="slot" value="sat-eve" aria-label="Sat evening"></label><label class="all"><input type="checkbox" name="all-eve" aria-label="Select all evenings"></label></div>
+</div><p class="avail__count" sid="count"><output>6</output> slots chosen</p></form>
+
+--- edit: editor-evening-first
+kind: reorder
+actor: editor
+note: An editor moves the Evening row above Morning.
+---
+<form class="avail" sid="avail"><h3>When can you volunteer?</h3><div class="grid" role="group" aria-label="Availability" sid="grid"><div class="grid__row grid__row--head"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>All</span></div>
+<div class="grid__row" sid="row-eve"><span class="grid__label">Evening</span><label><input type="checkbox" name="slot" value="mon-eve" aria-label="Mon evening"></label><label><input type="checkbox" name="slot" value="tue-eve" aria-label="Tue evening" checked></label><label><input type="checkbox" name="slot" value="wed-eve" aria-label="Wed evening"></label><label><input type="checkbox" name="slot" value="thu-eve" aria-label="Thu evening"></label><label><input type="checkbox" name="slot" value="fri-eve" aria-label="Fri evening" checked></label><label class="all"><input type="checkbox" name="all-eve" aria-label="Select all evenings"></label></div>
+<div class="grid__row" sid="row-am"><span class="grid__label">Morning</span><label><input type="checkbox" name="slot" value="mon-am" aria-label="Mon morning" checked></label><label><input type="checkbox" name="slot" value="tue-am" aria-label="Tue morning"></label><label><input type="checkbox" name="slot" value="wed-am" aria-label="Wed morning" checked></label><label><input type="checkbox" name="slot" value="thu-am" aria-label="Thu morning"></label><label><input type="checkbox" name="slot" value="fri-am" aria-label="Fri morning"></label><label class="all"><input type="checkbox" name="all-am" aria-label="Select all mornings"></label></div>
+<div class="grid__row" sid="row-pm"><span class="grid__label">Afternoon</span><label><input type="checkbox" name="slot" value="mon-pm" aria-label="Mon afternoon"></label><label><input type="checkbox" name="slot" value="tue-pm" aria-label="Tue afternoon" checked></label><label><input type="checkbox" name="slot" value="wed-pm" aria-label="Wed afternoon"></label><label><input type="checkbox" name="slot" value="thu-pm" aria-label="Thu afternoon" checked></label><label><input type="checkbox" name="slot" value="fri-pm" aria-label="Fri afternoon"></label><label class="all"><input type="checkbox" name="all-pm" aria-label="Select all afternoons"></label></div>
+</div><p class="avail__count" sid="count"><output>6</output> slots chosen</p></form>
+
+--- both: tick-wed-evening + clear-afternoons
+<form class="avail" sid="avail"><h3>When can you volunteer?</h3><div class="grid" role="group" aria-label="Availability" sid="grid"><div class="grid__row grid__row--head"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>All</span></div>
+<div class="grid__row" sid="row-am"><span class="grid__label">Morning</span><label><input type="checkbox" name="slot" value="mon-am" aria-label="Mon morning" checked></label><label><input type="checkbox" name="slot" value="tue-am" aria-label="Tue morning"></label><label><input type="checkbox" name="slot" value="wed-am" aria-label="Wed morning" checked></label><label><input type="checkbox" name="slot" value="thu-am" aria-label="Thu morning"></label><label><input type="checkbox" name="slot" value="fri-am" aria-label="Fri morning"></label><label class="all"><input type="checkbox" name="all-am" aria-label="Select all mornings"></label></div>
+<div class="grid__row" sid="row-pm"><span class="grid__label">Afternoon</span><label><input type="checkbox" name="slot" value="mon-pm" aria-label="Mon afternoon"></label><label><input type="checkbox" name="slot" value="tue-pm" aria-label="Tue afternoon"></label><label><input type="checkbox" name="slot" value="wed-pm" aria-label="Wed afternoon"></label><label><input type="checkbox" name="slot" value="thu-pm" aria-label="Thu afternoon"></label><label><input type="checkbox" name="slot" value="fri-pm" aria-label="Fri afternoon"></label><label class="all"><input type="checkbox" name="all-pm" aria-label="Select all afternoons"></label></div>
+<div class="grid__row" sid="row-eve"><span class="grid__label">Evening</span><label><input type="checkbox" name="slot" value="mon-eve" aria-label="Mon evening"></label><label><input type="checkbox" name="slot" value="tue-eve" aria-label="Tue evening" checked></label><label><input type="checkbox" name="slot" value="wed-eve" aria-label="Wed evening" checked></label><label><input type="checkbox" name="slot" value="thu-eve" aria-label="Thu evening"></label><label><input type="checkbox" name="slot" value="fri-eve" aria-label="Fri evening" checked></label><label class="all"><input type="checkbox" name="all-eve" aria-label="Select all evenings"></label></div>
+</div><p class="avail__count" sid="count"><output>5</output> slots chosen</p></form>
+
+=== base: alert-radio-groups-set-all
+context: Alert preferences: a radio group per topic (Off, Daily, Instant) and a top "Set everything to" radio group that rewrites all the others.
+tags: forms, form-state, repeated-siblings, identical-cells, pretty-printed
+
+--- before
+<form class="alerts" sid="alerts">
+  <fieldset class="alerts__all" sid="all">
+    <legend>Set everything to</legend>
+    <label><input type="radio" name="all" value="off"> Off</label>
+    <label><input type="radio" name="all" value="daily"> Daily digest</label>
+    <label><input type="radio" name="all" value="instant"> Instant</label>
+  </fieldset>
+  <ul class="alerts__list" sid="list">
+    <li class="alert" sid="a-comments"><span class="alert__name">Comments</span><fieldset class="choice"><label><input type="radio" name="comments" value="off"> Off</label><label><input type="radio" name="comments" value="daily" checked> Daily</label><label><input type="radio" name="comments" value="instant"> Instant</label></fieldset></li>
+    <li class="alert" sid="a-mentions"><span class="alert__name">Mentions</span><fieldset class="choice"><label><input type="radio" name="mentions" value="off"> Off</label><label><input type="radio" name="mentions" value="daily"> Daily</label><label><input type="radio" name="mentions" value="instant" checked> Instant</label></fieldset></li>
+    <li class="alert" sid="a-billing"><span class="alert__name">Billing</span><fieldset class="choice"><label><input type="radio" name="billing" value="off"> Off</label><label><input type="radio" name="billing" value="daily" checked> Daily</label><label><input type="radio" name="billing" value="instant"> Instant</label></fieldset></li>
+    <li class="alert" sid="a-product"><span class="alert__name">Product news</span><fieldset class="choice"><label><input type="radio" name="product" value="off" checked> Off</label><label><input type="radio" name="product" value="daily"> Daily</label><label><input type="radio" name="product" value="instant"> Instant</label></fieldset></li>
+    <li class="alert" sid="a-security"><span class="alert__name">Security</span><fieldset class="choice"><label><input type="radio" name="security" value="off"> Off</label><label><input type="radio" name="security" value="daily"> Daily</label><label><input type="radio" name="security" value="instant" checked> Instant</label></fieldset></li>
+  </ul>
+</form>
+
+--- edit: set-all-instant
+kind: form-state, multi
+actor: user
+note: Picks Instant in "Set everything to"; every topic group moves to Instant.
+---
+<form class="alerts" sid="alerts">
+  <fieldset class="alerts__all" sid="all">
+    <legend>Set everything to</legend>
+    <label><input type="radio" name="all" value="off"> Off</label>
+    <label><input type="radio" name="all" value="daily"> Daily digest</label>
+    <label><input type="radio" name="all" value="instant" checked> Instant</label>
+  </fieldset>
+  <ul class="alerts__list" sid="list">
+    <li class="alert" sid="a-comments"><span class="alert__name">Comments</span><fieldset class="choice"><label><input type="radio" name="comments" value="off"> Off</label><label><input type="radio" name="comments" value="daily"> Daily</label><label><input type="radio" name="comments" value="instant" checked> Instant</label></fieldset></li>
+    <li class="alert" sid="a-mentions"><span class="alert__name">Mentions</span><fieldset class="choice"><label><input type="radio" name="mentions" value="off"> Off</label><label><input type="radio" name="mentions" value="daily"> Daily</label><label><input type="radio" name="mentions" value="instant" checked> Instant</label></fieldset></li>
+    <li class="alert" sid="a-billing"><span class="alert__name">Billing</span><fieldset class="choice"><label><input type="radio" name="billing" value="off"> Off</label><label><input type="radio" name="billing" value="daily"> Daily</label><label><input type="radio" name="billing" value="instant" checked> Instant</label></fieldset></li>
+    <li class="alert" sid="a-product"><span class="alert__name">Product news</span><fieldset class="choice"><label><input type="radio" name="product" value="off"> Off</label><label><input type="radio" name="product" value="daily"> Daily</label><label><input type="radio" name="product" value="instant" checked> Instant</label></fieldset></li>
+    <li class="alert" sid="a-security"><span class="alert__name">Security</span><fieldset class="choice"><label><input type="radio" name="security" value="off"> Off</label><label><input type="radio" name="security" value="daily"> Daily</label><label><input type="radio" name="security" value="instant" checked> Instant</label></fieldset></li>
+  </ul>
+</form>
+
+--- edit: mentions-daily
+kind: form-state
+actor: user
+note: Changes Mentions from Instant to Daily.
+---
+<form class="alerts" sid="alerts">
+  <fieldset class="alerts__all" sid="all">
+    <legend>Set everything to</legend>
+    <label><input type="radio" name="all" value="off"> Off</label>
+    <label><input type="radio" name="all" value="daily"> Daily digest</label>
+    <label><input type="radio" name="all" value="instant"> Instant</label>
+  </fieldset>
+  <ul class="alerts__list" sid="list">
+    <li class="alert" sid="a-comments"><span class="alert__name">Comments</span><fieldset class="choice"><label><input type="radio" name="comments" value="off"> Off</label><label><input type="radio" name="comments" value="daily" checked> Daily</label><label><input type="radio" name="comments" value="instant"> Instant</label></fieldset></li>
+    <li class="alert" sid="a-mentions"><span class="alert__name">Mentions</span><fieldset class="choice"><label><input type="radio" name="mentions" value="off"> Off</label><label><input type="radio" name="mentions" value="daily" checked> Daily</label><label><input type="radio" name="mentions" value="instant"> Instant</label></fieldset></li>
+    <li class="alert" sid="a-billing"><span class="alert__name">Billing</span><fieldset class="choice"><label><input type="radio" name="billing" value="off"> Off</label><label><input type="radio" name="billing" value="daily" checked> Daily</label><label><input type="radio" name="billing" value="instant"> Instant</label></fieldset></li>
+    <li class="alert" sid="a-product"><span class="alert__name">Product news</span><fieldset class="choice"><label><input type="radio" name="product" value="off" checked> Off</label><label><input type="radio" name="product" value="daily"> Daily</label><label><input type="radio" name="product" value="instant"> Instant</label></fieldset></li>
+    <li class="alert" sid="a-security"><span class="alert__name">Security</span><fieldset class="choice"><label><input type="radio" name="security" value="off"> Off</label><label><input type="radio" name="security" value="daily"> Daily</label><label><input type="radio" name="security" value="instant" checked> Instant</label></fieldset></li>
+  </ul>
+</form>
+
+--- edit: product-instant
+kind: form-state
+actor: user
+note: Changes Product news from Off to Instant.
+---
+<form class="alerts" sid="alerts">
+  <fieldset class="alerts__all" sid="all">
+    <legend>Set everything to</legend>
+    <label><input type="radio" name="all" value="off"> Off</label>
+    <label><input type="radio" name="all" value="daily"> Daily digest</label>
+    <label><input type="radio" name="all" value="instant"> Instant</label>
+  </fieldset>
+  <ul class="alerts__list" sid="list">
+    <li class="alert" sid="a-comments"><span class="alert__name">Comments</span><fieldset class="choice"><label><input type="radio" name="comments" value="off"> Off</label><label><input type="radio" name="comments" value="daily" checked> Daily</label><label><input type="radio" name="comments" value="instant"> Instant</label></fieldset></li>
+    <li class="alert" sid="a-mentions"><span class="alert__name">Mentions</span><fieldset class="choice"><label><input type="radio" name="mentions" value="off"> Off</label><label><input type="radio" name="mentions" value="daily"> Daily</label><label><input type="radio" name="mentions" value="instant" checked> Instant</label></fieldset></li>
+    <li class="alert" sid="a-billing"><span class="alert__name">Billing</span><fieldset class="choice"><label><input type="radio" name="billing" value="off"> Off</label><label><input type="radio" name="billing" value="daily" checked> Daily</label><label><input type="radio" name="billing" value="instant"> Instant</label></fieldset></li>
+    <li class="alert" sid="a-product"><span class="alert__name">Product news</span><fieldset class="choice"><label><input type="radio" name="product" value="off"> Off</label><label><input type="radio" name="product" value="daily"> Daily</label><label><input type="radio" name="product" value="instant" checked> Instant</label></fieldset></li>
+    <li class="alert" sid="a-security"><span class="alert__name">Security</span><fieldset class="choice"><label><input type="radio" name="security" value="off"> Off</label><label><input type="radio" name="security" value="daily"> Daily</label><label><input type="radio" name="security" value="instant" checked> Instant</label></fieldset></li>
+  </ul>
+</form>
+
+--- edit: agent-prefix-names
+kind: attr-change, multi
+actor: agent
+note: An agent prefixes every radio group name with "notify_".
+---
+<form class="alerts" sid="alerts">
+  <fieldset class="alerts__all" sid="all">
+    <legend>Set everything to</legend>
+    <label><input type="radio" name="notify_all" value="off"> Off</label>
+    <label><input type="radio" name="notify_all" value="daily"> Daily digest</label>
+    <label><input type="radio" name="notify_all" value="instant"> Instant</label>
+  </fieldset>
+  <ul class="alerts__list" sid="list">
+    <li class="alert" sid="a-comments"><span class="alert__name">Comments</span><fieldset class="choice"><label><input type="radio" name="notify_comments" value="off"> Off</label><label><input type="radio" name="notify_comments" value="daily" checked> Daily</label><label><input type="radio" name="notify_comments" value="instant"> Instant</label></fieldset></li>
+    <li class="alert" sid="a-mentions"><span class="alert__name">Mentions</span><fieldset class="choice"><label><input type="radio" name="notify_mentions" value="off"> Off</label><label><input type="radio" name="notify_mentions" value="daily"> Daily</label><label><input type="radio" name="notify_mentions" value="instant" checked> Instant</label></fieldset></li>
+    <li class="alert" sid="a-billing"><span class="alert__name">Billing</span><fieldset class="choice"><label><input type="radio" name="notify_billing" value="off"> Off</label><label><input type="radio" name="notify_billing" value="daily" checked> Daily</label><label><input type="radio" name="notify_billing" value="instant"> Instant</label></fieldset></li>
+    <li class="alert" sid="a-product"><span class="alert__name">Product news</span><fieldset class="choice"><label><input type="radio" name="notify_product" value="off" checked> Off</label><label><input type="radio" name="notify_product" value="daily"> Daily</label><label><input type="radio" name="notify_product" value="instant"> Instant</label></fieldset></li>
+    <li class="alert" sid="a-security"><span class="alert__name">Security</span><fieldset class="choice"><label><input type="radio" name="notify_security" value="off"> Off</label><label><input type="radio" name="notify_security" value="daily"> Daily</label><label><input type="radio" name="notify_security" value="instant" checked> Instant</label></fieldset></li>
+  </ul>
+</form>
+
+--- edit: delete-billing
+kind: delete-element
+actor: user
+note: Removes the Billing topic from the list.
+---
+<form class="alerts" sid="alerts">
+  <fieldset class="alerts__all" sid="all">
+    <legend>Set everything to</legend>
+    <label><input type="radio" name="all" value="off"> Off</label>
+    <label><input type="radio" name="all" value="daily"> Daily digest</label>
+    <label><input type="radio" name="all" value="instant"> Instant</label>
+  </fieldset>
+  <ul class="alerts__list" sid="list">
+    <li class="alert" sid="a-comments"><span class="alert__name">Comments</span><fieldset class="choice"><label><input type="radio" name="comments" value="off"> Off</label><label><input type="radio" name="comments" value="daily" checked> Daily</label><label><input type="radio" name="comments" value="instant"> Instant</label></fieldset></li>
+    <li class="alert" sid="a-mentions"><span class="alert__name">Mentions</span><fieldset class="choice"><label><input type="radio" name="mentions" value="off"> Off</label><label><input type="radio" name="mentions" value="daily"> Daily</label><label><input type="radio" name="mentions" value="instant" checked> Instant</label></fieldset></li>
+    <li class="alert" sid="a-product"><span class="alert__name">Product news</span><fieldset class="choice"><label><input type="radio" name="product" value="off" checked> Off</label><label><input type="radio" name="product" value="daily"> Daily</label><label><input type="radio" name="product" value="instant"> Instant</label></fieldset></li>
+    <li class="alert" sid="a-security"><span class="alert__name">Security</span><fieldset class="choice"><label><input type="radio" name="security" value="off"> Off</label><label><input type="radio" name="security" value="daily"> Daily</label><label><input type="radio" name="security" value="instant" checked> Instant</label></fieldset></li>
+  </ul>
+</form>
+
+--- edit: editor-alphabetical
+kind: reorder
+actor: editor
+note: An editor sorts the topics alphabetically.
+---
+<form class="alerts" sid="alerts">
+  <fieldset class="alerts__all" sid="all">
+    <legend>Set everything to</legend>
+    <label><input type="radio" name="all" value="off"> Off</label>
+    <label><input type="radio" name="all" value="daily"> Daily digest</label>
+    <label><input type="radio" name="all" value="instant"> Instant</label>
+  </fieldset>
+  <ul class="alerts__list" sid="list">
+    <li class="alert" sid="a-billing"><span class="alert__name">Billing</span><fieldset class="choice"><label><input type="radio" name="billing" value="off"> Off</label><label><input type="radio" name="billing" value="daily" checked> Daily</label><label><input type="radio" name="billing" value="instant"> Instant</label></fieldset></li>
+    <li class="alert" sid="a-comments"><span class="alert__name">Comments</span><fieldset class="choice"><label><input type="radio" name="comments" value="off"> Off</label><label><input type="radio" name="comments" value="daily" checked> Daily</label><label><input type="radio" name="comments" value="instant"> Instant</label></fieldset></li>
+    <li class="alert" sid="a-mentions"><span class="alert__name">Mentions</span><fieldset class="choice"><label><input type="radio" name="mentions" value="off"> Off</label><label><input type="radio" name="mentions" value="daily"> Daily</label><label><input type="radio" name="mentions" value="instant" checked> Instant</label></fieldset></li>
+    <li class="alert" sid="a-product"><span class="alert__name">Product news</span><fieldset class="choice"><label><input type="radio" name="product" value="off" checked> Off</label><label><input type="radio" name="product" value="daily"> Daily</label><label><input type="radio" name="product" value="instant"> Instant</label></fieldset></li>
+    <li class="alert" sid="a-security"><span class="alert__name">Security</span><fieldset class="choice"><label><input type="radio" name="security" value="off"> Off</label><label><input type="radio" name="security" value="daily"> Daily</label><label><input type="radio" name="security" value="instant" checked> Instant</label></fieldset></li>
+  </ul>
+</form>
+
+--- both: product-instant + delete-billing
+<form class="alerts" sid="alerts">
+  <fieldset class="alerts__all" sid="all">
+    <legend>Set everything to</legend>
+    <label><input type="radio" name="all" value="off"> Off</label>
+    <label><input type="radio" name="all" value="daily"> Daily digest</label>
+    <label><input type="radio" name="all" value="instant"> Instant</label>
+  </fieldset>
+  <ul class="alerts__list" sid="list">
+    <li class="alert" sid="a-comments"><span class="alert__name">Comments</span><fieldset class="choice"><label><input type="radio" name="comments" value="off"> Off</label><label><input type="radio" name="comments" value="daily" checked> Daily</label><label><input type="radio" name="comments" value="instant"> Instant</label></fieldset></li>
+    <li class="alert" sid="a-mentions"><span class="alert__name">Mentions</span><fieldset class="choice"><label><input type="radio" name="mentions" value="off"> Off</label><label><input type="radio" name="mentions" value="daily"> Daily</label><label><input type="radio" name="mentions" value="instant" checked> Instant</label></fieldset></li>
+    <li class="alert" sid="a-product"><span class="alert__name">Product news</span><fieldset class="choice"><label><input type="radio" name="product" value="off"> Off</label><label><input type="radio" name="product" value="daily"> Daily</label><label><input type="radio" name="product" value="instant" checked> Instant</label></fieldset></li>
+    <li class="alert" sid="a-security"><span class="alert__name">Security</span><fieldset class="choice"><label><input type="radio" name="security" value="off"> Off</label><label><input type="radio" name="security" value="daily"> Daily</label><label><input type="radio" name="security" value="instant" checked> Instant</label></fieldset></li>
+  </ul>
+</form>
+
+=== base: allergen-dish-matrix
+context: Restaurant allergen chart: a row per dish with a checkbox per allergen, and a footer counting dishes that are free of all of them.
+tags: forms, tables, form-state, identical-cells, derived-values, pretty-printed
+
+--- before
+<table class="allergens" sid="allergens">
+  <caption>Allergens by dish</caption>
+  <thead><tr><th>Dish</th><th>Dairy</th><th>Gluten</th><th>Nuts</th><th>Egg</th></tr></thead>
+  <tbody>
+    <tr sid="d-risotto"><th scope="row">Mushroom risotto</th><td><input type="checkbox" name="risotto" value="dairy" checked></td><td><input type="checkbox" name="risotto" value="gluten"></td><td><input type="checkbox" name="risotto" value="nuts"></td><td><input type="checkbox" name="risotto" value="egg"></td></tr>
+    <tr sid="d-chips"><th scope="row">Fish and chips</th><td><input type="checkbox" name="chips" value="dairy"></td><td><input type="checkbox" name="chips" value="gluten" checked></td><td><input type="checkbox" name="chips" value="nuts"></td><td><input type="checkbox" name="chips" value="egg" checked></td></tr>
+    <tr sid="d-salad"><th scope="row">Walnut salad</th><td><input type="checkbox" name="salad" value="dairy"></td><td><input type="checkbox" name="salad" value="gluten"></td><td><input type="checkbox" name="salad" value="nuts" checked></td><td><input type="checkbox" name="salad" value="egg"></td></tr>
+    <tr sid="d-lamb"><th scope="row">Grilled lamb</th><td><input type="checkbox" name="lamb" value="dairy"></td><td><input type="checkbox" name="lamb" value="gluten"></td><td><input type="checkbox" name="lamb" value="nuts"></td><td><input type="checkbox" name="lamb" value="egg"></td></tr>
+    <tr sid="d-tiramisu"><th scope="row">Tiramisu</th><td><input type="checkbox" name="tiramisu" value="dairy" checked></td><td><input type="checkbox" name="tiramisu" value="gluten" checked></td><td><input type="checkbox" name="tiramisu" value="nuts"></td><td><input type="checkbox" name="tiramisu" value="egg" checked></td></tr>
+  </tbody>
+  <tfoot><tr sid="free"><td colspan="5">Free of all listed allergens: 1 dish</td></tr></tfoot>
+</table>
+
+--- edit: lamb-add-dairy
+kind: form-state, text-edit
+actor: user
+note: Ticks Dairy for the grilled lamb (the sauce has butter); the free-of-allergens count drops to 0.
+---
+<table class="allergens" sid="allergens">
+  <caption>Allergens by dish</caption>
+  <thead><tr><th>Dish</th><th>Dairy</th><th>Gluten</th><th>Nuts</th><th>Egg</th></tr></thead>
+  <tbody>
+    <tr sid="d-risotto"><th scope="row">Mushroom risotto</th><td><input type="checkbox" name="risotto" value="dairy" checked></td><td><input type="checkbox" name="risotto" value="gluten"></td><td><input type="checkbox" name="risotto" value="nuts"></td><td><input type="checkbox" name="risotto" value="egg"></td></tr>
+    <tr sid="d-chips"><th scope="row">Fish and chips</th><td><input type="checkbox" name="chips" value="dairy"></td><td><input type="checkbox" name="chips" value="gluten" checked></td><td><input type="checkbox" name="chips" value="nuts"></td><td><input type="checkbox" name="chips" value="egg" checked></td></tr>
+    <tr sid="d-salad"><th scope="row">Walnut salad</th><td><input type="checkbox" name="salad" value="dairy"></td><td><input type="checkbox" name="salad" value="gluten"></td><td><input type="checkbox" name="salad" value="nuts" checked></td><td><input type="checkbox" name="salad" value="egg"></td></tr>
+    <tr sid="d-lamb"><th scope="row">Grilled lamb</th><td><input type="checkbox" name="lamb" value="dairy" checked></td><td><input type="checkbox" name="lamb" value="gluten"></td><td><input type="checkbox" name="lamb" value="nuts"></td><td><input type="checkbox" name="lamb" value="egg"></td></tr>
+    <tr sid="d-tiramisu"><th scope="row">Tiramisu</th><td><input type="checkbox" name="tiramisu" value="dairy" checked></td><td><input type="checkbox" name="tiramisu" value="gluten" checked></td><td><input type="checkbox" name="tiramisu" value="nuts"></td><td><input type="checkbox" name="tiramisu" value="egg" checked></td></tr>
+  </tbody>
+  <tfoot><tr sid="free"><td colspan="5">Free of all listed allergens: 0 dishes</td></tr></tfoot>
+</table>
+
+--- edit: salad-drop-nuts
+kind: form-state, text-edit
+actor: user
+note: Unticks Nuts for the walnut salad after a recipe change; the free count reads 2 dishes.
+---
+<table class="allergens" sid="allergens">
+  <caption>Allergens by dish</caption>
+  <thead><tr><th>Dish</th><th>Dairy</th><th>Gluten</th><th>Nuts</th><th>Egg</th></tr></thead>
+  <tbody>
+    <tr sid="d-risotto"><th scope="row">Mushroom risotto</th><td><input type="checkbox" name="risotto" value="dairy" checked></td><td><input type="checkbox" name="risotto" value="gluten"></td><td><input type="checkbox" name="risotto" value="nuts"></td><td><input type="checkbox" name="risotto" value="egg"></td></tr>
+    <tr sid="d-chips"><th scope="row">Fish and chips</th><td><input type="checkbox" name="chips" value="dairy"></td><td><input type="checkbox" name="chips" value="gluten" checked></td><td><input type="checkbox" name="chips" value="nuts"></td><td><input type="checkbox" name="chips" value="egg" checked></td></tr>
+    <tr sid="d-salad"><th scope="row">Walnut salad</th><td><input type="checkbox" name="salad" value="dairy"></td><td><input type="checkbox" name="salad" value="gluten"></td><td><input type="checkbox" name="salad" value="nuts"></td><td><input type="checkbox" name="salad" value="egg"></td></tr>
+    <tr sid="d-lamb"><th scope="row">Grilled lamb</th><td><input type="checkbox" name="lamb" value="dairy"></td><td><input type="checkbox" name="lamb" value="gluten"></td><td><input type="checkbox" name="lamb" value="nuts"></td><td><input type="checkbox" name="lamb" value="egg"></td></tr>
+    <tr sid="d-tiramisu"><th scope="row">Tiramisu</th><td><input type="checkbox" name="tiramisu" value="dairy" checked></td><td><input type="checkbox" name="tiramisu" value="gluten" checked></td><td><input type="checkbox" name="tiramisu" value="nuts"></td><td><input type="checkbox" name="tiramisu" value="egg" checked></td></tr>
+  </tbody>
+  <tfoot><tr sid="free"><td colspan="5">Free of all listed allergens: 2 dishes</td></tr></tfoot>
+</table>
+
+--- edit: duplicate-risotto
+kind: duplicate
+actor: user
+note: Duplicates the risotto row to start a vegan variant; the copy has the same ticks and appears below the original.
+---
+<table class="allergens" sid="allergens">
+  <caption>Allergens by dish</caption>
+  <thead><tr><th>Dish</th><th>Dairy</th><th>Gluten</th><th>Nuts</th><th>Egg</th></tr></thead>
+  <tbody>
+    <tr sid="d-risotto"><th scope="row">Mushroom risotto</th><td><input type="checkbox" name="risotto" value="dairy" checked></td><td><input type="checkbox" name="risotto" value="gluten"></td><td><input type="checkbox" name="risotto" value="nuts"></td><td><input type="checkbox" name="risotto" value="egg"></td></tr>
+    <tr sid="d-risotto-copy"><th scope="row">Mushroom risotto</th><td><input type="checkbox" name="risotto2" value="dairy" checked></td><td><input type="checkbox" name="risotto2" value="gluten"></td><td><input type="checkbox" name="risotto2" value="nuts"></td><td><input type="checkbox" name="risotto2" value="egg"></td></tr>
+    <tr sid="d-chips"><th scope="row">Fish and chips</th><td><input type="checkbox" name="chips" value="dairy"></td><td><input type="checkbox" name="chips" value="gluten" checked></td><td><input type="checkbox" name="chips" value="nuts"></td><td><input type="checkbox" name="chips" value="egg" checked></td></tr>
+    <tr sid="d-salad"><th scope="row">Walnut salad</th><td><input type="checkbox" name="salad" value="dairy"></td><td><input type="checkbox" name="salad" value="gluten"></td><td><input type="checkbox" name="salad" value="nuts" checked></td><td><input type="checkbox" name="salad" value="egg"></td></tr>
+    <tr sid="d-lamb"><th scope="row">Grilled lamb</th><td><input type="checkbox" name="lamb" value="dairy"></td><td><input type="checkbox" name="lamb" value="gluten"></td><td><input type="checkbox" name="lamb" value="nuts"></td><td><input type="checkbox" name="lamb" value="egg"></td></tr>
+    <tr sid="d-tiramisu"><th scope="row">Tiramisu</th><td><input type="checkbox" name="tiramisu" value="dairy" checked></td><td><input type="checkbox" name="tiramisu" value="gluten" checked></td><td><input type="checkbox" name="tiramisu" value="nuts"></td><td><input type="checkbox" name="tiramisu" value="egg" checked></td></tr>
+  </tbody>
+  <tfoot><tr sid="free"><td colspan="5">Free of all listed allergens: 1 dish</td></tr></tfoot>
+</table>
+
+--- edit: delete-chips
+kind: delete-element
+actor: user
+note: Removes the fish and chips row, which is off the menu.
+---
+<table class="allergens" sid="allergens">
+  <caption>Allergens by dish</caption>
+  <thead><tr><th>Dish</th><th>Dairy</th><th>Gluten</th><th>Nuts</th><th>Egg</th></tr></thead>
+  <tbody>
+    <tr sid="d-risotto"><th scope="row">Mushroom risotto</th><td><input type="checkbox" name="risotto" value="dairy" checked></td><td><input type="checkbox" name="risotto" value="gluten"></td><td><input type="checkbox" name="risotto" value="nuts"></td><td><input type="checkbox" name="risotto" value="egg"></td></tr>
+    <tr sid="d-salad"><th scope="row">Walnut salad</th><td><input type="checkbox" name="salad" value="dairy"></td><td><input type="checkbox" name="salad" value="gluten"></td><td><input type="checkbox" name="salad" value="nuts" checked></td><td><input type="checkbox" name="salad" value="egg"></td></tr>
+    <tr sid="d-lamb"><th scope="row">Grilled lamb</th><td><input type="checkbox" name="lamb" value="dairy"></td><td><input type="checkbox" name="lamb" value="gluten"></td><td><input type="checkbox" name="lamb" value="nuts"></td><td><input type="checkbox" name="lamb" value="egg"></td></tr>
+    <tr sid="d-tiramisu"><th scope="row">Tiramisu</th><td><input type="checkbox" name="tiramisu" value="dairy" checked></td><td><input type="checkbox" name="tiramisu" value="gluten" checked></td><td><input type="checkbox" name="tiramisu" value="nuts"></td><td><input type="checkbox" name="tiramisu" value="egg" checked></td></tr>
+  </tbody>
+  <tfoot><tr sid="free"><td colspan="5">Free of all listed allergens: 1 dish</td></tr></tfoot>
+</table>
+
+--- edit: agent-add-sesame
+kind: insert-element, multi
+actor: agent
+note: An agent adds a Sesame column; only the walnut salad has it ticked.
+---
+<table class="allergens" sid="allergens">
+  <caption>Allergens by dish</caption>
+  <thead><tr><th>Dish</th><th>Dairy</th><th>Gluten</th><th>Nuts</th><th>Egg</th><th>Sesame</th></tr></thead>
+  <tbody>
+    <tr sid="d-risotto"><th scope="row">Mushroom risotto</th><td><input type="checkbox" name="risotto" value="dairy" checked></td><td><input type="checkbox" name="risotto" value="gluten"></td><td><input type="checkbox" name="risotto" value="nuts"></td><td><input type="checkbox" name="risotto" value="egg"></td><td><input type="checkbox" name="risotto" value="sesame"></td></tr>
+    <tr sid="d-chips"><th scope="row">Fish and chips</th><td><input type="checkbox" name="chips" value="dairy"></td><td><input type="checkbox" name="chips" value="gluten" checked></td><td><input type="checkbox" name="chips" value="nuts"></td><td><input type="checkbox" name="chips" value="egg" checked></td><td><input type="checkbox" name="chips" value="sesame"></td></tr>
+    <tr sid="d-salad"><th scope="row">Walnut salad</th><td><input type="checkbox" name="salad" value="dairy"></td><td><input type="checkbox" name="salad" value="gluten"></td><td><input type="checkbox" name="salad" value="nuts" checked></td><td><input type="checkbox" name="salad" value="egg"></td><td><input type="checkbox" name="salad" value="sesame" checked></td></tr>
+    <tr sid="d-lamb"><th scope="row">Grilled lamb</th><td><input type="checkbox" name="lamb" value="dairy"></td><td><input type="checkbox" name="lamb" value="gluten"></td><td><input type="checkbox" name="lamb" value="nuts"></td><td><input type="checkbox" name="lamb" value="egg"></td><td><input type="checkbox" name="lamb" value="sesame"></td></tr>
+    <tr sid="d-tiramisu"><th scope="row">Tiramisu</th><td><input type="checkbox" name="tiramisu" value="dairy" checked></td><td><input type="checkbox" name="tiramisu" value="gluten" checked></td><td><input type="checkbox" name="tiramisu" value="nuts"></td><td><input type="checkbox" name="tiramisu" value="egg" checked></td><td><input type="checkbox" name="tiramisu" value="sesame"></td></tr>
+  </tbody>
+  <tfoot><tr sid="free"><td colspan="6">Free of all listed allergens: 1 dish</td></tr></tfoot>
+</table>
+
+--- edit: editor-sort-dishes
+kind: reorder
+actor: editor
+note: An editor sorts the dishes alphabetically.
+---
+<table class="allergens" sid="allergens">
+  <caption>Allergens by dish</caption>
+  <thead><tr><th>Dish</th><th>Dairy</th><th>Gluten</th><th>Nuts</th><th>Egg</th></tr></thead>
+  <tbody>
+    <tr sid="d-chips"><th scope="row">Fish and chips</th><td><input type="checkbox" name="chips" value="dairy"></td><td><input type="checkbox" name="chips" value="gluten" checked></td><td><input type="checkbox" name="chips" value="nuts"></td><td><input type="checkbox" name="chips" value="egg" checked></td></tr>
+    <tr sid="d-lamb"><th scope="row">Grilled lamb</th><td><input type="checkbox" name="lamb" value="dairy"></td><td><input type="checkbox" name="lamb" value="gluten"></td><td><input type="checkbox" name="lamb" value="nuts"></td><td><input type="checkbox" name="lamb" value="egg"></td></tr>
+    <tr sid="d-risotto"><th scope="row">Mushroom risotto</th><td><input type="checkbox" name="risotto" value="dairy" checked></td><td><input type="checkbox" name="risotto" value="gluten"></td><td><input type="checkbox" name="risotto" value="nuts"></td><td><input type="checkbox" name="risotto" value="egg"></td></tr>
+    <tr sid="d-tiramisu"><th scope="row">Tiramisu</th><td><input type="checkbox" name="tiramisu" value="dairy" checked></td><td><input type="checkbox" name="tiramisu" value="gluten" checked></td><td><input type="checkbox" name="tiramisu" value="nuts"></td><td><input type="checkbox" name="tiramisu" value="egg" checked></td></tr>
+    <tr sid="d-salad"><th scope="row">Walnut salad</th><td><input type="checkbox" name="salad" value="dairy"></td><td><input type="checkbox" name="salad" value="gluten"></td><td><input type="checkbox" name="salad" value="nuts" checked></td><td><input type="checkbox" name="salad" value="egg"></td></tr>
+  </tbody>
+  <tfoot><tr sid="free"><td colspan="5">Free of all listed allergens: 1 dish</td></tr></tfoot>
+</table>
+
+--- both: salad-drop-nuts + editor-sort-dishes
+<table class="allergens" sid="allergens">
+  <caption>Allergens by dish</caption>
+  <thead><tr><th>Dish</th><th>Dairy</th><th>Gluten</th><th>Nuts</th><th>Egg</th></tr></thead>
+  <tbody>
+    <tr sid="d-chips"><th scope="row">Fish and chips</th><td><input type="checkbox" name="chips" value="dairy"></td><td><input type="checkbox" name="chips" value="gluten" checked></td><td><input type="checkbox" name="chips" value="nuts"></td><td><input type="checkbox" name="chips" value="egg" checked></td></tr>
+    <tr sid="d-lamb"><th scope="row">Grilled lamb</th><td><input type="checkbox" name="lamb" value="dairy"></td><td><input type="checkbox" name="lamb" value="gluten"></td><td><input type="checkbox" name="lamb" value="nuts"></td><td><input type="checkbox" name="lamb" value="egg"></td></tr>
+    <tr sid="d-risotto"><th scope="row">Mushroom risotto</th><td><input type="checkbox" name="risotto" value="dairy" checked></td><td><input type="checkbox" name="risotto" value="gluten"></td><td><input type="checkbox" name="risotto" value="nuts"></td><td><input type="checkbox" name="risotto" value="egg"></td></tr>
+    <tr sid="d-tiramisu"><th scope="row">Tiramisu</th><td><input type="checkbox" name="tiramisu" value="dairy" checked></td><td><input type="checkbox" name="tiramisu" value="gluten" checked></td><td><input type="checkbox" name="tiramisu" value="nuts"></td><td><input type="checkbox" name="tiramisu" value="egg" checked></td></tr>
+    <tr sid="d-salad"><th scope="row">Walnut salad</th><td><input type="checkbox" name="salad" value="dairy"></td><td><input type="checkbox" name="salad" value="gluten"></td><td><input type="checkbox" name="salad" value="nuts"></td><td><input type="checkbox" name="salad" value="egg"></td></tr>
+  </tbody>
+  <tfoot><tr sid="free"><td colspan="5">Free of all listed allergens: 2 dishes</td></tr></tfoot>
+</table>

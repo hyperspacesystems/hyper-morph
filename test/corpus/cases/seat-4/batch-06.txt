@@ -1,0 +1,806 @@
+=== base: invoice-list-delete-modal
+context: Invoices page of a freelancer billing app: a table with a delete button per row, followed at the end by a hidden confirmation modal wired with aria-labelledby and an empty toast container.
+tags: overlays, modal, aria-state, ids, tables, near-identical-rows, pretty-printed
+
+--- before
+<main class="invoices" sid="page">
+  <header class="page-head" sid="head">
+    <h1 sid="title">Invoices</h1>
+    <button type="button" class="btn btn--primary" sid="new-btn">New invoice</button>
+  </header>
+  <table class="table" sid="table">
+    <thead>
+      <tr><th>Number</th><th>Client</th><th>Amount</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr>
+    </thead>
+    <tbody>
+      <tr sid="inv-1041"><td>INV-1041</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--paid" sid="st-1041">Paid</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1041">Delete</button></td></tr>
+      <tr sid="inv-1042"><td>INV-1042</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--paid" sid="st-1042">Paid</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1042">Delete</button></td></tr>
+      <tr sid="inv-1043"><td>INV-1043</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--due" sid="st-1043">Due</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1043">Delete</button></td></tr>
+      <tr sid="inv-1044"><td>INV-1044</td><td>Oakline Studio</td><td>$640.00</td><td><span class="status status--draft" sid="st-1044">Draft</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1044">Delete</button></td></tr>
+    </tbody>
+  </table>
+</main>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="del-title" hidden sid="modal">
+  <div class="modal__backdrop" data-act="close" sid="backdrop"></div>
+  <div class="modal__panel" sid="panel">
+    <h2 class="modal__title" id="del-title" sid="modal-title">Delete invoice?</h2>
+    <p class="modal__text" sid="modal-text">This cannot be undone.</p>
+    <div class="modal__actions" sid="modal-actions"><button type="button" class="btn" data-act="close" sid="cancel">Cancel</button><button type="button" class="btn btn--danger" data-act="confirm-delete" sid="confirm">Delete</button></div>
+  </div>
+</div>
+<div class="toasts" aria-live="polite" sid="toasts"></div>
+
+--- edit: open-delete-dialog-1043
+kind: attr-change, text-edit, class-toggle, multi
+actor: user
+note: Clicks Delete on invoice 1043: the hidden attribute comes off the modal, the modal records the invoice number, its text names the invoice, and the page behind gets a blurred class.
+---
+<main class="invoices is-blurred" sid="page">
+  <header class="page-head" sid="head">
+    <h1 sid="title">Invoices</h1>
+    <button type="button" class="btn btn--primary" sid="new-btn">New invoice</button>
+  </header>
+  <table class="table" sid="table">
+    <thead>
+      <tr><th>Number</th><th>Client</th><th>Amount</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr>
+    </thead>
+    <tbody>
+      <tr sid="inv-1041"><td>INV-1041</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--paid" sid="st-1041">Paid</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1041">Delete</button></td></tr>
+      <tr sid="inv-1042"><td>INV-1042</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--paid" sid="st-1042">Paid</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1042">Delete</button></td></tr>
+      <tr sid="inv-1043"><td>INV-1043</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--due" sid="st-1043">Due</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1043">Delete</button></td></tr>
+      <tr sid="inv-1044"><td>INV-1044</td><td>Oakline Studio</td><td>$640.00</td><td><span class="status status--draft" sid="st-1044">Draft</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1044">Delete</button></td></tr>
+    </tbody>
+  </table>
+</main>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="del-title" data-invoice="1043" sid="modal">
+  <div class="modal__backdrop" data-act="close" sid="backdrop"></div>
+  <div class="modal__panel" sid="panel">
+    <h2 class="modal__title" id="del-title" sid="modal-title">Delete invoice?</h2>
+    <p class="modal__text" sid="modal-text">Invoice INV-1043 for Fernhill Bakery will be deleted. This cannot be undone.</p>
+    <div class="modal__actions" sid="modal-actions"><button type="button" class="btn" data-act="close" sid="cancel">Cancel</button><button type="button" class="btn btn--danger" data-act="confirm-delete" sid="confirm">Delete</button></div>
+  </div>
+</div>
+<div class="toasts" aria-live="polite" sid="toasts"></div>
+
+--- edit: confirm-delete-1043
+kind: delete-element, insert-element
+actor: user
+note: Confirms the deletion: invoice 1043 disappears from the table and a toast with an Undo button is appended to the toast container.
+---
+<main class="invoices" sid="page">
+  <header class="page-head" sid="head">
+    <h1 sid="title">Invoices</h1>
+    <button type="button" class="btn btn--primary" sid="new-btn">New invoice</button>
+  </header>
+  <table class="table" sid="table">
+    <thead>
+      <tr><th>Number</th><th>Client</th><th>Amount</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr>
+    </thead>
+    <tbody>
+      <tr sid="inv-1041"><td>INV-1041</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--paid" sid="st-1041">Paid</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1041">Delete</button></td></tr>
+      <tr sid="inv-1042"><td>INV-1042</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--paid" sid="st-1042">Paid</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1042">Delete</button></td></tr>
+      <tr sid="inv-1044"><td>INV-1044</td><td>Oakline Studio</td><td>$640.00</td><td><span class="status status--draft" sid="st-1044">Draft</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1044">Delete</button></td></tr>
+    </tbody>
+  </table>
+</main>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="del-title" hidden sid="modal">
+  <div class="modal__backdrop" data-act="close" sid="backdrop"></div>
+  <div class="modal__panel" sid="panel">
+    <h2 class="modal__title" id="del-title" sid="modal-title">Delete invoice?</h2>
+    <p class="modal__text" sid="modal-text">This cannot be undone.</p>
+    <div class="modal__actions" sid="modal-actions"><button type="button" class="btn" data-act="close" sid="cancel">Cancel</button><button type="button" class="btn btn--danger" data-act="confirm-delete" sid="confirm">Delete</button></div>
+  </div>
+</div>
+<div class="toasts" aria-live="polite" sid="toasts"><div class="toast" role="status" sid="toast-del"><span class="toast__text">Invoice INV-1043 deleted</span><button type="button" class="toast__undo" sid="undo-del">Undo</button></div></div>
+
+--- edit: client-pays-1043
+kind: text-edit, class-toggle
+actor: app
+note: A payment webhook arrives and invoice 1043 changes from Due to Paid, with its status class changing too.
+---
+<main class="invoices" sid="page">
+  <header class="page-head" sid="head">
+    <h1 sid="title">Invoices</h1>
+    <button type="button" class="btn btn--primary" sid="new-btn">New invoice</button>
+  </header>
+  <table class="table" sid="table">
+    <thead>
+      <tr><th>Number</th><th>Client</th><th>Amount</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr>
+    </thead>
+    <tbody>
+      <tr sid="inv-1041"><td>INV-1041</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--paid" sid="st-1041">Paid</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1041">Delete</button></td></tr>
+      <tr sid="inv-1042"><td>INV-1042</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--paid" sid="st-1042">Paid</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1042">Delete</button></td></tr>
+      <tr sid="inv-1043"><td>INV-1043</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--paid" sid="st-1043">Paid</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1043">Delete</button></td></tr>
+      <tr sid="inv-1044"><td>INV-1044</td><td>Oakline Studio</td><td>$640.00</td><td><span class="status status--draft" sid="st-1044">Draft</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1044">Delete</button></td></tr>
+    </tbody>
+  </table>
+</main>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="del-title" hidden sid="modal">
+  <div class="modal__backdrop" data-act="close" sid="backdrop"></div>
+  <div class="modal__panel" sid="panel">
+    <h2 class="modal__title" id="del-title" sid="modal-title">Delete invoice?</h2>
+    <p class="modal__text" sid="modal-text">This cannot be undone.</p>
+    <div class="modal__actions" sid="modal-actions"><button type="button" class="btn" data-act="close" sid="cancel">Cancel</button><button type="button" class="btn btn--danger" data-act="confirm-delete" sid="confirm">Delete</button></div>
+  </div>
+</div>
+<div class="toasts" aria-live="polite" sid="toasts"></div>
+
+--- edit: agent-clearer-confirm-dialog
+kind: attr-change, text-edit, multi
+actor: agent
+note: An agent turns the modal into an alert dialog, rewrites its title, text and confirm button, and focuses the Cancel button first.
+---
+<main class="invoices" sid="page">
+  <header class="page-head" sid="head">
+    <h1 sid="title">Invoices</h1>
+    <button type="button" class="btn btn--primary" sid="new-btn">New invoice</button>
+  </header>
+  <table class="table" sid="table">
+    <thead>
+      <tr><th>Number</th><th>Client</th><th>Amount</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr>
+    </thead>
+    <tbody>
+      <tr sid="inv-1041"><td>INV-1041</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--paid" sid="st-1041">Paid</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1041">Delete</button></td></tr>
+      <tr sid="inv-1042"><td>INV-1042</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--paid" sid="st-1042">Paid</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1042">Delete</button></td></tr>
+      <tr sid="inv-1043"><td>INV-1043</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--due" sid="st-1043">Due</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1043">Delete</button></td></tr>
+      <tr sid="inv-1044"><td>INV-1044</td><td>Oakline Studio</td><td>$640.00</td><td><span class="status status--draft" sid="st-1044">Draft</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1044">Delete</button></td></tr>
+    </tbody>
+  </table>
+</main>
+<div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="del-title" hidden sid="modal">
+  <div class="modal__backdrop" data-act="close" sid="backdrop"></div>
+  <div class="modal__panel" sid="panel">
+    <h2 class="modal__title" id="del-title" sid="modal-title">Delete this invoice?</h2>
+    <p class="modal__text" sid="modal-text">The invoice will be removed from your reports. This cannot be undone.</p>
+    <div class="modal__actions" sid="modal-actions"><button type="button" class="btn" data-act="close" autofocus sid="cancel">Cancel</button><button type="button" class="btn btn--danger" data-act="confirm-delete" sid="confirm">Delete invoice</button></div>
+  </div>
+</div>
+<div class="toasts" aria-live="polite" sid="toasts"></div>
+
+--- edit: sort-by-amount
+kind: reorder
+actor: user
+note: Clicks the Amount sort and the cheapest invoice, 1044, jumps to the top of the table.
+---
+<main class="invoices" sid="page">
+  <header class="page-head" sid="head">
+    <h1 sid="title">Invoices</h1>
+    <button type="button" class="btn btn--primary" sid="new-btn">New invoice</button>
+  </header>
+  <table class="table" sid="table">
+    <thead>
+      <tr><th>Number</th><th>Client</th><th>Amount</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr>
+    </thead>
+    <tbody>
+      <tr sid="inv-1044"><td>INV-1044</td><td>Oakline Studio</td><td>$640.00</td><td><span class="status status--draft" sid="st-1044">Draft</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1044">Delete</button></td></tr>
+      <tr sid="inv-1041"><td>INV-1041</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--paid" sid="st-1041">Paid</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1041">Delete</button></td></tr>
+      <tr sid="inv-1042"><td>INV-1042</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--paid" sid="st-1042">Paid</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1042">Delete</button></td></tr>
+      <tr sid="inv-1043"><td>INV-1043</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--due" sid="st-1043">Due</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1043">Delete</button></td></tr>
+    </tbody>
+  </table>
+</main>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="del-title" hidden sid="modal">
+  <div class="modal__backdrop" data-act="close" sid="backdrop"></div>
+  <div class="modal__panel" sid="panel">
+    <h2 class="modal__title" id="del-title" sid="modal-title">Delete invoice?</h2>
+    <p class="modal__text" sid="modal-text">This cannot be undone.</p>
+    <div class="modal__actions" sid="modal-actions"><button type="button" class="btn" data-act="close" sid="cancel">Cancel</button><button type="button" class="btn btn--danger" data-act="confirm-delete" sid="confirm">Delete</button></div>
+  </div>
+</div>
+<div class="toasts" aria-live="polite" sid="toasts"></div>
+
+--- edit: editor-rename-dialog-title-id
+kind: id-change
+actor: editor
+note: A developer renames the modal title id from del-title to delete-dialog-title and updates the aria-labelledby that points to it.
+---
+<main class="invoices" sid="page">
+  <header class="page-head" sid="head">
+    <h1 sid="title">Invoices</h1>
+    <button type="button" class="btn btn--primary" sid="new-btn">New invoice</button>
+  </header>
+  <table class="table" sid="table">
+    <thead>
+      <tr><th>Number</th><th>Client</th><th>Amount</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr>
+    </thead>
+    <tbody>
+      <tr sid="inv-1041"><td>INV-1041</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--paid" sid="st-1041">Paid</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1041">Delete</button></td></tr>
+      <tr sid="inv-1042"><td>INV-1042</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--paid" sid="st-1042">Paid</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1042">Delete</button></td></tr>
+      <tr sid="inv-1043"><td>INV-1043</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--due" sid="st-1043">Due</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1043">Delete</button></td></tr>
+      <tr sid="inv-1044"><td>INV-1044</td><td>Oakline Studio</td><td>$640.00</td><td><span class="status status--draft" sid="st-1044">Draft</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1044">Delete</button></td></tr>
+    </tbody>
+  </table>
+</main>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="delete-dialog-title" hidden sid="modal">
+  <div class="modal__backdrop" data-act="close" sid="backdrop"></div>
+  <div class="modal__panel" sid="panel">
+    <h2 class="modal__title" id="delete-dialog-title" sid="modal-title">Delete invoice?</h2>
+    <p class="modal__text" sid="modal-text">This cannot be undone.</p>
+    <div class="modal__actions" sid="modal-actions"><button type="button" class="btn" data-act="close" sid="cancel">Cancel</button><button type="button" class="btn btn--danger" data-act="confirm-delete" sid="confirm">Delete</button></div>
+  </div>
+</div>
+<div class="toasts" aria-live="polite" sid="toasts"></div>
+
+--- both: sort-by-amount + agent-clearer-confirm-dialog
+<main class="invoices" sid="page">
+  <header class="page-head" sid="head">
+    <h1 sid="title">Invoices</h1>
+    <button type="button" class="btn btn--primary" sid="new-btn">New invoice</button>
+  </header>
+  <table class="table" sid="table">
+    <thead>
+      <tr><th>Number</th><th>Client</th><th>Amount</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr>
+    </thead>
+    <tbody>
+      <tr sid="inv-1044"><td>INV-1044</td><td>Oakline Studio</td><td>$640.00</td><td><span class="status status--draft" sid="st-1044">Draft</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1044">Delete</button></td></tr>
+      <tr sid="inv-1041"><td>INV-1041</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--paid" sid="st-1041">Paid</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1041">Delete</button></td></tr>
+      <tr sid="inv-1042"><td>INV-1042</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--paid" sid="st-1042">Paid</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1042">Delete</button></td></tr>
+      <tr sid="inv-1043"><td>INV-1043</td><td>Fernhill Bakery</td><td>$1,280.00</td><td><span class="status status--due" sid="st-1043">Due</span></td><td><button type="button" class="btn btn--text" data-act="delete" sid="del-1043">Delete</button></td></tr>
+    </tbody>
+  </table>
+</main>
+<div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="del-title" hidden sid="modal">
+  <div class="modal__backdrop" data-act="close" sid="backdrop"></div>
+  <div class="modal__panel" sid="panel">
+    <h2 class="modal__title" id="del-title" sid="modal-title">Delete this invoice?</h2>
+    <p class="modal__text" sid="modal-text">The invoice will be removed from your reports. This cannot be undone.</p>
+    <div class="modal__actions" sid="modal-actions"><button type="button" class="btn" data-act="close" autofocus sid="cancel">Cancel</button><button type="button" class="btn btn--danger" data-act="confirm-delete" sid="confirm">Delete invoice</button></div>
+  </div>
+</div>
+<div class="toasts" aria-live="polite" sid="toasts"></div>
+
+=== base: orchard-tasks-toast-stack
+context: Small task list app for a farm co-op with a Sync now button and a live region at the end of the page that stacks toast notifications.
+tags: overlays, toasts, aria-state, repeated-siblings, compact
+
+--- before
+<div class="app" sid="app"><header class="app__bar" sid="bar"><h1 sid="app-title">Orchard Co-op</h1><button type="button" class="btn" data-act="sync" sid="sync-btn">Sync now</button></header><main class="app__main" sid="app-main"><ul class="tasks" sid="tasks"><li class="task" sid="task-1"><label><input type="checkbox"> Pick up crates from the depot</label></li><li class="task" sid="task-2"><label><input type="checkbox" checked> Order new apple labels</label></li><li class="task" sid="task-3"><label><input type="checkbox"> Call the cider press</label></li></ul></main><div class="toasts" role="region" aria-label="Notifications" aria-live="polite" sid="toasts"><div class="toast toast--ok" role="status" sid="toast-saved"><span class="toast__text" sid="tt-saved">Task list saved</span><button type="button" class="toast__close" aria-label="Dismiss" sid="x-saved">×</button></div><div class="toast toast--warn" role="status" sid="toast-offline"><span class="toast__text" sid="tt-offline">You are offline. Changes will sync later.</span><button type="button" class="toast__close" aria-label="Dismiss" sid="x-offline">×</button></div></div></div>
+
+--- edit: saved-toast-times-out
+kind: delete-element
+actor: app
+note: The Task list saved toast reaches its timeout and is removed from the stack.
+---
+<div class="app" sid="app"><header class="app__bar" sid="bar"><h1 sid="app-title">Orchard Co-op</h1><button type="button" class="btn" data-act="sync" sid="sync-btn">Sync now</button></header><main class="app__main" sid="app-main"><ul class="tasks" sid="tasks"><li class="task" sid="task-1"><label><input type="checkbox"> Pick up crates from the depot</label></li><li class="task" sid="task-2"><label><input type="checkbox" checked> Order new apple labels</label></li><li class="task" sid="task-3"><label><input type="checkbox"> Call the cider press</label></li></ul></main><div class="toasts" role="region" aria-label="Notifications" aria-live="polite" sid="toasts"><div class="toast toast--warn" role="status" sid="toast-offline"><span class="toast__text" sid="tt-offline">You are offline. Changes will sync later.</span><button type="button" class="toast__close" aria-label="Dismiss" sid="x-offline">×</button></div></div></div>
+
+--- edit: dismiss-offline-toast
+kind: delete-element
+actor: user
+note: Clicks the close button on the offline toast and it is removed.
+---
+<div class="app" sid="app"><header class="app__bar" sid="bar"><h1 sid="app-title">Orchard Co-op</h1><button type="button" class="btn" data-act="sync" sid="sync-btn">Sync now</button></header><main class="app__main" sid="app-main"><ul class="tasks" sid="tasks"><li class="task" sid="task-1"><label><input type="checkbox"> Pick up crates from the depot</label></li><li class="task" sid="task-2"><label><input type="checkbox" checked> Order new apple labels</label></li><li class="task" sid="task-3"><label><input type="checkbox"> Call the cider press</label></li></ul></main><div class="toasts" role="region" aria-label="Notifications" aria-live="polite" sid="toasts"><div class="toast toast--ok" role="status" sid="toast-saved"><span class="toast__text" sid="tt-saved">Task list saved</span><button type="button" class="toast__close" aria-label="Dismiss" sid="x-saved">×</button></div></div></div>
+
+--- edit: sync-finished-toast
+kind: insert-element
+actor: app
+note: A background sync finishes and a new success toast is appended to the end of the stack.
+---
+<div class="app" sid="app"><header class="app__bar" sid="bar"><h1 sid="app-title">Orchard Co-op</h1><button type="button" class="btn" data-act="sync" sid="sync-btn">Sync now</button></header><main class="app__main" sid="app-main"><ul class="tasks" sid="tasks"><li class="task" sid="task-1"><label><input type="checkbox"> Pick up crates from the depot</label></li><li class="task" sid="task-2"><label><input type="checkbox" checked> Order new apple labels</label></li><li class="task" sid="task-3"><label><input type="checkbox"> Call the cider press</label></li></ul></main><div class="toasts" role="region" aria-label="Notifications" aria-live="polite" sid="toasts"><div class="toast toast--ok" role="status" sid="toast-saved"><span class="toast__text" sid="tt-saved">Task list saved</span><button type="button" class="toast__close" aria-label="Dismiss" sid="x-saved">×</button></div><div class="toast toast--warn" role="status" sid="toast-offline"><span class="toast__text" sid="tt-offline">You are offline. Changes will sync later.</span><button type="button" class="toast__close" aria-label="Dismiss" sid="x-offline">×</button></div></div><div class="toast toast--ok" role="status" sid="toast-synced"><span class="toast__text" sid="tt-synced">Sync finished, 3 items updated</span><button type="button" class="toast__close" aria-label="Dismiss" sid="x-synced">×</button></div></div>
+
+--- edit: click-sync-adds-toast
+kind: insert-element, attr-change, text-edit
+actor: user
+note: Clicks Sync now: the button is disabled and marked busy, and an info toast is appended to the end of the stack.
+---
+<div class="app" sid="app"><header class="app__bar" sid="bar"><h1 sid="app-title">Orchard Co-op</h1><button type="button" class="btn" data-act="sync" disabled aria-busy="true" sid="sync-btn">Syncing...</button></header><main class="app__main" sid="app-main"><ul class="tasks" sid="tasks"><li class="task" sid="task-1"><label><input type="checkbox"> Pick up crates from the depot</label></li><li class="task" sid="task-2"><label><input type="checkbox" checked> Order new apple labels</label></li><li class="task" sid="task-3"><label><input type="checkbox"> Call the cider press</label></li></ul></main><div class="toasts" role="region" aria-label="Notifications" aria-live="polite" sid="toasts"><div class="toast toast--ok" role="status" sid="toast-saved"><span class="toast__text" sid="tt-saved">Task list saved</span><button type="button" class="toast__close" aria-label="Dismiss" sid="x-saved">×</button></div><div class="toast toast--warn" role="status" sid="toast-offline"><span class="toast__text" sid="tt-offline">You are offline. Changes will sync later.</span><button type="button" class="toast__close" aria-label="Dismiss" sid="x-offline">×</button></div></div><div class="toast toast--info" role="status" sid="toast-syncing"><span class="toast__text" sid="tt-syncing">Syncing your changes...</span><button type="button" class="toast__close" aria-label="Dismiss" sid="x-syncing">×</button></div></div>
+
+--- edit: agent-toast-semantics
+kind: retag, attr-change, text-edit, multi
+actor: agent
+note: An agent changes each toast message from a span to a paragraph, swaps the status role on each toast for a timeout attribute and rewrites the offline message.
+---
+<div class="app" sid="app"><header class="app__bar" sid="bar"><h1 sid="app-title">Orchard Co-op</h1><button type="button" class="btn" data-act="sync" sid="sync-btn">Sync now</button></header><main class="app__main" sid="app-main"><ul class="tasks" sid="tasks"><li class="task" sid="task-1"><label><input type="checkbox"> Pick up crates from the depot</label></li><li class="task" sid="task-2"><label><input type="checkbox" checked> Order new apple labels</label></li><li class="task" sid="task-3"><label><input type="checkbox"> Call the cider press</label></li></ul></main><div class="toasts" role="region" aria-label="Notifications" aria-live="polite" sid="toasts"><div class="toast toast--ok" data-timeout="4000" sid="toast-saved"><p class="toast__text" sid="tt-saved">Task list saved</p><button type="button" class="toast__close" aria-label="Dismiss" sid="x-saved">×</button></div><div class="toast toast--warn" data-timeout="0" sid="toast-offline"><p class="toast__text" sid="tt-offline">You're offline. Your changes will sync when you reconnect.</p><button type="button" class="toast__close" aria-label="Dismiss" sid="x-offline">×</button></div></div></div>
+
+--- edit: editor-pretty-print
+kind: reformat
+actor: editor
+note: A developer formats the one-line markup so each block element sits on its own indented line, without changing any attribute or word.
+---
+<div class="app" sid="app">
+  <header class="app__bar" sid="bar">
+    <h1 sid="app-title">Orchard Co-op</h1>
+    <button type="button" class="btn" data-act="sync" sid="sync-btn">Sync now</button>
+  </header>
+  <main class="app__main" sid="app-main">
+    <ul class="tasks" sid="tasks">
+      <li class="task" sid="task-1"><label><input type="checkbox"> Pick up crates from the depot</label></li>
+      <li class="task" sid="task-2"><label><input type="checkbox" checked> Order new apple labels</label></li>
+      <li class="task" sid="task-3"><label><input type="checkbox"> Call the cider press</label></li>
+    </ul>
+  </main>
+  <div class="toasts" role="region" aria-label="Notifications" aria-live="polite" sid="toasts">
+    <div class="toast toast--ok" role="status" sid="toast-saved">
+      <span class="toast__text" sid="tt-saved">Task list saved</span>
+      <button type="button" class="toast__close" aria-label="Dismiss" sid="x-saved">×</button>
+    </div>
+    <div class="toast toast--warn" role="status" sid="toast-offline">
+      <span class="toast__text" sid="tt-offline">You are offline. Changes will sync later.</span>
+      <button type="button" class="toast__close" aria-label="Dismiss" sid="x-offline">×</button>
+    </div>
+  </div>
+</div>
+
+--- both: saved-toast-times-out + click-sync-adds-toast
+<div class="app" sid="app"><header class="app__bar" sid="bar"><h1 sid="app-title">Orchard Co-op</h1><button type="button" class="btn" data-act="sync" disabled aria-busy="true" sid="sync-btn">Syncing...</button></header><main class="app__main" sid="app-main"><ul class="tasks" sid="tasks"><li class="task" sid="task-1"><label><input type="checkbox"> Pick up crates from the depot</label></li><li class="task" sid="task-2"><label><input type="checkbox" checked> Order new apple labels</label></li><li class="task" sid="task-3"><label><input type="checkbox"> Call the cider press</label></li></ul></main><div class="toasts" role="region" aria-label="Notifications" aria-live="polite" sid="toasts"><div class="toast toast--warn" role="status" sid="toast-offline"><span class="toast__text" sid="tt-offline">You are offline. Changes will sync later.</span><button type="button" class="toast__close" aria-label="Dismiss" sid="x-offline">×</button></div></div><div class="toast toast--info" role="status" sid="toast-syncing"><span class="toast__text" sid="tt-syncing">Syncing your changes...</span><button type="button" class="toast__close" aria-label="Dismiss" sid="x-syncing">×</button></div></div>
+
+=== base: rich-text-toolbar-tooltip-menu
+context: Rich text editor card with a formatting toolbar, a More menu whose list is hidden until opened, a contenteditable surface and a tooltip element appended at the end.
+tags: overlays, tooltip, popover-menu, aria-state, inline-svg, pretty-printed
+
+--- before
+<div class="editor" sid="editor">
+  <div class="toolbar" role="toolbar" aria-label="Formatting" sid="toolbar">
+    <button type="button" class="tool" aria-label="Bold" data-cmd="bold" sid="tool-bold"><svg class="icon" viewBox="0 0 16 16"><path d="M4 2h4a3 3 0 0 1 0 6H4zM4 8h5a3 3 0 0 1 0 6H4z"/></svg></button>
+    <button type="button" class="tool" aria-label="Italic" data-cmd="italic" sid="tool-italic"><svg class="icon" viewBox="0 0 16 16"><path d="M7 2h6M3 14h6M10 2L6 14"/></svg></button>
+    <button type="button" class="tool" aria-label="Link" data-cmd="link" sid="tool-link"><svg class="icon" viewBox="0 0 16 16"><path d="M6 10l4-4M5 8l-1 1a3 3 0 0 0 4 4l1-1M11 8l1-1a3 3 0 0 0-4-4l-1 1"/></svg></button>
+    <span class="toolbar__sep" role="separator"></span>
+    <div class="menu" data-menu="more" sid="more-menu">
+      <button type="button" class="tool" aria-haspopup="menu" aria-expanded="false" aria-label="More" sid="more-btn">More</button>
+      <ul class="menu__list" role="menu" hidden sid="more-list">
+        <li role="none" sid="li-strike"><button type="button" role="menuitem" data-cmd="strike" sid="mi-strike">Strikethrough</button></li>
+        <li role="none" sid="li-code"><button type="button" role="menuitem" data-cmd="code" sid="mi-code">Inline code</button></li>
+        <li role="none" sid="li-clear"><button type="button" role="menuitem" data-cmd="clear" sid="mi-clear">Clear formatting</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="editor__surface" contenteditable sid="surface">
+    <p sid="para-1">Our spring open day is on <strong>Saturday 12 April</strong>.</p>
+    <p sid="para-2">Doors open at ten.</p>
+  </div>
+  <div class="tooltip" role="tooltip" hidden sid="tip">Bold</div>
+</div>
+
+--- edit: hover-bold-shows-tooltip
+kind: attr-change, style-change
+actor: user
+note: Hovers the Bold button: the tooltip loses its hidden attribute and gets an inline position under that button.
+---
+<div class="editor" sid="editor">
+  <div class="toolbar" role="toolbar" aria-label="Formatting" sid="toolbar">
+    <button type="button" class="tool" aria-label="Bold" data-cmd="bold" sid="tool-bold"><svg class="icon" viewBox="0 0 16 16"><path d="M4 2h4a3 3 0 0 1 0 6H4zM4 8h5a3 3 0 0 1 0 6H4z"/></svg></button>
+    <button type="button" class="tool" aria-label="Italic" data-cmd="italic" sid="tool-italic"><svg class="icon" viewBox="0 0 16 16"><path d="M7 2h6M3 14h6M10 2L6 14"/></svg></button>
+    <button type="button" class="tool" aria-label="Link" data-cmd="link" sid="tool-link"><svg class="icon" viewBox="0 0 16 16"><path d="M6 10l4-4M5 8l-1 1a3 3 0 0 0 4 4l1-1M11 8l1-1a3 3 0 0 0-4-4l-1 1"/></svg></button>
+    <span class="toolbar__sep" role="separator"></span>
+    <div class="menu" data-menu="more" sid="more-menu">
+      <button type="button" class="tool" aria-haspopup="menu" aria-expanded="false" aria-label="More" sid="more-btn">More</button>
+      <ul class="menu__list" role="menu" hidden sid="more-list">
+        <li role="none" sid="li-strike"><button type="button" role="menuitem" data-cmd="strike" sid="mi-strike">Strikethrough</button></li>
+        <li role="none" sid="li-code"><button type="button" role="menuitem" data-cmd="code" sid="mi-code">Inline code</button></li>
+        <li role="none" sid="li-clear"><button type="button" role="menuitem" data-cmd="clear" sid="mi-clear">Clear formatting</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="editor__surface" contenteditable sid="surface">
+    <p sid="para-1">Our spring open day is on <strong>Saturday 12 April</strong>.</p>
+    <p sid="para-2">Doors open at ten.</p>
+  </div>
+  <div class="tooltip" role="tooltip" style="left: 12px; top: 40px;" sid="tip">Bold</div>
+</div>
+
+--- edit: hover-italic-shows-tooltip
+kind: attr-change, style-change, text-edit
+actor: user
+note: Hovers the Italic button instead: the same tooltip is shown with different text and a different inline position.
+---
+<div class="editor" sid="editor">
+  <div class="toolbar" role="toolbar" aria-label="Formatting" sid="toolbar">
+    <button type="button" class="tool" aria-label="Bold" data-cmd="bold" sid="tool-bold"><svg class="icon" viewBox="0 0 16 16"><path d="M4 2h4a3 3 0 0 1 0 6H4zM4 8h5a3 3 0 0 1 0 6H4z"/></svg></button>
+    <button type="button" class="tool" aria-label="Italic" data-cmd="italic" sid="tool-italic"><svg class="icon" viewBox="0 0 16 16"><path d="M7 2h6M3 14h6M10 2L6 14"/></svg></button>
+    <button type="button" class="tool" aria-label="Link" data-cmd="link" sid="tool-link"><svg class="icon" viewBox="0 0 16 16"><path d="M6 10l4-4M5 8l-1 1a3 3 0 0 0 4 4l1-1M11 8l1-1a3 3 0 0 0-4-4l-1 1"/></svg></button>
+    <span class="toolbar__sep" role="separator"></span>
+    <div class="menu" data-menu="more" sid="more-menu">
+      <button type="button" class="tool" aria-haspopup="menu" aria-expanded="false" aria-label="More" sid="more-btn">More</button>
+      <ul class="menu__list" role="menu" hidden sid="more-list">
+        <li role="none" sid="li-strike"><button type="button" role="menuitem" data-cmd="strike" sid="mi-strike">Strikethrough</button></li>
+        <li role="none" sid="li-code"><button type="button" role="menuitem" data-cmd="code" sid="mi-code">Inline code</button></li>
+        <li role="none" sid="li-clear"><button type="button" role="menuitem" data-cmd="clear" sid="mi-clear">Clear formatting</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="editor__surface" contenteditable sid="surface">
+    <p sid="para-1">Our spring open day is on <strong>Saturday 12 April</strong>.</p>
+    <p sid="para-2">Doors open at ten.</p>
+  </div>
+  <div class="tooltip" role="tooltip" style="left: 44px; top: 40px;" sid="tip">Italic</div>
+</div>
+
+--- edit: open-more-menu
+kind: attr-change, class-toggle
+actor: user
+note: Clicks More: the button reports aria-expanded true, the menu gets an open class and the list loses its hidden attribute.
+---
+<div class="editor" sid="editor">
+  <div class="toolbar" role="toolbar" aria-label="Formatting" sid="toolbar">
+    <button type="button" class="tool" aria-label="Bold" data-cmd="bold" sid="tool-bold"><svg class="icon" viewBox="0 0 16 16"><path d="M4 2h4a3 3 0 0 1 0 6H4zM4 8h5a3 3 0 0 1 0 6H4z"/></svg></button>
+    <button type="button" class="tool" aria-label="Italic" data-cmd="italic" sid="tool-italic"><svg class="icon" viewBox="0 0 16 16"><path d="M7 2h6M3 14h6M10 2L6 14"/></svg></button>
+    <button type="button" class="tool" aria-label="Link" data-cmd="link" sid="tool-link"><svg class="icon" viewBox="0 0 16 16"><path d="M6 10l4-4M5 8l-1 1a3 3 0 0 0 4 4l1-1M11 8l1-1a3 3 0 0 0-4-4l-1 1"/></svg></button>
+    <span class="toolbar__sep" role="separator"></span>
+    <div class="menu is-open" data-menu="more" sid="more-menu">
+      <button type="button" class="tool" aria-haspopup="menu" aria-expanded="true" aria-label="More" sid="more-btn">More</button>
+      <ul class="menu__list" role="menu" sid="more-list">
+        <li role="none" sid="li-strike"><button type="button" role="menuitem" data-cmd="strike" sid="mi-strike">Strikethrough</button></li>
+        <li role="none" sid="li-code"><button type="button" role="menuitem" data-cmd="code" sid="mi-code">Inline code</button></li>
+        <li role="none" sid="li-clear"><button type="button" role="menuitem" data-cmd="clear" sid="mi-clear">Clear formatting</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="editor__surface" contenteditable sid="surface">
+    <p sid="para-1">Our spring open day is on <strong>Saturday 12 April</strong>.</p>
+    <p sid="para-2">Doors open at ten.</p>
+  </div>
+  <div class="tooltip" role="tooltip" hidden sid="tip">Bold</div>
+</div>
+
+--- edit: bold-the-opening-time
+kind: format-inline
+actor: user
+note: Selects the word ten in the second paragraph and makes it bold, which wraps the word in a strong element.
+---
+<div class="editor" sid="editor">
+  <div class="toolbar" role="toolbar" aria-label="Formatting" sid="toolbar">
+    <button type="button" class="tool" aria-label="Bold" data-cmd="bold" sid="tool-bold"><svg class="icon" viewBox="0 0 16 16"><path d="M4 2h4a3 3 0 0 1 0 6H4zM4 8h5a3 3 0 0 1 0 6H4z"/></svg></button>
+    <button type="button" class="tool" aria-label="Italic" data-cmd="italic" sid="tool-italic"><svg class="icon" viewBox="0 0 16 16"><path d="M7 2h6M3 14h6M10 2L6 14"/></svg></button>
+    <button type="button" class="tool" aria-label="Link" data-cmd="link" sid="tool-link"><svg class="icon" viewBox="0 0 16 16"><path d="M6 10l4-4M5 8l-1 1a3 3 0 0 0 4 4l1-1M11 8l1-1a3 3 0 0 0-4-4l-1 1"/></svg></button>
+    <span class="toolbar__sep" role="separator"></span>
+    <div class="menu" data-menu="more" sid="more-menu">
+      <button type="button" class="tool" aria-haspopup="menu" aria-expanded="false" aria-label="More" sid="more-btn">More</button>
+      <ul class="menu__list" role="menu" hidden sid="more-list">
+        <li role="none" sid="li-strike"><button type="button" role="menuitem" data-cmd="strike" sid="mi-strike">Strikethrough</button></li>
+        <li role="none" sid="li-code"><button type="button" role="menuitem" data-cmd="code" sid="mi-code">Inline code</button></li>
+        <li role="none" sid="li-clear"><button type="button" role="menuitem" data-cmd="clear" sid="mi-clear">Clear formatting</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="editor__surface" contenteditable sid="surface">
+    <p sid="para-1">Our spring open day is on <strong>Saturday 12 April</strong>.</p>
+    <p sid="para-2">Doors open at <strong>ten</strong>.</p>
+  </div>
+  <div class="tooltip" role="tooltip" hidden sid="tip">Bold</div>
+</div>
+
+--- edit: agent-undo-redo-and-shortcuts
+kind: insert-element, attr-change, text-edit, multi
+actor: agent
+note: An agent adds Undo and Redo buttons at the start of the toolbar, adds title hints to Bold and Italic, and shows keyboard shortcuts in two menu items.
+---
+<div class="editor" sid="editor">
+  <div class="toolbar" role="toolbar" aria-label="Formatting" sid="toolbar">
+    <button type="button" class="tool" aria-label="Undo" data-cmd="undo" sid="tool-undo"><svg class="icon" viewBox="0 0 16 16"><path d="M5 4L2 7l3 3M2 7h7a4 4 0 0 1 0 8H6"/></svg></button>
+    <button type="button" class="tool" aria-label="Redo" data-cmd="redo" sid="tool-redo"><svg class="icon" viewBox="0 0 16 16"><path d="M11 4l3 3-3 3M14 7H7a4 4 0 0 0 0 8h3"/></svg></button>
+    <button type="button" class="tool" aria-label="Bold" title="Bold (Ctrl+B)" data-cmd="bold" sid="tool-bold"><svg class="icon" viewBox="0 0 16 16"><path d="M4 2h4a3 3 0 0 1 0 6H4zM4 8h5a3 3 0 0 1 0 6H4z"/></svg></button>
+    <button type="button" class="tool" aria-label="Italic" title="Italic (Ctrl+I)" data-cmd="italic" sid="tool-italic"><svg class="icon" viewBox="0 0 16 16"><path d="M7 2h6M3 14h6M10 2L6 14"/></svg></button>
+    <button type="button" class="tool" aria-label="Link" data-cmd="link" sid="tool-link"><svg class="icon" viewBox="0 0 16 16"><path d="M6 10l4-4M5 8l-1 1a3 3 0 0 0 4 4l1-1M11 8l1-1a3 3 0 0 0-4-4l-1 1"/></svg></button>
+    <span class="toolbar__sep" role="separator"></span>
+    <div class="menu" data-menu="more" sid="more-menu">
+      <button type="button" class="tool" aria-haspopup="menu" aria-expanded="false" aria-label="More" sid="more-btn">More</button>
+      <ul class="menu__list" role="menu" hidden sid="more-list">
+        <li role="none" sid="li-strike"><button type="button" role="menuitem" data-cmd="strike" sid="mi-strike">Strikethrough <kbd>Ctrl+Shift+X</kbd></button></li>
+        <li role="none" sid="li-code"><button type="button" role="menuitem" data-cmd="code" sid="mi-code">Inline code <kbd>Ctrl+E</kbd></button></li>
+        <li role="none" sid="li-clear"><button type="button" role="menuitem" data-cmd="clear" sid="mi-clear">Clear formatting</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="editor__surface" contenteditable sid="surface">
+    <p sid="para-1">Our spring open day is on <strong>Saturday 12 April</strong>.</p>
+    <p sid="para-2">Doors open at ten.</p>
+  </div>
+  <div class="tooltip" role="tooltip" hidden sid="tip">Bold</div>
+</div>
+
+--- edit: editor-clear-formatting-first
+kind: reorder
+actor: editor
+note: A developer moves Clear formatting to the top of the More menu list.
+---
+<div class="editor" sid="editor">
+  <div class="toolbar" role="toolbar" aria-label="Formatting" sid="toolbar">
+    <button type="button" class="tool" aria-label="Bold" data-cmd="bold" sid="tool-bold"><svg class="icon" viewBox="0 0 16 16"><path d="M4 2h4a3 3 0 0 1 0 6H4zM4 8h5a3 3 0 0 1 0 6H4z"/></svg></button>
+    <button type="button" class="tool" aria-label="Italic" data-cmd="italic" sid="tool-italic"><svg class="icon" viewBox="0 0 16 16"><path d="M7 2h6M3 14h6M10 2L6 14"/></svg></button>
+    <button type="button" class="tool" aria-label="Link" data-cmd="link" sid="tool-link"><svg class="icon" viewBox="0 0 16 16"><path d="M6 10l4-4M5 8l-1 1a3 3 0 0 0 4 4l1-1M11 8l1-1a3 3 0 0 0-4-4l-1 1"/></svg></button>
+    <span class="toolbar__sep" role="separator"></span>
+    <div class="menu" data-menu="more" sid="more-menu">
+      <button type="button" class="tool" aria-haspopup="menu" aria-expanded="false" aria-label="More" sid="more-btn">More</button>
+      <ul class="menu__list" role="menu" hidden sid="more-list">
+        <li role="none" sid="li-clear"><button type="button" role="menuitem" data-cmd="clear" sid="mi-clear">Clear formatting</button></li>
+        <li role="none" sid="li-strike"><button type="button" role="menuitem" data-cmd="strike" sid="mi-strike">Strikethrough</button></li>
+        <li role="none" sid="li-code"><button type="button" role="menuitem" data-cmd="code" sid="mi-code">Inline code</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="editor__surface" contenteditable sid="surface">
+    <p sid="para-1">Our spring open day is on <strong>Saturday 12 April</strong>.</p>
+    <p sid="para-2">Doors open at ten.</p>
+  </div>
+  <div class="tooltip" role="tooltip" hidden sid="tip">Bold</div>
+</div>
+
+--- both: bold-the-opening-time + open-more-menu
+<div class="editor" sid="editor">
+  <div class="toolbar" role="toolbar" aria-label="Formatting" sid="toolbar">
+    <button type="button" class="tool" aria-label="Bold" data-cmd="bold" sid="tool-bold"><svg class="icon" viewBox="0 0 16 16"><path d="M4 2h4a3 3 0 0 1 0 6H4zM4 8h5a3 3 0 0 1 0 6H4z"/></svg></button>
+    <button type="button" class="tool" aria-label="Italic" data-cmd="italic" sid="tool-italic"><svg class="icon" viewBox="0 0 16 16"><path d="M7 2h6M3 14h6M10 2L6 14"/></svg></button>
+    <button type="button" class="tool" aria-label="Link" data-cmd="link" sid="tool-link"><svg class="icon" viewBox="0 0 16 16"><path d="M6 10l4-4M5 8l-1 1a3 3 0 0 0 4 4l1-1M11 8l1-1a3 3 0 0 0-4-4l-1 1"/></svg></button>
+    <span class="toolbar__sep" role="separator"></span>
+    <div class="menu is-open" data-menu="more" sid="more-menu">
+      <button type="button" class="tool" aria-haspopup="menu" aria-expanded="true" aria-label="More" sid="more-btn">More</button>
+      <ul class="menu__list" role="menu" sid="more-list">
+        <li role="none" sid="li-strike"><button type="button" role="menuitem" data-cmd="strike" sid="mi-strike">Strikethrough</button></li>
+        <li role="none" sid="li-code"><button type="button" role="menuitem" data-cmd="code" sid="mi-code">Inline code</button></li>
+        <li role="none" sid="li-clear"><button type="button" role="menuitem" data-cmd="clear" sid="mi-clear">Clear formatting</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="editor__surface" contenteditable sid="surface">
+    <p sid="para-1">Our spring open day is on <strong>Saturday 12 April</strong>.</p>
+    <p sid="para-2">Doors open at <strong>ten</strong>.</p>
+  </div>
+  <div class="tooltip" role="tooltip" hidden sid="tip">Bold</div>
+</div>
+
+=== base: profile-edit-native-dialogs
+context: Profile page with a native dialog element already open for editing the profile (text inputs, a textarea and a checkbox) and a second dialog for confirming a discard that is closed.
+tags: overlays, dialog, forms, form-state, hidden-state, compact
+
+--- before
+<div class="page" sid="page"><h1 sid="h1">Profile</h1><p class="page__lead" sid="lead">Keep your details up to date so your team can reach you.</p><button type="button" class="btn" data-open="edit" sid="edit-btn">Edit profile</button><dialog class="dialog" data-dialog="edit" open sid="dlg-edit"><form method="dialog" class="dialog__form" sid="form"><h2 sid="dlg-title">Edit profile</h2><label class="field"><span>Name</span><input type="text" name="name" value="Camille Duval" sid="in-name"></label><label class="field"><span>Role</span><input type="text" name="role" value="Product designer" sid="in-role"></label><label class="field"><span>Bio</span><textarea name="bio" rows="3" sid="in-bio">Designing tools for small teams.</textarea></label><label class="field field--check"><input type="checkbox" name="public" checked sid="in-public"><span>Show my profile to the whole company</span></label><div class="dialog__actions" sid="dlg-actions"><button type="submit" value="cancel" class="btn" sid="btn-cancel">Cancel</button><button type="submit" value="save" class="btn btn--primary" sid="btn-save">Save</button></div></form></dialog><dialog class="dialog dialog--confirm" data-dialog="discard" sid="dlg-discard"><form method="dialog" sid="form-discard"><p sid="discard-text">Discard your changes?</p><div class="dialog__actions" sid="discard-actions"><button type="submit" value="keep" class="btn" sid="btn-keep">Keep editing</button><button type="submit" value="discard" class="btn btn--danger" sid="btn-discard">Discard</button></div></form></dialog></div>
+
+--- edit: type-new-name-and-bio
+kind: form-state, text-edit
+actor: user
+note: Types a double-barrelled surname into the Name field and extends the bio text, so the app writes the new value attribute and new textarea text.
+---
+<div class="page" sid="page"><h1 sid="h1">Profile</h1><p class="page__lead" sid="lead">Keep your details up to date so your team can reach you.</p><button type="button" class="btn" data-open="edit" sid="edit-btn">Edit profile</button><dialog class="dialog" data-dialog="edit" open sid="dlg-edit"><form method="dialog" class="dialog__form" sid="form"><h2 sid="dlg-title">Edit profile</h2><label class="field"><span>Name</span><input type="text" name="name" value="Camille Duval-Reyes" sid="in-name"></label><label class="field"><span>Role</span><input type="text" name="role" value="Product designer" sid="in-role"></label><label class="field"><span>Bio</span><textarea name="bio" rows="3" sid="in-bio">Designing tools for small teams and the people on them.</textarea></label><label class="field field--check"><input type="checkbox" name="public" checked sid="in-public"><span>Show my profile to the whole company</span></label><div class="dialog__actions" sid="dlg-actions"><button type="submit" value="cancel" class="btn" sid="btn-cancel">Cancel</button><button type="submit" value="save" class="btn btn--primary" sid="btn-save">Save</button></div></form></dialog><dialog class="dialog dialog--confirm" data-dialog="discard" sid="dlg-discard"><form method="dialog" sid="form-discard"><p sid="discard-text">Discard your changes?</p><div class="dialog__actions" sid="discard-actions"><button type="submit" value="keep" class="btn" sid="btn-keep">Keep editing</button><button type="submit" value="discard" class="btn btn--danger" sid="btn-discard">Discard</button></div></form></dialog></div>
+
+--- edit: uncheck-public-profile
+kind: form-state
+actor: user
+note: Unticks the Show my profile checkbox, so its checked attribute is removed.
+---
+<div class="page" sid="page"><h1 sid="h1">Profile</h1><p class="page__lead" sid="lead">Keep your details up to date so your team can reach you.</p><button type="button" class="btn" data-open="edit" sid="edit-btn">Edit profile</button><dialog class="dialog" data-dialog="edit" open sid="dlg-edit"><form method="dialog" class="dialog__form" sid="form"><h2 sid="dlg-title">Edit profile</h2><label class="field"><span>Name</span><input type="text" name="name" value="Camille Duval" sid="in-name"></label><label class="field"><span>Role</span><input type="text" name="role" value="Product designer" sid="in-role"></label><label class="field"><span>Bio</span><textarea name="bio" rows="3" sid="in-bio">Designing tools for small teams.</textarea></label><label class="field field--check"><input type="checkbox" name="public" sid="in-public"><span>Show my profile to the whole company</span></label><div class="dialog__actions" sid="dlg-actions"><button type="submit" value="cancel" class="btn" sid="btn-cancel">Cancel</button><button type="submit" value="save" class="btn btn--primary" sid="btn-save">Save</button></div></form></dialog><dialog class="dialog dialog--confirm" data-dialog="discard" sid="dlg-discard"><form method="dialog" sid="form-discard"><p sid="discard-text">Discard your changes?</p><div class="dialog__actions" sid="discard-actions"><button type="submit" value="keep" class="btn" sid="btn-keep">Keep editing</button><button type="submit" value="discard" class="btn btn--danger" sid="btn-discard">Discard</button></div></form></dialog></div>
+
+--- edit: cancel-opens-discard-dialog
+kind: attr-change
+actor: user
+note: Clicks Cancel and the discard confirmation opens on top of the edit dialog, so both dialogs have the open attribute.
+---
+<div class="page" sid="page"><h1 sid="h1">Profile</h1><p class="page__lead" sid="lead">Keep your details up to date so your team can reach you.</p><button type="button" class="btn" data-open="edit" sid="edit-btn">Edit profile</button><dialog class="dialog" data-dialog="edit" open sid="dlg-edit"><form method="dialog" class="dialog__form" sid="form"><h2 sid="dlg-title">Edit profile</h2><label class="field"><span>Name</span><input type="text" name="name" value="Camille Duval" sid="in-name"></label><label class="field"><span>Role</span><input type="text" name="role" value="Product designer" sid="in-role"></label><label class="field"><span>Bio</span><textarea name="bio" rows="3" sid="in-bio">Designing tools for small teams.</textarea></label><label class="field field--check"><input type="checkbox" name="public" checked sid="in-public"><span>Show my profile to the whole company</span></label><div class="dialog__actions" sid="dlg-actions"><button type="submit" value="cancel" class="btn" sid="btn-cancel">Cancel</button><button type="submit" value="save" class="btn btn--primary" sid="btn-save">Save</button></div></form></dialog><dialog class="dialog dialog--confirm" data-dialog="discard" open sid="dlg-discard"><form method="dialog" sid="form-discard"><p sid="discard-text">Discard your changes?</p><div class="dialog__actions" sid="discard-actions"><button type="submit" value="keep" class="btn" sid="btn-keep">Keep editing</button><button type="submit" value="discard" class="btn btn--danger" sid="btn-discard">Discard</button></div></form></dialog></div>
+
+--- edit: save-and-close
+kind: form-state, attr-change, insert-element
+actor: user
+note: Clicks Save: the new name is kept in the field, the edit dialog is closed by removing open, and a Saved just now line appears under the button.
+---
+<div class="page" sid="page"><h1 sid="h1">Profile</h1><p class="page__lead" sid="lead">Keep your details up to date so your team can reach you.</p><button type="button" class="btn" data-open="edit" sid="edit-btn">Edit profile</button><p class="page__saved" sid="saved">Saved just now</p><dialog class="dialog" data-dialog="edit" sid="dlg-edit"><form method="dialog" class="dialog__form" sid="form"><h2 sid="dlg-title">Edit profile</h2><label class="field"><span>Name</span><input type="text" name="name" value="Camille Duval-Reyes" sid="in-name"></label><label class="field"><span>Role</span><input type="text" name="role" value="Product designer" sid="in-role"></label><label class="field"><span>Bio</span><textarea name="bio" rows="3" sid="in-bio">Designing tools for small teams.</textarea></label><label class="field field--check"><input type="checkbox" name="public" checked sid="in-public"><span>Show my profile to the whole company</span></label><div class="dialog__actions" sid="dlg-actions"><button type="submit" value="cancel" class="btn" sid="btn-cancel">Cancel</button><button type="submit" value="save" class="btn btn--primary" sid="btn-save">Save</button></div></form></dialog><dialog class="dialog dialog--confirm" data-dialog="discard" sid="dlg-discard"><form method="dialog" sid="form-discard"><p sid="discard-text">Discard your changes?</p><div class="dialog__actions" sid="discard-actions"><button type="submit" value="keep" class="btn" sid="btn-keep">Keep editing</button><button type="submit" value="discard" class="btn btn--danger" sid="btn-discard">Discard</button></div></form></dialog></div>
+
+--- edit: agent-dialog-accessibility
+kind: attr-change, text-edit, multi
+actor: agent
+note: An agent labels the edit dialog, adds autocomplete hints to the name and role inputs, limits the bio length and renames Save to Save changes.
+---
+<div class="page" sid="page"><h1 sid="h1">Profile</h1><p class="page__lead" sid="lead">Keep your details up to date so your team can reach you.</p><button type="button" class="btn" data-open="edit" sid="edit-btn">Edit profile</button><dialog class="dialog" data-dialog="edit" open aria-label="Edit profile" sid="dlg-edit"><form method="dialog" class="dialog__form" sid="form"><h2 sid="dlg-title">Edit profile</h2><label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" value="Camille Duval" sid="in-name"></label><label class="field"><span>Role</span><input type="text" name="role" autocomplete="organization-title" value="Product designer" sid="in-role"></label><label class="field"><span>Bio</span><textarea name="bio" rows="3" maxlength="280" sid="in-bio">Designing tools for small teams.</textarea></label><label class="field field--check"><input type="checkbox" name="public" checked sid="in-public"><span>Show my profile to the whole company</span></label><div class="dialog__actions" sid="dlg-actions"><button type="submit" value="cancel" class="btn" sid="btn-cancel">Cancel</button><button type="submit" value="save" class="btn btn--primary" sid="btn-save">Save changes</button></div></form></dialog><dialog class="dialog dialog--confirm" data-dialog="discard" sid="dlg-discard"><form method="dialog" sid="form-discard"><p sid="discard-text">Discard your changes?</p><div class="dialog__actions" sid="discard-actions"><button type="submit" value="keep" class="btn" sid="btn-keep">Keep editing</button><button type="submit" value="discard" class="btn btn--danger" sid="btn-discard">Discard</button></div></form></dialog></div>
+
+--- edit: editor-sort-input-attributes
+kind: reformat
+actor: editor
+note: A linter sorts the attributes of every input alphabetically which changes only their order.
+---
+<div class="page" sid="page"><h1 sid="h1">Profile</h1><p class="page__lead" sid="lead">Keep your details up to date so your team can reach you.</p><button type="button" class="btn" data-open="edit" sid="edit-btn">Edit profile</button><dialog class="dialog" data-dialog="edit" open sid="dlg-edit"><form method="dialog" class="dialog__form" sid="form"><h2 sid="dlg-title">Edit profile</h2><label class="field"><span>Name</span><input sid="in-name" name="name" type="text" value="Camille Duval"></label><label class="field"><span>Role</span><input sid="in-role" name="role" type="text" value="Product designer"></label><label class="field"><span>Bio</span><textarea name="bio" rows="3" sid="in-bio">Designing tools for small teams.</textarea></label><label class="field field--check"><input sid="in-public" checked name="public" type="checkbox"><span>Show my profile to the whole company</span></label><div class="dialog__actions" sid="dlg-actions"><button type="submit" value="cancel" class="btn" sid="btn-cancel">Cancel</button><button type="submit" value="save" class="btn btn--primary" sid="btn-save">Save</button></div></form></dialog><dialog class="dialog dialog--confirm" data-dialog="discard" sid="dlg-discard"><form method="dialog" sid="form-discard"><p sid="discard-text">Discard your changes?</p><div class="dialog__actions" sid="discard-actions"><button type="submit" value="keep" class="btn" sid="btn-keep">Keep editing</button><button type="submit" value="discard" class="btn btn--danger" sid="btn-discard">Discard</button></div></form></dialog></div>
+
+--- both: uncheck-public-profile + agent-dialog-accessibility
+<div class="page" sid="page"><h1 sid="h1">Profile</h1><p class="page__lead" sid="lead">Keep your details up to date so your team can reach you.</p><button type="button" class="btn" data-open="edit" sid="edit-btn">Edit profile</button><dialog class="dialog" data-dialog="edit" open aria-label="Edit profile" sid="dlg-edit"><form method="dialog" class="dialog__form" sid="form"><h2 sid="dlg-title">Edit profile</h2><label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" value="Camille Duval" sid="in-name"></label><label class="field"><span>Role</span><input type="text" name="role" autocomplete="organization-title" value="Product designer" sid="in-role"></label><label class="field"><span>Bio</span><textarea name="bio" rows="3" maxlength="280" sid="in-bio">Designing tools for small teams.</textarea></label><label class="field field--check"><input type="checkbox" name="public" sid="in-public"><span>Show my profile to the whole company</span></label><div class="dialog__actions" sid="dlg-actions"><button type="submit" value="cancel" class="btn" sid="btn-cancel">Cancel</button><button type="submit" value="save" class="btn btn--primary" sid="btn-save">Save changes</button></div></form></dialog><dialog class="dialog dialog--confirm" data-dialog="discard" sid="dlg-discard"><form method="dialog" sid="form-discard"><p sid="discard-text">Discard your changes?</p><div class="dialog__actions" sid="discard-actions"><button type="submit" value="keep" class="btn" sid="btn-keep">Keep editing</button><button type="submit" value="discard" class="btn btn--danger" sid="btn-discard">Discard</button></div></form></dialog></div>
+
+=== base: physio-site-cookie-and-chat
+context: Marketing page of a physiotherapy clinic with floating layers after the main content: a cookie notice, a chat widget with a hidden panel and unread badge, and a hidden back-to-top button, each with its own z-index.
+tags: overlays, floating-widgets, style-attributes, aria-state, hidden-state, pretty-printed
+
+--- before
+<main class="site" sid="site">
+  <h1 sid="site-title">Harborview Physio</h1>
+  <p sid="site-lead">Same-week appointments for sports injuries, back pain and post-surgery rehab.</p>
+  <a class="btn btn--primary" href="/book" sid="book-link">Book a visit</a>
+</main>
+<aside class="cookie" role="region" aria-label="Cookie notice" style="z-index: 40" sid="cookie">
+  <p sid="cookie-text">We use cookies to measure visits and remember your clinic.</p>
+  <div class="cookie__actions" sid="cookie-actions">
+    <button type="button" class="btn btn--small" data-act="reject" sid="cookie-reject">Reject</button>
+    <button type="button" class="btn btn--small btn--primary" data-act="accept" sid="cookie-accept">Accept</button>
+  </div>
+</aside>
+<div class="chat" data-open="false" style="z-index: 50" sid="chat">
+  <button type="button" class="chat__launcher" aria-expanded="false" aria-label="Open chat" sid="chat-launcher">Chat<span class="chat__unread" sid="unread">1</span></button>
+  <div class="chat__panel" hidden sid="chat-panel">
+    <header class="chat__head" sid="chat-head">Ask the front desk</header>
+    <ol class="chat__log" sid="chat-log">
+      <li class="msg msg--them" sid="m1">Hi! Can we help you find an appointment?</li>
+    </ol>
+    <form class="chat__form" sid="chat-form"><input type="text" name="message" placeholder="Type a message" aria-label="Message" sid="chat-input"><button type="submit" class="btn btn--small" sid="chat-send">Send</button></form>
+  </div>
+</div>
+<button type="button" class="to-top" aria-label="Back to top" style="z-index: 30" hidden sid="to-top">Top</button>
+
+--- edit: accept-cookies
+kind: delete-element
+actor: user
+note: Clicks Accept and the whole cookie notice is removed from the page.
+---
+<main class="site" sid="site">
+  <h1 sid="site-title">Harborview Physio</h1>
+  <p sid="site-lead">Same-week appointments for sports injuries, back pain and post-surgery rehab.</p>
+  <a class="btn btn--primary" href="/book" sid="book-link">Book a visit</a>
+</main>
+<div class="chat" data-open="false" style="z-index: 50" sid="chat">
+  <button type="button" class="chat__launcher" aria-expanded="false" aria-label="Open chat" sid="chat-launcher">Chat<span class="chat__unread" sid="unread">1</span></button>
+  <div class="chat__panel" hidden sid="chat-panel">
+    <header class="chat__head" sid="chat-head">Ask the front desk</header>
+    <ol class="chat__log" sid="chat-log">
+      <li class="msg msg--them" sid="m1">Hi! Can we help you find an appointment?</li>
+    </ol>
+    <form class="chat__form" sid="chat-form"><input type="text" name="message" placeholder="Type a message" aria-label="Message" sid="chat-input"><button type="submit" class="btn btn--small" sid="chat-send">Send</button></form>
+  </div>
+</div>
+<button type="button" class="to-top" aria-label="Back to top" style="z-index: 30" hidden sid="to-top">Top</button>
+
+--- edit: open-chat-panel
+kind: attr-change, delete-element, multi
+actor: user
+note: Clicks the chat launcher: the widget is marked open, the launcher reports aria-expanded true, the panel loses hidden and the unread badge is removed.
+---
+<main class="site" sid="site">
+  <h1 sid="site-title">Harborview Physio</h1>
+  <p sid="site-lead">Same-week appointments for sports injuries, back pain and post-surgery rehab.</p>
+  <a class="btn btn--primary" href="/book" sid="book-link">Book a visit</a>
+</main>
+<aside class="cookie" role="region" aria-label="Cookie notice" style="z-index: 40" sid="cookie">
+  <p sid="cookie-text">We use cookies to measure visits and remember your clinic.</p>
+  <div class="cookie__actions" sid="cookie-actions">
+    <button type="button" class="btn btn--small" data-act="reject" sid="cookie-reject">Reject</button>
+    <button type="button" class="btn btn--small btn--primary" data-act="accept" sid="cookie-accept">Accept</button>
+  </div>
+</aside>
+<div class="chat" data-open="true" style="z-index: 50" sid="chat">
+  <button type="button" class="chat__launcher" aria-expanded="true" aria-label="Close chat" sid="chat-launcher">Chat</button>
+  <div class="chat__panel" sid="chat-panel">
+    <header class="chat__head" sid="chat-head">Ask the front desk</header>
+    <ol class="chat__log" sid="chat-log">
+      <li class="msg msg--them" sid="m1">Hi! Can we help you find an appointment?</li>
+    </ol>
+    <form class="chat__form" sid="chat-form"><input type="text" name="message" placeholder="Type a message" aria-label="Message" sid="chat-input"><button type="submit" class="btn btn--small" sid="chat-send">Send</button></form>
+  </div>
+</div>
+<button type="button" class="to-top" aria-label="Back to top" style="z-index: 30" hidden sid="to-top">Top</button>
+
+--- edit: chat-reply-arrives
+kind: insert-element, text-edit
+actor: app
+note: The front desk replies: a new message is appended to the chat log and the unread badge changes from 1 to 2.
+---
+<main class="site" sid="site">
+  <h1 sid="site-title">Harborview Physio</h1>
+  <p sid="site-lead">Same-week appointments for sports injuries, back pain and post-surgery rehab.</p>
+  <a class="btn btn--primary" href="/book" sid="book-link">Book a visit</a>
+</main>
+<aside class="cookie" role="region" aria-label="Cookie notice" style="z-index: 40" sid="cookie">
+  <p sid="cookie-text">We use cookies to measure visits and remember your clinic.</p>
+  <div class="cookie__actions" sid="cookie-actions">
+    <button type="button" class="btn btn--small" data-act="reject" sid="cookie-reject">Reject</button>
+    <button type="button" class="btn btn--small btn--primary" data-act="accept" sid="cookie-accept">Accept</button>
+  </div>
+</aside>
+<div class="chat" data-open="false" style="z-index: 50" sid="chat">
+  <button type="button" class="chat__launcher" aria-expanded="false" aria-label="Open chat" sid="chat-launcher">Chat<span class="chat__unread" sid="unread">2</span></button>
+  <div class="chat__panel" hidden sid="chat-panel">
+    <header class="chat__head" sid="chat-head">Ask the front desk</header>
+    <ol class="chat__log" sid="chat-log">
+      <li class="msg msg--them" sid="m1">Hi! Can we help you find an appointment?</li>
+      <li class="msg msg--them" sid="m2">Our next free slot is Thursday at 9:30.</li>
+    </ol>
+    <form class="chat__form" sid="chat-form"><input type="text" name="message" placeholder="Type a message" aria-label="Message" sid="chat-input"><button type="submit" class="btn btn--small" sid="chat-send">Send</button></form>
+  </div>
+</div>
+<button type="button" class="to-top" aria-label="Back to top" style="z-index: 30" hidden sid="to-top">Top</button>
+
+--- edit: visitor-sends-message
+kind: insert-element
+actor: user
+note: Types a question and sends it, so a message from the visitor is appended to the same chat log.
+---
+<main class="site" sid="site">
+  <h1 sid="site-title">Harborview Physio</h1>
+  <p sid="site-lead">Same-week appointments for sports injuries, back pain and post-surgery rehab.</p>
+  <a class="btn btn--primary" href="/book" sid="book-link">Book a visit</a>
+</main>
+<aside class="cookie" role="region" aria-label="Cookie notice" style="z-index: 40" sid="cookie">
+  <p sid="cookie-text">We use cookies to measure visits and remember your clinic.</p>
+  <div class="cookie__actions" sid="cookie-actions">
+    <button type="button" class="btn btn--small" data-act="reject" sid="cookie-reject">Reject</button>
+    <button type="button" class="btn btn--small btn--primary" data-act="accept" sid="cookie-accept">Accept</button>
+  </div>
+</aside>
+<div class="chat" data-open="false" style="z-index: 50" sid="chat">
+  <button type="button" class="chat__launcher" aria-expanded="false" aria-label="Open chat" sid="chat-launcher">Chat<span class="chat__unread" sid="unread">1</span></button>
+  <div class="chat__panel" hidden sid="chat-panel">
+    <header class="chat__head" sid="chat-head">Ask the front desk</header>
+    <ol class="chat__log" sid="chat-log">
+      <li class="msg msg--them" sid="m1">Hi! Can we help you find an appointment?</li>
+      <li class="msg msg--me" sid="m-me">Do you do Saturday sessions?</li>
+    </ol>
+    <form class="chat__form" sid="chat-form"><input type="text" name="message" placeholder="Type a message" aria-label="Message" sid="chat-input"><button type="submit" class="btn btn--small" sid="chat-send">Send</button></form>
+  </div>
+</div>
+<button type="button" class="to-top" aria-label="Back to top" style="z-index: 30" hidden sid="to-top">Top</button>
+
+--- edit: scroll-shows-back-to-top
+kind: attr-change, style-change
+actor: app
+note: The visitor scrolls down, so the back-to-top button loses its hidden attribute and gets an opacity value in its inline style.
+---
+<main class="site" sid="site">
+  <h1 sid="site-title">Harborview Physio</h1>
+  <p sid="site-lead">Same-week appointments for sports injuries, back pain and post-surgery rehab.</p>
+  <a class="btn btn--primary" href="/book" sid="book-link">Book a visit</a>
+</main>
+<aside class="cookie" role="region" aria-label="Cookie notice" style="z-index: 40" sid="cookie">
+  <p sid="cookie-text">We use cookies to measure visits and remember your clinic.</p>
+  <div class="cookie__actions" sid="cookie-actions">
+    <button type="button" class="btn btn--small" data-act="reject" sid="cookie-reject">Reject</button>
+    <button type="button" class="btn btn--small btn--primary" data-act="accept" sid="cookie-accept">Accept</button>
+  </div>
+</aside>
+<div class="chat" data-open="false" style="z-index: 50" sid="chat">
+  <button type="button" class="chat__launcher" aria-expanded="false" aria-label="Open chat" sid="chat-launcher">Chat<span class="chat__unread" sid="unread">1</span></button>
+  <div class="chat__panel" hidden sid="chat-panel">
+    <header class="chat__head" sid="chat-head">Ask the front desk</header>
+    <ol class="chat__log" sid="chat-log">
+      <li class="msg msg--them" sid="m1">Hi! Can we help you find an appointment?</li>
+    </ol>
+    <form class="chat__form" sid="chat-form"><input type="text" name="message" placeholder="Type a message" aria-label="Message" sid="chat-input"><button type="submit" class="btn btn--small" sid="chat-send">Send</button></form>
+  </div>
+</div>
+<button type="button" class="to-top" aria-label="Back to top" style="z-index: 30; opacity: 1" sid="to-top">Top</button>
+
+--- edit: agent-layer-variables-and-copy
+kind: style-change, text-edit, multi
+actor: agent
+note: An agent replaces each inline z-index with a --layer custom property and rewrites the cookie notice sentence.
+---
+<main class="site" sid="site">
+  <h1 sid="site-title">Harborview Physio</h1>
+  <p sid="site-lead">Same-week appointments for sports injuries, back pain and post-surgery rehab.</p>
+  <a class="btn btn--primary" href="/book" sid="book-link">Book a visit</a>
+</main>
+<aside class="cookie" role="region" aria-label="Cookie notice" style="--layer: 40" sid="cookie">
+  <p sid="cookie-text">We use cookies to count visits and remember which clinic you picked.</p>
+  <div class="cookie__actions" sid="cookie-actions">
+    <button type="button" class="btn btn--small" data-act="reject" sid="cookie-reject">Reject</button>
+    <button type="button" class="btn btn--small btn--primary" data-act="accept" sid="cookie-accept">Accept</button>
+  </div>
+</aside>
+<div class="chat" data-open="false" style="--layer: 50" sid="chat">
+  <button type="button" class="chat__launcher" aria-expanded="false" aria-label="Open chat" sid="chat-launcher">Chat<span class="chat__unread" sid="unread">1</span></button>
+  <div class="chat__panel" hidden sid="chat-panel">
+    <header class="chat__head" sid="chat-head">Ask the front desk</header>
+    <ol class="chat__log" sid="chat-log">
+      <li class="msg msg--them" sid="m1">Hi! Can we help you find an appointment?</li>
+    </ol>
+    <form class="chat__form" sid="chat-form"><input type="text" name="message" placeholder="Type a message" aria-label="Message" sid="chat-input"><button type="submit" class="btn btn--small" sid="chat-send">Send</button></form>
+  </div>
+</div>
+<button type="button" class="to-top" aria-label="Back to top" style="--layer: 30" hidden sid="to-top">Top</button>
+
+--- both: accept-cookies + scroll-shows-back-to-top
+<main class="site" sid="site">
+  <h1 sid="site-title">Harborview Physio</h1>
+  <p sid="site-lead">Same-week appointments for sports injuries, back pain and post-surgery rehab.</p>
+  <a class="btn btn--primary" href="/book" sid="book-link">Book a visit</a>
+</main>
+<div class="chat" data-open="false" style="z-index: 50" sid="chat">
+  <button type="button" class="chat__launcher" aria-expanded="false" aria-label="Open chat" sid="chat-launcher">Chat<span class="chat__unread" sid="unread">1</span></button>
+  <div class="chat__panel" hidden sid="chat-panel">
+    <header class="chat__head" sid="chat-head">Ask the front desk</header>
+    <ol class="chat__log" sid="chat-log">
+      <li class="msg msg--them" sid="m1">Hi! Can we help you find an appointment?</li>
+    </ol>
+    <form class="chat__form" sid="chat-form"><input type="text" name="message" placeholder="Type a message" aria-label="Message" sid="chat-input"><button type="submit" class="btn btn--small" sid="chat-send">Send</button></form>
+  </div>
+</div>
+<button type="button" class="to-top" aria-label="Back to top" style="z-index: 30; opacity: 1" sid="to-top">Top</button>

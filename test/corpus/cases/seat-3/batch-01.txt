@@ -1,0 +1,1195 @@
+=== base: checkout-shipping-payment
+context: Checkout page of a small online shop: shipping address, delivery choice, order summary and a promo code field.
+tags: forms, form-state, pretty-printed, repeated-siblings, derived-values
+
+--- before
+<form class="checkout" action="/checkout" method="post" sid="checkout">
+  <fieldset class="checkout__section" sid="shipping">
+    <legend>Shipping address</legend>
+    <label class="field"><span class="field__label">Full name</span>
+      <input type="text" name="name" value="Priya Raman" autocomplete="name" sid="f-name"></label>
+    <label class="field"><span class="field__label">Street address</span>
+      <input type="text" name="street" value="48 Alder Lane" autocomplete="address-line1" sid="f-street"></label>
+    <div class="field-row">
+      <label class="field"><span class="field__label">City</span>
+        <input type="text" name="city" value="Portland" sid="f-city"></label>
+      <label class="field"><span class="field__label">Postal code</span>
+        <input type="text" name="postal" value="" placeholder="97201" sid="f-postal"></label>
+    </div>
+  </fieldset>
+  <fieldset class="checkout__section" sid="delivery">
+    <legend>Delivery</legend>
+    <label class="choice" sid="d-standard"><input type="radio" name="delivery" value="standard" checked> Standard (4 to 6 days) <span class="price">Free</span></label>
+    <label class="choice" sid="d-express"><input type="radio" name="delivery" value="express"> Express (2 days) <span class="price">$9.00</span></label>
+    <label class="choice" sid="d-pickup"><input type="radio" name="delivery" value="pickup"> Pick up at the shop <span class="price">Free</span></label>
+  </fieldset>
+  <div class="summary" sid="summary">
+    <p class="summary__line" sid="s-sub">Subtotal <output name="subtotal">$64.00</output></p>
+    <p class="summary__line" sid="s-ship">Shipping <output name="shipping">$0.00</output></p>
+    <p class="summary__line summary__line--total" sid="s-total">Total <output name="total">$64.00</output></p>
+  </div>
+  <label class="field"><span class="field__label">Promo code</span> <input type="text" name="promo" value="" sid="f-promo"></label>
+  <button type="submit" class="btn" sid="pay">Pay now</button>
+</form>
+
+--- edit: type-postal
+kind: form-state
+actor: user
+note: Types the postal code 97214 into the empty field.
+---
+<form class="checkout" action="/checkout" method="post" sid="checkout">
+  <fieldset class="checkout__section" sid="shipping">
+    <legend>Shipping address</legend>
+    <label class="field"><span class="field__label">Full name</span>
+      <input type="text" name="name" value="Priya Raman" autocomplete="name" sid="f-name"></label>
+    <label class="field"><span class="field__label">Street address</span>
+      <input type="text" name="street" value="48 Alder Lane" autocomplete="address-line1" sid="f-street"></label>
+    <div class="field-row">
+      <label class="field"><span class="field__label">City</span>
+        <input type="text" name="city" value="Portland" sid="f-city"></label>
+      <label class="field"><span class="field__label">Postal code</span>
+        <input type="text" name="postal" value="97214" placeholder="97201" sid="f-postal"></label>
+    </div>
+  </fieldset>
+  <fieldset class="checkout__section" sid="delivery">
+    <legend>Delivery</legend>
+    <label class="choice" sid="d-standard"><input type="radio" name="delivery" value="standard" checked> Standard (4 to 6 days) <span class="price">Free</span></label>
+    <label class="choice" sid="d-express"><input type="radio" name="delivery" value="express"> Express (2 days) <span class="price">$9.00</span></label>
+    <label class="choice" sid="d-pickup"><input type="radio" name="delivery" value="pickup"> Pick up at the shop <span class="price">Free</span></label>
+  </fieldset>
+  <div class="summary" sid="summary">
+    <p class="summary__line" sid="s-sub">Subtotal <output name="subtotal">$64.00</output></p>
+    <p class="summary__line" sid="s-ship">Shipping <output name="shipping">$0.00</output></p>
+    <p class="summary__line summary__line--total" sid="s-total">Total <output name="total">$64.00</output></p>
+  </div>
+  <label class="field"><span class="field__label">Promo code</span> <input type="text" name="promo" value="" sid="f-promo"></label>
+  <button type="submit" class="btn" sid="pay">Pay now</button>
+</form>
+
+--- edit: choose-express
+kind: form-state, text-edit
+actor: user
+note: Picks Express delivery; the app moves the checked attribute and recomputes shipping and total.
+---
+<form class="checkout" action="/checkout" method="post" sid="checkout">
+  <fieldset class="checkout__section" sid="shipping">
+    <legend>Shipping address</legend>
+    <label class="field"><span class="field__label">Full name</span>
+      <input type="text" name="name" value="Priya Raman" autocomplete="name" sid="f-name"></label>
+    <label class="field"><span class="field__label">Street address</span>
+      <input type="text" name="street" value="48 Alder Lane" autocomplete="address-line1" sid="f-street"></label>
+    <div class="field-row">
+      <label class="field"><span class="field__label">City</span>
+        <input type="text" name="city" value="Portland" sid="f-city"></label>
+      <label class="field"><span class="field__label">Postal code</span>
+        <input type="text" name="postal" value="" placeholder="97201" sid="f-postal"></label>
+    </div>
+  </fieldset>
+  <fieldset class="checkout__section" sid="delivery">
+    <legend>Delivery</legend>
+    <label class="choice" sid="d-standard"><input type="radio" name="delivery" value="standard"> Standard (4 to 6 days) <span class="price">Free</span></label>
+    <label class="choice" sid="d-express"><input type="radio" name="delivery" value="express" checked> Express (2 days) <span class="price">$9.00</span></label>
+    <label class="choice" sid="d-pickup"><input type="radio" name="delivery" value="pickup"> Pick up at the shop <span class="price">Free</span></label>
+  </fieldset>
+  <div class="summary" sid="summary">
+    <p class="summary__line" sid="s-sub">Subtotal <output name="subtotal">$64.00</output></p>
+    <p class="summary__line" sid="s-ship">Shipping <output name="shipping">$9.00</output></p>
+    <p class="summary__line summary__line--total" sid="s-total">Total <output name="total">$73.00</output></p>
+  </div>
+  <label class="field"><span class="field__label">Promo code</span> <input type="text" name="promo" value="" sid="f-promo"></label>
+  <button type="submit" class="btn" sid="pay">Pay now</button>
+</form>
+
+--- edit: promo-rejected
+kind: form-state, attr-change, insert-element
+actor: user
+note: Types a promo code; the app marks the field invalid and adds an error message under it.
+---
+<form class="checkout" action="/checkout" method="post" sid="checkout">
+  <fieldset class="checkout__section" sid="shipping">
+    <legend>Shipping address</legend>
+    <label class="field"><span class="field__label">Full name</span>
+      <input type="text" name="name" value="Priya Raman" autocomplete="name" sid="f-name"></label>
+    <label class="field"><span class="field__label">Street address</span>
+      <input type="text" name="street" value="48 Alder Lane" autocomplete="address-line1" sid="f-street"></label>
+    <div class="field-row">
+      <label class="field"><span class="field__label">City</span>
+        <input type="text" name="city" value="Portland" sid="f-city"></label>
+      <label class="field"><span class="field__label">Postal code</span>
+        <input type="text" name="postal" value="" placeholder="97201" sid="f-postal"></label>
+    </div>
+  </fieldset>
+  <fieldset class="checkout__section" sid="delivery">
+    <legend>Delivery</legend>
+    <label class="choice" sid="d-standard"><input type="radio" name="delivery" value="standard" checked> Standard (4 to 6 days) <span class="price">Free</span></label>
+    <label class="choice" sid="d-express"><input type="radio" name="delivery" value="express"> Express (2 days) <span class="price">$9.00</span></label>
+    <label class="choice" sid="d-pickup"><input type="radio" name="delivery" value="pickup"> Pick up at the shop <span class="price">Free</span></label>
+  </fieldset>
+  <div class="summary" sid="summary">
+    <p class="summary__line" sid="s-sub">Subtotal <output name="subtotal">$64.00</output></p>
+    <p class="summary__line" sid="s-ship">Shipping <output name="shipping">$0.00</output></p>
+    <p class="summary__line summary__line--total" sid="s-total">Total <output name="total">$64.00</output></p>
+  </div>
+  <label class="field field--invalid"><span class="field__label">Promo code</span> <input type="text" name="promo" value="SPRING20" aria-invalid="true" sid="f-promo"></label>
+  <p class="field__error" role="alert" sid="promo-error">That code expired on 30 November.</p>
+  <button type="submit" class="btn" sid="pay">Pay now</button>
+</form>
+
+--- edit: agent-two-column
+kind: wrap, restructure, attr-change, reformat
+actor: agent
+note: An agent splits the form into a main column and a side column and re-indents everything it moved.
+---
+<form class="checkout checkout--split" action="/checkout" method="post" sid="checkout">
+  <div class="checkout__main">
+    <fieldset class="checkout__section" sid="shipping">
+      <legend>Shipping address</legend>
+      <label class="field"><span class="field__label">Full name</span>
+        <input type="text" name="name" value="Priya Raman" autocomplete="name" sid="f-name"></label>
+      <label class="field"><span class="field__label">Street address</span>
+        <input type="text" name="street" value="48 Alder Lane" autocomplete="address-line1" sid="f-street"></label>
+      <div class="field-row">
+        <label class="field"><span class="field__label">City</span>
+          <input type="text" name="city" value="Portland" sid="f-city"></label>
+        <label class="field"><span class="field__label">Postal code</span>
+          <input type="text" name="postal" value="" placeholder="97201" sid="f-postal"></label>
+      </div>
+    </fieldset>
+    <fieldset class="checkout__section" sid="delivery">
+      <legend>Delivery</legend>
+      <label class="choice" sid="d-standard"><input type="radio" name="delivery" value="standard" checked> Standard (4 to 6 days) <span class="price">Free</span></label>
+      <label class="choice" sid="d-express"><input type="radio" name="delivery" value="express"> Express (2 days) <span class="price">$9.00</span></label>
+      <label class="choice" sid="d-pickup"><input type="radio" name="delivery" value="pickup"> Pick up at the shop <span class="price">Free</span></label>
+    </fieldset>
+  </div>
+  <aside class="checkout__aside">
+    <div class="summary" sid="summary">
+      <p class="summary__line" sid="s-sub">Subtotal <output name="subtotal">$64.00</output></p>
+      <p class="summary__line" sid="s-ship">Shipping <output name="shipping">$0.00</output></p>
+      <p class="summary__line summary__line--total" sid="s-total">Total <output name="total">$64.00</output></p>
+    </div>
+    <label class="field"><span class="field__label">Promo code</span> <input type="text" name="promo" value="" sid="f-promo"></label>
+    <button type="submit" class="btn" sid="pay">Pay now</button>
+  </aside>
+</form>
+
+--- edit: editor-attr-order
+kind: reformat
+actor: editor
+note: A formatter puts name before type on every input. Nothing else changes.
+---
+<form class="checkout" action="/checkout" method="post" sid="checkout">
+  <fieldset class="checkout__section" sid="shipping">
+    <legend>Shipping address</legend>
+    <label class="field"><span class="field__label">Full name</span>
+      <input name="name" type="text" value="Priya Raman" autocomplete="name" sid="f-name"></label>
+    <label class="field"><span class="field__label">Street address</span>
+      <input name="street" type="text" value="48 Alder Lane" autocomplete="address-line1" sid="f-street"></label>
+    <div class="field-row">
+      <label class="field"><span class="field__label">City</span>
+        <input name="city" type="text" value="Portland" sid="f-city"></label>
+      <label class="field"><span class="field__label">Postal code</span>
+        <input name="postal" type="text" value="" placeholder="97201" sid="f-postal"></label>
+    </div>
+  </fieldset>
+  <fieldset class="checkout__section" sid="delivery">
+    <legend>Delivery</legend>
+    <label class="choice" sid="d-standard"><input name="delivery" type="radio" value="standard" checked> Standard (4 to 6 days) <span class="price">Free</span></label>
+    <label class="choice" sid="d-express"><input name="delivery" type="radio" value="express"> Express (2 days) <span class="price">$9.00</span></label>
+    <label class="choice" sid="d-pickup"><input name="delivery" type="radio" value="pickup"> Pick up at the shop <span class="price">Free</span></label>
+  </fieldset>
+  <div class="summary" sid="summary">
+    <p class="summary__line" sid="s-sub">Subtotal <output name="subtotal">$64.00</output></p>
+    <p class="summary__line" sid="s-ship">Shipping <output name="shipping">$0.00</output></p>
+    <p class="summary__line summary__line--total" sid="s-total">Total <output name="total">$64.00</output></p>
+  </div>
+  <label class="field"><span class="field__label">Promo code</span> <input name="promo" type="text" value="" sid="f-promo"></label>
+  <button type="submit" class="btn" sid="pay">Pay now</button>
+</form>
+
+--- edit: agent-drop-pickup
+kind: delete-element, text-edit
+actor: agent
+note: An agent removes the pickup option (the shop closed its counter) and rewords the Express label.
+---
+<form class="checkout" action="/checkout" method="post" sid="checkout">
+  <fieldset class="checkout__section" sid="shipping">
+    <legend>Shipping address</legend>
+    <label class="field"><span class="field__label">Full name</span>
+      <input type="text" name="name" value="Priya Raman" autocomplete="name" sid="f-name"></label>
+    <label class="field"><span class="field__label">Street address</span>
+      <input type="text" name="street" value="48 Alder Lane" autocomplete="address-line1" sid="f-street"></label>
+    <div class="field-row">
+      <label class="field"><span class="field__label">City</span>
+        <input type="text" name="city" value="Portland" sid="f-city"></label>
+      <label class="field"><span class="field__label">Postal code</span>
+        <input type="text" name="postal" value="" placeholder="97201" sid="f-postal"></label>
+    </div>
+  </fieldset>
+  <fieldset class="checkout__section" sid="delivery">
+    <legend>Delivery</legend>
+    <label class="choice" sid="d-standard"><input type="radio" name="delivery" value="standard" checked> Standard (4 to 6 days) <span class="price">Free</span></label>
+    <label class="choice" sid="d-express"><input type="radio" name="delivery" value="express"> Express (1 to 2 days) <span class="price">$9.00</span></label>
+  </fieldset>
+  <div class="summary" sid="summary">
+    <p class="summary__line" sid="s-sub">Subtotal <output name="subtotal">$64.00</output></p>
+    <p class="summary__line" sid="s-ship">Shipping <output name="shipping">$0.00</output></p>
+    <p class="summary__line summary__line--total" sid="s-total">Total <output name="total">$64.00</output></p>
+  </div>
+  <label class="field"><span class="field__label">Promo code</span> <input type="text" name="promo" value="" sid="f-promo"></label>
+  <button type="submit" class="btn" sid="pay">Pay now</button>
+</form>
+
+--- both: type-postal + choose-express
+<form class="checkout" action="/checkout" method="post" sid="checkout">
+  <fieldset class="checkout__section" sid="shipping">
+    <legend>Shipping address</legend>
+    <label class="field"><span class="field__label">Full name</span>
+      <input type="text" name="name" value="Priya Raman" autocomplete="name" sid="f-name"></label>
+    <label class="field"><span class="field__label">Street address</span>
+      <input type="text" name="street" value="48 Alder Lane" autocomplete="address-line1" sid="f-street"></label>
+    <div class="field-row">
+      <label class="field"><span class="field__label">City</span>
+        <input type="text" name="city" value="Portland" sid="f-city"></label>
+      <label class="field"><span class="field__label">Postal code</span>
+        <input type="text" name="postal" value="97214" placeholder="97201" sid="f-postal"></label>
+    </div>
+  </fieldset>
+  <fieldset class="checkout__section" sid="delivery">
+    <legend>Delivery</legend>
+    <label class="choice" sid="d-standard"><input type="radio" name="delivery" value="standard"> Standard (4 to 6 days) <span class="price">Free</span></label>
+    <label class="choice" sid="d-express"><input type="radio" name="delivery" value="express" checked> Express (2 days) <span class="price">$9.00</span></label>
+    <label class="choice" sid="d-pickup"><input type="radio" name="delivery" value="pickup"> Pick up at the shop <span class="price">Free</span></label>
+  </fieldset>
+  <div class="summary" sid="summary">
+    <p class="summary__line" sid="s-sub">Subtotal <output name="subtotal">$64.00</output></p>
+    <p class="summary__line" sid="s-ship">Shipping <output name="shipping">$9.00</output></p>
+    <p class="summary__line summary__line--total" sid="s-total">Total <output name="total">$73.00</output></p>
+  </div>
+  <label class="field"><span class="field__label">Promo code</span> <input type="text" name="promo" value="" sid="f-promo"></label>
+  <button type="submit" class="btn" sid="pay">Pay now</button>
+</form>
+
+=== base: trail-run-signup
+context: Entry form for a community 10K run: runner details, distance pills, shirt size, waiver and fee. Compact markup as a script generates it.
+tags: forms, compact, form-state, inline-formatting, cjk-text
+
+--- before
+<form class="signup" action="/enter" method="post" sid="signup"><h2 class="signup__title">Harbour 10K entry</h2>
+<fieldset class="runner" sid="runner"><legend>Runner</legend><label class="row"><span>First name</span><input type="text" name="first" value="美咲" sid="first"></label><label class="row"><span>Last name</span><input type="text" name="last" value="田中" sid="last"></label><label class="row"><span>Email</span><input type="email" name="email" value="misaki.tanaka@example" aria-invalid="true" sid="email"><small class="err" sid="email-err">Enter a full address such as name@example.jp</small></label><label class="row"><span>Date of birth</span><input type="date" name="dob" value="1994-03-18" sid="dob"></label></fieldset>
+<fieldset class="race" sid="race"><legend>Distance</legend><label class="pill" sid="d5"><input type="radio" name="distance" value="5k">5K <small>$25</small></label><label class="pill" sid="d10"><input type="radio" name="distance" value="10k" checked>10K <small>$35</small></label><label class="pill" sid="d21"><input type="radio" name="distance" value="21k">Half marathon <small>$55</small></label></fieldset>
+<label class="row" sid="shirt"><span>Shirt size</span><select name="shirt"><option value="s">Small</option><option value="m" selected>Medium</option><option value="l">Large</option><option value="xl">Extra large</option></select></label>
+<label class="waiver" sid="waiver"><input type="checkbox" name="waiver" required>I accept the <a href="/waiver">race waiver</a></label>
+<p class="fee" sid="fee">Entry fee <output name="fee">$35</output></p><button type="submit" class="go" sid="go">Enter race</button></form>
+
+--- edit: tick-waiver
+kind: form-state
+actor: user
+note: Ticks the waiver checkbox.
+---
+<form class="signup" action="/enter" method="post" sid="signup"><h2 class="signup__title">Harbour 10K entry</h2>
+<fieldset class="runner" sid="runner"><legend>Runner</legend><label class="row"><span>First name</span><input type="text" name="first" value="美咲" sid="first"></label><label class="row"><span>Last name</span><input type="text" name="last" value="田中" sid="last"></label><label class="row"><span>Email</span><input type="email" name="email" value="misaki.tanaka@example" aria-invalid="true" sid="email"><small class="err" sid="email-err">Enter a full address such as name@example.jp</small></label><label class="row"><span>Date of birth</span><input type="date" name="dob" value="1994-03-18" sid="dob"></label></fieldset>
+<fieldset class="race" sid="race"><legend>Distance</legend><label class="pill" sid="d5"><input type="radio" name="distance" value="5k">5K <small>$25</small></label><label class="pill" sid="d10"><input type="radio" name="distance" value="10k" checked>10K <small>$35</small></label><label class="pill" sid="d21"><input type="radio" name="distance" value="21k">Half marathon <small>$55</small></label></fieldset>
+<label class="row" sid="shirt"><span>Shirt size</span><select name="shirt"><option value="s">Small</option><option value="m" selected>Medium</option><option value="l">Large</option><option value="xl">Extra large</option></select></label>
+<label class="waiver" sid="waiver"><input type="checkbox" name="waiver" required checked>I accept the <a href="/waiver">race waiver</a></label>
+<p class="fee" sid="fee">Entry fee <output name="fee">$35</output></p><button type="submit" class="go" sid="go">Enter race</button></form>
+
+--- edit: pick-half
+kind: form-state, text-edit
+actor: user
+note: Switches the distance to the half marathon; the fee line updates to $55.
+---
+<form class="signup" action="/enter" method="post" sid="signup"><h2 class="signup__title">Harbour 10K entry</h2>
+<fieldset class="runner" sid="runner"><legend>Runner</legend><label class="row"><span>First name</span><input type="text" name="first" value="美咲" sid="first"></label><label class="row"><span>Last name</span><input type="text" name="last" value="田中" sid="last"></label><label class="row"><span>Email</span><input type="email" name="email" value="misaki.tanaka@example" aria-invalid="true" sid="email"><small class="err" sid="email-err">Enter a full address such as name@example.jp</small></label><label class="row"><span>Date of birth</span><input type="date" name="dob" value="1994-03-18" sid="dob"></label></fieldset>
+<fieldset class="race" sid="race"><legend>Distance</legend><label class="pill" sid="d5"><input type="radio" name="distance" value="5k">5K <small>$25</small></label><label class="pill" sid="d10"><input type="radio" name="distance" value="10k">10K <small>$35</small></label><label class="pill" sid="d21"><input type="radio" name="distance" value="21k" checked>Half marathon <small>$55</small></label></fieldset>
+<label class="row" sid="shirt"><span>Shirt size</span><select name="shirt"><option value="s">Small</option><option value="m" selected>Medium</option><option value="l">Large</option><option value="xl">Extra large</option></select></label>
+<label class="waiver" sid="waiver"><input type="checkbox" name="waiver" required>I accept the <a href="/waiver">race waiver</a></label>
+<p class="fee" sid="fee">Entry fee <output name="fee">$55</output></p><button type="submit" class="go" sid="go">Enter race</button></form>
+
+--- edit: email-fixed-error-clears
+kind: form-state, attr-change, delete-element
+actor: user
+note: Corrects the email address to end in .jp; the invalid marker and the error message disappear.
+---
+<form class="signup" action="/enter" method="post" sid="signup"><h2 class="signup__title">Harbour 10K entry</h2>
+<fieldset class="runner" sid="runner"><legend>Runner</legend><label class="row"><span>First name</span><input type="text" name="first" value="美咲" sid="first"></label><label class="row"><span>Last name</span><input type="text" name="last" value="田中" sid="last"></label><label class="row"><span>Email</span><input type="email" name="email" value="misaki.tanaka@example.jp" sid="email"></label><label class="row"><span>Date of birth</span><input type="date" name="dob" value="1994-03-18" sid="dob"></label></fieldset>
+<fieldset class="race" sid="race"><legend>Distance</legend><label class="pill" sid="d5"><input type="radio" name="distance" value="5k">5K <small>$25</small></label><label class="pill" sid="d10"><input type="radio" name="distance" value="10k" checked>10K <small>$35</small></label><label class="pill" sid="d21"><input type="radio" name="distance" value="21k">Half marathon <small>$55</small></label></fieldset>
+<label class="row" sid="shirt"><span>Shirt size</span><select name="shirt"><option value="s">Small</option><option value="m" selected>Medium</option><option value="l">Large</option><option value="xl">Extra large</option></select></label>
+<label class="waiver" sid="waiver"><input type="checkbox" name="waiver" required>I accept the <a href="/waiver">race waiver</a></label>
+<p class="fee" sid="fee">Entry fee <output name="fee">$35</output></p><button type="submit" class="go" sid="go">Enter race</button></form>
+
+--- edit: shirt-large
+kind: form-state
+actor: user
+note: Chooses Large in the shirt size select.
+---
+<form class="signup" action="/enter" method="post" sid="signup"><h2 class="signup__title">Harbour 10K entry</h2>
+<fieldset class="runner" sid="runner"><legend>Runner</legend><label class="row"><span>First name</span><input type="text" name="first" value="美咲" sid="first"></label><label class="row"><span>Last name</span><input type="text" name="last" value="田中" sid="last"></label><label class="row"><span>Email</span><input type="email" name="email" value="misaki.tanaka@example" aria-invalid="true" sid="email"><small class="err" sid="email-err">Enter a full address such as name@example.jp</small></label><label class="row"><span>Date of birth</span><input type="date" name="dob" value="1994-03-18" sid="dob"></label></fieldset>
+<fieldset class="race" sid="race"><legend>Distance</legend><label class="pill" sid="d5"><input type="radio" name="distance" value="5k">5K <small>$25</small></label><label class="pill" sid="d10"><input type="radio" name="distance" value="10k" checked>10K <small>$35</small></label><label class="pill" sid="d21"><input type="radio" name="distance" value="21k">Half marathon <small>$55</small></label></fieldset>
+<label class="row" sid="shirt"><span>Shirt size</span><select name="shirt"><option value="s">Small</option><option value="m">Medium</option><option value="l" selected>Large</option><option value="xl">Extra large</option></select></label>
+<label class="waiver" sid="waiver"><input type="checkbox" name="waiver" required>I accept the <a href="/waiver">race waiver</a></label>
+<p class="fee" sid="fee">Entry fee <output name="fee">$35</output></p><button type="submit" class="go" sid="go">Enter race</button></form>
+
+--- edit: agent-final-fieldset
+kind: wrap, text-edit
+actor: agent
+note: An agent groups the shirt select and the waiver into a new "Final details" fieldset and rewords the form title.
+---
+<form class="signup" action="/enter" method="post" sid="signup"><h2 class="signup__title">Harbour 10K race entry</h2>
+<fieldset class="runner" sid="runner"><legend>Runner</legend><label class="row"><span>First name</span><input type="text" name="first" value="美咲" sid="first"></label><label class="row"><span>Last name</span><input type="text" name="last" value="田中" sid="last"></label><label class="row"><span>Email</span><input type="email" name="email" value="misaki.tanaka@example" aria-invalid="true" sid="email"><small class="err" sid="email-err">Enter a full address such as name@example.jp</small></label><label class="row"><span>Date of birth</span><input type="date" name="dob" value="1994-03-18" sid="dob"></label></fieldset>
+<fieldset class="race" sid="race"><legend>Distance</legend><label class="pill" sid="d5"><input type="radio" name="distance" value="5k">5K <small>$25</small></label><label class="pill" sid="d10"><input type="radio" name="distance" value="10k" checked>10K <small>$35</small></label><label class="pill" sid="d21"><input type="radio" name="distance" value="21k">Half marathon <small>$55</small></label></fieldset>
+<fieldset class="final" sid="final"><legend>Final details</legend>
+<label class="row" sid="shirt"><span>Shirt size</span><select name="shirt"><option value="s">Small</option><option value="m" selected>Medium</option><option value="l">Large</option><option value="xl">Extra large</option></select></label>
+<label class="waiver" sid="waiver"><input type="checkbox" name="waiver" required>I accept the <a href="/waiver">race waiver</a></label>
+</fieldset>
+<p class="fee" sid="fee">Entry fee <output name="fee">$35</output></p><button type="submit" class="go" sid="go">Enter race</button></form>
+
+--- edit: editor-km
+kind: text-edit
+actor: editor
+note: A find-and-replace turns "10K" and "5K" into "10 km" and "5 km" in the title and the pills.
+---
+<form class="signup" action="/enter" method="post" sid="signup"><h2 class="signup__title">Harbour 10 km entry</h2>
+<fieldset class="runner" sid="runner"><legend>Runner</legend><label class="row"><span>First name</span><input type="text" name="first" value="美咲" sid="first"></label><label class="row"><span>Last name</span><input type="text" name="last" value="田中" sid="last"></label><label class="row"><span>Email</span><input type="email" name="email" value="misaki.tanaka@example" aria-invalid="true" sid="email"><small class="err" sid="email-err">Enter a full address such as name@example.jp</small></label><label class="row"><span>Date of birth</span><input type="date" name="dob" value="1994-03-18" sid="dob"></label></fieldset>
+<fieldset class="race" sid="race"><legend>Distance</legend><label class="pill" sid="d5"><input type="radio" name="distance" value="5k">5 km <small>$25</small></label><label class="pill" sid="d10"><input type="radio" name="distance" value="10k" checked>10 km <small>$35</small></label><label class="pill" sid="d21"><input type="radio" name="distance" value="21k">Half marathon <small>$55</small></label></fieldset>
+<label class="row" sid="shirt"><span>Shirt size</span><select name="shirt"><option value="s">Small</option><option value="m" selected>Medium</option><option value="l">Large</option><option value="xl">Extra large</option></select></label>
+<label class="waiver" sid="waiver"><input type="checkbox" name="waiver" required>I accept the <a href="/waiver">race waiver</a></label>
+<p class="fee" sid="fee">Entry fee <output name="fee">$35</output></p><button type="submit" class="go" sid="go">Enter race</button></form>
+
+--- both: tick-waiver + shirt-large
+<form class="signup" action="/enter" method="post" sid="signup"><h2 class="signup__title">Harbour 10K entry</h2>
+<fieldset class="runner" sid="runner"><legend>Runner</legend><label class="row"><span>First name</span><input type="text" name="first" value="美咲" sid="first"></label><label class="row"><span>Last name</span><input type="text" name="last" value="田中" sid="last"></label><label class="row"><span>Email</span><input type="email" name="email" value="misaki.tanaka@example" aria-invalid="true" sid="email"><small class="err" sid="email-err">Enter a full address such as name@example.jp</small></label><label class="row"><span>Date of birth</span><input type="date" name="dob" value="1994-03-18" sid="dob"></label></fieldset>
+<fieldset class="race" sid="race"><legend>Distance</legend><label class="pill" sid="d5"><input type="radio" name="distance" value="5k">5K <small>$25</small></label><label class="pill" sid="d10"><input type="radio" name="distance" value="10k" checked>10K <small>$35</small></label><label class="pill" sid="d21"><input type="radio" name="distance" value="21k">Half marathon <small>$55</small></label></fieldset>
+<label class="row" sid="shirt"><span>Shirt size</span><select name="shirt"><option value="s">Small</option><option value="m">Medium</option><option value="l" selected>Large</option><option value="xl">Extra large</option></select></label>
+<label class="waiver" sid="waiver"><input type="checkbox" name="waiver" required checked>I accept the <a href="/waiver">race waiver</a></label>
+<p class="fee" sid="fee">Entry fee <output name="fee">$35</output></p><button type="submit" class="go" sid="go">Enter race</button></form>
+
+=== base: clinic-appointment-booking
+context: Online booking form of a neighbourhood clinic: visit type, time slots as radio pills, reason textarea and reminder consents. Uses Alpine-style attributes.
+tags: forms, form-state, pretty-printed, repeated-siblings, framework-attrs
+
+--- before
+<section class="booking" x-data="{ step: 1 }" sid="booking">
+  <h2 class="booking__title">Book a visit at Linden Street Clinic</h2>
+  <form class="booking__form" sid="form">
+    <fieldset class="group" sid="visit-type">
+      <legend>Type of visit</legend>
+      <select name="visit" class="select" sid="visit-select">
+        <option value="checkup" selected>Annual check-up</option>
+        <option value="flu">Flu shot</option>
+        <option value="bloods">Blood test</option>
+        <option value="other">Something else</option>
+      </select>
+    </fieldset>
+    <fieldset class="group" sid="slots">
+      <legend>Thursday 18 December</legend>
+      <div class="slots">
+        <label class="slot" sid="slot-0900"><input type="radio" name="slot" value="09:00"><span>9:00</span></label>
+        <label class="slot" sid="slot-0920"><input type="radio" name="slot" value="09:20" disabled><span>9:20</span></label>
+        <label class="slot" sid="slot-0940"><input type="radio" name="slot" value="09:40"><span>9:40</span></label>
+        <label class="slot" sid="slot-1000"><input type="radio" name="slot" value="10:00"><span>10:00</span></label>
+      </div>
+    </fieldset>
+    <label class="field" sid="reason"><span>Reason for visit</span>
+      <textarea name="reason" rows="3">Tight chest when climbing stairs, started two weeks ago.</textarea></label>
+    <div class="consents" sid="consents">
+      <label><input type="checkbox" name="sms" checked> Text me a reminder the day before</label>
+      <label><input type="checkbox" name="share"> Share my notes with my pharmacy</label>
+    </div>
+    <p class="booking__hint" x-show="step === 1" sid="hint">You can change or cancel up to 24 hours before.</p>
+    <button type="submit" class="btn" sid="confirm">Confirm booking</button>
+  </form>
+</section>
+
+--- edit: pick-slot-0940
+kind: form-state
+actor: user
+note: Picks the 9:40 slot.
+---
+<section class="booking" x-data="{ step: 1 }" sid="booking">
+  <h2 class="booking__title">Book a visit at Linden Street Clinic</h2>
+  <form class="booking__form" sid="form">
+    <fieldset class="group" sid="visit-type">
+      <legend>Type of visit</legend>
+      <select name="visit" class="select" sid="visit-select">
+        <option value="checkup" selected>Annual check-up</option>
+        <option value="flu">Flu shot</option>
+        <option value="bloods">Blood test</option>
+        <option value="other">Something else</option>
+      </select>
+    </fieldset>
+    <fieldset class="group" sid="slots">
+      <legend>Thursday 18 December</legend>
+      <div class="slots">
+        <label class="slot" sid="slot-0900"><input type="radio" name="slot" value="09:00"><span>9:00</span></label>
+        <label class="slot" sid="slot-0920"><input type="radio" name="slot" value="09:20" disabled><span>9:20</span></label>
+        <label class="slot" sid="slot-0940"><input type="radio" name="slot" value="09:40" checked><span>9:40</span></label>
+        <label class="slot" sid="slot-1000"><input type="radio" name="slot" value="10:00"><span>10:00</span></label>
+      </div>
+    </fieldset>
+    <label class="field" sid="reason"><span>Reason for visit</span>
+      <textarea name="reason" rows="3">Tight chest when climbing stairs, started two weeks ago.</textarea></label>
+    <div class="consents" sid="consents">
+      <label><input type="checkbox" name="sms" checked> Text me a reminder the day before</label>
+      <label><input type="checkbox" name="share"> Share my notes with my pharmacy</label>
+    </div>
+    <p class="booking__hint" x-show="step === 1" sid="hint">You can change or cancel up to 24 hours before.</p>
+    <button type="submit" class="btn" sid="confirm">Confirm booking</button>
+  </form>
+</section>
+
+--- edit: visit-flu
+kind: form-state, text-edit
+actor: user
+note: Chooses Flu shot; the page swaps the hint line for a flu-specific one.
+---
+<section class="booking" x-data="{ step: 1 }" sid="booking">
+  <h2 class="booking__title">Book a visit at Linden Street Clinic</h2>
+  <form class="booking__form" sid="form">
+    <fieldset class="group" sid="visit-type">
+      <legend>Type of visit</legend>
+      <select name="visit" class="select" sid="visit-select">
+        <option value="checkup">Annual check-up</option>
+        <option value="flu" selected>Flu shot</option>
+        <option value="bloods">Blood test</option>
+        <option value="other">Something else</option>
+      </select>
+    </fieldset>
+    <fieldset class="group" sid="slots">
+      <legend>Thursday 18 December</legend>
+      <div class="slots">
+        <label class="slot" sid="slot-0900"><input type="radio" name="slot" value="09:00"><span>9:00</span></label>
+        <label class="slot" sid="slot-0920"><input type="radio" name="slot" value="09:20" disabled><span>9:20</span></label>
+        <label class="slot" sid="slot-0940"><input type="radio" name="slot" value="09:40"><span>9:40</span></label>
+        <label class="slot" sid="slot-1000"><input type="radio" name="slot" value="10:00"><span>10:00</span></label>
+      </div>
+    </fieldset>
+    <label class="field" sid="reason"><span>Reason for visit</span>
+      <textarea name="reason" rows="3">Tight chest when climbing stairs, started two weeks ago.</textarea></label>
+    <div class="consents" sid="consents">
+      <label><input type="checkbox" name="sms" checked> Text me a reminder the day before</label>
+      <label><input type="checkbox" name="share"> Share my notes with my pharmacy</label>
+    </div>
+    <p class="booking__hint" x-show="step === 1" sid="hint">Flu shots take about ten minutes. No need to fast.</p>
+    <button type="submit" class="btn" sid="confirm">Confirm booking</button>
+  </form>
+</section>
+
+--- edit: edit-reason
+kind: text-insert
+actor: user
+note: Adds a sentence to the end of the reason text.
+---
+<section class="booking" x-data="{ step: 1 }" sid="booking">
+  <h2 class="booking__title">Book a visit at Linden Street Clinic</h2>
+  <form class="booking__form" sid="form">
+    <fieldset class="group" sid="visit-type">
+      <legend>Type of visit</legend>
+      <select name="visit" class="select" sid="visit-select">
+        <option value="checkup" selected>Annual check-up</option>
+        <option value="flu">Flu shot</option>
+        <option value="bloods">Blood test</option>
+        <option value="other">Something else</option>
+      </select>
+    </fieldset>
+    <fieldset class="group" sid="slots">
+      <legend>Thursday 18 December</legend>
+      <div class="slots">
+        <label class="slot" sid="slot-0900"><input type="radio" name="slot" value="09:00"><span>9:00</span></label>
+        <label class="slot" sid="slot-0920"><input type="radio" name="slot" value="09:20" disabled><span>9:20</span></label>
+        <label class="slot" sid="slot-0940"><input type="radio" name="slot" value="09:40"><span>9:40</span></label>
+        <label class="slot" sid="slot-1000"><input type="radio" name="slot" value="10:00"><span>10:00</span></label>
+      </div>
+    </fieldset>
+    <label class="field" sid="reason"><span>Reason for visit</span>
+      <textarea name="reason" rows="3">Tight chest when climbing stairs, started two weeks ago. Worse in the cold.</textarea></label>
+    <div class="consents" sid="consents">
+      <label><input type="checkbox" name="sms" checked> Text me a reminder the day before</label>
+      <label><input type="checkbox" name="share"> Share my notes with my pharmacy</label>
+    </div>
+    <p class="booking__hint" x-show="step === 1" sid="hint">You can change or cancel up to 24 hours before.</p>
+    <button type="submit" class="btn" sid="confirm">Confirm booking</button>
+  </form>
+</section>
+
+--- edit: slot-refresh
+kind: attr-change, class-toggle
+actor: app
+note: The page polls availability: 9:40 was just booked by someone else and 9:20 opened up.
+---
+<section class="booking" x-data="{ step: 1 }" sid="booking">
+  <h2 class="booking__title">Book a visit at Linden Street Clinic</h2>
+  <form class="booking__form" sid="form">
+    <fieldset class="group" sid="visit-type">
+      <legend>Type of visit</legend>
+      <select name="visit" class="select" sid="visit-select">
+        <option value="checkup" selected>Annual check-up</option>
+        <option value="flu">Flu shot</option>
+        <option value="bloods">Blood test</option>
+        <option value="other">Something else</option>
+      </select>
+    </fieldset>
+    <fieldset class="group" sid="slots">
+      <legend>Thursday 18 December</legend>
+      <div class="slots">
+        <label class="slot" sid="slot-0900"><input type="radio" name="slot" value="09:00"><span>9:00</span></label>
+        <label class="slot" sid="slot-0920"><input type="radio" name="slot" value="09:20"><span>9:20</span></label>
+        <label class="slot slot--taken" sid="slot-0940"><input type="radio" name="slot" value="09:40" disabled><span>9:40</span></label>
+        <label class="slot" sid="slot-1000"><input type="radio" name="slot" value="10:00"><span>10:00</span></label>
+      </div>
+    </fieldset>
+    <label class="field" sid="reason"><span>Reason for visit</span>
+      <textarea name="reason" rows="3">Tight chest when climbing stairs, started two weeks ago.</textarea></label>
+    <div class="consents" sid="consents">
+      <label><input type="checkbox" name="sms" checked> Text me a reminder the day before</label>
+      <label><input type="checkbox" name="share"> Share my notes with my pharmacy</label>
+    </div>
+    <p class="booking__hint" x-show="step === 1" sid="hint">You can change or cancel up to 24 hours before.</p>
+    <button type="submit" class="btn" sid="confirm">Confirm booking</button>
+  </form>
+</section>
+
+--- edit: agent-add-contact
+kind: insert-element, text-edit
+actor: agent
+note: An agent adds a contact fieldset with phone and email between the slots and the reason, and rewords the title.
+---
+<section class="booking" x-data="{ step: 1 }" sid="booking">
+  <h2 class="booking__title">Book an appointment at Linden Street Clinic</h2>
+  <form class="booking__form" sid="form">
+    <fieldset class="group" sid="visit-type">
+      <legend>Type of visit</legend>
+      <select name="visit" class="select" sid="visit-select">
+        <option value="checkup" selected>Annual check-up</option>
+        <option value="flu">Flu shot</option>
+        <option value="bloods">Blood test</option>
+        <option value="other">Something else</option>
+      </select>
+    </fieldset>
+    <fieldset class="group" sid="slots">
+      <legend>Thursday 18 December</legend>
+      <div class="slots">
+        <label class="slot" sid="slot-0900"><input type="radio" name="slot" value="09:00"><span>9:00</span></label>
+        <label class="slot" sid="slot-0920"><input type="radio" name="slot" value="09:20" disabled><span>9:20</span></label>
+        <label class="slot" sid="slot-0940"><input type="radio" name="slot" value="09:40"><span>9:40</span></label>
+        <label class="slot" sid="slot-1000"><input type="radio" name="slot" value="10:00"><span>10:00</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="group" sid="contact">
+      <legend>How can we reach you?</legend>
+      <label class="field" sid="phone"><span>Mobile number</span><input type="tel" name="phone" value="" placeholder="0400 000 000"></label>
+      <label class="field" sid="email"><span>Email</span><input type="email" name="email" value="" placeholder="you@example.com"></label>
+    </fieldset>
+    <label class="field" sid="reason"><span>Reason for visit</span>
+      <textarea name="reason" rows="3">Tight chest when climbing stairs, started two weeks ago.</textarea></label>
+    <div class="consents" sid="consents">
+      <label><input type="checkbox" name="sms" checked> Text me a reminder the day before</label>
+      <label><input type="checkbox" name="share"> Share my notes with my pharmacy</label>
+    </div>
+    <p class="booking__hint" x-show="step === 1" sid="hint">You can change or cancel up to 24 hours before.</p>
+    <button type="submit" class="btn" sid="confirm">Confirm booking</button>
+  </form>
+</section>
+
+--- edit: editor-consents-up
+kind: move-cross-parent, attr-change
+actor: editor
+note: An editor cuts the consents block and pastes it above the reason field, adding a class to both labels.
+---
+<section class="booking" x-data="{ step: 1 }" sid="booking">
+  <h2 class="booking__title">Book a visit at Linden Street Clinic</h2>
+  <form class="booking__form" sid="form">
+    <fieldset class="group" sid="visit-type">
+      <legend>Type of visit</legend>
+      <select name="visit" class="select" sid="visit-select">
+        <option value="checkup" selected>Annual check-up</option>
+        <option value="flu">Flu shot</option>
+        <option value="bloods">Blood test</option>
+        <option value="other">Something else</option>
+      </select>
+    </fieldset>
+    <fieldset class="group" sid="slots">
+      <legend>Thursday 18 December</legend>
+      <div class="slots">
+        <label class="slot" sid="slot-0900"><input type="radio" name="slot" value="09:00"><span>9:00</span></label>
+        <label class="slot" sid="slot-0920"><input type="radio" name="slot" value="09:20" disabled><span>9:20</span></label>
+        <label class="slot" sid="slot-0940"><input type="radio" name="slot" value="09:40"><span>9:40</span></label>
+        <label class="slot" sid="slot-1000"><input type="radio" name="slot" value="10:00"><span>10:00</span></label>
+      </div>
+    </fieldset>
+    <div class="consents" sid="consents">
+      <label class="check"><input type="checkbox" name="sms" checked> Text me a reminder the day before</label>
+      <label class="check"><input type="checkbox" name="share"> Share my notes with my pharmacy</label>
+    </div>
+    <label class="field" sid="reason"><span>Reason for visit</span>
+      <textarea name="reason" rows="3">Tight chest when climbing stairs, started two weeks ago.</textarea></label>
+    <p class="booking__hint" x-show="step === 1" sid="hint">You can change or cancel up to 24 hours before.</p>
+    <button type="submit" class="btn" sid="confirm">Confirm booking</button>
+  </form>
+</section>
+
+--- both: pick-slot-0940 + edit-reason
+<section class="booking" x-data="{ step: 1 }" sid="booking">
+  <h2 class="booking__title">Book a visit at Linden Street Clinic</h2>
+  <form class="booking__form" sid="form">
+    <fieldset class="group" sid="visit-type">
+      <legend>Type of visit</legend>
+      <select name="visit" class="select" sid="visit-select">
+        <option value="checkup" selected>Annual check-up</option>
+        <option value="flu">Flu shot</option>
+        <option value="bloods">Blood test</option>
+        <option value="other">Something else</option>
+      </select>
+    </fieldset>
+    <fieldset class="group" sid="slots">
+      <legend>Thursday 18 December</legend>
+      <div class="slots">
+        <label class="slot" sid="slot-0900"><input type="radio" name="slot" value="09:00"><span>9:00</span></label>
+        <label class="slot" sid="slot-0920"><input type="radio" name="slot" value="09:20" disabled><span>9:20</span></label>
+        <label class="slot" sid="slot-0940"><input type="radio" name="slot" value="09:40" checked><span>9:40</span></label>
+        <label class="slot" sid="slot-1000"><input type="radio" name="slot" value="10:00"><span>10:00</span></label>
+      </div>
+    </fieldset>
+    <label class="field" sid="reason"><span>Reason for visit</span>
+      <textarea name="reason" rows="3">Tight chest when climbing stairs, started two weeks ago. Worse in the cold.</textarea></label>
+    <div class="consents" sid="consents">
+      <label><input type="checkbox" name="sms" checked> Text me a reminder the day before</label>
+      <label><input type="checkbox" name="share"> Share my notes with my pharmacy</label>
+    </div>
+    <p class="booking__hint" x-show="step === 1" sid="hint">You can change or cancel up to 24 hours before.</p>
+    <button type="submit" class="btn" sid="confirm">Confirm booking</button>
+  </form>
+</section>
+
+=== base: hostel-room-booking
+context: Stay booking form of a city hostel: dates, guest steppers, room cards, paid extras and a running total.
+tags: forms, form-state, pretty-printed, derived-values, repeated-siblings
+
+--- before
+<form class="stay" sid="stay">
+  <div class="stay__dates" sid="dates">
+    <label class="field"><span>Arrive</span><input type="date" name="arrive" value="2027-02-12" sid="arrive"></label>
+    <label class="field"><span>Leave</span><input type="date" name="leave" value="2027-02-15" sid="leave"></label>
+  </div>
+  <div class="stay__guests" sid="guests">
+    <div class="stepper" sid="adults">
+      <span class="stepper__label">Adults</span>
+      <button type="button" class="stepper__btn" data-step="-1">-</button>
+      <input type="number" name="adults" value="2" min="1" max="6">
+      <button type="button" class="stepper__btn" data-step="1">+</button>
+    </div>
+    <div class="stepper" sid="children">
+      <span class="stepper__label">Children</span>
+      <button type="button" class="stepper__btn" data-step="-1">-</button>
+      <input type="number" name="children" value="0" min="0" max="4">
+      <button type="button" class="stepper__btn" data-step="1">+</button>
+    </div>
+  </div>
+  <fieldset class="rooms" sid="rooms">
+    <legend>Room</legend>
+    <label class="room-card" sid="room-dorm"><input type="radio" name="room" value="dorm"><b>Dorm bed</b><span class="rate">$28 / night</span></label>
+    <label class="room-card" sid="room-twin"><input type="radio" name="room" value="twin" checked><b>Twin private</b><span class="rate">$74 / night</span></label>
+    <label class="room-card" sid="room-family"><input type="radio" name="room" value="family"><b>Family room</b><span class="rate">$112 / night</span></label>
+  </fieldset>
+  <fieldset class="extras" sid="extras">
+    <legend>Extras</legend>
+    <label class="extra" sid="ex-breakfast"><input type="checkbox" name="extras" value="breakfast" data-price="9" checked> Breakfast <span>$9 per person per night</span></label>
+    <label class="extra" sid="ex-towel"><input type="checkbox" name="extras" value="towel" data-price="4"> Towel hire <span>$4 per stay</span></label>
+    <label class="extra" sid="ex-bike"><input type="checkbox" name="extras" value="bike" data-price="15"> Bike hire <span>$15 per day</span></label>
+  </fieldset>
+  <p class="stay__total" sid="total">3 nights, 2 adults: <output name="total">$276</output></p>
+</form>
+
+--- edit: tick-bike
+kind: form-state, text-edit
+actor: user
+note: Ticks Bike hire; the total grows by 3 days at $15.
+---
+<form class="stay" sid="stay">
+  <div class="stay__dates" sid="dates">
+    <label class="field"><span>Arrive</span><input type="date" name="arrive" value="2027-02-12" sid="arrive"></label>
+    <label class="field"><span>Leave</span><input type="date" name="leave" value="2027-02-15" sid="leave"></label>
+  </div>
+  <div class="stay__guests" sid="guests">
+    <div class="stepper" sid="adults">
+      <span class="stepper__label">Adults</span>
+      <button type="button" class="stepper__btn" data-step="-1">-</button>
+      <input type="number" name="adults" value="2" min="1" max="6">
+      <button type="button" class="stepper__btn" data-step="1">+</button>
+    </div>
+    <div class="stepper" sid="children">
+      <span class="stepper__label">Children</span>
+      <button type="button" class="stepper__btn" data-step="-1">-</button>
+      <input type="number" name="children" value="0" min="0" max="4">
+      <button type="button" class="stepper__btn" data-step="1">+</button>
+    </div>
+  </div>
+  <fieldset class="rooms" sid="rooms">
+    <legend>Room</legend>
+    <label class="room-card" sid="room-dorm"><input type="radio" name="room" value="dorm"><b>Dorm bed</b><span class="rate">$28 / night</span></label>
+    <label class="room-card" sid="room-twin"><input type="radio" name="room" value="twin" checked><b>Twin private</b><span class="rate">$74 / night</span></label>
+    <label class="room-card" sid="room-family"><input type="radio" name="room" value="family"><b>Family room</b><span class="rate">$112 / night</span></label>
+  </fieldset>
+  <fieldset class="extras" sid="extras">
+    <legend>Extras</legend>
+    <label class="extra" sid="ex-breakfast"><input type="checkbox" name="extras" value="breakfast" data-price="9" checked> Breakfast <span>$9 per person per night</span></label>
+    <label class="extra" sid="ex-towel"><input type="checkbox" name="extras" value="towel" data-price="4"> Towel hire <span>$4 per stay</span></label>
+    <label class="extra" sid="ex-bike"><input type="checkbox" name="extras" value="bike" data-price="15" checked> Bike hire <span>$15 per day</span></label>
+  </fieldset>
+  <p class="stay__total" sid="total">3 nights, 2 adults: <output name="total">$321</output></p>
+</form>
+
+--- edit: adults-three
+kind: form-state, text-edit
+actor: user
+note: Raises adults from 2 to 3; breakfast is per person, so the total and its label change.
+---
+<form class="stay" sid="stay">
+  <div class="stay__dates" sid="dates">
+    <label class="field"><span>Arrive</span><input type="date" name="arrive" value="2027-02-12" sid="arrive"></label>
+    <label class="field"><span>Leave</span><input type="date" name="leave" value="2027-02-15" sid="leave"></label>
+  </div>
+  <div class="stay__guests" sid="guests">
+    <div class="stepper" sid="adults">
+      <span class="stepper__label">Adults</span>
+      <button type="button" class="stepper__btn" data-step="-1">-</button>
+      <input type="number" name="adults" value="3" min="1" max="6">
+      <button type="button" class="stepper__btn" data-step="1">+</button>
+    </div>
+    <div class="stepper" sid="children">
+      <span class="stepper__label">Children</span>
+      <button type="button" class="stepper__btn" data-step="-1">-</button>
+      <input type="number" name="children" value="0" min="0" max="4">
+      <button type="button" class="stepper__btn" data-step="1">+</button>
+    </div>
+  </div>
+  <fieldset class="rooms" sid="rooms">
+    <legend>Room</legend>
+    <label class="room-card" sid="room-dorm"><input type="radio" name="room" value="dorm"><b>Dorm bed</b><span class="rate">$28 / night</span></label>
+    <label class="room-card" sid="room-twin"><input type="radio" name="room" value="twin" checked><b>Twin private</b><span class="rate">$74 / night</span></label>
+    <label class="room-card" sid="room-family"><input type="radio" name="room" value="family"><b>Family room</b><span class="rate">$112 / night</span></label>
+  </fieldset>
+  <fieldset class="extras" sid="extras">
+    <legend>Extras</legend>
+    <label class="extra" sid="ex-breakfast"><input type="checkbox" name="extras" value="breakfast" data-price="9" checked> Breakfast <span>$9 per person per night</span></label>
+    <label class="extra" sid="ex-towel"><input type="checkbox" name="extras" value="towel" data-price="4"> Towel hire <span>$4 per stay</span></label>
+    <label class="extra" sid="ex-bike"><input type="checkbox" name="extras" value="bike" data-price="15"> Bike hire <span>$15 per day</span></label>
+  </fieldset>
+  <p class="stay__total" sid="total">3 nights, 3 adults: <output name="total">$303</output></p>
+</form>
+
+--- edit: room-family
+kind: form-state, text-edit
+actor: user
+note: Moves the room choice from Twin to Family room; the total follows.
+---
+<form class="stay" sid="stay">
+  <div class="stay__dates" sid="dates">
+    <label class="field"><span>Arrive</span><input type="date" name="arrive" value="2027-02-12" sid="arrive"></label>
+    <label class="field"><span>Leave</span><input type="date" name="leave" value="2027-02-15" sid="leave"></label>
+  </div>
+  <div class="stay__guests" sid="guests">
+    <div class="stepper" sid="adults">
+      <span class="stepper__label">Adults</span>
+      <button type="button" class="stepper__btn" data-step="-1">-</button>
+      <input type="number" name="adults" value="2" min="1" max="6">
+      <button type="button" class="stepper__btn" data-step="1">+</button>
+    </div>
+    <div class="stepper" sid="children">
+      <span class="stepper__label">Children</span>
+      <button type="button" class="stepper__btn" data-step="-1">-</button>
+      <input type="number" name="children" value="0" min="0" max="4">
+      <button type="button" class="stepper__btn" data-step="1">+</button>
+    </div>
+  </div>
+  <fieldset class="rooms" sid="rooms">
+    <legend>Room</legend>
+    <label class="room-card" sid="room-dorm"><input type="radio" name="room" value="dorm"><b>Dorm bed</b><span class="rate">$28 / night</span></label>
+    <label class="room-card" sid="room-twin"><input type="radio" name="room" value="twin"><b>Twin private</b><span class="rate">$74 / night</span></label>
+    <label class="room-card" sid="room-family"><input type="radio" name="room" value="family" checked><b>Family room</b><span class="rate">$112 / night</span></label>
+  </fieldset>
+  <fieldset class="extras" sid="extras">
+    <legend>Extras</legend>
+    <label class="extra" sid="ex-breakfast"><input type="checkbox" name="extras" value="breakfast" data-price="9" checked> Breakfast <span>$9 per person per night</span></label>
+    <label class="extra" sid="ex-towel"><input type="checkbox" name="extras" value="towel" data-price="4"> Towel hire <span>$4 per stay</span></label>
+    <label class="extra" sid="ex-bike"><input type="checkbox" name="extras" value="bike" data-price="15"> Bike hire <span>$15 per day</span></label>
+  </fieldset>
+  <p class="stay__total" sid="total">3 nights, 2 adults: <output name="total">$390</output></p>
+</form>
+
+--- edit: agent-extras-list
+kind: wrap, restructure, text-edit
+actor: agent
+note: An agent turns the extras labels into list items inside a ul and shortens the price wording.
+---
+<form class="stay" sid="stay">
+  <div class="stay__dates" sid="dates">
+    <label class="field"><span>Arrive</span><input type="date" name="arrive" value="2027-02-12" sid="arrive"></label>
+    <label class="field"><span>Leave</span><input type="date" name="leave" value="2027-02-15" sid="leave"></label>
+  </div>
+  <div class="stay__guests" sid="guests">
+    <div class="stepper" sid="adults">
+      <span class="stepper__label">Adults</span>
+      <button type="button" class="stepper__btn" data-step="-1">-</button>
+      <input type="number" name="adults" value="2" min="1" max="6">
+      <button type="button" class="stepper__btn" data-step="1">+</button>
+    </div>
+    <div class="stepper" sid="children">
+      <span class="stepper__label">Children</span>
+      <button type="button" class="stepper__btn" data-step="-1">-</button>
+      <input type="number" name="children" value="0" min="0" max="4">
+      <button type="button" class="stepper__btn" data-step="1">+</button>
+    </div>
+  </div>
+  <fieldset class="rooms" sid="rooms">
+    <legend>Room</legend>
+    <label class="room-card" sid="room-dorm"><input type="radio" name="room" value="dorm"><b>Dorm bed</b><span class="rate">$28 / night</span></label>
+    <label class="room-card" sid="room-twin"><input type="radio" name="room" value="twin" checked><b>Twin private</b><span class="rate">$74 / night</span></label>
+    <label class="room-card" sid="room-family"><input type="radio" name="room" value="family"><b>Family room</b><span class="rate">$112 / night</span></label>
+  </fieldset>
+  <fieldset class="extras" sid="extras">
+    <legend>Extras</legend>
+    <ul class="extras__list">
+      <li><label class="extra" sid="ex-breakfast"><input type="checkbox" name="extras" value="breakfast" data-price="9" checked> Breakfast <span>$9 / person / night</span></label></li>
+      <li><label class="extra" sid="ex-towel"><input type="checkbox" name="extras" value="towel" data-price="4"> Towel hire <span>$4 / stay</span></label></li>
+      <li><label class="extra" sid="ex-bike"><input type="checkbox" name="extras" value="bike" data-price="15"> Bike hire <span>$15 / day</span></label></li>
+    </ul>
+  </fieldset>
+  <p class="stay__total" sid="total">3 nights, 2 adults: <output name="total">$276</output></p>
+</form>
+
+--- edit: editor-drop-bike
+kind: delete-element
+actor: editor
+note: An editor deletes the Bike hire line because the hostel stopped renting bikes.
+---
+<form class="stay" sid="stay">
+  <div class="stay__dates" sid="dates">
+    <label class="field"><span>Arrive</span><input type="date" name="arrive" value="2027-02-12" sid="arrive"></label>
+    <label class="field"><span>Leave</span><input type="date" name="leave" value="2027-02-15" sid="leave"></label>
+  </div>
+  <div class="stay__guests" sid="guests">
+    <div class="stepper" sid="adults">
+      <span class="stepper__label">Adults</span>
+      <button type="button" class="stepper__btn" data-step="-1">-</button>
+      <input type="number" name="adults" value="2" min="1" max="6">
+      <button type="button" class="stepper__btn" data-step="1">+</button>
+    </div>
+    <div class="stepper" sid="children">
+      <span class="stepper__label">Children</span>
+      <button type="button" class="stepper__btn" data-step="-1">-</button>
+      <input type="number" name="children" value="0" min="0" max="4">
+      <button type="button" class="stepper__btn" data-step="1">+</button>
+    </div>
+  </div>
+  <fieldset class="rooms" sid="rooms">
+    <legend>Room</legend>
+    <label class="room-card" sid="room-dorm"><input type="radio" name="room" value="dorm"><b>Dorm bed</b><span class="rate">$28 / night</span></label>
+    <label class="room-card" sid="room-twin"><input type="radio" name="room" value="twin" checked><b>Twin private</b><span class="rate">$74 / night</span></label>
+    <label class="room-card" sid="room-family"><input type="radio" name="room" value="family"><b>Family room</b><span class="rate">$112 / night</span></label>
+  </fieldset>
+  <fieldset class="extras" sid="extras">
+    <legend>Extras</legend>
+    <label class="extra" sid="ex-breakfast"><input type="checkbox" name="extras" value="breakfast" data-price="9" checked> Breakfast <span>$9 per person per night</span></label>
+    <label class="extra" sid="ex-towel"><input type="checkbox" name="extras" value="towel" data-price="4"> Towel hire <span>$4 per stay</span></label>
+  </fieldset>
+  <p class="stay__total" sid="total">3 nights, 2 adults: <output name="total">$276</output></p>
+</form>
+
+--- edit: rates-refresh
+kind: text-edit
+actor: app
+note: A rate refresh changes the Twin rate to $79 a night and recomputes the total.
+---
+<form class="stay" sid="stay">
+  <div class="stay__dates" sid="dates">
+    <label class="field"><span>Arrive</span><input type="date" name="arrive" value="2027-02-12" sid="arrive"></label>
+    <label class="field"><span>Leave</span><input type="date" name="leave" value="2027-02-15" sid="leave"></label>
+  </div>
+  <div class="stay__guests" sid="guests">
+    <div class="stepper" sid="adults">
+      <span class="stepper__label">Adults</span>
+      <button type="button" class="stepper__btn" data-step="-1">-</button>
+      <input type="number" name="adults" value="2" min="1" max="6">
+      <button type="button" class="stepper__btn" data-step="1">+</button>
+    </div>
+    <div class="stepper" sid="children">
+      <span class="stepper__label">Children</span>
+      <button type="button" class="stepper__btn" data-step="-1">-</button>
+      <input type="number" name="children" value="0" min="0" max="4">
+      <button type="button" class="stepper__btn" data-step="1">+</button>
+    </div>
+  </div>
+  <fieldset class="rooms" sid="rooms">
+    <legend>Room</legend>
+    <label class="room-card" sid="room-dorm"><input type="radio" name="room" value="dorm"><b>Dorm bed</b><span class="rate">$28 / night</span></label>
+    <label class="room-card" sid="room-twin"><input type="radio" name="room" value="twin" checked><b>Twin private</b><span class="rate">$79 / night</span></label>
+    <label class="room-card" sid="room-family"><input type="radio" name="room" value="family"><b>Family room</b><span class="rate">$112 / night</span></label>
+  </fieldset>
+  <fieldset class="extras" sid="extras">
+    <legend>Extras</legend>
+    <label class="extra" sid="ex-breakfast"><input type="checkbox" name="extras" value="breakfast" data-price="9" checked> Breakfast <span>$9 per person per night</span></label>
+    <label class="extra" sid="ex-towel"><input type="checkbox" name="extras" value="towel" data-price="4"> Towel hire <span>$4 per stay</span></label>
+    <label class="extra" sid="ex-bike"><input type="checkbox" name="extras" value="bike" data-price="15"> Bike hire <span>$15 per day</span></label>
+  </fieldset>
+  <p class="stay__total" sid="total">3 nights, 2 adults: <output name="total">$291</output></p>
+</form>
+
+--- both: agent-extras-list + rates-refresh
+<form class="stay" sid="stay">
+  <div class="stay__dates" sid="dates">
+    <label class="field"><span>Arrive</span><input type="date" name="arrive" value="2027-02-12" sid="arrive"></label>
+    <label class="field"><span>Leave</span><input type="date" name="leave" value="2027-02-15" sid="leave"></label>
+  </div>
+  <div class="stay__guests" sid="guests">
+    <div class="stepper" sid="adults">
+      <span class="stepper__label">Adults</span>
+      <button type="button" class="stepper__btn" data-step="-1">-</button>
+      <input type="number" name="adults" value="2" min="1" max="6">
+      <button type="button" class="stepper__btn" data-step="1">+</button>
+    </div>
+    <div class="stepper" sid="children">
+      <span class="stepper__label">Children</span>
+      <button type="button" class="stepper__btn" data-step="-1">-</button>
+      <input type="number" name="children" value="0" min="0" max="4">
+      <button type="button" class="stepper__btn" data-step="1">+</button>
+    </div>
+  </div>
+  <fieldset class="rooms" sid="rooms">
+    <legend>Room</legend>
+    <label class="room-card" sid="room-dorm"><input type="radio" name="room" value="dorm"><b>Dorm bed</b><span class="rate">$28 / night</span></label>
+    <label class="room-card" sid="room-twin"><input type="radio" name="room" value="twin" checked><b>Twin private</b><span class="rate">$79 / night</span></label>
+    <label class="room-card" sid="room-family"><input type="radio" name="room" value="family"><b>Family room</b><span class="rate">$112 / night</span></label>
+  </fieldset>
+  <fieldset class="extras" sid="extras">
+    <legend>Extras</legend>
+    <ul class="extras__list">
+      <li><label class="extra" sid="ex-breakfast"><input type="checkbox" name="extras" value="breakfast" data-price="9" checked> Breakfast <span>$9 / person / night</span></label></li>
+      <li><label class="extra" sid="ex-towel"><input type="checkbox" name="extras" value="towel" data-price="4"> Towel hire <span>$4 / stay</span></label></li>
+      <li><label class="extra" sid="ex-bike"><input type="checkbox" name="extras" value="bike" data-price="15"> Bike hire <span>$15 / day</span></label></li>
+    </ul>
+  </fieldset>
+  <p class="stay__total" sid="total">3 nights, 2 adults: <output name="total">$291</output></p>
+</form>
+
+=== base: garden-letter-signup
+context: Newsletter sign-up of a gardening blog with topic checkboxes, a frequency choice and a live topic count, built with ClayJS-style attributes.
+tags: forms, form-state, pretty-printed, repeated-siblings, clay-style, derived-values
+
+--- before
+<section class="subscribe" sap persist sid="subscribe">
+  <h2 class="subscribe__title" contenteditable>Get the Sunday Garden Letter</h2>
+  <form class="subscribe__form" sid="form">
+    <label class="field" sid="email-field"><span>Email address</span><input type="email" name="email" bind="email" value="" placeholder="you@example.com"></label>
+    <p class="error" show="errors.email" hidden sid="email-error">Please enter a valid email address.</p>
+    <fieldset class="topics" sid="topics">
+      <legend>What do you grow?</legend>
+      <label class="topic" sid="t-veg"><input type="checkbox" name="topic" value="vegetables" checked> Vegetables</label>
+      <label class="topic" sid="t-herbs"><input type="checkbox" name="topic" value="herbs"> Herbs</label>
+      <label class="topic" sid="t-fruit"><input type="checkbox" name="topic" value="fruit"> Fruit trees</label>
+      <label class="topic" sid="t-flowers"><input type="checkbox" name="topic" value="flowers"> Cut flowers</label>
+      <label class="topic" sid="t-houseplants"><input type="checkbox" name="topic" value="houseplants"> Houseplants</label>
+    </fieldset>
+    <fieldset class="frequency" sid="frequency">
+      <legend>How often?</legend>
+      <label><input type="radio" name="freq" value="weekly" checked> Every Sunday</label>
+      <label><input type="radio" name="freq" value="monthly"> First Sunday of the month</label>
+    </fieldset>
+    <button class="btn" type="submit" sid="join">Join the list</button>
+    <p class="subscribe__count" sid="count"><span text="topics.length">1</span> topic selected</p>
+  </form>
+</section>
+
+--- edit: type-email
+kind: form-state
+actor: user
+note: Types a full email address.
+---
+<section class="subscribe" sap persist sid="subscribe">
+  <h2 class="subscribe__title" contenteditable>Get the Sunday Garden Letter</h2>
+  <form class="subscribe__form" sid="form">
+    <label class="field" sid="email-field"><span>Email address</span><input type="email" name="email" bind="email" value="rosa.menendez@example.com" placeholder="you@example.com"></label>
+    <p class="error" show="errors.email" hidden sid="email-error">Please enter a valid email address.</p>
+    <fieldset class="topics" sid="topics">
+      <legend>What do you grow?</legend>
+      <label class="topic" sid="t-veg"><input type="checkbox" name="topic" value="vegetables" checked> Vegetables</label>
+      <label class="topic" sid="t-herbs"><input type="checkbox" name="topic" value="herbs"> Herbs</label>
+      <label class="topic" sid="t-fruit"><input type="checkbox" name="topic" value="fruit"> Fruit trees</label>
+      <label class="topic" sid="t-flowers"><input type="checkbox" name="topic" value="flowers"> Cut flowers</label>
+      <label class="topic" sid="t-houseplants"><input type="checkbox" name="topic" value="houseplants"> Houseplants</label>
+    </fieldset>
+    <fieldset class="frequency" sid="frequency">
+      <legend>How often?</legend>
+      <label><input type="radio" name="freq" value="weekly" checked> Every Sunday</label>
+      <label><input type="radio" name="freq" value="monthly"> First Sunday of the month</label>
+    </fieldset>
+    <button class="btn" type="submit" sid="join">Join the list</button>
+    <p class="subscribe__count" sid="count"><span text="topics.length">1</span> topic selected</p>
+  </form>
+</section>
+
+--- edit: tick-herbs
+kind: form-state, text-edit
+actor: user
+note: Ticks Herbs; the count line becomes "2 topics selected".
+---
+<section class="subscribe" sap persist sid="subscribe">
+  <h2 class="subscribe__title" contenteditable>Get the Sunday Garden Letter</h2>
+  <form class="subscribe__form" sid="form">
+    <label class="field" sid="email-field"><span>Email address</span><input type="email" name="email" bind="email" value="" placeholder="you@example.com"></label>
+    <p class="error" show="errors.email" hidden sid="email-error">Please enter a valid email address.</p>
+    <fieldset class="topics" sid="topics">
+      <legend>What do you grow?</legend>
+      <label class="topic" sid="t-veg"><input type="checkbox" name="topic" value="vegetables" checked> Vegetables</label>
+      <label class="topic" sid="t-herbs"><input type="checkbox" name="topic" value="herbs" checked> Herbs</label>
+      <label class="topic" sid="t-fruit"><input type="checkbox" name="topic" value="fruit"> Fruit trees</label>
+      <label class="topic" sid="t-flowers"><input type="checkbox" name="topic" value="flowers"> Cut flowers</label>
+      <label class="topic" sid="t-houseplants"><input type="checkbox" name="topic" value="houseplants"> Houseplants</label>
+    </fieldset>
+    <fieldset class="frequency" sid="frequency">
+      <legend>How often?</legend>
+      <label><input type="radio" name="freq" value="weekly" checked> Every Sunday</label>
+      <label><input type="radio" name="freq" value="monthly"> First Sunday of the month</label>
+    </fieldset>
+    <button class="btn" type="submit" sid="join">Join the list</button>
+    <p class="subscribe__count" sid="count"><span text="topics.length">2</span> topics selected</p>
+  </form>
+</section>
+
+--- edit: select-all-topics
+kind: form-state, text-edit
+actor: user
+note: Presses select-all: every topic box is ticked and the count reads 5.
+---
+<section class="subscribe" sap persist sid="subscribe">
+  <h2 class="subscribe__title" contenteditable>Get the Sunday Garden Letter</h2>
+  <form class="subscribe__form" sid="form">
+    <label class="field" sid="email-field"><span>Email address</span><input type="email" name="email" bind="email" value="" placeholder="you@example.com"></label>
+    <p class="error" show="errors.email" hidden sid="email-error">Please enter a valid email address.</p>
+    <fieldset class="topics" sid="topics">
+      <legend>What do you grow?</legend>
+      <label class="topic" sid="t-veg"><input type="checkbox" name="topic" value="vegetables" checked> Vegetables</label>
+      <label class="topic" sid="t-herbs"><input type="checkbox" name="topic" value="herbs" checked> Herbs</label>
+      <label class="topic" sid="t-fruit"><input type="checkbox" name="topic" value="fruit" checked> Fruit trees</label>
+      <label class="topic" sid="t-flowers"><input type="checkbox" name="topic" value="flowers" checked> Cut flowers</label>
+      <label class="topic" sid="t-houseplants"><input type="checkbox" name="topic" value="houseplants" checked> Houseplants</label>
+    </fieldset>
+    <fieldset class="frequency" sid="frequency">
+      <legend>How often?</legend>
+      <label><input type="radio" name="freq" value="weekly" checked> Every Sunday</label>
+      <label><input type="radio" name="freq" value="monthly"> First Sunday of the month</label>
+    </fieldset>
+    <button class="btn" type="submit" sid="join">Join the list</button>
+    <p class="subscribe__count" sid="count"><span text="topics.length">5</span> topics selected</p>
+  </form>
+</section>
+
+--- edit: half-typed-email
+kind: form-state, attr-change
+actor: user
+note: Types "rosa@garden" and leaves the field; the validation message is revealed.
+---
+<section class="subscribe" sap persist sid="subscribe">
+  <h2 class="subscribe__title" contenteditable>Get the Sunday Garden Letter</h2>
+  <form class="subscribe__form" sid="form">
+    <label class="field" sid="email-field"><span>Email address</span><input type="email" name="email" bind="email" value="rosa@garden" aria-invalid="true" placeholder="you@example.com"></label>
+    <p class="error" show="errors.email" sid="email-error">Please enter a valid email address.</p>
+    <fieldset class="topics" sid="topics">
+      <legend>What do you grow?</legend>
+      <label class="topic" sid="t-veg"><input type="checkbox" name="topic" value="vegetables" checked> Vegetables</label>
+      <label class="topic" sid="t-herbs"><input type="checkbox" name="topic" value="herbs"> Herbs</label>
+      <label class="topic" sid="t-fruit"><input type="checkbox" name="topic" value="fruit"> Fruit trees</label>
+      <label class="topic" sid="t-flowers"><input type="checkbox" name="topic" value="flowers"> Cut flowers</label>
+      <label class="topic" sid="t-houseplants"><input type="checkbox" name="topic" value="houseplants"> Houseplants</label>
+    </fieldset>
+    <fieldset class="frequency" sid="frequency">
+      <legend>How often?</legend>
+      <label><input type="radio" name="freq" value="weekly" checked> Every Sunday</label>
+      <label><input type="radio" name="freq" value="monthly"> First Sunday of the month</label>
+    </fieldset>
+    <button class="btn" type="submit" sid="join">Join the list</button>
+    <p class="subscribe__count" sid="count"><span text="topics.length">1</span> topic selected</p>
+  </form>
+</section>
+
+--- edit: agent-add-soil-topic
+kind: insert-element, text-edit
+actor: agent
+note: An agent adds a Compost and soil topic after Fruit trees and rewords the legend.
+---
+<section class="subscribe" sap persist sid="subscribe">
+  <h2 class="subscribe__title" contenteditable>Get the Sunday Garden Letter</h2>
+  <form class="subscribe__form" sid="form">
+    <label class="field" sid="email-field"><span>Email address</span><input type="email" name="email" bind="email" value="" placeholder="you@example.com"></label>
+    <p class="error" show="errors.email" hidden sid="email-error">Please enter a valid email address.</p>
+    <fieldset class="topics" sid="topics">
+      <legend>What are you growing this year?</legend>
+      <label class="topic" sid="t-veg"><input type="checkbox" name="topic" value="vegetables" checked> Vegetables</label>
+      <label class="topic" sid="t-herbs"><input type="checkbox" name="topic" value="herbs"> Herbs</label>
+      <label class="topic" sid="t-fruit"><input type="checkbox" name="topic" value="fruit"> Fruit trees</label>
+      <label class="topic" sid="t-soil"><input type="checkbox" name="topic" value="soil"> Compost and soil</label>
+      <label class="topic" sid="t-flowers"><input type="checkbox" name="topic" value="flowers"> Cut flowers</label>
+      <label class="topic" sid="t-houseplants"><input type="checkbox" name="topic" value="houseplants"> Houseplants</label>
+    </fieldset>
+    <fieldset class="frequency" sid="frequency">
+      <legend>How often?</legend>
+      <label><input type="radio" name="freq" value="weekly" checked> Every Sunday</label>
+      <label><input type="radio" name="freq" value="monthly"> First Sunday of the month</label>
+    </fieldset>
+    <button class="btn" type="submit" sid="join">Join the list</button>
+    <p class="subscribe__count" sid="count"><span text="topics.length">1</span> topic selected</p>
+  </form>
+</section>
+
+--- edit: editor-sort-topics
+kind: reorder
+actor: editor
+note: An editor sorts the topic list alphabetically.
+---
+<section class="subscribe" sap persist sid="subscribe">
+  <h2 class="subscribe__title" contenteditable>Get the Sunday Garden Letter</h2>
+  <form class="subscribe__form" sid="form">
+    <label class="field" sid="email-field"><span>Email address</span><input type="email" name="email" bind="email" value="" placeholder="you@example.com"></label>
+    <p class="error" show="errors.email" hidden sid="email-error">Please enter a valid email address.</p>
+    <fieldset class="topics" sid="topics">
+      <legend>What do you grow?</legend>
+      <label class="topic" sid="t-flowers"><input type="checkbox" name="topic" value="flowers"> Cut flowers</label>
+      <label class="topic" sid="t-fruit"><input type="checkbox" name="topic" value="fruit"> Fruit trees</label>
+      <label class="topic" sid="t-herbs"><input type="checkbox" name="topic" value="herbs"> Herbs</label>
+      <label class="topic" sid="t-houseplants"><input type="checkbox" name="topic" value="houseplants"> Houseplants</label>
+      <label class="topic" sid="t-veg"><input type="checkbox" name="topic" value="vegetables" checked> Vegetables</label>
+    </fieldset>
+    <fieldset class="frequency" sid="frequency">
+      <legend>How often?</legend>
+      <label><input type="radio" name="freq" value="weekly" checked> Every Sunday</label>
+      <label><input type="radio" name="freq" value="monthly"> First Sunday of the month</label>
+    </fieldset>
+    <button class="btn" type="submit" sid="join">Join the list</button>
+    <p class="subscribe__count" sid="count"><span text="topics.length">1</span> topic selected</p>
+  </form>
+</section>
+
+--- both: type-email + agent-add-soil-topic
+<section class="subscribe" sap persist sid="subscribe">
+  <h2 class="subscribe__title" contenteditable>Get the Sunday Garden Letter</h2>
+  <form class="subscribe__form" sid="form">
+    <label class="field" sid="email-field"><span>Email address</span><input type="email" name="email" bind="email" value="rosa.menendez@example.com" placeholder="you@example.com"></label>
+    <p class="error" show="errors.email" hidden sid="email-error">Please enter a valid email address.</p>
+    <fieldset class="topics" sid="topics">
+      <legend>What are you growing this year?</legend>
+      <label class="topic" sid="t-veg"><input type="checkbox" name="topic" value="vegetables" checked> Vegetables</label>
+      <label class="topic" sid="t-herbs"><input type="checkbox" name="topic" value="herbs"> Herbs</label>
+      <label class="topic" sid="t-fruit"><input type="checkbox" name="topic" value="fruit"> Fruit trees</label>
+      <label class="topic" sid="t-soil"><input type="checkbox" name="topic" value="soil"> Compost and soil</label>
+      <label class="topic" sid="t-flowers"><input type="checkbox" name="topic" value="flowers"> Cut flowers</label>
+      <label class="topic" sid="t-houseplants"><input type="checkbox" name="topic" value="houseplants"> Houseplants</label>
+    </fieldset>
+    <fieldset class="frequency" sid="frequency">
+      <legend>How often?</legend>
+      <label><input type="radio" name="freq" value="weekly" checked> Every Sunday</label>
+      <label><input type="radio" name="freq" value="monthly"> First Sunday of the month</label>
+    </fieldset>
+    <button class="btn" type="submit" sid="join">Join the list</button>
+    <p class="subscribe__count" sid="count"><span text="topics.length">1</span> topic selected</p>
+  </form>
+</section>

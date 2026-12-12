@@ -17,6 +17,7 @@ import { emptyStats } from "./stats.js";
 import { importMap, tieredIdentity, defaultIdentity } from "./identity.js";
 import { merge3 as mergeCore } from "./merge.js";
 import { apply } from "./apply.js";
+import { checkMerge } from "./check.js";
 import { findScope } from "./fast-path.js";
 import { resolveLive, remapLive } from "./recovery.js";
 import { captureLocal } from "./recovery-local.js";
@@ -63,8 +64,32 @@ const KNOWN = new Set([
   "fastPath",
   "keepLiveOnly",
   "lineage",
+  "check",
+  "guess",
 ]);
 const noop = () => {};
+const GUESSES = ["oneOfMany", "json", "words"];
+
+// options.guess: true or absent turns every guess on, false turns every one
+// off, an object turns off the ones set to false.
+function normalizeGuess(g) {
+  if (g === undefined || g === true)
+    return { oneOfMany: true, json: true, words: true };
+  if (g === false) return { oneOfMany: false, json: false, words: false };
+  if (!g || typeof g !== "object" || Array.isArray(g))
+    throw new TypeError(
+      "guess must be a boolean or { oneOfMany, json, words }",
+    );
+  for (const k of Object.keys(g))
+    if (!GUESSES.includes(k)) throw new TypeError(`unknown guess "${k}"`);
+  const out = {};
+  for (const k of GUESSES) {
+    if (g[k] !== undefined && typeof g[k] !== "boolean")
+      throw new TypeError(`guess.${k} must be a boolean`);
+    out[k] = g[k] !== false;
+  }
+  return out;
+}
 
 function normalize(o, roots = []) {
   if (!o || typeof o !== "object")
@@ -100,8 +125,11 @@ function normalize(o, roots = []) {
     throw new TypeError(`fastPath must be a boolean`);
   if (o.keepLiveOnly !== undefined && typeof o.keepLiveOnly !== "boolean")
     throw new TypeError(`keepLiveOnly must be a boolean`);
+  if (o.check !== undefined && typeof o.check !== "boolean")
+    throw new TypeError("check must be a boolean");
   if (o.attributeMerge !== undefined && typeof o.attributeMerge !== "function")
     throw new TypeError(`attributeMerge must be a function`);
+  const guess = normalizeGuess(o.guess);
   const lineage = o.lineage;
   if (
     lineage !== undefined &&
@@ -119,6 +147,7 @@ function normalize(o, roots = []) {
       typeof o.ignoreAttribute === "function" ? o.ignoreAttribute : () => false,
     attributeMerge:
       typeof o.attributeMerge === "function" ? o.attributeMerge : () => null,
+    guess,
     opaque: typeof o.opaque === "function" ? o.opaque : () => false,
     conflicts,
     protectFocusedValue: protect === undefined ? true : protect,
@@ -138,6 +167,9 @@ function normalize(o, roots = []) {
     fastPath: o.fastPath === true,
     keepLiveOnly: o.keepLiveOnly === true,
     lineage: lineage || null,
+    check: o.check !== false,
+    ignorePredicate: o.ignore,
+    remoteWinsPredicate: o.remoteWins,
   };
 }
 
@@ -208,6 +240,7 @@ export function merge3(base, local, remote, options = {}) {
     remoteWins: o.remoteWins,
     ignoreAttribute: o.ignoreAttribute,
     attributeMerge: o.attributeMerge,
+    guess: o.guess,
     conflicts: o.conflicts,
     mergeTags: o.scripts.merge === false ? null : o.scripts.mergeTags,
     baseURI:
@@ -219,6 +252,61 @@ export function merge3(base, local, remote, options = {}) {
   delete result.recoveryLinks;
   delete result.lineage;
   return result;
+}
+
+/**
+ * The result check on one merge result, before apply (see check.js). A tab
+ * with no edits of its own and a two-way call are judged by localDiverged
+ * alone, except a two-way call that merged JSON scripts, which keeps local
+ * keys by design. An unchanged merged element is counted from its remote
+ * twin, as apply reads it, and an inline-merge pin (an empty stand-in for an
+ * ignored live element) is skipped. The merged tree gets its own ignore and
+ * remote-wins predicates with its root as a boundary, so a predicate that
+ * reads isRoot sees the merged root as a root.
+ */
+function judge(result, { baseRoot, localRoot, remoteRoot, childrenOnly, o }) {
+  const t0 = performance.now();
+  const { provenance } = result;
+  const out = result.root.ownerDocument;
+  const mergedIgnored = makeIgnore(o.ignorePredicate, [result.root]);
+  const mergedRemoteWins = makeIgnore(o.remoteWinsPredicate, [result.root]);
+  const hasTemplate = (el) =>
+    el.localName === "template" || !!el.querySelector("template");
+  const verdict = checkMerge({
+    base: baseRoot || localRoot,
+    local: localRoot,
+    remote: remoteRoot,
+    merged: result.root,
+    conflicts: result.conflicts,
+    decisions: result.decisions,
+    clean: baseRoot
+      ? baseRoot === localRoot ||
+        (baseRoot.isEqualNode(localRoot) && !hasTemplate(localRoot))
+      : !(result.mergedScripts && result.mergedScripts.size),
+    localDiverged: result.localDiverged,
+    childrenOnly,
+    rules: {
+      ignored: (el) =>
+        el.ownerDocument === out
+          ? mergedIgnored(el) || !!provenance.get(el)?.pinned
+          : o.ignored(el),
+      remoteWins: (el) =>
+        el.ownerDocument === out ? mergedRemoteWins(el) : o.remoteWins(el),
+      ignoreAttribute: o.ignoreAttribute,
+      attributeMerge: o.attributeMerge,
+      guess: o.guess,
+      opaque: o.opaque,
+      expand: (el) => {
+        const p = provenance.get(el);
+        return p && p.unchanged && p.remote ? p.remote : null;
+      },
+    },
+  });
+  return {
+    ok: verdict.ok,
+    ms: performance.now() - t0,
+    failures: verdict.failures,
+  };
 }
 
 /**
@@ -273,6 +361,7 @@ function run({
     remoteWins: o.remoteWins,
     ignoreAttribute: o.ignoreAttribute,
     attributeMerge: o.attributeMerge,
+    guess: o.guess,
     conflicts: o.conflicts,
     mergeTags: o.scripts.merge === false ? null : o.scripts.mergeTags,
     baseURI: doc.baseURI,
@@ -330,6 +419,11 @@ function run({
     stats.fastPathTaken = fallback ? 0 : 1;
     stats.fastPathFallback = fallback;
   }
+  // The check judges the engine's merge, so it runs before any hook or
+  // beforeApply can change the merged document or the live page.
+  const check = o.check
+    ? judge(result, { baseRoot, localRoot, remoteRoot, childrenOnly, o })
+    : null;
   if (
     result.recoveryLinks &&
     [
@@ -464,6 +558,7 @@ function run({
     scripts: { executed: executedScripts, swapped: swapped || new Map() },
     stats,
   };
+  if (check) report.check = check;
   if (lineage) report.lineage = lineage.finish(result.lineage, lookup);
   return { report, loads, lineage };
 }
@@ -647,6 +742,7 @@ function morphElementImpl(oldEl, newContent, options = {}) {
         replaced: [oldEl],
         stats: emptyStats(),
       };
+      if (o.check) report.check = { ok: true, ms: 0, failures: [] };
       if (idle) {
         report.lineage = idle.result;
         idle.deliver(report);

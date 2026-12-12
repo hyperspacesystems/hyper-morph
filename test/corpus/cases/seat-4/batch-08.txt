@@ -1,0 +1,772 @@
+=== base: upload-queue-progress-bars
+context: Upload panel in a document app: a queue of four files, each with a state in a data attribute, a progressbar div driven by a CSS variable and a percentage label, plus a summary footer.
+tags: state-in-attributes, progress, aria-state, style-attributes, repeated-siblings, derived-values, pretty-printed
+
+--- before
+<section class="uploads" data-state="busy" sid="uploads">
+  <header class="uploads__head" sid="u-head">
+    <h2 sid="u-title">Uploading 3 files</h2>
+    <button type="button" class="link" data-act="cancel-all" sid="cancel-all">Cancel all</button>
+  </header>
+  <ul class="uploads__list" sid="u-list">
+    <li class="upload" data-state="uploading" sid="up-contract">
+      <span class="upload__name" sid="n-contract">contract-v3.pdf</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" aria-label="contract-v3.pdf" style="--p: 62%" sid="bar-contract"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-contract">62%</span>
+    </li>
+    <li class="upload" data-state="uploading" sid="up-photos">
+      <span class="upload__name" sid="n-photos">site-photos.zip</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18" aria-label="site-photos.zip" style="--p: 18%" sid="bar-photos"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-photos">18%</span>
+    </li>
+    <li class="upload" data-state="queued" sid="up-notes">
+      <span class="upload__name" sid="n-notes">meeting-notes.docx</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="meeting-notes.docx" style="--p: 0%" sid="bar-notes"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-notes">Waiting</span>
+    </li>
+    <li class="upload" data-state="done" sid="up-logo">
+      <span class="upload__name" sid="n-logo">logo.svg</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="logo.svg" style="--p: 100%" sid="bar-logo"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-logo">Done</span>
+    </li>
+  </ul>
+  <footer class="uploads__foot" sid="u-foot"><span class="uploads__summary" sid="summary">1 of 4 done</span></footer>
+</section>
+
+--- edit: progress-tick
+kind: style-change, attr-change, text-edit, multi
+actor: app
+note: Upload progress moves on: the contract goes from 62 to 71 percent and the photos from 18 to 29 percent, each in the CSS variable, the aria-valuenow and the label.
+---
+<section class="uploads" data-state="busy" sid="uploads">
+  <header class="uploads__head" sid="u-head">
+    <h2 sid="u-title">Uploading 3 files</h2>
+    <button type="button" class="link" data-act="cancel-all" sid="cancel-all">Cancel all</button>
+  </header>
+  <ul class="uploads__list" sid="u-list">
+    <li class="upload" data-state="uploading" sid="up-contract">
+      <span class="upload__name" sid="n-contract">contract-v3.pdf</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="71" aria-label="contract-v3.pdf" style="--p: 71%" sid="bar-contract"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-contract">71%</span>
+    </li>
+    <li class="upload" data-state="uploading" sid="up-photos">
+      <span class="upload__name" sid="n-photos">site-photos.zip</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="29" aria-label="site-photos.zip" style="--p: 29%" sid="bar-photos"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-photos">29%</span>
+    </li>
+    <li class="upload" data-state="queued" sid="up-notes">
+      <span class="upload__name" sid="n-notes">meeting-notes.docx</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="meeting-notes.docx" style="--p: 0%" sid="bar-notes"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-notes">Waiting</span>
+    </li>
+    <li class="upload" data-state="done" sid="up-logo">
+      <span class="upload__name" sid="n-logo">logo.svg</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="logo.svg" style="--p: 100%" sid="bar-logo"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-logo">Done</span>
+    </li>
+  </ul>
+  <footer class="uploads__foot" sid="u-foot"><span class="uploads__summary" sid="summary">1 of 4 done</span></footer>
+</section>
+
+--- edit: contract-finishes
+kind: attr-change, style-change, text-edit, multi
+actor: app
+note: The contract upload finishes: its state becomes done, its bar is full, its label says Done, and the footer and heading counts change.
+---
+<section class="uploads" data-state="busy" sid="uploads">
+  <header class="uploads__head" sid="u-head">
+    <h2 sid="u-title">Uploading 2 files</h2>
+    <button type="button" class="link" data-act="cancel-all" sid="cancel-all">Cancel all</button>
+  </header>
+  <ul class="uploads__list" sid="u-list">
+    <li class="upload" data-state="done" sid="up-contract">
+      <span class="upload__name" sid="n-contract">contract-v3.pdf</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="contract-v3.pdf" style="--p: 100%" sid="bar-contract"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-contract">Done</span>
+    </li>
+    <li class="upload" data-state="uploading" sid="up-photos">
+      <span class="upload__name" sid="n-photos">site-photos.zip</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18" aria-label="site-photos.zip" style="--p: 18%" sid="bar-photos"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-photos">18%</span>
+    </li>
+    <li class="upload" data-state="queued" sid="up-notes">
+      <span class="upload__name" sid="n-notes">meeting-notes.docx</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="meeting-notes.docx" style="--p: 0%" sid="bar-notes"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-notes">Waiting</span>
+    </li>
+    <li class="upload" data-state="done" sid="up-logo">
+      <span class="upload__name" sid="n-logo">logo.svg</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="logo.svg" style="--p: 100%" sid="bar-logo"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-logo">Done</span>
+    </li>
+  </ul>
+  <footer class="uploads__foot" sid="u-foot"><span class="uploads__summary" sid="summary">2 of 4 done</span></footer>
+</section>
+
+--- edit: pause-contract
+kind: attr-change, text-edit
+actor: user
+note: Pauses the contract upload: its state attribute becomes paused and its label says 62%, paused.
+---
+<section class="uploads" data-state="busy" sid="uploads">
+  <header class="uploads__head" sid="u-head">
+    <h2 sid="u-title">Uploading 3 files</h2>
+    <button type="button" class="link" data-act="cancel-all" sid="cancel-all">Cancel all</button>
+  </header>
+  <ul class="uploads__list" sid="u-list">
+    <li class="upload" data-state="paused" sid="up-contract">
+      <span class="upload__name" sid="n-contract">contract-v3.pdf</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" aria-label="contract-v3.pdf" style="--p: 62%" sid="bar-contract"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-contract">62%, paused</span>
+    </li>
+    <li class="upload" data-state="uploading" sid="up-photos">
+      <span class="upload__name" sid="n-photos">site-photos.zip</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18" aria-label="site-photos.zip" style="--p: 18%" sid="bar-photos"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-photos">18%</span>
+    </li>
+    <li class="upload" data-state="queued" sid="up-notes">
+      <span class="upload__name" sid="n-notes">meeting-notes.docx</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="meeting-notes.docx" style="--p: 0%" sid="bar-notes"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-notes">Waiting</span>
+    </li>
+    <li class="upload" data-state="done" sid="up-logo">
+      <span class="upload__name" sid="n-logo">logo.svg</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="logo.svg" style="--p: 100%" sid="bar-logo"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-logo">Done</span>
+    </li>
+  </ul>
+  <footer class="uploads__foot" sid="u-foot"><span class="uploads__summary" sid="summary">1 of 4 done</span></footer>
+</section>
+
+--- edit: cancel-photos
+kind: delete-element, text-edit
+actor: user
+note: Cancels the site photos upload, so its row is removed and the heading says Uploading 2 files.
+---
+<section class="uploads" data-state="busy" sid="uploads">
+  <header class="uploads__head" sid="u-head">
+    <h2 sid="u-title">Uploading 2 files</h2>
+    <button type="button" class="link" data-act="cancel-all" sid="cancel-all">Cancel all</button>
+  </header>
+  <ul class="uploads__list" sid="u-list">
+    <li class="upload" data-state="uploading" sid="up-contract">
+      <span class="upload__name" sid="n-contract">contract-v3.pdf</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" aria-label="contract-v3.pdf" style="--p: 62%" sid="bar-contract"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-contract">62%</span>
+    </li>
+    <li class="upload" data-state="queued" sid="up-notes">
+      <span class="upload__name" sid="n-notes">meeting-notes.docx</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="meeting-notes.docx" style="--p: 0%" sid="bar-notes"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-notes">Waiting</span>
+    </li>
+    <li class="upload" data-state="done" sid="up-logo">
+      <span class="upload__name" sid="n-logo">logo.svg</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="logo.svg" style="--p: 100%" sid="bar-logo"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-logo">Done</span>
+    </li>
+  </ul>
+  <footer class="uploads__foot" sid="u-foot"><span class="uploads__summary" sid="summary">1 of 4 done</span></footer>
+</section>
+
+--- edit: start-notes-first
+kind: reorder
+actor: user
+note: Drags the queued meeting notes file to the top of the queue so it uploads first.
+---
+<section class="uploads" data-state="busy" sid="uploads">
+  <header class="uploads__head" sid="u-head">
+    <h2 sid="u-title">Uploading 3 files</h2>
+    <button type="button" class="link" data-act="cancel-all" sid="cancel-all">Cancel all</button>
+  </header>
+  <ul class="uploads__list" sid="u-list">
+    <li class="upload" data-state="queued" sid="up-notes">
+      <span class="upload__name" sid="n-notes">meeting-notes.docx</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="meeting-notes.docx" style="--p: 0%" sid="bar-notes"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-notes">Waiting</span>
+    </li>
+    <li class="upload" data-state="uploading" sid="up-contract">
+      <span class="upload__name" sid="n-contract">contract-v3.pdf</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" aria-label="contract-v3.pdf" style="--p: 62%" sid="bar-contract"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-contract">62%</span>
+    </li>
+    <li class="upload" data-state="uploading" sid="up-photos">
+      <span class="upload__name" sid="n-photos">site-photos.zip</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18" aria-label="site-photos.zip" style="--p: 18%" sid="bar-photos"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-photos">18%</span>
+    </li>
+    <li class="upload" data-state="done" sid="up-logo">
+      <span class="upload__name" sid="n-logo">logo.svg</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="logo.svg" style="--p: 100%" sid="bar-logo"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-logo">Done</span>
+    </li>
+  </ul>
+  <footer class="uploads__foot" sid="u-foot"><span class="uploads__summary" sid="summary">1 of 4 done</span></footer>
+</section>
+
+--- edit: agent-native-progress-elements
+kind: retag, restructure, attr-change
+actor: agent
+note: An agent replaces each progressbar div and its inner span with a native progress element that carries the value directly.
+---
+<section class="uploads" data-state="busy" sid="uploads">
+  <header class="uploads__head" sid="u-head">
+    <h2 sid="u-title">Uploading 3 files</h2>
+    <button type="button" class="link" data-act="cancel-all" sid="cancel-all">Cancel all</button>
+  </header>
+  <ul class="uploads__list" sid="u-list">
+    <li class="upload" data-state="uploading" sid="up-contract">
+      <span class="upload__name" sid="n-contract">contract-v3.pdf</span>
+      <progress class="bar" max="100" value="62" aria-label="contract-v3.pdf" sid="bar-contract"></progress>
+      <span class="upload__pct" sid="pct-contract">62%</span>
+    </li>
+    <li class="upload" data-state="uploading" sid="up-photos">
+      <span class="upload__name" sid="n-photos">site-photos.zip</span>
+      <progress class="bar" max="100" value="18" aria-label="site-photos.zip" sid="bar-photos"></progress>
+      <span class="upload__pct" sid="pct-photos">18%</span>
+    </li>
+    <li class="upload" data-state="queued" sid="up-notes">
+      <span class="upload__name" sid="n-notes">meeting-notes.docx</span>
+      <progress class="bar" max="100" value="0" aria-label="meeting-notes.docx" sid="bar-notes"></progress>
+      <span class="upload__pct" sid="pct-notes">Waiting</span>
+    </li>
+    <li class="upload" data-state="done" sid="up-logo">
+      <span class="upload__name" sid="n-logo">logo.svg</span>
+      <progress class="bar" max="100" value="100" aria-label="logo.svg" sid="bar-logo"></progress>
+      <span class="upload__pct" sid="pct-logo">Done</span>
+    </li>
+  </ul>
+  <footer class="uploads__foot" sid="u-foot"><span class="uploads__summary" sid="summary">1 of 4 done</span></footer>
+</section>
+
+--- both: cancel-photos + pause-contract
+<section class="uploads" data-state="busy" sid="uploads">
+  <header class="uploads__head" sid="u-head">
+    <h2 sid="u-title">Uploading 2 files</h2>
+    <button type="button" class="link" data-act="cancel-all" sid="cancel-all">Cancel all</button>
+  </header>
+  <ul class="uploads__list" sid="u-list">
+    <li class="upload" data-state="paused" sid="up-contract">
+      <span class="upload__name" sid="n-contract">contract-v3.pdf</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" aria-label="contract-v3.pdf" style="--p: 62%" sid="bar-contract"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-contract">62%, paused</span>
+    </li>
+    <li class="upload" data-state="queued" sid="up-notes">
+      <span class="upload__name" sid="n-notes">meeting-notes.docx</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="meeting-notes.docx" style="--p: 0%" sid="bar-notes"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-notes">Waiting</span>
+    </li>
+    <li class="upload" data-state="done" sid="up-logo">
+      <span class="upload__name" sid="n-logo">logo.svg</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="logo.svg" style="--p: 100%" sid="bar-logo"><span class="bar__fill"></span></div>
+      <span class="upload__pct" sid="pct-logo">Done</span>
+    </li>
+  </ul>
+  <footer class="uploads__foot" sid="u-foot"><span class="uploads__summary" sid="summary">1 of 4 done</span></footer>
+</section>
+
+=== base: appearance-prefs-root-attributes
+context: Appearance settings panel and live preview card in one root element whose data-theme, data-density and inline CSS variables drive the look: theme radios, accent swatches and a density select.
+tags: state-in-attributes, theme, style-attributes, forms, form-state, aria-state, compact
+
+--- before
+<div class="app" data-theme="light" data-density="comfortable" style="--accent: #3b6fd4; --radius: 6px" sid="app"><section class="prefs" sid="prefs"><h2 sid="prefs-title">Appearance</h2><fieldset class="prefs__group" sid="grp-theme"><legend>Theme</legend><label class="choice" sid="ch-light"><input type="radio" name="theme" value="light" checked><span>Light</span></label><label class="choice" sid="ch-dark"><input type="radio" name="theme" value="dark"><span>Dark</span></label><label class="choice" sid="ch-system"><input type="radio" name="theme" value="system"><span>Match system</span></label></fieldset><div class="prefs__group" role="group" aria-label="Accent colour" sid="grp-accent"><button type="button" class="swatch" aria-pressed="true" data-accent="#3b6fd4" style="--c: #3b6fd4" sid="sw-blue">Blue</button><button type="button" class="swatch" aria-pressed="false" data-accent="#2e8b57" style="--c: #2e8b57" sid="sw-green">Green</button><button type="button" class="swatch" aria-pressed="false" data-accent="#c2410c" style="--c: #c2410c" sid="sw-orange">Orange</button></div><label class="prefs__group" sid="grp-density"><span>Density</span><select name="density" sid="sel-density"><option value="comfortable" selected>Comfortable</option><option value="compact">Compact</option></select></label></section><article class="preview" sid="preview"><h3 sid="pv-title">Preview card</h3><p sid="pv-text">Buttons and links use your accent colour.</p><a class="btn" href="#" sid="pv-btn">Open</a></article></div>
+
+--- edit: choose-dark-theme
+kind: attr-change, form-state
+actor: user
+note: Picks Dark: the root data-theme becomes dark and the checked attribute moves from the Light radio to the Dark radio.
+---
+<div class="app" data-theme="dark" data-density="comfortable" style="--accent: #3b6fd4; --radius: 6px" sid="app"><section class="prefs" sid="prefs"><h2 sid="prefs-title">Appearance</h2><fieldset class="prefs__group" sid="grp-theme"><legend>Theme</legend><label class="choice" sid="ch-light"><input type="radio" name="theme" value="light"><span>Light</span></label><label class="choice" sid="ch-dark"><input type="radio" name="theme" value="dark" checked><span>Dark</span></label><label class="choice" sid="ch-system"><input type="radio" name="theme" value="system"><span>Match system</span></label></fieldset><div class="prefs__group" role="group" aria-label="Accent colour" sid="grp-accent"><button type="button" class="swatch" aria-pressed="true" data-accent="#3b6fd4" style="--c: #3b6fd4" sid="sw-blue">Blue</button><button type="button" class="swatch" aria-pressed="false" data-accent="#2e8b57" style="--c: #2e8b57" sid="sw-green">Green</button><button type="button" class="swatch" aria-pressed="false" data-accent="#c2410c" style="--c: #c2410c" sid="sw-orange">Orange</button></div><label class="prefs__group" sid="grp-density"><span>Density</span><select name="density" sid="sel-density"><option value="comfortable" selected>Comfortable</option><option value="compact">Compact</option></select></label></section><article class="preview" sid="preview"><h3 sid="pv-title">Preview card</h3><p sid="pv-text">Buttons and links use your accent colour.</p><a class="btn" href="#" sid="pv-btn">Open</a></article></div>
+
+--- edit: pick-green-accent
+kind: style-change, attr-change
+actor: user
+note: Clicks the Green swatch: the root accent variable changes to green and the pressed state moves from the Blue swatch to the Green swatch.
+---
+<div class="app" data-theme="light" data-density="comfortable" style="--accent: #2e8b57; --radius: 6px" sid="app"><section class="prefs" sid="prefs"><h2 sid="prefs-title">Appearance</h2><fieldset class="prefs__group" sid="grp-theme"><legend>Theme</legend><label class="choice" sid="ch-light"><input type="radio" name="theme" value="light" checked><span>Light</span></label><label class="choice" sid="ch-dark"><input type="radio" name="theme" value="dark"><span>Dark</span></label><label class="choice" sid="ch-system"><input type="radio" name="theme" value="system"><span>Match system</span></label></fieldset><div class="prefs__group" role="group" aria-label="Accent colour" sid="grp-accent"><button type="button" class="swatch" aria-pressed="false" data-accent="#3b6fd4" style="--c: #3b6fd4" sid="sw-blue">Blue</button><button type="button" class="swatch" aria-pressed="true" data-accent="#2e8b57" style="--c: #2e8b57" sid="sw-green">Green</button><button type="button" class="swatch" aria-pressed="false" data-accent="#c2410c" style="--c: #c2410c" sid="sw-orange">Orange</button></div><label class="prefs__group" sid="grp-density"><span>Density</span><select name="density" sid="sel-density"><option value="comfortable" selected>Comfortable</option><option value="compact">Compact</option></select></label></section><article class="preview" sid="preview"><h3 sid="pv-title">Preview card</h3><p sid="pv-text">Buttons and links use your accent colour.</p><a class="btn" href="#" sid="pv-btn">Open</a></article></div>
+
+--- edit: switch-to-compact-density
+kind: attr-change, form-state
+actor: user
+note: Chooses Compact in the select: the root data-density becomes compact and the selected attribute moves to the Compact option.
+---
+<div class="app" data-theme="light" data-density="compact" style="--accent: #3b6fd4; --radius: 6px" sid="app"><section class="prefs" sid="prefs"><h2 sid="prefs-title">Appearance</h2><fieldset class="prefs__group" sid="grp-theme"><legend>Theme</legend><label class="choice" sid="ch-light"><input type="radio" name="theme" value="light" checked><span>Light</span></label><label class="choice" sid="ch-dark"><input type="radio" name="theme" value="dark"><span>Dark</span></label><label class="choice" sid="ch-system"><input type="radio" name="theme" value="system"><span>Match system</span></label></fieldset><div class="prefs__group" role="group" aria-label="Accent colour" sid="grp-accent"><button type="button" class="swatch" aria-pressed="true" data-accent="#3b6fd4" style="--c: #3b6fd4" sid="sw-blue">Blue</button><button type="button" class="swatch" aria-pressed="false" data-accent="#2e8b57" style="--c: #2e8b57" sid="sw-green">Green</button><button type="button" class="swatch" aria-pressed="false" data-accent="#c2410c" style="--c: #c2410c" sid="sw-orange">Orange</button></div><label class="prefs__group" sid="grp-density"><span>Density</span><select name="density" sid="sel-density"><option value="comfortable">Comfortable</option><option value="compact" selected>Compact</option></select></label></section><article class="preview" sid="preview"><h3 sid="pv-title">Preview card</h3><p sid="pv-text">Buttons and links use your accent colour.</p><a class="btn" href="#" sid="pv-btn">Open</a></article></div>
+
+--- edit: system-prefers-dark
+kind: attr-change
+actor: app
+note: The page reads the operating system setting and sets only the root data-theme to dark, without touching the radio buttons.
+---
+<div class="app" data-theme="dark" data-density="comfortable" style="--accent: #3b6fd4; --radius: 6px" sid="app"><section class="prefs" sid="prefs"><h2 sid="prefs-title">Appearance</h2><fieldset class="prefs__group" sid="grp-theme"><legend>Theme</legend><label class="choice" sid="ch-light"><input type="radio" name="theme" value="light" checked><span>Light</span></label><label class="choice" sid="ch-dark"><input type="radio" name="theme" value="dark"><span>Dark</span></label><label class="choice" sid="ch-system"><input type="radio" name="theme" value="system"><span>Match system</span></label></fieldset><div class="prefs__group" role="group" aria-label="Accent colour" sid="grp-accent"><button type="button" class="swatch" aria-pressed="true" data-accent="#3b6fd4" style="--c: #3b6fd4" sid="sw-blue">Blue</button><button type="button" class="swatch" aria-pressed="false" data-accent="#2e8b57" style="--c: #2e8b57" sid="sw-green">Green</button><button type="button" class="swatch" aria-pressed="false" data-accent="#c2410c" style="--c: #c2410c" sid="sw-orange">Orange</button></div><label class="prefs__group" sid="grp-density"><span>Density</span><select name="density" sid="sel-density"><option value="comfortable" selected>Comfortable</option><option value="compact">Compact</option></select></label></section><article class="preview" sid="preview"><h3 sid="pv-title">Preview card</h3><p sid="pv-text">Buttons and links use your accent colour.</p><a class="btn" href="#" sid="pv-btn">Open</a></article></div>
+
+--- edit: agent-high-contrast-option
+kind: insert-element, attr-change, text-edit, multi
+actor: agent
+note: An agent adds a High contrast radio option, a data-contrast attribute on the root and a longer preview sentence.
+---
+<div class="app" data-theme="light" data-density="comfortable" data-contrast="normal" style="--accent: #3b6fd4; --radius: 6px" sid="app"><section class="prefs" sid="prefs"><h2 sid="prefs-title">Appearance</h2><fieldset class="prefs__group" sid="grp-theme"><legend>Theme</legend><label class="choice" sid="ch-light"><input type="radio" name="theme" value="light" checked><span>Light</span></label><label class="choice" sid="ch-dark"><input type="radio" name="theme" value="dark"><span>Dark</span></label><label class="choice" sid="ch-system"><input type="radio" name="theme" value="system"><span>Match system</span></label><label class="choice" sid="ch-contrast"><input type="radio" name="theme" value="contrast"><span>High contrast</span></label></fieldset><div class="prefs__group" role="group" aria-label="Accent colour" sid="grp-accent"><button type="button" class="swatch" aria-pressed="true" data-accent="#3b6fd4" style="--c: #3b6fd4" sid="sw-blue">Blue</button><button type="button" class="swatch" aria-pressed="false" data-accent="#2e8b57" style="--c: #2e8b57" sid="sw-green">Green</button><button type="button" class="swatch" aria-pressed="false" data-accent="#c2410c" style="--c: #c2410c" sid="sw-orange">Orange</button></div><label class="prefs__group" sid="grp-density"><span>Density</span><select name="density" sid="sel-density"><option value="comfortable" selected>Comfortable</option><option value="compact">Compact</option></select></label></section><article class="preview" sid="preview"><h3 sid="pv-title">Preview card</h3><p sid="pv-text">Buttons, links and focus rings use your accent colour.</p><a class="btn" href="#" sid="pv-btn">Open</a></article></div>
+
+--- edit: editor-hex-to-rgb
+kind: style-change, attr-change
+actor: editor
+note: A developer rewrites every hex colour in the root style, the swatch styles and the data-accent attributes as rgb values.
+---
+<div class="app" data-theme="light" data-density="comfortable" style="--accent: rgb(59 111 212); --radius: 6px" sid="app"><section class="prefs" sid="prefs"><h2 sid="prefs-title">Appearance</h2><fieldset class="prefs__group" sid="grp-theme"><legend>Theme</legend><label class="choice" sid="ch-light"><input type="radio" name="theme" value="light" checked><span>Light</span></label><label class="choice" sid="ch-dark"><input type="radio" name="theme" value="dark"><span>Dark</span></label><label class="choice" sid="ch-system"><input type="radio" name="theme" value="system"><span>Match system</span></label></fieldset><div class="prefs__group" role="group" aria-label="Accent colour" sid="grp-accent"><button type="button" class="swatch" aria-pressed="true" data-accent="rgb(59 111 212)" style="--c: rgb(59 111 212)" sid="sw-blue">Blue</button><button type="button" class="swatch" aria-pressed="false" data-accent="rgb(46 139 87)" style="--c: rgb(46 139 87)" sid="sw-green">Green</button><button type="button" class="swatch" aria-pressed="false" data-accent="rgb(194 65 12)" style="--c: rgb(194 65 12)" sid="sw-orange">Orange</button></div><label class="prefs__group" sid="grp-density"><span>Density</span><select name="density" sid="sel-density"><option value="comfortable" selected>Comfortable</option><option value="compact">Compact</option></select></label></section><article class="preview" sid="preview"><h3 sid="pv-title">Preview card</h3><p sid="pv-text">Buttons and links use your accent colour.</p><a class="btn" href="#" sid="pv-btn">Open</a></article></div>
+
+--- both: choose-dark-theme + switch-to-compact-density
+<div class="app" data-theme="dark" data-density="compact" style="--accent: #3b6fd4; --radius: 6px" sid="app"><section class="prefs" sid="prefs"><h2 sid="prefs-title">Appearance</h2><fieldset class="prefs__group" sid="grp-theme"><legend>Theme</legend><label class="choice" sid="ch-light"><input type="radio" name="theme" value="light"><span>Light</span></label><label class="choice" sid="ch-dark"><input type="radio" name="theme" value="dark" checked><span>Dark</span></label><label class="choice" sid="ch-system"><input type="radio" name="theme" value="system"><span>Match system</span></label></fieldset><div class="prefs__group" role="group" aria-label="Accent colour" sid="grp-accent"><button type="button" class="swatch" aria-pressed="true" data-accent="#3b6fd4" style="--c: #3b6fd4" sid="sw-blue">Blue</button><button type="button" class="swatch" aria-pressed="false" data-accent="#2e8b57" style="--c: #2e8b57" sid="sw-green">Green</button><button type="button" class="swatch" aria-pressed="false" data-accent="#c2410c" style="--c: #c2410c" sid="sw-orange">Orange</button></div><label class="prefs__group" sid="grp-density"><span>Density</span><select name="density" sid="sel-density"><option value="comfortable">Comfortable</option><option value="compact" selected>Compact</option></select></label></section><article class="preview" sid="preview"><h3 sid="pv-title">Preview card</h3><p sid="pv-text">Buttons and links use your accent colour.</p><a class="btn" href="#" sid="pv-btn">Open</a></article></div>
+
+=== base: onboarding-wizard-stepper
+context: Account setup wizard: a stepper whose steps carry data-state and aria-current, a progressbar with CSS variables, four panels where only the current one is visible, and Back and Next buttons.
+tags: state-in-attributes, stepper, progress, aria-state, hidden-state, forms, pretty-printed
+
+--- before
+<div class="wizard" data-step="2" sid="wizard">
+  <ol class="stepper" aria-label="Setup progress" sid="stepper">
+    <li class="step" data-state="complete" sid="s-account"><span class="step__dot" sid="d-account">1</span><span class="step__label">Account</span></li>
+    <li class="step" data-state="current" aria-current="step" sid="s-team"><span class="step__dot" sid="d-team">2</span><span class="step__label">Team</span></li>
+    <li class="step" data-state="upcoming" sid="s-billing"><span class="step__dot" sid="d-billing">3</span><span class="step__label">Billing</span></li>
+    <li class="step" data-state="upcoming" sid="s-launch"><span class="step__dot" sid="d-launch">4</span><span class="step__label">Launch</span></li>
+  </ol>
+  <div class="wizard__progress" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="2" aria-valuetext="Step 2 of 4" style="--steps: 4; --done: 1" sid="progress"></div>
+  <section class="panel" data-panel="account" hidden sid="p-account"><h3>Your account</h3><p>Signed in as maria@greenfield.example</p></section>
+  <section class="panel" data-panel="team" sid="p-team">
+    <h3>Invite your team</h3>
+    <label class="field" sid="f-emails"><span>Email addresses</span><textarea name="emails" rows="2" sid="emails">sam@greenfield.example, lee@greenfield.example</textarea></label>
+  </section>
+  <section class="panel" data-panel="billing" hidden sid="p-billing"><h3>Choose a plan</h3><p>Plans start at $12 a month.</p></section>
+  <section class="panel" data-panel="launch" hidden sid="p-launch"><h3>Ready to launch</h3><p>Review your settings and go live.</p></section>
+  <footer class="wizard__nav" sid="nav"><button type="button" class="btn" data-act="back" sid="btn-back">Back</button><button type="button" class="btn btn--primary" data-act="next" sid="btn-next">Next: Billing</button></footer>
+</div>
+
+--- edit: go-next-to-billing
+kind: attr-change, text-edit, multi
+actor: user
+note: Clicks Next: the wizard moves to step 3, so the step states, aria-current, the progressbar values, the hidden panels and the Next button label all change.
+---
+<div class="wizard" data-step="3" sid="wizard">
+  <ol class="stepper" aria-label="Setup progress" sid="stepper">
+    <li class="step" data-state="complete" sid="s-account"><span class="step__dot" sid="d-account">1</span><span class="step__label">Account</span></li>
+    <li class="step" data-state="complete" sid="s-team"><span class="step__dot" sid="d-team">2</span><span class="step__label">Team</span></li>
+    <li class="step" data-state="current" aria-current="step" sid="s-billing"><span class="step__dot" sid="d-billing">3</span><span class="step__label">Billing</span></li>
+    <li class="step" data-state="upcoming" sid="s-launch"><span class="step__dot" sid="d-launch">4</span><span class="step__label">Launch</span></li>
+  </ol>
+  <div class="wizard__progress" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="3" aria-valuetext="Step 3 of 4" style="--steps: 4; --done: 2" sid="progress"></div>
+  <section class="panel" data-panel="account" hidden sid="p-account"><h3>Your account</h3><p>Signed in as maria@greenfield.example</p></section>
+  <section class="panel" data-panel="team" hidden sid="p-team">
+    <h3>Invite your team</h3>
+    <label class="field" sid="f-emails"><span>Email addresses</span><textarea name="emails" rows="2" sid="emails">sam@greenfield.example, lee@greenfield.example</textarea></label>
+  </section>
+  <section class="panel" data-panel="billing" sid="p-billing"><h3>Choose a plan</h3><p>Plans start at $12 a month.</p></section>
+  <section class="panel" data-panel="launch" hidden sid="p-launch"><h3>Ready to launch</h3><p>Review your settings and go live.</p></section>
+  <footer class="wizard__nav" sid="nav"><button type="button" class="btn" data-act="back" sid="btn-back">Back</button><button type="button" class="btn btn--primary" data-act="next" sid="btn-next">Next: Launch</button></footer>
+</div>
+
+--- edit: go-back-to-account
+kind: attr-change, form-state, text-edit, multi
+actor: user
+note: Clicks Back: the wizard returns to step 1, the Account step becomes current, the Team step goes back to upcoming, the Back button is disabled and the panels swap.
+---
+<div class="wizard" data-step="1" sid="wizard">
+  <ol class="stepper" aria-label="Setup progress" sid="stepper">
+    <li class="step" data-state="current" aria-current="step" sid="s-account"><span class="step__dot" sid="d-account">1</span><span class="step__label">Account</span></li>
+    <li class="step" data-state="upcoming" sid="s-team"><span class="step__dot" sid="d-team">2</span><span class="step__label">Team</span></li>
+    <li class="step" data-state="upcoming" sid="s-billing"><span class="step__dot" sid="d-billing">3</span><span class="step__label">Billing</span></li>
+    <li class="step" data-state="upcoming" sid="s-launch"><span class="step__dot" sid="d-launch">4</span><span class="step__label">Launch</span></li>
+  </ol>
+  <div class="wizard__progress" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-valuetext="Step 1 of 4" style="--steps: 4; --done: 0" sid="progress"></div>
+  <section class="panel" data-panel="account" sid="p-account"><h3>Your account</h3><p>Signed in as maria@greenfield.example</p></section>
+  <section class="panel" data-panel="team" hidden sid="p-team">
+    <h3>Invite your team</h3>
+    <label class="field" sid="f-emails"><span>Email addresses</span><textarea name="emails" rows="2" sid="emails">sam@greenfield.example, lee@greenfield.example</textarea></label>
+  </section>
+  <section class="panel" data-panel="billing" hidden sid="p-billing"><h3>Choose a plan</h3><p>Plans start at $12 a month.</p></section>
+  <section class="panel" data-panel="launch" hidden sid="p-launch"><h3>Ready to launch</h3><p>Review your settings and go live.</p></section>
+  <footer class="wizard__nav" sid="nav"><button type="button" class="btn" data-act="back" disabled sid="btn-back">Back</button><button type="button" class="btn btn--primary" data-act="next" sid="btn-next">Next: Team</button></footer>
+</div>
+
+--- edit: type-another-email
+kind: form-state, text-insert
+actor: user
+note: Types a third email address at the end of the textarea.
+---
+<div class="wizard" data-step="2" sid="wizard">
+  <ol class="stepper" aria-label="Setup progress" sid="stepper">
+    <li class="step" data-state="complete" sid="s-account"><span class="step__dot" sid="d-account">1</span><span class="step__label">Account</span></li>
+    <li class="step" data-state="current" aria-current="step" sid="s-team"><span class="step__dot" sid="d-team">2</span><span class="step__label">Team</span></li>
+    <li class="step" data-state="upcoming" sid="s-billing"><span class="step__dot" sid="d-billing">3</span><span class="step__label">Billing</span></li>
+    <li class="step" data-state="upcoming" sid="s-launch"><span class="step__dot" sid="d-launch">4</span><span class="step__label">Launch</span></li>
+  </ol>
+  <div class="wizard__progress" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="2" aria-valuetext="Step 2 of 4" style="--steps: 4; --done: 1" sid="progress"></div>
+  <section class="panel" data-panel="account" hidden sid="p-account"><h3>Your account</h3><p>Signed in as maria@greenfield.example</p></section>
+  <section class="panel" data-panel="team" sid="p-team">
+    <h3>Invite your team</h3>
+    <label class="field" sid="f-emails"><span>Email addresses</span><textarea name="emails" rows="2" sid="emails">sam@greenfield.example, lee@greenfield.example, priya@greenfield.example</textarea></label>
+  </section>
+  <section class="panel" data-panel="billing" hidden sid="p-billing"><h3>Choose a plan</h3><p>Plans start at $12 a month.</p></section>
+  <section class="panel" data-panel="launch" hidden sid="p-launch"><h3>Ready to launch</h3><p>Review your settings and go live.</p></section>
+  <footer class="wizard__nav" sid="nav"><button type="button" class="btn" data-act="back" sid="btn-back">Back</button><button type="button" class="btn btn--primary" data-act="next" sid="btn-next">Next: Billing</button></footer>
+</div>
+
+--- edit: agent-add-review-step
+kind: insert-element, attr-change, text-edit, multi
+actor: agent
+note: An agent adds a Review step and panel between Billing and Launch, renumbers Launch as step 5 and updates the progressbar maximum, text and CSS variable.
+---
+<div class="wizard" data-step="2" sid="wizard">
+  <ol class="stepper" aria-label="Setup progress" sid="stepper">
+    <li class="step" data-state="complete" sid="s-account"><span class="step__dot" sid="d-account">1</span><span class="step__label">Account</span></li>
+    <li class="step" data-state="current" aria-current="step" sid="s-team"><span class="step__dot" sid="d-team">2</span><span class="step__label">Team</span></li>
+    <li class="step" data-state="upcoming" sid="s-billing"><span class="step__dot" sid="d-billing">3</span><span class="step__label">Billing</span></li>
+    <li class="step" data-state="upcoming" sid="s-review"><span class="step__dot" sid="d-review">4</span><span class="step__label">Review</span></li>
+    <li class="step" data-state="upcoming" sid="s-launch"><span class="step__dot" sid="d-launch">5</span><span class="step__label">Launch</span></li>
+  </ol>
+  <div class="wizard__progress" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="2" aria-valuetext="Step 2 of 5" style="--steps: 5; --done: 1" sid="progress"></div>
+  <section class="panel" data-panel="account" hidden sid="p-account"><h3>Your account</h3><p>Signed in as maria@greenfield.example</p></section>
+  <section class="panel" data-panel="team" sid="p-team">
+    <h3>Invite your team</h3>
+    <label class="field" sid="f-emails"><span>Email addresses</span><textarea name="emails" rows="2" sid="emails">sam@greenfield.example, lee@greenfield.example</textarea></label>
+  </section>
+  <section class="panel" data-panel="billing" hidden sid="p-billing"><h3>Choose a plan</h3><p>Plans start at $12 a month.</p></section>
+  <section class="panel" data-panel="review" hidden sid="p-review"><h3>Review</h3><p>Check your team and plan before launch.</p></section>
+  <section class="panel" data-panel="launch" hidden sid="p-launch"><h3>Ready to launch</h3><p>Review your settings and go live.</p></section>
+  <footer class="wizard__nav" sid="nav"><button type="button" class="btn" data-act="back" sid="btn-back">Back</button><button type="button" class="btn btn--primary" data-act="next" sid="btn-next">Next: Billing</button></footer>
+</div>
+
+--- edit: validate-emails
+kind: attr-change, insert-element
+actor: app
+note: The page checks the address list, marks the textarea as invalid and adds an error message under it.
+---
+<div class="wizard" data-step="2" sid="wizard">
+  <ol class="stepper" aria-label="Setup progress" sid="stepper">
+    <li class="step" data-state="complete" sid="s-account"><span class="step__dot" sid="d-account">1</span><span class="step__label">Account</span></li>
+    <li class="step" data-state="current" aria-current="step" sid="s-team"><span class="step__dot" sid="d-team">2</span><span class="step__label">Team</span></li>
+    <li class="step" data-state="upcoming" sid="s-billing"><span class="step__dot" sid="d-billing">3</span><span class="step__label">Billing</span></li>
+    <li class="step" data-state="upcoming" sid="s-launch"><span class="step__dot" sid="d-launch">4</span><span class="step__label">Launch</span></li>
+  </ol>
+  <div class="wizard__progress" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="2" aria-valuetext="Step 2 of 4" style="--steps: 4; --done: 1" sid="progress"></div>
+  <section class="panel" data-panel="account" hidden sid="p-account"><h3>Your account</h3><p>Signed in as maria@greenfield.example</p></section>
+  <section class="panel" data-panel="team" sid="p-team">
+    <h3>Invite your team</h3>
+    <label class="field" sid="f-emails"><span>Email addresses</span><textarea name="emails" rows="2" aria-invalid="true" sid="emails">sam@greenfield.example, lee@greenfield.example</textarea><p class="field__error" role="alert" sid="err">One address looks incomplete.</p></label>
+  </section>
+  <section class="panel" data-panel="billing" hidden sid="p-billing"><h3>Choose a plan</h3><p>Plans start at $12 a month.</p></section>
+  <section class="panel" data-panel="launch" hidden sid="p-launch"><h3>Ready to launch</h3><p>Review your settings and go live.</p></section>
+  <footer class="wizard__nav" sid="nav"><button type="button" class="btn" data-act="back" sid="btn-back">Back</button><button type="button" class="btn btn--primary" data-act="next" sid="btn-next">Next: Billing</button></footer>
+</div>
+
+--- edit: editor-data-state-first
+kind: reformat
+actor: editor
+note: A developer reorders the attributes on every step so data-state and aria-current come before class. Nothing changes in meaning.
+---
+<div class="wizard" data-step="2" sid="wizard">
+  <ol class="stepper" aria-label="Setup progress" sid="stepper">
+    <li data-state="complete" class="step" sid="s-account"><span class="step__dot" sid="d-account">1</span><span class="step__label">Account</span></li>
+    <li data-state="current" aria-current="step" class="step" sid="s-team"><span class="step__dot" sid="d-team">2</span><span class="step__label">Team</span></li>
+    <li data-state="upcoming" class="step" sid="s-billing"><span class="step__dot" sid="d-billing">3</span><span class="step__label">Billing</span></li>
+    <li data-state="upcoming" class="step" sid="s-launch"><span class="step__dot" sid="d-launch">4</span><span class="step__label">Launch</span></li>
+  </ol>
+  <div class="wizard__progress" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="2" aria-valuetext="Step 2 of 4" style="--steps: 4; --done: 1" sid="progress"></div>
+  <section class="panel" data-panel="account" hidden sid="p-account"><h3>Your account</h3><p>Signed in as maria@greenfield.example</p></section>
+  <section class="panel" data-panel="team" sid="p-team">
+    <h3>Invite your team</h3>
+    <label class="field" sid="f-emails"><span>Email addresses</span><textarea name="emails" rows="2" sid="emails">sam@greenfield.example, lee@greenfield.example</textarea></label>
+  </section>
+  <section class="panel" data-panel="billing" hidden sid="p-billing"><h3>Choose a plan</h3><p>Plans start at $12 a month.</p></section>
+  <section class="panel" data-panel="launch" hidden sid="p-launch"><h3>Ready to launch</h3><p>Review your settings and go live.</p></section>
+  <footer class="wizard__nav" sid="nav"><button type="button" class="btn" data-act="back" sid="btn-back">Back</button><button type="button" class="btn btn--primary" data-act="next" sid="btn-next">Next: Billing</button></footer>
+</div>
+
+--- both: type-another-email + go-next-to-billing
+<div class="wizard" data-step="3" sid="wizard">
+  <ol class="stepper" aria-label="Setup progress" sid="stepper">
+    <li class="step" data-state="complete" sid="s-account"><span class="step__dot" sid="d-account">1</span><span class="step__label">Account</span></li>
+    <li class="step" data-state="complete" sid="s-team"><span class="step__dot" sid="d-team">2</span><span class="step__label">Team</span></li>
+    <li class="step" data-state="current" aria-current="step" sid="s-billing"><span class="step__dot" sid="d-billing">3</span><span class="step__label">Billing</span></li>
+    <li class="step" data-state="upcoming" sid="s-launch"><span class="step__dot" sid="d-launch">4</span><span class="step__label">Launch</span></li>
+  </ol>
+  <div class="wizard__progress" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="3" aria-valuetext="Step 3 of 4" style="--steps: 4; --done: 2" sid="progress"></div>
+  <section class="panel" data-panel="account" hidden sid="p-account"><h3>Your account</h3><p>Signed in as maria@greenfield.example</p></section>
+  <section class="panel" data-panel="team" hidden sid="p-team">
+    <h3>Invite your team</h3>
+    <label class="field" sid="f-emails"><span>Email addresses</span><textarea name="emails" rows="2" sid="emails">sam@greenfield.example, lee@greenfield.example, priya@greenfield.example</textarea></label>
+  </section>
+  <section class="panel" data-panel="billing" sid="p-billing"><h3>Choose a plan</h3><p>Plans start at $12 a month.</p></section>
+  <section class="panel" data-panel="launch" hidden sid="p-launch"><h3>Ready to launch</h3><p>Review your settings and go live.</p></section>
+  <footer class="wizard__nav" sid="nav"><button type="button" class="btn" data-act="back" sid="btn-back">Back</button><button type="button" class="btn btn--primary" data-act="next" sid="btn-next">Next: Launch</button></footer>
+</div>
+
+=== base: seasonal-menu-carousel
+context: Dish carousel on a restaurant site: a track of four slides moved with an inline transform, aria-hidden on inactive slides, previous and next buttons, a counter and tab-style dots.
+tags: state-in-attributes, carousel, aria-state, style-attributes, media, repeated-siblings, compact
+
+--- before
+<section class="carousel" data-index="1" style="--count: 4" aria-roledescription="carousel" aria-label="Seasonal menu" sid="carousel"><div class="carousel__viewport" sid="viewport"><ul class="carousel__track" aria-live="off" style="transform: translateX(-100%)" sid="track"><li class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4" aria-hidden="true" sid="sl-1"><img src="/menu/soup.jpg" alt="Roasted squash soup" width="480" height="270"><p class="slide__cap" sid="cap-1">Roasted squash soup</p></li><li class="slide is-active" role="group" aria-roledescription="slide" aria-label="2 of 4" sid="sl-2"><img src="/menu/leeks.jpg" alt="Braised leeks" width="480" height="270"><p class="slide__cap" sid="cap-2">Braised leeks</p></li><li class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true" sid="sl-3"><img src="/menu/risotto.jpg" alt="Wild mushroom risotto" width="480" height="270"><p class="slide__cap" sid="cap-3">Wild mushroom risotto</p></li><li class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true" sid="sl-4"><img src="/menu/tart.jpg" alt="Plum tart" width="480" height="270"><p class="slide__cap" sid="cap-4">Plum tart</p></li></ul></div><div class="carousel__nav" sid="cnav"><button type="button" class="carousel__btn" data-dir="-1" aria-label="Previous slide" sid="prev">‹</button><span class="carousel__count" sid="count">2 / 4</span><button type="button" class="carousel__btn" data-dir="1" aria-label="Next slide" sid="next">›</button></div><div class="carousel__dots" role="tablist" sid="dots"><button type="button" role="tab" aria-selected="false" class="dot" sid="dot-1"></button><button type="button" role="tab" aria-selected="true" class="dot is-active" sid="dot-2"></button><button type="button" role="tab" aria-selected="false" class="dot" sid="dot-3"></button><button type="button" role="tab" aria-selected="false" class="dot" sid="dot-4"></button></div></section>
+
+--- edit: next-slide
+kind: style-change, attr-change, class-toggle, text-edit, multi
+actor: user
+note: Clicks Next: the index becomes 2, the track moves to -200 percent, slide 2 is hidden and slide 3 is shown, the dots follow and the counter says 3 / 4.
+---
+<section class="carousel" data-index="2" style="--count: 4" aria-roledescription="carousel" aria-label="Seasonal menu" sid="carousel"><div class="carousel__viewport" sid="viewport"><ul class="carousel__track" aria-live="off" style="transform: translateX(-200%)" sid="track"><li class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4" aria-hidden="true" sid="sl-1"><img src="/menu/soup.jpg" alt="Roasted squash soup" width="480" height="270"><p class="slide__cap" sid="cap-1">Roasted squash soup</p></li><li class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true" sid="sl-2"><img src="/menu/leeks.jpg" alt="Braised leeks" width="480" height="270"><p class="slide__cap" sid="cap-2">Braised leeks</p></li><li class="slide is-active" role="group" aria-roledescription="slide" aria-label="3 of 4" sid="sl-3"><img src="/menu/risotto.jpg" alt="Wild mushroom risotto" width="480" height="270"><p class="slide__cap" sid="cap-3">Wild mushroom risotto</p></li><li class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true" sid="sl-4"><img src="/menu/tart.jpg" alt="Plum tart" width="480" height="270"><p class="slide__cap" sid="cap-4">Plum tart</p></li></ul></div><div class="carousel__nav" sid="cnav"><button type="button" class="carousel__btn" data-dir="-1" aria-label="Previous slide" sid="prev">‹</button><span class="carousel__count" sid="count">3 / 4</span><button type="button" class="carousel__btn" data-dir="1" aria-label="Next slide" sid="next">›</button></div><div class="carousel__dots" role="tablist" sid="dots"><button type="button" role="tab" aria-selected="false" class="dot" sid="dot-1"></button><button type="button" role="tab" aria-selected="false" class="dot" sid="dot-2"></button><button type="button" role="tab" aria-selected="true" class="dot is-active" sid="dot-3"></button><button type="button" role="tab" aria-selected="false" class="dot" sid="dot-4"></button></div></section>
+
+--- edit: autoplay-pauses
+kind: attr-change
+actor: app
+note: Autoplay pauses because the pointer is over the carousel: the root gets data-autoplay paused and the track switches its live region from off to polite.
+---
+<section class="carousel" data-index="1" data-autoplay="paused" style="--count: 4" aria-roledescription="carousel" aria-label="Seasonal menu" sid="carousel"><div class="carousel__viewport" sid="viewport"><ul class="carousel__track" aria-live="polite" style="transform: translateX(-100%)" sid="track"><li class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4" aria-hidden="true" sid="sl-1"><img src="/menu/soup.jpg" alt="Roasted squash soup" width="480" height="270"><p class="slide__cap" sid="cap-1">Roasted squash soup</p></li><li class="slide is-active" role="group" aria-roledescription="slide" aria-label="2 of 4" sid="sl-2"><img src="/menu/leeks.jpg" alt="Braised leeks" width="480" height="270"><p class="slide__cap" sid="cap-2">Braised leeks</p></li><li class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true" sid="sl-3"><img src="/menu/risotto.jpg" alt="Wild mushroom risotto" width="480" height="270"><p class="slide__cap" sid="cap-3">Wild mushroom risotto</p></li><li class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true" sid="sl-4"><img src="/menu/tart.jpg" alt="Plum tart" width="480" height="270"><p class="slide__cap" sid="cap-4">Plum tart</p></li></ul></div><div class="carousel__nav" sid="cnav"><button type="button" class="carousel__btn" data-dir="-1" aria-label="Previous slide" sid="prev">‹</button><span class="carousel__count" sid="count">2 / 4</span><button type="button" class="carousel__btn" data-dir="1" aria-label="Next slide" sid="next">›</button></div><div class="carousel__dots" role="tablist" sid="dots"><button type="button" role="tab" aria-selected="false" class="dot" sid="dot-1"></button><button type="button" role="tab" aria-selected="true" class="dot is-active" sid="dot-2"></button><button type="button" role="tab" aria-selected="false" class="dot" sid="dot-3"></button><button type="button" role="tab" aria-selected="false" class="dot" sid="dot-4"></button></div></section>
+
+--- edit: previous-slide
+kind: style-change, attr-change, class-toggle, text-edit, multi
+actor: user
+note: Clicks Previous: the index becomes 0, the track returns to its start, slide 1 is shown, slide 2 is hidden, the dots follow and the counter says 1 / 4.
+---
+<section class="carousel" data-index="0" style="--count: 4" aria-roledescription="carousel" aria-label="Seasonal menu" sid="carousel"><div class="carousel__viewport" sid="viewport"><ul class="carousel__track" aria-live="off" style="transform: translateX(0%)" sid="track"><li class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 4" sid="sl-1"><img src="/menu/soup.jpg" alt="Roasted squash soup" width="480" height="270"><p class="slide__cap" sid="cap-1">Roasted squash soup</p></li><li class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true" sid="sl-2"><img src="/menu/leeks.jpg" alt="Braised leeks" width="480" height="270"><p class="slide__cap" sid="cap-2">Braised leeks</p></li><li class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true" sid="sl-3"><img src="/menu/risotto.jpg" alt="Wild mushroom risotto" width="480" height="270"><p class="slide__cap" sid="cap-3">Wild mushroom risotto</p></li><li class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true" sid="sl-4"><img src="/menu/tart.jpg" alt="Plum tart" width="480" height="270"><p class="slide__cap" sid="cap-4">Plum tart</p></li></ul></div><div class="carousel__nav" sid="cnav"><button type="button" class="carousel__btn" data-dir="-1" aria-label="Previous slide" sid="prev">‹</button><span class="carousel__count" sid="count">1 / 4</span><button type="button" class="carousel__btn" data-dir="1" aria-label="Next slide" sid="next">›</button></div><div class="carousel__dots" role="tablist" sid="dots"><button type="button" role="tab" aria-selected="true" class="dot is-active" sid="dot-1"></button><button type="button" role="tab" aria-selected="false" class="dot" sid="dot-2"></button><button type="button" role="tab" aria-selected="false" class="dot" sid="dot-3"></button><button type="button" role="tab" aria-selected="false" class="dot" sid="dot-4"></button></div></section>
+
+--- edit: remove-risotto-slide
+kind: delete-element, style-change, attr-change, text-edit, multi
+actor: user
+note: Removes the risotto slide and its dot: the slide count variable drops to 3, the remaining slides and the counter are renumbered out of 3.
+---
+<section class="carousel" data-index="1" style="--count: 3" aria-roledescription="carousel" aria-label="Seasonal menu" sid="carousel"><div class="carousel__viewport" sid="viewport"><ul class="carousel__track" aria-live="off" style="transform: translateX(-100%)" sid="track"><li class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3" aria-hidden="true" sid="sl-1"><img src="/menu/soup.jpg" alt="Roasted squash soup" width="480" height="270"><p class="slide__cap" sid="cap-1">Roasted squash soup</p></li><li class="slide is-active" role="group" aria-roledescription="slide" aria-label="2 of 3" sid="sl-2"><img src="/menu/leeks.jpg" alt="Braised leeks" width="480" height="270"><p class="slide__cap" sid="cap-2">Braised leeks</p></li><li class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true" sid="sl-4"><img src="/menu/tart.jpg" alt="Plum tart" width="480" height="270"><p class="slide__cap" sid="cap-4">Plum tart</p></li></ul></div><div class="carousel__nav" sid="cnav"><button type="button" class="carousel__btn" data-dir="-1" aria-label="Previous slide" sid="prev">‹</button><span class="carousel__count" sid="count">2 / 3</span><button type="button" class="carousel__btn" data-dir="1" aria-label="Next slide" sid="next">›</button></div><div class="carousel__dots" role="tablist" sid="dots"><button type="button" role="tab" aria-selected="false" class="dot" sid="dot-1"></button><button type="button" role="tab" aria-selected="true" class="dot is-active" sid="dot-2"></button><button type="button" role="tab" aria-selected="false" class="dot" sid="dot-4"></button></div></section>
+
+--- edit: agent-figure-captions-lazy
+kind: wrap, retag, attr-change, multi
+actor: agent
+note: An agent wraps each image and caption in a figure, turns each caption paragraph into a figcaption and adds lazy loading to the two images that are not near the start.
+---
+<section class="carousel" data-index="1" style="--count: 4" aria-roledescription="carousel" aria-label="Seasonal menu" sid="carousel"><div class="carousel__viewport" sid="viewport"><ul class="carousel__track" aria-live="off" style="transform: translateX(-100%)" sid="track"><li class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4" aria-hidden="true" sid="sl-1"><figure class="slide__fig" sid="fig-1"><img src="/menu/soup.jpg" alt="Roasted squash soup" width="480" height="270"><figcaption class="slide__cap" sid="cap-1">Roasted squash soup</figcaption></figure></li><li class="slide is-active" role="group" aria-roledescription="slide" aria-label="2 of 4" sid="sl-2"><figure class="slide__fig" sid="fig-2"><img src="/menu/leeks.jpg" alt="Braised leeks" width="480" height="270"><figcaption class="slide__cap" sid="cap-2">Braised leeks</figcaption></figure></li><li class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true" sid="sl-3"><figure class="slide__fig" sid="fig-3"><img loading="lazy" src="/menu/risotto.jpg" alt="Wild mushroom risotto" width="480" height="270"><figcaption class="slide__cap" sid="cap-3">Wild mushroom risotto</figcaption></figure></li><li class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true" sid="sl-4"><figure class="slide__fig" sid="fig-4"><img loading="lazy" src="/menu/tart.jpg" alt="Plum tart" width="480" height="270"><figcaption class="slide__cap" sid="cap-4">Plum tart</figcaption></figure></li></ul></div><div class="carousel__nav" sid="cnav"><button type="button" class="carousel__btn" data-dir="-1" aria-label="Previous slide" sid="prev">‹</button><span class="carousel__count" sid="count">2 / 4</span><button type="button" class="carousel__btn" data-dir="1" aria-label="Next slide" sid="next">›</button></div><div class="carousel__dots" role="tablist" sid="dots"><button type="button" role="tab" aria-selected="false" class="dot" sid="dot-1"></button><button type="button" role="tab" aria-selected="true" class="dot is-active" sid="dot-2"></button><button type="button" role="tab" aria-selected="false" class="dot" sid="dot-3"></button><button type="button" role="tab" aria-selected="false" class="dot" sid="dot-4"></button></div></section>
+
+--- edit: editor-compact-inline-styles
+kind: reformat
+actor: editor
+note: A developer writes the inline CSS without spaces and with a trailing semicolon on the root and on the track.
+---
+<section class="carousel" data-index="1" style="--count:4;" aria-roledescription="carousel" aria-label="Seasonal menu" sid="carousel"><div class="carousel__viewport" sid="viewport"><ul class="carousel__track" aria-live="off" style="transform:translateX(-100%);" sid="track"><li class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4" aria-hidden="true" sid="sl-1"><img src="/menu/soup.jpg" alt="Roasted squash soup" width="480" height="270"><p class="slide__cap" sid="cap-1">Roasted squash soup</p></li><li class="slide is-active" role="group" aria-roledescription="slide" aria-label="2 of 4" sid="sl-2"><img src="/menu/leeks.jpg" alt="Braised leeks" width="480" height="270"><p class="slide__cap" sid="cap-2">Braised leeks</p></li><li class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true" sid="sl-3"><img src="/menu/risotto.jpg" alt="Wild mushroom risotto" width="480" height="270"><p class="slide__cap" sid="cap-3">Wild mushroom risotto</p></li><li class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true" sid="sl-4"><img src="/menu/tart.jpg" alt="Plum tart" width="480" height="270"><p class="slide__cap" sid="cap-4">Plum tart</p></li></ul></div><div class="carousel__nav" sid="cnav"><button type="button" class="carousel__btn" data-dir="-1" aria-label="Previous slide" sid="prev">‹</button><span class="carousel__count" sid="count">2 / 4</span><button type="button" class="carousel__btn" data-dir="1" aria-label="Next slide" sid="next">›</button></div><div class="carousel__dots" role="tablist" sid="dots"><button type="button" role="tab" aria-selected="false" class="dot" sid="dot-1"></button><button type="button" role="tab" aria-selected="true" class="dot is-active" sid="dot-2"></button><button type="button" role="tab" aria-selected="false" class="dot" sid="dot-3"></button><button type="button" role="tab" aria-selected="false" class="dot" sid="dot-4"></button></div></section>
+
+--- both: autoplay-pauses + remove-risotto-slide
+<section class="carousel" data-index="1" data-autoplay="paused" style="--count: 3" aria-roledescription="carousel" aria-label="Seasonal menu" sid="carousel"><div class="carousel__viewport" sid="viewport"><ul class="carousel__track" aria-live="polite" style="transform: translateX(-100%)" sid="track"><li class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3" aria-hidden="true" sid="sl-1"><img src="/menu/soup.jpg" alt="Roasted squash soup" width="480" height="270"><p class="slide__cap" sid="cap-1">Roasted squash soup</p></li><li class="slide is-active" role="group" aria-roledescription="slide" aria-label="2 of 3" sid="sl-2"><img src="/menu/leeks.jpg" alt="Braised leeks" width="480" height="270"><p class="slide__cap" sid="cap-2">Braised leeks</p></li><li class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true" sid="sl-4"><img src="/menu/tart.jpg" alt="Plum tart" width="480" height="270"><p class="slide__cap" sid="cap-4">Plum tart</p></li></ul></div><div class="carousel__nav" sid="cnav"><button type="button" class="carousel__btn" data-dir="-1" aria-label="Previous slide" sid="prev">‹</button><span class="carousel__count" sid="count">2 / 3</span><button type="button" class="carousel__btn" data-dir="1" aria-label="Next slide" sid="next">›</button></div><div class="carousel__dots" role="tablist" sid="dots"><button type="button" role="tab" aria-selected="false" class="dot" sid="dot-1"></button><button type="button" role="tab" aria-selected="true" class="dot is-active" sid="dot-2"></button><button type="button" role="tab" aria-selected="false" class="dot" sid="dot-4"></button></div></section>
+
+=== base: living-room-thermostat-panel
+context: Smart thermostat panel: a target temperature dial rotated by a CSS variable, a status line with a data-state, a mode radio group, two switches and a schedule in a details element.
+tags: state-in-attributes, aria-state, style-attributes, repeated-siblings, details, pretty-printed
+
+--- before
+<section class="thermo" data-mode="heat" sid="thermo">
+  <header class="thermo__head" sid="th-head">
+    <h2 sid="th-title">Living room</h2>
+    <span class="thermo__status" data-state="heating" sid="status">Heating to 21°</span>
+  </header>
+  <div class="dial" style="--deg: 135deg" role="slider" aria-label="Target temperature" aria-valuemin="10" aria-valuemax="30" aria-valuenow="21" aria-valuetext="21 degrees" tabindex="0" sid="dial"><span class="dial__value" sid="dial-value">21°</span></div>
+  <div class="chips" role="radiogroup" aria-label="Mode" sid="chips">
+    <button type="button" class="chip is-active" role="radio" aria-checked="true" data-mode="heat" sid="chip-heat">Heat</button>
+    <button type="button" class="chip" role="radio" aria-checked="false" data-mode="cool" sid="chip-cool">Cool</button>
+    <button type="button" class="chip" role="radio" aria-checked="false" data-mode="auto" sid="chip-auto">Auto</button>
+  </div>
+  <div class="row" sid="row-eco"><span>Eco mode</span><button type="button" role="switch" aria-checked="false" class="switch" sid="sw-eco"></button></div>
+  <div class="row" sid="row-hold"><span>Hold schedule</span><button type="button" role="switch" aria-checked="true" class="switch is-on" sid="sw-hold"></button></div>
+  <details class="schedule" sid="schedule">
+    <summary sid="sched-sum">Schedule</summary>
+    <ul sid="sched-list">
+      <li sid="sch-1">Weekdays 6:30 am, 21°</li>
+      <li sid="sch-2">Weekdays 9:00 am, 17°</li>
+      <li sid="sch-3">Weekdays 5:30 pm, 21°</li>
+    </ul>
+  </details>
+</section>
+
+--- edit: raise-target-to-22
+kind: style-change, attr-change, text-edit, multi
+actor: user
+note: Turns the dial up one degree: the rotation variable, aria-valuenow, aria-valuetext, the dial label and the status text all change to 22.
+---
+<section class="thermo" data-mode="heat" sid="thermo">
+  <header class="thermo__head" sid="th-head">
+    <h2 sid="th-title">Living room</h2>
+    <span class="thermo__status" data-state="heating" sid="status">Heating to 22°</span>
+  </header>
+  <div class="dial" style="--deg: 150deg" role="slider" aria-label="Target temperature" aria-valuemin="10" aria-valuemax="30" aria-valuenow="22" aria-valuetext="22 degrees" tabindex="0" sid="dial"><span class="dial__value" sid="dial-value">22°</span></div>
+  <div class="chips" role="radiogroup" aria-label="Mode" sid="chips">
+    <button type="button" class="chip is-active" role="radio" aria-checked="true" data-mode="heat" sid="chip-heat">Heat</button>
+    <button type="button" class="chip" role="radio" aria-checked="false" data-mode="cool" sid="chip-cool">Cool</button>
+    <button type="button" class="chip" role="radio" aria-checked="false" data-mode="auto" sid="chip-auto">Auto</button>
+  </div>
+  <div class="row" sid="row-eco"><span>Eco mode</span><button type="button" role="switch" aria-checked="false" class="switch" sid="sw-eco"></button></div>
+  <div class="row" sid="row-hold"><span>Hold schedule</span><button type="button" role="switch" aria-checked="true" class="switch is-on" sid="sw-hold"></button></div>
+  <details class="schedule" sid="schedule">
+    <summary sid="sched-sum">Schedule</summary>
+    <ul sid="sched-list">
+      <li sid="sch-1">Weekdays 6:30 am, 21°</li>
+      <li sid="sch-2">Weekdays 9:00 am, 17°</li>
+      <li sid="sch-3">Weekdays 5:30 pm, 21°</li>
+    </ul>
+  </details>
+</section>
+
+--- edit: switch-to-cool-mode
+kind: attr-change, class-toggle, text-edit
+actor: user
+note: Picks Cool: the root mode changes, the active class and aria-checked move from Heat to Cool, and the status becomes Cooling.
+---
+<section class="thermo" data-mode="cool" sid="thermo">
+  <header class="thermo__head" sid="th-head">
+    <h2 sid="th-title">Living room</h2>
+    <span class="thermo__status" data-state="cooling" sid="status">Cooling to 21°</span>
+  </header>
+  <div class="dial" style="--deg: 135deg" role="slider" aria-label="Target temperature" aria-valuemin="10" aria-valuemax="30" aria-valuenow="21" aria-valuetext="21 degrees" tabindex="0" sid="dial"><span class="dial__value" sid="dial-value">21°</span></div>
+  <div class="chips" role="radiogroup" aria-label="Mode" sid="chips">
+    <button type="button" class="chip" role="radio" aria-checked="false" data-mode="heat" sid="chip-heat">Heat</button>
+    <button type="button" class="chip is-active" role="radio" aria-checked="true" data-mode="cool" sid="chip-cool">Cool</button>
+    <button type="button" class="chip" role="radio" aria-checked="false" data-mode="auto" sid="chip-auto">Auto</button>
+  </div>
+  <div class="row" sid="row-eco"><span>Eco mode</span><button type="button" role="switch" aria-checked="false" class="switch" sid="sw-eco"></button></div>
+  <div class="row" sid="row-hold"><span>Hold schedule</span><button type="button" role="switch" aria-checked="true" class="switch is-on" sid="sw-hold"></button></div>
+  <details class="schedule" sid="schedule">
+    <summary sid="sched-sum">Schedule</summary>
+    <ul sid="sched-list">
+      <li sid="sch-1">Weekdays 6:30 am, 21°</li>
+      <li sid="sch-2">Weekdays 9:00 am, 17°</li>
+      <li sid="sch-3">Weekdays 5:30 pm, 21°</li>
+    </ul>
+  </details>
+</section>
+
+--- edit: turn-on-eco-mode
+kind: attr-change, class-toggle
+actor: user
+note: Turns the Eco mode switch on, so aria-checked becomes true and the switch gets the is-on class.
+---
+<section class="thermo" data-mode="heat" sid="thermo">
+  <header class="thermo__head" sid="th-head">
+    <h2 sid="th-title">Living room</h2>
+    <span class="thermo__status" data-state="heating" sid="status">Heating to 21°</span>
+  </header>
+  <div class="dial" style="--deg: 135deg" role="slider" aria-label="Target temperature" aria-valuemin="10" aria-valuemax="30" aria-valuenow="21" aria-valuetext="21 degrees" tabindex="0" sid="dial"><span class="dial__value" sid="dial-value">21°</span></div>
+  <div class="chips" role="radiogroup" aria-label="Mode" sid="chips">
+    <button type="button" class="chip is-active" role="radio" aria-checked="true" data-mode="heat" sid="chip-heat">Heat</button>
+    <button type="button" class="chip" role="radio" aria-checked="false" data-mode="cool" sid="chip-cool">Cool</button>
+    <button type="button" class="chip" role="radio" aria-checked="false" data-mode="auto" sid="chip-auto">Auto</button>
+  </div>
+  <div class="row" sid="row-eco"><span>Eco mode</span><button type="button" role="switch" aria-checked="true" class="switch is-on" sid="sw-eco"></button></div>
+  <div class="row" sid="row-hold"><span>Hold schedule</span><button type="button" role="switch" aria-checked="true" class="switch is-on" sid="sw-hold"></button></div>
+  <details class="schedule" sid="schedule">
+    <summary sid="sched-sum">Schedule</summary>
+    <ul sid="sched-list">
+      <li sid="sch-1">Weekdays 6:30 am, 21°</li>
+      <li sid="sch-2">Weekdays 9:00 am, 17°</li>
+      <li sid="sch-3">Weekdays 5:30 pm, 21°</li>
+    </ul>
+  </details>
+</section>
+
+--- edit: room-reaches-target
+kind: attr-change, text-edit
+actor: app
+note: The room reaches 21 degrees, so the status state changes from heating to idle and its text changes to At 21°.
+---
+<section class="thermo" data-mode="heat" sid="thermo">
+  <header class="thermo__head" sid="th-head">
+    <h2 sid="th-title">Living room</h2>
+    <span class="thermo__status" data-state="idle" sid="status">At 21°</span>
+  </header>
+  <div class="dial" style="--deg: 135deg" role="slider" aria-label="Target temperature" aria-valuemin="10" aria-valuemax="30" aria-valuenow="21" aria-valuetext="21 degrees" tabindex="0" sid="dial"><span class="dial__value" sid="dial-value">21°</span></div>
+  <div class="chips" role="radiogroup" aria-label="Mode" sid="chips">
+    <button type="button" class="chip is-active" role="radio" aria-checked="true" data-mode="heat" sid="chip-heat">Heat</button>
+    <button type="button" class="chip" role="radio" aria-checked="false" data-mode="cool" sid="chip-cool">Cool</button>
+    <button type="button" class="chip" role="radio" aria-checked="false" data-mode="auto" sid="chip-auto">Auto</button>
+  </div>
+  <div class="row" sid="row-eco"><span>Eco mode</span><button type="button" role="switch" aria-checked="false" class="switch" sid="sw-eco"></button></div>
+  <div class="row" sid="row-hold"><span>Hold schedule</span><button type="button" role="switch" aria-checked="true" class="switch is-on" sid="sw-hold"></button></div>
+  <details class="schedule" sid="schedule">
+    <summary sid="sched-sum">Schedule</summary>
+    <ul sid="sched-list">
+      <li sid="sch-1">Weekdays 6:30 am, 21°</li>
+      <li sid="sch-2">Weekdays 9:00 am, 17°</li>
+      <li sid="sch-3">Weekdays 5:30 pm, 21°</li>
+    </ul>
+  </details>
+</section>
+
+--- edit: agent-open-weekly-schedule
+kind: attr-change, text-edit, insert-element, multi
+actor: agent
+note: An agent opens the schedule, renames its summary to Weekly schedule and adds a weekend entry.
+---
+<section class="thermo" data-mode="heat" sid="thermo">
+  <header class="thermo__head" sid="th-head">
+    <h2 sid="th-title">Living room</h2>
+    <span class="thermo__status" data-state="heating" sid="status">Heating to 21°</span>
+  </header>
+  <div class="dial" style="--deg: 135deg" role="slider" aria-label="Target temperature" aria-valuemin="10" aria-valuemax="30" aria-valuenow="21" aria-valuetext="21 degrees" tabindex="0" sid="dial"><span class="dial__value" sid="dial-value">21°</span></div>
+  <div class="chips" role="radiogroup" aria-label="Mode" sid="chips">
+    <button type="button" class="chip is-active" role="radio" aria-checked="true" data-mode="heat" sid="chip-heat">Heat</button>
+    <button type="button" class="chip" role="radio" aria-checked="false" data-mode="cool" sid="chip-cool">Cool</button>
+    <button type="button" class="chip" role="radio" aria-checked="false" data-mode="auto" sid="chip-auto">Auto</button>
+  </div>
+  <div class="row" sid="row-eco"><span>Eco mode</span><button type="button" role="switch" aria-checked="false" class="switch" sid="sw-eco"></button></div>
+  <div class="row" sid="row-hold"><span>Hold schedule</span><button type="button" role="switch" aria-checked="true" class="switch is-on" sid="sw-hold"></button></div>
+  <details class="schedule" open sid="schedule">
+    <summary sid="sched-sum">Weekly schedule</summary>
+    <ul sid="sched-list">
+      <li sid="sch-1">Weekdays 6:30 am, 21°</li>
+      <li sid="sch-2">Weekdays 9:00 am, 17°</li>
+      <li sid="sch-3">Weekdays 5:30 pm, 21°</li>
+      <li sid="sch-4">Weekends 8:00 am, 20°</li>
+    </ul>
+  </details>
+</section>
+
+--- edit: editor-tighten-deg-variable
+kind: reformat, style-change
+actor: editor
+note: A developer removes the space after the colon in the dial style so it reads --deg:135deg.
+---
+<section class="thermo" data-mode="heat" sid="thermo">
+  <header class="thermo__head" sid="th-head">
+    <h2 sid="th-title">Living room</h2>
+    <span class="thermo__status" data-state="heating" sid="status">Heating to 21°</span>
+  </header>
+  <div class="dial" style="--deg:135deg" role="slider" aria-label="Target temperature" aria-valuemin="10" aria-valuemax="30" aria-valuenow="21" aria-valuetext="21 degrees" tabindex="0" sid="dial"><span class="dial__value" sid="dial-value">21°</span></div>
+  <div class="chips" role="radiogroup" aria-label="Mode" sid="chips">
+    <button type="button" class="chip is-active" role="radio" aria-checked="true" data-mode="heat" sid="chip-heat">Heat</button>
+    <button type="button" class="chip" role="radio" aria-checked="false" data-mode="cool" sid="chip-cool">Cool</button>
+    <button type="button" class="chip" role="radio" aria-checked="false" data-mode="auto" sid="chip-auto">Auto</button>
+  </div>
+  <div class="row" sid="row-eco"><span>Eco mode</span><button type="button" role="switch" aria-checked="false" class="switch" sid="sw-eco"></button></div>
+  <div class="row" sid="row-hold"><span>Hold schedule</span><button type="button" role="switch" aria-checked="true" class="switch is-on" sid="sw-hold"></button></div>
+  <details class="schedule" sid="schedule">
+    <summary sid="sched-sum">Schedule</summary>
+    <ul sid="sched-list">
+      <li sid="sch-1">Weekdays 6:30 am, 21°</li>
+      <li sid="sch-2">Weekdays 9:00 am, 17°</li>
+      <li sid="sch-3">Weekdays 5:30 pm, 21°</li>
+    </ul>
+  </details>
+</section>
+
+--- both: turn-on-eco-mode + room-reaches-target
+<section class="thermo" data-mode="heat" sid="thermo">
+  <header class="thermo__head" sid="th-head">
+    <h2 sid="th-title">Living room</h2>
+    <span class="thermo__status" data-state="idle" sid="status">At 21°</span>
+  </header>
+  <div class="dial" style="--deg: 135deg" role="slider" aria-label="Target temperature" aria-valuemin="10" aria-valuemax="30" aria-valuenow="21" aria-valuetext="21 degrees" tabindex="0" sid="dial"><span class="dial__value" sid="dial-value">21°</span></div>
+  <div class="chips" role="radiogroup" aria-label="Mode" sid="chips">
+    <button type="button" class="chip is-active" role="radio" aria-checked="true" data-mode="heat" sid="chip-heat">Heat</button>
+    <button type="button" class="chip" role="radio" aria-checked="false" data-mode="cool" sid="chip-cool">Cool</button>
+    <button type="button" class="chip" role="radio" aria-checked="false" data-mode="auto" sid="chip-auto">Auto</button>
+  </div>
+  <div class="row" sid="row-eco"><span>Eco mode</span><button type="button" role="switch" aria-checked="true" class="switch is-on" sid="sw-eco"></button></div>
+  <div class="row" sid="row-hold"><span>Hold schedule</span><button type="button" role="switch" aria-checked="true" class="switch is-on" sid="sw-hold"></button></div>
+  <details class="schedule" sid="schedule">
+    <summary sid="sched-sum">Schedule</summary>
+    <ul sid="sched-list">
+      <li sid="sch-1">Weekdays 6:30 am, 21°</li>
+      <li sid="sch-2">Weekdays 9:00 am, 17°</li>
+      <li sid="sch-3">Weekdays 5:30 pm, 21°</li>
+    </ul>
+  </details>
+</section>

@@ -1,0 +1,607 @@
+=== base: saas-plan-comparison-table
+context: A pricing page section with a plan comparison table: three plan columns, five feature rows, bold prices inside cells, check and cross marks, and a footer cell that spans every column. No ids.
+tags: table, column-edit, colspan, inline-formatting, pretty-printed, repeated-siblings
+
+--- before
+<section class="pricing" sid="pricing">
+  <h2 sid="title">Compare plans</h2>
+  <table class="compare" sid="table">
+    <thead>
+      <tr><th scope="col" sid="c-feature">Feature</th><th scope="col" sid="c-free">Free</th><th scope="col" sid="c-team">Team</th><th scope="col" sid="c-biz">Business</th></tr>
+    </thead>
+    <tbody>
+      <tr sid="r-price"><th scope="row">Price per user</th><td sid="price-free">$0</td><td sid="price-team"><strong>$8</strong>/month</td><td sid="price-biz"><strong>$15</strong>/month</td></tr>
+      <tr sid="r-boards"><th scope="row">Boards</th><td>3</td><td>Unlimited</td><td>Unlimited</td></tr>
+      <tr sid="r-history"><th scope="row">Version history</th><td>7 days</td><td>90 days</td><td>1 year</td></tr>
+      <tr sid="r-sso"><th scope="row">Single sign-on</th><td sid="sso-free">✗</td><td sid="sso-team">✗</td><td sid="sso-biz">✓</td></tr>
+      <tr sid="r-support"><th scope="row">Support</th><td>Community</td><td>Email</td><td>Priority email and chat</td></tr>
+    </tbody>
+    <tfoot><tr sid="r-foot"><td colspan="4" sid="foot">Prices exclude tax. <a href="/pricing/faq">Billing questions?</a></td></tr></tfoot>
+  </table>
+</section>
+
+--- edit: drop-free-column
+kind: delete-element, attr-change
+actor: user
+note: Deletes the Free column: the header cell and the first data cell of every row go, and the footer cell now spans 3 columns.
+---
+<section class="pricing" sid="pricing">
+  <h2 sid="title">Compare plans</h2>
+  <table class="compare" sid="table">
+    <thead>
+      <tr><th scope="col" sid="c-feature">Feature</th><th scope="col" sid="c-team">Team</th><th scope="col" sid="c-biz">Business</th></tr>
+    </thead>
+    <tbody>
+      <tr sid="r-price"><th scope="row">Price per user</th><td sid="price-team"><strong>$8</strong>/month</td><td sid="price-biz"><strong>$15</strong>/month</td></tr>
+      <tr sid="r-boards"><th scope="row">Boards</th><td>Unlimited</td><td>Unlimited</td></tr>
+      <tr sid="r-history"><th scope="row">Version history</th><td>90 days</td><td>1 year</td></tr>
+      <tr sid="r-sso"><th scope="row">Single sign-on</th><td sid="sso-team">✗</td><td sid="sso-biz">✓</td></tr>
+      <tr sid="r-support"><th scope="row">Support</th><td>Email</td><td>Priority email and chat</td></tr>
+    </tbody>
+    <tfoot><tr sid="r-foot"><td colspan="3" sid="foot">Prices exclude tax. <a href="/pricing/faq">Billing questions?</a></td></tr></tfoot>
+  </table>
+</section>
+
+--- edit: add-enterprise-column
+kind: insert-element, attr-change
+actor: user
+note: Adds an Enterprise column on the right with a cell in every row, and the footer cell now spans 5 columns.
+---
+<section class="pricing" sid="pricing">
+  <h2 sid="title">Compare plans</h2>
+  <table class="compare" sid="table">
+    <thead>
+      <tr><th scope="col" sid="c-feature">Feature</th><th scope="col" sid="c-free">Free</th><th scope="col" sid="c-team">Team</th><th scope="col" sid="c-biz">Business</th><th scope="col" sid="c-ent">Enterprise</th></tr>
+    </thead>
+    <tbody>
+      <tr sid="r-price"><th scope="row">Price per user</th><td sid="price-free">$0</td><td sid="price-team"><strong>$8</strong>/month</td><td sid="price-biz"><strong>$15</strong>/month</td><td sid="price-ent">Custom</td></tr>
+      <tr sid="r-boards"><th scope="row">Boards</th><td>3</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
+      <tr sid="r-history"><th scope="row">Version history</th><td>7 days</td><td>90 days</td><td>1 year</td><td>Unlimited</td></tr>
+      <tr sid="r-sso"><th scope="row">Single sign-on</th><td sid="sso-free">✗</td><td sid="sso-team">✗</td><td sid="sso-biz">✓</td><td sid="sso-ent">✓</td></tr>
+      <tr sid="r-support"><th scope="row">Support</th><td>Community</td><td>Email</td><td>Priority email and chat</td><td>Dedicated manager</td></tr>
+    </tbody>
+    <tfoot><tr sid="r-foot"><td colspan="5" sid="foot">Prices exclude tax. <a href="/pricing/faq">Billing questions?</a></td></tr></tfoot>
+  </table>
+</section>
+
+--- edit: raise-team-price
+kind: text-edit
+actor: user
+note: Changes the Team price from $8 to $9.
+---
+<section class="pricing" sid="pricing">
+  <h2 sid="title">Compare plans</h2>
+  <table class="compare" sid="table">
+    <thead>
+      <tr><th scope="col" sid="c-feature">Feature</th><th scope="col" sid="c-free">Free</th><th scope="col" sid="c-team">Team</th><th scope="col" sid="c-biz">Business</th></tr>
+    </thead>
+    <tbody>
+      <tr sid="r-price"><th scope="row">Price per user</th><td sid="price-free">$0</td><td sid="price-team"><strong>$9</strong>/month</td><td sid="price-biz"><strong>$15</strong>/month</td></tr>
+      <tr sid="r-boards"><th scope="row">Boards</th><td>3</td><td>Unlimited</td><td>Unlimited</td></tr>
+      <tr sid="r-history"><th scope="row">Version history</th><td>7 days</td><td>90 days</td><td>1 year</td></tr>
+      <tr sid="r-sso"><th scope="row">Single sign-on</th><td sid="sso-free">✗</td><td sid="sso-team">✗</td><td sid="sso-biz">✓</td></tr>
+      <tr sid="r-support"><th scope="row">Support</th><td>Community</td><td>Email</td><td>Priority email and chat</td></tr>
+    </tbody>
+    <tfoot><tr sid="r-foot"><td colspan="4" sid="foot">Prices exclude tax. <a href="/pricing/faq">Billing questions?</a></td></tr></tfoot>
+  </table>
+</section>
+
+--- edit: drag-support-up
+kind: reorder
+actor: user
+note: Drags the Support row up so it sits right under the price row.
+---
+<section class="pricing" sid="pricing">
+  <h2 sid="title">Compare plans</h2>
+  <table class="compare" sid="table">
+    <thead>
+      <tr><th scope="col" sid="c-feature">Feature</th><th scope="col" sid="c-free">Free</th><th scope="col" sid="c-team">Team</th><th scope="col" sid="c-biz">Business</th></tr>
+    </thead>
+    <tbody>
+      <tr sid="r-price"><th scope="row">Price per user</th><td sid="price-free">$0</td><td sid="price-team"><strong>$8</strong>/month</td><td sid="price-biz"><strong>$15</strong>/month</td></tr>
+      <tr sid="r-support"><th scope="row">Support</th><td>Community</td><td>Email</td><td>Priority email and chat</td></tr>
+      <tr sid="r-boards"><th scope="row">Boards</th><td>3</td><td>Unlimited</td><td>Unlimited</td></tr>
+      <tr sid="r-history"><th scope="row">Version history</th><td>7 days</td><td>90 days</td><td>1 year</td></tr>
+      <tr sid="r-sso"><th scope="row">Single sign-on</th><td sid="sso-free">✗</td><td sid="sso-team">✗</td><td sid="sso-biz">✓</td></tr>
+    </tbody>
+    <tfoot><tr sid="r-foot"><td colspan="4" sid="foot">Prices exclude tax. <a href="/pricing/faq">Billing questions?</a></td></tr></tfoot>
+  </table>
+</section>
+
+--- edit: agent-accessible-table
+kind: multi, insert-element, attr-change
+actor: agent
+note: An AI agent adds a caption and a column group, marks the Team header as featured, and wraps the check and cross marks in labelled spans.
+---
+<section class="pricing" sid="pricing">
+  <h2 sid="title">Compare plans</h2>
+  <table class="compare" sid="table">
+    <caption>Plan features and prices</caption>
+    <colgroup><col><col><col class="featured"><col></colgroup>
+    <thead>
+      <tr><th scope="col" sid="c-feature">Feature</th><th scope="col" sid="c-free">Free</th><th scope="col" class="featured" sid="c-team">Team</th><th scope="col" sid="c-biz">Business</th></tr>
+    </thead>
+    <tbody>
+      <tr sid="r-price"><th scope="row">Price per user</th><td sid="price-free">$0</td><td sid="price-team"><strong>$8</strong>/month</td><td sid="price-biz"><strong>$15</strong>/month</td></tr>
+      <tr sid="r-boards"><th scope="row">Boards</th><td>3</td><td>Unlimited</td><td>Unlimited</td></tr>
+      <tr sid="r-history"><th scope="row">Version history</th><td>7 days</td><td>90 days</td><td>1 year</td></tr>
+      <tr sid="r-sso"><th scope="row">Single sign-on</th><td sid="sso-free"><span class="no" aria-label="Not included">✗</span></td><td sid="sso-team"><span class="no" aria-label="Not included">✗</span></td><td sid="sso-biz"><span class="yes" aria-label="Included">✓</span></td></tr>
+      <tr sid="r-support"><th scope="row">Support</th><td>Community</td><td>Email</td><td>Priority email and chat</td></tr>
+    </tbody>
+    <tfoot><tr sid="r-foot"><td colspan="4" sid="foot">Prices exclude tax. <a href="/pricing/faq">Billing questions?</a></td></tr></tfoot>
+  </table>
+</section>
+
+--- edit: editor-dollar-to-euro
+kind: text-edit
+actor: editor
+note: Find and replace turns every "$" into "€" for the European site.
+---
+<section class="pricing" sid="pricing">
+  <h2 sid="title">Compare plans</h2>
+  <table class="compare" sid="table">
+    <thead>
+      <tr><th scope="col" sid="c-feature">Feature</th><th scope="col" sid="c-free">Free</th><th scope="col" sid="c-team">Team</th><th scope="col" sid="c-biz">Business</th></tr>
+    </thead>
+    <tbody>
+      <tr sid="r-price"><th scope="row">Price per user</th><td sid="price-free">€0</td><td sid="price-team"><strong>€8</strong>/month</td><td sid="price-biz"><strong>€15</strong>/month</td></tr>
+      <tr sid="r-boards"><th scope="row">Boards</th><td>3</td><td>Unlimited</td><td>Unlimited</td></tr>
+      <tr sid="r-history"><th scope="row">Version history</th><td>7 days</td><td>90 days</td><td>1 year</td></tr>
+      <tr sid="r-sso"><th scope="row">Single sign-on</th><td sid="sso-free">✗</td><td sid="sso-team">✗</td><td sid="sso-biz">✓</td></tr>
+      <tr sid="r-support"><th scope="row">Support</th><td>Community</td><td>Email</td><td>Priority email and chat</td></tr>
+    </tbody>
+    <tfoot><tr sid="r-foot"><td colspan="4" sid="foot">Prices exclude tax. <a href="/pricing/faq">Billing questions?</a></td></tr></tfoot>
+  </table>
+</section>
+
+--- both: drag-support-up + raise-team-price
+<section class="pricing" sid="pricing">
+  <h2 sid="title">Compare plans</h2>
+  <table class="compare" sid="table">
+    <thead>
+      <tr><th scope="col" sid="c-feature">Feature</th><th scope="col" sid="c-free">Free</th><th scope="col" sid="c-team">Team</th><th scope="col" sid="c-biz">Business</th></tr>
+    </thead>
+    <tbody>
+      <tr sid="r-price"><th scope="row">Price per user</th><td sid="price-free">$0</td><td sid="price-team"><strong>$9</strong>/month</td><td sid="price-biz"><strong>$15</strong>/month</td></tr>
+      <tr sid="r-support"><th scope="row">Support</th><td>Community</td><td>Email</td><td>Priority email and chat</td></tr>
+      <tr sid="r-boards"><th scope="row">Boards</th><td>3</td><td>Unlimited</td><td>Unlimited</td></tr>
+      <tr sid="r-history"><th scope="row">Version history</th><td>7 days</td><td>90 days</td><td>1 year</td></tr>
+      <tr sid="r-sso"><th scope="row">Single sign-on</th><td sid="sso-free">✗</td><td sid="sso-team">✗</td><td sid="sso-biz">✓</td></tr>
+    </tbody>
+    <tfoot><tr sid="r-foot"><td colspan="4" sid="foot">Prices exclude tax. <a href="/pricing/faq">Billing questions?</a></td></tr></tfoot>
+  </table>
+</section>
+
+=== base: river-festival-schedule
+context: A festival schedule table saved on one line: time rows by stage columns, a workshop cell that spans two rows, two identical "Open mic" cells and inline bold and italic. No ids.
+tags: table, rowspan, compact, no-whitespace, identical-siblings, inline-formatting
+
+--- before
+<div class="schedule" sid="schedule"><h2 sid="title">Saturday on the river stages</h2><table sid="table"><thead><tr><th>Time</th><th>Main stage</th><th>Barge stage</th></tr></thead><tbody><tr sid="r-1200"><th>12:00</th><td sid="c-1200-main"><strong>Hollow Pines</strong> <em>folk</em></td><td sid="c-1200-barge">Mira Salt</td></tr><tr sid="r-1300"><th>13:00</th><td sid="c-1300-main">Tide Tables</td><td rowspan="2" sid="c-1300-barge">River choir workshop <small>(13:00 to 15:00)</small></td></tr><tr sid="r-1400"><th>14:00</th><td sid="c-1400-main">The Late Ferries</td></tr><tr sid="r-1500"><th>15:00</th><td sid="c-1500-main"><strong>Anja Kowal</strong> <em>solo</em></td><td sid="c-1500-barge">Open mic</td></tr><tr sid="r-1600"><th>16:00</th><td sid="c-1600-main">Headliner TBA</td><td sid="c-1600-barge">Open mic</td></tr></tbody></table><p class="legend" sid="legend">Times are local. Set changes may occur.</p></div>
+
+--- edit: add-closing-row
+kind: insert-element
+actor: user
+note: Adds a 17:00 row at the bottom for the closing acts.
+---
+<div class="schedule" sid="schedule"><h2 sid="title">Saturday on the river stages</h2><table sid="table"><thead><tr><th>Time</th><th>Main stage</th><th>Barge stage</th></tr></thead><tbody><tr sid="r-1200"><th>12:00</th><td sid="c-1200-main"><strong>Hollow Pines</strong> <em>folk</em></td><td sid="c-1200-barge">Mira Salt</td></tr><tr sid="r-1300"><th>13:00</th><td sid="c-1300-main">Tide Tables</td><td rowspan="2" sid="c-1300-barge">River choir workshop <small>(13:00 to 15:00)</small></td></tr><tr sid="r-1400"><th>14:00</th><td sid="c-1400-main">The Late Ferries</td></tr><tr sid="r-1500"><th>15:00</th><td sid="c-1500-main"><strong>Anja Kowal</strong> <em>solo</em></td><td sid="c-1500-barge">Open mic</td></tr><tr sid="r-1600"><th>16:00</th><td sid="c-1600-main">Headliner TBA</td><td sid="c-1600-barge">Open mic</td></tr><tr sid="r-1700"><th>17:00</th><td sid="c-1700-main"><strong>Salt &amp; Sparrow</strong> <em>headline set</em></td><td sid="c-1700-barge">Closing DJ</td></tr></tbody></table><p class="legend" sid="legend">Times are local. Set changes may occur.</p></div>
+
+--- edit: stretch-choir-workshop
+kind: attr-change, delete-element, text-edit
+actor: user
+note: Stretches the choir workshop to three rows, which removes the barge stage cell from the 15:00 row and changes the end time in the small text.
+---
+<div class="schedule" sid="schedule"><h2 sid="title">Saturday on the river stages</h2><table sid="table"><thead><tr><th>Time</th><th>Main stage</th><th>Barge stage</th></tr></thead><tbody><tr sid="r-1200"><th>12:00</th><td sid="c-1200-main"><strong>Hollow Pines</strong> <em>folk</em></td><td sid="c-1200-barge">Mira Salt</td></tr><tr sid="r-1300"><th>13:00</th><td sid="c-1300-main">Tide Tables</td><td rowspan="3" sid="c-1300-barge">River choir workshop <small>(13:00 to 16:00)</small></td></tr><tr sid="r-1400"><th>14:00</th><td sid="c-1400-main">The Late Ferries</td></tr><tr sid="r-1500"><th>15:00</th><td sid="c-1500-main"><strong>Anja Kowal</strong> <em>solo</em></td></tr><tr sid="r-1600"><th>16:00</th><td sid="c-1600-main">Headliner TBA</td><td sid="c-1600-barge">Open mic</td></tr></tbody></table><p class="legend" sid="legend">Times are local. Set changes may occur.</p></div>
+
+--- edit: swap-main-stage-acts
+kind: move-cross-parent
+actor: user
+note: Swaps the headliner slots: drags the 15:00 act into the 12:00 row and the 12:00 act into the 15:00 row.
+---
+<div class="schedule" sid="schedule"><h2 sid="title">Saturday on the river stages</h2><table sid="table"><thead><tr><th>Time</th><th>Main stage</th><th>Barge stage</th></tr></thead><tbody><tr sid="r-1200"><th>12:00</th><td sid="c-1500-main"><strong>Anja Kowal</strong> <em>solo</em></td><td sid="c-1200-barge">Mira Salt</td></tr><tr sid="r-1300"><th>13:00</th><td sid="c-1300-main">Tide Tables</td><td rowspan="2" sid="c-1300-barge">River choir workshop <small>(13:00 to 15:00)</small></td></tr><tr sid="r-1400"><th>14:00</th><td sid="c-1400-main">The Late Ferries</td></tr><tr sid="r-1500"><th>15:00</th><td sid="c-1200-main"><strong>Hollow Pines</strong> <em>folk</em></td><td sid="c-1500-barge">Open mic</td></tr><tr sid="r-1600"><th>16:00</th><td sid="c-1600-main">Headliner TBA</td><td sid="c-1600-barge">Open mic</td></tr></tbody></table><p class="legend" sid="legend">Times are local. Set changes may occur.</p></div>
+
+--- edit: annotate-last-open-mic
+kind: text-edit
+actor: user
+note: Adds "(sign up at the bar)" to the 16:00 Open mic cell. The 15:00 cell has exactly the same text.
+---
+<div class="schedule" sid="schedule"><h2 sid="title">Saturday on the river stages</h2><table sid="table"><thead><tr><th>Time</th><th>Main stage</th><th>Barge stage</th></tr></thead><tbody><tr sid="r-1200"><th>12:00</th><td sid="c-1200-main"><strong>Hollow Pines</strong> <em>folk</em></td><td sid="c-1200-barge">Mira Salt</td></tr><tr sid="r-1300"><th>13:00</th><td sid="c-1300-main">Tide Tables</td><td rowspan="2" sid="c-1300-barge">River choir workshop <small>(13:00 to 15:00)</small></td></tr><tr sid="r-1400"><th>14:00</th><td sid="c-1400-main">The Late Ferries</td></tr><tr sid="r-1500"><th>15:00</th><td sid="c-1500-main"><strong>Anja Kowal</strong> <em>solo</em></td><td sid="c-1500-barge">Open mic</td></tr><tr sid="r-1600"><th>16:00</th><td sid="c-1600-main">Headliner TBA</td><td sid="c-1600-barge">Open mic <small>(sign up at the bar)</small></td></tr></tbody></table><p class="legend" sid="legend">Times are local. Set changes may occur.</p></div>
+
+--- edit: agent-table-semantics
+kind: multi, attr-change, insert-element
+actor: agent
+note: An AI agent adds a caption, scope attributes to every header cell and a note role to the legend.
+---
+<div class="schedule" sid="schedule"><h2 sid="title">Saturday on the river stages</h2><table sid="table"><caption>Saturday schedule</caption><thead><tr><th scope="col">Time</th><th scope="col">Main stage</th><th scope="col">Barge stage</th></tr></thead><tbody><tr sid="r-1200"><th scope="row">12:00</th><td sid="c-1200-main"><strong>Hollow Pines</strong> <em>folk</em></td><td sid="c-1200-barge">Mira Salt</td></tr><tr sid="r-1300"><th scope="row">13:00</th><td sid="c-1300-main">Tide Tables</td><td rowspan="2" sid="c-1300-barge">River choir workshop <small>(13:00 to 15:00)</small></td></tr><tr sid="r-1400"><th scope="row">14:00</th><td sid="c-1400-main">The Late Ferries</td></tr><tr sid="r-1500"><th scope="row">15:00</th><td sid="c-1500-main"><strong>Anja Kowal</strong> <em>solo</em></td><td sid="c-1500-barge">Open mic</td></tr><tr sid="r-1600"><th scope="row">16:00</th><td sid="c-1600-main">Headliner TBA</td><td sid="c-1600-barge">Open mic</td></tr></tbody></table><p class="legend" sid="legend" role="note">Times are local. Set changes may occur.</p></div>
+
+--- edit: editor-twelve-hour-clock
+kind: text-edit
+actor: editor
+note: A person switches every time from 24-hour to 12-hour style, in the row headers and in the choir note.
+---
+<div class="schedule" sid="schedule"><h2 sid="title">Saturday on the river stages</h2><table sid="table"><thead><tr><th>Time</th><th>Main stage</th><th>Barge stage</th></tr></thead><tbody><tr sid="r-1200"><th>12 pm</th><td sid="c-1200-main"><strong>Hollow Pines</strong> <em>folk</em></td><td sid="c-1200-barge">Mira Salt</td></tr><tr sid="r-1300"><th>1 pm</th><td sid="c-1300-main">Tide Tables</td><td rowspan="2" sid="c-1300-barge">River choir workshop <small>(1 pm to 3 pm)</small></td></tr><tr sid="r-1400"><th>2 pm</th><td sid="c-1400-main">The Late Ferries</td></tr><tr sid="r-1500"><th>3 pm</th><td sid="c-1500-main"><strong>Anja Kowal</strong> <em>solo</em></td><td sid="c-1500-barge">Open mic</td></tr><tr sid="r-1600"><th>4 pm</th><td sid="c-1600-main">Headliner TBA</td><td sid="c-1600-barge">Open mic</td></tr></tbody></table><p class="legend" sid="legend">Times are local. Set changes may occur.</p></div>
+
+--- both: add-closing-row + annotate-last-open-mic
+<div class="schedule" sid="schedule"><h2 sid="title">Saturday on the river stages</h2><table sid="table"><thead><tr><th>Time</th><th>Main stage</th><th>Barge stage</th></tr></thead><tbody><tr sid="r-1200"><th>12:00</th><td sid="c-1200-main"><strong>Hollow Pines</strong> <em>folk</em></td><td sid="c-1200-barge">Mira Salt</td></tr><tr sid="r-1300"><th>13:00</th><td sid="c-1300-main">Tide Tables</td><td rowspan="2" sid="c-1300-barge">River choir workshop <small>(13:00 to 15:00)</small></td></tr><tr sid="r-1400"><th>14:00</th><td sid="c-1400-main">The Late Ferries</td></tr><tr sid="r-1500"><th>15:00</th><td sid="c-1500-main"><strong>Anja Kowal</strong> <em>solo</em></td><td sid="c-1500-barge">Open mic</td></tr><tr sid="r-1600"><th>16:00</th><td sid="c-1600-main">Headliner TBA</td><td sid="c-1600-barge">Open mic <small>(sign up at the bar)</small></td></tr><tr sid="r-1700"><th>17:00</th><td sid="c-1700-main"><strong>Salt &amp; Sparrow</strong> <em>headline set</em></td><td sid="c-1700-barge">Closing DJ</td></tr></tbody></table><p class="legend" sid="legend">Times are local. Set changes may occur.</p></div>
+
+=== base: week-46-timesheet
+context: A weekly timesheet table with a total column, a column totals row and a grand total, plus an overtime note. Every figure that is a sum depends on the others. No ids.
+tags: table, derived-values, totals, pretty-printed, repeated-siblings
+
+--- before
+<section class="timesheet" sid="ts">
+  <h2 sid="title">Timesheet, week 46</h2>
+  <table sid="table">
+    <thead><tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Total</th></tr></thead>
+    <tbody>
+      <tr sid="r-ana"><th>Ana Ruiz</th><td>8</td><td>8</td><td>6</td><td class="total">22</td></tr>
+      <tr sid="r-bo"><th>Bo Lindqvist</th><td>8</td><td>0</td><td>8</td><td class="total">16</td></tr>
+      <tr sid="r-cy"><th>Cyrus Daneshvar</th><td>7.5</td><td>8</td><td>8</td><td class="total">23.5</td></tr>
+    </tbody>
+    <tfoot><tr sid="r-all"><th>All staff</th><td class="col-total">23.5</td><td class="col-total">16</td><td class="col-total">22</td><td class="grand">61.5</td></tr></tfoot>
+  </table>
+  <p class="note" sid="note">Overtime starts after <strong>40</strong> hours in a week.</p>
+</section>
+
+--- edit: bo-works-tuesday
+kind: text-edit
+actor: user
+note: Changes Bo's Tuesday from 0 to 6 hours. His total, the Tuesday column total and the grand total follow.
+---
+<section class="timesheet" sid="ts">
+  <h2 sid="title">Timesheet, week 46</h2>
+  <table sid="table">
+    <thead><tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Total</th></tr></thead>
+    <tbody>
+      <tr sid="r-ana"><th>Ana Ruiz</th><td>8</td><td>8</td><td>6</td><td class="total">22</td></tr>
+      <tr sid="r-bo"><th>Bo Lindqvist</th><td>8</td><td>6</td><td>8</td><td class="total">22</td></tr>
+      <tr sid="r-cy"><th>Cyrus Daneshvar</th><td>7.5</td><td>8</td><td>8</td><td class="total">23.5</td></tr>
+    </tbody>
+    <tfoot><tr sid="r-all"><th>All staff</th><td class="col-total">23.5</td><td class="col-total">22</td><td class="col-total">22</td><td class="grand">67.5</td></tr></tfoot>
+  </table>
+  <p class="note" sid="note">Overtime starts after <strong>40</strong> hours in a week.</p>
+</section>
+
+--- edit: ana-full-wednesday
+kind: text-edit
+actor: user
+note: Changes Ana's Wednesday from 6 to 8 hours. Her total, the Wednesday column total and the grand total follow.
+---
+<section class="timesheet" sid="ts">
+  <h2 sid="title">Timesheet, week 46</h2>
+  <table sid="table">
+    <thead><tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Total</th></tr></thead>
+    <tbody>
+      <tr sid="r-ana"><th>Ana Ruiz</th><td>8</td><td>8</td><td>8</td><td class="total">24</td></tr>
+      <tr sid="r-bo"><th>Bo Lindqvist</th><td>8</td><td>0</td><td>8</td><td class="total">16</td></tr>
+      <tr sid="r-cy"><th>Cyrus Daneshvar</th><td>7.5</td><td>8</td><td>8</td><td class="total">23.5</td></tr>
+    </tbody>
+    <tfoot><tr sid="r-all"><th>All staff</th><td class="col-total">23.5</td><td class="col-total">16</td><td class="col-total">24</td><td class="grand">63.5</td></tr></tfoot>
+  </table>
+  <p class="note" sid="note">Overtime starts after <strong>40</strong> hours in a week.</p>
+</section>
+
+--- edit: add-dev-row
+kind: insert-element, text-edit
+actor: user
+note: Adds a new row for Dev Patel with 4 hours on each day. All three column totals and the grand total change.
+---
+<section class="timesheet" sid="ts">
+  <h2 sid="title">Timesheet, week 46</h2>
+  <table sid="table">
+    <thead><tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Total</th></tr></thead>
+    <tbody>
+      <tr sid="r-ana"><th>Ana Ruiz</th><td>8</td><td>8</td><td>6</td><td class="total">22</td></tr>
+      <tr sid="r-bo"><th>Bo Lindqvist</th><td>8</td><td>0</td><td>8</td><td class="total">16</td></tr>
+      <tr sid="r-cy"><th>Cyrus Daneshvar</th><td>7.5</td><td>8</td><td>8</td><td class="total">23.5</td></tr>
+      <tr sid="r-dev"><th>Dev Patel</th><td>4</td><td>4</td><td>4</td><td class="total">12</td></tr>
+    </tbody>
+    <tfoot><tr sid="r-all"><th>All staff</th><td class="col-total">27.5</td><td class="col-total">20</td><td class="col-total">26</td><td class="grand">73.5</td></tr></tfoot>
+  </table>
+  <p class="note" sid="note">Overtime starts after <strong>40</strong> hours in a week.</p>
+</section>
+
+--- edit: lower-overtime-limit
+kind: text-edit
+actor: user
+note: Changes the overtime limit in the note from 40 to 38 hours.
+---
+<section class="timesheet" sid="ts">
+  <h2 sid="title">Timesheet, week 46</h2>
+  <table sid="table">
+    <thead><tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Total</th></tr></thead>
+    <tbody>
+      <tr sid="r-ana"><th>Ana Ruiz</th><td>8</td><td>8</td><td>6</td><td class="total">22</td></tr>
+      <tr sid="r-bo"><th>Bo Lindqvist</th><td>8</td><td>0</td><td>8</td><td class="total">16</td></tr>
+      <tr sid="r-cy"><th>Cyrus Daneshvar</th><td>7.5</td><td>8</td><td>8</td><td class="total">23.5</td></tr>
+    </tbody>
+    <tfoot><tr sid="r-all"><th>All staff</th><td class="col-total">23.5</td><td class="col-total">16</td><td class="col-total">22</td><td class="grand">61.5</td></tr></tfoot>
+  </table>
+  <p class="note" sid="note">Overtime starts after <strong>38</strong> hours in a week.</p>
+</section>
+
+--- edit: agent-add-thursday
+kind: insert-element, text-edit
+actor: agent
+note: An AI agent adds a Thursday column with hours for each person, and recomputes the row totals and the grand total.
+---
+<section class="timesheet" sid="ts">
+  <h2 sid="title">Timesheet, week 46</h2>
+  <table sid="table">
+    <thead><tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Total</th></tr></thead>
+    <tbody>
+      <tr sid="r-ana"><th>Ana Ruiz</th><td>8</td><td>8</td><td>6</td><td>8</td><td class="total">30</td></tr>
+      <tr sid="r-bo"><th>Bo Lindqvist</th><td>8</td><td>0</td><td>8</td><td>0</td><td class="total">16</td></tr>
+      <tr sid="r-cy"><th>Cyrus Daneshvar</th><td>7.5</td><td>8</td><td>8</td><td>8</td><td class="total">31.5</td></tr>
+    </tbody>
+    <tfoot><tr sid="r-all"><th>All staff</th><td class="col-total">23.5</td><td class="col-total">16</td><td class="col-total">22</td><td class="col-total">16</td><td class="grand">77.5</td></tr></tfoot>
+  </table>
+  <p class="note" sid="note">Overtime starts after <strong>40</strong> hours in a week.</p>
+</section>
+
+--- edit: editor-sort-by-total
+kind: reorder
+actor: editor
+note: A person sorts the three staff rows by total hours, highest first, in the source file.
+---
+<section class="timesheet" sid="ts">
+  <h2 sid="title">Timesheet, week 46</h2>
+  <table sid="table">
+    <thead><tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Total</th></tr></thead>
+    <tbody>
+      <tr sid="r-cy"><th>Cyrus Daneshvar</th><td>7.5</td><td>8</td><td>8</td><td class="total">23.5</td></tr>
+      <tr sid="r-ana"><th>Ana Ruiz</th><td>8</td><td>8</td><td>6</td><td class="total">22</td></tr>
+      <tr sid="r-bo"><th>Bo Lindqvist</th><td>8</td><td>0</td><td>8</td><td class="total">16</td></tr>
+    </tbody>
+    <tfoot><tr sid="r-all"><th>All staff</th><td class="col-total">23.5</td><td class="col-total">16</td><td class="col-total">22</td><td class="grand">61.5</td></tr></tfoot>
+  </table>
+  <p class="note" sid="note">Overtime starts after <strong>40</strong> hours in a week.</p>
+</section>
+
+--- both: lower-overtime-limit + bo-works-tuesday
+<section class="timesheet" sid="ts">
+  <h2 sid="title">Timesheet, week 46</h2>
+  <table sid="table">
+    <thead><tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Total</th></tr></thead>
+    <tbody>
+      <tr sid="r-ana"><th>Ana Ruiz</th><td>8</td><td>8</td><td>6</td><td class="total">22</td></tr>
+      <tr sid="r-bo"><th>Bo Lindqvist</th><td>8</td><td>6</td><td>8</td><td class="total">22</td></tr>
+      <tr sid="r-cy"><th>Cyrus Daneshvar</th><td>7.5</td><td>8</td><td>8</td><td class="total">23.5</td></tr>
+    </tbody>
+    <tfoot><tr sid="r-all"><th>All staff</th><td class="col-total">23.5</td><td class="col-total">22</td><td class="col-total">22</td><td class="grand">67.5</td></tr></tfoot>
+  </table>
+  <p class="note" sid="note">Overtime starts after <strong>38</strong> hours in a week.</p>
+</section>
+
+=== base: bike-shop-price-table
+context: A workshop price table pasted from a CMS without thead or tbody tags, so the HTML parser adds a tbody. Two services share the same price. No ids.
+tags: table, parser-hostile, compact, identical-siblings, no-whitespace
+
+--- before
+<div class="price-list" sid="list"><h3 sid="title">Workshop prices</h3><table class="prices" sid="table"><caption>Labour only, parts extra</caption><colgroup><col><col class="price-col"></colgroup><tr><th>Service</th><th>Price</th></tr><tr sid="r-puncture"><td>Puncture repair</td><td>£8</td></tr><tr sid="r-brake"><td>Brake adjustment</td><td>£12</td></tr><tr sid="r-gear"><td>Gear tune</td><td>£15</td></tr><tr sid="r-service"><td>Full service</td><td>£55</td></tr><tr sid="r-wheel"><td>Wheel true</td><td>£15</td></tr></table><p class="small" sid="note">Prices include <abbr title="Value Added Tax">VAT</abbr>.</p></div>
+
+--- edit: sort-by-price
+kind: reorder
+actor: user
+note: Sorts the table by price: the full service row moves below the wheel true row.
+---
+<div class="price-list" sid="list"><h3 sid="title">Workshop prices</h3><table class="prices" sid="table"><caption>Labour only, parts extra</caption><colgroup><col><col class="price-col"></colgroup><tr><th>Service</th><th>Price</th></tr><tr sid="r-puncture"><td>Puncture repair</td><td>£8</td></tr><tr sid="r-brake"><td>Brake adjustment</td><td>£12</td></tr><tr sid="r-gear"><td>Gear tune</td><td>£15</td></tr><tr sid="r-wheel"><td>Wheel true</td><td>£15</td></tr><tr sid="r-service"><td>Full service</td><td>£55</td></tr></table><p class="small" sid="note">Prices include <abbr title="Value Added Tax">VAT</abbr>.</p></div>
+
+--- edit: raise-gear-tune
+kind: text-edit
+actor: user
+note: Raises the gear tune from £15 to £18. The wheel true row still says £15.
+---
+<div class="price-list" sid="list"><h3 sid="title">Workshop prices</h3><table class="prices" sid="table"><caption>Labour only, parts extra</caption><colgroup><col><col class="price-col"></colgroup><tr><th>Service</th><th>Price</th></tr><tr sid="r-puncture"><td>Puncture repair</td><td>£8</td></tr><tr sid="r-brake"><td>Brake adjustment</td><td>£12</td></tr><tr sid="r-gear"><td>Gear tune</td><td>£18</td></tr><tr sid="r-service"><td>Full service</td><td>£55</td></tr><tr sid="r-wheel"><td>Wheel true</td><td>£15</td></tr></table><p class="small" sid="note">Prices include <abbr title="Value Added Tax">VAT</abbr>.</p></div>
+
+--- edit: add-time-column
+kind: insert-element
+actor: user
+note: Adds a Time column: a header cell, a cell on every row and a third col element.
+---
+<div class="price-list" sid="list"><h3 sid="title">Workshop prices</h3><table class="prices" sid="table"><caption>Labour only, parts extra</caption><colgroup><col><col class="price-col"><col></colgroup><tr><th>Service</th><th>Price</th><th>Time</th></tr><tr sid="r-puncture"><td>Puncture repair</td><td>£8</td><td>15 min</td></tr><tr sid="r-brake"><td>Brake adjustment</td><td>£12</td><td>20 min</td></tr><tr sid="r-gear"><td>Gear tune</td><td>£15</td><td>30 min</td></tr><tr sid="r-service"><td>Full service</td><td>£55</td><td>3 hours</td></tr><tr sid="r-wheel"><td>Wheel true</td><td>£15</td><td>30 min</td></tr></table><p class="small" sid="note">Prices include <abbr title="Value Added Tax">VAT</abbr>.</p></div>
+
+--- edit: delete-wheel-true
+kind: delete-element
+actor: user
+note: Deletes the "Wheel true" row.
+---
+<div class="price-list" sid="list"><h3 sid="title">Workshop prices</h3><table class="prices" sid="table"><caption>Labour only, parts extra</caption><colgroup><col><col class="price-col"></colgroup><tr><th>Service</th><th>Price</th></tr><tr sid="r-puncture"><td>Puncture repair</td><td>£8</td></tr><tr sid="r-brake"><td>Brake adjustment</td><td>£12</td></tr><tr sid="r-gear"><td>Gear tune</td><td>£15</td></tr><tr sid="r-service"><td>Full service</td><td>£55</td></tr></table><p class="small" sid="note">Prices include <abbr title="Value Added Tax">VAT</abbr>.</p></div>
+
+--- edit: agent-explicit-thead
+kind: restructure, wrap, attr-change
+actor: agent
+note: An AI agent writes out the table sections the CMS left out: the header row goes into a thead, the rest into a tbody, and header cells get a scope.
+---
+<div class="price-list" sid="list"><h3 sid="title">Workshop prices</h3><table class="prices" sid="table"><caption>Labour only, parts extra</caption><colgroup><col><col class="price-col"></colgroup><thead><tr><th scope="col">Service</th><th scope="col">Price</th></tr></thead><tbody><tr sid="r-puncture"><td>Puncture repair</td><td>£8</td></tr><tr sid="r-brake"><td>Brake adjustment</td><td>£12</td></tr><tr sid="r-gear"><td>Gear tune</td><td>£15</td></tr><tr sid="r-service"><td>Full service</td><td>£55</td></tr><tr sid="r-wheel"><td>Wheel true</td><td>£15</td></tr></tbody></table><p class="small" sid="note">Prices include <abbr title="Value Added Tax">VAT</abbr>.</p></div>
+
+--- edit: editor-add-pence
+kind: text-edit
+actor: editor
+note: A person adds ".00" to every price with a regular expression.
+---
+<div class="price-list" sid="list"><h3 sid="title">Workshop prices</h3><table class="prices" sid="table"><caption>Labour only, parts extra</caption><colgroup><col><col class="price-col"></colgroup><tr><th>Service</th><th>Price</th></tr><tr sid="r-puncture"><td>Puncture repair</td><td>£8.00</td></tr><tr sid="r-brake"><td>Brake adjustment</td><td>£12.00</td></tr><tr sid="r-gear"><td>Gear tune</td><td>£15.00</td></tr><tr sid="r-service"><td>Full service</td><td>£55.00</td></tr><tr sid="r-wheel"><td>Wheel true</td><td>£15.00</td></tr></table><p class="small" sid="note">Prices include <abbr title="Value Added Tax">VAT</abbr>.</p></div>
+
+--- both: raise-gear-tune + delete-wheel-true
+<div class="price-list" sid="list"><h3 sid="title">Workshop prices</h3><table class="prices" sid="table"><caption>Labour only, parts extra</caption><colgroup><col><col class="price-col"></colgroup><tr><th>Service</th><th>Price</th></tr><tr sid="r-puncture"><td>Puncture repair</td><td>£8</td></tr><tr sid="r-brake"><td>Brake adjustment</td><td>£12</td></tr><tr sid="r-gear"><td>Gear tune</td><td>£18</td></tr><tr sid="r-service"><td>Full service</td><td>£55</td></tr></table><p class="small" sid="note">Prices include <abbr title="Value Added Tax">VAT</abbr>.</p></div>
+
+=== base: chemistry-gradebook-grid
+context: A gradebook table: students by assessments, a maximum-marks row, a percentage column and a class mean row. Two students have the same marks. No ids.
+tags: table, derived-values, identical-siblings, column-move, pretty-printed
+
+--- before
+<div class="gradebook" sid="gb">
+  <h2 sid="title">Year 9 Chemistry, term 1</h2>
+  <table sid="table">
+    <thead>
+      <tr><th>Student</th><th sid="h-quiz">Quiz 1</th><th sid="h-lab">Lab report</th><th sid="h-mid">Midterm</th><th sid="h-avg">Average</th></tr>
+      <tr class="max" sid="r-max"><th>Out of</th><td>10</td><td>20</td><td>50</td><td></td></tr>
+    </thead>
+    <tbody>
+      <tr sid="s-amara"><th>Amara Okoye</th><td>8</td><td>17</td><td>41</td><td class="avg">83%</td></tr>
+      <tr sid="s-bram"><th>Bram Visser</th><td>6</td><td>15</td><td>35</td><td class="avg">70%</td></tr>
+      <tr sid="s-chen"><th>Chen Wei</th><td>9</td><td>18</td><td>44</td><td class="avg">89%</td></tr>
+      <tr sid="s-dalia"><th>Dalia Haddad</th><td>6</td><td>15</td><td>35</td><td class="avg">70%</td></tr>
+      <tr sid="s-emre"><th>Emre Yilmaz</th><td>10</td><td>19</td><td>47</td><td class="avg">95%</td></tr>
+    </tbody>
+    <tfoot><tr class="mean" sid="r-mean"><th>Class mean</th><td>7.8</td><td>16.8</td><td>40.4</td><td class="avg">81%</td></tr></tfoot>
+  </table>
+</div>
+
+--- edit: bump-bram-midterm
+kind: text-edit
+actor: user
+note: Corrects Bram's midterm from 35 to 38. His average becomes 74% and the class mean row updates.
+---
+<div class="gradebook" sid="gb">
+  <h2 sid="title">Year 9 Chemistry, term 1</h2>
+  <table sid="table">
+    <thead>
+      <tr><th>Student</th><th sid="h-quiz">Quiz 1</th><th sid="h-lab">Lab report</th><th sid="h-mid">Midterm</th><th sid="h-avg">Average</th></tr>
+      <tr class="max" sid="r-max"><th>Out of</th><td>10</td><td>20</td><td>50</td><td></td></tr>
+    </thead>
+    <tbody>
+      <tr sid="s-amara"><th>Amara Okoye</th><td>8</td><td>17</td><td>41</td><td class="avg">83%</td></tr>
+      <tr sid="s-bram"><th>Bram Visser</th><td>6</td><td>15</td><td>38</td><td class="avg">74%</td></tr>
+      <tr sid="s-chen"><th>Chen Wei</th><td>9</td><td>18</td><td>44</td><td class="avg">89%</td></tr>
+      <tr sid="s-dalia"><th>Dalia Haddad</th><td>6</td><td>15</td><td>35</td><td class="avg">70%</td></tr>
+      <tr sid="s-emre"><th>Emre Yilmaz</th><td>10</td><td>19</td><td>47</td><td class="avg">95%</td></tr>
+    </tbody>
+    <tfoot><tr class="mean" sid="r-mean"><th>Class mean</th><td>7.8</td><td>16.8</td><td>41.0</td><td class="avg">82%</td></tr></tfoot>
+  </table>
+</div>
+
+--- edit: move-lab-column-first
+kind: reorder
+actor: user
+note: Drags the "Lab report" column in front of "Quiz 1". Every row, including the maximum row and the mean row, swaps those two cells.
+---
+<div class="gradebook" sid="gb">
+  <h2 sid="title">Year 9 Chemistry, term 1</h2>
+  <table sid="table">
+    <thead>
+      <tr><th>Student</th><th sid="h-lab">Lab report</th><th sid="h-quiz">Quiz 1</th><th sid="h-mid">Midterm</th><th sid="h-avg">Average</th></tr>
+      <tr class="max" sid="r-max"><th>Out of</th><td>20</td><td>10</td><td>50</td><td></td></tr>
+    </thead>
+    <tbody>
+      <tr sid="s-amara"><th>Amara Okoye</th><td>17</td><td>8</td><td>41</td><td class="avg">83%</td></tr>
+      <tr sid="s-bram"><th>Bram Visser</th><td>15</td><td>6</td><td>35</td><td class="avg">70%</td></tr>
+      <tr sid="s-chen"><th>Chen Wei</th><td>18</td><td>9</td><td>44</td><td class="avg">89%</td></tr>
+      <tr sid="s-dalia"><th>Dalia Haddad</th><td>15</td><td>6</td><td>35</td><td class="avg">70%</td></tr>
+      <tr sid="s-emre"><th>Emre Yilmaz</th><td>19</td><td>10</td><td>47</td><td class="avg">95%</td></tr>
+    </tbody>
+    <tfoot><tr class="mean" sid="r-mean"><th>Class mean</th><td>16.8</td><td>7.8</td><td>40.4</td><td class="avg">81%</td></tr></tfoot>
+  </table>
+</div>
+
+--- edit: delete-dalia
+kind: delete-element, text-edit
+actor: user
+note: Deletes Dalia Haddad's row, who has the same marks as Bram. The class means are recomputed.
+---
+<div class="gradebook" sid="gb">
+  <h2 sid="title">Year 9 Chemistry, term 1</h2>
+  <table sid="table">
+    <thead>
+      <tr><th>Student</th><th sid="h-quiz">Quiz 1</th><th sid="h-lab">Lab report</th><th sid="h-mid">Midterm</th><th sid="h-avg">Average</th></tr>
+      <tr class="max" sid="r-max"><th>Out of</th><td>10</td><td>20</td><td>50</td><td></td></tr>
+    </thead>
+    <tbody>
+      <tr sid="s-amara"><th>Amara Okoye</th><td>8</td><td>17</td><td>41</td><td class="avg">83%</td></tr>
+      <tr sid="s-bram"><th>Bram Visser</th><td>6</td><td>15</td><td>35</td><td class="avg">70%</td></tr>
+      <tr sid="s-chen"><th>Chen Wei</th><td>9</td><td>18</td><td>44</td><td class="avg">89%</td></tr>
+      <tr sid="s-emre"><th>Emre Yilmaz</th><td>10</td><td>19</td><td>47</td><td class="avg">95%</td></tr>
+    </tbody>
+    <tfoot><tr class="mean" sid="r-mean"><th>Class mean</th><td>8.3</td><td>17.3</td><td>41.8</td><td class="avg">84%</td></tr></tfoot>
+  </table>
+</div>
+
+--- edit: add-farid-row
+kind: insert-element, text-edit
+actor: user
+note: Adds a row for Farid Haddad at the end of the students. The class means are recomputed.
+---
+<div class="gradebook" sid="gb">
+  <h2 sid="title">Year 9 Chemistry, term 1</h2>
+  <table sid="table">
+    <thead>
+      <tr><th>Student</th><th sid="h-quiz">Quiz 1</th><th sid="h-lab">Lab report</th><th sid="h-mid">Midterm</th><th sid="h-avg">Average</th></tr>
+      <tr class="max" sid="r-max"><th>Out of</th><td>10</td><td>20</td><td>50</td><td></td></tr>
+    </thead>
+    <tbody>
+      <tr sid="s-amara"><th>Amara Okoye</th><td>8</td><td>17</td><td>41</td><td class="avg">83%</td></tr>
+      <tr sid="s-bram"><th>Bram Visser</th><td>6</td><td>15</td><td>35</td><td class="avg">70%</td></tr>
+      <tr sid="s-chen"><th>Chen Wei</th><td>9</td><td>18</td><td>44</td><td class="avg">89%</td></tr>
+      <tr sid="s-dalia"><th>Dalia Haddad</th><td>6</td><td>15</td><td>35</td><td class="avg">70%</td></tr>
+      <tr sid="s-emre"><th>Emre Yilmaz</th><td>10</td><td>19</td><td>47</td><td class="avg">95%</td></tr>
+      <tr sid="s-farid"><th>Farid Haddad</th><td>7</td><td>16</td><td>38</td><td class="avg">76%</td></tr>
+    </tbody>
+    <tfoot><tr class="mean" sid="r-mean"><th>Class mean</th><td>7.7</td><td>16.7</td><td>40.0</td><td class="avg">80%</td></tr></tfoot>
+  </table>
+</div>
+
+--- edit: agent-letter-grades
+kind: insert-element, multi
+actor: agent
+note: An AI agent adds a "Grade" column with a letter for every percentage, including a cell on the maximum row and the mean row.
+---
+<div class="gradebook" sid="gb">
+  <h2 sid="title">Year 9 Chemistry, term 1</h2>
+  <table sid="table">
+    <thead>
+      <tr><th>Student</th><th sid="h-quiz">Quiz 1</th><th sid="h-lab">Lab report</th><th sid="h-mid">Midterm</th><th sid="h-avg">Average</th><th sid="h-grade">Grade</th></tr>
+      <tr class="max" sid="r-max"><th>Out of</th><td>10</td><td>20</td><td>50</td><td></td><td></td></tr>
+    </thead>
+    <tbody>
+      <tr sid="s-amara"><th>Amara Okoye</th><td>8</td><td>17</td><td>41</td><td class="avg">83%</td><td class="grade">B</td></tr>
+      <tr sid="s-bram"><th>Bram Visser</th><td>6</td><td>15</td><td>35</td><td class="avg">70%</td><td class="grade">C</td></tr>
+      <tr sid="s-chen"><th>Chen Wei</th><td>9</td><td>18</td><td>44</td><td class="avg">89%</td><td class="grade">A</td></tr>
+      <tr sid="s-dalia"><th>Dalia Haddad</th><td>6</td><td>15</td><td>35</td><td class="avg">70%</td><td class="grade">C</td></tr>
+      <tr sid="s-emre"><th>Emre Yilmaz</th><td>10</td><td>19</td><td>47</td><td class="avg">95%</td><td class="grade">A</td></tr>
+    </tbody>
+    <tfoot><tr class="mean" sid="r-mean"><th>Class mean</th><td>7.8</td><td>16.8</td><td>40.4</td><td class="avg">81%</td><td class="grade">B</td></tr></tfoot>
+  </table>
+</div>
+
+--- edit: editor-surname-first
+kind: text-edit
+actor: editor
+note: A person flips every student name to "Surname, Given name" with a regular expression.
+---
+<div class="gradebook" sid="gb">
+  <h2 sid="title">Year 9 Chemistry, term 1</h2>
+  <table sid="table">
+    <thead>
+      <tr><th>Student</th><th sid="h-quiz">Quiz 1</th><th sid="h-lab">Lab report</th><th sid="h-mid">Midterm</th><th sid="h-avg">Average</th></tr>
+      <tr class="max" sid="r-max"><th>Out of</th><td>10</td><td>20</td><td>50</td><td></td></tr>
+    </thead>
+    <tbody>
+      <tr sid="s-amara"><th>Okoye, Amara</th><td>8</td><td>17</td><td>41</td><td class="avg">83%</td></tr>
+      <tr sid="s-bram"><th>Visser, Bram</th><td>6</td><td>15</td><td>35</td><td class="avg">70%</td></tr>
+      <tr sid="s-chen"><th>Wei, Chen</th><td>9</td><td>18</td><td>44</td><td class="avg">89%</td></tr>
+      <tr sid="s-dalia"><th>Haddad, Dalia</th><td>6</td><td>15</td><td>35</td><td class="avg">70%</td></tr>
+      <tr sid="s-emre"><th>Yilmaz, Emre</th><td>10</td><td>19</td><td>47</td><td class="avg">95%</td></tr>
+    </tbody>
+    <tfoot><tr class="mean" sid="r-mean"><th>Class mean</th><td>7.8</td><td>16.8</td><td>40.4</td><td class="avg">81%</td></tr></tfoot>
+  </table>
+</div>
+
+--- both: bump-bram-midterm + editor-surname-first
+<div class="gradebook" sid="gb">
+  <h2 sid="title">Year 9 Chemistry, term 1</h2>
+  <table sid="table">
+    <thead>
+      <tr><th>Student</th><th sid="h-quiz">Quiz 1</th><th sid="h-lab">Lab report</th><th sid="h-mid">Midterm</th><th sid="h-avg">Average</th></tr>
+      <tr class="max" sid="r-max"><th>Out of</th><td>10</td><td>20</td><td>50</td><td></td></tr>
+    </thead>
+    <tbody>
+      <tr sid="s-amara"><th>Okoye, Amara</th><td>8</td><td>17</td><td>41</td><td class="avg">83%</td></tr>
+      <tr sid="s-bram"><th>Visser, Bram</th><td>6</td><td>15</td><td>38</td><td class="avg">74%</td></tr>
+      <tr sid="s-chen"><th>Wei, Chen</th><td>9</td><td>18</td><td>44</td><td class="avg">89%</td></tr>
+      <tr sid="s-dalia"><th>Haddad, Dalia</th><td>6</td><td>15</td><td>35</td><td class="avg">70%</td></tr>
+      <tr sid="s-emre"><th>Yilmaz, Emre</th><td>10</td><td>19</td><td>47</td><td class="avg">95%</td></tr>
+    </tbody>
+    <tfoot><tr class="mean" sid="r-mean"><th>Class mean</th><td>7.8</td><td>16.8</td><td>41.0</td><td class="avg">82%</td></tr></tfoot>
+  </table>
+</div>
+

@@ -1,0 +1,545 @@
+=== base: fortnight-calendar-yoga
+context: Two-week calendar view in a personal planner: fourteen day cells with identical markup apart from the date, four identical "18:00 Yoga" events, and a today marker.
+tags: calendar, compact, alpine, identical-siblings, repeated-events
+
+--- before
+<div class="cal" x-data="calendar"><div class="cal__head"><button class="cal__nav" aria-label="Previous">‹</button><h3>Dec 7 – 20</h3><button class="cal__nav" aria-label="Next">›</button></div><ol class="cal__grid">
+<li class="cal__day" sid="d-1207"><span class="cal__num">7</span></li><li class="cal__day" sid="d-1208"><span class="cal__num">8</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-08">18:00 Yoga</li></ul></li><li class="cal__day" sid="d-1209"><span class="cal__num">9</span></li><li class="cal__day" sid="d-1210"><span class="cal__num">10</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-10">18:00 Yoga</li></ul></li><li class="cal__day is-today" sid="d-1211"><span class="cal__num">11</span></li><li class="cal__day is-weekend" sid="d-1212"><span class="cal__num">12</span></li><li class="cal__day is-weekend" sid="d-1213"><span class="cal__num">13</span></li>
+<li class="cal__day" sid="d-1214"><span class="cal__num">14</span><ul class="cal__events"><li class="ev ev--blue" sid="ev-dentist">10:00 Dentist</li></ul></li><li class="cal__day" sid="d-1215"><span class="cal__num">15</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-15">18:00 Yoga</li></ul></li><li class="cal__day" sid="d-1216"><span class="cal__num">16</span></li><li class="cal__day" sid="d-1217"><span class="cal__num">17</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-17">18:00 Yoga</li></ul></li><li class="cal__day" sid="d-1218"><span class="cal__num">18</span></li><li class="cal__day is-weekend" sid="d-1219"><span class="cal__num">19</span><ul class="cal__events"><li class="ev ev--pink" sid="ev-bday">Mum’s birthday</li></ul></li><li class="cal__day is-weekend" sid="d-1220"><span class="cal__num">20</span></li>
+</ol></div>
+
+--- edit: drag-dentist-to-tuesday
+kind: move-cross-parent
+actor: user
+note: Drags the dentist appointment from Monday 14 to Tuesday 15, where it sorts above that day's Yoga; Monday's now-empty event list disappears.
+---
+<div class="cal" x-data="calendar"><div class="cal__head"><button class="cal__nav" aria-label="Previous">‹</button><h3>Dec 7 – 20</h3><button class="cal__nav" aria-label="Next">›</button></div><ol class="cal__grid">
+<li class="cal__day" sid="d-1207"><span class="cal__num">7</span></li><li class="cal__day" sid="d-1208"><span class="cal__num">8</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-08">18:00 Yoga</li></ul></li><li class="cal__day" sid="d-1209"><span class="cal__num">9</span></li><li class="cal__day" sid="d-1210"><span class="cal__num">10</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-10">18:00 Yoga</li></ul></li><li class="cal__day is-today" sid="d-1211"><span class="cal__num">11</span></li><li class="cal__day is-weekend" sid="d-1212"><span class="cal__num">12</span></li><li class="cal__day is-weekend" sid="d-1213"><span class="cal__num">13</span></li>
+<li class="cal__day" sid="d-1214"><span class="cal__num">14</span></li><li class="cal__day" sid="d-1215"><span class="cal__num">15</span><ul class="cal__events"><li class="ev ev--blue" sid="ev-dentist">10:00 Dentist</li><li class="ev ev--green" sid="ev-yoga-15">18:00 Yoga</li></ul></li><li class="cal__day" sid="d-1216"><span class="cal__num">16</span></li><li class="cal__day" sid="d-1217"><span class="cal__num">17</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-17">18:00 Yoga</li></ul></li><li class="cal__day" sid="d-1218"><span class="cal__num">18</span></li><li class="cal__day is-weekend" sid="d-1219"><span class="cal__num">19</span><ul class="cal__events"><li class="ev ev--pink" sid="ev-bday">Mum’s birthday</li></ul></li><li class="cal__day is-weekend" sid="d-1220"><span class="cal__num">20</span></li>
+</ol></div>
+
+--- edit: cancel-yoga-thursday-10
+kind: delete-element
+actor: user
+note: Deletes the Yoga on Thursday 10 only, the second of four identical Yoga events.
+---
+<div class="cal" x-data="calendar"><div class="cal__head"><button class="cal__nav" aria-label="Previous">‹</button><h3>Dec 7 – 20</h3><button class="cal__nav" aria-label="Next">›</button></div><ol class="cal__grid">
+<li class="cal__day" sid="d-1207"><span class="cal__num">7</span></li><li class="cal__day" sid="d-1208"><span class="cal__num">8</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-08">18:00 Yoga</li></ul></li><li class="cal__day" sid="d-1209"><span class="cal__num">9</span></li><li class="cal__day" sid="d-1210"><span class="cal__num">10</span></li><li class="cal__day is-today" sid="d-1211"><span class="cal__num">11</span></li><li class="cal__day is-weekend" sid="d-1212"><span class="cal__num">12</span></li><li class="cal__day is-weekend" sid="d-1213"><span class="cal__num">13</span></li>
+<li class="cal__day" sid="d-1214"><span class="cal__num">14</span><ul class="cal__events"><li class="ev ev--blue" sid="ev-dentist">10:00 Dentist</li></ul></li><li class="cal__day" sid="d-1215"><span class="cal__num">15</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-15">18:00 Yoga</li></ul></li><li class="cal__day" sid="d-1216"><span class="cal__num">16</span></li><li class="cal__day" sid="d-1217"><span class="cal__num">17</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-17">18:00 Yoga</li></ul></li><li class="cal__day" sid="d-1218"><span class="cal__num">18</span></li><li class="cal__day is-weekend" sid="d-1219"><span class="cal__num">19</span><ul class="cal__events"><li class="ev ev--pink" sid="ev-bday">Mum’s birthday</li></ul></li><li class="cal__day is-weekend" sid="d-1220"><span class="cal__num">20</span></li>
+</ol></div>
+
+--- edit: midnight-moves-today
+kind: class-toggle
+actor: app
+note: At midnight the script moves the is-today class from Friday 11 to Saturday 12.
+---
+<div class="cal" x-data="calendar"><div class="cal__head"><button class="cal__nav" aria-label="Previous">‹</button><h3>Dec 7 – 20</h3><button class="cal__nav" aria-label="Next">›</button></div><ol class="cal__grid">
+<li class="cal__day" sid="d-1207"><span class="cal__num">7</span></li><li class="cal__day" sid="d-1208"><span class="cal__num">8</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-08">18:00 Yoga</li></ul></li><li class="cal__day" sid="d-1209"><span class="cal__num">9</span></li><li class="cal__day" sid="d-1210"><span class="cal__num">10</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-10">18:00 Yoga</li></ul></li><li class="cal__day" sid="d-1211"><span class="cal__num">11</span></li><li class="cal__day is-weekend is-today" sid="d-1212"><span class="cal__num">12</span></li><li class="cal__day is-weekend" sid="d-1213"><span class="cal__num">13</span></li>
+<li class="cal__day" sid="d-1214"><span class="cal__num">14</span><ul class="cal__events"><li class="ev ev--blue" sid="ev-dentist">10:00 Dentist</li></ul></li><li class="cal__day" sid="d-1215"><span class="cal__num">15</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-15">18:00 Yoga</li></ul></li><li class="cal__day" sid="d-1216"><span class="cal__num">16</span></li><li class="cal__day" sid="d-1217"><span class="cal__num">17</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-17">18:00 Yoga</li></ul></li><li class="cal__day" sid="d-1218"><span class="cal__num">18</span></li><li class="cal__day is-weekend" sid="d-1219"><span class="cal__num">19</span><ul class="cal__events"><li class="ev ev--pink" sid="ev-bday">Mum’s birthday</li></ul></li><li class="cal__day is-weekend" sid="d-1220"><span class="cal__num">20</span></li>
+</ol></div>
+
+--- edit: next-fortnight
+kind: replace-subtree, text-edit
+actor: user
+note: Clicks the next arrow; the grid is rebuilt for Dec 21 to Jan 3 with new days and new events, including more identical Yoga events.
+---
+<div class="cal" x-data="calendar"><div class="cal__head"><button class="cal__nav" aria-label="Previous">‹</button><h3>Dec 21 – Jan 3</h3><button class="cal__nav" aria-label="Next">›</button></div><ol class="cal__grid">
+<li class="cal__day" sid="d-1221"><span class="cal__num">21</span></li><li class="cal__day" sid="d-1222"><span class="cal__num">22</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-22">18:00 Yoga</li></ul></li><li class="cal__day" sid="d-1223"><span class="cal__num">23</span><ul class="cal__events"><li class="ev ev--blue" sid="ev-flight">07:10 Flight to Porto</li></ul></li><li class="cal__day" sid="d-1224"><span class="cal__num">24</span></li><li class="cal__day" sid="d-1225"><span class="cal__num">25</span></li><li class="cal__day is-weekend" sid="d-1226"><span class="cal__num">26</span></li><li class="cal__day is-weekend" sid="d-1227"><span class="cal__num">27</span></li>
+<li class="cal__day" sid="d-1228"><span class="cal__num">28</span></li><li class="cal__day" sid="d-1229"><span class="cal__num">29</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-29">18:00 Yoga</li></ul></li><li class="cal__day" sid="d-1230"><span class="cal__num">30</span></li><li class="cal__day" sid="d-1231"><span class="cal__num">31</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-31">18:00 Yoga</li></ul></li><li class="cal__day" sid="d-0101"><span class="cal__num">1</span></li><li class="cal__day is-weekend" sid="d-0102"><span class="cal__num">2</span></li><li class="cal__day is-weekend" sid="d-0103"><span class="cal__num">3</span></li>
+</ol></div>
+
+--- edit: agent-adds-data-dates
+kind: attr-change
+actor: agent
+note: An agent adds a data-date attribute with the ISO date to every day cell.
+---
+<div class="cal" x-data="calendar"><div class="cal__head"><button class="cal__nav" aria-label="Previous">‹</button><h3>Dec 7 – 20</h3><button class="cal__nav" aria-label="Next">›</button></div><ol class="cal__grid">
+<li class="cal__day" data-date="2026-12-07" sid="d-1207"><span class="cal__num">7</span></li><li class="cal__day" data-date="2026-12-08" sid="d-1208"><span class="cal__num">8</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-08">18:00 Yoga</li></ul></li><li class="cal__day" data-date="2026-12-09" sid="d-1209"><span class="cal__num">9</span></li><li class="cal__day" data-date="2026-12-10" sid="d-1210"><span class="cal__num">10</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-10">18:00 Yoga</li></ul></li><li class="cal__day is-today" data-date="2026-12-11" sid="d-1211"><span class="cal__num">11</span></li><li class="cal__day is-weekend" data-date="2026-12-12" sid="d-1212"><span class="cal__num">12</span></li><li class="cal__day is-weekend" data-date="2026-12-13" sid="d-1213"><span class="cal__num">13</span></li>
+<li class="cal__day" data-date="2026-12-14" sid="d-1214"><span class="cal__num">14</span><ul class="cal__events"><li class="ev ev--blue" sid="ev-dentist">10:00 Dentist</li></ul></li><li class="cal__day" data-date="2026-12-15" sid="d-1215"><span class="cal__num">15</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-15">18:00 Yoga</li></ul></li><li class="cal__day" data-date="2026-12-16" sid="d-1216"><span class="cal__num">16</span></li><li class="cal__day" data-date="2026-12-17" sid="d-1217"><span class="cal__num">17</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-17">18:00 Yoga</li></ul></li><li class="cal__day" data-date="2026-12-18" sid="d-1218"><span class="cal__num">18</span></li><li class="cal__day is-weekend" data-date="2026-12-19" sid="d-1219"><span class="cal__num">19</span><ul class="cal__events"><li class="ev ev--pink" sid="ev-bday">Mum’s birthday</li></ul></li><li class="cal__day is-weekend" data-date="2026-12-20" sid="d-1220"><span class="cal__num">20</span></li>
+</ol></div>
+
+--- edit: add-saturday-yoga
+kind: insert-element
+actor: user
+note: Adds a "10:00 Yoga" class on Saturday 12, which looks almost like the other four Yoga events.
+---
+<div class="cal" x-data="calendar"><div class="cal__head"><button class="cal__nav" aria-label="Previous">‹</button><h3>Dec 7 – 20</h3><button class="cal__nav" aria-label="Next">›</button></div><ol class="cal__grid">
+<li class="cal__day" sid="d-1207"><span class="cal__num">7</span></li><li class="cal__day" sid="d-1208"><span class="cal__num">8</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-08">18:00 Yoga</li></ul></li><li class="cal__day" sid="d-1209"><span class="cal__num">9</span></li><li class="cal__day" sid="d-1210"><span class="cal__num">10</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-10">18:00 Yoga</li></ul></li><li class="cal__day is-today" sid="d-1211"><span class="cal__num">11</span></li><li class="cal__day is-weekend" sid="d-1212"><span class="cal__num">12</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-12">10:00 Yoga</li></ul></li><li class="cal__day is-weekend" sid="d-1213"><span class="cal__num">13</span></li>
+<li class="cal__day" sid="d-1214"><span class="cal__num">14</span><ul class="cal__events"><li class="ev ev--blue" sid="ev-dentist">10:00 Dentist</li></ul></li><li class="cal__day" sid="d-1215"><span class="cal__num">15</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-15">18:00 Yoga</li></ul></li><li class="cal__day" sid="d-1216"><span class="cal__num">16</span></li><li class="cal__day" sid="d-1217"><span class="cal__num">17</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-17">18:00 Yoga</li></ul></li><li class="cal__day" sid="d-1218"><span class="cal__num">18</span></li><li class="cal__day is-weekend" sid="d-1219"><span class="cal__num">19</span><ul class="cal__events"><li class="ev ev--pink" sid="ev-bday">Mum’s birthday</li></ul></li><li class="cal__day is-weekend" sid="d-1220"><span class="cal__num">20</span></li>
+</ol></div>
+
+--- both: cancel-yoga-thursday-10 + midnight-moves-today
+<div class="cal" x-data="calendar"><div class="cal__head"><button class="cal__nav" aria-label="Previous">‹</button><h3>Dec 7 – 20</h3><button class="cal__nav" aria-label="Next">›</button></div><ol class="cal__grid">
+<li class="cal__day" sid="d-1207"><span class="cal__num">7</span></li><li class="cal__day" sid="d-1208"><span class="cal__num">8</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-08">18:00 Yoga</li></ul></li><li class="cal__day" sid="d-1209"><span class="cal__num">9</span></li><li class="cal__day" sid="d-1210"><span class="cal__num">10</span></li><li class="cal__day" sid="d-1211"><span class="cal__num">11</span></li><li class="cal__day is-weekend is-today" sid="d-1212"><span class="cal__num">12</span></li><li class="cal__day is-weekend" sid="d-1213"><span class="cal__num">13</span></li>
+<li class="cal__day" sid="d-1214"><span class="cal__num">14</span><ul class="cal__events"><li class="ev ev--blue" sid="ev-dentist">10:00 Dentist</li></ul></li><li class="cal__day" sid="d-1215"><span class="cal__num">15</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-15">18:00 Yoga</li></ul></li><li class="cal__day" sid="d-1216"><span class="cal__num">16</span></li><li class="cal__day" sid="d-1217"><span class="cal__num">17</span><ul class="cal__events"><li class="ev ev--green" sid="ev-yoga-17">18:00 Yoga</li></ul></li><li class="cal__day" sid="d-1218"><span class="cal__num">18</span></li><li class="cal__day is-weekend" sid="d-1219"><span class="cal__num">19</span><ul class="cal__events"><li class="ev ev--pink" sid="ev-bday">Mum’s birthday</li></ul></li><li class="cal__day is-weekend" sid="d-1220"><span class="cal__num">20</span></li>
+</ol></div>
+
+=== base: clinic-appointment-slots
+context: One doctor's appointment slots for a day at a clinic: fifteen-minute rows where every free slot is an identical "Available" button and two slots hold bookings.
+tags: schedule, identical-siblings, form-like, derived-counts, pretty-printed
+
+--- before
+<section class="slots" aria-label="Dr. Okonkwo, Thursday 17 December">
+  <h3>Thu 17 Dec · Dr. Okonkwo</h3>
+  <ul class="slots__list">
+    <li class="slot" sid="s-0900"><time>09:00</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-0915"><time>09:15</time><button class="slot__book">Available</button></li>
+    <li class="slot is-booked" sid="s-0930"><time>09:30</time><span class="slot__who" sid="bk-alvarez">J. Alvarez · follow-up</span></li>
+    <li class="slot" sid="s-0945"><time>09:45</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-1000"><time>10:00</time><button class="slot__book">Available</button></li>
+    <li class="slot is-booked" sid="s-1015"><time>10:15</time><span class="slot__who" sid="bk-chen">M. Chen · new patient</span></li>
+    <li class="slot" sid="s-1030"><time>10:30</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-1045"><time>10:45</time><button class="slot__book">Available</button></li>
+  </ul>
+  <p class="slots__summary">6 of 8 slots free</p>
+</section>
+
+--- edit: book-0945-singh
+kind: delete-element, insert-element, class-toggle, text-edit
+actor: user
+note: A receptionist books 09:45 for R. Singh; the Available button is replaced by the patient line, the row gets is-booked and the summary says 4 of 8.
+---
+<section class="slots" aria-label="Dr. Okonkwo, Thursday 17 December">
+  <h3>Thu 17 Dec · Dr. Okonkwo</h3>
+  <ul class="slots__list">
+    <li class="slot" sid="s-0900"><time>09:00</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-0915"><time>09:15</time><button class="slot__book">Available</button></li>
+    <li class="slot is-booked" sid="s-0930"><time>09:30</time><span class="slot__who" sid="bk-alvarez">J. Alvarez · follow-up</span></li>
+    <li class="slot is-booked" sid="s-0945"><time>09:45</time><span class="slot__who" sid="bk-singh">R. Singh · vaccination</span></li>
+    <li class="slot" sid="s-1000"><time>10:00</time><button class="slot__book">Available</button></li>
+    <li class="slot is-booked" sid="s-1015"><time>10:15</time><span class="slot__who" sid="bk-chen">M. Chen · new patient</span></li>
+    <li class="slot" sid="s-1030"><time>10:30</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-1045"><time>10:45</time><button class="slot__book">Available</button></li>
+  </ul>
+  <p class="slots__summary">5 of 8 slots free</p>
+</section>
+
+--- edit: book-0945-moreau
+kind: delete-element, insert-element, class-toggle, text-edit
+actor: user
+note: At the same moment a second receptionist books the same 09:45 slot for T. Moreau.
+---
+<section class="slots" aria-label="Dr. Okonkwo, Thursday 17 December">
+  <h3>Thu 17 Dec · Dr. Okonkwo</h3>
+  <ul class="slots__list">
+    <li class="slot" sid="s-0900"><time>09:00</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-0915"><time>09:15</time><button class="slot__book">Available</button></li>
+    <li class="slot is-booked" sid="s-0930"><time>09:30</time><span class="slot__who" sid="bk-alvarez">J. Alvarez · follow-up</span></li>
+    <li class="slot is-booked" sid="s-0945"><time>09:45</time><span class="slot__who" sid="bk-moreau">T. Moreau · blood test</span></li>
+    <li class="slot" sid="s-1000"><time>10:00</time><button class="slot__book">Available</button></li>
+    <li class="slot is-booked" sid="s-1015"><time>10:15</time><span class="slot__who" sid="bk-chen">M. Chen · new patient</span></li>
+    <li class="slot" sid="s-1030"><time>10:30</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-1045"><time>10:45</time><button class="slot__book">Available</button></li>
+  </ul>
+  <p class="slots__summary">5 of 8 slots free</p>
+</section>
+
+--- edit: chen-cancels
+kind: delete-element, insert-element, class-toggle, text-edit
+actor: user
+note: M. Chen cancels; the 10:15 row goes back to an identical Available button and the summary says 6 of 8.
+---
+<section class="slots" aria-label="Dr. Okonkwo, Thursday 17 December">
+  <h3>Thu 17 Dec · Dr. Okonkwo</h3>
+  <ul class="slots__list">
+    <li class="slot" sid="s-0900"><time>09:00</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-0915"><time>09:15</time><button class="slot__book">Available</button></li>
+    <li class="slot is-booked" sid="s-0930"><time>09:30</time><span class="slot__who" sid="bk-alvarez">J. Alvarez · follow-up</span></li>
+    <li class="slot" sid="s-0945"><time>09:45</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-1000"><time>10:00</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-1015"><time>10:15</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-1030"><time>10:30</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-1045"><time>10:45</time><button class="slot__book">Available</button></li>
+  </ul>
+  <p class="slots__summary">7 of 8 slots free</p>
+</section>
+
+--- edit: clock-greys-past-slots
+kind: class-toggle, attr-change
+actor: app
+note: At 09:40 the script marks the first three rows as past and disables their buttons.
+---
+<section class="slots" aria-label="Dr. Okonkwo, Thursday 17 December">
+  <h3>Thu 17 Dec · Dr. Okonkwo</h3>
+  <ul class="slots__list">
+    <li class="slot is-past" sid="s-0900"><time>09:00</time><button class="slot__book" disabled>Available</button></li>
+    <li class="slot is-past" sid="s-0915"><time>09:15</time><button class="slot__book" disabled>Available</button></li>
+    <li class="slot is-booked is-past" sid="s-0930"><time>09:30</time><span class="slot__who" sid="bk-alvarez">J. Alvarez · follow-up</span></li>
+    <li class="slot" sid="s-0945"><time>09:45</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-1000"><time>10:00</time><button class="slot__book">Available</button></li>
+    <li class="slot is-booked" sid="s-1015"><time>10:15</time><span class="slot__who" sid="bk-chen">M. Chen · new patient</span></li>
+    <li class="slot" sid="s-1030"><time>10:30</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-1045"><time>10:45</time><button class="slot__book">Available</button></li>
+  </ul>
+  <p class="slots__summary">6 of 8 slots free</p>
+</section>
+
+--- edit: agent-twenty-minute-slots
+kind: replace-subtree, text-edit
+actor: agent
+note: An agent rebuilds the list with twenty-minute slots; the two bookings move to 09:20 and 10:20 and only the 09:00 and 10:00 rows keep their times.
+---
+<section class="slots" aria-label="Dr. Okonkwo, Thursday 17 December">
+  <h3>Thu 17 Dec · Dr. Okonkwo</h3>
+  <ul class="slots__list">
+    <li class="slot" sid="s-0900"><time>09:00</time><button class="slot__book">Available</button></li>
+    <li class="slot is-booked" sid="s-0930"><time>09:20</time><span class="slot__who" sid="bk-alvarez">J. Alvarez · follow-up</span></li>
+    <li class="slot" sid="s-0940"><time>09:40</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-1000"><time>10:00</time><button class="slot__book">Available</button></li>
+    <li class="slot is-booked" sid="s-1015"><time>10:20</time><span class="slot__who" sid="bk-chen">M. Chen · new patient</span></li>
+    <li class="slot" sid="s-1040"><time>10:40</time><button class="slot__book">Available</button></li>
+  </ul>
+  <p class="slots__summary">4 of 6 slots free</p>
+</section>
+
+--- edit: move-alvarez-to-1030
+kind: move-cross-parent, insert-element, delete-element, class-toggle
+actor: user
+note: Drags J. Alvarez's booking from 09:30 to 10:30; the booking line moves between rows and 09:30 gets an Available button again.
+---
+<section class="slots" aria-label="Dr. Okonkwo, Thursday 17 December">
+  <h3>Thu 17 Dec · Dr. Okonkwo</h3>
+  <ul class="slots__list">
+    <li class="slot" sid="s-0900"><time>09:00</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-0915"><time>09:15</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-0930"><time>09:30</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-0945"><time>09:45</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-1000"><time>10:00</time><button class="slot__book">Available</button></li>
+    <li class="slot is-booked" sid="s-1015"><time>10:15</time><span class="slot__who" sid="bk-chen">M. Chen · new patient</span></li>
+    <li class="slot is-booked" sid="s-1030"><time>10:30</time><span class="slot__who" sid="bk-alvarez">J. Alvarez · follow-up</span></li>
+    <li class="slot" sid="s-1045"><time>10:45</time><button class="slot__book">Available</button></li>
+  </ul>
+  <p class="slots__summary">6 of 8 slots free</p>
+</section>
+
+--- both: chen-cancels + clock-greys-past-slots
+<section class="slots" aria-label="Dr. Okonkwo, Thursday 17 December">
+  <h3>Thu 17 Dec · Dr. Okonkwo</h3>
+  <ul class="slots__list">
+    <li class="slot is-past" sid="s-0900"><time>09:00</time><button class="slot__book" disabled>Available</button></li>
+    <li class="slot is-past" sid="s-0915"><time>09:15</time><button class="slot__book" disabled>Available</button></li>
+    <li class="slot is-booked is-past" sid="s-0930"><time>09:30</time><span class="slot__who" sid="bk-alvarez">J. Alvarez · follow-up</span></li>
+    <li class="slot" sid="s-0945"><time>09:45</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-1000"><time>10:00</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-1015"><time>10:15</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-1030"><time>10:30</time><button class="slot__book">Available</button></li>
+    <li class="slot" sid="s-1045"><time>10:45</time><button class="slot__book">Available</button></li>
+  </ul>
+  <p class="slots__summary">7 of 8 slots free</p>
+</section>
+
+=== base: school-week-timetable
+context: A class's weekly timetable as a table of periods by weekdays: identical "Maths R12" lessons on three days, a double Science, and many empty cells.
+tags: timetable, table, identical-siblings, empty-cells, has-ids, pretty-printed
+
+--- before
+<table class="timetable" id="timetable-9b">
+  <caption>Class 9B, spring term</caption>
+  <thead>
+    <tr><th></th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+  </thead>
+  <tbody>
+    <tr sid="p1"><th>8:50</th><td><div class="lesson lesson--maths" sid="l-mon-1">Maths <small>R12</small></div></td><td><div class="lesson lesson--science" sid="l-tue-1">Science <small>Lab 2</small></div></td><td><div class="lesson lesson--maths" sid="l-wed-1">Maths <small>R12</small></div></td><td><div class="lesson lesson--english" sid="l-thu-1">English <small>R3</small></div></td><td><div class="lesson lesson--art" sid="l-fri-1">Art <small>R20</small></div></td></tr>
+    <tr sid="p2"><th>9:50</th><td><div class="lesson lesson--english" sid="l-mon-2">English <small>R3</small></div></td><td><div class="lesson lesson--science" sid="l-tue-2">Science <small>Lab 2</small></div></td><td></td><td></td><td><div class="lesson lesson--maths" sid="l-fri-2">Maths <small>R12</small></div></td></tr>
+    <tr sid="p3"><th>11:10</th><td></td><td></td><td><div class="lesson lesson--pe" sid="l-wed-3">PE <small>Gym</small></div></td><td><div class="lesson lesson--history" sid="l-thu-3">History <small>R7</small></div></td><td></td></tr>
+    <tr sid="p4"><th>12:10</th><td></td><td></td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+--- edit: move-friday-maths-to-thursday
+kind: move-cross-parent
+actor: user
+note: The timetabler drags Friday period 2 Maths into the empty Thursday period 2 cell.
+---
+<table class="timetable" id="timetable-9b">
+  <caption>Class 9B, spring term</caption>
+  <thead>
+    <tr><th></th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+  </thead>
+  <tbody>
+    <tr sid="p1"><th>8:50</th><td><div class="lesson lesson--maths" sid="l-mon-1">Maths <small>R12</small></div></td><td><div class="lesson lesson--science" sid="l-tue-1">Science <small>Lab 2</small></div></td><td><div class="lesson lesson--maths" sid="l-wed-1">Maths <small>R12</small></div></td><td><div class="lesson lesson--english" sid="l-thu-1">English <small>R3</small></div></td><td><div class="lesson lesson--art" sid="l-fri-1">Art <small>R20</small></div></td></tr>
+    <tr sid="p2"><th>9:50</th><td><div class="lesson lesson--english" sid="l-mon-2">English <small>R3</small></div></td><td><div class="lesson lesson--science" sid="l-tue-2">Science <small>Lab 2</small></div></td><td></td><td><div class="lesson lesson--maths" sid="l-fri-2">Maths <small>R12</small></div></td><td></td></tr>
+    <tr sid="p3"><th>11:10</th><td></td><td></td><td><div class="lesson lesson--pe" sid="l-wed-3">PE <small>Gym</small></div></td><td><div class="lesson lesson--history" sid="l-thu-3">History <small>R7</small></div></td><td></td></tr>
+    <tr sid="p4"><th>12:10</th><td></td><td></td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+--- edit: editor-room-r12-to-r14
+kind: text-edit
+actor: editor
+note: The maths room changes, so someone runs find-and-replace R12 to R14 across the file, touching all three identical Maths lessons.
+---
+<table class="timetable" id="timetable-9b">
+  <caption>Class 9B, spring term</caption>
+  <thead>
+    <tr><th></th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+  </thead>
+  <tbody>
+    <tr sid="p1"><th>8:50</th><td><div class="lesson lesson--maths" sid="l-mon-1">Maths <small>R14</small></div></td><td><div class="lesson lesson--science" sid="l-tue-1">Science <small>Lab 2</small></div></td><td><div class="lesson lesson--maths" sid="l-wed-1">Maths <small>R14</small></div></td><td><div class="lesson lesson--english" sid="l-thu-1">English <small>R3</small></div></td><td><div class="lesson lesson--art" sid="l-fri-1">Art <small>R20</small></div></td></tr>
+    <tr sid="p2"><th>9:50</th><td><div class="lesson lesson--english" sid="l-mon-2">English <small>R3</small></div></td><td><div class="lesson lesson--science" sid="l-tue-2">Science <small>Lab 2</small></div></td><td></td><td></td><td><div class="lesson lesson--maths" sid="l-fri-2">Maths <small>R14</small></div></td></tr>
+    <tr sid="p3"><th>11:10</th><td></td><td></td><td><div class="lesson lesson--pe" sid="l-wed-3">PE <small>Gym</small></div></td><td><div class="lesson lesson--history" sid="l-thu-3">History <small>R7</small></div></td><td></td></tr>
+    <tr sid="p4"><th>12:10</th><td></td><td></td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+--- edit: cancel-wednesday-pe
+kind: delete-element
+actor: user
+note: Removes the Wednesday PE lesson because the gym is closed, leaving an empty cell.
+---
+<table class="timetable" id="timetable-9b">
+  <caption>Class 9B, spring term</caption>
+  <thead>
+    <tr><th></th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+  </thead>
+  <tbody>
+    <tr sid="p1"><th>8:50</th><td><div class="lesson lesson--maths" sid="l-mon-1">Maths <small>R12</small></div></td><td><div class="lesson lesson--science" sid="l-tue-1">Science <small>Lab 2</small></div></td><td><div class="lesson lesson--maths" sid="l-wed-1">Maths <small>R12</small></div></td><td><div class="lesson lesson--english" sid="l-thu-1">English <small>R3</small></div></td><td><div class="lesson lesson--art" sid="l-fri-1">Art <small>R20</small></div></td></tr>
+    <tr sid="p2"><th>9:50</th><td><div class="lesson lesson--english" sid="l-mon-2">English <small>R3</small></div></td><td><div class="lesson lesson--science" sid="l-tue-2">Science <small>Lab 2</small></div></td><td></td><td></td><td><div class="lesson lesson--maths" sid="l-fri-2">Maths <small>R12</small></div></td></tr>
+    <tr sid="p3"><th>11:10</th><td></td><td></td><td></td><td><div class="lesson lesson--history" sid="l-thu-3">History <small>R7</small></div></td><td></td></tr>
+    <tr sid="p4"><th>12:10</th><td></td><td></td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+--- edit: add-thursday-music
+kind: insert-element
+actor: user
+note: Adds Music in R9 to the empty Thursday period 4 cell.
+---
+<table class="timetable" id="timetable-9b">
+  <caption>Class 9B, spring term</caption>
+  <thead>
+    <tr><th></th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+  </thead>
+  <tbody>
+    <tr sid="p1"><th>8:50</th><td><div class="lesson lesson--maths" sid="l-mon-1">Maths <small>R12</small></div></td><td><div class="lesson lesson--science" sid="l-tue-1">Science <small>Lab 2</small></div></td><td><div class="lesson lesson--maths" sid="l-wed-1">Maths <small>R12</small></div></td><td><div class="lesson lesson--english" sid="l-thu-1">English <small>R3</small></div></td><td><div class="lesson lesson--art" sid="l-fri-1">Art <small>R20</small></div></td></tr>
+    <tr sid="p2"><th>9:50</th><td><div class="lesson lesson--english" sid="l-mon-2">English <small>R3</small></div></td><td><div class="lesson lesson--science" sid="l-tue-2">Science <small>Lab 2</small></div></td><td></td><td></td><td><div class="lesson lesson--maths" sid="l-fri-2">Maths <small>R12</small></div></td></tr>
+    <tr sid="p3"><th>11:10</th><td></td><td></td><td><div class="lesson lesson--pe" sid="l-wed-3">PE <small>Gym</small></div></td><td><div class="lesson lesson--history" sid="l-thu-3">History <small>R7</small></div></td><td></td></tr>
+    <tr sid="p4"><th>12:10</th><td></td><td></td><td></td><td><div class="lesson lesson--music" sid="l-thu-4">Music <small>R9</small></div></td><td></td></tr>
+  </tbody>
+</table>
+
+--- edit: agent-adds-lunch-row
+kind: insert-element
+actor: agent
+note: An agent inserts a Lunch row between periods 2 and 3, one cell spanning all five days.
+---
+<table class="timetable" id="timetable-9b">
+  <caption>Class 9B, spring term</caption>
+  <thead>
+    <tr><th></th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+  </thead>
+  <tbody>
+    <tr sid="p1"><th>8:50</th><td><div class="lesson lesson--maths" sid="l-mon-1">Maths <small>R12</small></div></td><td><div class="lesson lesson--science" sid="l-tue-1">Science <small>Lab 2</small></div></td><td><div class="lesson lesson--maths" sid="l-wed-1">Maths <small>R12</small></div></td><td><div class="lesson lesson--english" sid="l-thu-1">English <small>R3</small></div></td><td><div class="lesson lesson--art" sid="l-fri-1">Art <small>R20</small></div></td></tr>
+    <tr sid="p2"><th>9:50</th><td><div class="lesson lesson--english" sid="l-mon-2">English <small>R3</small></div></td><td><div class="lesson lesson--science" sid="l-tue-2">Science <small>Lab 2</small></div></td><td></td><td></td><td><div class="lesson lesson--maths" sid="l-fri-2">Maths <small>R12</small></div></td></tr>
+    <tr sid="p-lunch"><th>10:50</th><td colspan="5" class="lunch">Lunch</td></tr>
+    <tr sid="p3"><th>11:10</th><td></td><td></td><td><div class="lesson lesson--pe" sid="l-wed-3">PE <small>Gym</small></div></td><td><div class="lesson lesson--history" sid="l-thu-3">History <small>R7</small></div></td><td></td></tr>
+    <tr sid="p4"><th>12:10</th><td></td><td></td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+--- edit: app-highlights-current-lesson
+kind: class-toggle
+actor: app
+note: At 9:50 on Friday the page script adds is-now to the Friday period 2 Maths lesson, the same lesson the other edit moves.
+---
+<table class="timetable" id="timetable-9b">
+  <caption>Class 9B, spring term</caption>
+  <thead>
+    <tr><th></th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+  </thead>
+  <tbody>
+    <tr sid="p1"><th>8:50</th><td><div class="lesson lesson--maths" sid="l-mon-1">Maths <small>R12</small></div></td><td><div class="lesson lesson--science" sid="l-tue-1">Science <small>Lab 2</small></div></td><td><div class="lesson lesson--maths" sid="l-wed-1">Maths <small>R12</small></div></td><td><div class="lesson lesson--english" sid="l-thu-1">English <small>R3</small></div></td><td><div class="lesson lesson--art" sid="l-fri-1">Art <small>R20</small></div></td></tr>
+    <tr sid="p2"><th>9:50</th><td><div class="lesson lesson--english" sid="l-mon-2">English <small>R3</small></div></td><td><div class="lesson lesson--science" sid="l-tue-2">Science <small>Lab 2</small></div></td><td></td><td></td><td><div class="lesson lesson--maths is-now" sid="l-fri-2">Maths <small>R12</small></div></td></tr>
+    <tr sid="p3"><th>11:10</th><td></td><td></td><td><div class="lesson lesson--pe" sid="l-wed-3">PE <small>Gym</small></div></td><td><div class="lesson lesson--history" sid="l-thu-3">History <small>R7</small></div></td><td></td></tr>
+    <tr sid="p4"><th>12:10</th><td></td><td></td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+--- both: editor-room-r12-to-r14 + cancel-wednesday-pe
+<table class="timetable" id="timetable-9b">
+  <caption>Class 9B, spring term</caption>
+  <thead>
+    <tr><th></th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+  </thead>
+  <tbody>
+    <tr sid="p1"><th>8:50</th><td><div class="lesson lesson--maths" sid="l-mon-1">Maths <small>R14</small></div></td><td><div class="lesson lesson--science" sid="l-tue-1">Science <small>Lab 2</small></div></td><td><div class="lesson lesson--maths" sid="l-wed-1">Maths <small>R14</small></div></td><td><div class="lesson lesson--english" sid="l-thu-1">English <small>R3</small></div></td><td><div class="lesson lesson--art" sid="l-fri-1">Art <small>R20</small></div></td></tr>
+    <tr sid="p2"><th>9:50</th><td><div class="lesson lesson--english" sid="l-mon-2">English <small>R3</small></div></td><td><div class="lesson lesson--science" sid="l-tue-2">Science <small>Lab 2</small></div></td><td></td><td></td><td><div class="lesson lesson--maths" sid="l-fri-2">Maths <small>R14</small></div></td></tr>
+    <tr sid="p3"><th>11:10</th><td></td><td></td><td></td><td><div class="lesson lesson--history" sid="l-thu-3">History <small>R7</small></div></td><td></td></tr>
+    <tr sid="p4"><th>12:10</th><td></td><td></td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+=== base: festival-two-stage-lineup
+context: A music festival's day lineup with two stages side by side, where every stage alternates band sets with identical "Changeover" blocks that differ only by time.
+tags: schedule, compact, identical-siblings, style-attributes, timeline
+
+--- before
+<div class="lineup"><section class="stage" sid="stage-main"><h4>Main Stage</h4><ol class="stage__sets"><li class="set" style="--mins:45" sid="set-pines"><time>17:00</time><span class="set__act">The Hollow Pines</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-m1"><time>17:45</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-mirela"><time>18:15</time><span class="set__act">Mirela Dobre</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-m2"><time>19:00</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-harbour"><time>19:30</time><span class="set__act">Static Harbour</span><button class="star" aria-pressed="false">☆</button></li></ol></section>
+<section class="stage" sid="stage-tent"><h4>Tent</h4><ol class="stage__sets"><li class="set" style="--mins:45" sid="set-kofi"><time>17:30</time><span class="set__act">Kofi Asante Trio</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-t1"><time>18:15</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-brune"><time>18:45</time><span class="set__act">Les Sœurs Brune</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-t2"><time>19:30</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-nightbus"><time>20:00</time><span class="set__act">Night Bus Choir</span><button class="star" aria-pressed="false">☆</button></li></ol></section></div>
+
+--- edit: star-mirela
+kind: attr-change, text-edit
+actor: user
+note: Stars Mirela Dobre; the button gets aria-pressed="true" and a filled star.
+---
+<div class="lineup"><section class="stage" sid="stage-main"><h4>Main Stage</h4><ol class="stage__sets"><li class="set" style="--mins:45" sid="set-pines"><time>17:00</time><span class="set__act">The Hollow Pines</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-m1"><time>17:45</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-mirela"><time>18:15</time><span class="set__act">Mirela Dobre</span><button class="star" aria-pressed="true">★</button></li><li class="set set--gap" style="--mins:30" sid="gap-m2"><time>19:00</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-harbour"><time>19:30</time><span class="set__act">Static Harbour</span><button class="star" aria-pressed="false">☆</button></li></ol></section>
+<section class="stage" sid="stage-tent"><h4>Tent</h4><ol class="stage__sets"><li class="set" style="--mins:45" sid="set-kofi"><time>17:30</time><span class="set__act">Kofi Asante Trio</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-t1"><time>18:15</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-brune"><time>18:45</time><span class="set__act">Les Sœurs Brune</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-t2"><time>19:30</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-nightbus"><time>20:00</time><span class="set__act">Night Bus Choir</span><button class="star" aria-pressed="false">☆</button></li></ol></section></div>
+
+--- edit: move-night-bus-to-main
+kind: move-cross-parent, text-edit
+actor: user
+note: The organiser moves Night Bus Choir from the Tent to the end of Main Stage at 20:15, changing its time in the same drag.
+---
+<div class="lineup"><section class="stage" sid="stage-main"><h4>Main Stage</h4><ol class="stage__sets"><li class="set" style="--mins:45" sid="set-pines"><time>17:00</time><span class="set__act">The Hollow Pines</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-m1"><time>17:45</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-mirela"><time>18:15</time><span class="set__act">Mirela Dobre</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-m2"><time>19:00</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-harbour"><time>19:30</time><span class="set__act">Static Harbour</span><button class="star" aria-pressed="false">☆</button></li><li class="set" style="--mins:45" sid="set-nightbus"><time>20:15</time><span class="set__act">Night Bus Choir</span><button class="star" aria-pressed="false">☆</button></li></ol></section>
+<section class="stage" sid="stage-tent"><h4>Tent</h4><ol class="stage__sets"><li class="set" style="--mins:45" sid="set-kofi"><time>17:30</time><span class="set__act">Kofi Asante Trio</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-t1"><time>18:15</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-brune"><time>18:45</time><span class="set__act">Les Sœurs Brune</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-t2"><time>19:30</time><span class="set__act">Changeover</span></li></ol></section></div>
+
+--- edit: tent-delayed-15-minutes
+kind: text-edit
+actor: app
+note: The live feed reports a 15-minute delay in the Tent and the script shifts every Tent time, changeovers included.
+---
+<div class="lineup"><section class="stage" sid="stage-main"><h4>Main Stage</h4><ol class="stage__sets"><li class="set" style="--mins:45" sid="set-pines"><time>17:00</time><span class="set__act">The Hollow Pines</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-m1"><time>17:45</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-mirela"><time>18:15</time><span class="set__act">Mirela Dobre</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-m2"><time>19:00</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-harbour"><time>19:30</time><span class="set__act">Static Harbour</span><button class="star" aria-pressed="false">☆</button></li></ol></section>
+<section class="stage" sid="stage-tent"><h4>Tent</h4><ol class="stage__sets"><li class="set" style="--mins:45" sid="set-kofi"><time>17:45</time><span class="set__act">Kofi Asante Trio</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-t1"><time>18:30</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-brune"><time>19:00</time><span class="set__act">Les Sœurs Brune</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-t2"><time>19:45</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-nightbus"><time>20:15</time><span class="set__act">Night Bus Choir</span><button class="star" aria-pressed="false">☆</button></li></ol></section></div>
+
+--- edit: cancel-hollow-pines
+kind: delete-element
+actor: user
+note: The Hollow Pines cancel; the organiser deletes their set and the changeover after it.
+---
+<div class="lineup"><section class="stage" sid="stage-main"><h4>Main Stage</h4><ol class="stage__sets"><li class="set" style="--mins:45" sid="set-mirela"><time>18:15</time><span class="set__act">Mirela Dobre</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-m2"><time>19:00</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-harbour"><time>19:30</time><span class="set__act">Static Harbour</span><button class="star" aria-pressed="false">☆</button></li></ol></section>
+<section class="stage" sid="stage-tent"><h4>Tent</h4><ol class="stage__sets"><li class="set" style="--mins:45" sid="set-kofi"><time>17:30</time><span class="set__act">Kofi Asante Trio</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-t1"><time>18:15</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-brune"><time>18:45</time><span class="set__act">Les Sœurs Brune</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-t2"><time>19:30</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-nightbus"><time>20:00</time><span class="set__act">Night Bus Choir</span><button class="star" aria-pressed="false">☆</button></li></ol></section></div>
+
+--- edit: agent-single-timeline
+kind: restructure, move-cross-parent, delete-element, insert-element
+actor: agent
+note: An agent rewrites the lineup as one chronological list of sets with a stage label on each, dropping the changeover blocks.
+---
+<div class="lineup"><ol class="timeline"><li class="set" style="--mins:45" sid="set-pines"><time>17:00</time><span class="set__act">The Hollow Pines</span><span class="set__stage">Main Stage</span><button class="star" aria-pressed="false">☆</button></li><li class="set" style="--mins:45" sid="set-kofi"><time>17:30</time><span class="set__act">Kofi Asante Trio</span><span class="set__stage">Tent</span><button class="star" aria-pressed="false">☆</button></li><li class="set" style="--mins:45" sid="set-mirela"><time>18:15</time><span class="set__act">Mirela Dobre</span><span class="set__stage">Main Stage</span><button class="star" aria-pressed="false">☆</button></li><li class="set" style="--mins:45" sid="set-brune"><time>18:45</time><span class="set__act">Les Sœurs Brune</span><span class="set__stage">Tent</span><button class="star" aria-pressed="false">☆</button></li><li class="set" style="--mins:45" sid="set-harbour"><time>19:30</time><span class="set__act">Static Harbour</span><span class="set__stage">Main Stage</span><button class="star" aria-pressed="false">☆</button></li><li class="set" style="--mins:45" sid="set-nightbus"><time>20:00</time><span class="set__act">Night Bus Choir</span><span class="set__stage">Tent</span><button class="star" aria-pressed="false">☆</button></li></ol></div>
+
+--- edit: stretch-static-harbour
+kind: style-change
+actor: user
+note: Drags the bottom edge of the Static Harbour block to make it a 60-minute set; only its inline style changes.
+---
+<div class="lineup"><section class="stage" sid="stage-main"><h4>Main Stage</h4><ol class="stage__sets"><li class="set" style="--mins:45" sid="set-pines"><time>17:00</time><span class="set__act">The Hollow Pines</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-m1"><time>17:45</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-mirela"><time>18:15</time><span class="set__act">Mirela Dobre</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-m2"><time>19:00</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:60" sid="set-harbour"><time>19:30</time><span class="set__act">Static Harbour</span><button class="star" aria-pressed="false">☆</button></li></ol></section>
+<section class="stage" sid="stage-tent"><h4>Tent</h4><ol class="stage__sets"><li class="set" style="--mins:45" sid="set-kofi"><time>17:30</time><span class="set__act">Kofi Asante Trio</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-t1"><time>18:15</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-brune"><time>18:45</time><span class="set__act">Les Sœurs Brune</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-t2"><time>19:30</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-nightbus"><time>20:00</time><span class="set__act">Night Bus Choir</span><button class="star" aria-pressed="false">☆</button></li></ol></section></div>
+
+--- both: star-mirela + tent-delayed-15-minutes
+<div class="lineup"><section class="stage" sid="stage-main"><h4>Main Stage</h4><ol class="stage__sets"><li class="set" style="--mins:45" sid="set-pines"><time>17:00</time><span class="set__act">The Hollow Pines</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-m1"><time>17:45</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-mirela"><time>18:15</time><span class="set__act">Mirela Dobre</span><button class="star" aria-pressed="true">★</button></li><li class="set set--gap" style="--mins:30" sid="gap-m2"><time>19:00</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-harbour"><time>19:30</time><span class="set__act">Static Harbour</span><button class="star" aria-pressed="false">☆</button></li></ol></section>
+<section class="stage" sid="stage-tent"><h4>Tent</h4><ol class="stage__sets"><li class="set" style="--mins:45" sid="set-kofi"><time>17:45</time><span class="set__act">Kofi Asante Trio</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-t1"><time>18:30</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-brune"><time>19:00</time><span class="set__act">Les Sœurs Brune</span><button class="star" aria-pressed="false">☆</button></li><li class="set set--gap" style="--mins:30" sid="gap-t2"><time>19:45</time><span class="set__act">Changeover</span></li><li class="set" style="--mins:45" sid="set-nightbus"><time>20:15</time><span class="set__act">Night Bus Choir</span><button class="star" aria-pressed="false">☆</button></li></ol></section></div>
+
+=== base: weekly-shift-rota
+context: One person's shift rota for a week in a staff app: seven day items where several share the same shift and the same classes.
+tags: schedule, minimal, identical-siblings, flat
+
+--- before
+<ol class="rota" aria-label="Kai, week 51">
+  <li class="shift shift--early" sid="mon"><abbr title="Monday">Mon</abbr> Early</li>
+  <li class="shift shift--early" sid="tue"><abbr title="Tuesday">Tue</abbr> Early</li>
+  <li class="shift shift--off" sid="wed"><abbr title="Wednesday">Wed</abbr> Off</li>
+  <li class="shift shift--late" sid="thu"><abbr title="Thursday">Thu</abbr> Late</li>
+  <li class="shift shift--late is-today" sid="fri"><abbr title="Friday">Fri</abbr> Late</li>
+  <li class="shift shift--off" sid="sat"><abbr title="Saturday">Sat</abbr> Off</li>
+  <li class="shift shift--off" sid="sun"><abbr title="Sunday">Sun</abbr> Off</li>
+</ol>
+
+--- edit: swap-wed-thu-shifts
+kind: text-edit, class-toggle
+actor: user
+note: Kai swaps Wednesday and Thursday, so Wednesday becomes Late and Thursday Off; the day items stay where they are.
+---
+<ol class="rota" aria-label="Kai, week 51">
+  <li class="shift shift--early" sid="mon"><abbr title="Monday">Mon</abbr> Early</li>
+  <li class="shift shift--early" sid="tue"><abbr title="Tuesday">Tue</abbr> Early</li>
+  <li class="shift shift--late" sid="wed"><abbr title="Wednesday">Wed</abbr> Late</li>
+  <li class="shift shift--off" sid="thu"><abbr title="Thursday">Thu</abbr> Off</li>
+  <li class="shift shift--late is-today" sid="fri"><abbr title="Friday">Fri</abbr> Late</li>
+  <li class="shift shift--off" sid="sat"><abbr title="Saturday">Sat</abbr> Off</li>
+  <li class="shift shift--off" sid="sun"><abbr title="Sunday">Sun</abbr> Off</li>
+</ol>
+
+--- edit: pick-up-saturday-late
+kind: text-edit, class-toggle
+actor: user
+note: Kai picks up an open Late shift on Saturday.
+---
+<ol class="rota" aria-label="Kai, week 51">
+  <li class="shift shift--early" sid="mon"><abbr title="Monday">Mon</abbr> Early</li>
+  <li class="shift shift--early" sid="tue"><abbr title="Tuesday">Tue</abbr> Early</li>
+  <li class="shift shift--off" sid="wed"><abbr title="Wednesday">Wed</abbr> Off</li>
+  <li class="shift shift--late" sid="thu"><abbr title="Thursday">Thu</abbr> Late</li>
+  <li class="shift shift--late is-today" sid="fri"><abbr title="Friday">Fri</abbr> Late</li>
+  <li class="shift shift--late" sid="sat"><abbr title="Saturday">Sat</abbr> Late</li>
+  <li class="shift shift--off" sid="sun"><abbr title="Sunday">Sun</abbr> Off</li>
+</ol>
+
+--- edit: manager-sets-saturday-early
+kind: text-edit, class-toggle
+actor: user
+note: At the same time the manager assigns Kai an Early shift on the same Saturday.
+---
+<ol class="rota" aria-label="Kai, week 51">
+  <li class="shift shift--early" sid="mon"><abbr title="Monday">Mon</abbr> Early</li>
+  <li class="shift shift--early" sid="tue"><abbr title="Tuesday">Tue</abbr> Early</li>
+  <li class="shift shift--off" sid="wed"><abbr title="Wednesday">Wed</abbr> Off</li>
+  <li class="shift shift--late" sid="thu"><abbr title="Thursday">Thu</abbr> Late</li>
+  <li class="shift shift--late is-today" sid="fri"><abbr title="Friday">Fri</abbr> Late</li>
+  <li class="shift shift--early" sid="sat"><abbr title="Saturday">Sat</abbr> Early</li>
+  <li class="shift shift--off" sid="sun"><abbr title="Sunday">Sun</abbr> Off</li>
+</ol>
+
+--- edit: midnight-today-to-saturday
+kind: class-toggle
+actor: app
+note: At midnight the app moves is-today from Friday to Saturday.
+---
+<ol class="rota" aria-label="Kai, week 51">
+  <li class="shift shift--early" sid="mon"><abbr title="Monday">Mon</abbr> Early</li>
+  <li class="shift shift--early" sid="tue"><abbr title="Tuesday">Tue</abbr> Early</li>
+  <li class="shift shift--off" sid="wed"><abbr title="Wednesday">Wed</abbr> Off</li>
+  <li class="shift shift--late" sid="thu"><abbr title="Thursday">Thu</abbr> Late</li>
+  <li class="shift shift--late" sid="fri"><abbr title="Friday">Fri</abbr> Late</li>
+  <li class="shift shift--off is-today" sid="sat"><abbr title="Saturday">Sat</abbr> Off</li>
+  <li class="shift shift--off" sid="sun"><abbr title="Sunday">Sun</abbr> Off</li>
+</ol>
+
+--- edit: editor-adds-shift-hours
+kind: text-insert
+actor: editor
+note: An admin edits the template so every working shift shows its hours after the shift name.
+---
+<ol class="rota" aria-label="Kai, week 51">
+  <li class="shift shift--early" sid="mon"><abbr title="Monday">Mon</abbr> Early 06–14</li>
+  <li class="shift shift--early" sid="tue"><abbr title="Tuesday">Tue</abbr> Early 06–14</li>
+  <li class="shift shift--off" sid="wed"><abbr title="Wednesday">Wed</abbr> Off</li>
+  <li class="shift shift--late" sid="thu"><abbr title="Thursday">Thu</abbr> Late 14–22</li>
+  <li class="shift shift--late is-today" sid="fri"><abbr title="Friday">Fri</abbr> Late 14–22</li>
+  <li class="shift shift--off" sid="sat"><abbr title="Saturday">Sat</abbr> Off</li>
+  <li class="shift shift--off" sid="sun"><abbr title="Sunday">Sun</abbr> Off</li>
+</ol>
+
+--- edit: next-week-rerender
+kind: replace-subtree, text-edit, class-toggle
+actor: user
+note: Taps "next week"; the app renders week 52 with new day items and a different pattern, and no today marker.
+---
+<ol class="rota" aria-label="Kai, week 52">
+  <li class="shift shift--late" sid="w52-mon"><abbr title="Monday">Mon</abbr> Late</li>
+  <li class="shift shift--late" sid="w52-tue"><abbr title="Tuesday">Tue</abbr> Late</li>
+  <li class="shift shift--off" sid="w52-wed"><abbr title="Wednesday">Wed</abbr> Off</li>
+  <li class="shift shift--off" sid="w52-thu"><abbr title="Thursday">Thu</abbr> Off</li>
+  <li class="shift shift--early" sid="w52-fri"><abbr title="Friday">Fri</abbr> Early</li>
+  <li class="shift shift--early" sid="w52-sat"><abbr title="Saturday">Sat</abbr> Early</li>
+  <li class="shift shift--off" sid="w52-sun"><abbr title="Sunday">Sun</abbr> Off</li>
+</ol>
+
+--- both: pick-up-saturday-late + midnight-today-to-saturday
+<ol class="rota" aria-label="Kai, week 51">
+  <li class="shift shift--early" sid="mon"><abbr title="Monday">Mon</abbr> Early</li>
+  <li class="shift shift--early" sid="tue"><abbr title="Tuesday">Tue</abbr> Early</li>
+  <li class="shift shift--off" sid="wed"><abbr title="Wednesday">Wed</abbr> Off</li>
+  <li class="shift shift--late" sid="thu"><abbr title="Thursday">Thu</abbr> Late</li>
+  <li class="shift shift--late" sid="fri"><abbr title="Friday">Fri</abbr> Late</li>
+  <li class="shift shift--late is-today" sid="sat"><abbr title="Saturday">Sat</abbr> Late</li>
+  <li class="shift shift--off" sid="sun"><abbr title="Sunday">Sun</abbr> Off</li>
+</ol>

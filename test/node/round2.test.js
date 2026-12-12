@@ -714,8 +714,9 @@ test("HG-D2 an echoed word lands once beside an edit only one side made", () => 
     assert.equal(html, `<p>${want}</p>`, `inline ${l} / ${r}`);
     assert.equal(res.conflicts.length, 0, `inline ${l} / ${r}`);
   }
-  // Two different insertions at one point still both land, local first.
+  // Two different insertions at one point still both land, ordered by text.
   assert.equal(merge3Text("a b", "a x b", "a y b").text, "a x y b");
+  assert.equal(merge3Text("a b", "a y b", "a x b").text, "a x y b");
   // Each side typed something different beside the same word: two whole
   // insertions, never a fused word from their two rests.
   for (const [l, r, want] of [

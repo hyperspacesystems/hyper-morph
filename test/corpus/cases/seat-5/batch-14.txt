@@ -1,0 +1,674 @@
+=== base: shift-rota-japanese-omitted-tags
+context: A weekly shift rota for a small shop, written by hand in Japanese with no tbody and no cell end tags, where two staff rows are identical apart from the name.
+tags: parser-hostile, cjk, near-identical-siblings, omitted-end-tags, tables, pretty-printed
+
+--- before
+<section class="rota">
+  <h2 sid="title">今週のシフト（3月9日〜3月15日）</h2>
+  <table class="rota__table">
+    <tr class="head" sid="head"><th>名前<th>月<th>火<th>水<th>木<th>金
+    <tr sid="tanaka"><td>田中<td>早番<td>早番<td>休み<td>遅番<td>遅番
+    <tr sid="suzuki"><td>鈴木<td>遅番<td>遅番<td>早番<td>休み<td>早番
+    <tr sid="sato"><td>佐藤<td>早番<td>早番<td>休み<td>遅番<td>遅番
+    <tr sid="ito"><td>伊藤<td>休み<td>早番<td>遅番<td>早番<td>休み
+  </table>
+  <p class="note" sid="note">交代希望は前日の正午までに店長へ。
+</section>
+
+--- edit: agent-closes-tags-fixes-sato-thursday
+kind: reformat, restructure, text-edit
+actor: agent
+note: An agent adds thead and tbody, closes every cell, row and the paragraph, re-indents, and changes one cell: Sato on Thursday from 遅番 to 早番. Tanaka's row is identical to Sato's and must not change.
+---
+<section class="rota">
+  <h2 sid="title">今週のシフト（3月9日〜3月15日）</h2>
+  <table class="rota__table">
+    <thead>
+      <tr class="head" sid="head"><th>名前</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th></tr>
+    </thead>
+    <tbody>
+      <tr sid="tanaka"><td>田中</td><td>早番</td><td>早番</td><td>休み</td><td>遅番</td><td>遅番</td></tr>
+      <tr sid="suzuki"><td>鈴木</td><td>遅番</td><td>遅番</td><td>早番</td><td>休み</td><td>早番</td></tr>
+      <tr sid="sato"><td>佐藤</td><td>早番</td><td>早番</td><td>休み</td><td>早番</td><td>遅番</td></tr>
+      <tr sid="ito"><td>伊藤</td><td>休み</td><td>早番</td><td>遅番</td><td>早番</td><td>休み</td></tr>
+    </tbody>
+  </table>
+  <p class="note" sid="note">交代希望は前日の正午までに店長へ。</p>
+</section>
+
+--- edit: user-swaps-tanaka-wednesday-browser-save
+kind: text-edit, reformat
+actor: user
+note: The manager changes Tanaka's Wednesday from 休み to 早番 in the browser; the saved DOM has tbody, every end tag, and the line breaks inside each last cell.
+---
+<section class="rota">
+  <h2 sid="title">今週のシフト（3月9日〜3月15日）</h2>
+  <table class="rota__table">
+    <tbody><tr class="head" sid="head"><th>名前</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金
+    </th></tr><tr sid="tanaka"><td>田中</td><td>早番</td><td>早番</td><td>早番</td><td>遅番</td><td>遅番
+    </td></tr><tr sid="suzuki"><td>鈴木</td><td>遅番</td><td>遅番</td><td>早番</td><td>休み</td><td>早番
+    </td></tr><tr sid="sato"><td>佐藤</td><td>早番</td><td>早番</td><td>休み</td><td>遅番</td><td>遅番
+    </td></tr><tr sid="ito"><td>伊藤</td><td>休み</td><td>早番</td><td>遅番</td><td>早番</td><td>休み
+  </td></tr></tbody></table>
+  <p class="note" sid="note">交代希望は前日の正午までに店長へ。
+</p></section>
+
+--- edit: user-deletes-ito-row
+kind: delete-element
+actor: user
+note: The manager deletes Ito's row.
+---
+<section class="rota">
+  <h2 sid="title">今週のシフト（3月9日〜3月15日）</h2>
+  <table class="rota__table">
+    <tr class="head" sid="head"><th>名前<th>月<th>火<th>水<th>木<th>金
+    <tr sid="tanaka"><td>田中<td>早番<td>早番<td>休み<td>遅番<td>遅番
+    <tr sid="suzuki"><td>鈴木<td>遅番<td>遅番<td>早番<td>休み<td>早番
+    <tr sid="sato"><td>佐藤<td>早番<td>早番<td>休み<td>遅番<td>遅番
+  </table>
+  <p class="note" sid="note">交代希望は前日の正午までに店長へ。
+</section>
+
+--- edit: editor-moves-sato-above-tanaka
+kind: reorder
+actor: editor
+note: Someone cuts Sato's row and pastes it above Tanaka's; the two rows differ only by the name.
+---
+<section class="rota">
+  <h2 sid="title">今週のシフト（3月9日〜3月15日）</h2>
+  <table class="rota__table">
+    <tr class="head" sid="head"><th>名前<th>月<th>火<th>水<th>木<th>金
+    <tr sid="sato"><td>佐藤<td>早番<td>早番<td>休み<td>遅番<td>遅番
+    <tr sid="tanaka"><td>田中<td>早番<td>早番<td>休み<td>遅番<td>遅番
+    <tr sid="suzuki"><td>鈴木<td>遅番<td>遅番<td>早番<td>休み<td>早番
+    <tr sid="ito"><td>伊藤<td>休み<td>早番<td>遅番<td>早番<td>休み
+  </table>
+  <p class="note" sid="note">交代希望は前日の正午までに店長へ。
+</section>
+
+--- edit: app-highlights-wednesday
+kind: class-toggle
+actor: app
+note: The rota script adds a today class to the Wednesday cell of every row, five cells with near-identical neighbours.
+---
+<section class="rota">
+  <h2 sid="title">今週のシフト（3月9日〜3月15日）</h2>
+  <table class="rota__table">
+    <tr class="head" sid="head"><th>名前<th>月<th>火<th class="today">水<th>木<th>金
+    <tr sid="tanaka"><td>田中<td>早番<td>早番<td class="today">休み<td>遅番<td>遅番
+    <tr sid="suzuki"><td>鈴木<td>遅番<td>遅番<td class="today">早番<td>休み<td>早番
+    <tr sid="sato"><td>佐藤<td>早番<td>早番<td class="today">休み<td>遅番<td>遅番
+    <tr sid="ito"><td>伊藤<td>休み<td>早番<td class="today">遅番<td>早番<td>休み
+  </table>
+  <p class="note" sid="note">交代希望は前日の正午までに店長へ。
+</section>
+
+--- edit: user-edits-deadline-note
+kind: text-edit
+actor: user
+note: The manager changes the swap deadline from noon to 18:00 in the note.
+---
+<section class="rota">
+  <h2 sid="title">今週のシフト（3月9日〜3月15日）</h2>
+  <table class="rota__table">
+    <tr class="head" sid="head"><th>名前<th>月<th>火<th>水<th>木<th>金
+    <tr sid="tanaka"><td>田中<td>早番<td>早番<td>休み<td>遅番<td>遅番
+    <tr sid="suzuki"><td>鈴木<td>遅番<td>遅番<td>早番<td>休み<td>早番
+    <tr sid="sato"><td>佐藤<td>早番<td>早番<td>休み<td>遅番<td>遅番
+    <tr sid="ito"><td>伊藤<td>休み<td>早番<td>遅番<td>早番<td>休み
+  </table>
+  <p class="note" sid="note">交代希望は前日の18時までに店長へ。
+</section>
+
+--- both: user-deletes-ito-row + user-edits-deadline-note
+<section class="rota">
+  <h2 sid="title">今週のシフト（3月9日〜3月15日）</h2>
+  <table class="rota__table">
+    <tr class="head" sid="head"><th>名前<th>月<th>火<th>水<th>木<th>金
+    <tr sid="tanaka"><td>田中<td>早番<td>早番<td>休み<td>遅番<td>遅番
+    <tr sid="suzuki"><td>鈴木<td>遅番<td>遅番<td>早番<td>休み<td>早番
+    <tr sid="sato"><td>佐藤<td>早番<td>早番<td>休み<td>遅番<td>遅番
+  </table>
+  <p class="note" sid="note">交代希望は前日の18時までに店長へ。
+</section>
+
+=== base: hebrew-packing-list-identical-items
+context: A right-to-left camping packing list in Hebrew with one list per child, the same three emoji items in each list, and a contenteditable title.
+tags: rtl, emoji, identical-siblings, form-state, compact
+
+--- before
+<div class="packing" dir="rtl" lang="he">
+  <h2 contenteditable sid="title">רשימת ציוד לקמפינג 🏕️</h2>
+  <div class="kids">
+    <section class="kid" sid="noa"><h3>נועה</h3><ul class="items"><li sid="noa-1"><input type="checkbox" checked> 🧦 גרביים</li><li sid="noa-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li><li sid="noa-3"><input type="checkbox"> 🪥 מברשת שיניים</li></ul></section>
+    <section class="kid" sid="itai"><h3>איתי</h3><ul class="items"><li sid="itai-1"><input type="checkbox"> 🧦 גרביים</li><li sid="itai-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li><li sid="itai-3"><input type="checkbox"> 🪥 מברשת שיניים</li></ul></section>
+    <section class="kid" sid="maya"><h3>מאיה</h3><ul class="items"><li sid="maya-1"><input type="checkbox"> 🧦 גרביים</li><li sid="maya-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li><li sid="maya-3"><input type="checkbox"> 🪥 מברשת שיניים</li></ul></section>
+  </div>
+</div>
+
+--- edit: user-ticks-itai-socks
+kind: form-state
+actor: user
+note: A parent ticks socks for Itai; the same item, unticked, also sits in Maya's list.
+---
+<div class="packing" dir="rtl" lang="he">
+  <h2 contenteditable sid="title">רשימת ציוד לקמפינג 🏕️</h2>
+  <div class="kids">
+    <section class="kid" sid="noa"><h3>נועה</h3><ul class="items"><li sid="noa-1"><input type="checkbox" checked> 🧦 גרביים</li><li sid="noa-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li><li sid="noa-3"><input type="checkbox"> 🪥 מברשת שיניים</li></ul></section>
+    <section class="kid" sid="itai"><h3>איתי</h3><ul class="items"><li sid="itai-1"><input type="checkbox" checked> 🧦 גרביים</li><li sid="itai-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li><li sid="itai-3"><input type="checkbox"> 🪥 מברשת שיניים</li></ul></section>
+    <section class="kid" sid="maya"><h3>מאיה</h3><ul class="items"><li sid="maya-1"><input type="checkbox"> 🧦 גרביים</li><li sid="maya-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li><li sid="maya-3"><input type="checkbox"> 🪥 מברשת שיניים</li></ul></section>
+  </div>
+</div>
+
+--- edit: editor-pretty-prints-lists
+kind: reformat
+actor: editor
+note: A formatter puts every heading, list and item on its own indented line.
+---
+<div class="packing" dir="rtl" lang="he">
+  <h2 contenteditable sid="title">רשימת ציוד לקמפינג 🏕️</h2>
+  <div class="kids">
+    <section class="kid" sid="noa">
+      <h3>נועה</h3>
+      <ul class="items">
+        <li sid="noa-1"><input type="checkbox" checked> 🧦 גרביים</li>
+        <li sid="noa-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li>
+        <li sid="noa-3"><input type="checkbox"> 🪥 מברשת שיניים</li>
+      </ul>
+    </section>
+    <section class="kid" sid="itai">
+      <h3>איתי</h3>
+      <ul class="items">
+        <li sid="itai-1"><input type="checkbox"> 🧦 גרביים</li>
+        <li sid="itai-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li>
+        <li sid="itai-3"><input type="checkbox"> 🪥 מברשת שיניים</li>
+      </ul>
+    </section>
+    <section class="kid" sid="maya">
+      <h3>מאיה</h3>
+      <ul class="items">
+        <li sid="maya-1"><input type="checkbox"> 🧦 גרביים</li>
+        <li sid="maya-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li>
+        <li sid="maya-3"><input type="checkbox"> 🪥 מברשת שיניים</li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+--- edit: agent-pools-toothbrushes
+kind: restructure, move-cross-parent, delete-element
+actor: agent
+note: An agent takes the toothbrush item out of all three lists and adds one shared section with a single item for three toothbrushes.
+---
+<div class="packing" dir="rtl" lang="he">
+  <h2 contenteditable sid="title">רשימת ציוד לקמפינג 🏕️</h2>
+  <div class="kids">
+    <section class="kid" sid="noa"><h3>נועה</h3><ul class="items"><li sid="noa-1"><input type="checkbox" checked> 🧦 גרביים</li><li sid="noa-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li></ul></section>
+    <section class="kid" sid="itai"><h3>איתי</h3><ul class="items"><li sid="itai-1"><input type="checkbox"> 🧦 גרביים</li><li sid="itai-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li></ul></section>
+    <section class="kid" sid="maya"><h3>מאיה</h3><ul class="items"><li sid="maya-1"><input type="checkbox"> 🧦 גרביים</li><li sid="maya-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li></ul></section>
+    <section class="kid kid--shared" sid="shared"><h3>משותף</h3><ul class="items"><li sid="shared-brush"><input type="checkbox"> 🪥 מברשות שיניים (3)</li></ul></section>
+  </div>
+</div>
+
+--- edit: user-adds-cap-for-maya
+kind: insert-element
+actor: user
+note: A parent adds a cap to the end of Maya's list.
+---
+<div class="packing" dir="rtl" lang="he">
+  <h2 contenteditable sid="title">רשימת ציוד לקמפינג 🏕️</h2>
+  <div class="kids">
+    <section class="kid" sid="noa"><h3>נועה</h3><ul class="items"><li sid="noa-1"><input type="checkbox" checked> 🧦 גרביים</li><li sid="noa-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li><li sid="noa-3"><input type="checkbox"> 🪥 מברשת שיניים</li></ul></section>
+    <section class="kid" sid="itai"><h3>איתי</h3><ul class="items"><li sid="itai-1"><input type="checkbox"> 🧦 גרביים</li><li sid="itai-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li><li sid="itai-3"><input type="checkbox"> 🪥 מברשת שיניים</li></ul></section>
+    <section class="kid" sid="maya"><h3>מאיה</h3><ul class="items"><li sid="maya-1"><input type="checkbox"> 🧦 גרביים</li><li sid="maya-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li><li sid="maya-3"><input type="checkbox"> 🪥 מברשת שיניים</li><li sid="maya-4"><input type="checkbox"> 🧢 כובע</li></ul></section>
+  </div>
+</div>
+
+--- edit: app-strips-variation-selector
+kind: text-delete
+actor: app
+note: A text sanitizer strips the invisible variation selector from the tent emoji in the title; it looks almost the same.
+---
+<div class="packing" dir="rtl" lang="he">
+  <h2 contenteditable sid="title">רשימת ציוד לקמפינג 🏕</h2>
+  <div class="kids">
+    <section class="kid" sid="noa"><h3>נועה</h3><ul class="items"><li sid="noa-1"><input type="checkbox" checked> 🧦 גרביים</li><li sid="noa-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li><li sid="noa-3"><input type="checkbox"> 🪥 מברשת שיניים</li></ul></section>
+    <section class="kid" sid="itai"><h3>איתי</h3><ul class="items"><li sid="itai-1"><input type="checkbox"> 🧦 גרביים</li><li sid="itai-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li><li sid="itai-3"><input type="checkbox"> 🪥 מברשת שיניים</li></ul></section>
+    <section class="kid" sid="maya"><h3>מאיה</h3><ul class="items"><li sid="maya-1"><input type="checkbox"> 🧦 גרביים</li><li sid="maya-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li><li sid="maya-3"><input type="checkbox"> 🪥 מברשת שיניים</li></ul></section>
+  </div>
+</div>
+
+--- edit: user-drags-noa-shorts-to-maya
+kind: move-cross-parent
+actor: user
+note: A parent drags the shorts item from Noa's list to the end of Maya's, so Maya now has two identical shorts items.
+---
+<div class="packing" dir="rtl" lang="he">
+  <h2 contenteditable sid="title">רשימת ציוד לקמפינג 🏕️</h2>
+  <div class="kids">
+    <section class="kid" sid="noa"><h3>נועה</h3><ul class="items"><li sid="noa-1"><input type="checkbox" checked> 🧦 גרביים</li><li sid="noa-3"><input type="checkbox"> 🪥 מברשת שיניים</li></ul></section>
+    <section class="kid" sid="itai"><h3>איתי</h3><ul class="items"><li sid="itai-1"><input type="checkbox"> 🧦 גרביים</li><li sid="itai-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li><li sid="itai-3"><input type="checkbox"> 🪥 מברשת שיניים</li></ul></section>
+    <section class="kid" sid="maya"><h3>מאיה</h3><ul class="items"><li sid="maya-1"><input type="checkbox"> 🧦 גרביים</li><li sid="maya-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li><li sid="maya-3"><input type="checkbox"> 🪥 מברשת שיניים</li><li sid="noa-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li></ul></section>
+  </div>
+</div>
+
+--- both: user-ticks-itai-socks + user-adds-cap-for-maya
+<div class="packing" dir="rtl" lang="he">
+  <h2 contenteditable sid="title">רשימת ציוד לקמפינג 🏕️</h2>
+  <div class="kids">
+    <section class="kid" sid="noa"><h3>נועה</h3><ul class="items"><li sid="noa-1"><input type="checkbox" checked> 🧦 גרביים</li><li sid="noa-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li><li sid="noa-3"><input type="checkbox"> 🪥 מברשת שיניים</li></ul></section>
+    <section class="kid" sid="itai"><h3>איתי</h3><ul class="items"><li sid="itai-1"><input type="checkbox" checked> 🧦 גרביים</li><li sid="itai-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li><li sid="itai-3"><input type="checkbox"> 🪥 מברשת שיניים</li></ul></section>
+    <section class="kid" sid="maya"><h3>מאיה</h3><ul class="items"><li sid="maya-1"><input type="checkbox"> 🧦 גרביים</li><li sid="maya-2"><input type="checkbox"> 🩳 מכנסיים קצרים</li><li sid="maya-3"><input type="checkbox"> 🪥 מברשת שיניים</li><li sid="maya-4"><input type="checkbox"> 🧢 כובע</li></ul></section>
+  </div>
+</div>
+
+=== base: outlook-cart-email-twin-rows
+context: An abandoned basket email with two rows for the same jumper in two sizes, Outlook conditional comments, entities and long URLs.
+tags: email-html, near-identical-siblings, comments, entities, long-tokens, pretty-printed
+
+--- before
+<table role="presentation" class="cart" width="100%" cellpadding="0" cellspacing="0">
+  <tbody>
+    <!--[if mso]><tr><td style="padding:0 24px"><![endif]-->
+    <tr class="item" sid="item-m">
+      <td class="item__img"><img src="https://cdn.fellandfold.com/p/merino-crew-ash.jpg" width="96" alt="Merino crew, ash"></td>
+      <td class="item__info"><p class="item__name">Merino crew&nbsp;jumper</p><p class="item__opts">Ash &middot; Size M &middot; Qty 1</p></td>
+      <td class="item__price">£98.00</td>
+    </tr>
+    <tr class="item" sid="item-l">
+      <td class="item__img"><img src="https://cdn.fellandfold.com/p/merino-crew-ash.jpg" width="96" alt="Merino crew, ash"></td>
+      <td class="item__info"><p class="item__name">Merino crew&nbsp;jumper</p><p class="item__opts">Ash &middot; Size L &middot; Qty 1</p></td>
+      <td class="item__price">£98.00</td>
+    </tr>
+    <!--[if mso]></td></tr><![endif]-->
+    <tr sid="total"><td colspan="2" class="total__label">Total</td><td class="total__value">£196.00</td></tr>
+    <tr sid="cta"><td colspan="3" class="cta"><a href="https://fellandfold.com/cart?restore=7Kq2xP9vRb">Return to your basket</a></td></tr>
+  </tbody>
+</table>
+
+--- edit: user-bumps-size-l-quantity
+kind: text-edit
+actor: user
+note: The shopper raises the size L quantity to 2 on the cart page that renders this email; the row price and the total change.
+---
+<table role="presentation" class="cart" width="100%" cellpadding="0" cellspacing="0">
+  <tbody>
+    <!--[if mso]><tr><td style="padding:0 24px"><![endif]-->
+    <tr class="item" sid="item-m">
+      <td class="item__img"><img src="https://cdn.fellandfold.com/p/merino-crew-ash.jpg" width="96" alt="Merino crew, ash"></td>
+      <td class="item__info"><p class="item__name">Merino crew&nbsp;jumper</p><p class="item__opts">Ash &middot; Size M &middot; Qty 1</p></td>
+      <td class="item__price">£98.00</td>
+    </tr>
+    <tr class="item" sid="item-l">
+      <td class="item__img"><img src="https://cdn.fellandfold.com/p/merino-crew-ash.jpg" width="96" alt="Merino crew, ash"></td>
+      <td class="item__info"><p class="item__name">Merino crew&nbsp;jumper</p><p class="item__opts">Ash &middot; Size L &middot; Qty 2</p></td>
+      <td class="item__price">£196.00</td>
+    </tr>
+    <!--[if mso]></td></tr><![endif]-->
+    <tr sid="total"><td colspan="2" class="total__label">Total</td><td class="total__value">£294.00</td></tr>
+    <tr sid="cta"><td colspan="3" class="cta"><a href="https://fellandfold.com/cart?restore=7Kq2xP9vRb">Return to your basket</a></td></tr>
+  </tbody>
+</table>
+
+--- edit: app-adds-click-tracking
+kind: attr-change
+actor: app
+note: The email service rewrites every link and image URL into one long tracking redirect URL.
+---
+<table role="presentation" class="cart" width="100%" cellpadding="0" cellspacing="0">
+  <tbody>
+    <!--[if mso]><tr><td style="padding:0 24px"><![endif]-->
+    <tr class="item" sid="item-m">
+      <td class="item__img"><img src="https://click.mail.fellandfold.com/ls/click?upn=u001.Hx7Qm2bVZr9kTqWc4pL0aYdE-2FaHR0cHM6Ly9jZG4uZmVsbGFuZGZvbGQuY29tL3AvN3kD8" width="96" alt="Merino crew, ash"></td>
+      <td class="item__info"><p class="item__name">Merino crew&nbsp;jumper</p><p class="item__opts">Ash &middot; Size M &middot; Qty 1</p></td>
+      <td class="item__price">£98.00</td>
+    </tr>
+    <tr class="item" sid="item-l">
+      <td class="item__img"><img src="https://click.mail.fellandfold.com/ls/click?upn=u001.Hx7Qm2bVZr9kTqWc4pL0aYdE-2FaHR0cHM6Ly9jZG4uZmVsbGFuZGZvbGQuY29tL3AvN3kD8" width="96" alt="Merino crew, ash"></td>
+      <td class="item__info"><p class="item__name">Merino crew&nbsp;jumper</p><p class="item__opts">Ash &middot; Size L &middot; Qty 1</p></td>
+      <td class="item__price">£98.00</td>
+    </tr>
+    <!--[if mso]></td></tr><![endif]-->
+    <tr sid="total"><td colspan="2" class="total__label">Total</td><td class="total__value">£196.00</td></tr>
+    <tr sid="cta"><td colspan="3" class="cta"><a href="https://click.mail.fellandfold.com/ls/click?upn=u001.Hx7Qm2bVZr9kTqWc4pL0aYdE-2FaHR0cHM6Ly9mZWxsYW5kZm9sZC5jb20vY2FydD9yN3kD8">Return to your basket</a></td></tr>
+  </tbody>
+</table>
+
+--- edit: agent-strips-mso-and-entities
+kind: reformat, other
+actor: agent
+note: An agent deletes the Outlook conditional comments, writes the no-break space and middle dot entities as literal characters, and re-indents with tabs.
+---
+<table role="presentation" class="cart" width="100%" cellpadding="0" cellspacing="0">
+	<tbody>
+		<tr class="item" sid="item-m">
+			<td class="item__img"><img src="https://cdn.fellandfold.com/p/merino-crew-ash.jpg" width="96" alt="Merino crew, ash"></td>
+			<td class="item__info"><p class="item__name">Merino crew jumper</p><p class="item__opts">Ash · Size M · Qty 1</p></td>
+			<td class="item__price">£98.00</td>
+		</tr>
+		<tr class="item" sid="item-l">
+			<td class="item__img"><img src="https://cdn.fellandfold.com/p/merino-crew-ash.jpg" width="96" alt="Merino crew, ash"></td>
+			<td class="item__info"><p class="item__name">Merino crew jumper</p><p class="item__opts">Ash · Size L · Qty 1</p></td>
+			<td class="item__price">£98.00</td>
+		</tr>
+		<tr sid="total"><td colspan="2" class="total__label">Total</td><td class="total__value">£196.00</td></tr>
+		<tr sid="cta"><td colspan="3" class="cta"><a href="https://fellandfold.com/cart?restore=7Kq2xP9vRb">Return to your basket</a></td></tr>
+	</tbody>
+</table>
+
+--- edit: editor-swaps-twin-rows
+kind: reorder
+actor: editor
+note: Someone moves the size L row above the size M row; the rows differ only in the size letter.
+---
+<table role="presentation" class="cart" width="100%" cellpadding="0" cellspacing="0">
+  <tbody>
+    <!--[if mso]><tr><td style="padding:0 24px"><![endif]-->
+    <tr class="item" sid="item-l">
+      <td class="item__img"><img src="https://cdn.fellandfold.com/p/merino-crew-ash.jpg" width="96" alt="Merino crew, ash"></td>
+      <td class="item__info"><p class="item__name">Merino crew&nbsp;jumper</p><p class="item__opts">Ash &middot; Size L &middot; Qty 1</p></td>
+      <td class="item__price">£98.00</td>
+    </tr>
+    <tr class="item" sid="item-m">
+      <td class="item__img"><img src="https://cdn.fellandfold.com/p/merino-crew-ash.jpg" width="96" alt="Merino crew, ash"></td>
+      <td class="item__info"><p class="item__name">Merino crew&nbsp;jumper</p><p class="item__opts">Ash &middot; Size M &middot; Qty 1</p></td>
+      <td class="item__price">£98.00</td>
+    </tr>
+    <!--[if mso]></td></tr><![endif]-->
+    <tr sid="total"><td colspan="2" class="total__label">Total</td><td class="total__value">£196.00</td></tr>
+    <tr sid="cta"><td colspan="3" class="cta"><a href="https://fellandfold.com/cart?restore=7Kq2xP9vRb">Return to your basket</a></td></tr>
+  </tbody>
+</table>
+
+--- edit: user-removes-size-m
+kind: delete-element, text-edit
+actor: user
+note: The shopper removes the size M jumper; the total drops to £98.00.
+---
+<table role="presentation" class="cart" width="100%" cellpadding="0" cellspacing="0">
+  <tbody>
+    <!--[if mso]><tr><td style="padding:0 24px"><![endif]-->
+    <tr class="item" sid="item-l">
+      <td class="item__img"><img src="https://cdn.fellandfold.com/p/merino-crew-ash.jpg" width="96" alt="Merino crew, ash"></td>
+      <td class="item__info"><p class="item__name">Merino crew&nbsp;jumper</p><p class="item__opts">Ash &middot; Size L &middot; Qty 1</p></td>
+      <td class="item__price">£98.00</td>
+    </tr>
+    <!--[if mso]></td></tr><![endif]-->
+    <tr sid="total"><td colspan="2" class="total__label">Total</td><td class="total__value">£98.00</td></tr>
+    <tr sid="cta"><td colspan="3" class="cta"><a href="https://fellandfold.com/cart?restore=7Kq2xP9vRb">Return to your basket</a></td></tr>
+  </tbody>
+</table>
+
+--- edit: user-switches-l-to-moss
+kind: text-edit, attr-change
+actor: user
+note: The shopper changes the colour of the size L jumper to moss, which changes its image, alt text and options line.
+---
+<table role="presentation" class="cart" width="100%" cellpadding="0" cellspacing="0">
+  <tbody>
+    <!--[if mso]><tr><td style="padding:0 24px"><![endif]-->
+    <tr class="item" sid="item-m">
+      <td class="item__img"><img src="https://cdn.fellandfold.com/p/merino-crew-ash.jpg" width="96" alt="Merino crew, ash"></td>
+      <td class="item__info"><p class="item__name">Merino crew&nbsp;jumper</p><p class="item__opts">Ash &middot; Size M &middot; Qty 1</p></td>
+      <td class="item__price">£98.00</td>
+    </tr>
+    <tr class="item" sid="item-l">
+      <td class="item__img"><img src="https://cdn.fellandfold.com/p/merino-crew-moss.jpg" width="96" alt="Merino crew, moss"></td>
+      <td class="item__info"><p class="item__name">Merino crew&nbsp;jumper</p><p class="item__opts">Moss &middot; Size L &middot; Qty 1</p></td>
+      <td class="item__price">£98.00</td>
+    </tr>
+    <!--[if mso]></td></tr><![endif]-->
+    <tr sid="total"><td colspan="2" class="total__label">Total</td><td class="total__value">£196.00</td></tr>
+    <tr sid="cta"><td colspan="3" class="cta"><a href="https://fellandfold.com/cart?restore=7Kq2xP9vRb">Return to your basket</a></td></tr>
+  </tbody>
+</table>
+
+--- both: user-bumps-size-l-quantity + editor-swaps-twin-rows
+<table role="presentation" class="cart" width="100%" cellpadding="0" cellspacing="0">
+  <tbody>
+    <!--[if mso]><tr><td style="padding:0 24px"><![endif]-->
+    <tr class="item" sid="item-l">
+      <td class="item__img"><img src="https://cdn.fellandfold.com/p/merino-crew-ash.jpg" width="96" alt="Merino crew, ash"></td>
+      <td class="item__info"><p class="item__name">Merino crew&nbsp;jumper</p><p class="item__opts">Ash &middot; Size L &middot; Qty 2</p></td>
+      <td class="item__price">£196.00</td>
+    </tr>
+    <tr class="item" sid="item-m">
+      <td class="item__img"><img src="https://cdn.fellandfold.com/p/merino-crew-ash.jpg" width="96" alt="Merino crew, ash"></td>
+      <td class="item__info"><p class="item__name">Merino crew&nbsp;jumper</p><p class="item__opts">Ash &middot; Size M &middot; Qty 1</p></td>
+      <td class="item__price">£98.00</td>
+    </tr>
+    <!--[if mso]></td></tr><![endif]-->
+    <tr sid="total"><td colspan="2" class="total__label">Total</td><td class="total__value">£294.00</td></tr>
+    <tr sid="cta"><td colspan="3" class="cta"><a href="https://fellandfold.com/cart?restore=7Kq2xP9vRb">Return to your basket</a></td></tr>
+  </tbody>
+</table>
+
+=== base: alpine-kanban-template-clones
+context: One column of an Alpine.js kanban board whose cards are cloned from a template, so two cards are byte-identical to the template and to each other.
+tags: framework-attributes, identical-siblings, template-element, emoji, pretty-printed
+
+--- before
+<section class="column" x-data="{ cards: 3 }" sid="col">
+  <header class="column__head"><h3>📦 To pack</h3><span class="count" x-text="cards">3</span></header>
+  <template x-ref="cardTpl"><li class="card" draggable="true"><span class="card__title" contenteditable>New card</span></li></template>
+  <ul class="column__cards" sortable>
+    <li class="card" draggable="true" sid="c1"><span class="card__title" contenteditable>New card</span></li>
+    <li class="card" draggable="true" sid="c2"><span class="card__title" contenteditable>New card</span></li>
+    <li class="card" draggable="true" sid="c3"><span class="card__title" contenteditable>Bubble wrap 🫧</span></li>
+  </ul>
+  <button class="add" @click="addCard()" sid="add">＋ Add card</button>
+</section>
+
+--- edit: user-names-second-card
+kind: text-edit
+actor: user
+note: The user types a title into the second of two identical New card cards.
+---
+<section class="column" x-data="{ cards: 3 }" sid="col">
+  <header class="column__head"><h3>📦 To pack</h3><span class="count" x-text="cards">3</span></header>
+  <template x-ref="cardTpl"><li class="card" draggable="true"><span class="card__title" contenteditable>New card</span></li></template>
+  <ul class="column__cards" sortable>
+    <li class="card" draggable="true" sid="c1"><span class="card__title" contenteditable>New card</span></li>
+    <li class="card" draggable="true" sid="c2"><span class="card__title" contenteditable>Parcel tape 📦</span></li>
+    <li class="card" draggable="true" sid="c3"><span class="card__title" contenteditable>Bubble wrap 🫧</span></li>
+  </ul>
+  <button class="add" @click="addCard()" sid="add">＋ Add card</button>
+</section>
+
+--- edit: user-adds-card
+kind: insert-element, text-edit
+actor: user
+note: The user clicks Add card; a third byte-identical New card is cloned from the template to the end and the count shows 4.
+---
+<section class="column" x-data="{ cards: 3 }" sid="col">
+  <header class="column__head"><h3>📦 To pack</h3><span class="count" x-text="cards">4</span></header>
+  <template x-ref="cardTpl"><li class="card" draggable="true"><span class="card__title" contenteditable>New card</span></li></template>
+  <ul class="column__cards" sortable>
+    <li class="card" draggable="true" sid="c1"><span class="card__title" contenteditable>New card</span></li>
+    <li class="card" draggable="true" sid="c2"><span class="card__title" contenteditable>New card</span></li>
+    <li class="card" draggable="true" sid="c3"><span class="card__title" contenteditable>Bubble wrap 🫧</span></li>
+    <li class="card" draggable="true" sid="c4"><span class="card__title" contenteditable>New card</span></li>
+  </ul>
+  <button class="add" @click="addCard()" sid="add">＋ Add card</button>
+</section>
+
+--- edit: editor-prettier-attribute-lines
+kind: reformat
+actor: editor
+note: Prettier breaks the header and template onto separate lines and puts each card's attributes on their own lines.
+---
+<section class="column" x-data="{ cards: 3 }" sid="col">
+  <header class="column__head">
+    <h3>📦 To pack</h3>
+    <span class="count" x-text="cards">3</span>
+  </header>
+  <template x-ref="cardTpl">
+    <li class="card" draggable="true">
+      <span class="card__title" contenteditable>New card</span>
+    </li>
+  </template>
+  <ul class="column__cards" sortable>
+    <li
+      class="card"
+      draggable="true"
+      sid="c1"
+    >
+      <span class="card__title" contenteditable>New card</span>
+    </li>
+    <li
+      class="card"
+      draggable="true"
+      sid="c2"
+    >
+      <span class="card__title" contenteditable>New card</span>
+    </li>
+    <li
+      class="card"
+      draggable="true"
+      sid="c3"
+    >
+      <span class="card__title" contenteditable>Bubble wrap 🫧</span>
+    </li>
+  </ul>
+  <button class="add" @click="addCard()" sid="add">＋ Add card</button>
+</section>
+
+--- edit: agent-rewrites-with-x-for
+kind: replace-subtree, restructure
+actor: agent
+note: An agent moves the card titles into Alpine state and renders them with an x-for template inside the list; the rendered cards stay after the template.
+---
+<section class="column" x-data="{ cards: ['New card', 'New card', 'Bubble wrap 🫧'] }" sid="col">
+  <header class="column__head"><h3>📦 To pack</h3><span class="count" x-text="cards.length">3</span></header>
+  <ul class="column__cards" sortable>
+    <template x-for="(title, i) in cards" :key="i">
+      <li class="card" draggable="true"><span class="card__title" contenteditable x-text="title"></span></li>
+    </template>
+    <li class="card" draggable="true" sid="c1"><span class="card__title" contenteditable x-text="title">New card</span></li>
+    <li class="card" draggable="true" sid="c2"><span class="card__title" contenteditable x-text="title">New card</span></li>
+    <li class="card" draggable="true" sid="c3"><span class="card__title" contenteditable x-text="title">Bubble wrap 🫧</span></li>
+  </ul>
+  <button class="add" @click="cards.push('New card')" sid="add">＋ Add card</button>
+</section>
+
+--- edit: user-drags-bubble-wrap-first
+kind: reorder
+actor: user
+note: The user drags the Bubble wrap card above the two New card cards.
+---
+<section class="column" x-data="{ cards: 3 }" sid="col">
+  <header class="column__head"><h3>📦 To pack</h3><span class="count" x-text="cards">3</span></header>
+  <template x-ref="cardTpl"><li class="card" draggable="true"><span class="card__title" contenteditable>New card</span></li></template>
+  <ul class="column__cards" sortable>
+    <li class="card" draggable="true" sid="c3"><span class="card__title" contenteditable>Bubble wrap 🫧</span></li>
+    <li class="card" draggable="true" sid="c1"><span class="card__title" contenteditable>New card</span></li>
+    <li class="card" draggable="true" sid="c2"><span class="card__title" contenteditable>New card</span></li>
+  </ul>
+  <button class="add" @click="addCard()" sid="add">＋ Add card</button>
+</section>
+
+--- edit: user-deletes-first-new-card
+kind: delete-element, text-edit
+actor: user
+note: The user deletes the first New card card; it was identical to the second one, and the count shows 2.
+---
+<section class="column" x-data="{ cards: 3 }" sid="col">
+  <header class="column__head"><h3>📦 To pack</h3><span class="count" x-text="cards">2</span></header>
+  <template x-ref="cardTpl"><li class="card" draggable="true"><span class="card__title" contenteditable>New card</span></li></template>
+  <ul class="column__cards" sortable>
+    <li class="card" draggable="true" sid="c2"><span class="card__title" contenteditable>New card</span></li>
+    <li class="card" draggable="true" sid="c3"><span class="card__title" contenteditable>Bubble wrap 🫧</span></li>
+  </ul>
+  <button class="add" @click="addCard()" sid="add">＋ Add card</button>
+</section>
+
+--- both: user-names-second-card + user-drags-bubble-wrap-first
+<section class="column" x-data="{ cards: 3 }" sid="col">
+  <header class="column__head"><h3>📦 To pack</h3><span class="count" x-text="cards">3</span></header>
+  <template x-ref="cardTpl"><li class="card" draggable="true"><span class="card__title" contenteditable>New card</span></li></template>
+  <ul class="column__cards" sortable>
+    <li class="card" draggable="true" sid="c3"><span class="card__title" contenteditable>Bubble wrap 🫧</span></li>
+    <li class="card" draggable="true" sid="c1"><span class="card__title" contenteditable>New card</span></li>
+    <li class="card" draggable="true" sid="c2"><span class="card__title" contenteditable>Parcel tape 📦</span></li>
+  </ul>
+  <button class="add" @click="addCard()" sid="add">＋ Add card</button>
+</section>
+
+=== base: thai-rice-stall-price-chips
+context: The menu board of a Bangkok chicken rice stall in Thai, with near-identical dishes, inline-block price chips separated by single spaces, and a long LINE link.
+tags: thai, no-word-boundaries, inline-block-whitespace, near-identical-siblings, compact
+
+--- before
+<div class="board"><h2 class="board__title">ร้านป้าแดง · ข้าวมันไก่</h2><ul class="board__menu"><li class="dish" sid="boiled"><span class="dish__name">ข้าวมันไก่ต้ม</span> <span class="chip">ธรรมดา&nbsp;฿50</span> <span class="chip">พิเศษ&nbsp;฿60</span></li><li class="dish" sid="fried"><span class="dish__name">ข้าวมันไก่ทอด</span> <span class="chip">ธรรมดา&nbsp;฿50</span> <span class="chip">พิเศษ&nbsp;฿60</span></li><li class="dish" sid="mixed"><span class="dish__name">ข้าวมันไก่ผสม</span> <span class="chip">ธรรมดา&nbsp;฿55</span> <span class="chip">พิเศษ&nbsp;฿65</span></li><li class="dish" sid="soup"><span class="dish__name">ต้มฟัก</span> <span class="chip">ถ้วย&nbsp;฿20</span></li></ul><p class="board__order" sid="order">สั่งล่วงหน้าทาง LINE: <a href="https://line.me/R/ti/p/%40padaeng-chicken-rice-bangrak?from=page&amp;openQrModal=true">https://line.me/R/ti/p/%40padaeng-chicken-rice-bangrak</a></p></div>
+
+--- edit: user-raises-fried-special
+kind: text-edit
+actor: user
+note: The owner raises the fried chicken special from ฿60 to ฿65; the boiled dish has an identical ฿60 chip that stays.
+---
+<div class="board"><h2 class="board__title">ร้านป้าแดง · ข้าวมันไก่</h2><ul class="board__menu"><li class="dish" sid="boiled"><span class="dish__name">ข้าวมันไก่ต้ม</span> <span class="chip">ธรรมดา&nbsp;฿50</span> <span class="chip">พิเศษ&nbsp;฿60</span></li><li class="dish" sid="fried"><span class="dish__name">ข้าวมันไก่ทอด</span> <span class="chip">ธรรมดา&nbsp;฿50</span> <span class="chip">พิเศษ&nbsp;฿65</span></li><li class="dish" sid="mixed"><span class="dish__name">ข้าวมันไก่ผสม</span> <span class="chip">ธรรมดา&nbsp;฿55</span> <span class="chip">พิเศษ&nbsp;฿65</span></li><li class="dish" sid="soup"><span class="dish__name">ต้มฟัก</span> <span class="chip">ถ้วย&nbsp;฿20</span></li></ul><p class="board__order" sid="order">สั่งล่วงหน้าทาง LINE: <a href="https://line.me/R/ti/p/%40padaeng-chicken-rice-bangrak?from=page&amp;openQrModal=true">https://line.me/R/ti/p/%40padaeng-chicken-rice-bangrak</a></p></div>
+
+--- edit: editor-minifies-chip-gaps
+kind: reformat
+actor: editor
+note: A minifier removes the single spaces between the inline-block price chips, so they touch, and writes each &nbsp; as a literal no-break space, which parses the same.
+---
+<div class="board"><h2 class="board__title">ร้านป้าแดง · ข้าวมันไก่</h2><ul class="board__menu"><li class="dish" sid="boiled"><span class="dish__name">ข้าวมันไก่ต้ม</span><span class="chip">ธรรมดา ฿50</span><span class="chip">พิเศษ ฿60</span></li><li class="dish" sid="fried"><span class="dish__name">ข้าวมันไก่ทอด</span><span class="chip">ธรรมดา ฿50</span><span class="chip">พิเศษ ฿60</span></li><li class="dish" sid="mixed"><span class="dish__name">ข้าวมันไก่ผสม</span><span class="chip">ธรรมดา ฿55</span><span class="chip">พิเศษ ฿65</span></li><li class="dish" sid="soup"><span class="dish__name">ต้มฟัก</span><span class="chip">ถ้วย ฿20</span></li></ul><p class="board__order" sid="order">สั่งล่วงหน้าทาง LINE: <a href="https://line.me/R/ti/p/%40padaeng-chicken-rice-bangrak?from=page&amp;openQrModal=true">https://line.me/R/ti/p/%40padaeng-chicken-rice-bangrak</a></p></div>
+
+--- edit: agent-pretty-prints-adds-lang
+kind: reformat, attr-change
+actor: agent
+note: An agent pretty-prints the board with every chip on its own line and adds lang="th" to the outer div.
+---
+<div class="board" lang="th">
+  <h2 class="board__title">ร้านป้าแดง · ข้าวมันไก่</h2>
+  <ul class="board__menu">
+    <li class="dish" sid="boiled">
+      <span class="dish__name">ข้าวมันไก่ต้ม</span>
+      <span class="chip">ธรรมดา&nbsp;฿50</span>
+      <span class="chip">พิเศษ&nbsp;฿60</span>
+    </li>
+    <li class="dish" sid="fried">
+      <span class="dish__name">ข้าวมันไก่ทอด</span>
+      <span class="chip">ธรรมดา&nbsp;฿50</span>
+      <span class="chip">พิเศษ&nbsp;฿60</span>
+    </li>
+    <li class="dish" sid="mixed">
+      <span class="dish__name">ข้าวมันไก่ผสม</span>
+      <span class="chip">ธรรมดา&nbsp;฿55</span>
+      <span class="chip">พิเศษ&nbsp;฿65</span>
+    </li>
+    <li class="dish" sid="soup">
+      <span class="dish__name">ต้มฟัก</span>
+      <span class="chip">ถ้วย&nbsp;฿20</span>
+    </li>
+  </ul>
+  <p class="board__order" sid="order">
+    สั่งล่วงหน้าทาง LINE:
+    <a href="https://line.me/R/ti/p/%40padaeng-chicken-rice-bangrak?from=page&amp;openQrModal=true">https://line.me/R/ti/p/%40padaeng-chicken-rice-bangrak</a>
+  </p>
+</div>
+
+--- edit: user-moves-soup-first-renames
+kind: reorder, text-edit
+actor: user
+note: The owner drags the soup to the top, renames it to the pork bone version and raises its price.
+---
+<div class="board"><h2 class="board__title">ร้านป้าแดง · ข้าวมันไก่</h2><ul class="board__menu"><li class="dish" sid="soup"><span class="dish__name">ต้มฟักกระดูกหมู</span> <span class="chip">ถ้วย&nbsp;฿25</span></li><li class="dish" sid="boiled"><span class="dish__name">ข้าวมันไก่ต้ม</span> <span class="chip">ธรรมดา&nbsp;฿50</span> <span class="chip">พิเศษ&nbsp;฿60</span></li><li class="dish" sid="fried"><span class="dish__name">ข้าวมันไก่ทอด</span> <span class="chip">ธรรมดา&nbsp;฿50</span> <span class="chip">พิเศษ&nbsp;฿60</span></li><li class="dish" sid="mixed"><span class="dish__name">ข้าวมันไก่ผสม</span> <span class="chip">ธรรมดา&nbsp;฿55</span> <span class="chip">พิเศษ&nbsp;฿65</span></li></ul><p class="board__order" sid="order">สั่งล่วงหน้าทาง LINE: <a href="https://line.me/R/ti/p/%40padaeng-chicken-rice-bangrak?from=page&amp;openQrModal=true">https://line.me/R/ti/p/%40padaeng-chicken-rice-bangrak</a></p></div>
+
+--- edit: app-marks-fried-sold-out
+kind: class-toggle, insert-element
+actor: app
+note: The ordering system marks the fried chicken sold out with a class and an extra chip.
+---
+<div class="board"><h2 class="board__title">ร้านป้าแดง · ข้าวมันไก่</h2><ul class="board__menu"><li class="dish" sid="boiled"><span class="dish__name">ข้าวมันไก่ต้ม</span> <span class="chip">ธรรมดา&nbsp;฿50</span> <span class="chip">พิเศษ&nbsp;฿60</span></li><li class="dish dish--out" sid="fried"><span class="dish__name">ข้าวมันไก่ทอด</span> <span class="chip">ธรรมดา&nbsp;฿50</span> <span class="chip">พิเศษ&nbsp;฿60</span> <span class="chip chip--out">หมดแล้ว</span></li><li class="dish" sid="mixed"><span class="dish__name">ข้าวมันไก่ผสม</span> <span class="chip">ธรรมดา&nbsp;฿55</span> <span class="chip">พิเศษ&nbsp;฿65</span></li><li class="dish" sid="soup"><span class="dish__name">ต้มฟัก</span> <span class="chip">ถ้วย&nbsp;฿20</span></li></ul><p class="board__order" sid="order">สั่งล่วงหน้าทาง LINE: <a href="https://line.me/R/ti/p/%40padaeng-chicken-rice-bangrak?from=page&amp;openQrModal=true">https://line.me/R/ti/p/%40padaeng-chicken-rice-bangrak</a></p></div>
+
+--- edit: user-duplicates-mixed-as-liver
+kind: duplicate, text-edit
+actor: user
+note: The owner duplicates the mixed dish and adds liver to the copy's name, keeping the same prices.
+---
+<div class="board"><h2 class="board__title">ร้านป้าแดง · ข้าวมันไก่</h2><ul class="board__menu"><li class="dish" sid="boiled"><span class="dish__name">ข้าวมันไก่ต้ม</span> <span class="chip">ธรรมดา&nbsp;฿50</span> <span class="chip">พิเศษ&nbsp;฿60</span></li><li class="dish" sid="fried"><span class="dish__name">ข้าวมันไก่ทอด</span> <span class="chip">ธรรมดา&nbsp;฿50</span> <span class="chip">พิเศษ&nbsp;฿60</span></li><li class="dish" sid="mixed"><span class="dish__name">ข้าวมันไก่ผสม</span> <span class="chip">ธรรมดา&nbsp;฿55</span> <span class="chip">พิเศษ&nbsp;฿65</span></li><li class="dish" sid="liver"><span class="dish__name">ข้าวมันไก่ผสมตับ</span> <span class="chip">ธรรมดา&nbsp;฿55</span> <span class="chip">พิเศษ&nbsp;฿65</span></li><li class="dish" sid="soup"><span class="dish__name">ต้มฟัก</span> <span class="chip">ถ้วย&nbsp;฿20</span></li></ul><p class="board__order" sid="order">สั่งล่วงหน้าทาง LINE: <a href="https://line.me/R/ti/p/%40padaeng-chicken-rice-bangrak?from=page&amp;openQrModal=true">https://line.me/R/ti/p/%40padaeng-chicken-rice-bangrak</a></p></div>
+
+--- both: user-moves-soup-first-renames + app-marks-fried-sold-out
+<div class="board"><h2 class="board__title">ร้านป้าแดง · ข้าวมันไก่</h2><ul class="board__menu"><li class="dish" sid="soup"><span class="dish__name">ต้มฟักกระดูกหมู</span> <span class="chip">ถ้วย&nbsp;฿25</span></li><li class="dish" sid="boiled"><span class="dish__name">ข้าวมันไก่ต้ม</span> <span class="chip">ธรรมดา&nbsp;฿50</span> <span class="chip">พิเศษ&nbsp;฿60</span></li><li class="dish dish--out" sid="fried"><span class="dish__name">ข้าวมันไก่ทอด</span> <span class="chip">ธรรมดา&nbsp;฿50</span> <span class="chip">พิเศษ&nbsp;฿60</span> <span class="chip chip--out">หมดแล้ว</span></li><li class="dish" sid="mixed"><span class="dish__name">ข้าวมันไก่ผสม</span> <span class="chip">ธรรมดา&nbsp;฿55</span> <span class="chip">พิเศษ&nbsp;฿65</span></li></ul><p class="board__order" sid="order">สั่งล่วงหน้าทาง LINE: <a href="https://line.me/R/ti/p/%40padaeng-chicken-rice-bangrak?from=page&amp;openQrModal=true">https://line.me/R/ti/p/%40padaeng-chicken-rice-bangrak</a></p></div>

@@ -220,7 +220,7 @@ test("not a retag: changed text, another element in the gap, two removals", asyn
   assert.equal(r.of(r.watched[0]).kind, "removed");
 });
 
-test("local edit of the retagged paragraph: not claimed as a retag", async () => {
+test("local edit of the retagged paragraph: the heading carries the edit", async () => {
   const r = await run({
     form: "dirty",
     base: P2,
@@ -228,7 +228,11 @@ test("local edit of the retagged paragraph: not claimed as a retag", async () =>
     remote: H3,
     watch: (l) => [l.body.children[1]],
   });
-  assert.equal(r.of(r.watched[0]).kind, "unknown");
+  const e = r.of(r.watched[0]);
+  assert.equal(e.kind, "replaced");
+  assert.equal(e.to.length, 1);
+  assert.equal(e.to[0].tagName, "H3");
+  assert.equal(e.to[0].textContent, "Two tame dogs.");
 });
 
 test("split and combination are never a complete single region", async () => {
@@ -1273,7 +1277,12 @@ test("corpus: lineage changes no DOM and no report field, and complete entries h
         off.live.documentElement.outerHTML,
         where,
       );
-      assert.equal(ser(on.report), ser(off.report), where);
+      // The result check's own run time differs between any two runs.
+      const timeless = (r) => ({
+        ...r,
+        check: r.check && { ...r.check, ms: 0 },
+      });
+      assert.equal(ser(timeless(on.report)), ser(timeless(off.report)), where);
       assert.equal("lineage" in off.report, false, where);
       const root = on.live.documentElement;
       for (const e of on.res.entries) {

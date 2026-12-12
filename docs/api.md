@@ -122,7 +122,8 @@ an object.
 | `ignore`              | `(el: Element) => boolean`                                                                                  | `() => false`          | all                                              |
 | `remoteWins`          | `(el: Element) => boolean`                                                                                  | `() => false`          | all                                              |
 | `ignoreAttribute`     | `(el: Element, name: string, merged?: Element) => boolean`                                                  | `() => false`          | all                                              |
-| `attributeMerge`      | `(el: Element, name: string) => "tokens" \| "max" \| null`                                                  | `() => null`           | all                                              |
+| `attributeMerge`      | `(el: Element, name: string) => "tokens" \| "max" \| "words" \| "json" \| "whole" \| null`                  | `() => null`           | all                                              |
+| `guess`               | `boolean \| { oneOfMany?, json?, words?: boolean }`                                                         | `true`                 | all                                              |
 | `conflicts`           | `"remote" \| "local" \| "both"`                                                                             | `"remote"`             | all                                              |
 | `protectFocusedValue` | `boolean \| "subtree"`                                                                                      | `true`                 | applying calls                                   |
 | `opaque`              | `(el: Element) => boolean`                                                                                  | none                   | applying calls                                   |
@@ -236,7 +237,8 @@ judged by the final state rather than by attribute order.
 
 How an attribute merges when both sides changed it to different values.
 The predicate gets the element of whichever side is being read and the
-attribute name, and answers `"tokens"`, `"max"` or nothing. It is consulted
+attribute name, and answers `"tokens"`, `"max"`, `"words"`, `"json"`,
+`"whole"` or nothing. It is consulted
 only in that case, only for attributes that are not `class` or `style`, and
 only when base, local and remote all answer the same thing.
 
@@ -246,11 +248,55 @@ only when base, local and remote all answer the same thing.
   token removes the attribute.
 - `"max"`: the attribute is a counter. When both values are finite numbers
   the larger one wins. Anything else falls back to today's conflict.
+- `"words"`: the value is prose, merged word by word like text. Two edits to
+  different words both land; two edits to one word keep the policy side's
+  word and record an `attr` conflict; two values over one number keep one
+  silently (`single-value`).
+- `"json"`: the value is a JSON object or array, merged key by key with the
+  [JSON merge](#json-merge). Two edits to one key keep the policy side's
+  value and record an `attr` conflict. A value that is not JSON on either
+  side falls back to today's conflict.
+- `"whole"`: the value is one thing, and the guesses below never apply.
 
-A declared merge records the attribute decision and no conflict.
+Nothing leaves the attribute to the engine's guesses (see `guess`): `alt`,
+`title`, `aria-label` and `placeholder` merge as `"words"`, and a `data-`
+attribute other than `data-id` that holds strict JSON of one shape (object
+or array) on base, local and remote merges as `"json"`.
+
+A declared `"tokens"` or `"max"` merge records the attribute decision and no conflict; `"words"` and `"json"` record a conflict only when both sides changed the same word or key, and `"whole"` records one whenever both sides changed the value.
 `merge-tokens="data-labels data-members"` and `merge-max="data-next-card"`
 on an ancestor in the authored page are how ClayJS supplies this predicate
 from attributes; hyper-morph itself only calls the option.
+
+### `guess`
+
+The engine's guesses, each on by default:
+
+- `oneOfMany`: among siblings of one tag, a class token or attribute state
+  that base, local and remote each give to exactly one member, and that the
+  two sides moved to different members (the "active" tab, the visible panel,
+  `aria-selected`), stays on one member, the same one in every tab: the
+  member whose text, then markup, sorts later. One `attr`
+  decision with detail `"one-of-many"` records it; there is no conflict.
+  Only members that were in base count, and the old holder must still be
+  on both sides: a side that ends with two holders (two items marked done),
+  inserts a new holder (a new message marked "new") or deletes the old one
+  added or removed a holder rather than moving it, and merges as usual.
+  Independent toggles (`open` without a shared `name`, `aria-pressed`,
+  `aria-checked`, `aria-expanded`) and two numbers (a count, a position)
+  are never a choice. Radio groups, single
+  selects and `details` sharing a `name` always keep one chosen member the
+  same way, guess or not, since HTML allows only one.
+- `words` and `json`: the attribute merges described under `attributeMerge`.
+
+`false` turns every guess off, and an object turns off the ones set to
+`false`. An unknown key or a value that is not a boolean throws a
+`TypeError`.
+
+In the page, a `merge-literal` attribute turns the guesses off for the
+element and everything inside it: empty, it turns all of them off;
+otherwise it lists the ones to turn off (`merge-literal="one-of-many json
+words"`). The engine merges `merge-literal` like any other attribute.
 
 ### `conflicts`
 
@@ -261,8 +307,10 @@ Resolution when both sides changed the same thing.
 - Attributes: `"remote"` or `"local"`; `"both"` behaves as `"remote"`. For
   `class` the conflict is per token and for `style` per declaration, so
   two sides changing different tokens or declarations never conflict.
-- Structure: policy does not apply; the rules in
-  [Merge semantics](#merge-semantics) decide and a conflict is recorded.
+- Structure: the rules in [Merge semantics](#merge-semantics) decide and a
+  conflict is recorded. Where both sides reordered the same children or
+  moved one element to different parents, the policy side's order or
+  destination wins (`"both"` behaves as `"remote"`).
 
 Every conflict is recorded in `report.conflicts` whatever the policy.
 `localDiverged` is set when the resolution left the output different from
@@ -424,6 +472,39 @@ Limits (each takes the full merge):
   `sibling-live`);
 - an alignment that moves an ancestor of the branch (`chain-unpaired`).
 
+### `check`
+
+After the merge and before anything is applied, count what the three inputs
+and the merged result hold: words, elements, attribute values (class tokens
+and style declarations one by one, and the tokens of an attribute
+`attributeMerge` merges as `"tokens"`), `id` and `data-id` values, checked
+radios and selected options. Adjacent text nodes are read as one text, and a
+number, date or time counts as one word, so a number neither side wrote is
+found. Formatting marks (`b`, `span`, `a` and the like) are not counted as
+elements and their attributes are not counted, because a text merge may split
+or join them; only their ids are. A word, element or attribute value that the
+result holds fewer or more times than any correct merge could is a failure. So
+is an id the result holds more often than any input does, and a radio group or
+a single select with more chosen members than any input has (radios inside a
+`template` are not chosen). A conflict excuses only what it names: a text
+conflict its own words and the markup in its fragments, an attribute conflict
+that attribute, a structure conflict the contents of its subject; a conflict
+about order only excuses nothing. Regions under `ignore` and `remoteWins`, the
+inside of `opaque` elements, attributes under `ignoreAttribute` and
+attributes `attributeMerge` merges as `"max"` are not counted. An attribute
+merged by words is counted word by word, and one merged as JSON leaf by
+leaf. A tab with no
+edits of its own (base is local, or identical to it with no `template` inside)
+and a two-way call are not counted: the only correct result there is the remote
+document, so the check reads `localDiverged`. A two-way call that merged JSON
+scripts is counted instead, since it keeps local keys by design. A
+children-only morph counts the children only. Order is not checked.
+
+The check only reports, in `report.check`. It never changes the merge or the
+page. Hooks and `beforeApply` run after it, so what they change is not
+judged. Default `true`; `false` leaves `report.check` out. `merge3` runs no
+check.
+
 ### `lineage`
 
 Applying calls accept `lineage: { elements, onResult }`. `elements` is an
@@ -522,16 +603,45 @@ Every merge decision that differs from base, with the side that caused it.
 ```ts
 type Side = "local" | "remote" | "both";
 type Decision =
-  | { kind: "text"; node: Text | null; source: Side; applied: boolean }
+  | {
+      kind: "text";
+      node: Text | null;
+      source: Side;
+      applied: boolean;
+      detail?: "single-value";
+      base?: string;
+      local?: string;
+      remote?: string;
+      resolved?: string;
+    }
   | {
       kind: "attr";
       el: Element | null;
       name: string;
       source: Side;
       applied: boolean;
+      detail?: "one-of-many" | "single-value";
+      base?: string;
+      local?: string;
+      remote?: string;
+      resolved?: string;
     }
-  | { kind: "insert"; el: Element | null; source: Side; applied: boolean }
-  | { kind: "remove"; source: Side; applied: boolean; base: Element }
+  | {
+      kind: "insert";
+      el: Element | null;
+      source: Side;
+      applied: boolean;
+      detail?: "kept-beside-rebuild";
+      base?: Element;
+    }
+  | {
+      kind: "remove";
+      source: Side;
+      applied: boolean;
+      base: Element;
+      detail?: "delete-beats-bulk-change";
+      edited?: Element;
+    }
   | { kind: "move"; el: Element | null; source: Side; applied: boolean };
 ```
 
@@ -539,6 +649,13 @@ type Decision =
 `null`. `applied` is true when a live counterpart exists. A local-only
 decision was already in the live DOM, so it appears here and not in
 `applied`. `remove` carries the base element that was removed.
+
+Four decisions record a choice the engine made without a conflict, in `detail`:
+
+- `"single-value"` on a `text` decision, or an `attr` decision for an attribute merged by words: both sides typed a different value over one number, date or time, and one value was kept (the one that sorts later, so both tabs agree). `base`, `local`, `remote` and `resolved` hold the values.
+- `"one-of-many"` on an `attr` decision: the two sides gave one state of a group to different members (see `guess`), and the member whose text, then markup, sorts later keeps it, so every tab ends with the same choice. `el` is that member and `name` the attribute (`class` for a class token).
+- `"kept-beside-rebuild"` on an `insert` decision: one side rebuilt an element (a list redone as a table) and the other side's edit could not be carried into the new structure word by word, so what that side added or changed stays directly after the new structure. `base` is the rebuilt element. An edit that can be carried lands inside the new structure and is an ordinary `text` decision.
+- `"delete-beats-bulk-change"` on a `remove` decision: one side deleted a row while the other changed every row alike (added the same cell to each) and typed nothing new in that row, so the row stays deleted. `edited` is the other side's version of the row; what it added goes with the row. A row where the other side typed something of its own comes back, with an `edit-beats-delete` conflict.
 
 ### `conflicts`
 
@@ -586,7 +703,7 @@ type StructureDetail =
   | "both-moved" // both sides moved the element to different parents; the order side's destination won
   | "edit-beats-delete" // one side deleted, the other edited; the edit survived
   | "move-beats-delete" // one side deleted, the other moved; the move survived
-  | "insert-collision" // both sides inserted different text at the same anchor; local first
+  | "insert-collision" // two inserted copies of one element could not be told apart and could not merge; the policy side's copy landed
   | "remote-wins"; // local changed something inside a remoteWins region; remote's version landed and the local change was dropped
 ```
 
@@ -714,12 +831,39 @@ type MergeStats = {
 | `fastPathTaken`        | 1 when the fast path produced the result, else 0                                                                                                                                                                                                                                                                            | `index.js`, `run`                                                     |
 | `fastPathFallback`     | the check that sent an attempted call to the full merge, one of the names listed under `fastPath` above, else null; the only stats value that is not a number                                                                                                                                                               | `fast-path.js`, `findScope`; `index.js`, `run`, for `chain-unpaired`  |
 
+### `check`
+
+Present when the `check` option is on (the default).
+
+```ts
+type CheckReport = { ok: boolean; ms: number; failures: CheckFailure[] };
+type CheckFailure = {
+  kind: "lost" | "extra" | "duplicate-id" | "several-chosen" | "clean-differs";
+  what: "word" | "element" | "attribute" | "id" | "choice" | "page";
+  count: number; // distinct words, elements, attribute values, ids or groups that failed
+};
+```
+
+`ok` is false when the merged result holds content no correct merge could
+hold. There is one entry per kind and what. Like `stats`, it holds numbers
+only: no text, tag name, id or attribute name from the page. `ms` is the time
+the check took. A call that touched nothing (an ignored root, or a tag change
+vetoed by `beforeNodeMorphed`) has no `check`.
+
 ## Merge semantics
 
 The merge is defined on three parsed trees. It aligns base with local and
 base with remote independently, then emits every base node with what each
 side did to it. Two-way mode is the same algorithm with local as base, so
 "local" below reads as "unchanged" there.
+
+When a rule has to choose between keeping an element and removing it, it
+keeps it. A delete stands only when the other side left the element
+alone, or changed it in a way the engine can show carried nothing of its
+own (the same change made to every row). Anything else the other side did
+to the element, or inside it, brings it back: a leftover element the
+person can tidy is better than content lost with no trace. New rules
+follow the same default.
 
 ### Alignment
 
@@ -731,7 +875,10 @@ Per side, in order; a node pairs at most once.
    Under `<html>`, `<head>` pairs with `<head>` and `<body>` with `<body>`
    whatever their content. Per parent, over its alignment units (elements,
    and adjacent text nodes coalesced into one run):
-   1. same index and equal subtree (`isEqualNode`);
+   1. equal subtrees (`isEqualNode`) at the same place: the common head from
+      the front, the common tail from the back, and between them a same-index
+      unit with no equal twin; look-alikes held equally often on both sides
+      pair in order when no sibling has an identity;
    2. the only unpaired element of a tag on both sides in the same slot
       (the same index, or after the same paired element);
    3. identical subtree hash, unique on both sides;
@@ -779,7 +926,8 @@ An element paired on both sides is emitted once, with:
 
 - **attributes** merged per name. A name changed on one side takes that
   side; changed on both to the same value is not a conflict; changed on
-  both to different values resolves by policy and is reported. `class` is
+  both to different values resolves by policy and is reported, unless the
+  attribute merges by words or as JSON (see `attributeMerge`). `class` is
   a token set: each token added or removed by a side is applied, and a
   token both sides touched differently conflicts. `style` is a declaration
   map merged per property the same way. Removal on one side beats an
@@ -807,14 +955,17 @@ elements, however alike.
 
 ### Children and order
 
-The **order side** decides sibling order: remote, unless only local
-reordered the children, in which case local. Both sides reordering the same
-children records `both-reordered`.
+The **order side** decides sibling order: the side that reordered the
+children when only one did, and otherwise the `conflicts` side (remote by
+default, local under `conflicts: "local"`), so a merge and its mirror (the
+sides swapped along with `conflicts`) place children the same way. Both sides
+reordering the same children records `both-reordered`.
 
 Moves across parents: an element moved by one side goes to that side's
 destination. Moved by both sides to different parents goes to the order
 side's destination with `both-moved`. Mutual moves (A into B's place and B
-into A's) are detected as a cycle and emitted once. A base child that the
+into A's) are detected as a cycle and emitted once; a parent swapped with
+its own child on one side is not a cycle, since the child moves out first. A base child that the
 other side moved out is not re-emitted at its base position.
 
 ### Text
@@ -836,7 +987,8 @@ Text merges at word granularity: a word-level Myers diff of each side
 against base, hunks applied where they do not overlap. Two edits to the
 same word, or an insertion touching the other side's edit, conflict and
 resolve by policy; two replacements that only touch both land; identical
-edits land once; two insertions at the same point both land, local first.
+edits land once; two insertions at the same point both land, in an order that
+does not depend on which side is local, so both tabs end with the same text.
 An insertion both sides made lands once even where one side typed more
 around it or joined it to an edit of its own (an echo the side kept typing
 into): the shared text is one edit made on both sides, and the rest merges
@@ -860,8 +1012,10 @@ and merges at its destination, carrying the other side's changes to it.
 
 A text run outside a segment (its block had no inline content in base)
 merges with `merge3Text` under the same word rules. A run with no base counterpart on both sides
-(text both sides inserted at the same anchor) merges with an empty base,
-lands local first and records `insert-collision`.
+(text both sides inserted at the same anchor) keeps both texts in that same
+order, with a space between them when neither has one, and records no
+conflict. When one text extends the other (typing carried on after a copy),
+the longer one lands once.
 
 Whole-value merge (side that differs from base wins; both differing
 resolves by policy and records a conflict) applies to executable script
@@ -1058,6 +1212,7 @@ is documented in `src/legacy-splice.js`. They will be removed in 2.0.
 | `conflicts` not remote/local/both              | `TypeError`                             |
 | `formState` not attribute/property             | `TypeError`                             |
 | `fastPath` not a boolean                       | `TypeError`                             |
+| `check` not a boolean                          | `TypeError("check must be a boolean")`  |
 | `mergeDocument` without a `Document` as `live` | `TypeError("live must be a Document")`  |
 | `morphElement` without an `Element`            | `TypeError("oldEl must be an Element")` |
 | `remote`/`base` neither string nor `Document`  | `TypeError` from the parser             |
@@ -1077,6 +1232,10 @@ ten after five warm-ups:
 
 `test/merge-document.js` fails the clean case above 80 ms. The parse of the
 remote string is included; the parse of the base string is cached.
+
+The result check (`check`, on by default) adds nothing on a clean tab, where
+it reads one boolean. On a dirty tab it counts the four trees once each; pass
+`check: false` to skip it.
 
 Cost bounds: text merge, per text run or inline segment, falls back to
 line granularity beyond 20,000 tokens or 4,000 edits; the cross-parent move pass is bounded at 2,000 similarity
@@ -1134,7 +1293,6 @@ These shapes lose nothing but report a conflict:
 
 - **A join of two fully formatted paragraphs with different authored ids,** while the other side edits the second one. The words land once in the joined paragraph, an empty second paragraph remains, and an `edit-beats-delete` structure conflict is reported.
 - **A block both sides deleted and retyped alike** reports a `both-reordered` structure conflict, though the result equals both sides.
-- **A block moved out of its container while the other side edits it.** The edit lands but the container stays: base `<div><p>hello world foo baz</p></div>`, local unwraps the paragraph, remote edits `baz` to `bar`. The unwrap is undone (`edit-beats-delete` and `both-moved`); with the sides reversed the paragraph moves out and an empty `<div></div>` remains (`edit-beats-delete`).
 
 These keep every word but lose structure or an edit the conflict names:
 
@@ -1144,3 +1302,14 @@ These keep every word but lose structure or an edit the conflict names:
 - **Two joins at adjacent boundaries, one per side,** keep one block with every word, but its attributes come from the block the local side joined away (`<li id="t2">milk eggs ham</li>` where both sides kept `t1`).
 
 - **Typing after the snapshot into a new text node.** With `local` given and typing that lands after the snapshot was taken, text typed into a text node the browser created where no snapshot text node precedes it (before a `<b>` at the start of a paragraph) is lost. A text node split off an existing one keeps its text. Callers that snapshot and merge in one synchronous call cannot hit this.
+
+These shapes, found by deliberately trying to break the merge, still lose or mix up an edit. Each is a test case in `test/corpus/reproductions.json` (A1 and A2) and on the known failures list:
+
+- **Arrays inside a JSON attribute without ids.** Arrays merge by position: an edit to one element against an insert, delete or reorder elsewhere in the same array can lose the edit or the insert. Arrays of objects with an `id` key merge by id.
+- **A JSON attribute holding an integer too large for a JavaScript number** (a 19-digit id) merges as one whole value, so a change to another key on one side is lost when both sides changed the attribute. Merging it by key would round the id.
+- **Numbers written with spaces or parentheses** (`(555) 123-4567`, `+1 555 123 4567`, `4111 1111 1111 1111`) are several words, so two edits to different parts can make a number neither side typed. Written with dashes or dots, a phone number is one value.
+- **A list or section rebuilt on one side** (a list turned into a table, a section split in two) while the other side deletes or edits an item: the deleted item can come back, or the edit lands in the wrong place.
+- **A word cut from one paragraph and pasted into another** while the other side edits it can land twice.
+- **Panels hidden by an inline `style="display: none"`**, a tab both dragged and activated while the other side activates another, and `merge-literal` on a `<template>` can end with two active members.
+- **An indented list where one side deletes a row, adds one and changes another, and the other side deletes the row beside the new one,** when rows share words: the new row can be lost.
+- **Typing right beside a word the other side deleted or replaced** can lose the typed word on one tab.

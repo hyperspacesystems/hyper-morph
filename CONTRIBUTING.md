@@ -57,6 +57,10 @@ for system libraries. The Chromium sandbox is enabled by default.
 
 ## Adding a merge rule
 
+When a rule must choose between keeping an element and removing it, keep
+it (see "Merge semantics" in `docs/api.md`). A leftover element the person
+can tidy is better than content lost with no trace.
+
 1. Write the scenario as a Node test in `test/node/merge.test.js` (or
    `align.test.js` if it is about pairing), named with the next `T-M` /
    `T-A` id, and add that id to the test plan in `docs/rewrite-plan.md` 5.2.

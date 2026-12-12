@@ -12,7 +12,7 @@
  * Rules:
  *   - text hunks: overlap conflicts; a pure insertion touching the other
  *     side's edit conflicts; touching replacements both land; identical
- *     hunks land once; same-point insertions both land, local first
+ *     hunks land once; same-point insertions both land, in insertOrder
  *   - a text edit strictly inside a range the other side formatted inherits
  *     that formatting; one that crosses the range's edge conflicts, and a
  *     deletion of exactly that range conflicts (edit beats delete)
@@ -38,8 +38,12 @@ import {
   pairedHunks,
   MAX_TOKENS,
   BREAK,
+  insertOrder,
+  singleValue,
 } from "./text-merge.js";
 import { boundaryOccurrences, occurrenceBudget } from "./occurrence-map.js";
+import { setAttr, mergeBooleanAttr } from "./set-attr.js";
+
 import { retainedSourcePolicy } from "./source-retention.js";
 
 export const ATOM = "￼";
@@ -126,12 +130,44 @@ export function flatten(units, o = {}) {
     pins: [],
     placeholder: null,
     via: null,
+    gaps: [],
   };
+  // Whitespace between two blocks of the run is layout: it stays out of the
+  // text, so an indented run reads like a flat one (blocks in a row share
+  // one break), and the rebuild puts the layout back between blocks.
+  const LAYOUT = /^[\t\n\f\r ]+$/;
+  const blockLike = (n) =>
+    n.nodeType === 1 &&
+    ((!!o.blocks && o.blocks.has(n)) ||
+      (BLOCK_TAGS.has(n.tagName) && n.tagName !== "BR"));
+  // "end" when only layout follows, true when a block follows.
+  const blockNext = (list, i) => {
+    for (let k = i + 1; k < list.length; k++) {
+      const n = list[k];
+      if (n.nodeType === 3 && LAYOUT.test(n.nodeValue)) continue;
+      return blockLike(n);
+    }
+    return "end";
+  };
+  let afterBlock = false;
   const walk = (list, stack) => {
-    for (const node of list) {
+    for (let li = 0; li < list.length; li++) {
+      const node = list[li];
       if (node.nodeType === 3) {
         const v = node.nodeValue;
         if (!v) continue;
+        if (!stack.length && o.blocks && LAYOUT.test(v)) {
+          const next = blockNext(list, li);
+          if (afterBlock && next === true) {
+            f.gaps.push(v);
+            continue;
+          }
+          if (afterBlock && next === "end") {
+            f.tail = (f.tail || "") + v;
+            continue;
+          }
+        }
+        if (!stack.length) afterBlock = false;
         f.nodes.push({ node, s: f.text.length, e: f.text.length + v.length });
         f.text += v;
         for (let i = 0; i < v.length; i++) f.stackAt.push(stack);
@@ -169,6 +205,7 @@ export function flatten(units, o = {}) {
         f.stackAt.push(inner);
         f.text += BREAK;
         m.to = f.text.length;
+        if (!stack.length) afterBlock = true;
         continue;
       }
       const empty = MARK_TAGS.has(tag) && isEmptyMark(src);
@@ -187,8 +224,10 @@ export function flatten(units, o = {}) {
         });
         f.stackAt.push(stack);
         f.text += ATOM;
+        if (!stack.length) afterBlock = blockLike(node);
         continue;
       }
+      if (!stack.length) afterBlock = false;
       const m = {
         el: node,
         tag,
@@ -877,11 +916,6 @@ export function mergeInline(o) {
     return fullFlats[sd];
   };
 
-  const setAttr = (el, sample, v) => {
-    if (sample.namespaceURI)
-      el.setAttributeNS(sample.namespaceURI, sample.name, v);
-    else el.setAttribute(sample.name, v);
-  };
   const attrsOf = (el, b, l, r) => {
     if (!b && (!l || !r)) {
       for (const a of (l || r).attributes) setAttr(el, a, a.value);
@@ -894,9 +928,14 @@ export function mergeInline(o) {
       const bv = b ? b.getAttribute(name) : null;
       const lv = l ? l.getAttribute(name) : bv;
       const rv = r ? r.getAttribute(name) : bv;
+      const bool = mergeBooleanAttr(name, bv, lv, rv, policy);
       let v;
       if (lv === rv) v = lv;
-      else if (lv === bv) {
+      else if (bool !== undefined) {
+        v = bool.value;
+        if (bool.source)
+          decisions.push({ kind: "attr", el, name, source: bool.source });
+      } else if (lv === bv) {
         v = rv;
         decisions.push({ kind: "attr", el, name, source: "remote" });
       } else if (rv === bv) {
@@ -1312,6 +1351,13 @@ export function mergeInline(o) {
       const sl = structural(l, fl),
         sr = structural(r, fr);
       if (sl !== sr) takeL = sr;
+      else if (!l.lead && !r.lead) {
+        // Atoms read as one placeholder character: two different images
+        // at one point compare by their markup.
+        const lt = l.text !== r.text ? l.text : sliceHtml(fl, l.ss, l.se),
+          rt = l.text !== r.text ? r.text : sliceHtml(fr, r.ss, r.se);
+        if (lt !== rt) takeL = insertOrder(lt, rt) < 0;
+      }
     }
     const h = takeL ? l : r,
       other = takeL ? r : l;
@@ -1506,6 +1552,34 @@ export function mergeInline(o) {
         : effectivePolicy === "remote"
           ? rec.remote
           : rec.local + rec.remote;
+    // Two different values typed over one number, date or time: one of them
+    // lands whole with no conflict (never a value nobody typed, never an
+    // interruption), and every tab picks the same one, so tabs that swap
+    // edits settle. The decision keeps all three values.
+    const pick = singleValue(
+      fb.text.slice(bs, be),
+      fl.text.slice(lss, lse),
+      fr.text.slice(rss, rse),
+    );
+    if (pick) {
+      pieces.push(
+        pick.source === "local"
+          ? { src: "local", from: lss, to: lse, silent: true }
+          : { src: "remote", from: rss, to: rse, silent: true },
+      );
+      decisions.push({
+        kind: "text",
+        node: o.node || null,
+        detail: "single-value",
+        ...pick,
+      });
+      pos = be;
+      dL += lLen - (be - bs);
+      dR += rLen - (be - bs);
+      li = lEnd;
+      ri = rEnd;
+      continue;
+    }
     if (effectivePolicy !== "remote")
       pieces.push({ src: "local", from: lss, to: lse, conflict: rec });
     if (effectivePolicy !== "local")
@@ -2377,6 +2451,9 @@ export function mergeInline(o) {
         }
       } else if (ch.al) {
         el = cloneAtom(ch.al.el, "local");
+        // A clone comes back null when its content is emitted elsewhere (a
+        // dropped cross-parent echo): nothing to place here.
+        if (!el) continue;
         if (ch.ar) provenance.get(el).remote = ch.ar.el;
         decisions.push({
           kind: "insert",
@@ -2385,8 +2462,10 @@ export function mergeInline(o) {
         });
       } else {
         el = cloneAtom(ch.ar.el, "remote");
+        if (!el) continue;
         decisions.push({ kind: "insert", el, source: "remote" });
       }
+      if (!el) continue;
       if (track) segMeta.atomOut.set(i, el);
       append(el);
       continue;
@@ -2449,7 +2528,8 @@ export function mergeInline(o) {
     return false;
   };
   for (const p of pieces)
-    if (p.src !== "base") note(p.ms, p.conflict ? "both" : p.src, hasText(p));
+    if (p.src !== "base" && !p.silent)
+      note(p.ms, p.conflict ? "both" : p.src, hasText(p));
   for (const [b, src] of respelled) if (bToM[b] >= 0) note(bToM[b], src);
   for (const t of textNodes.length ? textNodes : [noNode]) {
     const c = changed.get(t);
@@ -2650,6 +2730,37 @@ export function mergeInline(o) {
     return records;
   }
 
+  // Layout between the run's top-level blocks: the spacing every block gap
+  // of one side shares, local's first.
+  // Layout between the run's top-level blocks, and after the last one: each
+  // side's spacing (its most common gap) by the three-way rule.
+  const usual = (gs) => {
+    const n = new Map();
+    for (const g of gs) n.set(g, (n.get(g) || 0) + 1);
+    let best = null;
+    for (const [g, c] of n) if (best === null || c > n.get(best)) best = g;
+    return best;
+  };
+  const three = (b, l, r) =>
+    l === r ? l : l === b ? r : r === b ? l : policy === "local" ? l : r;
+  const layoutText = (v) => {
+    const t = out.createTextNode(v);
+    provenance.set(t, { base: null, local: null, remote: null });
+    return t;
+  };
+  const outBlock = (n) =>
+    n.nodeType === 1 &&
+    (blockEls.has(n) || (BLOCK_TAGS.has(n.tagName) && n.tagName !== "BR"));
+  const gap =
+    three(usual(fb.gaps), usual(fl.gaps), usual(fr.gaps)) ??
+    usual([...fl.gaps, ...fr.gaps, ...fb.gaps]);
+  if (gap)
+    for (let i = nodes.length - 1; i > 0; i--)
+      if (outBlock(nodes[i]) && outBlock(nodes[i - 1]))
+        nodes.splice(i, 0, layoutText(gap));
+  const tail = three(fb.tail ?? null, fl.tail ?? null, fr.tail ?? null);
+  if (tail && nodes.length && outBlock(nodes[nodes.length - 1]))
+    nodes.push(layoutText(tail));
   const outOpts = {
     ...o,
     blocks: blockEls,

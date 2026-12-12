@@ -1,0 +1,512 @@
+=== base: pricing-cards-forty-utility-classes
+context: Three pricing cards from a Tailwind component, where the featured button carries 41 utility classes and two cards share an identical feature line.
+tags: utility-classes, long-attributes, repeated-siblings, compact
+
+--- before
+<div class="grid gap-6 md:grid-cols-3"><article class="flex flex-col gap-4 rounded-lg border border-slate-200 bg-slate-50 p-6" sid="starter"><h3 class="text-lg font-semibold text-slate-900">Starter</h3><p class="text-slate-600"><span class="text-3xl font-bold text-slate-900">£9</span>/month</p><ul class="space-y-1 text-sm text-slate-700"><li class="flex gap-2" sid="starter-f0">3 projects</li><li class="flex gap-2" sid="starter-f1">1 GB storage</li><li class="flex gap-2" sid="starter-f2">Email support</li></ul><button type="button" class="inline-flex w-full items-center justify-center rounded-md border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100" sid="starter-btn">Choose Starter</button></article><article class="relative flex flex-col gap-4 rounded-lg border-2 border-emerald-600 bg-emerald-50/40 p-6 shadow-lg md:-translate-y-2" sid="team"><h3 class="text-lg font-semibold text-slate-900">Team</h3><p class="text-slate-600"><span class="text-3xl font-bold text-slate-900">£24</span>/month</p><ul class="space-y-1 text-sm text-slate-700"><li class="flex gap-2" sid="team-f0">20 projects</li><li class="flex gap-2" sid="team-f1">50 GB storage</li><li class="flex gap-2" sid="team-f2">Email support</li><li class="flex gap-2" sid="team-f3">Shared review links</li></ul><button type="button" class="inline-flex w-full items-center justify-center gap-2 rounded-md border border-transparent bg-emerald-600 px-4 py-2.5 text-sm font-semibold leading-5 text-emerald-50 shadow-sm ring-1 ring-inset ring-emerald-700/20 transition-colors duration-150 ease-out hover:bg-emerald-500 hover:shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 active:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400 dark:focus-visible:ring-offset-slate-900 sm:w-auto sm:px-5 md:text-base lg:py-3 print:hidden motion-reduce:transition-none" sid="team-btn">Choose Team</button></article><article class="flex flex-col gap-4 rounded-lg border border-slate-200 bg-slate-50 p-6" sid="studio"><h3 class="text-lg font-semibold text-slate-900">Studio</h3><p class="text-slate-600"><span class="text-3xl font-bold text-slate-900">£59</span>/month</p><ul class="space-y-1 text-sm text-slate-700"><li class="flex gap-2" sid="studio-f0">Unlimited projects</li><li class="flex gap-2" sid="studio-f1">1 TB storage</li><li class="flex gap-2" sid="studio-f2">Phone support</li></ul><button type="button" class="inline-flex w-full items-center justify-center rounded-md border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100" sid="studio-btn">Choose Studio</button></article></div>
+
+--- edit: editor-sorts-class-lists
+kind: attr-change, reformat
+actor: editor
+note: A lint fix sorts the words in every class attribute alphabetically, including the 41 classes on the featured button; no class is added or removed.
+---
+<div class="gap-6 grid md:grid-cols-3"><article class="bg-slate-50 border border-slate-200 flex flex-col gap-4 p-6 rounded-lg" sid="starter"><h3 class="font-semibold text-lg text-slate-900">Starter</h3><p class="text-slate-600"><span class="font-bold text-3xl text-slate-900">£9</span>/month</p><ul class="space-y-1 text-slate-700 text-sm"><li class="flex gap-2" sid="starter-f0">3 projects</li><li class="flex gap-2" sid="starter-f1">1 GB storage</li><li class="flex gap-2" sid="starter-f2">Email support</li></ul><button type="button" class="bg-slate-50 border border-slate-300 font-semibold hover:bg-slate-100 inline-flex items-center justify-center px-4 py-2.5 rounded-md text-slate-800 text-sm w-full" sid="starter-btn">Choose Starter</button></article><article class="bg-emerald-50/40 border-2 border-emerald-600 flex flex-col gap-4 md:-translate-y-2 p-6 relative rounded-lg shadow-lg" sid="team"><h3 class="font-semibold text-lg text-slate-900">Team</h3><p class="text-slate-600"><span class="font-bold text-3xl text-slate-900">£24</span>/month</p><ul class="space-y-1 text-slate-700 text-sm"><li class="flex gap-2" sid="team-f0">20 projects</li><li class="flex gap-2" sid="team-f1">50 GB storage</li><li class="flex gap-2" sid="team-f2">Email support</li><li class="flex gap-2" sid="team-f3">Shared review links</li></ul><button type="button" class="active:bg-emerald-700 bg-emerald-600 border border-transparent dark:bg-emerald-500 dark:focus-visible:ring-offset-slate-900 dark:hover:bg-emerald-400 dark:text-emerald-950 disabled:cursor-not-allowed disabled:opacity-50 duration-150 ease-out focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus:outline-none font-semibold gap-2 hover:bg-emerald-500 hover:shadow inline-flex items-center justify-center leading-5 lg:py-3 md:text-base motion-reduce:transition-none print:hidden px-4 py-2.5 ring-1 ring-emerald-700/20 ring-inset rounded-md shadow-sm sm:px-5 sm:w-auto text-emerald-50 text-sm transition-colors w-full" sid="team-btn">Choose Team</button></article><article class="bg-slate-50 border border-slate-200 flex flex-col gap-4 p-6 rounded-lg" sid="studio"><h3 class="font-semibold text-lg text-slate-900">Studio</h3><p class="text-slate-600"><span class="font-bold text-3xl text-slate-900">£59</span>/month</p><ul class="space-y-1 text-slate-700 text-sm"><li class="flex gap-2" sid="studio-f0">Unlimited projects</li><li class="flex gap-2" sid="studio-f1">1 TB storage</li><li class="flex gap-2" sid="studio-f2">Phone support</li></ul><button type="button" class="bg-slate-50 border border-slate-300 font-semibold hover:bg-slate-100 inline-flex items-center justify-center px-4 py-2.5 rounded-md text-slate-800 text-sm w-full" sid="studio-btn">Choose Studio</button></article></div>
+
+--- edit: user-switches-to-annual
+kind: text-edit
+actor: user
+note: The visitor flips the billing switch to yearly and all three prices and period labels change.
+---
+<div class="grid gap-6 md:grid-cols-3"><article class="flex flex-col gap-4 rounded-lg border border-slate-200 bg-slate-50 p-6" sid="starter"><h3 class="text-lg font-semibold text-slate-900">Starter</h3><p class="text-slate-600"><span class="text-3xl font-bold text-slate-900">£90</span>/year</p><ul class="space-y-1 text-sm text-slate-700"><li class="flex gap-2" sid="starter-f0">3 projects</li><li class="flex gap-2" sid="starter-f1">1 GB storage</li><li class="flex gap-2" sid="starter-f2">Email support</li></ul><button type="button" class="inline-flex w-full items-center justify-center rounded-md border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100" sid="starter-btn">Choose Starter</button></article><article class="relative flex flex-col gap-4 rounded-lg border-2 border-emerald-600 bg-emerald-50/40 p-6 shadow-lg md:-translate-y-2" sid="team"><h3 class="text-lg font-semibold text-slate-900">Team</h3><p class="text-slate-600"><span class="text-3xl font-bold text-slate-900">£240</span>/year</p><ul class="space-y-1 text-sm text-slate-700"><li class="flex gap-2" sid="team-f0">20 projects</li><li class="flex gap-2" sid="team-f1">50 GB storage</li><li class="flex gap-2" sid="team-f2">Email support</li><li class="flex gap-2" sid="team-f3">Shared review links</li></ul><button type="button" class="inline-flex w-full items-center justify-center gap-2 rounded-md border border-transparent bg-emerald-600 px-4 py-2.5 text-sm font-semibold leading-5 text-emerald-50 shadow-sm ring-1 ring-inset ring-emerald-700/20 transition-colors duration-150 ease-out hover:bg-emerald-500 hover:shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 active:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400 dark:focus-visible:ring-offset-slate-900 sm:w-auto sm:px-5 md:text-base lg:py-3 print:hidden motion-reduce:transition-none" sid="team-btn">Choose Team</button></article><article class="flex flex-col gap-4 rounded-lg border border-slate-200 bg-slate-50 p-6" sid="studio"><h3 class="text-lg font-semibold text-slate-900">Studio</h3><p class="text-slate-600"><span class="text-3xl font-bold text-slate-900">£590</span>/year</p><ul class="space-y-1 text-sm text-slate-700"><li class="flex gap-2" sid="studio-f0">Unlimited projects</li><li class="flex gap-2" sid="studio-f1">1 TB storage</li><li class="flex gap-2" sid="studio-f2">Phone support</li></ul><button type="button" class="inline-flex w-full items-center justify-center rounded-md border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100" sid="studio-btn">Choose Studio</button></article></div>
+
+--- edit: app-disables-studio
+kind: attr-change, text-edit
+actor: app
+note: The Studio plan is full, so the app disables its button and changes the label to Join the waitlist.
+---
+<div class="grid gap-6 md:grid-cols-3"><article class="flex flex-col gap-4 rounded-lg border border-slate-200 bg-slate-50 p-6" sid="starter"><h3 class="text-lg font-semibold text-slate-900">Starter</h3><p class="text-slate-600"><span class="text-3xl font-bold text-slate-900">£9</span>/month</p><ul class="space-y-1 text-sm text-slate-700"><li class="flex gap-2" sid="starter-f0">3 projects</li><li class="flex gap-2" sid="starter-f1">1 GB storage</li><li class="flex gap-2" sid="starter-f2">Email support</li></ul><button type="button" class="inline-flex w-full items-center justify-center rounded-md border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100" sid="starter-btn">Choose Starter</button></article><article class="relative flex flex-col gap-4 rounded-lg border-2 border-emerald-600 bg-emerald-50/40 p-6 shadow-lg md:-translate-y-2" sid="team"><h3 class="text-lg font-semibold text-slate-900">Team</h3><p class="text-slate-600"><span class="text-3xl font-bold text-slate-900">£24</span>/month</p><ul class="space-y-1 text-sm text-slate-700"><li class="flex gap-2" sid="team-f0">20 projects</li><li class="flex gap-2" sid="team-f1">50 GB storage</li><li class="flex gap-2" sid="team-f2">Email support</li><li class="flex gap-2" sid="team-f3">Shared review links</li></ul><button type="button" class="inline-flex w-full items-center justify-center gap-2 rounded-md border border-transparent bg-emerald-600 px-4 py-2.5 text-sm font-semibold leading-5 text-emerald-50 shadow-sm ring-1 ring-inset ring-emerald-700/20 transition-colors duration-150 ease-out hover:bg-emerald-500 hover:shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 active:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400 dark:focus-visible:ring-offset-slate-900 sm:w-auto sm:px-5 md:text-base lg:py-3 print:hidden motion-reduce:transition-none" sid="team-btn">Choose Team</button></article><article class="flex flex-col gap-4 rounded-lg border border-slate-200 bg-slate-50 p-6" sid="studio"><h3 class="text-lg font-semibold text-slate-900">Studio</h3><p class="text-slate-600"><span class="text-3xl font-bold text-slate-900">£59</span>/month</p><ul class="space-y-1 text-sm text-slate-700"><li class="flex gap-2" sid="studio-f0">Unlimited projects</li><li class="flex gap-2" sid="studio-f1">1 TB storage</li><li class="flex gap-2" sid="studio-f2">Phone support</li></ul><button type="button" class="inline-flex w-full items-center justify-center rounded-md border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100" disabled sid="studio-btn">Join the waitlist</button></article></div>
+
+--- edit: agent-rebrands-emerald-to-teal
+kind: attr-change, multi
+actor: agent
+note: An agent rebrands the page by replacing emerald with teal in every utility class.
+---
+<div class="grid gap-6 md:grid-cols-3"><article class="flex flex-col gap-4 rounded-lg border border-slate-200 bg-slate-50 p-6" sid="starter"><h3 class="text-lg font-semibold text-slate-900">Starter</h3><p class="text-slate-600"><span class="text-3xl font-bold text-slate-900">£9</span>/month</p><ul class="space-y-1 text-sm text-slate-700"><li class="flex gap-2" sid="starter-f0">3 projects</li><li class="flex gap-2" sid="starter-f1">1 GB storage</li><li class="flex gap-2" sid="starter-f2">Email support</li></ul><button type="button" class="inline-flex w-full items-center justify-center rounded-md border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100" sid="starter-btn">Choose Starter</button></article><article class="relative flex flex-col gap-4 rounded-lg border-2 border-teal-600 bg-teal-50/40 p-6 shadow-lg md:-translate-y-2" sid="team"><h3 class="text-lg font-semibold text-slate-900">Team</h3><p class="text-slate-600"><span class="text-3xl font-bold text-slate-900">£24</span>/month</p><ul class="space-y-1 text-sm text-slate-700"><li class="flex gap-2" sid="team-f0">20 projects</li><li class="flex gap-2" sid="team-f1">50 GB storage</li><li class="flex gap-2" sid="team-f2">Email support</li><li class="flex gap-2" sid="team-f3">Shared review links</li></ul><button type="button" class="inline-flex w-full items-center justify-center gap-2 rounded-md border border-transparent bg-teal-600 px-4 py-2.5 text-sm font-semibold leading-5 text-teal-50 shadow-sm ring-1 ring-inset ring-teal-700/20 transition-colors duration-150 ease-out hover:bg-teal-500 hover:shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 active:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-teal-500 dark:text-teal-950 dark:hover:bg-teal-400 dark:focus-visible:ring-offset-slate-900 sm:w-auto sm:px-5 md:text-base lg:py-3 print:hidden motion-reduce:transition-none" sid="team-btn">Choose Team</button></article><article class="flex flex-col gap-4 rounded-lg border border-slate-200 bg-slate-50 p-6" sid="studio"><h3 class="text-lg font-semibold text-slate-900">Studio</h3><p class="text-slate-600"><span class="text-3xl font-bold text-slate-900">£59</span>/month</p><ul class="space-y-1 text-sm text-slate-700"><li class="flex gap-2" sid="studio-f0">Unlimited projects</li><li class="flex gap-2" sid="studio-f1">1 TB storage</li><li class="flex gap-2" sid="studio-f2">Phone support</li></ul><button type="button" class="inline-flex w-full items-center justify-center rounded-md border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100" sid="studio-btn">Choose Studio</button></article></div>
+
+--- edit: user-removes-team-email-line
+kind: delete-element
+actor: user
+note: The marketer deletes Email support from the Team card; the Starter card has an identical line that stays.
+---
+<div class="grid gap-6 md:grid-cols-3"><article class="flex flex-col gap-4 rounded-lg border border-slate-200 bg-slate-50 p-6" sid="starter"><h3 class="text-lg font-semibold text-slate-900">Starter</h3><p class="text-slate-600"><span class="text-3xl font-bold text-slate-900">£9</span>/month</p><ul class="space-y-1 text-sm text-slate-700"><li class="flex gap-2" sid="starter-f0">3 projects</li><li class="flex gap-2" sid="starter-f1">1 GB storage</li><li class="flex gap-2" sid="starter-f2">Email support</li></ul><button type="button" class="inline-flex w-full items-center justify-center rounded-md border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100" sid="starter-btn">Choose Starter</button></article><article class="relative flex flex-col gap-4 rounded-lg border-2 border-emerald-600 bg-emerald-50/40 p-6 shadow-lg md:-translate-y-2" sid="team"><h3 class="text-lg font-semibold text-slate-900">Team</h3><p class="text-slate-600"><span class="text-3xl font-bold text-slate-900">£24</span>/month</p><ul class="space-y-1 text-sm text-slate-700"><li class="flex gap-2" sid="team-f0">20 projects</li><li class="flex gap-2" sid="team-f1">50 GB storage</li><li class="flex gap-2" sid="team-f3">Shared review links</li></ul><button type="button" class="inline-flex w-full items-center justify-center gap-2 rounded-md border border-transparent bg-emerald-600 px-4 py-2.5 text-sm font-semibold leading-5 text-emerald-50 shadow-sm ring-1 ring-inset ring-emerald-700/20 transition-colors duration-150 ease-out hover:bg-emerald-500 hover:shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 active:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400 dark:focus-visible:ring-offset-slate-900 sm:w-auto sm:px-5 md:text-base lg:py-3 print:hidden motion-reduce:transition-none" sid="team-btn">Choose Team</button></article><article class="flex flex-col gap-4 rounded-lg border border-slate-200 bg-slate-50 p-6" sid="studio"><h3 class="text-lg font-semibold text-slate-900">Studio</h3><p class="text-slate-600"><span class="text-3xl font-bold text-slate-900">£59</span>/month</p><ul class="space-y-1 text-sm text-slate-700"><li class="flex gap-2" sid="studio-f0">Unlimited projects</li><li class="flex gap-2" sid="studio-f1">1 TB storage</li><li class="flex gap-2" sid="studio-f2">Phone support</li></ul><button type="button" class="inline-flex w-full items-center justify-center rounded-md border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100" sid="studio-btn">Choose Studio</button></article></div>
+
+--- edit: editor-tidy-uppercases-buttons
+kind: reformat
+actor: editor
+note: An old tidy tool rewrites each button tag in upper case with the class attribute first and an unquoted type.
+---
+<div class="grid gap-6 md:grid-cols-3"><article class="flex flex-col gap-4 rounded-lg border border-slate-200 bg-slate-50 p-6" sid="starter"><h3 class="text-lg font-semibold text-slate-900">Starter</h3><p class="text-slate-600"><span class="text-3xl font-bold text-slate-900">£9</span>/month</p><ul class="space-y-1 text-sm text-slate-700"><li class="flex gap-2" sid="starter-f0">3 projects</li><li class="flex gap-2" sid="starter-f1">1 GB storage</li><li class="flex gap-2" sid="starter-f2">Email support</li></ul><BUTTON CLASS="inline-flex w-full items-center justify-center rounded-md border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100" TYPE=button sid="starter-btn">Choose Starter</BUTTON></article><article class="relative flex flex-col gap-4 rounded-lg border-2 border-emerald-600 bg-emerald-50/40 p-6 shadow-lg md:-translate-y-2" sid="team"><h3 class="text-lg font-semibold text-slate-900">Team</h3><p class="text-slate-600"><span class="text-3xl font-bold text-slate-900">£24</span>/month</p><ul class="space-y-1 text-sm text-slate-700"><li class="flex gap-2" sid="team-f0">20 projects</li><li class="flex gap-2" sid="team-f1">50 GB storage</li><li class="flex gap-2" sid="team-f2">Email support</li><li class="flex gap-2" sid="team-f3">Shared review links</li></ul><BUTTON CLASS="inline-flex w-full items-center justify-center gap-2 rounded-md border border-transparent bg-emerald-600 px-4 py-2.5 text-sm font-semibold leading-5 text-emerald-50 shadow-sm ring-1 ring-inset ring-emerald-700/20 transition-colors duration-150 ease-out hover:bg-emerald-500 hover:shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 active:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400 dark:focus-visible:ring-offset-slate-900 sm:w-auto sm:px-5 md:text-base lg:py-3 print:hidden motion-reduce:transition-none" TYPE=button sid="team-btn">Choose Team</BUTTON></article><article class="flex flex-col gap-4 rounded-lg border border-slate-200 bg-slate-50 p-6" sid="studio"><h3 class="text-lg font-semibold text-slate-900">Studio</h3><p class="text-slate-600"><span class="text-3xl font-bold text-slate-900">£59</span>/month</p><ul class="space-y-1 text-sm text-slate-700"><li class="flex gap-2" sid="studio-f0">Unlimited projects</li><li class="flex gap-2" sid="studio-f1">1 TB storage</li><li class="flex gap-2" sid="studio-f2">Phone support</li></ul><BUTTON CLASS="inline-flex w-full items-center justify-center rounded-md border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100" TYPE=button sid="studio-btn">Choose Studio</BUTTON></article></div>
+
+--- both: user-switches-to-annual + app-disables-studio
+<div class="grid gap-6 md:grid-cols-3"><article class="flex flex-col gap-4 rounded-lg border border-slate-200 bg-slate-50 p-6" sid="starter"><h3 class="text-lg font-semibold text-slate-900">Starter</h3><p class="text-slate-600"><span class="text-3xl font-bold text-slate-900">£90</span>/year</p><ul class="space-y-1 text-sm text-slate-700"><li class="flex gap-2" sid="starter-f0">3 projects</li><li class="flex gap-2" sid="starter-f1">1 GB storage</li><li class="flex gap-2" sid="starter-f2">Email support</li></ul><button type="button" class="inline-flex w-full items-center justify-center rounded-md border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100" sid="starter-btn">Choose Starter</button></article><article class="relative flex flex-col gap-4 rounded-lg border-2 border-emerald-600 bg-emerald-50/40 p-6 shadow-lg md:-translate-y-2" sid="team"><h3 class="text-lg font-semibold text-slate-900">Team</h3><p class="text-slate-600"><span class="text-3xl font-bold text-slate-900">£240</span>/year</p><ul class="space-y-1 text-sm text-slate-700"><li class="flex gap-2" sid="team-f0">20 projects</li><li class="flex gap-2" sid="team-f1">50 GB storage</li><li class="flex gap-2" sid="team-f2">Email support</li><li class="flex gap-2" sid="team-f3">Shared review links</li></ul><button type="button" class="inline-flex w-full items-center justify-center gap-2 rounded-md border border-transparent bg-emerald-600 px-4 py-2.5 text-sm font-semibold leading-5 text-emerald-50 shadow-sm ring-1 ring-inset ring-emerald-700/20 transition-colors duration-150 ease-out hover:bg-emerald-500 hover:shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 active:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400 dark:focus-visible:ring-offset-slate-900 sm:w-auto sm:px-5 md:text-base lg:py-3 print:hidden motion-reduce:transition-none" sid="team-btn">Choose Team</button></article><article class="flex flex-col gap-4 rounded-lg border border-slate-200 bg-slate-50 p-6" sid="studio"><h3 class="text-lg font-semibold text-slate-900">Studio</h3><p class="text-slate-600"><span class="text-3xl font-bold text-slate-900">£590</span>/year</p><ul class="space-y-1 text-sm text-slate-700"><li class="flex gap-2" sid="studio-f0">Unlimited projects</li><li class="flex gap-2" sid="studio-f1">1 TB storage</li><li class="flex gap-2" sid="studio-f2">Phone support</li></ul><button type="button" class="inline-flex w-full items-center justify-center rounded-md border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100" disabled sid="studio-btn">Join the waitlist</button></article></div>
+
+=== base: barn-dance-flyer-long-styles
+context: An event flyer from a site builder where every element carries a long inline style, including a gradient and a two-layer shadow.
+tags: inline-styles, long-attributes, repeated-siblings, pretty-printed
+
+--- before
+<div class="flyer" style="max-width: 640px; margin: 0 auto; padding: 32px 28px 40px; background: linear-gradient(180deg, #FDF6E3 0%, #F4E9D0 100%); border: 1px solid #E2D3B3; border-radius: 4px; font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; color: #3B2F1E; box-shadow: 0 1px 0 rgba(59, 47, 30, 0.06), 0 8px 24px -12px rgba(59, 47, 30, 0.25);">
+  <h2 style="margin: 0 0 8px; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; color: #5A3E1B;" sid="title">Barn Dance at Holt Farm</h2>
+  <p style="margin: 0 0 20px; font-size: 17px; line-height: 1.5;" sid="when">Saturday 14 June, 7 pm till late. Caller: Mags Whitfield.</p>
+  <ul style="list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+    <li style="padding: 12px; background: #FFFDF7; border: 1px solid #E8DCC2; text-align: center;" sid="adult"><b style="display: block; font-size: 22px;">£12</b> Adults</li>
+    <li style="padding: 12px; background: #FFFDF7; border: 1px solid #E8DCC2; text-align: center;" sid="child"><b style="display: block; font-size: 22px;">£5</b> Under 16</li>
+    <li style="padding: 12px; background: #FFFDF7; border: 1px solid #E8DCC2; text-align: center;" sid="family"><b style="display: block; font-size: 22px;">£28</b> Family</li>
+  </ul>
+  <a href="https://holtfarm.org/barn-dance" style="display: inline-block; padding: 12px 22px; background: #7A4E1D; color: #FDF6E3; text-decoration: none; font-weight: 600; border-radius: 3px;" sid="tickets">Get tickets</a>
+  <p style="margin: 16px 0 0; font-size: 14px; font-style: italic;" sid="pudding">Bring a pudding to share.</p>
+</div>
+
+--- edit: user-changes-family-price
+kind: text-edit
+actor: user
+note: The organiser changes the family ticket from £28 to £30.
+---
+<div class="flyer" style="max-width: 640px; margin: 0 auto; padding: 32px 28px 40px; background: linear-gradient(180deg, #FDF6E3 0%, #F4E9D0 100%); border: 1px solid #E2D3B3; border-radius: 4px; font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; color: #3B2F1E; box-shadow: 0 1px 0 rgba(59, 47, 30, 0.06), 0 8px 24px -12px rgba(59, 47, 30, 0.25);">
+  <h2 style="margin: 0 0 8px; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; color: #5A3E1B;" sid="title">Barn Dance at Holt Farm</h2>
+  <p style="margin: 0 0 20px; font-size: 17px; line-height: 1.5;" sid="when">Saturday 14 June, 7 pm till late. Caller: Mags Whitfield.</p>
+  <ul style="list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+    <li style="padding: 12px; background: #FFFDF7; border: 1px solid #E8DCC2; text-align: center;" sid="adult"><b style="display: block; font-size: 22px;">£12</b> Adults</li>
+    <li style="padding: 12px; background: #FFFDF7; border: 1px solid #E8DCC2; text-align: center;" sid="child"><b style="display: block; font-size: 22px;">£5</b> Under 16</li>
+    <li style="padding: 12px; background: #FFFDF7; border: 1px solid #E8DCC2; text-align: center;" sid="family"><b style="display: block; font-size: 22px;">£30</b> Family</li>
+  </ul>
+  <a href="https://holtfarm.org/barn-dance" style="display: inline-block; padding: 12px 22px; background: #7A4E1D; color: #FDF6E3; text-decoration: none; font-weight: 600; border-radius: 3px;" sid="tickets">Get tickets</a>
+  <p style="margin: 16px 0 0; font-size: 14px; font-style: italic;" sid="pudding">Bring a pudding to share.</p>
+</div>
+
+--- edit: app-compacts-style-attributes
+kind: reformat
+actor: app
+note: The site builder saves the flyer and rewrites every style attribute without spaces and without the trailing semicolon; every rule means the same.
+---
+<div class="flyer" style="max-width:640px;margin:0 auto;padding:32px 28px 40px;background:linear-gradient(180deg,#FDF6E3 0%,#F4E9D0 100%);border:1px solid #E2D3B3;border-radius:4px;font-family:'Iowan Old Style','Palatino Linotype',Georgia,serif;color:#3B2F1E;box-shadow:0 1px 0 rgba(59,47,30,0.06),0 8px 24px -12px rgba(59,47,30,0.25)">
+  <h2 style="margin:0 0 8px;font-size:30px;line-height:1.15;letter-spacing:-0.01em;color:#5A3E1B" sid="title">Barn Dance at Holt Farm</h2>
+  <p style="margin:0 0 20px;font-size:17px;line-height:1.5" sid="when">Saturday 14 June, 7 pm till late. Caller: Mags Whitfield.</p>
+  <ul style="list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+    <li style="padding:12px;background:#FFFDF7;border:1px solid #E8DCC2;text-align:center" sid="adult"><b style="display:block;font-size:22px">£12</b> Adults</li>
+    <li style="padding:12px;background:#FFFDF7;border:1px solid #E8DCC2;text-align:center" sid="child"><b style="display:block;font-size:22px">£5</b> Under 16</li>
+    <li style="padding:12px;background:#FFFDF7;border:1px solid #E8DCC2;text-align:center" sid="family"><b style="display:block;font-size:22px">£28</b> Family</li>
+  </ul>
+  <a href="https://holtfarm.org/barn-dance" style="display:inline-block;padding:12px 22px;background:#7A4E1D;color:#FDF6E3;text-decoration:none;font-weight:600;border-radius:3px" sid="tickets">Get tickets</a>
+  <p style="margin:16px 0 0;font-size:14px;font-style:italic" sid="pudding">Bring a pudding to share.</p>
+</div>
+
+--- edit: agent-moves-styles-to-classes
+kind: style-change, attr-change
+actor: agent
+note: An agent removes every inline style and gives each element a BEM class instead, to match a new stylesheet.
+---
+<div class="flyer">
+  <h2 class="flyer__title" sid="title">Barn Dance at Holt Farm</h2>
+  <p class="flyer__when" sid="when">Saturday 14 June, 7 pm till late. Caller: Mags Whitfield.</p>
+  <ul class="flyer__prices">
+    <li class="flyer__price" sid="adult"><b class="flyer__amount">£12</b> Adults</li>
+    <li class="flyer__price" sid="child"><b class="flyer__amount">£5</b> Under 16</li>
+    <li class="flyer__price" sid="family"><b class="flyer__amount">£28</b> Family</li>
+  </ul>
+  <a class="flyer__cta" href="https://holtfarm.org/barn-dance" sid="tickets">Get tickets</a>
+  <p class="flyer__note" sid="pudding">Bring a pudding to share.</p>
+</div>
+
+--- edit: user-picks-sage-theme
+kind: style-change
+actor: user
+note: The organiser picks the sage theme, which changes the two gradient colours in the middle of the long style on the outer div.
+---
+<div class="flyer" style="max-width: 640px; margin: 0 auto; padding: 32px 28px 40px; background: linear-gradient(180deg, #EEF3E6 0%, #DCE6CC 100%); border: 1px solid #E2D3B3; border-radius: 4px; font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; color: #3B2F1E; box-shadow: 0 1px 0 rgba(59, 47, 30, 0.06), 0 8px 24px -12px rgba(59, 47, 30, 0.25);">
+  <h2 style="margin: 0 0 8px; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; color: #5A3E1B;" sid="title">Barn Dance at Holt Farm</h2>
+  <p style="margin: 0 0 20px; font-size: 17px; line-height: 1.5;" sid="when">Saturday 14 June, 7 pm till late. Caller: Mags Whitfield.</p>
+  <ul style="list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+    <li style="padding: 12px; background: #FFFDF7; border: 1px solid #E8DCC2; text-align: center;" sid="adult"><b style="display: block; font-size: 22px;">£12</b> Adults</li>
+    <li style="padding: 12px; background: #FFFDF7; border: 1px solid #E8DCC2; text-align: center;" sid="child"><b style="display: block; font-size: 22px;">£5</b> Under 16</li>
+    <li style="padding: 12px; background: #FFFDF7; border: 1px solid #E8DCC2; text-align: center;" sid="family"><b style="display: block; font-size: 22px;">£28</b> Family</li>
+  </ul>
+  <a href="https://holtfarm.org/barn-dance" style="display: inline-block; padding: 12px 22px; background: #7A4E1D; color: #FDF6E3; text-decoration: none; font-weight: 600; border-radius: 3px;" sid="tickets">Get tickets</a>
+  <p style="margin: 16px 0 0; font-size: 14px; font-style: italic;" sid="pudding">Bring a pudding to share.</p>
+</div>
+
+--- edit: editor-puts-family-first
+kind: reorder
+actor: editor
+note: Someone cuts the family ticket tile and pastes it first.
+---
+<div class="flyer" style="max-width: 640px; margin: 0 auto; padding: 32px 28px 40px; background: linear-gradient(180deg, #FDF6E3 0%, #F4E9D0 100%); border: 1px solid #E2D3B3; border-radius: 4px; font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; color: #3B2F1E; box-shadow: 0 1px 0 rgba(59, 47, 30, 0.06), 0 8px 24px -12px rgba(59, 47, 30, 0.25);">
+  <h2 style="margin: 0 0 8px; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; color: #5A3E1B;" sid="title">Barn Dance at Holt Farm</h2>
+  <p style="margin: 0 0 20px; font-size: 17px; line-height: 1.5;" sid="when">Saturday 14 June, 7 pm till late. Caller: Mags Whitfield.</p>
+  <ul style="list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+    <li style="padding: 12px; background: #FFFDF7; border: 1px solid #E8DCC2; text-align: center;" sid="family"><b style="display: block; font-size: 22px;">£28</b> Family</li>
+    <li style="padding: 12px; background: #FFFDF7; border: 1px solid #E8DCC2; text-align: center;" sid="adult"><b style="display: block; font-size: 22px;">£12</b> Adults</li>
+    <li style="padding: 12px; background: #FFFDF7; border: 1px solid #E8DCC2; text-align: center;" sid="child"><b style="display: block; font-size: 22px;">£5</b> Under 16</li>
+  </ul>
+  <a href="https://holtfarm.org/barn-dance" style="display: inline-block; padding: 12px 22px; background: #7A4E1D; color: #FDF6E3; text-decoration: none; font-weight: 600; border-radius: 3px;" sid="tickets">Get tickets</a>
+  <p style="margin: 16px 0 0; font-size: 14px; font-style: italic;" sid="pudding">Bring a pudding to share.</p>
+</div>
+
+--- edit: user-adds-band-name
+kind: text-insert
+actor: user
+note: The organiser adds the band name after the caller.
+---
+<div class="flyer" style="max-width: 640px; margin: 0 auto; padding: 32px 28px 40px; background: linear-gradient(180deg, #FDF6E3 0%, #F4E9D0 100%); border: 1px solid #E2D3B3; border-radius: 4px; font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; color: #3B2F1E; box-shadow: 0 1px 0 rgba(59, 47, 30, 0.06), 0 8px 24px -12px rgba(59, 47, 30, 0.25);">
+  <h2 style="margin: 0 0 8px; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; color: #5A3E1B;" sid="title">Barn Dance at Holt Farm</h2>
+  <p style="margin: 0 0 20px; font-size: 17px; line-height: 1.5;" sid="when">Saturday 14 June, 7 pm till late. Caller: Mags Whitfield. Band: The Hedge Hoppers.</p>
+  <ul style="list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+    <li style="padding: 12px; background: #FFFDF7; border: 1px solid #E8DCC2; text-align: center;" sid="adult"><b style="display: block; font-size: 22px;">£12</b> Adults</li>
+    <li style="padding: 12px; background: #FFFDF7; border: 1px solid #E8DCC2; text-align: center;" sid="child"><b style="display: block; font-size: 22px;">£5</b> Under 16</li>
+    <li style="padding: 12px; background: #FFFDF7; border: 1px solid #E8DCC2; text-align: center;" sid="family"><b style="display: block; font-size: 22px;">£28</b> Family</li>
+  </ul>
+  <a href="https://holtfarm.org/barn-dance" style="display: inline-block; padding: 12px 22px; background: #7A4E1D; color: #FDF6E3; text-decoration: none; font-weight: 600; border-radius: 3px;" sid="tickets">Get tickets</a>
+  <p style="margin: 16px 0 0; font-size: 14px; font-style: italic;" sid="pudding">Bring a pudding to share.</p>
+</div>
+
+--- both: editor-puts-family-first + user-changes-family-price
+<div class="flyer" style="max-width: 640px; margin: 0 auto; padding: 32px 28px 40px; background: linear-gradient(180deg, #FDF6E3 0%, #F4E9D0 100%); border: 1px solid #E2D3B3; border-radius: 4px; font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; color: #3B2F1E; box-shadow: 0 1px 0 rgba(59, 47, 30, 0.06), 0 8px 24px -12px rgba(59, 47, 30, 0.25);">
+  <h2 style="margin: 0 0 8px; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; color: #5A3E1B;" sid="title">Barn Dance at Holt Farm</h2>
+  <p style="margin: 0 0 20px; font-size: 17px; line-height: 1.5;" sid="when">Saturday 14 June, 7 pm till late. Caller: Mags Whitfield.</p>
+  <ul style="list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+    <li style="padding: 12px; background: #FFFDF7; border: 1px solid #E8DCC2; text-align: center;" sid="family"><b style="display: block; font-size: 22px;">£30</b> Family</li>
+    <li style="padding: 12px; background: #FFFDF7; border: 1px solid #E8DCC2; text-align: center;" sid="adult"><b style="display: block; font-size: 22px;">£12</b> Adults</li>
+    <li style="padding: 12px; background: #FFFDF7; border: 1px solid #E8DCC2; text-align: center;" sid="child"><b style="display: block; font-size: 22px;">£5</b> Under 16</li>
+  </ul>
+  <a href="https://holtfarm.org/barn-dance" style="display: inline-block; padding: 12px 22px; background: #7A4E1D; color: #FDF6E3; text-decoration: none; font-weight: 600; border-radius: 3px;" sid="tickets">Get tickets</a>
+  <p style="margin: 16px 0 0; font-size: 14px; font-style: italic;" sid="pudding">Bring a pudding to share.</p>
+</div>
+
+=== base: bike-shop-locator-json-attributes
+context: A store locator for a chain of bike shops where the map settings and every shop carry JSON in data attributes.
+tags: json-attributes, long-attributes, repeated-siblings, compact
+
+--- before
+<div class="locator" data-config='{"center":[53.4808,-2.2426],"zoom":12,"tiles":"https://tiles.cyclehub.co/{z}/{x}/{y}.png","cluster":true}'><div class="locator__map" data-role="map" aria-label="Map of shops"></div><ol class="locator__list"><li class="shop" data-shop='{"slug":"ancoats","lat":53.4841,"lng":-2.2268,"open":["08:00","19:00"],"services":["repairs","hire"]}' sid="ancoats"><h4 class="shop__name">CycleHub Ancoats</h4><p class="shop__addr">12 Blossom Street, M4 6AJ</p></li><li class="shop" data-shop='{"slug":"chorlton","lat":53.4421,"lng":-2.2774,"open":["09:00","18:00"],"services":["repairs"]}' sid="chorlton"><h4 class="shop__name">CycleHub Chorlton</h4><p class="shop__addr">88 Beech Road, M21 9EG</p></li><li class="shop" data-shop='{"slug":"didsbury","lat":53.4166,"lng":-2.2311,"open":["09:00","17:30"],"services":["repairs","fitting"]}' sid="didsbury"><h4 class="shop__name">CycleHub Didsbury</h4><p class="shop__addr">7 School Lane, M20 6RD</p></li><li class="shop" data-shop='{"slug":"salford","lat":53.4875,"lng":-2.2901,"open":["08:30","18:00"],"services":["hire"]}' sid="salford"><h4 class="shop__name">CycleHub Salford</h4><p class="shop__addr">3 Chapel Street, M3 5JZ</p></li></ol></div>
+
+--- edit: app-resaves-json-sorted-keys
+kind: attr-change
+actor: app
+note: The app saves every shop again and writes each data-shop JSON with its keys in alphabetical order; the data means the same.
+---
+<div class="locator" data-config='{"center":[53.4808,-2.2426],"zoom":12,"tiles":"https://tiles.cyclehub.co/{z}/{x}/{y}.png","cluster":true}'><div class="locator__map" data-role="map" aria-label="Map of shops"></div><ol class="locator__list"><li class="shop" data-shop='{"lat":53.4841,"lng":-2.2268,"open":["08:00","19:00"],"services":["repairs","hire"],"slug":"ancoats"}' sid="ancoats"><h4 class="shop__name">CycleHub Ancoats</h4><p class="shop__addr">12 Blossom Street, M4 6AJ</p></li><li class="shop" data-shop='{"lat":53.4421,"lng":-2.2774,"open":["09:00","18:00"],"services":["repairs"],"slug":"chorlton"}' sid="chorlton"><h4 class="shop__name">CycleHub Chorlton</h4><p class="shop__addr">88 Beech Road, M21 9EG</p></li><li class="shop" data-shop='{"lat":53.4166,"lng":-2.2311,"open":["09:00","17:30"],"services":["repairs","fitting"],"slug":"didsbury"}' sid="didsbury"><h4 class="shop__name">CycleHub Didsbury</h4><p class="shop__addr">7 School Lane, M20 6RD</p></li><li class="shop" data-shop='{"lat":53.4875,"lng":-2.2901,"open":["08:30","18:00"],"services":["hire"],"slug":"salford"}' sid="salford"><h4 class="shop__name">CycleHub Salford</h4><p class="shop__addr">3 Chapel Street, M3 5JZ</p></li></ol></div>
+
+--- edit: user-drags-chorlton-marker
+kind: attr-change
+actor: user
+note: The admin drags the Chorlton pin a little; two numbers change inside the JSON of that one attribute.
+---
+<div class="locator" data-config='{"center":[53.4808,-2.2426],"zoom":12,"tiles":"https://tiles.cyclehub.co/{z}/{x}/{y}.png","cluster":true}'><div class="locator__map" data-role="map" aria-label="Map of shops"></div><ol class="locator__list"><li class="shop" data-shop='{"slug":"ancoats","lat":53.4841,"lng":-2.2268,"open":["08:00","19:00"],"services":["repairs","hire"]}' sid="ancoats"><h4 class="shop__name">CycleHub Ancoats</h4><p class="shop__addr">12 Blossom Street, M4 6AJ</p></li><li class="shop" data-shop='{"slug":"chorlton","lat":53.4417,"lng":-2.2779,"open":["09:00","18:00"],"services":["repairs"]}' sid="chorlton"><h4 class="shop__name">CycleHub Chorlton</h4><p class="shop__addr">88 Beech Road, M21 9EG</p></li><li class="shop" data-shop='{"slug":"didsbury","lat":53.4166,"lng":-2.2311,"open":["09:00","17:30"],"services":["repairs","fitting"]}' sid="didsbury"><h4 class="shop__name">CycleHub Didsbury</h4><p class="shop__addr">7 School Lane, M20 6RD</p></li><li class="shop" data-shop='{"slug":"salford","lat":53.4875,"lng":-2.2901,"open":["08:30","18:00"],"services":["hire"]}' sid="salford"><h4 class="shop__name">CycleHub Salford</h4><p class="shop__addr">3 Chapel Street, M3 5JZ</p></li></ol></div>
+
+--- edit: agent-pretty-prints-config
+kind: attr-change, reformat
+actor: agent
+note: An agent pretty-prints the map config JSON over several lines inside a double-quoted attribute with &quot; entities.
+---
+<div class="locator" data-config="{
+    &quot;center&quot;: [
+      53.4808,
+      -2.2426
+    ],
+    &quot;zoom&quot;: 12,
+    &quot;tiles&quot;: &quot;https://tiles.cyclehub.co/{z}/{x}/{y}.png&quot;,
+    &quot;cluster&quot;: true
+  }"><div class="locator__map" data-role="map" aria-label="Map of shops"></div><ol class="locator__list"><li class="shop" data-shop='{"slug":"ancoats","lat":53.4841,"lng":-2.2268,"open":["08:00","19:00"],"services":["repairs","hire"]}' sid="ancoats"><h4 class="shop__name">CycleHub Ancoats</h4><p class="shop__addr">12 Blossom Street, M4 6AJ</p></li><li class="shop" data-shop='{"slug":"chorlton","lat":53.4421,"lng":-2.2774,"open":["09:00","18:00"],"services":["repairs"]}' sid="chorlton"><h4 class="shop__name">CycleHub Chorlton</h4><p class="shop__addr">88 Beech Road, M21 9EG</p></li><li class="shop" data-shop='{"slug":"didsbury","lat":53.4166,"lng":-2.2311,"open":["09:00","17:30"],"services":["repairs","fitting"]}' sid="didsbury"><h4 class="shop__name">CycleHub Didsbury</h4><p class="shop__addr">7 School Lane, M20 6RD</p></li><li class="shop" data-shop='{"slug":"salford","lat":53.4875,"lng":-2.2901,"open":["08:30","18:00"],"services":["hire"]}' sid="salford"><h4 class="shop__name">CycleHub Salford</h4><p class="shop__addr">3 Chapel Street, M3 5JZ</p></li></ol></div>
+
+--- edit: editor-copies-salford-as-stockport
+kind: duplicate, text-edit, attr-change
+actor: editor
+note: Someone copies the Salford item, pastes it at the end and edits it into a new Stockport shop.
+---
+<div class="locator" data-config='{"center":[53.4808,-2.2426],"zoom":12,"tiles":"https://tiles.cyclehub.co/{z}/{x}/{y}.png","cluster":true}'><div class="locator__map" data-role="map" aria-label="Map of shops"></div><ol class="locator__list"><li class="shop" data-shop='{"slug":"ancoats","lat":53.4841,"lng":-2.2268,"open":["08:00","19:00"],"services":["repairs","hire"]}' sid="ancoats"><h4 class="shop__name">CycleHub Ancoats</h4><p class="shop__addr">12 Blossom Street, M4 6AJ</p></li><li class="shop" data-shop='{"slug":"chorlton","lat":53.4421,"lng":-2.2774,"open":["09:00","18:00"],"services":["repairs"]}' sid="chorlton"><h4 class="shop__name">CycleHub Chorlton</h4><p class="shop__addr">88 Beech Road, M21 9EG</p></li><li class="shop" data-shop='{"slug":"didsbury","lat":53.4166,"lng":-2.2311,"open":["09:00","17:30"],"services":["repairs","fitting"]}' sid="didsbury"><h4 class="shop__name">CycleHub Didsbury</h4><p class="shop__addr">7 School Lane, M20 6RD</p></li><li class="shop" data-shop='{"slug":"salford","lat":53.4875,"lng":-2.2901,"open":["08:30","18:00"],"services":["hire"]}' sid="salford"><h4 class="shop__name">CycleHub Salford</h4><p class="shop__addr">3 Chapel Street, M3 5JZ</p></li><li class="shop" data-shop='{"slug":"stockport","lat":53.4106,"lng":-2.1575,"open":["09:00","17:00"],"services":["repairs","hire"]}' sid="stockport"><h4 class="shop__name">CycleHub Stockport</h4><p class="shop__addr">21 Mersey Square, SK1 1RA</p></li></ol></div>
+
+--- edit: user-sorts-by-distance
+kind: reorder, insert-element
+actor: user
+note: A visitor enters a postcode; the list re-sorts by distance and each shop gets a distance label.
+---
+<div class="locator" data-config='{"center":[53.4808,-2.2426],"zoom":12,"tiles":"https://tiles.cyclehub.co/{z}/{x}/{y}.png","cluster":true}'><div class="locator__map" data-role="map" aria-label="Map of shops"></div><ol class="locator__list"><li class="shop" data-shop='{"slug":"didsbury","lat":53.4166,"lng":-2.2311,"open":["09:00","17:30"],"services":["repairs","fitting"]}' sid="didsbury"><h4 class="shop__name">CycleHub Didsbury</h4><p class="shop__addr">7 School Lane, M20 6RD</p><span class="shop__dist">0.8 mi</span></li><li class="shop" data-shop='{"slug":"chorlton","lat":53.4421,"lng":-2.2774,"open":["09:00","18:00"],"services":["repairs"]}' sid="chorlton"><h4 class="shop__name">CycleHub Chorlton</h4><p class="shop__addr">88 Beech Road, M21 9EG</p><span class="shop__dist">2.1 mi</span></li><li class="shop" data-shop='{"slug":"ancoats","lat":53.4841,"lng":-2.2268,"open":["08:00","19:00"],"services":["repairs","hire"]}' sid="ancoats"><h4 class="shop__name">CycleHub Ancoats</h4><p class="shop__addr">12 Blossom Street, M4 6AJ</p><span class="shop__dist">4.3 mi</span></li><li class="shop" data-shop='{"slug":"salford","lat":53.4875,"lng":-2.2901,"open":["08:30","18:00"],"services":["hire"]}' sid="salford"><h4 class="shop__name">CycleHub Salford</h4><p class="shop__addr">3 Chapel Street, M3 5JZ</p><span class="shop__dist">5.0 mi</span></li></ol></div>
+
+--- edit: app-marks-chorlton-closed
+kind: attr-change, class-toggle
+actor: app
+note: Chorlton closes for a refit; the app sets its opening hours to null inside the same JSON attribute and adds a closed class.
+---
+<div class="locator" data-config='{"center":[53.4808,-2.2426],"zoom":12,"tiles":"https://tiles.cyclehub.co/{z}/{x}/{y}.png","cluster":true}'><div class="locator__map" data-role="map" aria-label="Map of shops"></div><ol class="locator__list"><li class="shop" data-shop='{"slug":"ancoats","lat":53.4841,"lng":-2.2268,"open":["08:00","19:00"],"services":["repairs","hire"]}' sid="ancoats"><h4 class="shop__name">CycleHub Ancoats</h4><p class="shop__addr">12 Blossom Street, M4 6AJ</p></li><li class="shop shop--closed" data-shop='{"slug":"chorlton","lat":53.4421,"lng":-2.2774,"open":null,"services":["repairs"]}' sid="chorlton"><h4 class="shop__name">CycleHub Chorlton</h4><p class="shop__addr">88 Beech Road, M21 9EG</p></li><li class="shop" data-shop='{"slug":"didsbury","lat":53.4166,"lng":-2.2311,"open":["09:00","17:30"],"services":["repairs","fitting"]}' sid="didsbury"><h4 class="shop__name">CycleHub Didsbury</h4><p class="shop__addr">7 School Lane, M20 6RD</p></li><li class="shop" data-shop='{"slug":"salford","lat":53.4875,"lng":-2.2901,"open":["08:30","18:00"],"services":["hire"]}' sid="salford"><h4 class="shop__name">CycleHub Salford</h4><p class="shop__addr">3 Chapel Street, M3 5JZ</p></li></ol></div>
+
+--- both: user-drags-chorlton-marker + editor-copies-salford-as-stockport
+<div class="locator" data-config='{"center":[53.4808,-2.2426],"zoom":12,"tiles":"https://tiles.cyclehub.co/{z}/{x}/{y}.png","cluster":true}'><div class="locator__map" data-role="map" aria-label="Map of shops"></div><ol class="locator__list"><li class="shop" data-shop='{"slug":"ancoats","lat":53.4841,"lng":-2.2268,"open":["08:00","19:00"],"services":["repairs","hire"]}' sid="ancoats"><h4 class="shop__name">CycleHub Ancoats</h4><p class="shop__addr">12 Blossom Street, M4 6AJ</p></li><li class="shop" data-shop='{"slug":"chorlton","lat":53.4417,"lng":-2.2779,"open":["09:00","18:00"],"services":["repairs"]}' sid="chorlton"><h4 class="shop__name">CycleHub Chorlton</h4><p class="shop__addr">88 Beech Road, M21 9EG</p></li><li class="shop" data-shop='{"slug":"didsbury","lat":53.4166,"lng":-2.2311,"open":["09:00","17:30"],"services":["repairs","fitting"]}' sid="didsbury"><h4 class="shop__name">CycleHub Didsbury</h4><p class="shop__addr">7 School Lane, M20 6RD</p></li><li class="shop" data-shop='{"slug":"salford","lat":53.4875,"lng":-2.2901,"open":["08:30","18:00"],"services":["hire"]}' sid="salford"><h4 class="shop__name">CycleHub Salford</h4><p class="shop__addr">3 Chapel Street, M3 5JZ</p></li><li class="shop" data-shop='{"slug":"stockport","lat":53.4106,"lng":-2.1575,"open":["09:00","17:00"],"services":["repairs","hire"]}' sid="stockport"><h4 class="shop__name">CycleHub Stockport</h4><p class="shop__addr">21 Mersey Square, SK1 1RA</p></li></ol></div>
+
+=== base: newsletter-composer-iframe-srcdoc
+context: A newsletter composer with subject fields and a live preview iframe whose whole email lives in an escaped srcdoc attribute.
+tags: srcdoc, iframe-state, long-attributes, forms, pretty-printed
+
+--- before
+<section class="composer">
+  <div class="composer__fields">
+    <label class="field" sid="subject">Subject <input name="subject" value="October harvest notes"></label>
+    <label class="field" sid="preheader">Preview text <input name="preheader" value="Squash, apples and a cider press date"></label>
+  </div>
+  <figure class="composer__preview" sid="preview">
+    <figcaption>Preview</figcaption>
+    <iframe class="preview-frame" title="Email preview" sandbox="" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;body style=&quot;font-family:Georgia,serif;margin:24px&quot;&gt;&lt;h1&gt;October harvest notes&lt;/h1&gt;&lt;p&gt;The squash are in. Collect your share from the barn on Thursday.&lt;/p&gt;&lt;p&gt;Cider press: Saturday 25th, bring bottles.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;" sid="frame"></iframe>
+  </figure>
+  <div class="composer__actions">
+    <button type="button" class="btn" sid="test-send">Send test</button>
+    <button type="submit" class="btn btn--primary" sid="schedule">Schedule</button>
+  </div>
+</section>
+
+--- edit: user-edits-subject
+kind: form-state, attr-change
+actor: user
+note: The sender edits the subject; the app writes the input value and re-renders the preview srcdoc with the new heading.
+---
+<section class="composer">
+  <div class="composer__fields">
+    <label class="field" sid="subject">Subject <input name="subject" value="October harvest notes and the cider press"></label>
+    <label class="field" sid="preheader">Preview text <input name="preheader" value="Squash, apples and a cider press date"></label>
+  </div>
+  <figure class="composer__preview" sid="preview">
+    <figcaption>Preview</figcaption>
+    <iframe class="preview-frame" title="Email preview" sandbox="" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;body style=&quot;font-family:Georgia,serif;margin:24px&quot;&gt;&lt;h1&gt;October harvest notes and the cider press&lt;/h1&gt;&lt;p&gt;The squash are in. Collect your share from the barn on Thursday.&lt;/p&gt;&lt;p&gt;Cider press: Saturday 25th, bring bottles.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;" sid="frame"></iframe>
+  </figure>
+  <div class="composer__actions">
+    <button type="button" class="btn" sid="test-send">Send test</button>
+    <button type="submit" class="btn btn--primary" sid="schedule">Schedule</button>
+  </div>
+</section>
+
+--- edit: user-edits-collection-day
+kind: attr-change
+actor: user
+note: The sender changes Thursday to Friday in the email body, which changes one word deep inside the escaped srcdoc attribute.
+---
+<section class="composer">
+  <div class="composer__fields">
+    <label class="field" sid="subject">Subject <input name="subject" value="October harvest notes"></label>
+    <label class="field" sid="preheader">Preview text <input name="preheader" value="Squash, apples and a cider press date"></label>
+  </div>
+  <figure class="composer__preview" sid="preview">
+    <figcaption>Preview</figcaption>
+    <iframe class="preview-frame" title="Email preview" sandbox="" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;body style=&quot;font-family:Georgia,serif;margin:24px&quot;&gt;&lt;h1&gt;October harvest notes&lt;/h1&gt;&lt;p&gt;The squash are in. Collect your share from the barn on Friday.&lt;/p&gt;&lt;p&gt;Cider press: Saturday 25th, bring bottles.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;" sid="frame"></iframe>
+  </figure>
+  <div class="composer__actions">
+    <button type="button" class="btn" sid="test-send">Send test</button>
+    <button type="submit" class="btn btn--primary" sid="schedule">Schedule</button>
+  </div>
+</section>
+
+--- edit: agent-rewrites-srcdoc-readable
+kind: attr-change, reformat
+actor: agent
+note: An agent rewrites the srcdoc as a single-quoted attribute holding indented, unescaped HTML, which adds whitespace inside the embedded page.
+---
+<section class="composer">
+  <div class="composer__fields">
+    <label class="field" sid="subject">Subject <input name="subject" value="October harvest notes"></label>
+    <label class="field" sid="preheader">Preview text <input name="preheader" value="Squash, apples and a cider press date"></label>
+  </div>
+  <figure class="composer__preview" sid="preview">
+    <figcaption>Preview</figcaption>
+    <iframe class="preview-frame" title="Email preview" sandbox="" srcdoc='<!doctype html>
+<html>
+  <body style="font-family: Georgia, serif; margin: 24px">
+    <h1>October harvest notes</h1>
+    <p>The squash are in. Collect your share from the barn on Thursday.</p>
+    <p>Cider press: Saturday 25th, bring bottles.</p>
+  </body>
+</html>' sid="frame"></iframe>
+  </figure>
+  <div class="composer__actions">
+    <button type="button" class="btn" sid="test-send">Send test</button>
+    <button type="submit" class="btn btn--primary" sid="schedule">Schedule</button>
+  </div>
+</section>
+
+--- edit: app-loosens-sandbox
+kind: attr-change
+actor: app
+note: The composer script changes the empty sandbox to allow-same-origin and adds lazy loading, on the iframe that is already showing a page.
+---
+<section class="composer">
+  <div class="composer__fields">
+    <label class="field" sid="subject">Subject <input name="subject" value="October harvest notes"></label>
+    <label class="field" sid="preheader">Preview text <input name="preheader" value="Squash, apples and a cider press date"></label>
+  </div>
+  <figure class="composer__preview" sid="preview">
+    <figcaption>Preview</figcaption>
+    <iframe class="preview-frame" title="Email preview" sandbox="allow-same-origin" loading="lazy" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;body style=&quot;font-family:Georgia,serif;margin:24px&quot;&gt;&lt;h1&gt;October harvest notes&lt;/h1&gt;&lt;p&gt;The squash are in. Collect your share from the barn on Thursday.&lt;/p&gt;&lt;p&gt;Cider press: Saturday 25th, bring bottles.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;" sid="frame"></iframe>
+  </figure>
+  <div class="composer__actions">
+    <button type="button" class="btn" sid="test-send">Send test</button>
+    <button type="submit" class="btn btn--primary" sid="schedule">Schedule</button>
+  </div>
+</section>
+
+--- edit: editor-swaps-action-buttons
+kind: reorder
+actor: editor
+note: Someone moves the Schedule button before Send test.
+---
+<section class="composer">
+  <div class="composer__fields">
+    <label class="field" sid="subject">Subject <input name="subject" value="October harvest notes"></label>
+    <label class="field" sid="preheader">Preview text <input name="preheader" value="Squash, apples and a cider press date"></label>
+  </div>
+  <figure class="composer__preview" sid="preview">
+    <figcaption>Preview</figcaption>
+    <iframe class="preview-frame" title="Email preview" sandbox="" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;body style=&quot;font-family:Georgia,serif;margin:24px&quot;&gt;&lt;h1&gt;October harvest notes&lt;/h1&gt;&lt;p&gt;The squash are in. Collect your share from the barn on Thursday.&lt;/p&gt;&lt;p&gt;Cider press: Saturday 25th, bring bottles.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;" sid="frame"></iframe>
+  </figure>
+  <div class="composer__actions">
+    <button type="submit" class="btn btn--primary" sid="schedule">Schedule</button>
+    <button type="button" class="btn" sid="test-send">Send test</button>
+  </div>
+</section>
+
+--- edit: user-toggles-mobile-preview
+kind: class-toggle, style-change
+actor: user
+note: The sender switches the preview to phone width; the figure gets a modifier class and the iframe a width style.
+---
+<section class="composer">
+  <div class="composer__fields">
+    <label class="field" sid="subject">Subject <input name="subject" value="October harvest notes"></label>
+    <label class="field" sid="preheader">Preview text <input name="preheader" value="Squash, apples and a cider press date"></label>
+  </div>
+  <figure class="composer__preview composer__preview--mobile" sid="preview">
+    <figcaption>Preview</figcaption>
+    <iframe class="preview-frame" title="Email preview" sandbox="" style="width: 375px" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;body style=&quot;font-family:Georgia,serif;margin:24px&quot;&gt;&lt;h1&gt;October harvest notes&lt;/h1&gt;&lt;p&gt;The squash are in. Collect your share from the barn on Thursday.&lt;/p&gt;&lt;p&gt;Cider press: Saturday 25th, bring bottles.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;" sid="frame"></iframe>
+  </figure>
+  <div class="composer__actions">
+    <button type="button" class="btn" sid="test-send">Send test</button>
+    <button type="submit" class="btn btn--primary" sid="schedule">Schedule</button>
+  </div>
+</section>
+
+--- both: editor-swaps-action-buttons + user-toggles-mobile-preview
+<section class="composer">
+  <div class="composer__fields">
+    <label class="field" sid="subject">Subject <input name="subject" value="October harvest notes"></label>
+    <label class="field" sid="preheader">Preview text <input name="preheader" value="Squash, apples and a cider press date"></label>
+  </div>
+  <figure class="composer__preview composer__preview--mobile" sid="preview">
+    <figcaption>Preview</figcaption>
+    <iframe class="preview-frame" title="Email preview" sandbox="" style="width: 375px" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;body style=&quot;font-family:Georgia,serif;margin:24px&quot;&gt;&lt;h1&gt;October harvest notes&lt;/h1&gt;&lt;p&gt;The squash are in. Collect your share from the barn on Thursday.&lt;/p&gt;&lt;p&gt;Cider press: Saturday 25th, bring bottles.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;" sid="frame"></iframe>
+  </figure>
+  <div class="composer__actions">
+    <button type="submit" class="btn btn--primary" sid="schedule">Schedule</button>
+    <button type="button" class="btn" sid="test-send">Send test</button>
+  </div>
+</section>
+
+=== base: workshop-stock-htmx-booleans
+context: A workshop parts stock table driven by htmx, where boolean attributes are written bare, as ="" and as their own name.
+tags: framework-attributes, boolean-attributes, tables, form-state, pretty-printed
+
+--- before
+<table class="stock" hx-target="closest tr" hx-swap="outerHTML">
+  <thead><tr><th>Part</th><th>Bin</th><th>Qty</th><th></th></tr></thead>
+  <tbody>
+    <tr sid="m3-bolt"><td>M3 × 8 bolt, A2 stainless</td><td>B-14</td><td><input type="number" value="420" min="0" hx-post="/stock/m3-8" hx-trigger="change" name="qty"></td><td><button hx-delete="/stock/m3-8" hx-confirm="Remove M3 × 8 bolts?" class="del">Remove</button></td></tr>
+    <tr sid="m3-nut"><td>M3 nut, A2 stainless</td><td>B-15</td><td><input type="number" value="0" min="0" hx-post="/stock/m3-nut" hx-trigger="change" name="qty" disabled></td><td><button hx-delete="/stock/m3-nut" class="del" disabled="">Remove</button></td></tr>
+    <tr sid="m4-bolt"><td>M4 × 10 bolt, A2 stainless</td><td>B-16</td><td><input type="number" value="96" min="0" hx-post="/stock/m4-10" hx-trigger="change" name="qty" readonly="readonly"></td><td><button hx-delete="/stock/m4-10" class="del" disabled="disabled">Remove</button></td></tr>
+  </tbody>
+</table>
+
+--- edit: editor-normalizes-booleans
+kind: reformat, attr-change
+actor: editor
+note: A formatter writes every boolean attribute bare: disabled="" and disabled="disabled" both become disabled, and readonly="readonly" becomes readonly.
+---
+<table class="stock" hx-target="closest tr" hx-swap="outerHTML">
+  <thead><tr><th>Part</th><th>Bin</th><th>Qty</th><th></th></tr></thead>
+  <tbody>
+    <tr sid="m3-bolt"><td>M3 × 8 bolt, A2 stainless</td><td>B-14</td><td><input type="number" value="420" min="0" hx-post="/stock/m3-8" hx-trigger="change" name="qty"></td><td><button hx-delete="/stock/m3-8" hx-confirm="Remove M3 × 8 bolts?" class="del">Remove</button></td></tr>
+    <tr sid="m3-nut"><td>M3 nut, A2 stainless</td><td>B-15</td><td><input type="number" value="0" min="0" hx-post="/stock/m3-nut" hx-trigger="change" name="qty" disabled></td><td><button hx-delete="/stock/m3-nut" class="del" disabled>Remove</button></td></tr>
+    <tr sid="m4-bolt"><td>M4 × 10 bolt, A2 stainless</td><td>B-16</td><td><input type="number" value="96" min="0" hx-post="/stock/m4-10" hx-trigger="change" name="qty" readonly></td><td><button hx-delete="/stock/m4-10" class="del" disabled>Remove</button></td></tr>
+  </tbody>
+</table>
+
+--- edit: user-sets-bolt-quantity
+kind: form-state, replace-subtree
+actor: user
+note: The storekeeper changes the M3 bolt quantity; htmx swaps in the row the server sent back, whose input lists the same attributes in a different order and has no confirm prompt on the button.
+---
+<table class="stock" hx-target="closest tr" hx-swap="outerHTML">
+  <thead><tr><th>Part</th><th>Bin</th><th>Qty</th><th></th></tr></thead>
+  <tbody>
+    <tr sid="m3-bolt"><td>M3 × 8 bolt, A2 stainless</td><td>B-14</td><td><input name="qty" type="number" value="380" min="0" hx-trigger="change" hx-post="/stock/m3-8"></td><td><button hx-delete="/stock/m3-8" hx-confirm="Remove M3 × 8 bolts?" class="del">Remove</button></td></tr>
+    <tr sid="m3-nut"><td>M3 nut, A2 stainless</td><td>B-15</td><td><input type="number" value="0" min="0" hx-post="/stock/m3-nut" hx-trigger="change" name="qty" disabled></td><td><button hx-delete="/stock/m3-nut" class="del" disabled="">Remove</button></td></tr>
+    <tr sid="m4-bolt"><td>M4 × 10 bolt, A2 stainless</td><td>B-16</td><td><input type="number" value="96" min="0" hx-post="/stock/m4-10" hx-trigger="change" name="qty" readonly="readonly"></td><td><button hx-delete="/stock/m4-10" class="del" disabled="disabled">Remove</button></td></tr>
+  </tbody>
+</table>
+
+--- edit: agent-prefixes-hx-with-data
+kind: attr-change, multi
+actor: agent
+note: An agent renames every hx- attribute to its data-hx- form so the markup validates.
+---
+<table class="stock" data-hx-target="closest tr" data-hx-swap="outerHTML">
+  <thead><tr><th>Part</th><th>Bin</th><th>Qty</th><th></th></tr></thead>
+  <tbody>
+    <tr sid="m3-bolt"><td>M3 × 8 bolt, A2 stainless</td><td>B-14</td><td><input type="number" value="420" min="0" data-hx-post="/stock/m3-8" data-hx-trigger="change" name="qty"></td><td><button data-hx-delete="/stock/m3-8" data-hx-confirm="Remove M3 × 8 bolts?" class="del">Remove</button></td></tr>
+    <tr sid="m3-nut"><td>M3 nut, A2 stainless</td><td>B-15</td><td><input type="number" value="0" min="0" data-hx-post="/stock/m3-nut" data-hx-trigger="change" name="qty" disabled></td><td><button data-hx-delete="/stock/m3-nut" class="del" disabled="">Remove</button></td></tr>
+    <tr sid="m4-bolt"><td>M4 × 10 bolt, A2 stainless</td><td>B-16</td><td><input type="number" value="96" min="0" data-hx-post="/stock/m4-10" data-hx-trigger="change" name="qty" readonly="readonly"></td><td><button data-hx-delete="/stock/m4-10" class="del" disabled="disabled">Remove</button></td></tr>
+  </tbody>
+</table>
+
+--- edit: app-restocks-m3-nuts
+kind: form-state, attr-change
+actor: app
+note: A delivery is booked in; the app sets the nut quantity to 1000 and removes disabled from both its input and its button.
+---
+<table class="stock" hx-target="closest tr" hx-swap="outerHTML">
+  <thead><tr><th>Part</th><th>Bin</th><th>Qty</th><th></th></tr></thead>
+  <tbody>
+    <tr sid="m3-bolt"><td>M3 × 8 bolt, A2 stainless</td><td>B-14</td><td><input type="number" value="420" min="0" hx-post="/stock/m3-8" hx-trigger="change" name="qty"></td><td><button hx-delete="/stock/m3-8" hx-confirm="Remove M3 × 8 bolts?" class="del">Remove</button></td></tr>
+    <tr sid="m3-nut"><td>M3 nut, A2 stainless</td><td>B-15</td><td><input type="number" value="1000" min="0" hx-post="/stock/m3-nut" hx-trigger="change" name="qty"></td><td><button hx-delete="/stock/m3-nut" class="del">Remove</button></td></tr>
+    <tr sid="m4-bolt"><td>M4 × 10 bolt, A2 stainless</td><td>B-16</td><td><input type="number" value="96" min="0" hx-post="/stock/m4-10" hx-trigger="change" name="qty" readonly="readonly"></td><td><button hx-delete="/stock/m4-10" class="del" disabled="disabled">Remove</button></td></tr>
+  </tbody>
+</table>
+
+--- edit: user-removes-m4-row
+kind: delete-element
+actor: user
+note: The storekeeper removes the M4 bolt row and htmx deletes it.
+---
+<table class="stock" hx-target="closest tr" hx-swap="outerHTML">
+  <thead><tr><th>Part</th><th>Bin</th><th>Qty</th><th></th></tr></thead>
+  <tbody>
+    <tr sid="m3-bolt"><td>M3 × 8 bolt, A2 stainless</td><td>B-14</td><td><input type="number" value="420" min="0" hx-post="/stock/m3-8" hx-trigger="change" name="qty"></td><td><button hx-delete="/stock/m3-8" hx-confirm="Remove M3 × 8 bolts?" class="del">Remove</button></td></tr>
+    <tr sid="m3-nut"><td>M3 nut, A2 stainless</td><td>B-15</td><td><input type="number" value="0" min="0" hx-post="/stock/m3-nut" hx-trigger="change" name="qty" disabled></td><td><button hx-delete="/stock/m3-nut" class="del" disabled="">Remove</button></td></tr>
+  </tbody>
+</table>
+
+--- edit: editor-sorts-attributes
+kind: reformat
+actor: editor
+note: An editor plugin sorts the attributes of every tag alphabetically; no value changes.
+---
+<table class="stock" hx-swap="outerHTML" hx-target="closest tr">
+  <thead><tr><th>Part</th><th>Bin</th><th>Qty</th><th></th></tr></thead>
+  <tbody>
+    <tr sid="m3-bolt"><td>M3 × 8 bolt, A2 stainless</td><td>B-14</td><td><input hx-post="/stock/m3-8" hx-trigger="change" min="0" name="qty" type="number" value="420"></td><td><button class="del" hx-confirm="Remove M3 × 8 bolts?" hx-delete="/stock/m3-8">Remove</button></td></tr>
+    <tr sid="m3-nut"><td>M3 nut, A2 stainless</td><td>B-15</td><td><input disabled hx-post="/stock/m3-nut" hx-trigger="change" min="0" name="qty" type="number" value="0"></td><td><button class="del" disabled="" hx-delete="/stock/m3-nut">Remove</button></td></tr>
+    <tr sid="m4-bolt"><td>M4 × 10 bolt, A2 stainless</td><td>B-16</td><td><input hx-post="/stock/m4-10" hx-trigger="change" min="0" name="qty" readonly="readonly" type="number" value="96"></td><td><button class="del" disabled="disabled" hx-delete="/stock/m4-10">Remove</button></td></tr>
+  </tbody>
+</table>
+
+--- both: user-removes-m4-row + app-restocks-m3-nuts
+<table class="stock" hx-target="closest tr" hx-swap="outerHTML">
+  <thead><tr><th>Part</th><th>Bin</th><th>Qty</th><th></th></tr></thead>
+  <tbody>
+    <tr sid="m3-bolt"><td>M3 × 8 bolt, A2 stainless</td><td>B-14</td><td><input type="number" value="420" min="0" hx-post="/stock/m3-8" hx-trigger="change" name="qty"></td><td><button hx-delete="/stock/m3-8" hx-confirm="Remove M3 × 8 bolts?" class="del">Remove</button></td></tr>
+    <tr sid="m3-nut"><td>M3 nut, A2 stainless</td><td>B-15</td><td><input type="number" value="1000" min="0" hx-post="/stock/m3-nut" hx-trigger="change" name="qty"></td><td><button hx-delete="/stock/m3-nut" class="del">Remove</button></td></tr>
+  </tbody>
+</table>

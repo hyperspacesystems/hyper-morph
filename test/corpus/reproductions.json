@@ -1,0 +1,1128 @@
+[
+  {
+    "name": "R1 indented list: local appends an item, remote moves the last item to the top",
+    "base": "<ol>\n  <li>Alpha one</li>\n  <li>Bravo two</li>\n  <li>Charlie three</li>\n</ol>",
+    "local": "<ol>\n  <li>Alpha one</li>\n  <li>Bravo two</li>\n  <li>Charlie three</li>\n  <li>Delta four</li>\n</ol>",
+    "remote": "<ol>\n  <li>Charlie three</li>\n  <li>Alpha one</li>\n  <li>Bravo two</li>\n</ol>",
+    "expect": {
+      "body": "<ol>\n  <li>Charlie three</li>\n  <li>Delta four</li>\n  <li>Alpha one</li>\n  <li>Bravo two</li>\n</ol>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R1 same case with no whitespace between tags",
+    "base": "<ol><li>Alpha one</li><li>Bravo two</li><li>Charlie three</li></ol>",
+    "local": "<ol><li>Alpha one</li><li>Bravo two</li><li>Charlie three</li><li>Delta four</li></ol>",
+    "remote": "<ol><li>Charlie three</li><li>Alpha one</li><li>Bravo two</li></ol>",
+    "expect": {
+      "body": "<ol><li>Charlie three</li><li>Delta four</li><li>Alpha one</li><li>Bravo two</li></ol>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R1 same indented case with data-id on every item",
+    "base": "<ol>\n  <li data-id=\"A\">Alpha one</li>\n  <li data-id=\"B\">Bravo two</li>\n  <li data-id=\"C\">Charlie three</li>\n</ol>",
+    "local": "<ol>\n  <li data-id=\"A\">Alpha one</li>\n  <li data-id=\"B\">Bravo two</li>\n  <li data-id=\"C\">Charlie three</li>\n  <li data-id=\"D\">Delta four</li>\n</ol>",
+    "remote": "<ol>\n  <li data-id=\"C\">Charlie three</li>\n  <li data-id=\"A\">Alpha one</li>\n  <li data-id=\"B\">Bravo two</li>\n</ol>",
+    "expect": {
+      "body": "<ol>\n  <li data-id=\"C\">Charlie three</li>\n  <li data-id=\"D\">Delta four</li>\n  <li data-id=\"A\">Alpha one</li>\n  <li data-id=\"B\">Bravo two</li>\n</ol>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R2 indented list: local deletes the middle item, remote moves the last item to the top",
+    "base": "<ol>\n  <li>Alpha one</li>\n  <li>Bravo two</li>\n  <li>Charlie three</li>\n</ol>",
+    "local": "<ol>\n  <li>Alpha one</li>\n  <li>Charlie three</li>\n</ol>",
+    "remote": "<ol>\n  <li>Charlie three</li>\n  <li>Alpha one</li>\n  <li>Bravo two</li>\n</ol>",
+    "expect": {
+      "body": "<ol>\n  <li>Charlie three</li>\n  <li>Alpha one</li>\n</ol>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R2 same case with no whitespace between tags",
+    "base": "<ol><li>Alpha one</li><li>Bravo two</li><li>Charlie three</li></ol>",
+    "local": "<ol><li>Alpha one</li><li>Charlie three</li></ol>",
+    "remote": "<ol><li>Charlie three</li><li>Alpha one</li><li>Bravo two</li></ol>",
+    "expect": {
+      "body": "<ol><li>Charlie three</li><li>Alpha one</li></ol>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R3 indented list: local inserts an item after the middle item, remote deletes the middle item",
+    "base": "<ul>\n  <li>Alpha one</li>\n  <li>Bravo two</li>\n  <li>Charlie three</li>\n</ul>",
+    "local": "<ul>\n  <li>Alpha one</li>\n  <li>Bravo two</li>\n  <li>Delta four</li>\n  <li>Charlie three</li>\n</ul>",
+    "remote": "<ul>\n  <li>Alpha one</li>\n  <li>Charlie three</li>\n</ul>",
+    "expect": {
+      "body": "<ul>\n  <li>Alpha one</li>\n  <li>Delta four</li>\n  <li>Charlie three</li>\n</ul>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R3 same case with no whitespace between tags",
+    "base": "<ul><li>Alpha one</li><li>Bravo two</li><li>Charlie three</li></ul>",
+    "local": "<ul><li>Alpha one</li><li>Bravo two</li><li>Delta four</li><li>Charlie three</li></ul>",
+    "remote": "<ul><li>Alpha one</li><li>Charlie three</li></ul>",
+    "expect": {
+      "body": "<ul><li>Alpha one</li><li>Delta four</li><li>Charlie three</li></ul>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R4 indented section: local wraps two figures in a div, remote edits one caption",
+    "base": "<section>\n  <p>Intro text here</p>\n  <figure><img src=\"one.jpg\"><figcaption>one caption text</figcaption></figure>\n  <figure><img src=\"two.jpg\"><figcaption>two caption text</figcaption></figure>\n  <p>Outro text here</p>\n</section>",
+    "local": "<section>\n  <p>Intro text here</p>\n  <div class=\"gallery\">\n  <figure><img src=\"one.jpg\"><figcaption>one caption text</figcaption></figure>\n  <figure><img src=\"two.jpg\"><figcaption>two caption text</figcaption></figure>\n  </div>\n  <p>Outro text here</p>\n</section>",
+    "remote": "<section>\n  <p>Intro text here</p>\n  <figure><img src=\"one.jpg\"><figcaption>one caption text edited</figcaption></figure>\n  <figure><img src=\"two.jpg\"><figcaption>two caption text</figcaption></figure>\n  <p>Outro text here</p>\n</section>",
+    "expect": {
+      "body": "<section>\n  <p>Intro text here</p>\n  <div class=\"gallery\">\n  <figure><img src=\"one.jpg\"><figcaption>one caption text edited</figcaption></figure>\n  <figure><img src=\"two.jpg\"><figcaption>two caption text</figcaption></figure>\n  </div>\n  <p>Outro text here</p>\n</section>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R4 same case with no whitespace between tags",
+    "base": "<section><p>Intro text here</p><figure><img src=\"one.jpg\"><figcaption>one caption text</figcaption></figure><figure><img src=\"two.jpg\"><figcaption>two caption text</figcaption></figure><p>Outro text here</p></section>",
+    "local": "<section><p>Intro text here</p><div class=\"gallery\"><figure><img src=\"one.jpg\"><figcaption>one caption text</figcaption></figure><figure><img src=\"two.jpg\"><figcaption>two caption text</figcaption></figure></div><p>Outro text here</p></section>",
+    "remote": "<section><p>Intro text here</p><figure><img src=\"one.jpg\"><figcaption>one caption text edited</figcaption></figure><figure><img src=\"two.jpg\"><figcaption>two caption text</figcaption></figure><p>Outro text here</p></section>",
+    "expect": {
+      "body": "<section><p>Intro text here</p><div class=\"gallery\"><figure><img src=\"one.jpg\"><figcaption>one caption text edited</figcaption></figure><figure><img src=\"two.jpg\"><figcaption>two caption text</figcaption></figure></div><p>Outro text here</p></section>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R5 local deletes a card, remote only re-indents the file with tabs",
+    "base": "<main>\n  <div class=\"card\">\n    <h3>Title one</h3>\n    <p>Body text one</p>\n  </div>\n  <div class=\"card\">\n    <h3>Title two</h3>\n    <p>Body text two</p>\n  </div>\n</main>",
+    "local": "<main>\n  <div class=\"card\">\n    <h3>Title two</h3>\n    <p>Body text two</p>\n  </div>\n</main>",
+    "remote": "<main>\n\t<div class=\"card\">\n\t\t<h3>Title one</h3>\n\t\t<p>Body text one</p>\n\t</div>\n\t<div class=\"card\">\n\t\t<h3>Title two</h3>\n\t\t<p>Body text two</p>\n\t</div>\n</main>",
+    "expect": {
+      "body": "<main>\n\t<div class=\"card\">\n\t\t<h3>Title two</h3>\n\t\t<p>Body text two</p>\n\t</div>\n</main>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R6 local changes ul to ol, remote edits one item",
+    "base": "<ul><li>Alpha one</li><li>Bravo two</li></ul>",
+    "local": "<ol><li>Alpha one</li><li>Bravo two</li></ol>",
+    "remote": "<ul><li>Alpha one</li><li>Bravo two edited</li></ul>",
+    "expect": {
+      "body": "<ol><li>Alpha one</li><li>Bravo two edited</li></ol>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R6b local edits one item, remote changes ul to ol",
+    "base": "<ul><li>Alpha one</li><li>Bravo two</li></ul>",
+    "remote": "<ol><li>Alpha one</li><li>Bravo two</li></ol>",
+    "local": "<ul><li>Alpha one</li><li>Bravo two edited</li></ul>",
+    "expect": {
+      "body": "<ol><li>Alpha one</li><li>Bravo two edited</li></ol>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R6c local changes two div cards to article cards, remote edits text in the first card",
+    "base": "<main><div class=\"card\"><h3>Title one</h3><p>Body text one</p></div><div class=\"card\"><h3>Title two</h3><p>Body text two</p></div></main>",
+    "local": "<main><article class=\"card\"><h3>Title one</h3><p>Body text one</p></article><article class=\"card\"><h3>Title two</h3><p>Body text two</p></article></main>",
+    "remote": "<main><div class=\"card\"><h3>Title one</h3><p>Body text one changed</p></div><div class=\"card\"><h3>Title two</h3><p>Body text two</p></div></main>",
+    "expect": {
+      "body": "<main><article class=\"card\"><h3>Title one</h3><p>Body text one changed</p></article><article class=\"card\"><h3>Title two</h3><p>Body text two</p></article></main>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R7 radio group: local picks dark, remote picks system",
+    "base": "<fieldset><label><input type=\"radio\" name=\"theme\" value=\"light\" checked> light</label><label><input type=\"radio\" name=\"theme\" value=\"dark\"> dark</label><label><input type=\"radio\" name=\"theme\" value=\"system\"> system</label></fieldset>",
+    "local": "<fieldset><label><input type=\"radio\" name=\"theme\" value=\"light\"> light</label><label><input type=\"radio\" name=\"theme\" value=\"dark\" checked> dark</label><label><input type=\"radio\" name=\"theme\" value=\"system\"> system</label></fieldset>",
+    "remote": "<fieldset><label><input type=\"radio\" name=\"theme\" value=\"light\"> light</label><label><input type=\"radio\" name=\"theme\" value=\"dark\"> dark</label><label><input type=\"radio\" name=\"theme\" value=\"system\" checked> system</label></fieldset>",
+    "expect": {
+      "body": "<fieldset><label><input type=\"radio\" name=\"theme\" value=\"light\"> light</label><label><input type=\"radio\" name=\"theme\" value=\"dark\"> dark</label><label><input type=\"radio\" name=\"theme\" value=\"system\" checked=\"\"> system</label></fieldset>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R7b select: local picks b, remote picks c",
+    "base": "<select name=\"s\"><option selected>a</option><option>b</option><option>c</option></select>",
+    "local": "<select name=\"s\"><option>a</option><option selected>b</option><option>c</option></select>",
+    "remote": "<select name=\"s\"><option>a</option><option>b</option><option selected>c</option></select>",
+    "expect": {
+      "body": "<select name=\"s\"><option>a</option><option>b</option><option selected=\"\">c</option></select>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R7c tabs: local activates tab Two, remote activates tab Three",
+    "base": "<nav><a class=\"tab active\">One</a><a class=\"tab\">Two</a><a class=\"tab\">Three</a></nav>",
+    "local": "<nav><a class=\"tab\">One</a><a class=\"tab active\">Two</a><a class=\"tab\">Three</a></nav>",
+    "remote": "<nav><a class=\"tab\">One</a><a class=\"tab\">Two</a><a class=\"tab active\">Three</a></nav>",
+    "expect": {
+      "body": "<nav><a class=\"tab\">One</a><a class=\"tab active\">Two</a><a class=\"tab\">Three</a></nav>",
+      "conflicts": []
+    }
+  },
+  {
+    "round2": true,
+    "name": "R8 second exchange, indented list with data-id: tab 1 edits the text of item B (a), tab 2 inserts item D in the middle (c)",
+    "base": "<ul>\n  <li data-id=\"A\">Alpha one</li>\n  <li data-id=\"B\">Bravo two</li>\n  <li data-id=\"C\">Charlie three</li>\n</ul>",
+    "a": "<ul>\n  <li data-id=\"A\">Alpha one</li>\n  <li data-id=\"B\">Bravo two edited</li>\n  <li data-id=\"C\">Charlie three</li>\n</ul>",
+    "c": "<ul>\n  <li data-id=\"A\">Alpha one</li>\n  <li data-id=\"D\">Delta four</li>\n  <li data-id=\"B\">Bravo two</li>\n  <li data-id=\"C\">Charlie three</li>\n</ul>",
+    "expect": {
+      "converged": "<ul>\n  <li data-id=\"A\">Alpha one</li>\n  <li data-id=\"D\">Delta four</li>\n  <li data-id=\"B\">Bravo two edited</li>\n  <li data-id=\"C\">Charlie three</li>\n</ul>",
+      "x2conflicts": []
+    }
+  },
+  {
+    "round2": true,
+    "name": "R8 same case with no whitespace between tags",
+    "base": "<ul><li data-id=\"A\">Alpha one</li><li data-id=\"B\">Bravo two</li><li data-id=\"C\">Charlie three</li></ul>",
+    "a": "<ul><li data-id=\"A\">Alpha one</li><li data-id=\"B\">Bravo two edited</li><li data-id=\"C\">Charlie three</li></ul>",
+    "c": "<ul><li data-id=\"A\">Alpha one</li><li data-id=\"D\">Delta four</li><li data-id=\"B\">Bravo two</li><li data-id=\"C\">Charlie three</li></ul>",
+    "expect": {
+      "converged": "<ul><li data-id=\"A\">Alpha one</li><li data-id=\"D\">Delta four</li><li data-id=\"B\">Bravo two edited</li><li data-id=\"C\">Charlie three</li></ul>",
+      "x2conflicts": []
+    }
+  },
+  {
+    "name": "R9 clean tab receives a reorder of an indented list",
+    "shape": "clean",
+    "base": "<ol>\n  <li>Alpha one</li>\n  <li>Bravo two</li>\n  <li>Charlie three</li>\n</ol>",
+    "remote": "<ol>\n  <li>Charlie three</li>\n  <li>Alpha one</li>\n  <li>Bravo two</li>\n</ol>",
+    "expect": {
+      "body": "<ol>\n  <li>Charlie three</li>\n  <li>Alpha one</li>\n  <li>Bravo two</li>\n</ol>",
+      "conflicts": [],
+      "diverged": false
+    }
+  },
+  {
+    "name": "R10 both sides make the same reorder",
+    "base": "<ol><li>Alpha one</li><li>Bravo two</li><li>Charlie three</li></ol>",
+    "local": "<ol><li>Charlie three</li><li>Alpha one</li><li>Bravo two</li></ol>",
+    "remote": "<ol><li>Charlie three</li><li>Alpha one</li><li>Bravo two</li></ol>",
+    "expect": {
+      "body": "<ol><li>Charlie three</li><li>Alpha one</li><li>Bravo two</li></ol>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R11 alt text: each side edits a different word",
+    "base": "<img src=\"a.jpg\" alt=\"Wooden rakes leaning against a salt ridge\">",
+    "local": "<img src=\"a.jpg\" alt=\"Old wooden rakes leaning against a salt ridge\">",
+    "remote": "<img src=\"a.jpg\" alt=\"Wooden rakes leaning against a low salt ridge\">",
+    "expect": {
+      "body": "<img src=\"a.jpg\" alt=\"Old wooden rakes leaning against a low salt ridge\">",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R11b JSON in a data attribute: each side changes a different key",
+    "base": "<div data-state='{\"step\":1,\"budget\":1000}'>x</div>",
+    "local": "<div data-state='{\"step\":1,\"budget\":2000}'>x</div>",
+    "remote": "<div data-state='{\"step\":2,\"budget\":1000}'>x</div>",
+    "expect": {
+      "body": "<div data-state=\"{&quot;step&quot;:2,&quot;budget&quot;:2000}\">x</div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R12 local unticks a checkbox, remote only respells checked as checked=\"checked\"",
+    "base": "<p><input type=\"checkbox\" name=\"a\" checked> A</p>",
+    "local": "<p><input type=\"checkbox\" name=\"a\"> A</p>",
+    "remote": "<p><input type=\"checkbox\" name=\"a\" checked=\"checked\"> A</p>",
+    "expect": {
+      "body": "<p><input type=\"checkbox\" name=\"a\"> A</p>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R13 table: local deletes the Tea row, remote adds a unit column and types a different unit in each row, so the Tea row comes back",
+    "base": "<table><tbody><tr><td>Flour</td><td>12</td></tr><tr><td>Tea</td><td>4</td></tr><tr><td>Salt</td><td>9</td></tr></tbody></table>",
+    "local": "<table><tbody><tr><td>Flour</td><td>12</td></tr><tr><td>Salt</td><td>9</td></tr></tbody></table>",
+    "remote": "<table><tbody><tr><td>Flour</td><td>12</td><td>kg</td></tr><tr><td>Tea</td><td>4</td><td>box</td></tr><tr><td>Salt</td><td>9</td><td>kg</td></tr></tbody></table>",
+    "expect": {
+      "body": "<table><tbody><tr><td>Flour</td><td>12</td><td>kg</td></tr><tr><td>Tea</td><td>4</td><td>box</td></tr><tr><td>Salt</td><td>9</td><td>kg</td></tr></tbody></table>",
+      "conflicts": ["structure:edit-beats-delete"]
+    }
+  },
+  {
+    "name": "R13b table: local deletes the Tea row, remote adds the same unit to every row, so the row stays deleted",
+    "base": "<table><tbody><tr><td>Flour</td><td>12</td></tr><tr><td>Tea</td><td>4</td></tr><tr><td>Salt</td><td>9</td></tr></tbody></table>",
+    "local": "<table><tbody><tr><td>Flour</td><td>12</td></tr><tr><td>Salt</td><td>9</td></tr></tbody></table>",
+    "remote": "<table><tbody><tr><td>Flour</td><td>12</td><td>kg</td></tr><tr><td>Tea</td><td>4</td><td>kg</td></tr><tr><td>Salt</td><td>9</td><td>kg</td></tr></tbody></table>",
+    "expect": {
+      "body": "<table><tbody><tr><td>Flour</td><td>12</td><td>kg</td></tr><tr><td>Salt</td><td>9</td><td>kg</td></tr></tbody></table>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R14 two identical rows: local deletes the first, remote ticks the second",
+    "base": "<ul><li><input type=\"checkbox\"> Brake pads</li><li><input type=\"checkbox\"> Brake pads</li><li><input type=\"checkbox\"> Chain</li></ul>",
+    "local": "<ul><li><input type=\"checkbox\"> Brake pads</li><li><input type=\"checkbox\"> Chain</li></ul>",
+    "remote": "<ul><li><input type=\"checkbox\"> Brake pads</li><li><input type=\"checkbox\" checked> Brake pads</li><li><input type=\"checkbox\"> Chain</li></ul>",
+    "expect": {
+      "body": "<ul><li><input type=\"checkbox\" checked=\"\"> Brake pads</li><li><input type=\"checkbox\"> Chain</li></ul>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R15 indented page: local swaps a parent section with its child, remote changes nothing",
+    "base": "<article class=\"doc\">\n  <section class=\"s\">\n    <h2>The need</h2>\n    <p>Half of the bikes we see at drop-ins need under ten pounds of parts.</p>\n    <section class=\"s\">\n      <h3>Evidence</h3>\n      <p>In 2025 we logged 412 repairs; most were brakes or punctures.</p>\n    </section>\n  </section>\n  <section class=\"s\">\n    <h2>Our plan</h2>\n    <p>Fortnightly sessions, two mechanics each.</p>\n  </section>\n</article>",
+    "local": "<article class=\"doc\">\n  <section class=\"s\">\n    <h2>What our repair logs show</h2>\n    <p>In 2025 we logged 412 repairs; most were brakes or punctures.</p>\n    <section class=\"s\">\n      <h3>The need</h3>\n      <p>Half of the bikes we see at drop-ins need under ten pounds of parts.</p>\n    </section>\n  </section>\n  <section class=\"s\">\n    <h2>Our plan</h2>\n    <p>Fortnightly sessions, two mechanics each.</p>\n  </section>\n</article>",
+    "remote": "<article class=\"doc\">\n  <section class=\"s\">\n    <h2>The need</h2>\n    <p>Half of the bikes we see at drop-ins need under ten pounds of parts.</p>\n    <section class=\"s\">\n      <h3>Evidence</h3>\n      <p>In 2025 we logged 412 repairs; most were brakes or punctures.</p>\n    </section>\n  </section>\n  <section class=\"s\">\n    <h2>Our plan</h2>\n    <p>Fortnightly sessions, two mechanics each.</p>\n  </section>\n</article>",
+    "expect": {
+      "body": "<article class=\"doc\">\n  <section class=\"s\">\n    <h2>What our repair logs show</h2>\n    <p>In 2025 we logged 412 repairs; most were brakes or punctures.</p>\n    <section class=\"s\">\n      <h3>The need</h3>\n      <p>Half of the bikes we see at drop-ins need under ten pounds of parts.</p>\n    </section>\n  </section>\n  <section class=\"s\">\n    <h2>Our plan</h2>\n    <p>Fortnightly sessions, two mechanics each.</p>\n  </section>\n</article>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R15 same case with no whitespace between tags",
+    "base": "<article class=\"doc\"><section class=\"s\"><h2>The need</h2><p>Half of the bikes we see at drop-ins need under ten pounds of parts.</p><section class=\"s\"><h3>Evidence</h3><p>In 2025 we logged 412 repairs; most were brakes or punctures.</p></section></section><section class=\"s\"><h2>Our plan</h2><p>Fortnightly sessions, two mechanics each.</p></section></article>",
+    "local": "<article class=\"doc\"><section class=\"s\"><h2>What our repair logs show</h2><p>In 2025 we logged 412 repairs; most were brakes or punctures.</p><section class=\"s\"><h3>The need</h3><p>Half of the bikes we see at drop-ins need under ten pounds of parts.</p></section></section><section class=\"s\"><h2>Our plan</h2><p>Fortnightly sessions, two mechanics each.</p></section></article>",
+    "remote": "<article class=\"doc\"><section class=\"s\"><h2>The need</h2><p>Half of the bikes we see at drop-ins need under ten pounds of parts.</p><section class=\"s\"><h3>Evidence</h3><p>In 2025 we logged 412 repairs; most were brakes or punctures.</p></section></section><section class=\"s\"><h2>Our plan</h2><p>Fortnightly sessions, two mechanics each.</p></section></article>",
+    "expect": {
+      "body": "<article class=\"doc\"><section class=\"s\"><h2>What our repair logs show</h2><p>In 2025 we logged 412 repairs; most were brakes or punctures.</p><section class=\"s\"><h3>The need</h3><p>Half of the bikes we see at drop-ins need under ten pounds of parts.</p></section></section><section class=\"s\"><h2>Our plan</h2><p>Fortnightly sessions, two mechanics each.</p></section></article>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R15b local swaps a section with its subsection, remote edits the next section",
+    "base": "<article class=\"doc\"><section class=\"s\"><h2>The need</h2><p>Half of the bikes we see at drop-ins need under ten pounds of parts.</p><section class=\"s\"><h3>Evidence</h3><p>In 2025 we logged 412 repairs; most were brakes or punctures.</p></section></section><section class=\"s\"><h2>Our plan</h2><p>Fortnightly sessions, two mechanics each.</p></section></article>",
+    "local": "<article class=\"doc\"><section class=\"s\"><h2>What our repair logs show</h2><p>In 2025 we logged 412 repairs; most were brakes or punctures.</p><section class=\"s\"><h3>The need</h3><p>Half of the bikes we see at drop-ins need under ten pounds of parts.</p></section></section><section class=\"s\"><h2>Our plan</h2><p>Fortnightly sessions, two mechanics each.</p></section></article>",
+    "remote": "<article class=\"doc\"><section class=\"s\"><h2>The need</h2><p>Half of the bikes we see at drop-ins need under ten pounds of parts.</p><section class=\"s\"><h3>Evidence</h3><p>In 2025 we logged 412 repairs; most were brakes or punctures.</p></section></section><section class=\"s\"><h2>Our plan</h2><p>Fortnightly sessions, three mechanics each.</p></section></article>",
+    "expect": {
+      "body": "<article class=\"doc\"><section class=\"s\"><h2>What our repair logs show</h2><p>In 2025 we logged 412 repairs; most were brakes or punctures.</p><section class=\"s\"><h3>The need</h3><p>Half of the bikes we see at drop-ins need under ten pounds of parts.</p></section></section><section class=\"s\"><h2>Our plan</h2><p>Fortnightly sessions, three mechanics each.</p></section></article>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R16 one number: local changes 31.4 to 35.4, remote changes it to 31.8; the value that sorts later lands on every tab",
+    "base": "<p>Total 31.4 km</p>",
+    "local": "<p>Total 35.4 km</p>",
+    "remote": "<p>Total 31.8 km</p>",
+    "expect": {
+      "body": "<p>Total 35.4 km</p>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R16b one clock time: local changes 9:30 to 10:30, remote changes it to 9:45; the value that sorts later lands on every tab",
+    "base": "<p>Standup at 9:30</p>",
+    "local": "<p>Standup at 10:30</p>",
+    "remote": "<p>Standup at 9:45</p>",
+    "expect": {
+      "body": "<p>Standup at 9:45</p>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R16c one ISO date: local changes 2026-12-11 to 2026-12-15, remote changes it to 2026-11-11; the value that sorts later lands on every tab",
+    "base": "<p>Due 2026-12-11</p>",
+    "local": "<p>Due 2026-12-15</p>",
+    "remote": "<p>Due 2026-11-11</p>",
+    "expect": {
+      "body": "<p>Due 2026-12-15</p>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R16d one day/month/year date: local changes 11/12/2026 to 15/12/2026, remote changes it to 11/01/2026; the value that sorts later lands on every tab",
+    "base": "<p>Due 11/12/2026</p>",
+    "local": "<p>Due 15/12/2026</p>",
+    "remote": "<p>Due 11/01/2026</p>",
+    "expect": {
+      "body": "<p>Due 15/12/2026</p>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R16e one number with a thousands comma: local changes 1,200 to 3,200, remote changes it to 1,250; the value that sorts later lands on every tab",
+    "base": "<p>Budget 1,200 USD</p>",
+    "local": "<p>Budget 3,200 USD</p>",
+    "remote": "<p>Budget 1,250 USD</p>",
+    "expect": {
+      "body": "<p>Budget 3,200 USD</p>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R17 tab links with no whitespace: local appends a tab, remote moves the last tab to the top",
+    "base": "<nav><a class=\"tab\">Alpha one</a><a class=\"tab\">Bravo two</a><a class=\"tab\">Charlie three</a></nav>",
+    "local": "<nav><a class=\"tab\">Alpha one</a><a class=\"tab\">Bravo two</a><a class=\"tab\">Charlie three</a><a class=\"tab\">Delta four</a></nav>",
+    "remote": "<nav><a class=\"tab\">Charlie three</a><a class=\"tab\">Alpha one</a><a class=\"tab\">Bravo two</a></nav>",
+    "expect": {
+      "body": "<nav><a class=\"tab\">Charlie three</a><a class=\"tab\">Delta four</a><a class=\"tab\">Alpha one</a><a class=\"tab\">Bravo two</a></nav>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R17b buttons with no whitespace: local appends a button, remote moves the last button to the top",
+    "base": "<div><button>Alpha one</button><button>Bravo two</button><button>Charlie three</button></div>",
+    "local": "<div><button>Alpha one</button><button>Bravo two</button><button>Charlie three</button><button>Delta four</button></div>",
+    "remote": "<div><button>Charlie three</button><button>Alpha one</button><button>Bravo two</button></div>",
+    "expect": {
+      "body": "<div><button>Charlie three</button><button>Delta four</button><button>Alpha one</button><button>Bravo two</button></div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R17c custom elements with no whitespace: local appends a card, remote moves the last card to the top",
+    "base": "<my-board><my-card>Alpha one</my-card><my-card>Bravo two</my-card><my-card>Charlie three</my-card></my-board>",
+    "local": "<my-board><my-card>Alpha one</my-card><my-card>Bravo two</my-card><my-card>Charlie three</my-card><my-card>Delta four</my-card></my-board>",
+    "remote": "<my-board><my-card>Charlie three</my-card><my-card>Alpha one</my-card><my-card>Bravo two</my-card></my-board>",
+    "expect": {
+      "body": "<my-board><my-card>Charlie three</my-card><my-card>Delta four</my-card><my-card>Alpha one</my-card><my-card>Bravo two</my-card></my-board>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R18 second exchange: two tabs each insert a different word at the same place in a sentence",
+    "base": "<p>Hello world</p>",
+    "round2": true,
+    "a": "<p>Hello dear world</p>",
+    "c": "<p>Hello brave world</p>",
+    "expect": {
+      "converged": "<p>Hello brave dear world</p>",
+      "x2conflicts": []
+    }
+  },
+  {
+    "name": "R18b second exchange: two tabs each insert a different two-word phrase at the same place, and each phrase stays together",
+    "base": "<p>Hello world</p>",
+    "round2": true,
+    "a": "<p>Hello dear old world</p>",
+    "c": "<p>Hello brave new world</p>",
+    "expect": {
+      "converged": "<p>Hello brave new dear old world</p>",
+      "x2conflicts": []
+    }
+  },
+  {
+    "name": "R19 local rebuilds nested divs as a section with a list and keeps the paragraphs, remote edits one paragraph",
+    "base": "<div class=\"list\"><div class=\"item\"><p>Alpha one</p></div><div class=\"item\"><p>Bravo two</p></div></div>",
+    "local": "<section><ul><li><p>Alpha one</p></li><li><p>Bravo two</p></li></ul></section>",
+    "remote": "<div class=\"list\"><div class=\"item\"><p>Alpha one edited</p></div><div class=\"item\"><p>Bravo two</p></div></div>",
+    "expect": {
+      "body": "<section><ul><li><p>Alpha one edited</p></li><li><p>Bravo two</p></li></ul></section>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R19b local removes a wrapper div, remote edits the paragraph inside it",
+    "base": "<div class=\"wrap\"><p>Alpha one</p></div>",
+    "local": "<p>Alpha one</p>",
+    "remote": "<div class=\"wrap\"><p>Alpha one edited</p></div>",
+    "expect": {
+      "body": "<p>Alpha one edited</p>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R20 remote rebuilds a list as a table, local edits the text of one item",
+    "base": "<section><ul><li>Flour 12 kg</li><li>Tea 4 box</li></ul></section>",
+    "local": "<section><ul><li>Flour 12 kg</li><li>Tea 5 box</li></ul></section>",
+    "remote": "<section><table><tbody><tr><td>Flour</td><td>12 kg</td></tr><tr><td>Tea</td><td>4 box</td></tr></tbody></table></section>",
+    "expect": {
+      "body": "<section><table><tbody><tr><td>Flour</td><td>12 kg</td></tr><tr><td>Tea</td><td>5 box</td></tr></tbody></table></section>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R20b remote rebuilds a list as a table, local ticks a checkbox in one item",
+    "base": "<section><ul><li><input type=\"checkbox\" name=\"a\"> Flour 12 kg</li><li><input type=\"checkbox\" name=\"b\"> Tea 4 box</li></ul></section>",
+    "local": "<section><ul><li><input type=\"checkbox\" name=\"a\"> Flour 12 kg</li><li><input type=\"checkbox\" name=\"b\" checked> Tea 4 box</li></ul></section>",
+    "remote": "<section><table><tbody><tr><td><input type=\"checkbox\" name=\"a\"></td><td>Flour 12 kg</td></tr><tr><td><input type=\"checkbox\" name=\"b\"></td><td>Tea 4 box</td></tr></tbody></table></section>",
+    "expect": {
+      "body": "<section><table><tbody><tr><td><input type=\"checkbox\" name=\"a\"></td><td>Flour 12 kg</td></tr><tr><td><input type=\"checkbox\" name=\"b\" checked=\"\"></td><td>Tea 4 box</td></tr></tbody></table></section>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R20c remote rebuilds a list as a table, local adds an item",
+    "base": "<section><ul><li>Flour 12 kg</li><li>Tea 4 box</li></ul></section>",
+    "local": "<section><ul><li>Flour 12 kg</li><li>Tea 4 box</li><li>Salt 9 kg</li></ul></section>",
+    "remote": "<section><table><tbody><tr><td>Flour</td><td>12 kg</td></tr><tr><td>Tea</td><td>4 box</td></tr></tbody></table></section>",
+    "expect": {
+      "body": "<section><table><tbody><tr><td>Flour</td><td>12 kg</td></tr><tr><td>Tea</td><td>4 box</td></tr></tbody></table><ul><li>Salt 9 kg</li></ul></section>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R21 guard: one done item, each side ticks another one, all three stay done",
+    "base": "<ul><li class=\"done\">A</li><li>B</li><li>C</li></ul>",
+    "local": "<ul><li class=\"done\">A</li><li class=\"done\">B</li><li>C</li></ul>",
+    "remote": "<ul><li class=\"done\">A</li><li>B</li><li class=\"done\">C</li></ul>",
+    "expect": {
+      "body": "<ul><li class=\"done\">A</li><li class=\"done\">B</li><li class=\"done\">C</li></ul>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R22 form builder with look-alike cards: local changes the Message field to Text, remote adds a Phone field to the cards and the preview",
+    "base": "<div class=\"studio\"><div class=\"studio__editor\"><h3>Fields</h3><ul class=\"fields\" sortable=\"fields\">\n<li class=\"fcard\"><input type=\"text\" name=\"label\" value=\"Your name\"><select name=\"type\"><option value=\"text\" selected>Text</option><option value=\"email\">Email</option><option value=\"long\">Long text</option></select><label><input type=\"checkbox\" name=\"required\" checked> Required</label></li>\n<li class=\"fcard\"><input type=\"text\" name=\"label\" value=\"Email address\"><select name=\"type\"><option value=\"text\">Text</option><option value=\"email\" selected>Email</option><option value=\"long\">Long text</option></select><label><input type=\"checkbox\" name=\"required\" checked> Required</label></li>\n<li class=\"fcard\"><input type=\"text\" name=\"label\" value=\"Message\"><select name=\"type\"><option value=\"text\">Text</option><option value=\"email\">Email</option><option value=\"long\" selected>Long text</option></select><label><input type=\"checkbox\" name=\"required\"> Required</label></li>\n</ul></div><div class=\"studio__preview\"><h3>Preview</h3><form class=\"pv\"><label class=\"pv__field\"><span>Your name <i>*</i></span><input type=\"text\" name=\"pv_name\"></label><label class=\"pv__field\"><span>Email address <i>*</i></span><input type=\"email\" name=\"pv_email\"></label><label class=\"pv__field\"><span>Message</span><textarea name=\"pv_msg\"></textarea></label><button type=\"button\" disabled>Send</button></form></div></div>",
+    "local": "<div class=\"studio\"><div class=\"studio__editor\"><h3>Fields</h3><ul class=\"fields\" sortable=\"fields\">\n<li class=\"fcard\"><input type=\"text\" name=\"label\" value=\"Your name\"><select name=\"type\"><option value=\"text\" selected>Text</option><option value=\"email\">Email</option><option value=\"long\">Long text</option></select><label><input type=\"checkbox\" name=\"required\" checked> Required</label></li>\n<li class=\"fcard\"><input type=\"text\" name=\"label\" value=\"Email address\"><select name=\"type\"><option value=\"text\">Text</option><option value=\"email\" selected>Email</option><option value=\"long\">Long text</option></select><label><input type=\"checkbox\" name=\"required\" checked> Required</label></li>\n<li class=\"fcard\"><input type=\"text\" name=\"label\" value=\"Message\"><select name=\"type\"><option value=\"text\" selected>Text</option><option value=\"email\">Email</option><option value=\"long\">Long text</option></select><label><input type=\"checkbox\" name=\"required\"> Required</label></li>\n</ul></div><div class=\"studio__preview\"><h3>Preview</h3><form class=\"pv\"><label class=\"pv__field\"><span>Your name <i>*</i></span><input type=\"text\" name=\"pv_name\"></label><label class=\"pv__field\"><span>Email address <i>*</i></span><input type=\"email\" name=\"pv_email\"></label><label class=\"pv__field\"><span>Message</span><input type=\"text\" name=\"pv_msg\"></label><button type=\"button\" disabled>Send</button></form></div></div>",
+    "remote": "<div class=\"studio\"><div class=\"studio__editor\"><h3>Fields</h3><ul class=\"fields\" sortable=\"fields\">\n<li class=\"fcard\"><input type=\"text\" name=\"label\" value=\"Your name\"><select name=\"type\"><option value=\"text\" selected>Text</option><option value=\"email\">Email</option><option value=\"long\">Long text</option></select><label><input type=\"checkbox\" name=\"required\" checked> Required</label></li>\n<li class=\"fcard\"><input type=\"text\" name=\"label\" value=\"Email address\"><select name=\"type\"><option value=\"text\">Text</option><option value=\"email\" selected>Email</option><option value=\"long\">Long text</option></select><label><input type=\"checkbox\" name=\"required\" checked> Required</label></li>\n<li class=\"fcard\"><input type=\"text\" name=\"label\" value=\"Message\"><select name=\"type\"><option value=\"text\">Text</option><option value=\"email\">Email</option><option value=\"long\" selected>Long text</option></select><label><input type=\"checkbox\" name=\"required\"> Required</label></li>\n<li class=\"fcard\"><input type=\"text\" name=\"label\" value=\"Phone number\"><select name=\"type\"><option value=\"text\" selected>Text</option><option value=\"email\">Email</option><option value=\"long\">Long text</option></select><label><input type=\"checkbox\" name=\"required\"> Required</label></li>\n</ul></div><div class=\"studio__preview\"><h3>Preview</h3><form class=\"pv\"><label class=\"pv__field\"><span>Your name <i>*</i></span><input type=\"text\" name=\"pv_name\"></label><label class=\"pv__field\"><span>Email address <i>*</i></span><input type=\"email\" name=\"pv_email\"></label><label class=\"pv__field\"><span>Message</span><textarea name=\"pv_msg\"></textarea></label><label class=\"pv__field\"><span>Phone number</span><input type=\"text\" name=\"pv_phone\"></label><button type=\"button\" disabled>Send</button></form></div></div>",
+    "expect": {
+      "body": "<div class=\"studio\"><div class=\"studio__editor\"><h3>Fields</h3><ul class=\"fields\" sortable=\"fields\">\n<li class=\"fcard\"><input type=\"text\" name=\"label\" value=\"Your name\"><select name=\"type\"><option value=\"text\" selected=\"\">Text</option><option value=\"email\">Email</option><option value=\"long\">Long text</option></select><label><input type=\"checkbox\" name=\"required\" checked=\"\"> Required</label></li>\n<li class=\"fcard\"><input type=\"text\" name=\"label\" value=\"Email address\"><select name=\"type\"><option value=\"text\">Text</option><option value=\"email\" selected=\"\">Email</option><option value=\"long\">Long text</option></select><label><input type=\"checkbox\" name=\"required\" checked=\"\"> Required</label></li>\n<li class=\"fcard\"><input type=\"text\" name=\"label\" value=\"Message\"><select name=\"type\"><option value=\"text\" selected=\"\">Text</option><option value=\"email\">Email</option><option value=\"long\">Long text</option></select><label><input type=\"checkbox\" name=\"required\"> Required</label></li>\n<li class=\"fcard\"><input type=\"text\" name=\"label\" value=\"Phone number\"><select name=\"type\"><option value=\"text\" selected=\"\">Text</option><option value=\"email\">Email</option><option value=\"long\">Long text</option></select><label><input type=\"checkbox\" name=\"required\"> Required</label></li>\n</ul></div><div class=\"studio__preview\"><h3>Preview</h3><form class=\"pv\"><label class=\"pv__field\"><span>Your name <i>*</i></span><input type=\"text\" name=\"pv_name\"></label><label class=\"pv__field\"><span>Email address <i>*</i></span><input type=\"email\" name=\"pv_email\"></label><label class=\"pv__field\"><span>Message</span><input type=\"text\" name=\"pv_msg\"></label><label class=\"pv__field\"><span>Phone number</span><input type=\"text\" name=\"pv_phone\"></label><button type=\"button\" disabled=\"\">Send</button></form></div></div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R23 a list of sizes: each side appends a different size",
+    "base": "<p>Sizes 8,10,12 in stock</p>",
+    "local": "<p>Sizes 8,10,12,14 in stock</p>",
+    "remote": "<p>Sizes 8,10,12,16 in stock</p>",
+    "expect": {
+      "body": "<p>Sizes 8,10,12,14,16 in stock</p>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R23b a time range: one side moves the end, the other moves the start",
+    "base": "<p>Open 9:30-10:30 daily</p>",
+    "local": "<p>Open 9:30-11:00 daily</p>",
+    "remote": "<p>Open 10:00-10:30 daily</p>",
+    "expect": {
+      "body": "<p>Open 10:00-11:00 daily</p>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R23c a score: each side changes a different number",
+    "base": "<p>Final score 3-1 today</p>",
+    "local": "<p>Final score 4-1 today</p>",
+    "remote": "<p>Final score 3-2 today</p>",
+    "expect": {
+      "body": "<p>Final score 4-2 today</p>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R23d a time with a unit: two different times, one lands whole",
+    "base": "<p>Call at 9:30am</p>",
+    "local": "<p>Call at 10:30am</p>",
+    "remote": "<p>Call at 9:45am</p>",
+    "expect": {
+      "body": "<p>Call at 9:45am</p>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R23e a date in a textarea: two different dates, one lands whole with no conflict",
+    "base": "<textarea>Due 2026-12-11</textarea>",
+    "local": "<textarea>Due 2026-12-15</textarea>",
+    "remote": "<textarea>Due 2026-11-11</textarea>",
+    "expect": {
+      "body": "<textarea>Due 2026-12-15</textarea>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R24 second exchange: two tabs each insert a different image at the same place",
+    "base": "<p>a b</p>",
+    "round2": true,
+    "a": "<p>a <img src=\"x.png\"> b</p>",
+    "c": "<p>a <img src=\"y.png\"> b</p>",
+    "expect": {
+      "converged": "<p>a <img src=\"x.png\"> <img src=\"y.png\"> b</p>",
+      "x2conflicts": []
+    }
+  },
+  {
+    "name": "R25 styled spans in a div: local joins the two spans, remote edits the second",
+    "base": "<div><span class=\"a\">Hello</span> <span class=\"b\">world</span></div>",
+    "local": "<div><span class=\"a\">Hello world</span></div>",
+    "remote": "<div><span class=\"a\">Hello</span> <span class=\"b\">friends</span></div>",
+    "expect": {
+      "body": "<div><span class=\"a\">Hello friends</span></div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R25b a line break between bold words: local joins them, remote edits the second",
+    "base": "<div><b>Hello</b><br><b>world</b></div>",
+    "local": "<div><b>Hello world</b></div>",
+    "remote": "<div><b>Hello</b><br><b>friends</b></div>",
+    "expect": {
+      "body": "<div><b>Hello friends</b></div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R25c a link and a span in a list item: local joins them, remote edits the span",
+    "base": "<ul><li><a href=\"/a\">Alpha</a> <span class=\"meta\">beta gamma</span></li></ul>",
+    "local": "<ul><li><a href=\"/a\">Alpha beta gamma</a></li></ul>",
+    "remote": "<ul><li><a href=\"/a\">Alpha</a> <span class=\"meta\">beta delta</span></li></ul>",
+    "expect": {
+      "body": "<ul><li><a href=\"/a\">Alpha beta delta</a></li></ul>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R26 a row of look-alike buttons: local inserts one at the front, remote changes the second",
+    "base": "<div class=\"r\"><button class=\"b\">0</button><button class=\"b\">0</button></div>",
+    "local": "<div class=\"r\"><button class=\"b\">x</button><button class=\"b\">0</button><button class=\"b\">0</button></div>",
+    "remote": "<div class=\"r\"><button class=\"b\">0</button><button class=\"b\">5</button></div>",
+    "expect": {
+      "body": "<div class=\"r\"><button class=\"b\">x</button><button class=\"b\">0</button><button class=\"b\">5</button></div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R27 a tag chip restored by an edit keeps the space after it",
+    "base": "<div class=\"tags\"><span class=\"t\">red</span> <span class=\"t\">blue</span></div>",
+    "local": "<div class=\"tags\"><span class=\"t\">blue</span></div>",
+    "remote": "<div class=\"tags\"><span class=\"t\">crimson</span> <span class=\"t\">blue</span></div>",
+    "expect": {
+      "body": "<div class=\"tags\"><span class=\"t\">crimson</span> <span class=\"t\">blue</span></div>",
+      "conflicts": ["structure:edit-beats-delete"]
+    }
+  },
+  {
+    "name": "R28 clean tab: a row that starts with a comment keeps its spacing when the remote edits a button",
+    "base": "<div class=\"bar\"><!-- actions --> <button>Save</button> <button>Cancel</button></div>",
+    "local": "<div class=\"bar\"><!-- actions --> <button>Save</button> <button>Cancel</button></div>",
+    "remote": "<div class=\"bar\"><!-- actions --> <button>Save</button> <button>Close</button></div>",
+    "expect": {
+      "body": "<div class=\"bar\"><!-- actions --> <button>Save</button> <button>Close</button></div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R29 indented page: local moves a word to the last paragraph, remote edits that paragraph",
+    "base": "<div>\n  <p>a b</p>\n  <p>c d</p>\n  <p>e f</p>\n</div>",
+    "local": "<div>\n  <p>a</p>\n  <p>c d</p>\n  <p>e f b</p>\n</div>",
+    "remote": "<div>\n  <p>a b</p>\n  <p>c d</p>\n  <p>e F</p>\n</div>",
+    "expect": {
+      "body": "<div>\n  <p>a</p>\n  <p>c d</p>\n  <p>e F b</p>\n</div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R30 code block: local deletes a line, remote re-indents it, so the line stays",
+    "base": "<pre><div class=\"line\">  if (x)</div><div class=\"line\">  return 1;</div></pre>",
+    "local": "<pre><div class=\"line\">  if (x)</div></pre>",
+    "remote": "<pre><div class=\"line\">  if (x)</div><div class=\"line\">    return 1;</div></pre>",
+    "expect": {
+      "body": "<pre><div class=\"line\">  if (x)</div><div class=\"line\">    return 1;</div></pre>",
+      "conflicts": ["structure:edit-beats-delete"]
+    }
+  },
+  {
+    "name": "R31 identical workout sets: local adds a fourth set, remote unticks the first",
+    "base": "<div class=\"workout\"><ul class=\"sets\"><li><label><input type=\"checkbox\" checked> Squats ×12</label></li><li><label><input type=\"checkbox\" checked> Squats ×12</label></li><li><label><input type=\"checkbox\"> Squats ×12</label></li><li><label><input type=\"checkbox\"> Plank 45 s</label></li><li><label><input type=\"checkbox\"> Plank 45 s</label></li><li><label><input type=\"checkbox\"> Lunges ×10 each leg</label></li></ul><p class=\"sets__summary\">2 of 6 sets done</p></div>",
+    "local": "<div class=\"workout\"><ul class=\"sets\"><li><label><input type=\"checkbox\" checked> Squats ×12</label></li><li><label><input type=\"checkbox\" checked> Squats ×12</label></li><li><label><input type=\"checkbox\"> Squats ×12</label></li><li><label><input type=\"checkbox\"> Squats ×12</label></li><li><label><input type=\"checkbox\"> Plank 45 s</label></li><li><label><input type=\"checkbox\"> Plank 45 s</label></li><li><label><input type=\"checkbox\"> Lunges ×10 each leg</label></li></ul><p class=\"sets__summary\">2 of 7 sets done</p></div>",
+    "remote": "<div class=\"workout\"><ul class=\"sets\"><li><label><input type=\"checkbox\"> Squats ×12</label></li><li><label><input type=\"checkbox\" checked> Squats ×12</label></li><li><label><input type=\"checkbox\"> Squats ×12</label></li><li><label><input type=\"checkbox\"> Plank 45 s</label></li><li><label><input type=\"checkbox\"> Plank 45 s</label></li><li><label><input type=\"checkbox\"> Lunges ×10 each leg</label></li></ul><p class=\"sets__summary\">1 of 6 sets done</p></div>",
+    "expect": {
+      "body": "<div class=\"workout\"><ul class=\"sets\"><li><label><input type=\"checkbox\"> Squats ×12</label></li><li><label><input type=\"checkbox\" checked=\"\"> Squats ×12</label></li><li><label><input type=\"checkbox\"> Squats ×12</label></li><li><label><input type=\"checkbox\"> Squats ×12</label></li><li><label><input type=\"checkbox\"> Plank 45 s</label></li><li><label><input type=\"checkbox\"> Plank 45 s</label></li><li><label><input type=\"checkbox\"> Lunges ×10 each leg</label></li></ul><p class=\"sets__summary\">1 of 7 sets done</p></div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "R32 bill split: one tab adds a person, the other removes one; every row keeps its name",
+    "base": "<div class=\"split\"><ul class=\"split__people\"><li><span>Ada</span><b>€12.50</b></li><li><span>Bo</span><b>€12.50</b></li><li><span>Cy</span><b>€12.50</b></li><li><span>Dee</span><b>€12.50</b></li></ul><p class=\"split__total\">Total €50.00 · 4 people</p></div>",
+    "local": "<div class=\"split\"><ul class=\"split__people\"><li><span>Ada</span><b>€10.00</b></li><li><span>Bo</span><b>€10.00</b></li><li><span>Cy</span><b>€10.00</b></li><li><span>Dee</span><b>€10.00</b></li><li><span>Eli</span><b>€10.00</b></li></ul><p class=\"split__total\">Total €50.00 · 5 people</p></div>",
+    "remote": "<div class=\"split\"><ul class=\"split__people\"><li><span>Ada</span><b>€16.67</b></li><li><span>Bo</span><b>€16.67</b></li><li><span>Dee</span><b>€16.66</b></li></ul><p class=\"split__total\">Total €50.00 · 3 people</p></div>",
+    "expect": {
+      "body": "<div class=\"split\"><ul class=\"split__people\"><li><span>Ada</span><b>€16.67</b></li><li><span>Bo</span><b>€16.67</b></li><li><span>Cy</span><b>€10.00</b></li><li><span>Dee</span><b>€16.66</b></li><li><span>Eli</span><b>€10.00</b></li></ul><p class=\"split__total\">Total €50.00 · 5 people</p></div>",
+      "conflicts": ["structure:edit-beats-delete"]
+    }
+  },
+  {
+    "name": "A1.1 In an indented nav bar, one tab reorders Beta before Alpha while the other renames Alpha to Alpha updated; the",
+    "base": "<nav>\n  <a href=\"/a\">Alpha</a>\n  <a href=\"/b\">Beta</a>\n  <a href=\"/c\">Gamma</a>\n</nav>",
+    "local": "<nav>\n  <a href=\"/b\">Beta</a>\n  <a href=\"/a\">Alpha</a>\n  <a href=\"/c\">Gamma</a>\n</nav>",
+    "remote": "<nav>\n  <a href=\"/a\">Alpha updated</a>\n  <a href=\"/b\">Beta</a>\n  <a href=\"/c\">Gamma</a>\n</nav>",
+    "expect": {
+      "body": "<nav>\n  <a href=\"/b\">Beta</a>\n  <a href=\"/a\">Alpha updated</a>\n  <a href=\"/c\">Gamma</a>\n</nav>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A1.2 Two people each add a different photo to a gallery at the same spot; the local tab's photo is silently deleted",
+    "base": "<div><p>Gallery</p></div>",
+    "local": "<div><p>Gallery</p><img src=\"cat.jpg\" alt=\"Cat\"></div>",
+    "remote": "<div><p>Gallery</p><img src=\"dog.jpg\" alt=\"Dog\"></div>",
+    "expect": {
+      "body": "<div><p>Gallery</p><img src=\"cat.jpg\" alt=\"Cat\"><img src=\"dog.jpg\" alt=\"Dog\"></div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A1.3 Two people each add a new task to the end of a to-do list that happens to share two words (Fix login bug vs Fi",
+    "base": "<ul><li>Buy milk</li></ul>",
+    "local": "<ul><li>Buy milk</li><li>Fix login bug</li></ul>",
+    "remote": "<ul><li>Buy milk</li><li>Fix signup bug</li></ul>",
+    "expect": {
+      "body": "<ul><li>Buy milk</li><li>Fix login bug</li><li>Fix signup bug</li></ul>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A1.4 One tab changes an element's text color and padding while the other changes only its text color; the merge res",
+    "base": "<div style=\"color: black; padding: 8px\">Hi</div>",
+    "local": "<div style=\"color: red; padding: 20px\">Hi</div>",
+    "remote": "<div style=\"color: blue; padding: 8px\">Hi</div>",
+    "expect": {
+      "body": "<div style=\"color: blue; padding: 20px\">Hi</div>",
+      "conflicts": ["attr"]
+    }
+  },
+  {
+    "name": "A1.5 One tab saves a 16-digit tracking number inside a JSON string field in a data attribute while the other update",
+    "base": "<div data-order=\"{&quot;status&quot;:&quot;new&quot;,&quot;note&quot;:&quot;pending&quot;}\"></div>",
+    "local": "<div data-order=\"{&quot;status&quot;:&quot;new&quot;,&quot;note&quot;:&quot;tracking 1234567890123456&quot;}\"></div>",
+    "remote": "<div data-order=\"{&quot;status&quot;:&quot;shipped&quot;,&quot;note&quot;:&quot;pending&quot;}\"></div>",
+    "expect": {
+      "body": "<div data-order=\"{&quot;status&quot;:&quot;shipped&quot;,&quot;note&quot;:&quot;tracking 1234567890123456&quot;}\"></div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A1.6 One tab swaps two tags in a JSON data attribute array while the other renames the second tag; alpha disappears",
+    "base": "<div data-tags=\"[&quot;alpha&quot;,&quot;beta&quot;]\"></div>",
+    "local": "<div data-tags=\"[&quot;beta&quot;,&quot;alpha&quot;]\"></div>",
+    "remote": "<div data-tags=\"[&quot;alpha&quot;,&quot;gamma&quot;]\"></div>",
+    "expect": {
+      "body": "<div data-tags=\"[&quot;gamma&quot;,&quot;alpha&quot;]\"></div>",
+      "conflicts": ["attr"]
+    }
+  },
+  {
+    "name": "A1.7 One tab reorders a keyed JSON array in a data attribute while the other edits a field of one item; the local t",
+    "base": "<div data-items=\"[{&quot;id&quot;:1,&quot;v&quot;:&quot;a&quot;},{&quot;id&quot;:2,&quot;v&quot;:&quot;b&quot;}]\"></div>",
+    "local": "<div data-items=\"[{&quot;id&quot;:2,&quot;v&quot;:&quot;b&quot;},{&quot;id&quot;:1,&quot;v&quot;:&quot;a&quot;}]\"></div>",
+    "remote": "<div data-items=\"[{&quot;id&quot;:1,&quot;v&quot;:&quot;A&quot;},{&quot;id&quot;:2,&quot;v&quot;:&quot;b&quot;}]\"></div>",
+    "expect": {
+      "body": "<div data-items=\"[{&quot;id&quot;:2,&quot;v&quot;:&quot;b&quot;},{&quot;id&quot;:1,&quot;v&quot;:&quot;A&quot;}]\"></div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A1.8 One tab deletes organic from a grocery list item while the other converts the list into a two-column table; th",
+    "base": "<ul><li>Milk organic</li><li>Eggs organic</li></ul>",
+    "local": "<ul><li>Milk</li><li>Eggs organic</li></ul>",
+    "remote": "<table><tbody><tr><td>Milk</td><td>organic</td></tr><tr><td>Eggs</td><td>organic</td></tr></tbody></table>",
+    "expect": {
+      "body": "<table><tbody><tr><td>Milk</td><td></td></tr><tr><td>Eggs</td><td>organic</td></tr></tbody></table>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A1.9 One tab edits Buy milk to Buy oat milk in a list while the other replaces the list with a heading and a table;",
+    "base": "<ul><li>Buy milk</li><li>Buy eggs</li></ul>",
+    "local": "<ul><li>Buy oat milk</li><li>Buy eggs</li></ul>",
+    "remote": "<h2>Buy milk and eggs</h2><table><tbody><tr><td>Buy milk</td></tr><tr><td>Buy eggs</td></tr></tbody></table>",
+    "expect": {
+      "body": "<h2>Buy milk and eggs</h2><table><tbody><tr><td>Buy oat milk</td></tr><tr><td>Buy eggs</td></tr></tbody></table>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A1.10 One tab cuts a word from the first paragraph and pastes it into the second while the other tab edits that same",
+    "base": "<div><p>Alpha bravo charlie</p><p>Delta echo</p></div>",
+    "local": "<div><p>Alpha charlie</p><p>Delta bravo echo</p></div>",
+    "remote": "<div><p>Alpha BRAVO charlie</p><p>Delta echo</p></div>",
+    "expect": {
+      "body": "<div><p>Alpha charlie</p><p>Delta BRAVO echo</p></div>",
+      "conflicts": ["text"]
+    }
+  },
+  {
+    "name": "A1.11 Two people update different parts of a phone number in an input placeholder; the word merge splices them into ",
+    "base": "<input placeholder=\"Call 555-123-4567\">",
+    "local": "<input placeholder=\"Call 800-123-4567\">",
+    "remote": "<input placeholder=\"Call 555-123-8888\">",
+    "expect": {
+      "body": "<input placeholder=\"Call 800-123-4567\">",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A1.12 Two people update a European-formatted price from €12,50 to €15,50 and €12,99; the merge invents €15,99, a pri",
+    "base": "<p>Price: €12,50</p>",
+    "local": "<p>Price: €15,50</p>",
+    "remote": "<p>Price: €12,99</p>",
+    "expect": {
+      "body": "<p>Price: €15,50</p>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A1.13 In a standard tab widget whose tab header div sits beside the hidden panel divs, two people open different pan",
+    "base": "<div><div class=\"tabs\">Tabs</div><div class=\"panel\">One</div><div class=\"panel\" hidden=\"\">Two</div><div class=\"panel\" hidden=\"\">Three</div></div>",
+    "local": "<div><div class=\"tabs\">Tabs</div><div class=\"panel\" hidden=\"\">One</div><div class=\"panel\">Two</div><div class=\"panel\" hidden=\"\">Three</div></div>",
+    "remote": "<div><div class=\"tabs\">Tabs</div><div class=\"panel\" hidden=\"\">One</div><div class=\"panel\" hidden=\"\">Two</div><div class=\"panel\">Three</div></div>",
+    "expect": {
+      "body": "<div><div class=\"tabs\">Tabs</div><div class=\"panel\" hidden=\"\">One</div><div class=\"panel\">Two</div><div class=\"panel\" hidden=\"\">Three</div></div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A1.14 Two people open different panels in a Tailwind tab component that hides inactive panels with class=\"hidden\"; b",
+    "base": "<div><section class=\"panel\">Overview</section><section class=\"panel hidden\">Details</section><section class=\"panel hidden\">Settings</section></div>",
+    "local": "<div><section class=\"panel hidden\">Overview</section><section class=\"panel\">Details</section><section class=\"panel hidden\">Settings</section></div>",
+    "remote": "<div><section class=\"panel hidden\">Overview</section><section class=\"panel hidden\">Details</section><section class=\"panel\">Settings</section></div>",
+    "expect": {
+      "body": "<div><section class=\"panel hidden\">Overview</section><section class=\"panel hidden\">Details</section><section class=\"panel\">Settings</section></div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A1.15 Two people click different tabs styled with Tailwind active and inactive utility classes; the losing tab is st",
+    "base": "<div><button class=\"px-4 bg-blue-600 text-white\">One</button><button class=\"px-4 bg-gray-100 text-gray-700\">Two</button><button class=\"px-4 bg-gray-100 text-gray-700\">Three</button></div>",
+    "local": "<div><button class=\"px-4 bg-gray-100 text-gray-700\">One</button><button class=\"px-4 bg-blue-600 text-white\">Two</button><button class=\"px-4 bg-gray-100 text-gray-700\">Three</button></div>",
+    "remote": "<div><button class=\"px-4 bg-gray-100 text-gray-700\">One</button><button class=\"px-4 bg-gray-100 text-gray-700\">Two</button><button class=\"px-4 bg-blue-600 text-white\">Three</button></div>",
+    "expect": {
+      "body": "<div><button class=\"px-4 bg-gray-100 text-gray-700\">One</button><button class=\"px-4 bg-blue-600 text-white\">Two</button><button class=\"px-4 bg-gray-100 text-gray-700\">Three</button></div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A1.16 Two people open different panels in a tabbed view that hides panels with inline style=\"display: none\"; both De",
+    "base": "<div><section>Overview</section><section style=\"display: none\">Details</section><section style=\"display: none\">Settings</section></div>",
+    "local": "<div><section style=\"display: none\">Overview</section><section>Details</section><section style=\"display: none\">Settings</section></div>",
+    "remote": "<div><section style=\"display: none\">Overview</section><section style=\"display: none\">Details</section><section>Settings</section></div>",
+    "expect": {
+      "body": "<div><section style=\"display: none\">Overview</section><section style=\"display: none\">Details</section><section>Settings</section></div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A1.17 In a sheet bar with aria-selected tabs and a sibling + Add button, two people switch to different sheets; both",
+    "base": "<div class=\"tabbar\"><button aria-selected=\"true\">Sheet 1</button><button aria-selected=\"false\">Sheet 2</button><button aria-selected=\"false\">Sheet 3</button><button>+ Add</button></div>",
+    "local": "<div class=\"tabbar\"><button aria-selected=\"false\">Sheet 1</button><button aria-selected=\"true\">Sheet 2</button><button aria-selected=\"false\">Sheet 3</button><button>+ Add</button></div>",
+    "remote": "<div class=\"tabbar\"><button aria-selected=\"false\">Sheet 1</button><button aria-selected=\"false\">Sheet 2</button><button aria-selected=\"true\">Sheet 3</button><button>+ Add</button></div>",
+    "expect": {
+      "body": "<div class=\"tabbar\"><button aria-selected=\"false\">Sheet 1</button><button aria-selected=\"false\">Sheet 2</button><button aria-selected=\"true\">Sheet 3</button><button>+ Add</button></div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A1.18 One tab drags the Settings tab before Home and activates it while the other tab clicks Help; both Settings and",
+    "base": "<div><button class=\"active\">Home</button><button>Settings</button><button>Help</button></div>",
+    "local": "<div><button class=\"active\">Settings</button><button>Home</button><button>Help</button></div>",
+    "remote": "<div><button>Home</button><button>Settings</button><button class=\"active\">Help</button></div>",
+    "expect": {
+      "body": "<div><button class=\"active\">Settings</button><button>Home</button><button>Help</button></div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A1.19 A toolbar has three tabs plus a Help button carrying merge-literal so its tooltip stays literal; when two peop",
+    "base": "<div><button class=\"active\">One</button><button>Two</button><button>Three</button><button merge-literal=\"\" title=\"Help\">Help</button></div>",
+    "local": "<div><button>One</button><button class=\"active\">Two</button><button>Three</button><button merge-literal=\"\" title=\"Help\">Help</button></div>",
+    "remote": "<div><button>One</button><button>Two</button><button class=\"active\">Three</button><button merge-literal=\"\" title=\"Help\">Help</button></div>",
+    "expect": {
+      "body": "<div><button>One</button><button class=\"active\">Two</button><button>Three</button><button merge-literal=\"\" title=\"Help\">Help</button></div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A1.20 An author puts merge-literal on a template to keep attributes inside it literal, and two tabs edit an image's ",
+    "base": "<template merge-literal=\"\"><img alt=\"red car\"></template>",
+    "local": "<template merge-literal=\"\"><img alt=\"big red car\"></template>",
+    "remote": "<template merge-literal=\"\"><img alt=\"red fast car\"></template>",
+    "expect": {
+      "body": "<template merge-literal=\"\"><img alt=\"red fast car\"></template>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A1.21 One tab adds Bread to a list with id=\"groceries\" while the other converts that list into a table reusing id=\"g",
+    "base": "<ul id=\"groceries\"><li>Milk</li><li>Eggs</li></ul>",
+    "local": "<ul id=\"groceries\"><li>Milk</li><li>Eggs</li><li>Bread</li></ul>",
+    "remote": "<table id=\"groceries\"><tbody><tr><td>Milk</td></tr><tr><td>Eggs</td></tr></tbody></table>",
+    "expect": {
+      "body": "<table id=\"groceries\"><tbody><tr><td>Milk</td></tr><tr><td>Eggs</td></tr></tbody></table><ul><li>Bread</li></ul>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A1.22 One tab deletes the Eggs row from a plain table with a header row while the other adds a Unit column to every ",
+    "base": "<table><tbody><tr><th>Name</th><th>Price</th></tr><tr><td>Milk</td><td>3</td></tr><tr><td>Eggs</td><td>4</td></tr></tbody></table>",
+    "local": "<table><tbody><tr><th>Name</th><th>Price</th></tr><tr><td>Milk</td><td>3</td></tr></tbody></table>",
+    "remote": "<table><tbody><tr><th>Name</th><th>Price</th><th>Unit</th></tr><tr><td>Milk</td><td>3</td><td>each</td></tr><tr><td>Eggs</td><td>4</td><td>each</td></tr></tbody></table>",
+    "expect": {
+      "body": "<table><tbody><tr><th>Name</th><th>Price</th><th>Unit</th></tr><tr><td>Milk</td><td>3</td><td>each</td></tr></tbody></table>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A1.23 In a section whose heading has an id, one tab inserts a paragraph before two identical Add buttons and edits t",
+    "base": "<h1 id=\"t\">List</h1><button>Add</button><button>Add</button><p>End</p>",
+    "local": "<h1 id=\"t\">List</h1><p>Intro</p><button>Add</button><button>Add</button><p>Done</p>",
+    "remote": "<h1 id=\"t\">List</h1><button>Add task</button><button>Add</button><p>End</p>",
+    "expect": {
+      "body": "<h1 id=\"t\">List</h1><p>Intro</p><button>Add task</button><button>Add</button><p>Done</p>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A1.24 Two tabs swap different pairs of items in a list while the remote tab also appends Zebra then Apple; the merge",
+    "base": "<ul><li>1</li><li>2</li><li>3</li><li>4</li></ul>",
+    "local": "<ul><li>2</li><li>1</li><li>3</li><li>4</li></ul>",
+    "remote": "<ul><li>1</li><li>2</li><li>4</li><li>3</li><li>Zebra</li><li>Apple</li></ul>",
+    "expect": {
+      "body": "<ul><li>2</li><li>1</li><li>4</li><li>3</li><li>Zebra</li><li>Apple</li></ul>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A2.1 Tab A, on an indented page, deletes \"apple pie\", adds \"new item\" after \"milk\", and marks \"pie\"; tab B deletes ",
+    "base": "<ul>\n  <li>apple pie</li>\n  <li>milk</li>\n  <li>cold milk</li>\n  <li>pie</li>\n</ul>",
+    "local": "<ul>\n  <li>milk</li>\n  <li>new item</li>\n  <li>cold milk</li>\n  <li class=\"x\">pie</li>\n</ul>",
+    "remote": "<ul>\n  <li>apple pie</li>\n  <li>cold milk</li>\n  <li>pie</li>\n</ul>",
+    "expect": {
+      "body": "<ul>\n  <li>new item</li>\n  <li>cold milk</li>\n  <li class=\"x\">pie</li>\n</ul>",
+      "conflicts": ["text"]
+    }
+  },
+  {
+    "name": "A2.2 On an indented to-do list, tab A deletes \"buy blue\", adds \"new ok\" after \"milk\" and marks the last row; tab B ",
+    "base": "<ul>\n  <li>buy blue</li>\n  <li>milk</li>\n  <li>tea milk</li>\n  <li>blue</li>\n</ul>",
+    "local": "<ul>\n  <li>milk</li>\n  <li>new ok</li>\n  <li>tea milk</li>\n  <li class=\"x\">blue</li>\n</ul>",
+    "remote": "<ul>\n  <li>buy blue</li>\n  <li>tea milk</li>\n  <li>blue</li>\n</ul>",
+    "expect": {
+      "body": "<ul>\n  <li>new ok</li>\n  <li>tea milk</li>\n  <li class=\"x\">blue</li>\n</ul>",
+      "conflicts": ["text"]
+    }
+  },
+  {
+    "name": "A2.3 On an indented list, tab A deletes a row and marks the last row, tab B marks the first row and deletes two row",
+    "base": "<ul>\n  <li>buy buy</li>\n  <li>eggs eggs tea</li>\n  <li>tea milk</li>\n  <li>ok ok</li>\n  <li>milk eggs</li>\n</ul>",
+    "local": "<ul>\n  <li>buy buy</li>\n  <li>tea milk</li>\n  <li>ok ok</li>\n  <li class=\"x\">milk eggs</li>\n</ul>",
+    "remote": "<ul>\n  <li class=\"x\">buy buy</li>\n  <li>eggs eggs tea</li>\n  <li>milk eggs</li>\n</ul>",
+    "expect": {
+      "body": "<ul>\n  <li class=\"x\">buy buy</li>\n  <li class=\"x\">milk eggs</li>\n</ul>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A2.4 A map widget stores its points in a data attribute as an array of {x,y} objects without ids. Tab A moves the s",
+    "base": "<div data-t=\"[{&quot;x&quot;:1,&quot;y&quot;:2},{&quot;x&quot;:3,&quot;y&quot;:4}]\"></div>",
+    "local": "<div data-t=\"[{&quot;x&quot;:1,&quot;y&quot;:2},{&quot;x&quot;:30,&quot;y&quot;:4}]\"></div>",
+    "remote": "<div data-t=\"[{&quot;x&quot;:1,&quot;y&quot;:2},{&quot;x&quot;:3,&quot;y&quot;:4},{&quot;x&quot;:5,&quot;y&quot;:6}]\"></div>",
+    "expect": {
+      "body": "<div data-t=\"[{&quot;x&quot;:1,&quot;y&quot;:2},{&quot;x&quot;:30,&quot;y&quot;:4},{&quot;x&quot;:5,&quot;y&quot;:6}]\"></div>",
+      "conflicts": ["attr"]
+    }
+  },
+  {
+    "name": "A2.5 A data attribute holds a list of records without ids. Tab A inserts a record at the front, tab B edits the las",
+    "base": "<div data-items=\"[{&quot;v&quot;:&quot;a&quot;},{&quot;v&quot;:&quot;b&quot;}]\"></div>",
+    "local": "<div data-items=\"[{&quot;v&quot;:&quot;new&quot;},{&quot;v&quot;:&quot;a&quot;},{&quot;v&quot;:&quot;b&quot;}]\"></div>",
+    "remote": "<div data-items=\"[{&quot;v&quot;:&quot;a&quot;},{&quot;v&quot;:&quot;b2&quot;}]\"></div>",
+    "expect": {
+      "body": "<div data-items=\"[{&quot;v&quot;:&quot;new&quot;},{&quot;v&quot;:&quot;a&quot;},{&quot;v&quot;:&quot;b2&quot;}]\"></div>",
+      "conflicts": ["attr"]
+    }
+  },
+  {
+    "name": "A2.6 A chart stores rows as an array of arrays. Tab A changes a value in the second row, tab B appends a third row;",
+    "base": "<div data-t=\"[[1,2],[3,4]]\"></div>",
+    "local": "<div data-t=\"[[1,2],[3,40]]\"></div>",
+    "remote": "<div data-t=\"[[1,2],[3,4],[5,6]]\"></div>",
+    "expect": {
+      "body": "<div data-t=\"[[1,2],[3,40],[5,6]]\"></div>",
+      "conflicts": ["attr"]
+    }
+  },
+  {
+    "name": "A2.7 A data attribute holds a list of records without ids. Tab A deletes the middle record, tab B edits the last re",
+    "base": "<div data-items=\"[{&quot;v&quot;:&quot;a&quot;},{&quot;v&quot;:&quot;b&quot;},{&quot;v&quot;:&quot;c&quot;}]\"></div>",
+    "local": "<div data-items=\"[{&quot;v&quot;:&quot;a&quot;},{&quot;v&quot;:&quot;c&quot;}]\"></div>",
+    "remote": "<div data-items=\"[{&quot;v&quot;:&quot;a&quot;},{&quot;v&quot;:&quot;b&quot;},{&quot;v&quot;:&quot;c2&quot;}]\"></div>",
+    "expect": {
+      "body": "<div data-items=\"[{&quot;v&quot;:&quot;a&quot;},{&quot;v&quot;:&quot;c2&quot;}]\"></div>",
+      "conflicts": ["attr"]
+    }
+  },
+  {
+    "name": "A2.8 A card keeps {\"id\":<19-digit id>,\"title\",\"done\"} in a data attribute. Tab A renames the title, tab B ticks don",
+    "base": "<div data-s=\"{&quot;id&quot;:1234567890123456789,&quot;title&quot;:&quot;a&quot;,&quot;done&quot;:false}\"></div>",
+    "local": "<div data-s=\"{&quot;id&quot;:1234567890123456789,&quot;title&quot;:&quot;a2&quot;,&quot;done&quot;:false}\"></div>",
+    "remote": "<div data-s=\"{&quot;id&quot;:1234567890123456789,&quot;title&quot;:&quot;a&quot;,&quot;done&quot;:true}\"></div>",
+    "expect": {
+      "body": "<div data-s=\"{&quot;id&quot;:1234567890123456789,&quot;title&quot;:&quot;a2&quot;,&quot;done&quot;:true}\"></div>",
+      "conflicts": ["attr"]
+    }
+  },
+  {
+    "name": "A2.9 A footer says \"Call (555) 123-4567 now\". Tab A fixes the last digits, tab B fixes the area code; the merged pa",
+    "base": "<p>Call (555) 123-4567 now</p>",
+    "local": "<p>Call (555) 123-4568 now</p>",
+    "remote": "<p>Call (556) 123-4567 now</p>",
+    "expect": {
+      "body": "<p>Call (556) 123-4567 now</p>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A2.10 Same as the dashed phone number but written +1 555 123 4567: tab A edits the last block, tab B the first block",
+    "base": "<p>Call +1 555 123 4567 now</p>",
+    "local": "<p>Call +1 555 123 4568 now</p>",
+    "remote": "<p>Call +1 556 123 4567 now</p>",
+    "expect": {
+      "body": "<p>Call +1 556 123 4567 now</p>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A2.11 A billing note shows \"Card 4111 1111 1111 1111\". Tab A corrects the last group, tab B the first group; the mer",
+    "base": "<p>Card 4111 1111 1111 1111 ok</p>",
+    "local": "<p>Card 4111 1111 1111 1112 ok</p>",
+    "remote": "<p>Card 4112 1111 1111 1111 ok</p>",
+    "expect": {
+      "body": "<p>Card 4112 1111 1111 1111 ok</p>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A2.12 A note says \"Server 192.168.1.10 up\". Tab A changes the last octet, tab B the second octet; the merged page sh",
+    "base": "<p>Server 192.168.1.10 up</p>",
+    "local": "<p>Server 192.168.1.11 up</p>",
+    "remote": "<p>Server 192.169.1.10 up</p>",
+    "expect": {
+      "body": "<p>Server 192.169.1.10 up</p>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A2.13 A recipe says \"Mix 3:1 water\". Tab A changes it to 4:1, tab B to 3:2; the merged page says 4:2, a ratio neithe",
+    "base": "<p>Mix 3:1 water</p>",
+    "local": "<p>Mix 4:1 water</p>",
+    "remote": "<p>Mix 3:2 water</p>",
+    "expect": {
+      "body": "<p>Mix 4:1 water</p>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A2.14 A Bootstrap nav is <li><a class=\"nav-link active\">. Tab A clicks Docs, tab B clicks Blog (the active class mov",
+    "base": "<ul><li><a class=\"nav-link active\">Home</a></li><li><a class=\"nav-link\">Docs</a></li><li><a class=\"nav-link\">Blog</a></li></ul>",
+    "local": "<ul><li><a class=\"nav-link\">Home</a></li><li><a class=\"nav-link active\">Docs</a></li><li><a class=\"nav-link\">Blog</a></li></ul>",
+    "remote": "<ul><li><a class=\"nav-link\">Home</a></li><li><a class=\"nav-link\">Docs</a></li><li><a class=\"nav-link active\">Blog</a></li></ul>",
+    "expect": {
+      "body": "<ul><li><a class=\"nav-link\">Home</a></li><li><a class=\"nav-link active\">Docs</a></li><li><a class=\"nav-link\">Blog</a></li></ul>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A2.15 Tabs sit inside wrapper divs (<div class=\"t\"><button class=\"active\">). Tab A selects B, tab B selects C; both ",
+    "base": "<div><div class=\"t\"><button class=\"active\">A</button></div><div class=\"t\"><button>B</button></div><div class=\"t\"><button>C</button></div></div>",
+    "local": "<div><div class=\"t\"><button>A</button></div><div class=\"t\"><button class=\"active\">B</button></div><div class=\"t\"><button>C</button></div></div>",
+    "remote": "<div><div class=\"t\"><button>A</button></div><div class=\"t\"><button>B</button></div><div class=\"t\"><button class=\"active\">C</button></div></div>",
+    "expect": {
+      "body": "<div><div class=\"t\"><button>A</button></div><div class=\"t\"><button>B</button></div><div class=\"t\"><button class=\"active\">C</button></div></div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A2.16 A pager marks the open page with aria-current=\"page\". Tab A opens page 2, tab B opens page 3; the merged pager",
+    "base": "<ol><li><a href=\"/1\" aria-current=\"page\">1</a></li><li><a href=\"/2\">2</a></li><li><a href=\"/3\">3</a></li></ol>",
+    "local": "<ol><li><a href=\"/1\">1</a></li><li><a href=\"/2\" aria-current=\"page\">2</a></li><li><a href=\"/3\">3</a></li></ol>",
+    "remote": "<ol><li><a href=\"/1\">1</a></li><li><a href=\"/2\">2</a></li><li><a href=\"/3\" aria-current=\"page\">3</a></li></ol>",
+    "expect": {
+      "body": "<ol><li><a href=\"/1\">1</a></li><li><a href=\"/2\">2</a></li><li><a href=\"/3\" aria-current=\"page\">3</a></li></ol>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A2.17 A tab list uses roving tabindex (0 on the selected tab, -1 on others). Tab A moves the stop to B, tab B moves ",
+    "base": "<div role=\"tablist\"><button role=\"tab\" tabindex=\"0\">A</button><button role=\"tab\" tabindex=\"-1\">B</button><button role=\"tab\" tabindex=\"-1\">C</button></div>",
+    "local": "<div role=\"tablist\"><button role=\"tab\" tabindex=\"-1\">A</button><button role=\"tab\" tabindex=\"0\">B</button><button role=\"tab\" tabindex=\"-1\">C</button></div>",
+    "remote": "<div role=\"tablist\"><button role=\"tab\" tabindex=\"-1\">A</button><button role=\"tab\" tabindex=\"-1\">B</button><button role=\"tab\" tabindex=\"0\">C</button></div>",
+    "expect": {
+      "body": "<div role=\"tablist\"><button role=\"tab\" tabindex=\"-1\">A</button><button role=\"tab\" tabindex=\"-1\">B</button><button role=\"tab\" tabindex=\"0\">C</button></div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A2.18 A size picker is a role=\"radiogroup\" of role=\"radio\" divs with aria-checked. Tab A picks M, tab B picks L; bot",
+    "base": "<div role=\"radiogroup\"><div role=\"radio\" aria-checked=\"true\">S</div><div role=\"radio\" aria-checked=\"false\">M</div><div role=\"radio\" aria-checked=\"false\">L</div></div>",
+    "local": "<div role=\"radiogroup\"><div role=\"radio\" aria-checked=\"false\">S</div><div role=\"radio\" aria-checked=\"true\">M</div><div role=\"radio\" aria-checked=\"false\">L</div></div>",
+    "remote": "<div role=\"radiogroup\"><div role=\"radio\" aria-checked=\"false\">S</div><div role=\"radio\" aria-checked=\"false\">M</div><div role=\"radio\" aria-checked=\"true\">L</div></div>",
+    "expect": {
+      "body": "<div role=\"radiogroup\"><div role=\"radio\" aria-checked=\"false\">S</div><div role=\"radio\" aria-checked=\"true\">M</div><div role=\"radio\" aria-checked=\"false\">L</div></div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A2.19 Tab A switches to B. Tab B adds a new tab C, which becomes the active tab. The merged tab bar has B and C both",
+    "base": "<div><button class=\"tab active\">A</button><button class=\"tab\">B</button><button class=\"tab\">C</button></div>",
+    "local": "<div><button class=\"tab\">A</button><button class=\"tab active\">B</button><button class=\"tab\">C</button></div>",
+    "remote": "<div><button class=\"tab\">A</button><button class=\"tab\">B</button><button class=\"tab\">C</button><button class=\"tab active\">D</button></div>",
+    "expect": {
+      "body": "<div><button class=\"tab\">A</button><button class=\"tab\">B</button><button class=\"tab\">C</button><button class=\"tab active\">D</button></div>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A2.20 Tab B splits a section in two after paragraph one. Tab A appends a new paragraph after \"two\" (the end of the s",
+    "base": "<section><h2>T</h2><p>one</p><p>two</p></section>",
+    "local": "<section><h2>T</h2><p>one</p><p>two</p><p>new</p></section>",
+    "remote": "<section><h2>T</h2><p>one</p></section><section><p>two</p></section>",
+    "expect": {
+      "body": "<section><h2>T</h2><p>one</p></section><section><p>two</p><p>new</p></section>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A2.21 Tab A deletes paragraph \"two\"; tab B splits the section so \"two\" starts the second section. The deleted paragr",
+    "base": "<section><h2>T</h2><p>one</p><p>two</p><p>three</p></section>",
+    "local": "<section><h2>T</h2><p>one</p><p>three</p></section>",
+    "remote": "<section><h2>T</h2><p>one</p></section><section><p>two</p><p>three</p></section>",
+    "expect": {
+      "body": "<section><h2>T</h2><p>one</p></section><section><p>three</p></section>",
+      "conflicts": ["structure:move-beats-delete"]
+    }
+  },
+  {
+    "name": "A2.22 Tab B turns a shopping list into a table; tab A deleted \"Eggs\" before. The merged table still has the Eggs row",
+    "base": "<ul><li>Milk</li><li>Eggs</li><li>Tea</li></ul>",
+    "local": "<ul><li>Milk</li><li>Tea</li></ul>",
+    "remote": "<table><tbody><tr><td>Milk</td></tr><tr><td>Eggs</td></tr><tr><td>Tea</td></tr></tbody></table>",
+    "expect": {
+      "body": "<table><tbody><tr><td>Milk</td></tr><tr><td>Tea</td></tr></tbody></table>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A2.23 Tab A adds \"N\" between rows T and B; tab B deletes T and edits B to B2. The merged list puts N after B2, not b",
+    "base": "<ul><li>T</li><li>B</li><li>C</li></ul>",
+    "local": "<ul><li>T</li><li>N</li><li>B</li><li>C</li></ul>",
+    "remote": "<ul><li>B2</li><li>C</li></ul>",
+    "expect": {
+      "body": "<ul><li>N</li><li>B2</li><li>C</li></ul>",
+      "conflicts": []
+    }
+  },
+  {
+    "name": "A2.24 On a shopping list, tab A deletes \"milk\"; tab B types \"oat\" right after \"milk\". One tab ends with \"Buy milk oa",
+    "base": "<ul><li>Buy milk eggs</li></ul>",
+    "local": "<ul><li>Buy eggs</li></ul>",
+    "remote": "<ul><li>Buy milk oat eggs</li></ul>",
+    "expect": {
+      "body": "<ul><li>Buy oat eggs</li></ul>",
+      "conflicts": ["text"]
+    }
+  },
+  {
+    "name": "A2.25 Tab A changes \"big\" to \"small\"; tab B types \"very\" right before \"big\". One tab keeps only \"very big\" (A's chan",
+    "base": "<p>Hello big world</p>",
+    "local": "<p>Hello small world</p>",
+    "remote": "<p>Hello very big world</p>",
+    "expect": {
+      "body": "<p>Hello very small world</p>",
+      "conflicts": ["text"]
+    }
+  },
+  {
+    "name": "A2.26 Tab A deletes a bold word; tab B types a word right after it. Depending on the tab, the bold word returns or t",
+    "base": "<p>Hello <b>big</b> world</p>",
+    "local": "<p>Hello world</p>",
+    "remote": "<p>Hello <b>big</b> wide world</p>",
+    "expect": {
+      "body": "<p>Hello wide world</p>",
+      "conflicts": ["text"]
+    }
+  }
+]

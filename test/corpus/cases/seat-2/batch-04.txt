@@ -1,0 +1,911 @@
+=== base: wedding-proofing-grid
+context: A photographer's proofing gallery where a couple picks favorites and a cover; the frames are near-identical figures that differ only in the file number.
+tags: gallery, figure, near-identical-siblings, derived-counts, pretty-printed
+
+--- before
+<section class="proofing">
+  <header class="proofing__head">
+    <img class="proofing__cover" src="/proofs/okafor-reyes/IMG_4402.jpg" alt="">
+    <h2>Okafor &amp; Reyes, ceremony</h2>
+    <p class="proofing__meta"><span class="fav-count">1</span> favorites · 6 photos</p>
+  </header>
+  <div class="proofing__grid">
+    <figure class="proof is-cover" sid="ph-4402">
+      <img src="/proofs/okafor-reyes/IMG_4402.jpg" alt="Ceremony" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4402</span><button class="fav" aria-pressed="true">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4403">
+      <img src="/proofs/okafor-reyes/IMG_4403.jpg" alt="Ceremony" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4403</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4404">
+      <img src="/proofs/okafor-reyes/IMG_4404.jpg" alt="Ceremony" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4404</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4405">
+      <img src="/proofs/okafor-reyes/IMG_4405.jpg" alt="First kiss" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4405</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4406">
+      <img src="/proofs/okafor-reyes/IMG_4406.jpg" alt="First kiss" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4406</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4407">
+      <img src="/proofs/okafor-reyes/IMG_4407.jpg" alt="First kiss" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4407</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+  </div>
+</section>
+
+--- edit: favorite-4405
+kind: attr-change, text-edit
+actor: user
+note: One partner hearts IMG_4405; the button gets aria-pressed="true" and the favorites count becomes 2.
+---
+<section class="proofing">
+  <header class="proofing__head">
+    <img class="proofing__cover" src="/proofs/okafor-reyes/IMG_4402.jpg" alt="">
+    <h2>Okafor &amp; Reyes, ceremony</h2>
+    <p class="proofing__meta"><span class="fav-count">2</span> favorites · 6 photos</p>
+  </header>
+  <div class="proofing__grid">
+    <figure class="proof is-cover" sid="ph-4402">
+      <img src="/proofs/okafor-reyes/IMG_4402.jpg" alt="Ceremony" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4402</span><button class="fav" aria-pressed="true">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4403">
+      <img src="/proofs/okafor-reyes/IMG_4403.jpg" alt="Ceremony" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4403</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4404">
+      <img src="/proofs/okafor-reyes/IMG_4404.jpg" alt="Ceremony" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4404</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4405">
+      <img src="/proofs/okafor-reyes/IMG_4405.jpg" alt="First kiss" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4405</span><button class="fav" aria-pressed="true">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4406">
+      <img src="/proofs/okafor-reyes/IMG_4406.jpg" alt="First kiss" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4406</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4407">
+      <img src="/proofs/okafor-reyes/IMG_4407.jpg" alt="First kiss" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4407</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+  </div>
+</section>
+
+--- edit: favorite-4406
+kind: attr-change, text-edit
+actor: user
+note: At the same time the other partner hearts the almost identical IMG_4406 on a phone; that count also becomes 2.
+---
+<section class="proofing">
+  <header class="proofing__head">
+    <img class="proofing__cover" src="/proofs/okafor-reyes/IMG_4402.jpg" alt="">
+    <h2>Okafor &amp; Reyes, ceremony</h2>
+    <p class="proofing__meta"><span class="fav-count">2</span> favorites · 6 photos</p>
+  </header>
+  <div class="proofing__grid">
+    <figure class="proof is-cover" sid="ph-4402">
+      <img src="/proofs/okafor-reyes/IMG_4402.jpg" alt="Ceremony" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4402</span><button class="fav" aria-pressed="true">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4403">
+      <img src="/proofs/okafor-reyes/IMG_4403.jpg" alt="Ceremony" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4403</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4404">
+      <img src="/proofs/okafor-reyes/IMG_4404.jpg" alt="Ceremony" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4404</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4405">
+      <img src="/proofs/okafor-reyes/IMG_4405.jpg" alt="First kiss" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4405</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4406">
+      <img src="/proofs/okafor-reyes/IMG_4406.jpg" alt="First kiss" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4406</span><button class="fav" aria-pressed="true">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4407">
+      <img src="/proofs/okafor-reyes/IMG_4407.jpg" alt="First kiss" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4407</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+  </div>
+</section>
+
+--- edit: set-cover-4404
+kind: class-toggle, attr-change
+actor: user
+note: Picks IMG_4404 as the album cover: the is-cover class moves from 4402 to 4404 and the header image src changes to match.
+---
+<section class="proofing">
+  <header class="proofing__head">
+    <img class="proofing__cover" src="/proofs/okafor-reyes/IMG_4404.jpg" alt="">
+    <h2>Okafor &amp; Reyes, ceremony</h2>
+    <p class="proofing__meta"><span class="fav-count">1</span> favorites · 6 photos</p>
+  </header>
+  <div class="proofing__grid">
+    <figure class="proof" sid="ph-4402">
+      <img src="/proofs/okafor-reyes/IMG_4402.jpg" alt="Ceremony" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4402</span><button class="fav" aria-pressed="true">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4403">
+      <img src="/proofs/okafor-reyes/IMG_4403.jpg" alt="Ceremony" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4403</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof is-cover" sid="ph-4404">
+      <img src="/proofs/okafor-reyes/IMG_4404.jpg" alt="Ceremony" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4404</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4405">
+      <img src="/proofs/okafor-reyes/IMG_4405.jpg" alt="First kiss" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4405</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4406">
+      <img src="/proofs/okafor-reyes/IMG_4406.jpg" alt="First kiss" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4406</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4407">
+      <img src="/proofs/okafor-reyes/IMG_4407.jpg" alt="First kiss" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4407</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+  </div>
+</section>
+
+--- edit: delete-near-duplicate-4403
+kind: delete-element, text-edit
+actor: user
+note: The photographer removes IMG_4403, a near-duplicate frame of 4402; the meta line says 5 photos.
+---
+<section class="proofing">
+  <header class="proofing__head">
+    <img class="proofing__cover" src="/proofs/okafor-reyes/IMG_4402.jpg" alt="">
+    <h2>Okafor &amp; Reyes, ceremony</h2>
+    <p class="proofing__meta"><span class="fav-count">1</span> favorites · 5 photos</p>
+  </header>
+  <div class="proofing__grid">
+    <figure class="proof is-cover" sid="ph-4402">
+      <img src="/proofs/okafor-reyes/IMG_4402.jpg" alt="Ceremony" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4402</span><button class="fav" aria-pressed="true">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4404">
+      <img src="/proofs/okafor-reyes/IMG_4404.jpg" alt="Ceremony" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4404</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4405">
+      <img src="/proofs/okafor-reyes/IMG_4405.jpg" alt="First kiss" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4405</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4406">
+      <img src="/proofs/okafor-reyes/IMG_4406.jpg" alt="First kiss" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4406</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4407">
+      <img src="/proofs/okafor-reyes/IMG_4407.jpg" alt="First kiss" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4407</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+  </div>
+</section>
+
+--- edit: agent-adds-image-dimensions
+kind: attr-change, reformat
+actor: agent
+note: An agent adds width and height to every proof image and rewrites their attributes in alt, src, size, loading order.
+---
+<section class="proofing">
+  <header class="proofing__head">
+    <img class="proofing__cover" src="/proofs/okafor-reyes/IMG_4402.jpg" alt="">
+    <h2>Okafor &amp; Reyes, ceremony</h2>
+    <p class="proofing__meta"><span class="fav-count">1</span> favorites · 6 photos</p>
+  </header>
+  <div class="proofing__grid">
+    <figure class="proof is-cover" sid="ph-4402">
+      <img alt="Ceremony" src="/proofs/okafor-reyes/IMG_4402.jpg" width="1200" height="800" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4402</span><button class="fav" aria-pressed="true">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4403">
+      <img alt="Ceremony" src="/proofs/okafor-reyes/IMG_4403.jpg" width="1200" height="800" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4403</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4404">
+      <img alt="Ceremony" src="/proofs/okafor-reyes/IMG_4404.jpg" width="1200" height="800" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4404</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4405">
+      <img alt="First kiss" src="/proofs/okafor-reyes/IMG_4405.jpg" width="1200" height="800" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4405</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4406">
+      <img alt="First kiss" src="/proofs/okafor-reyes/IMG_4406.jpg" width="1200" height="800" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4406</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4407">
+      <img alt="First kiss" src="/proofs/okafor-reyes/IMG_4407.jpg" width="1200" height="800" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4407</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+  </div>
+</section>
+
+--- edit: drag-4407-to-front
+kind: reorder
+actor: user
+note: Drags the last photo, IMG_4407, to the first slot of the grid.
+---
+<section class="proofing">
+  <header class="proofing__head">
+    <img class="proofing__cover" src="/proofs/okafor-reyes/IMG_4402.jpg" alt="">
+    <h2>Okafor &amp; Reyes, ceremony</h2>
+    <p class="proofing__meta"><span class="fav-count">1</span> favorites · 6 photos</p>
+  </header>
+  <div class="proofing__grid">
+    <figure class="proof" sid="ph-4407">
+      <img src="/proofs/okafor-reyes/IMG_4407.jpg" alt="First kiss" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4407</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof is-cover" sid="ph-4402">
+      <img src="/proofs/okafor-reyes/IMG_4402.jpg" alt="Ceremony" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4402</span><button class="fav" aria-pressed="true">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4403">
+      <img src="/proofs/okafor-reyes/IMG_4403.jpg" alt="Ceremony" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4403</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4404">
+      <img src="/proofs/okafor-reyes/IMG_4404.jpg" alt="Ceremony" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4404</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4405">
+      <img src="/proofs/okafor-reyes/IMG_4405.jpg" alt="First kiss" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4405</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4406">
+      <img src="/proofs/okafor-reyes/IMG_4406.jpg" alt="First kiss" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4406</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+  </div>
+</section>
+
+--- both: favorite-4405 + set-cover-4404
+<section class="proofing">
+  <header class="proofing__head">
+    <img class="proofing__cover" src="/proofs/okafor-reyes/IMG_4404.jpg" alt="">
+    <h2>Okafor &amp; Reyes, ceremony</h2>
+    <p class="proofing__meta"><span class="fav-count">2</span> favorites · 6 photos</p>
+  </header>
+  <div class="proofing__grid">
+    <figure class="proof" sid="ph-4402">
+      <img src="/proofs/okafor-reyes/IMG_4402.jpg" alt="Ceremony" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4402</span><button class="fav" aria-pressed="true">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4403">
+      <img src="/proofs/okafor-reyes/IMG_4403.jpg" alt="Ceremony" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4403</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof is-cover" sid="ph-4404">
+      <img src="/proofs/okafor-reyes/IMG_4404.jpg" alt="Ceremony" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4404</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4405">
+      <img src="/proofs/okafor-reyes/IMG_4405.jpg" alt="First kiss" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4405</span><button class="fav" aria-pressed="true">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4406">
+      <img src="/proofs/okafor-reyes/IMG_4406.jpg" alt="First kiss" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4406</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+    <figure class="proof" sid="ph-4407">
+      <img src="/proofs/okafor-reyes/IMG_4407.jpg" alt="First kiss" loading="lazy">
+      <figcaption><span class="proof__name">IMG_4407</span><button class="fav" aria-pressed="false">♥</button></figcaption>
+    </figure>
+  </div>
+</section>
+
+=== base: museum-collection-results
+context: Search results page of a small museum's online collection: a grid of artworks with picture/source/img and captions, where two works share the same title and differ only by accession number.
+tags: gallery, compact, picture-element, near-identical-siblings, paging
+
+--- before
+<section class="results"><p class="results__count">Showing 1–4 of 38</p><ul class="grid"><li class="grid__item" sid="acc-1987-114"><figure class="art"><picture><source type="image/avif" srcset="/collection/1987-114.avif"><img src="/collection/1987-114.jpg" alt="Untitled (Study in Blue), Lotte Brand"></picture><figcaption><cite>Untitled (Study in Blue)</cite><span class="art__by">Lotte Brand, 1923</span><span class="art__acc">Acc. 1987.114</span></figcaption></figure></li><li class="grid__item" sid="acc-1987-115"><figure class="art"><picture><source type="image/avif" srcset="/collection/1987-115.avif"><img src="/collection/1987-115.jpg" alt="Untitled (Study in Blue), Lotte Brand"></picture><figcaption><cite>Untitled (Study in Blue)</cite><span class="art__by">Lotte Brand, 1923</span><span class="art__acc">Acc. 1987.115</span></figcaption></figure></li><li class="grid__item" sid="acc-1990-002"><figure class="art"><picture><source type="image/avif" srcset="/collection/1990-002.avif"><img src="/collection/1990-002.jpg" alt="Harbor at Dusk, Emil Varga"></picture><figcaption><cite>Harbor at Dusk</cite><span class="art__by">Emil Varga, 1911</span><span class="art__acc">Acc. 1990.002</span></figcaption></figure></li><li class="grid__item" sid="acc-2003-051"><figure class="art"><picture><source type="image/avif" srcset="/collection/2003-051.avif"><img src="/collection/2003-051.jpg" alt="Portrait of the Artist’s Mother, Ines Kalnins"></picture><figcaption><cite>Portrait of the Artist’s Mother</cite><span class="art__by">Ines Kalnins, 1934</span><span class="art__acc">Acc. 2003.051</span></figcaption></figure></li></ul><nav class="pager"><a href="?page=1" aria-current="page">1</a><a href="?page=2">2</a></nav></section>
+
+--- edit: next-page
+kind: replace-subtree, text-edit, attr-change
+actor: user
+note: Clicks page 2; the script replaces the four results with the next four (one of them another Lotte Brand "Untitled" study) and moves aria-current.
+---
+<section class="results"><p class="results__count">Showing 5–8 of 38</p><ul class="grid"><li class="grid__item" sid="acc-1987-116"><figure class="art"><picture><source type="image/avif" srcset="/collection/1987-116.avif"><img src="/collection/1987-116.jpg" alt="Untitled (Study in Red), Lotte Brand"></picture><figcaption><cite>Untitled (Study in Red)</cite><span class="art__by">Lotte Brand, 1924</span><span class="art__acc">Acc. 1987.116</span></figcaption></figure></li><li class="grid__item" sid="acc-1995-310"><figure class="art"><picture><source type="image/avif" srcset="/collection/1995-310.avif"><img src="/collection/1995-310.jpg" alt="Snow on the Daugava, Ines Kalnins"></picture><figcaption><cite>Snow on the Daugava</cite><span class="art__by">Ines Kalnins, 1929</span><span class="art__acc">Acc. 1995.310</span></figcaption></figure></li><li class="grid__item" sid="acc-2011-007"><figure class="art"><picture><source type="image/avif" srcset="/collection/2011-007.avif"><img src="/collection/2011-007.jpg" alt="Ferry Timetable, Riga, Unknown printer"></picture><figcaption><cite>Ferry Timetable, Riga</cite><span class="art__by">Unknown printer, c. 1930</span><span class="art__acc">Acc. 2011.007</span></figcaption></figure></li><li class="grid__item" sid="acc-1990-003"><figure class="art"><picture><source type="image/avif" srcset="/collection/1990-003.avif"><img src="/collection/1990-003.jpg" alt="Harbor at Night, Emil Varga"></picture><figcaption><cite>Harbor at Night</cite><span class="art__by">Emil Varga, 1912</span><span class="art__acc">Acc. 1990.003</span></figcaption></figure></li></ul><nav class="pager"><a href="?page=1">1</a><a href="?page=2" aria-current="page">2</a></nav></section>
+
+--- edit: curator-fixes-second-title
+kind: text-edit, attr-change
+actor: user
+note: A curator renames the second "Untitled (Study in Blue)" (1987.115) to "Untitled (Study in Blue II)" in both its caption and its alt text.
+---
+<section class="results"><p class="results__count">Showing 1–4 of 38</p><ul class="grid"><li class="grid__item" sid="acc-1987-114"><figure class="art"><picture><source type="image/avif" srcset="/collection/1987-114.avif"><img src="/collection/1987-114.jpg" alt="Untitled (Study in Blue), Lotte Brand"></picture><figcaption><cite>Untitled (Study in Blue)</cite><span class="art__by">Lotte Brand, 1923</span><span class="art__acc">Acc. 1987.114</span></figcaption></figure></li><li class="grid__item" sid="acc-1987-115"><figure class="art"><picture><source type="image/avif" srcset="/collection/1987-115.avif"><img src="/collection/1987-115.jpg" alt="Untitled (Study in Blue II), Lotte Brand"></picture><figcaption><cite>Untitled (Study in Blue II)</cite><span class="art__by">Lotte Brand, 1923</span><span class="art__acc">Acc. 1987.115</span></figcaption></figure></li><li class="grid__item" sid="acc-1990-002"><figure class="art"><picture><source type="image/avif" srcset="/collection/1990-002.avif"><img src="/collection/1990-002.jpg" alt="Harbor at Dusk, Emil Varga"></picture><figcaption><cite>Harbor at Dusk</cite><span class="art__by">Emil Varga, 1911</span><span class="art__acc">Acc. 1990.002</span></figcaption></figure></li><li class="grid__item" sid="acc-2003-051"><figure class="art"><picture><source type="image/avif" srcset="/collection/2003-051.avif"><img src="/collection/2003-051.jpg" alt="Portrait of the Artist’s Mother, Ines Kalnins"></picture><figcaption><cite>Portrait of the Artist’s Mother</cite><span class="art__by">Ines Kalnins, 1934</span><span class="art__acc">Acc. 2003.051</span></figcaption></figure></li></ul><nav class="pager"><a href="?page=1" aria-current="page">1</a><a href="?page=2">2</a></nav></section>
+
+--- edit: filter-before-1920
+kind: attr-change
+actor: user
+note: Applies a "before 1920" filter; the script hides the three later works with the hidden attribute.
+---
+<section class="results"><p class="results__count">Showing 1–4 of 38</p><ul class="grid"><li class="grid__item" sid="acc-1987-114" hidden><figure class="art"><picture><source type="image/avif" srcset="/collection/1987-114.avif"><img src="/collection/1987-114.jpg" alt="Untitled (Study in Blue), Lotte Brand"></picture><figcaption><cite>Untitled (Study in Blue)</cite><span class="art__by">Lotte Brand, 1923</span><span class="art__acc">Acc. 1987.114</span></figcaption></figure></li><li class="grid__item" sid="acc-1987-115" hidden><figure class="art"><picture><source type="image/avif" srcset="/collection/1987-115.avif"><img src="/collection/1987-115.jpg" alt="Untitled (Study in Blue), Lotte Brand"></picture><figcaption><cite>Untitled (Study in Blue)</cite><span class="art__by">Lotte Brand, 1923</span><span class="art__acc">Acc. 1987.115</span></figcaption></figure></li><li class="grid__item" sid="acc-1990-002"><figure class="art"><picture><source type="image/avif" srcset="/collection/1990-002.avif"><img src="/collection/1990-002.jpg" alt="Harbor at Dusk, Emil Varga"></picture><figcaption><cite>Harbor at Dusk</cite><span class="art__by">Emil Varga, 1911</span><span class="art__acc">Acc. 1990.002</span></figcaption></figure></li><li class="grid__item" sid="acc-2003-051" hidden><figure class="art"><picture><source type="image/avif" srcset="/collection/2003-051.avif"><img src="/collection/2003-051.jpg" alt="Portrait of the Artist’s Mother, Ines Kalnins"></picture><figcaption><cite>Portrait of the Artist’s Mother</cite><span class="art__by">Ines Kalnins, 1934</span><span class="art__acc">Acc. 2003.051</span></figcaption></figure></li></ul><nav class="pager"><a href="?page=1" aria-current="page">1</a><a href="?page=2">2</a></nav></section>
+
+--- edit: agent-articles-not-figures
+kind: restructure, retag, reformat
+actor: agent
+note: An agent rewrites the grid with each figure as an article and each figcaption as a div, and pretty-prints the markup.
+---
+<section class="results">
+  <p class="results__count">Showing 1–4 of 38</p>
+  <ul class="grid">
+    <li class="grid__item" sid="acc-1987-114">
+      <article class="art">
+        <picture>
+          <source type="image/avif" srcset="/collection/1987-114.avif">
+          <img src="/collection/1987-114.jpg" alt="Untitled (Study in Blue), Lotte Brand">
+        </picture>
+        <div class="art__caption"><cite>Untitled (Study in Blue)</cite><span class="art__by">Lotte Brand, 1923</span><span class="art__acc">Acc. 1987.114</span></div>
+      </article>
+    </li>
+    <li class="grid__item" sid="acc-1987-115">
+      <article class="art">
+        <picture>
+          <source type="image/avif" srcset="/collection/1987-115.avif">
+          <img src="/collection/1987-115.jpg" alt="Untitled (Study in Blue), Lotte Brand">
+        </picture>
+        <div class="art__caption"><cite>Untitled (Study in Blue)</cite><span class="art__by">Lotte Brand, 1923</span><span class="art__acc">Acc. 1987.115</span></div>
+      </article>
+    </li>
+    <li class="grid__item" sid="acc-1990-002">
+      <article class="art">
+        <picture>
+          <source type="image/avif" srcset="/collection/1990-002.avif">
+          <img src="/collection/1990-002.jpg" alt="Harbor at Dusk, Emil Varga">
+        </picture>
+        <div class="art__caption"><cite>Harbor at Dusk</cite><span class="art__by">Emil Varga, 1911</span><span class="art__acc">Acc. 1990.002</span></div>
+      </article>
+    </li>
+    <li class="grid__item" sid="acc-2003-051">
+      <article class="art">
+        <picture>
+          <source type="image/avif" srcset="/collection/2003-051.avif">
+          <img src="/collection/2003-051.jpg" alt="Portrait of the Artist’s Mother, Ines Kalnins">
+        </picture>
+        <div class="art__caption"><cite>Portrait of the Artist’s Mother</cite><span class="art__by">Ines Kalnins, 1934</span><span class="art__acc">Acc. 2003.051</span></div>
+      </article>
+    </li>
+  </ul>
+  <nav class="pager"><a href="?page=1" aria-current="page">1</a><a href="?page=2">2</a></nav>
+</section>
+
+--- edit: editor-avif-to-webp
+kind: attr-change
+actor: editor
+note: A developer runs a find-and-replace that switches every source element from AVIF to WebP.
+---
+<section class="results"><p class="results__count">Showing 1–4 of 38</p><ul class="grid"><li class="grid__item" sid="acc-1987-114"><figure class="art"><picture><source type="image/webp" srcset="/collection/1987-114.webp"><img src="/collection/1987-114.jpg" alt="Untitled (Study in Blue), Lotte Brand"></picture><figcaption><cite>Untitled (Study in Blue)</cite><span class="art__by">Lotte Brand, 1923</span><span class="art__acc">Acc. 1987.114</span></figcaption></figure></li><li class="grid__item" sid="acc-1987-115"><figure class="art"><picture><source type="image/webp" srcset="/collection/1987-115.webp"><img src="/collection/1987-115.jpg" alt="Untitled (Study in Blue), Lotte Brand"></picture><figcaption><cite>Untitled (Study in Blue)</cite><span class="art__by">Lotte Brand, 1923</span><span class="art__acc">Acc. 1987.115</span></figcaption></figure></li><li class="grid__item" sid="acc-1990-002"><figure class="art"><picture><source type="image/webp" srcset="/collection/1990-002.webp"><img src="/collection/1990-002.jpg" alt="Harbor at Dusk, Emil Varga"></picture><figcaption><cite>Harbor at Dusk</cite><span class="art__by">Emil Varga, 1911</span><span class="art__acc">Acc. 1990.002</span></figcaption></figure></li><li class="grid__item" sid="acc-2003-051"><figure class="art"><picture><source type="image/webp" srcset="/collection/2003-051.webp"><img src="/collection/2003-051.jpg" alt="Portrait of the Artist’s Mother, Ines Kalnins"></picture><figcaption><cite>Portrait of the Artist’s Mother</cite><span class="art__by">Ines Kalnins, 1934</span><span class="art__acc">Acc. 2003.051</span></figcaption></figure></li></ul><nav class="pager"><a href="?page=1" aria-current="page">1</a><a href="?page=2">2</a></nav></section>
+
+--- edit: pin-harbor-first
+kind: reorder, class-toggle
+actor: user
+note: Pins "Harbor at Dusk", which moves it to the first position and adds an is-pinned class.
+---
+<section class="results"><p class="results__count">Showing 1–4 of 38</p><ul class="grid"><li class="grid__item is-pinned" sid="acc-1990-002"><figure class="art"><picture><source type="image/avif" srcset="/collection/1990-002.avif"><img src="/collection/1990-002.jpg" alt="Harbor at Dusk, Emil Varga"></picture><figcaption><cite>Harbor at Dusk</cite><span class="art__by">Emil Varga, 1911</span><span class="art__acc">Acc. 1990.002</span></figcaption></figure></li><li class="grid__item" sid="acc-1987-114"><figure class="art"><picture><source type="image/avif" srcset="/collection/1987-114.avif"><img src="/collection/1987-114.jpg" alt="Untitled (Study in Blue), Lotte Brand"></picture><figcaption><cite>Untitled (Study in Blue)</cite><span class="art__by">Lotte Brand, 1923</span><span class="art__acc">Acc. 1987.114</span></figcaption></figure></li><li class="grid__item" sid="acc-1987-115"><figure class="art"><picture><source type="image/avif" srcset="/collection/1987-115.avif"><img src="/collection/1987-115.jpg" alt="Untitled (Study in Blue), Lotte Brand"></picture><figcaption><cite>Untitled (Study in Blue)</cite><span class="art__by">Lotte Brand, 1923</span><span class="art__acc">Acc. 1987.115</span></figcaption></figure></li><li class="grid__item" sid="acc-2003-051"><figure class="art"><picture><source type="image/avif" srcset="/collection/2003-051.avif"><img src="/collection/2003-051.jpg" alt="Portrait of the Artist’s Mother, Ines Kalnins"></picture><figcaption><cite>Portrait of the Artist’s Mother</cite><span class="art__by">Ines Kalnins, 1934</span><span class="art__acc">Acc. 2003.051</span></figcaption></figure></li></ul><nav class="pager"><a href="?page=1" aria-current="page">1</a><a href="?page=2">2</a></nav></section>
+
+--- both: curator-fixes-second-title + editor-avif-to-webp
+<section class="results"><p class="results__count">Showing 1–4 of 38</p><ul class="grid"><li class="grid__item" sid="acc-1987-114"><figure class="art"><picture><source type="image/webp" srcset="/collection/1987-114.webp"><img src="/collection/1987-114.jpg" alt="Untitled (Study in Blue), Lotte Brand"></picture><figcaption><cite>Untitled (Study in Blue)</cite><span class="art__by">Lotte Brand, 1923</span><span class="art__acc">Acc. 1987.114</span></figcaption></figure></li><li class="grid__item" sid="acc-1987-115"><figure class="art"><picture><source type="image/webp" srcset="/collection/1987-115.webp"><img src="/collection/1987-115.jpg" alt="Untitled (Study in Blue II), Lotte Brand"></picture><figcaption><cite>Untitled (Study in Blue II)</cite><span class="art__by">Lotte Brand, 1923</span><span class="art__acc">Acc. 1987.115</span></figcaption></figure></li><li class="grid__item" sid="acc-1990-002"><figure class="art"><picture><source type="image/webp" srcset="/collection/1990-002.webp"><img src="/collection/1990-002.jpg" alt="Harbor at Dusk, Emil Varga"></picture><figcaption><cite>Harbor at Dusk</cite><span class="art__by">Emil Varga, 1911</span><span class="art__acc">Acc. 1990.002</span></figcaption></figure></li><li class="grid__item" sid="acc-2003-051"><figure class="art"><picture><source type="image/webp" srcset="/collection/2003-051.webp"><img src="/collection/2003-051.jpg" alt="Portrait of the Artist’s Mother, Ines Kalnins"></picture><figcaption><cite>Portrait of the Artist’s Mother</cite><span class="art__by">Ines Kalnins, 1934</span><span class="art__acc">Acc. 2003.051</span></figcaption></figure></li></ul><nav class="pager"><a href="?page=1" aria-current="page">1</a><a href="?page=2">2</a></nav></section>
+
+=== base: sourdough-step-photos
+context: Step-by-step photo carousel in a baking blog post: three kneading photos have the same alt text and the same caption and differ only in the image file name.
+tags: gallery, figure, identical-text, near-identical-siblings, has-ids, pretty-printed, long-urls
+
+--- before
+<div class="step-gallery" id="gallery-sourdough">
+  <h3>Shaping the loaf</h3>
+  <div class="step-gallery__track" data-carousel>
+    <figure class="step-photo" sid="sp-knead-1">
+      <img src="/img/sourdough/knead-1.jpg" alt="Kneading the dough" width="800" height="600">
+      <figcaption>Step 3. Knead for 8 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-knead-2">
+      <img src="/img/sourdough/knead-2.jpg" alt="Kneading the dough" width="800" height="600">
+      <figcaption>Step 3. Knead for 8 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-knead-3">
+      <img src="/img/sourdough/knead-3.jpg" alt="Kneading the dough" width="800" height="600">
+      <figcaption>Step 3. Knead for 8 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-fold">
+      <img src="/img/sourdough/fold.jpg" alt="Folding the edges into the middle" width="800" height="600">
+      <figcaption>Step 4. Fold, then rest 20 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-banneton">
+      <img src="/img/sourdough/banneton.jpg" alt="Dough resting in a floured banneton" width="800" height="600">
+      <figcaption>Step 5. Proof overnight in the fridge.</figcaption>
+    </figure>
+  </div>
+  <p class="step-gallery__count">5 photos</p>
+</div>
+
+--- edit: rewrite-alt-knead-2
+kind: attr-change
+actor: user
+note: In the post editor's image panel, the author rewrites the alt text of the second kneading photo only.
+---
+<div class="step-gallery" id="gallery-sourdough">
+  <h3>Shaping the loaf</h3>
+  <div class="step-gallery__track" data-carousel>
+    <figure class="step-photo" sid="sp-knead-1">
+      <img src="/img/sourdough/knead-1.jpg" alt="Kneading the dough" width="800" height="600">
+      <figcaption>Step 3. Knead for 8 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-knead-2">
+      <img src="/img/sourdough/knead-2.jpg" alt="Pushing the dough away with the heel of the hand" width="800" height="600">
+      <figcaption>Step 3. Knead for 8 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-knead-3">
+      <img src="/img/sourdough/knead-3.jpg" alt="Kneading the dough" width="800" height="600">
+      <figcaption>Step 3. Knead for 8 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-fold">
+      <img src="/img/sourdough/fold.jpg" alt="Folding the edges into the middle" width="800" height="600">
+      <figcaption>Step 4. Fold, then rest 20 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-banneton">
+      <img src="/img/sourdough/banneton.jpg" alt="Dough resting in a floured banneton" width="800" height="600">
+      <figcaption>Step 5. Proof overnight in the fridge.</figcaption>
+    </figure>
+  </div>
+  <p class="step-gallery__count">5 photos</p>
+</div>
+
+--- edit: agent-distinct-alts-and-captions
+kind: attr-change, text-edit
+actor: agent
+note: An agent gives all three kneading photos different alt texts and numbers their captions 3a, 3b and 3c.
+---
+<div class="step-gallery" id="gallery-sourdough">
+  <h3>Shaping the loaf</h3>
+  <div class="step-gallery__track" data-carousel>
+    <figure class="step-photo" sid="sp-knead-1">
+      <img src="/img/sourdough/knead-1.jpg" alt="Shaggy dough on a wooden board at the start of kneading" width="800" height="600">
+      <figcaption>Step 3a. Start kneading; the dough is still shaggy.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-knead-2">
+      <img src="/img/sourdough/knead-2.jpg" alt="Hands folding the dough over itself halfway through kneading" width="800" height="600">
+      <figcaption>Step 3b. Keep going for about 4 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-knead-3">
+      <img src="/img/sourdough/knead-3.jpg" alt="Smooth, elastic dough ball after 8 minutes of kneading" width="800" height="600">
+      <figcaption>Step 3c. Stop when the dough is smooth.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-fold">
+      <img src="/img/sourdough/fold.jpg" alt="Folding the edges into the middle" width="800" height="600">
+      <figcaption>Step 4. Fold, then rest 20 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-banneton">
+      <img src="/img/sourdough/banneton.jpg" alt="Dough resting in a floured banneton" width="800" height="600">
+      <figcaption>Step 5. Proof overnight in the fridge.</figcaption>
+    </figure>
+  </div>
+  <p class="step-gallery__count">5 photos</p>
+</div>
+
+--- edit: delete-third-knead-photo
+kind: delete-element, text-edit
+actor: user
+note: Removes the third kneading photo; the counter says 4 photos.
+---
+<div class="step-gallery" id="gallery-sourdough">
+  <h3>Shaping the loaf</h3>
+  <div class="step-gallery__track" data-carousel>
+    <figure class="step-photo" sid="sp-knead-1">
+      <img src="/img/sourdough/knead-1.jpg" alt="Kneading the dough" width="800" height="600">
+      <figcaption>Step 3. Knead for 8 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-knead-2">
+      <img src="/img/sourdough/knead-2.jpg" alt="Kneading the dough" width="800" height="600">
+      <figcaption>Step 3. Knead for 8 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-fold">
+      <img src="/img/sourdough/fold.jpg" alt="Folding the edges into the middle" width="800" height="600">
+      <figcaption>Step 4. Fold, then rest 20 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-banneton">
+      <img src="/img/sourdough/banneton.jpg" alt="Dough resting in a floured banneton" width="800" height="600">
+      <figcaption>Step 5. Proof overnight in the fridge.</figcaption>
+    </figure>
+  </div>
+  <p class="step-gallery__count">4 photos</p>
+</div>
+
+--- edit: swap-knead-2-and-3
+kind: reorder
+actor: user
+note: Drags the third kneading photo above the second; the two look the same except for the file name.
+---
+<div class="step-gallery" id="gallery-sourdough">
+  <h3>Shaping the loaf</h3>
+  <div class="step-gallery__track" data-carousel>
+    <figure class="step-photo" sid="sp-knead-1">
+      <img src="/img/sourdough/knead-1.jpg" alt="Kneading the dough" width="800" height="600">
+      <figcaption>Step 3. Knead for 8 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-knead-3">
+      <img src="/img/sourdough/knead-3.jpg" alt="Kneading the dough" width="800" height="600">
+      <figcaption>Step 3. Knead for 8 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-knead-2">
+      <img src="/img/sourdough/knead-2.jpg" alt="Kneading the dough" width="800" height="600">
+      <figcaption>Step 3. Knead for 8 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-fold">
+      <img src="/img/sourdough/fold.jpg" alt="Folding the edges into the middle" width="800" height="600">
+      <figcaption>Step 4. Fold, then rest 20 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-banneton">
+      <img src="/img/sourdough/banneton.jpg" alt="Dough resting in a floured banneton" width="800" height="600">
+      <figcaption>Step 5. Proof overnight in the fridge.</figcaption>
+    </figure>
+  </div>
+  <p class="step-gallery__count">5 photos</p>
+</div>
+
+--- edit: image-pipeline-adds-srcset
+kind: attr-change
+actor: app
+note: The blog's image pipeline adds a srcset and sizes attribute with long URLs to every image.
+---
+<div class="step-gallery" id="gallery-sourdough">
+  <h3>Shaping the loaf</h3>
+  <div class="step-gallery__track" data-carousel>
+    <figure class="step-photo" sid="sp-knead-1">
+      <img src="/img/sourdough/knead-1.jpg" srcset="/img/sourdough/knead-1-400w.jpg 400w, /img/sourdough/knead-1-800w.jpg 800w, /img/sourdough/knead-1-1600w.jpg 1600w" sizes="(max-width: 640px) 100vw, 800px" alt="Kneading the dough" width="800" height="600">
+      <figcaption>Step 3. Knead for 8 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-knead-2">
+      <img src="/img/sourdough/knead-2.jpg" srcset="/img/sourdough/knead-2-400w.jpg 400w, /img/sourdough/knead-2-800w.jpg 800w, /img/sourdough/knead-2-1600w.jpg 1600w" sizes="(max-width: 640px) 100vw, 800px" alt="Kneading the dough" width="800" height="600">
+      <figcaption>Step 3. Knead for 8 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-knead-3">
+      <img src="/img/sourdough/knead-3.jpg" srcset="/img/sourdough/knead-3-400w.jpg 400w, /img/sourdough/knead-3-800w.jpg 800w, /img/sourdough/knead-3-1600w.jpg 1600w" sizes="(max-width: 640px) 100vw, 800px" alt="Kneading the dough" width="800" height="600">
+      <figcaption>Step 3. Knead for 8 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-fold">
+      <img src="/img/sourdough/fold.jpg" srcset="/img/sourdough/fold-400w.jpg 400w, /img/sourdough/fold-800w.jpg 800w, /img/sourdough/fold-1600w.jpg 1600w" sizes="(max-width: 640px) 100vw, 800px" alt="Folding the edges into the middle" width="800" height="600">
+      <figcaption>Step 4. Fold, then rest 20 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-banneton">
+      <img src="/img/sourdough/banneton.jpg" srcset="/img/sourdough/banneton-400w.jpg 400w, /img/sourdough/banneton-800w.jpg 800w, /img/sourdough/banneton-1600w.jpg 1600w" sizes="(max-width: 640px) 100vw, 800px" alt="Dough resting in a floured banneton" width="800" height="600">
+      <figcaption>Step 5. Proof overnight in the fridge.</figcaption>
+    </figure>
+  </div>
+  <p class="step-gallery__count">5 photos</p>
+</div>
+
+--- edit: editor-renames-gallery-id
+kind: id-change, attr-change
+actor: editor
+note: A developer renames the gallery id to shaping-gallery and points the carousel attribute at it.
+---
+<div class="step-gallery" id="shaping-gallery">
+  <h3>Shaping the loaf</h3>
+  <div class="step-gallery__track" data-carousel="shaping-gallery">
+    <figure class="step-photo" sid="sp-knead-1">
+      <img src="/img/sourdough/knead-1.jpg" alt="Kneading the dough" width="800" height="600">
+      <figcaption>Step 3. Knead for 8 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-knead-2">
+      <img src="/img/sourdough/knead-2.jpg" alt="Kneading the dough" width="800" height="600">
+      <figcaption>Step 3. Knead for 8 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-knead-3">
+      <img src="/img/sourdough/knead-3.jpg" alt="Kneading the dough" width="800" height="600">
+      <figcaption>Step 3. Knead for 8 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-fold">
+      <img src="/img/sourdough/fold.jpg" alt="Folding the edges into the middle" width="800" height="600">
+      <figcaption>Step 4. Fold, then rest 20 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-banneton">
+      <img src="/img/sourdough/banneton.jpg" alt="Dough resting in a floured banneton" width="800" height="600">
+      <figcaption>Step 5. Proof overnight in the fridge.</figcaption>
+    </figure>
+  </div>
+  <p class="step-gallery__count">5 photos</p>
+</div>
+
+--- both: rewrite-alt-knead-2 + delete-third-knead-photo
+<div class="step-gallery" id="gallery-sourdough">
+  <h3>Shaping the loaf</h3>
+  <div class="step-gallery__track" data-carousel>
+    <figure class="step-photo" sid="sp-knead-1">
+      <img src="/img/sourdough/knead-1.jpg" alt="Kneading the dough" width="800" height="600">
+      <figcaption>Step 3. Knead for 8 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-knead-2">
+      <img src="/img/sourdough/knead-2.jpg" alt="Pushing the dough away with the heel of the hand" width="800" height="600">
+      <figcaption>Step 3. Knead for 8 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-fold">
+      <img src="/img/sourdough/fold.jpg" alt="Folding the edges into the middle" width="800" height="600">
+      <figcaption>Step 4. Fold, then rest 20 minutes.</figcaption>
+    </figure>
+    <figure class="step-photo" sid="sp-banneton">
+      <img src="/img/sourdough/banneton.jpg" alt="Dough resting in a floured banneton" width="800" height="600">
+      <figcaption>Step 5. Proof overnight in the fridge.</figcaption>
+    </figure>
+  </div>
+  <p class="step-gallery__count">4 photos</p>
+</div>
+
+=== base: travel-album-video-and-map
+context: A travel album page with photo tiles, a video timelapse and an embedded map iframe, where two photos of the same place have the same caption and alt text.
+tags: gallery, figure, hidden-state, video, iframe, identical-text, pretty-printed, long-urls
+
+--- before
+<article class="album">
+  <h2 class="album__title" contenteditable>Lofoten, March</h2>
+  <div class="album__grid">
+    <figure class="tile" sid="m-reine"><img src="/a/lofoten/reine-bridge.jpg" alt="Red cabins at Reine"><figcaption contenteditable>Reine at sunrise</figcaption></figure>
+    <figure class="tile tile--video" sid="m-aurora"><video src="/a/lofoten/aurora-timelapse.mp4" controls muted playsinline poster="/a/lofoten/aurora-poster.jpg"></video><figcaption contenteditable>Aurora over Hamnøy, 20 s timelapse</figcaption></figure>
+    <figure class="tile" sid="m-hamnoy-1"><img src="/a/lofoten/hamnoy-1.jpg" alt="Fishing huts at Hamnøy"><figcaption contenteditable>Hamnøy</figcaption></figure>
+    <figure class="tile" sid="m-hamnoy-2"><img src="/a/lofoten/hamnoy-2.jpg" alt="Fishing huts at Hamnøy"><figcaption contenteditable>Hamnøy</figcaption></figure>
+    <figure class="tile tile--embed" sid="m-map"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=12.95%2C67.85%2C14.65%2C68.35&amp;layer=mapnik" loading="lazy" title="Route map"></iframe><figcaption contenteditable>Our route, Svolvær to Å</figcaption></figure>
+  </div>
+  <footer class="album__foot"><span class="album__count">5 items</span> <button class="album__add">Add photos</button></footer>
+</article>
+
+--- edit: drag-video-to-front
+kind: reorder
+actor: user
+note: Drags the aurora video tile to the first slot; the video element must stay the same node so playback is not reset.
+---
+<article class="album">
+  <h2 class="album__title" contenteditable>Lofoten, March</h2>
+  <div class="album__grid">
+    <figure class="tile tile--video" sid="m-aurora"><video src="/a/lofoten/aurora-timelapse.mp4" controls muted playsinline poster="/a/lofoten/aurora-poster.jpg"></video><figcaption contenteditable>Aurora over Hamnøy, 20 s timelapse</figcaption></figure>
+    <figure class="tile" sid="m-reine"><img src="/a/lofoten/reine-bridge.jpg" alt="Red cabins at Reine"><figcaption contenteditable>Reine at sunrise</figcaption></figure>
+    <figure class="tile" sid="m-hamnoy-1"><img src="/a/lofoten/hamnoy-1.jpg" alt="Fishing huts at Hamnøy"><figcaption contenteditable>Hamnøy</figcaption></figure>
+    <figure class="tile" sid="m-hamnoy-2"><img src="/a/lofoten/hamnoy-2.jpg" alt="Fishing huts at Hamnøy"><figcaption contenteditable>Hamnøy</figcaption></figure>
+    <figure class="tile tile--embed" sid="m-map"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=12.95%2C67.85%2C14.65%2C68.35&amp;layer=mapnik" loading="lazy" title="Route map"></iframe><figcaption contenteditable>Our route, Svolvær to Å</figcaption></figure>
+  </div>
+  <footer class="album__foot"><span class="album__count">5 items</span> <button class="album__add">Add photos</button></footer>
+</article>
+
+--- edit: recaption-second-hamnoy
+kind: text-insert
+actor: user
+note: Types ", the yellow huts" after the second of the two identical "Hamnøy" captions.
+---
+<article class="album">
+  <h2 class="album__title" contenteditable>Lofoten, March</h2>
+  <div class="album__grid">
+    <figure class="tile" sid="m-reine"><img src="/a/lofoten/reine-bridge.jpg" alt="Red cabins at Reine"><figcaption contenteditable>Reine at sunrise</figcaption></figure>
+    <figure class="tile tile--video" sid="m-aurora"><video src="/a/lofoten/aurora-timelapse.mp4" controls muted playsinline poster="/a/lofoten/aurora-poster.jpg"></video><figcaption contenteditable>Aurora over Hamnøy, 20 s timelapse</figcaption></figure>
+    <figure class="tile" sid="m-hamnoy-1"><img src="/a/lofoten/hamnoy-1.jpg" alt="Fishing huts at Hamnøy"><figcaption contenteditable>Hamnøy</figcaption></figure>
+    <figure class="tile" sid="m-hamnoy-2"><img src="/a/lofoten/hamnoy-2.jpg" alt="Fishing huts at Hamnøy"><figcaption contenteditable>Hamnøy, the yellow huts</figcaption></figure>
+    <figure class="tile tile--embed" sid="m-map"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=12.95%2C67.85%2C14.65%2C68.35&amp;layer=mapnik" loading="lazy" title="Route map"></iframe><figcaption contenteditable>Our route, Svolvær to Å</figcaption></figure>
+  </div>
+  <footer class="album__foot"><span class="album__count">5 items</span> <button class="album__add">Add photos</button></footer>
+</article>
+
+--- edit: delete-first-hamnoy
+kind: delete-element, text-edit
+actor: user
+note: In another tab, deletes the first Hamnøy photo; the count shows 4 items.
+---
+<article class="album">
+  <h2 class="album__title" contenteditable>Lofoten, March</h2>
+  <div class="album__grid">
+    <figure class="tile" sid="m-reine"><img src="/a/lofoten/reine-bridge.jpg" alt="Red cabins at Reine"><figcaption contenteditable>Reine at sunrise</figcaption></figure>
+    <figure class="tile tile--video" sid="m-aurora"><video src="/a/lofoten/aurora-timelapse.mp4" controls muted playsinline poster="/a/lofoten/aurora-poster.jpg"></video><figcaption contenteditable>Aurora over Hamnøy, 20 s timelapse</figcaption></figure>
+    <figure class="tile" sid="m-hamnoy-2"><img src="/a/lofoten/hamnoy-2.jpg" alt="Fishing huts at Hamnøy"><figcaption contenteditable>Hamnøy</figcaption></figure>
+    <figure class="tile tile--embed" sid="m-map"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=12.95%2C67.85%2C14.65%2C68.35&amp;layer=mapnik" loading="lazy" title="Route map"></iframe><figcaption contenteditable>Our route, Svolvær to Å</figcaption></figure>
+  </div>
+  <footer class="album__foot"><span class="album__count">4 items</span> <button class="album__add">Add photos</button></footer>
+</article>
+
+--- edit: agent-wraps-tiles-in-list
+kind: wrap, retag, reformat
+actor: agent
+note: An agent turns the grid div into a ul, wraps every figure in an li, and re-indents each figure across several lines.
+---
+<article class="album">
+  <h2 class="album__title" contenteditable>Lofoten, March</h2>
+  <ul class="album__grid">
+    <li>
+      <figure class="tile" sid="m-reine">
+        <img src="/a/lofoten/reine-bridge.jpg" alt="Red cabins at Reine">
+        <figcaption contenteditable>Reine at sunrise</figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure class="tile tile--video" sid="m-aurora">
+        <video src="/a/lofoten/aurora-timelapse.mp4" controls muted playsinline poster="/a/lofoten/aurora-poster.jpg"></video>
+        <figcaption contenteditable>Aurora over Hamnøy, 20 s timelapse</figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure class="tile" sid="m-hamnoy-1">
+        <img src="/a/lofoten/hamnoy-1.jpg" alt="Fishing huts at Hamnøy">
+        <figcaption contenteditable>Hamnøy</figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure class="tile" sid="m-hamnoy-2">
+        <img src="/a/lofoten/hamnoy-2.jpg" alt="Fishing huts at Hamnøy">
+        <figcaption contenteditable>Hamnøy</figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure class="tile tile--embed" sid="m-map">
+        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=12.95%2C67.85%2C14.65%2C68.35&amp;layer=mapnik" loading="lazy" title="Route map"></iframe>
+        <figcaption contenteditable>Our route, Svolvær to Å</figcaption>
+      </figure>
+    </li>
+  </ul>
+  <footer class="album__foot"><span class="album__count">5 items</span> <button class="album__add">Add photos</button></footer>
+</article>
+
+--- edit: editor-loops-video
+kind: attr-change
+actor: editor
+note: The owner edits the source to add loop to the video and point its poster at a new frame.
+---
+<article class="album">
+  <h2 class="album__title" contenteditable>Lofoten, March</h2>
+  <div class="album__grid">
+    <figure class="tile" sid="m-reine"><img src="/a/lofoten/reine-bridge.jpg" alt="Red cabins at Reine"><figcaption contenteditable>Reine at sunrise</figcaption></figure>
+    <figure class="tile tile--video" sid="m-aurora"><video src="/a/lofoten/aurora-timelapse.mp4" controls muted loop playsinline poster="/a/lofoten/aurora-poster-2.jpg"></video><figcaption contenteditable>Aurora over Hamnøy, 20 s timelapse</figcaption></figure>
+    <figure class="tile" sid="m-hamnoy-1"><img src="/a/lofoten/hamnoy-1.jpg" alt="Fishing huts at Hamnøy"><figcaption contenteditable>Hamnøy</figcaption></figure>
+    <figure class="tile" sid="m-hamnoy-2"><img src="/a/lofoten/hamnoy-2.jpg" alt="Fishing huts at Hamnøy"><figcaption contenteditable>Hamnøy</figcaption></figure>
+    <figure class="tile tile--embed" sid="m-map"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=12.95%2C67.85%2C14.65%2C68.35&amp;layer=mapnik" loading="lazy" title="Route map"></iframe><figcaption contenteditable>Our route, Svolvær to Å</figcaption></figure>
+  </div>
+  <footer class="album__foot"><span class="album__count">5 items</span> <button class="album__add">Add photos</button></footer>
+</article>
+
+--- edit: app-marks-video-playing
+kind: class-toggle
+actor: app
+note: When the video starts, the page script adds an is-playing class to its tile.
+---
+<article class="album">
+  <h2 class="album__title" contenteditable>Lofoten, March</h2>
+  <div class="album__grid">
+    <figure class="tile" sid="m-reine"><img src="/a/lofoten/reine-bridge.jpg" alt="Red cabins at Reine"><figcaption contenteditable>Reine at sunrise</figcaption></figure>
+    <figure class="tile tile--video is-playing" sid="m-aurora"><video src="/a/lofoten/aurora-timelapse.mp4" controls muted playsinline poster="/a/lofoten/aurora-poster.jpg"></video><figcaption contenteditable>Aurora over Hamnøy, 20 s timelapse</figcaption></figure>
+    <figure class="tile" sid="m-hamnoy-1"><img src="/a/lofoten/hamnoy-1.jpg" alt="Fishing huts at Hamnøy"><figcaption contenteditable>Hamnøy</figcaption></figure>
+    <figure class="tile" sid="m-hamnoy-2"><img src="/a/lofoten/hamnoy-2.jpg" alt="Fishing huts at Hamnøy"><figcaption contenteditable>Hamnøy</figcaption></figure>
+    <figure class="tile tile--embed" sid="m-map"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=12.95%2C67.85%2C14.65%2C68.35&amp;layer=mapnik" loading="lazy" title="Route map"></iframe><figcaption contenteditable>Our route, Svolvær to Å</figcaption></figure>
+  </div>
+  <footer class="album__foot"><span class="album__count">5 items</span> <button class="album__add">Add photos</button></footer>
+</article>
+
+--- both: drag-video-to-front + recaption-second-hamnoy
+<article class="album">
+  <h2 class="album__title" contenteditable>Lofoten, March</h2>
+  <div class="album__grid">
+    <figure class="tile tile--video" sid="m-aurora"><video src="/a/lofoten/aurora-timelapse.mp4" controls muted playsinline poster="/a/lofoten/aurora-poster.jpg"></video><figcaption contenteditable>Aurora over Hamnøy, 20 s timelapse</figcaption></figure>
+    <figure class="tile" sid="m-reine"><img src="/a/lofoten/reine-bridge.jpg" alt="Red cabins at Reine"><figcaption contenteditable>Reine at sunrise</figcaption></figure>
+    <figure class="tile" sid="m-hamnoy-1"><img src="/a/lofoten/hamnoy-1.jpg" alt="Fishing huts at Hamnøy"><figcaption contenteditable>Hamnøy</figcaption></figure>
+    <figure class="tile" sid="m-hamnoy-2"><img src="/a/lofoten/hamnoy-2.jpg" alt="Fishing huts at Hamnøy"><figcaption contenteditable>Hamnøy, the yellow huts</figcaption></figure>
+    <figure class="tile tile--embed" sid="m-map"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=12.95%2C67.85%2C14.65%2C68.35&amp;layer=mapnik" loading="lazy" title="Route map"></iframe><figcaption contenteditable>Our route, Svolvær to Å</figcaption></figure>
+  </div>
+  <footer class="album__foot"><span class="album__count">5 items</span> <button class="album__add">Add photos</button></footer>
+</article>
+
+=== base: product-thumbnail-strip
+context: Thumbnail strip under a product photo for a two-person tent: seven buttons with images that differ only by the digit in the file name.
+tags: gallery, minimal, near-identical-siblings, flat
+
+--- before
+<nav class="thumbs" aria-label="Tent photos">
+  <button class="thumb" aria-current="true" sid="th-1"><img src="/p/tent-2p/1.webp" alt=""></button>
+  <button class="thumb" sid="th-2"><img src="/p/tent-2p/2.webp" alt=""></button>
+  <button class="thumb" sid="th-3"><img src="/p/tent-2p/3.webp" alt=""></button>
+  <button class="thumb" sid="th-4"><img src="/p/tent-2p/4.webp" alt=""></button>
+  <button class="thumb" sid="th-5"><img src="/p/tent-2p/5.webp" alt=""></button>
+  <button class="thumb" sid="th-6"><img src="/p/tent-2p/6.webp" alt=""></button>
+  <button class="thumb" sid="th-7"><img src="/p/tent-2p/7.webp" alt=""></button>
+</nav>
+
+--- edit: select-third-photo
+kind: attr-change
+actor: user
+note: Clicks the third thumbnail; the script removes aria-current from the first and sets it on the third.
+---
+<nav class="thumbs" aria-label="Tent photos">
+  <button class="thumb" sid="th-1"><img src="/p/tent-2p/1.webp" alt=""></button>
+  <button class="thumb" sid="th-2"><img src="/p/tent-2p/2.webp" alt=""></button>
+  <button class="thumb" aria-current="true" sid="th-3"><img src="/p/tent-2p/3.webp" alt=""></button>
+  <button class="thumb" sid="th-4"><img src="/p/tent-2p/4.webp" alt=""></button>
+  <button class="thumb" sid="th-5"><img src="/p/tent-2p/5.webp" alt=""></button>
+  <button class="thumb" sid="th-6"><img src="/p/tent-2p/6.webp" alt=""></button>
+  <button class="thumb" sid="th-7"><img src="/p/tent-2p/7.webp" alt=""></button>
+</nav>
+
+--- edit: delete-fifth-photo
+kind: delete-element
+actor: user
+note: The shop owner deletes the fifth photo from the product.
+---
+<nav class="thumbs" aria-label="Tent photos">
+  <button class="thumb" aria-current="true" sid="th-1"><img src="/p/tent-2p/1.webp" alt=""></button>
+  <button class="thumb" sid="th-2"><img src="/p/tent-2p/2.webp" alt=""></button>
+  <button class="thumb" sid="th-3"><img src="/p/tent-2p/3.webp" alt=""></button>
+  <button class="thumb" sid="th-4"><img src="/p/tent-2p/4.webp" alt=""></button>
+  <button class="thumb" sid="th-6"><img src="/p/tent-2p/6.webp" alt=""></button>
+  <button class="thumb" sid="th-7"><img src="/p/tent-2p/7.webp" alt=""></button>
+</nav>
+
+--- edit: duplicate-second-photo
+kind: duplicate
+actor: user
+note: Uses "Duplicate" on the second photo, which puts an identical thumbnail right after it.
+---
+<nav class="thumbs" aria-label="Tent photos">
+  <button class="thumb" aria-current="true" sid="th-1"><img src="/p/tent-2p/1.webp" alt=""></button>
+  <button class="thumb" sid="th-2"><img src="/p/tent-2p/2.webp" alt=""></button>
+  <button class="thumb" sid="th-2-copy"><img src="/p/tent-2p/2.webp" alt=""></button>
+  <button class="thumb" sid="th-3"><img src="/p/tent-2p/3.webp" alt=""></button>
+  <button class="thumb" sid="th-4"><img src="/p/tent-2p/4.webp" alt=""></button>
+  <button class="thumb" sid="th-5"><img src="/p/tent-2p/5.webp" alt=""></button>
+  <button class="thumb" sid="th-6"><img src="/p/tent-2p/6.webp" alt=""></button>
+  <button class="thumb" sid="th-7"><img src="/p/tent-2p/7.webp" alt=""></button>
+</nav>
+
+--- edit: move-seventh-to-front
+kind: reorder
+actor: user
+note: Drags the seventh thumbnail to the front of the strip.
+---
+<nav class="thumbs" aria-label="Tent photos">
+  <button class="thumb" sid="th-7"><img src="/p/tent-2p/7.webp" alt=""></button>
+  <button class="thumb" aria-current="true" sid="th-1"><img src="/p/tent-2p/1.webp" alt=""></button>
+  <button class="thumb" sid="th-2"><img src="/p/tent-2p/2.webp" alt=""></button>
+  <button class="thumb" sid="th-3"><img src="/p/tent-2p/3.webp" alt=""></button>
+  <button class="thumb" sid="th-4"><img src="/p/tent-2p/4.webp" alt=""></button>
+  <button class="thumb" sid="th-5"><img src="/p/tent-2p/5.webp" alt=""></button>
+  <button class="thumb" sid="th-6"><img src="/p/tent-2p/6.webp" alt=""></button>
+</nav>
+
+--- edit: app-lazy-decoding
+kind: attr-change
+actor: app
+note: The image script adds loading="lazy" and decoding="async" to every thumbnail image.
+---
+<nav class="thumbs" aria-label="Tent photos">
+  <button class="thumb" aria-current="true" sid="th-1"><img src="/p/tent-2p/1.webp" alt="" loading="lazy" decoding="async"></button>
+  <button class="thumb" sid="th-2"><img src="/p/tent-2p/2.webp" alt="" loading="lazy" decoding="async"></button>
+  <button class="thumb" sid="th-3"><img src="/p/tent-2p/3.webp" alt="" loading="lazy" decoding="async"></button>
+  <button class="thumb" sid="th-4"><img src="/p/tent-2p/4.webp" alt="" loading="lazy" decoding="async"></button>
+  <button class="thumb" sid="th-5"><img src="/p/tent-2p/5.webp" alt="" loading="lazy" decoding="async"></button>
+  <button class="thumb" sid="th-6"><img src="/p/tent-2p/6.webp" alt="" loading="lazy" decoding="async"></button>
+  <button class="thumb" sid="th-7"><img src="/p/tent-2p/7.webp" alt="" loading="lazy" decoding="async"></button>
+</nav>
+
+--- edit: editor-new-photo-folder
+kind: attr-change
+actor: editor
+note: A find-and-replace moves every image to the tent-2p-v2 folder.
+---
+<nav class="thumbs" aria-label="Tent photos">
+  <button class="thumb" aria-current="true" sid="th-1"><img src="/p/tent-2p-v2/1.webp" alt=""></button>
+  <button class="thumb" sid="th-2"><img src="/p/tent-2p-v2/2.webp" alt=""></button>
+  <button class="thumb" sid="th-3"><img src="/p/tent-2p-v2/3.webp" alt=""></button>
+  <button class="thumb" sid="th-4"><img src="/p/tent-2p-v2/4.webp" alt=""></button>
+  <button class="thumb" sid="th-5"><img src="/p/tent-2p-v2/5.webp" alt=""></button>
+  <button class="thumb" sid="th-6"><img src="/p/tent-2p-v2/6.webp" alt=""></button>
+  <button class="thumb" sid="th-7"><img src="/p/tent-2p-v2/7.webp" alt=""></button>
+</nav>
+
+--- both: select-third-photo + delete-fifth-photo
+<nav class="thumbs" aria-label="Tent photos">
+  <button class="thumb" sid="th-1"><img src="/p/tent-2p/1.webp" alt=""></button>
+  <button class="thumb" sid="th-2"><img src="/p/tent-2p/2.webp" alt=""></button>
+  <button class="thumb" aria-current="true" sid="th-3"><img src="/p/tent-2p/3.webp" alt=""></button>
+  <button class="thumb" sid="th-4"><img src="/p/tent-2p/4.webp" alt=""></button>
+  <button class="thumb" sid="th-6"><img src="/p/tent-2p/6.webp" alt=""></button>
+  <button class="thumb" sid="th-7"><img src="/p/tent-2p/7.webp" alt=""></button>
+</nav>

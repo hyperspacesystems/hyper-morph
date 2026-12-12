@@ -1,0 +1,388 @@
+=== base: chrome-packing-note
+context: A small notes app whose editor is a contenteditable div, shown as Chrome leaves it: one div per line, empty lines as div with br, nbsp, b, i and a styled span. No ids.
+tags: contenteditable, chrome, identical-siblings, inline-formatting, nbsp, compact
+
+--- before
+<main class="note-app" sid="app">
+  <header class="note-head" sid="head"><span class="saved">Saved</span></header>
+  <section class="note" sid="note">
+    <div class="editor" contenteditable="true" sid="editor"><div sid="l1"><b>Packing for the Lisbon trip</b></div><div sid="l2"><br></div><div sid="l3">Passport and the printed booking&nbsp;&nbsp;confirmation</div><div sid="l4">Phone charger (<i>the long one</i>)</div><div sid="l5"><span style="color: rgb(220, 38, 38);">Do NOT forget the adapter</span></div><div sid="l6"><br></div><div sid="l7">Flight lands 14:20, Alfama apartment check-in after 16:00</div></div>
+  </section>
+  <footer class="note-foot" sid="foot"><span class="words">29 words</span></footer>
+</main>
+
+--- edit: retime-flight
+kind: text-edit
+actor: user
+note: Changes the landing time from 14:20 to 14:35 in the last line.
+---
+<main class="note-app" sid="app">
+  <header class="note-head" sid="head"><span class="saved">Saved</span></header>
+  <section class="note" sid="note">
+    <div class="editor" contenteditable="true" sid="editor"><div sid="l1"><b>Packing for the Lisbon trip</b></div><div sid="l2"><br></div><div sid="l3">Passport and the printed booking&nbsp;&nbsp;confirmation</div><div sid="l4">Phone charger (<i>the long one</i>)</div><div sid="l5"><span style="color: rgb(220, 38, 38);">Do NOT forget the adapter</span></div><div sid="l6"><br></div><div sid="l7">Flight lands 14:35, Alfama apartment check-in after 16:00</div></div>
+  </section>
+  <footer class="note-foot" sid="foot"><span class="words">29 words</span></footer>
+</main>
+
+--- edit: enter-inside-italic
+kind: split-block
+actor: user
+note: Presses Enter in the middle of the italic text. Chrome splits the line and clones the italic into the new line, turning the leading space into nbsp.
+---
+<main class="note-app" sid="app">
+  <header class="note-head" sid="head"><span class="saved">Saved</span></header>
+  <section class="note" sid="note">
+    <div class="editor" contenteditable="true" sid="editor"><div sid="l1"><b>Packing for the Lisbon trip</b></div><div sid="l2"><br></div><div sid="l3">Passport and the printed booking&nbsp;&nbsp;confirmation</div><div sid="l4">Phone charger (<i>the</i></div><div sid="l4b"><i>&nbsp;long one</i>)</div><div sid="l5"><span style="color: rgb(220, 38, 38);">Do NOT forget the adapter</span></div><div sid="l6"><br></div><div sid="l7">Flight lands 14:20, Alfama apartment check-in after 16:00</div></div>
+  </section>
+  <footer class="note-foot" sid="foot"><span class="words">29 words</span></footer>
+</main>
+
+--- edit: bold-printed-booking
+kind: format-inline
+actor: user
+note: Selects "printed booking" in the third line and presses bold.
+---
+<main class="note-app" sid="app">
+  <header class="note-head" sid="head"><span class="saved">Saved</span></header>
+  <section class="note" sid="note">
+    <div class="editor" contenteditable="true" sid="editor"><div sid="l1"><b>Packing for the Lisbon trip</b></div><div sid="l2"><br></div><div sid="l3">Passport and the <b>printed booking</b>&nbsp;&nbsp;confirmation</div><div sid="l4">Phone charger (<i>the long one</i>)</div><div sid="l5"><span style="color: rgb(220, 38, 38);">Do NOT forget the adapter</span></div><div sid="l6"><br></div><div sid="l7">Flight lands 14:20, Alfama apartment check-in after 16:00</div></div>
+  </section>
+  <footer class="note-foot" sid="foot"><span class="words">29 words</span></footer>
+</main>
+
+--- edit: delete-second-blank-line
+kind: delete-element
+actor: user
+note: Backspaces away the empty line above the flight line. The two empty lines in this note look the same.
+---
+<main class="note-app" sid="app">
+  <header class="note-head" sid="head"><span class="saved">Saved</span></header>
+  <section class="note" sid="note">
+    <div class="editor" contenteditable="true" sid="editor"><div sid="l1"><b>Packing for the Lisbon trip</b></div><div sid="l2"><br></div><div sid="l3">Passport and the printed booking&nbsp;&nbsp;confirmation</div><div sid="l4">Phone charger (<i>the long one</i>)</div><div sid="l5"><span style="color: rgb(220, 38, 38);">Do NOT forget the adapter</span></div><div sid="l7">Flight lands 14:20, Alfama apartment check-in after 16:00</div></div>
+  </section>
+  <footer class="note-foot" sid="foot"><span class="words">29 words</span></footer>
+</main>
+
+--- edit: autosave-tick
+kind: text-edit, class-toggle
+actor: app
+note: The app starts saving: the status label changes from "Saved" to "Saving…" and gets a second class.
+---
+<main class="note-app" sid="app">
+  <header class="note-head" sid="head"><span class="saved saving">Saving…</span></header>
+  <section class="note" sid="note">
+    <div class="editor" contenteditable="true" sid="editor"><div sid="l1"><b>Packing for the Lisbon trip</b></div><div sid="l2"><br></div><div sid="l3">Passport and the printed booking&nbsp;&nbsp;confirmation</div><div sid="l4">Phone charger (<i>the long one</i>)</div><div sid="l5"><span style="color: rgb(220, 38, 38);">Do NOT forget the adapter</span></div><div sid="l6"><br></div><div sid="l7">Flight lands 14:20, Alfama apartment check-in after 16:00</div></div>
+  </section>
+  <footer class="note-foot" sid="foot"><span class="words">29 words</span></footer>
+</main>
+
+--- edit: agent-normalize-note
+kind: replace-subtree, retag, restructure
+actor: agent
+note: An AI agent rewrites the editor content as clean markup: the first line becomes a heading, the three packing lines a bullet list, the last line a paragraph, and the empty lines disappear.
+---
+<main class="note-app" sid="app">
+  <header class="note-head" sid="head"><span class="saved">Saved</span></header>
+  <section class="note" sid="note">
+    <div class="editor" contenteditable="true" sid="editor"><h2 sid="l1">Packing for the Lisbon trip</h2><ul><li sid="l3">Passport and the printed booking confirmation</li><li sid="l4">Phone charger (<em>the long one</em>)</li><li sid="l5"><strong class="warn">Do NOT forget the adapter</strong></li></ul><p sid="l7">Flight lands 14:20, Alfama apartment check-in after 16:00</p></div>
+  </section>
+  <footer class="note-foot" sid="foot"><span class="words">29 words</span></footer>
+</main>
+
+--- both: retime-flight + bold-printed-booking
+<main class="note-app" sid="app">
+  <header class="note-head" sid="head"><span class="saved">Saved</span></header>
+  <section class="note" sid="note">
+    <div class="editor" contenteditable="true" sid="editor"><div sid="l1"><b>Packing for the Lisbon trip</b></div><div sid="l2"><br></div><div sid="l3">Passport and the <b>printed booking</b>&nbsp;&nbsp;confirmation</div><div sid="l4">Phone charger (<i>the long one</i>)</div><div sid="l5"><span style="color: rgb(220, 38, 38);">Do NOT forget the adapter</span></div><div sid="l6"><br></div><div sid="l7">Flight lands 14:35, Alfama apartment check-in after 16:00</div></div>
+  </section>
+  <footer class="note-foot" sid="foot"><span class="words">29 words</span></footer>
+</main>
+
+=== base: safari-reply-draft
+context: An email compose box: To and Subject inputs above a contenteditable body, as Safari leaves it with a styled span on every line and a font tag. No ids.
+tags: contenteditable, safari, forms, identical-siblings, span-style, font-tag
+
+--- before
+<div class="compose" sid="compose">
+  <div class="compose-head" sid="head"><label>To <input type="text" value="june@brightwater-dental.example"></label><label>Subject <input type="text" value="Re: Thursday appointment" sid="subject"></label></div>
+  <div class="body" contenteditable="true" sid="body"><div sid="g1"><span style="font-family: Helvetica; font-size: 14px;">Hi June,</span></div><div sid="g2"><br></div><div sid="g3"><span style="font-family: Helvetica; font-size: 14px;">Thanks for the reminder. I can make <b>Thursday at 9:30</b> but would need to leave by 10:15.</span></div><div sid="g4"><br></div><div sid="g5"><span style="font-family: Helvetica; font-size: 14px;">Could we also move my follow-up to the week of the 24th? </span><font color="#888888">(I'm travelling the week before.)</font></div><div sid="g6"><br></div><div sid="g7"><span style="font-family: Helvetica; font-size: 14px;">Best,<br>Maya</span></div></div>
+  <div class="compose-foot" sid="foot"><button type="button">Send</button><span class="draft">Draft saved</span></div>
+</div>
+
+--- edit: extend-subject
+kind: form-state
+actor: user
+note: Types more words after the subject: "and follow-up". The app writes the new value into the input.
+---
+<div class="compose" sid="compose">
+  <div class="compose-head" sid="head"><label>To <input type="text" value="june@brightwater-dental.example"></label><label>Subject <input type="text" value="Re: Thursday appointment and follow-up" sid="subject"></label></div>
+  <div class="body" contenteditable="true" sid="body"><div sid="g1"><span style="font-family: Helvetica; font-size: 14px;">Hi June,</span></div><div sid="g2"><br></div><div sid="g3"><span style="font-family: Helvetica; font-size: 14px;">Thanks for the reminder. I can make <b>Thursday at 9:30</b> but would need to leave by 10:15.</span></div><div sid="g4"><br></div><div sid="g5"><span style="font-family: Helvetica; font-size: 14px;">Could we also move my follow-up to the week of the 24th? </span><font color="#888888">(I'm travelling the week before.)</font></div><div sid="g6"><br></div><div sid="g7"><span style="font-family: Helvetica; font-size: 14px;">Best,<br>Maya</span></div></div>
+  <div class="compose-foot" sid="foot"><button type="button">Send</button><span class="draft">Draft saved</span></div>
+</div>
+
+--- edit: change-leave-time
+kind: text-edit
+actor: user
+note: Changes "leave by 10:15" to "leave by 10:00" in the third line.
+---
+<div class="compose" sid="compose">
+  <div class="compose-head" sid="head"><label>To <input type="text" value="june@brightwater-dental.example"></label><label>Subject <input type="text" value="Re: Thursday appointment" sid="subject"></label></div>
+  <div class="body" contenteditable="true" sid="body"><div sid="g1"><span style="font-family: Helvetica; font-size: 14px;">Hi June,</span></div><div sid="g2"><br></div><div sid="g3"><span style="font-family: Helvetica; font-size: 14px;">Thanks for the reminder. I can make <b>Thursday at 9:30</b> but would need to leave by 10:00.</span></div><div sid="g4"><br></div><div sid="g5"><span style="font-family: Helvetica; font-size: 14px;">Could we also move my follow-up to the week of the 24th? </span><font color="#888888">(I'm travelling the week before.)</font></div><div sid="g6"><br></div><div sid="g7"><span style="font-family: Helvetica; font-size: 14px;">Best,<br>Maya</span></div></div>
+  <div class="compose-foot" sid="foot"><button type="button">Send</button><span class="draft">Draft saved</span></div>
+</div>
+
+--- edit: remove-middle-blank-line
+kind: delete-element
+actor: user
+note: Deletes the empty line between the thanks line and the follow-up line. All three empty lines look alike.
+---
+<div class="compose" sid="compose">
+  <div class="compose-head" sid="head"><label>To <input type="text" value="june@brightwater-dental.example"></label><label>Subject <input type="text" value="Re: Thursday appointment" sid="subject"></label></div>
+  <div class="body" contenteditable="true" sid="body"><div sid="g1"><span style="font-family: Helvetica; font-size: 14px;">Hi June,</span></div><div sid="g2"><br></div><div sid="g3"><span style="font-family: Helvetica; font-size: 14px;">Thanks for the reminder. I can make <b>Thursday at 9:30</b> but would need to leave by 10:15.</span></div><div sid="g5"><span style="font-family: Helvetica; font-size: 14px;">Could we also move my follow-up to the week of the 24th? </span><font color="#888888">(I'm travelling the week before.)</font></div><div sid="g6"><br></div><div sid="g7"><span style="font-family: Helvetica; font-size: 14px;">Best,<br>Maya</span></div></div>
+  <div class="compose-foot" sid="foot"><button type="button">Send</button><span class="draft">Draft saved</span></div>
+</div>
+
+--- edit: add-second-option
+kind: text-insert
+actor: user
+note: Types a second option at the end of the follow-up line: "Otherwise the 17th works for me."
+---
+<div class="compose" sid="compose">
+  <div class="compose-head" sid="head"><label>To <input type="text" value="june@brightwater-dental.example"></label><label>Subject <input type="text" value="Re: Thursday appointment" sid="subject"></label></div>
+  <div class="body" contenteditable="true" sid="body"><div sid="g1"><span style="font-family: Helvetica; font-size: 14px;">Hi June,</span></div><div sid="g2"><br></div><div sid="g3"><span style="font-family: Helvetica; font-size: 14px;">Thanks for the reminder. I can make <b>Thursday at 9:30</b> but would need to leave by 10:15.</span></div><div sid="g4"><br></div><div sid="g5"><span style="font-family: Helvetica; font-size: 14px;">Could we also move my follow-up to the week of the 24th? Otherwise the 17th works for me. </span><font color="#888888">(I'm travelling the week before.)</font></div><div sid="g6"><br></div><div sid="g7"><span style="font-family: Helvetica; font-size: 14px;">Best,<br>Maya</span></div></div>
+  <div class="compose-foot" sid="foot"><button type="button">Send</button><span class="draft">Draft saved</span></div>
+</div>
+
+--- edit: agent-plain-paragraphs
+kind: replace-subtree, retag, restructure
+actor: agent
+note: An AI agent rewrites the body as plain paragraphs: the styled spans and the font tag disappear, b becomes strong and the empty lines are dropped.
+---
+<div class="compose" sid="compose">
+  <div class="compose-head" sid="head"><label>To <input type="text" value="june@brightwater-dental.example"></label><label>Subject <input type="text" value="Re: Thursday appointment" sid="subject"></label></div>
+  <div class="body" contenteditable="true" sid="body"><p sid="g1">Hi June,</p><p sid="g3">Thanks for the reminder. I can make <strong>Thursday at 9:30</strong> but would need to leave by 10:15.</p><p sid="g5">Could we also move my follow-up to the week of the 24th? <span class="aside">(I'm travelling the week before.)</span></p><p sid="g7">Best,<br>Maya</p></div>
+  <div class="compose-foot" sid="foot"><button type="button">Send</button><span class="draft">Draft saved</span></div>
+</div>
+
+--- edit: editor-drop-inline-styles
+kind: attr-change
+actor: editor
+note: A person strips the repeated inline font styles from the file with find and replace.
+---
+<div class="compose" sid="compose">
+  <div class="compose-head" sid="head"><label>To <input type="text" value="june@brightwater-dental.example"></label><label>Subject <input type="text" value="Re: Thursday appointment" sid="subject"></label></div>
+  <div class="body" contenteditable="true" sid="body"><div sid="g1"><span>Hi June,</span></div><div sid="g2"><br></div><div sid="g3"><span>Thanks for the reminder. I can make <b>Thursday at 9:30</b> but would need to leave by 10:15.</span></div><div sid="g4"><br></div><div sid="g5"><span>Could we also move my follow-up to the week of the 24th? </span><font color="#888888">(I'm travelling the week before.)</font></div><div sid="g6"><br></div><div sid="g7"><span>Best,<br>Maya</span></div></div>
+  <div class="compose-foot" sid="foot"><button type="button">Send</button><span class="draft">Draft saved</span></div>
+</div>
+
+--- both: extend-subject + change-leave-time
+<div class="compose" sid="compose">
+  <div class="compose-head" sid="head"><label>To <input type="text" value="june@brightwater-dental.example"></label><label>Subject <input type="text" value="Re: Thursday appointment and follow-up" sid="subject"></label></div>
+  <div class="body" contenteditable="true" sid="body"><div sid="g1"><span style="font-family: Helvetica; font-size: 14px;">Hi June,</span></div><div sid="g2"><br></div><div sid="g3"><span style="font-family: Helvetica; font-size: 14px;">Thanks for the reminder. I can make <b>Thursday at 9:30</b> but would need to leave by 10:00.</span></div><div sid="g4"><br></div><div sid="g5"><span style="font-family: Helvetica; font-size: 14px;">Could we also move my follow-up to the week of the 24th? </span><font color="#888888">(I'm travelling the week before.)</font></div><div sid="g6"><br></div><div sid="g7"><span style="font-family: Helvetica; font-size: 14px;">Best,<br>Maya</span></div></div>
+  <div class="compose-foot" sid="foot"><button type="button">Send</button><span class="draft">Draft saved</span></div>
+</div>
+
+=== base: firefox-faq-draft
+context: A help-centre FAQ being written in a contenteditable area, as Firefox leaves it: headings and paragraphs, trailing br at the end of each paragraph, nbsp and inline b and i. No ids.
+tags: contenteditable, firefox, trailing-br, nbsp, inline-formatting, compact
+
+--- before
+<section class="cms" sid="cms">
+  <div class="toolbar" sid="toolbar"><button type="button" title="Bold"><b>B</b></button><button type="button" title="Italic"><i>I</i></button></div>
+  <div class="area" contenteditable sid="area"><h3 sid="q1">How do I reset my password?</h3><p sid="a1">Open <b>Settings</b>, choose <i>Security</i> and press &quot;Reset password&quot;. We email you a link that works for&nbsp;one hour.<br></p><h3 sid="q2">Can I change my username?</h3><p sid="a2">Not yet. Usernames are permanent, but you can change your <b>display name</b> at any time.<br></p><h3 sid="q3">Where are my invoices?</h3><p sid="a3">Under <b>Billing</b>, then <i>History</i>.&nbsp; Invoices older than 24 months are available on request.<br></p></div>
+</section>
+
+--- edit: backspace-q2-into-a1
+kind: join-block
+actor: user
+note: Presses Backspace at the start of the second question. Firefox pulls the heading text up into the end of the first answer.
+---
+<section class="cms" sid="cms">
+  <div class="toolbar" sid="toolbar"><button type="button" title="Bold"><b>B</b></button><button type="button" title="Italic"><i>I</i></button></div>
+  <div class="area" contenteditable sid="area"><h3 sid="q1">How do I reset my password?</h3><p sid="a1">Open <b>Settings</b>, choose <i>Security</i> and press &quot;Reset password&quot;. We email you a link that works for&nbsp;one hour.Can I change my username?</p><p sid="a2">Not yet. Usernames are permanent, but you can change your <b>display name</b> at any time.<br></p><h3 sid="q3">Where are my invoices?</h3><p sid="a3">Under <b>Billing</b>, then <i>History</i>.&nbsp; Invoices older than 24 months are available on request.<br></p></div>
+</section>
+
+--- edit: bold-reset-label
+kind: format-inline
+actor: user
+note: Selects the quoted words "Reset password" in the first answer and makes them bold.
+---
+<section class="cms" sid="cms">
+  <div class="toolbar" sid="toolbar"><button type="button" title="Bold"><b>B</b></button><button type="button" title="Italic"><i>I</i></button></div>
+  <div class="area" contenteditable sid="area"><h3 sid="q1">How do I reset my password?</h3><p sid="a1">Open <b>Settings</b>, choose <i>Security</i> and press &quot;<b>Reset password</b>&quot;. We email you a link that works for&nbsp;one hour.<br></p><h3 sid="q2">Can I change my username?</h3><p sid="a2">Not yet. Usernames are permanent, but you can change your <b>display name</b> at any time.<br></p><h3 sid="q3">Where are my invoices?</h3><p sid="a3">Under <b>Billing</b>, then <i>History</i>.&nbsp; Invoices older than 24 months are available on request.<br></p></div>
+</section>
+
+--- edit: enter-after-not-yet
+kind: split-block
+actor: user
+note: Presses Enter after "Not yet." in the second answer, which makes the rest of the answer a new paragraph.
+---
+<section class="cms" sid="cms">
+  <div class="toolbar" sid="toolbar"><button type="button" title="Bold"><b>B</b></button><button type="button" title="Italic"><i>I</i></button></div>
+  <div class="area" contenteditable sid="area"><h3 sid="q1">How do I reset my password?</h3><p sid="a1">Open <b>Settings</b>, choose <i>Security</i> and press &quot;Reset password&quot;. We email you a link that works for&nbsp;one hour.<br></p><h3 sid="q2">Can I change my username?</h3><p sid="a2">Not yet.</p><p sid="a2b">Usernames are permanent, but you can change your <b>display name</b> at any time.<br></p><h3 sid="q3">Where are my invoices?</h3><p sid="a3">Under <b>Billing</b>, then <i>History</i>.&nbsp; Invoices older than 24 months are available on request.<br></p></div>
+</section>
+
+--- edit: agent-faq-disclosures
+kind: restructure, wrap, retag, delete-element
+actor: agent
+note: An AI agent turns each question and answer into a details block with the question as its summary, and removes the trailing br tags.
+---
+<section class="cms" sid="cms">
+  <div class="toolbar" sid="toolbar"><button type="button" title="Bold"><b>B</b></button><button type="button" title="Italic"><i>I</i></button></div>
+  <div class="area" contenteditable sid="area"><details sid="d-q1"><summary sid="q1">How do I reset my password?</summary><p sid="a1">Open <b>Settings</b>, choose <i>Security</i> and press &quot;Reset password&quot;. We email you a link that works for&nbsp;one hour.</p></details><details sid="d-q2"><summary sid="q2">Can I change my username?</summary><p sid="a2">Not yet. Usernames are permanent, but you can change your <b>display name</b> at any time.</p></details><details sid="d-q3"><summary sid="q3">Where are my invoices?</summary><p sid="a3">Under <b>Billing</b>, then <i>History</i>.&nbsp; Invoices older than 24 months are available on request.</p></details></div>
+</section>
+
+--- edit: editor-nbsp-to-space
+kind: text-edit
+actor: editor
+note: A person replaces the non-breaking spaces with normal ones: one in "for one hour", and one after the full stop in the invoices answer.
+---
+<section class="cms" sid="cms">
+  <div class="toolbar" sid="toolbar"><button type="button" title="Bold"><b>B</b></button><button type="button" title="Italic"><i>I</i></button></div>
+  <div class="area" contenteditable sid="area"><h3 sid="q1">How do I reset my password?</h3><p sid="a1">Open <b>Settings</b>, choose <i>Security</i> and press &quot;Reset password&quot;. We email you a link that works for one hour.<br></p><h3 sid="q2">Can I change my username?</h3><p sid="a2">Not yet. Usernames are permanent, but you can change your <b>display name</b> at any time.<br></p><h3 sid="q3">Where are my invoices?</h3><p sid="a3">Under <b>Billing</b>, then <i>History</i>. Invoices older than 24 months are available on request.<br></p></div>
+</section>
+
+--- edit: drag-invoices-to-top
+kind: reorder
+actor: user
+note: Selects the invoices question with its answer and drags both above the first question.
+---
+<section class="cms" sid="cms">
+  <div class="toolbar" sid="toolbar"><button type="button" title="Bold"><b>B</b></button><button type="button" title="Italic"><i>I</i></button></div>
+  <div class="area" contenteditable sid="area"><h3 sid="q3">Where are my invoices?</h3><p sid="a3">Under <b>Billing</b>, then <i>History</i>.&nbsp; Invoices older than 24 months are available on request.<br></p><h3 sid="q1">How do I reset my password?</h3><p sid="a1">Open <b>Settings</b>, choose <i>Security</i> and press &quot;Reset password&quot;. We email you a link that works for&nbsp;one hour.<br></p><h3 sid="q2">Can I change my username?</h3><p sid="a2">Not yet. Usernames are permanent, but you can change your <b>display name</b> at any time.<br></p></div>
+</section>
+
+--- both: bold-reset-label + enter-after-not-yet
+<section class="cms" sid="cms">
+  <div class="toolbar" sid="toolbar"><button type="button" title="Bold"><b>B</b></button><button type="button" title="Italic"><i>I</i></button></div>
+  <div class="area" contenteditable sid="area"><h3 sid="q1">How do I reset my password?</h3><p sid="a1">Open <b>Settings</b>, choose <i>Security</i> and press &quot;<b>Reset password</b>&quot;. We email you a link that works for&nbsp;one hour.<br></p><h3 sid="q2">Can I change my username?</h3><p sid="a2">Not yet.</p><p sid="a2b">Usernames are permanent, but you can change your <b>display name</b> at any time.<br></p><h3 sid="q3">Where are my invoices?</h3><p sid="a3">Under <b>Billing</b>, then <i>History</i>.&nbsp; Invoices older than 24 months are available on request.<br></p></div>
+</section>
+
+=== base: garage-sale-checklist
+context: A checklist note in a contenteditable body, as Chrome leaves it: bold headings in divs, nested bullet lists, strike-through, a highlight span and an indented blockquote. No ids.
+tags: contenteditable, chrome, nested-lists, compact, inline-style, deep-nesting
+
+--- before
+<div class="notes-page" sid="page">
+  <div class="note-title" contenteditable sid="nt">Garage sale checklist</div>
+  <div class="note-body" contenteditable="true" sid="body"><div sid="c1">Saturday 9am to 2pm, <span style="background-color: rgb(255, 255, 0);">rain date Sunday</span></div><div sid="c2"><br></div><div sid="c3"><b>Before Friday</b></div><ul sid="u1"><li sid="u1a">Price everything with masking tape</li><li sid="u1b">Borrow two folding tables from Hamid</li><li sid="u1c"><strike>Post on the neighbourhood board</strike></li></ul><div sid="c4"><b>On the day</b></div><ul sid="u2"><li sid="u2a">Cash box with $60 in small bills<ul sid="u2a-sub"><li sid="u2a1">Five ones, ten fives, rest in dollars</li></ul></li><li sid="u2b">Sign at the corner of Alder and 5th</li></ul><blockquote style="margin: 0 0 0 40px; border: none; padding: 0px;" sid="bq"><div sid="bq1">Anything unsold goes to the thrift shop on Monday.</div></blockquote></div>
+</div>
+
+--- edit: strike-tables
+kind: format-inline
+actor: user
+note: Selects "Borrow two folding tables from Hamid" and applies strike-through, because it is done.
+---
+<div class="notes-page" sid="page">
+  <div class="note-title" contenteditable sid="nt">Garage sale checklist</div>
+  <div class="note-body" contenteditable="true" sid="body"><div sid="c1">Saturday 9am to 2pm, <span style="background-color: rgb(255, 255, 0);">rain date Sunday</span></div><div sid="c2"><br></div><div sid="c3"><b>Before Friday</b></div><ul sid="u1"><li sid="u1a">Price everything with masking tape</li><li sid="u1b"><strike>Borrow two folding tables from Hamid</strike></li><li sid="u1c"><strike>Post on the neighbourhood board</strike></li></ul><div sid="c4"><b>On the day</b></div><ul sid="u2"><li sid="u2a">Cash box with $60 in small bills<ul sid="u2a-sub"><li sid="u2a1">Five ones, ten fives, rest in dollars</li></ul></li><li sid="u2b">Sign at the corner of Alder and 5th</li></ul><blockquote style="margin: 0 0 0 40px; border: none; padding: 0px;" sid="bq"><div sid="bq1">Anything unsold goes to the thrift shop on Monday.</div></blockquote></div>
+</div>
+
+--- edit: indent-tables-under-price
+kind: restructure
+actor: user
+note: Presses Tab on "Borrow two folding tables" so it becomes a sub-item of the pricing item.
+---
+<div class="notes-page" sid="page">
+  <div class="note-title" contenteditable sid="nt">Garage sale checklist</div>
+  <div class="note-body" contenteditable="true" sid="body"><div sid="c1">Saturday 9am to 2pm, <span style="background-color: rgb(255, 255, 0);">rain date Sunday</span></div><div sid="c2"><br></div><div sid="c3"><b>Before Friday</b></div><ul sid="u1"><li sid="u1a">Price everything with masking tape<ul><li sid="u1b">Borrow two folding tables from Hamid</li></ul></li><li sid="u1c"><strike>Post on the neighbourhood board</strike></li></ul><div sid="c4"><b>On the day</b></div><ul sid="u2"><li sid="u2a">Cash box with $60 in small bills<ul sid="u2a-sub"><li sid="u2a1">Five ones, ten fives, rest in dollars</li></ul></li><li sid="u2b">Sign at the corner of Alder and 5th</li></ul><blockquote style="margin: 0 0 0 40px; border: none; padding: 0px;" sid="bq"><div sid="bq1">Anything unsold goes to the thrift shop on Monday.</div></blockquote></div>
+</div>
+
+--- edit: raise-cash-float
+kind: text-edit
+actor: user
+note: Changes the cash box from $60 to $80.
+---
+<div class="notes-page" sid="page">
+  <div class="note-title" contenteditable sid="nt">Garage sale checklist</div>
+  <div class="note-body" contenteditable="true" sid="body"><div sid="c1">Saturday 9am to 2pm, <span style="background-color: rgb(255, 255, 0);">rain date Sunday</span></div><div sid="c2"><br></div><div sid="c3"><b>Before Friday</b></div><ul sid="u1"><li sid="u1a">Price everything with masking tape</li><li sid="u1b">Borrow two folding tables from Hamid</li><li sid="u1c"><strike>Post on the neighbourhood board</strike></li></ul><div sid="c4"><b>On the day</b></div><ul sid="u2"><li sid="u2a">Cash box with $80 in small bills<ul sid="u2a-sub"><li sid="u2a1">Five ones, ten fives, rest in dollars</li></ul></li><li sid="u2b">Sign at the corner of Alder and 5th</li></ul><blockquote style="margin: 0 0 0 40px; border: none; padding: 0px;" sid="bq"><div sid="bq1">Anything unsold goes to the thrift shop on Monday.</div></blockquote></div>
+</div>
+
+--- edit: delete-blank-line
+kind: delete-element
+actor: user
+note: Backspaces away the empty line under the first line.
+---
+<div class="notes-page" sid="page">
+  <div class="note-title" contenteditable sid="nt">Garage sale checklist</div>
+  <div class="note-body" contenteditable="true" sid="body"><div sid="c1">Saturday 9am to 2pm, <span style="background-color: rgb(255, 255, 0);">rain date Sunday</span></div><div sid="c3"><b>Before Friday</b></div><ul sid="u1"><li sid="u1a">Price everything with masking tape</li><li sid="u1b">Borrow two folding tables from Hamid</li><li sid="u1c"><strike>Post on the neighbourhood board</strike></li></ul><div sid="c4"><b>On the day</b></div><ul sid="u2"><li sid="u2a">Cash box with $60 in small bills<ul sid="u2a-sub"><li sid="u2a1">Five ones, ten fives, rest in dollars</li></ul></li><li sid="u2b">Sign at the corner of Alder and 5th</li></ul><blockquote style="margin: 0 0 0 40px; border: none; padding: 0px;" sid="bq"><div sid="bq1">Anything unsold goes to the thrift shop on Monday.</div></blockquote></div>
+</div>
+
+--- edit: agent-semantic-note
+kind: multi, retag, replace-subtree
+actor: agent
+note: An AI agent replaces the visual formatting with semantic tags: headings, mark, del, a footnote paragraph instead of the indented quote, and no empty line.
+---
+<div class="notes-page" sid="page">
+  <div class="note-title" contenteditable sid="nt">Garage sale checklist</div>
+  <div class="note-body" contenteditable="true" sid="body"><div sid="c1">Saturday 9am to 2pm, <mark>rain date Sunday</mark></div><h3 sid="c3">Before Friday</h3><ul sid="u1"><li sid="u1a">Price everything with masking tape</li><li sid="u1b">Borrow two folding tables from Hamid</li><li sid="u1c"><del>Post on the neighbourhood board</del></li></ul><h3 sid="c4">On the day</h3><ul sid="u2"><li sid="u2a">Cash box with $60 in small bills<ul sid="u2a-sub"><li sid="u2a1">Five ones, ten fives, rest in dollars</li></ul></li><li sid="u2b">Sign at the corner of Alder and 5th</li></ul><p class="footnote" sid="bq">Anything unsold goes to the thrift shop on Monday.</p></div>
+</div>
+
+--- edit: editor-strip-style-attributes
+kind: attr-change
+actor: editor
+note: A person removes every inline style attribute with a regular expression, which leaves a bare span and a bare blockquote.
+---
+<div class="notes-page" sid="page">
+  <div class="note-title" contenteditable sid="nt">Garage sale checklist</div>
+  <div class="note-body" contenteditable="true" sid="body"><div sid="c1">Saturday 9am to 2pm, <span>rain date Sunday</span></div><div sid="c2"><br></div><div sid="c3"><b>Before Friday</b></div><ul sid="u1"><li sid="u1a">Price everything with masking tape</li><li sid="u1b">Borrow two folding tables from Hamid</li><li sid="u1c"><strike>Post on the neighbourhood board</strike></li></ul><div sid="c4"><b>On the day</b></div><ul sid="u2"><li sid="u2a">Cash box with $60 in small bills<ul sid="u2a-sub"><li sid="u2a1">Five ones, ten fives, rest in dollars</li></ul></li><li sid="u2b">Sign at the corner of Alder and 5th</li></ul><blockquote sid="bq"><div sid="bq1">Anything unsold goes to the thrift shop on Monday.</div></blockquote></div>
+</div>
+
+--- both: strike-tables + raise-cash-float
+<div class="notes-page" sid="page">
+  <div class="note-title" contenteditable sid="nt">Garage sale checklist</div>
+  <div class="note-body" contenteditable="true" sid="body"><div sid="c1">Saturday 9am to 2pm, <span style="background-color: rgb(255, 255, 0);">rain date Sunday</span></div><div sid="c2"><br></div><div sid="c3"><b>Before Friday</b></div><ul sid="u1"><li sid="u1a">Price everything with masking tape</li><li sid="u1b"><strike>Borrow two folding tables from Hamid</strike></li><li sid="u1c"><strike>Post on the neighbourhood board</strike></li></ul><div sid="c4"><b>On the day</b></div><ul sid="u2"><li sid="u2a">Cash box with $80 in small bills<ul sid="u2a-sub"><li sid="u2a1">Five ones, ten fives, rest in dollars</li></ul></li><li sid="u2b">Sign at the corner of Alder and 5th</li></ul><blockquote style="margin: 0 0 0 40px; border: none; padding: 0px;" sid="bq"><div sid="bq1">Anything unsold goes to the thrift shop on Monday.</div></blockquote></div>
+</div>
+
+=== base: bakery-release-pasted-from-word
+context: A press release pasted from Word into a contenteditable box: MsoNormal paragraphs, Calibri spans, an o:p tag, and a div inside a font inside a paragraph, which the HTML parser rewrites. No ids.
+tags: contenteditable, word-paste, parser-hostile, font-tag, derived-values
+
+--- before
+<div class="editor-wrap" sid="wrap"><div class="rte" contenteditable="true" sid="rte"><p class="MsoNormal" sid="w1"><b><span style="font-size:14.0pt;font-family:Calibri">FOR IMMEDIATE RELEASE</span></b></p><p class="MsoNormal" sid="w2"><span style="font-family:Calibri">Harlow, 2 December: Northgate Bakery today announced a new home in the old Corn Exchange.<o:p></o:p></span></p><p class="MsoNormal" sid="w3"><font face="Calibri">The bakery will keep its Saturday market stall.<div sid="w3b">Opening day is 14 January.</div></font></p><p class="MsoNormal" sid="w4"><span style="font-family:Calibri"><br></span></p><p class="MsoNormal" sid="w5"><i><span style="font-family:Calibri">Contact: Pia Lund, 01632 960 441</span></i></p></div><div class="rte-status" sid="status">5 paragraphs</div></div>
+
+--- edit: change-date
+kind: text-edit
+actor: user
+note: Changes the dateline from "2 December" to "3 December".
+---
+<div class="editor-wrap" sid="wrap"><div class="rte" contenteditable="true" sid="rte"><p class="MsoNormal" sid="w1"><b><span style="font-size:14.0pt;font-family:Calibri">FOR IMMEDIATE RELEASE</span></b></p><p class="MsoNormal" sid="w2"><span style="font-family:Calibri">Harlow, 3 December: Northgate Bakery today announced a new home in the old Corn Exchange.<o:p></o:p></span></p><p class="MsoNormal" sid="w3"><font face="Calibri">The bakery will keep its Saturday market stall.<div sid="w3b">Opening day is 14 January.</div></font></p><p class="MsoNormal" sid="w4"><span style="font-family:Calibri"><br></span></p><p class="MsoNormal" sid="w5"><i><span style="font-family:Calibri">Contact: Pia Lund, 01632 960 441</span></i></p></div><div class="rte-status" sid="status">5 paragraphs</div></div>
+
+--- edit: delete-blank-paragraph
+kind: delete-element, text-edit
+actor: user
+note: Deletes the empty paragraph before the contact line. The status label counts one paragraph fewer.
+---
+<div class="editor-wrap" sid="wrap"><div class="rte" contenteditable="true" sid="rte"><p class="MsoNormal" sid="w1"><b><span style="font-size:14.0pt;font-family:Calibri">FOR IMMEDIATE RELEASE</span></b></p><p class="MsoNormal" sid="w2"><span style="font-family:Calibri">Harlow, 2 December: Northgate Bakery today announced a new home in the old Corn Exchange.<o:p></o:p></span></p><p class="MsoNormal" sid="w3"><font face="Calibri">The bakery will keep its Saturday market stall.<div sid="w3b">Opening day is 14 January.</div></font></p><p class="MsoNormal" sid="w5"><i><span style="font-family:Calibri">Contact: Pia Lund, 01632 960 441</span></i></p></div><div class="rte-status" sid="status">4 paragraphs</div></div>
+
+--- edit: bold-bakery-name
+kind: format-inline
+actor: user
+note: Selects "Northgate Bakery" in the first sentence and makes it bold.
+---
+<div class="editor-wrap" sid="wrap"><div class="rte" contenteditable="true" sid="rte"><p class="MsoNormal" sid="w1"><b><span style="font-size:14.0pt;font-family:Calibri">FOR IMMEDIATE RELEASE</span></b></p><p class="MsoNormal" sid="w2"><span style="font-family:Calibri">Harlow, 2 December: <b>Northgate Bakery</b> today announced a new home in the old Corn Exchange.<o:p></o:p></span></p><p class="MsoNormal" sid="w3"><font face="Calibri">The bakery will keep its Saturday market stall.<div sid="w3b">Opening day is 14 January.</div></font></p><p class="MsoNormal" sid="w4"><span style="font-family:Calibri"><br></span></p><p class="MsoNormal" sid="w5"><i><span style="font-family:Calibri">Contact: Pia Lund, 01632 960 441</span></i></p></div><div class="rte-status" sid="status">5 paragraphs</div></div>
+
+--- edit: agent-clean-word-paste
+kind: replace-subtree, retag, attr-change, delete-element
+actor: agent
+note: An AI agent cleans the Word paste: it drops the MsoNormal classes, the Calibri spans, the o:p tag and the font tag, and turns the inner div into its own paragraph.
+---
+<div class="editor-wrap" sid="wrap"><div class="rte" contenteditable="true" sid="rte"><p sid="w1"><strong>FOR IMMEDIATE RELEASE</strong></p><p sid="w2">Harlow, 2 December: Northgate Bakery today announced a new home in the old Corn Exchange.</p><p sid="w3">The bakery will keep its Saturday market stall.</p><p sid="w3b">Opening day is 14 January.</p><p sid="w5"><em>Contact: Pia Lund, 01632 960 441</em></p></div><div class="rte-status" sid="status">5 paragraphs</div></div>
+
+--- edit: split-after-announced
+kind: split-block
+actor: user
+note: Presses Enter after the word "announced", in the middle of the first sentence.
+---
+<div class="editor-wrap" sid="wrap"><div class="rte" contenteditable="true" sid="rte"><p class="MsoNormal" sid="w1"><b><span style="font-size:14.0pt;font-family:Calibri">FOR IMMEDIATE RELEASE</span></b></p><p class="MsoNormal" sid="w2"><span style="font-family:Calibri">Harlow, 2 December: Northgate Bakery today announced</span></p><p class="MsoNormal" sid="w2b"><span style="font-family:Calibri">a new home in the old Corn Exchange.<o:p></o:p></span></p><p class="MsoNormal" sid="w3"><font face="Calibri">The bakery will keep its Saturday market stall.<div sid="w3b">Opening day is 14 January.</div></font></p><p class="MsoNormal" sid="w4"><span style="font-family:Calibri"><br></span></p><p class="MsoNormal" sid="w5"><i><span style="font-family:Calibri">Contact: Pia Lund, 01632 960 441</span></i></p></div><div class="rte-status" sid="status">5 paragraphs</div></div>
+
+--- edit: editor-sentence-case-heading
+kind: text-edit
+actor: editor
+note: A person changes the all-caps first line to sentence case.
+---
+<div class="editor-wrap" sid="wrap"><div class="rte" contenteditable="true" sid="rte"><p class="MsoNormal" sid="w1"><b><span style="font-size:14.0pt;font-family:Calibri">For immediate release</span></b></p><p class="MsoNormal" sid="w2"><span style="font-family:Calibri">Harlow, 2 December: Northgate Bakery today announced a new home in the old Corn Exchange.<o:p></o:p></span></p><p class="MsoNormal" sid="w3"><font face="Calibri">The bakery will keep its Saturday market stall.<div sid="w3b">Opening day is 14 January.</div></font></p><p class="MsoNormal" sid="w4"><span style="font-family:Calibri"><br></span></p><p class="MsoNormal" sid="w5"><i><span style="font-family:Calibri">Contact: Pia Lund, 01632 960 441</span></i></p></div><div class="rte-status" sid="status">5 paragraphs</div></div>
+
+--- both: change-date + bold-bakery-name
+<div class="editor-wrap" sid="wrap"><div class="rte" contenteditable="true" sid="rte"><p class="MsoNormal" sid="w1"><b><span style="font-size:14.0pt;font-family:Calibri">FOR IMMEDIATE RELEASE</span></b></p><p class="MsoNormal" sid="w2"><span style="font-family:Calibri">Harlow, 3 December: <b>Northgate Bakery</b> today announced a new home in the old Corn Exchange.<o:p></o:p></span></p><p class="MsoNormal" sid="w3"><font face="Calibri">The bakery will keep its Saturday market stall.<div sid="w3b">Opening day is 14 January.</div></font></p><p class="MsoNormal" sid="w4"><span style="font-family:Calibri"><br></span></p><p class="MsoNormal" sid="w5"><i><span style="font-family:Calibri">Contact: Pia Lund, 01632 960 441</span></i></p></div><div class="rte-status" sid="status">5 paragraphs</div></div>
+

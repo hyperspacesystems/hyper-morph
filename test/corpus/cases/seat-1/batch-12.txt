@@ -1,0 +1,776 @@
+=== base: kitchen-scene-screenplay
+context: A screenplay scene in an editor where every line is a div with a class for its type: scene heading, action, character, parenthetical, dialogue and transition. Two dialogue blocks are identical. No ids.
+tags: line-oriented, screenplay, identical-siblings, repeated-text, pretty-printed
+
+--- before
+<main class="editor" sid="main">
+  <section class="screenplay" sid="script">
+    <div class="sp-scene" sid="scene">INT. KITCHEN - NIGHT</div>
+    <div class="sp-action" sid="a1">Rain on the window. MARA, thirties, sits at the table with a cold cup of tea. JONAH enters, soaked.</div>
+    <div class="sp-dialogue" sid="d1">
+      <div class="sp-char">JONAH</div>
+      <div class="sp-line" sid="d1-l1">You waited up.</div>
+    </div>
+    <div class="sp-dialogue" sid="d2">
+      <div class="sp-char">MARA</div>
+      <div class="sp-paren">(beat)</div>
+      <div class="sp-line" sid="d2-l1">Yes.</div>
+    </div>
+    <div class="sp-dialogue" sid="d3">
+      <div class="sp-char">JONAH</div>
+      <div class="sp-line" sid="d3-l1">All night?</div>
+    </div>
+    <div class="sp-dialogue" sid="d4">
+      <div class="sp-char">MARA</div>
+      <div class="sp-paren">(beat)</div>
+      <div class="sp-line" sid="d4-l1">Yes.</div>
+    </div>
+    <div class="sp-action" sid="a2">He sets his keys on the table. She doesn't look at them.</div>
+    <div class="sp-transition" sid="t1">CUT TO:</div>
+  </section>
+</main>
+
+--- edit: delete-second-yes
+kind: delete-element
+actor: user
+note: Deletes the last MARA "(beat) Yes." block. The earlier block has exactly the same markup and text.
+---
+<main class="editor" sid="main">
+  <section class="screenplay" sid="script">
+    <div class="sp-scene" sid="scene">INT. KITCHEN - NIGHT</div>
+    <div class="sp-action" sid="a1">Rain on the window. MARA, thirties, sits at the table with a cold cup of tea. JONAH enters, soaked.</div>
+    <div class="sp-dialogue" sid="d1">
+      <div class="sp-char">JONAH</div>
+      <div class="sp-line" sid="d1-l1">You waited up.</div>
+    </div>
+    <div class="sp-dialogue" sid="d2">
+      <div class="sp-char">MARA</div>
+      <div class="sp-paren">(beat)</div>
+      <div class="sp-line" sid="d2-l1">Yes.</div>
+    </div>
+    <div class="sp-dialogue" sid="d3">
+      <div class="sp-char">JONAH</div>
+      <div class="sp-line" sid="d3-l1">All night?</div>
+    </div>
+    <div class="sp-action" sid="a2">He sets his keys on the table. She doesn't look at them.</div>
+    <div class="sp-transition" sid="t1">CUT TO:</div>
+  </section>
+</main>
+
+--- edit: insert-not-even-a-text
+kind: insert-element
+actor: user
+note: Adds a new JONAH line "Not even a text?" between "All night?" and the second "Yes."
+---
+<main class="editor" sid="main">
+  <section class="screenplay" sid="script">
+    <div class="sp-scene" sid="scene">INT. KITCHEN - NIGHT</div>
+    <div class="sp-action" sid="a1">Rain on the window. MARA, thirties, sits at the table with a cold cup of tea. JONAH enters, soaked.</div>
+    <div class="sp-dialogue" sid="d1">
+      <div class="sp-char">JONAH</div>
+      <div class="sp-line" sid="d1-l1">You waited up.</div>
+    </div>
+    <div class="sp-dialogue" sid="d2">
+      <div class="sp-char">MARA</div>
+      <div class="sp-paren">(beat)</div>
+      <div class="sp-line" sid="d2-l1">Yes.</div>
+    </div>
+    <div class="sp-dialogue" sid="d3">
+      <div class="sp-char">JONAH</div>
+      <div class="sp-line" sid="d3-l1">All night?</div>
+    </div>
+    <div class="sp-dialogue" sid="d3b">
+      <div class="sp-char">JONAH</div>
+      <div class="sp-line" sid="d3b-l1">Not even a text?</div>
+    </div>
+    <div class="sp-dialogue" sid="d4">
+      <div class="sp-char">MARA</div>
+      <div class="sp-paren">(beat)</div>
+      <div class="sp-line" sid="d4-l1">Yes.</div>
+    </div>
+    <div class="sp-action" sid="a2">He sets his keys on the table. She doesn't look at them.</div>
+    <div class="sp-transition" sid="t1">CUT TO:</div>
+  </section>
+</main>
+
+--- edit: first-yes-to-of-course
+kind: text-edit
+actor: user
+note: Changes the first "Yes." to "Of course."
+---
+<main class="editor" sid="main">
+  <section class="screenplay" sid="script">
+    <div class="sp-scene" sid="scene">INT. KITCHEN - NIGHT</div>
+    <div class="sp-action" sid="a1">Rain on the window. MARA, thirties, sits at the table with a cold cup of tea. JONAH enters, soaked.</div>
+    <div class="sp-dialogue" sid="d1">
+      <div class="sp-char">JONAH</div>
+      <div class="sp-line" sid="d1-l1">You waited up.</div>
+    </div>
+    <div class="sp-dialogue" sid="d2">
+      <div class="sp-char">MARA</div>
+      <div class="sp-paren">(beat)</div>
+      <div class="sp-line" sid="d2-l1">Of course.</div>
+    </div>
+    <div class="sp-dialogue" sid="d3">
+      <div class="sp-char">JONAH</div>
+      <div class="sp-line" sid="d3-l1">All night?</div>
+    </div>
+    <div class="sp-dialogue" sid="d4">
+      <div class="sp-char">MARA</div>
+      <div class="sp-paren">(beat)</div>
+      <div class="sp-line" sid="d4-l1">Yes.</div>
+    </div>
+    <div class="sp-action" sid="a2">He sets his keys on the table. She doesn't look at them.</div>
+    <div class="sp-transition" sid="t1">CUT TO:</div>
+  </section>
+</main>
+
+--- edit: split-opening-action
+kind: split-block
+actor: user
+note: Presses Enter before "JONAH enters, soaked." The opening action line becomes two action lines.
+---
+<main class="editor" sid="main">
+  <section class="screenplay" sid="script">
+    <div class="sp-scene" sid="scene">INT. KITCHEN - NIGHT</div>
+    <div class="sp-action" sid="a1">Rain on the window. MARA, thirties, sits at the table with a cold cup of tea.</div>
+    <div class="sp-action" sid="a1b">JONAH enters, soaked.</div>
+    <div class="sp-dialogue" sid="d1">
+      <div class="sp-char">JONAH</div>
+      <div class="sp-line" sid="d1-l1">You waited up.</div>
+    </div>
+    <div class="sp-dialogue" sid="d2">
+      <div class="sp-char">MARA</div>
+      <div class="sp-paren">(beat)</div>
+      <div class="sp-line" sid="d2-l1">Yes.</div>
+    </div>
+    <div class="sp-dialogue" sid="d3">
+      <div class="sp-char">JONAH</div>
+      <div class="sp-line" sid="d3-l1">All night?</div>
+    </div>
+    <div class="sp-dialogue" sid="d4">
+      <div class="sp-char">MARA</div>
+      <div class="sp-paren">(beat)</div>
+      <div class="sp-line" sid="d4-l1">Yes.</div>
+    </div>
+    <div class="sp-action" sid="a2">He sets his keys on the table. She doesn't look at them.</div>
+    <div class="sp-transition" sid="t1">CUT TO:</div>
+  </section>
+</main>
+
+--- edit: agent-semantic-dialogue
+kind: restructure, retag
+actor: agent
+note: An AI agent turns each dialogue block into a figure with a figcaption for the character and paragraphs for the lines, and each parenthetical into an em in a paragraph.
+---
+<main class="editor" sid="main">
+  <section class="screenplay" sid="script">
+    <div class="sp-scene" sid="scene">INT. KITCHEN - NIGHT</div>
+    <div class="sp-action" sid="a1">Rain on the window. MARA, thirties, sits at the table with a cold cup of tea. JONAH enters, soaked.</div>
+    <figure class="dialogue" sid="d1">
+      <figcaption class="char">JONAH</figcaption>
+      <p class="line" sid="d1-l1">You waited up.</p>
+    </figure>
+    <figure class="dialogue" sid="d2">
+      <figcaption class="char">MARA</figcaption>
+      <p class="paren"><em>(beat)</em></p>
+      <p class="line" sid="d2-l1">Yes.</p>
+    </figure>
+    <figure class="dialogue" sid="d3">
+      <figcaption class="char">JONAH</figcaption>
+      <p class="line" sid="d3-l1">All night?</p>
+    </figure>
+    <figure class="dialogue" sid="d4">
+      <figcaption class="char">MARA</figcaption>
+      <p class="paren"><em>(beat)</em></p>
+      <p class="line" sid="d4-l1">Yes.</p>
+    </figure>
+    <div class="sp-action" sid="a2">He sets his keys on the table. She doesn't look at them.</div>
+    <div class="sp-transition" sid="t1">CUT TO:</div>
+  </section>
+</main>
+
+--- edit: editor-rename-jonah
+kind: text-edit
+actor: editor
+note: Find and replace renames the character from JONAH to JONAS in the action line and in both character cues.
+---
+<main class="editor" sid="main">
+  <section class="screenplay" sid="script">
+    <div class="sp-scene" sid="scene">INT. KITCHEN - NIGHT</div>
+    <div class="sp-action" sid="a1">Rain on the window. MARA, thirties, sits at the table with a cold cup of tea. JONAS enters, soaked.</div>
+    <div class="sp-dialogue" sid="d1">
+      <div class="sp-char">JONAS</div>
+      <div class="sp-line" sid="d1-l1">You waited up.</div>
+    </div>
+    <div class="sp-dialogue" sid="d2">
+      <div class="sp-char">MARA</div>
+      <div class="sp-paren">(beat)</div>
+      <div class="sp-line" sid="d2-l1">Yes.</div>
+    </div>
+    <div class="sp-dialogue" sid="d3">
+      <div class="sp-char">JONAS</div>
+      <div class="sp-line" sid="d3-l1">All night?</div>
+    </div>
+    <div class="sp-dialogue" sid="d4">
+      <div class="sp-char">MARA</div>
+      <div class="sp-paren">(beat)</div>
+      <div class="sp-line" sid="d4-l1">Yes.</div>
+    </div>
+    <div class="sp-action" sid="a2">He sets his keys on the table. She doesn't look at them.</div>
+    <div class="sp-transition" sid="t1">CUT TO:</div>
+  </section>
+</main>
+
+--- both: first-yes-to-of-course + split-opening-action
+<main class="editor" sid="main">
+  <section class="screenplay" sid="script">
+    <div class="sp-scene" sid="scene">INT. KITCHEN - NIGHT</div>
+    <div class="sp-action" sid="a1">Rain on the window. MARA, thirties, sits at the table with a cold cup of tea.</div>
+    <div class="sp-action" sid="a1b">JONAH enters, soaked.</div>
+    <div class="sp-dialogue" sid="d1">
+      <div class="sp-char">JONAH</div>
+      <div class="sp-line" sid="d1-l1">You waited up.</div>
+    </div>
+    <div class="sp-dialogue" sid="d2">
+      <div class="sp-char">MARA</div>
+      <div class="sp-paren">(beat)</div>
+      <div class="sp-line" sid="d2-l1">Of course.</div>
+    </div>
+    <div class="sp-dialogue" sid="d3">
+      <div class="sp-char">JONAH</div>
+      <div class="sp-line" sid="d3-l1">All night?</div>
+    </div>
+    <div class="sp-dialogue" sid="d4">
+      <div class="sp-char">MARA</div>
+      <div class="sp-paren">(beat)</div>
+      <div class="sp-line" sid="d4-l1">Yes.</div>
+    </div>
+    <div class="sp-action" sid="a2">He sets his keys on the table. She doesn't look at them.</div>
+    <div class="sp-transition" sid="t1">CUT TO:</div>
+  </section>
+</main>
+
+=== base: seatown-poem-with-refrain
+context: A short poem saved compact: every line is its own paragraph inside a stanza div, and the refrain "Come back, come back." appears four times, twice in each of two stanzas. No ids.
+tags: line-oriented, poem, compact, no-whitespace, identical-siblings, repeated-text
+
+--- before
+<main class="poems" sid="main"><article class="poem" sid="poem"><h2 class="title" sid="title">Low tide, Seatown</h2><p class="by" sid="by">after a photograph by M. Okafor</p><div class="stanza" sid="st1"><p class="line" sid="l1">The sea has gone out for the day</p><p class="line" sid="l2">and left its shoes on the sand,</p><p class="line" sid="l3">two gulls, a rope, a plastic spade,</p><p class="line" sid="l4">somebody's lost hand.</p></div><div class="stanza refrain" sid="st2"><p class="line" sid="l5">Come back, come back.</p><p class="line" sid="l6">Come back, come back.</p></div><div class="stanza" sid="st3"><p class="line" sid="l7">By evening the water returns</p><p class="line" sid="l8">like a dog that has been told off,</p><p class="line" sid="l9">and the shoes sail home empty,</p><p class="line" sid="l10">and nobody coughs.</p></div><div class="stanza refrain" sid="st4"><p class="line" sid="l11">Come back, come back.</p><p class="line" sid="l12">Come back, come back.</p></div></article></main>
+
+--- edit: delete-last-refrain-line
+kind: delete-element
+actor: user
+note: Deletes the very last line of the poem. It is the fourth line with the same text.
+---
+<main class="poems" sid="main"><article class="poem" sid="poem"><h2 class="title" sid="title">Low tide, Seatown</h2><p class="by" sid="by">after a photograph by M. Okafor</p><div class="stanza" sid="st1"><p class="line" sid="l1">The sea has gone out for the day</p><p class="line" sid="l2">and left its shoes on the sand,</p><p class="line" sid="l3">two gulls, a rope, a plastic spade,</p><p class="line" sid="l4">somebody's lost hand.</p></div><div class="stanza refrain" sid="st2"><p class="line" sid="l5">Come back, come back.</p><p class="line" sid="l6">Come back, come back.</p></div><div class="stanza" sid="st3"><p class="line" sid="l7">By evening the water returns</p><p class="line" sid="l8">like a dog that has been told off,</p><p class="line" sid="l9">and the shoes sail home empty,</p><p class="line" sid="l10">and nobody coughs.</p></div><div class="stanza refrain" sid="st4"><p class="line" sid="l11">Come back, come back.</p></div></article></main>
+
+--- edit: extend-first-refrain-line
+kind: text-edit
+actor: user
+note: Types more words into the second line of the first refrain: "Come back, come back, come back."
+---
+<main class="poems" sid="main"><article class="poem" sid="poem"><h2 class="title" sid="title">Low tide, Seatown</h2><p class="by" sid="by">after a photograph by M. Okafor</p><div class="stanza" sid="st1"><p class="line" sid="l1">The sea has gone out for the day</p><p class="line" sid="l2">and left its shoes on the sand,</p><p class="line" sid="l3">two gulls, a rope, a plastic spade,</p><p class="line" sid="l4">somebody's lost hand.</p></div><div class="stanza refrain" sid="st2"><p class="line" sid="l5">Come back, come back.</p><p class="line" sid="l6">Come back, come back, come back.</p></div><div class="stanza" sid="st3"><p class="line" sid="l7">By evening the water returns</p><p class="line" sid="l8">like a dog that has been told off,</p><p class="line" sid="l9">and the shoes sail home empty,</p><p class="line" sid="l10">and nobody coughs.</p></div><div class="stanza refrain" sid="st4"><p class="line" sid="l11">Come back, come back.</p><p class="line" sid="l12">Come back, come back.</p></div></article></main>
+
+--- edit: backspace-join-stanzas
+kind: join-block, delete-element
+actor: user
+note: Presses Backspace at the start of the first refrain. The blank line between the stanzas goes, and the two refrain lines join the first stanza.
+---
+<main class="poems" sid="main"><article class="poem" sid="poem"><h2 class="title" sid="title">Low tide, Seatown</h2><p class="by" sid="by">after a photograph by M. Okafor</p><div class="stanza" sid="st1"><p class="line" sid="l1">The sea has gone out for the day</p><p class="line" sid="l2">and left its shoes on the sand,</p><p class="line" sid="l3">two gulls, a rope, a plastic spade,</p><p class="line" sid="l4">somebody's lost hand.</p><p class="line" sid="l5">Come back, come back.</p><p class="line" sid="l6">Come back, come back.</p></div><div class="stanza" sid="st3"><p class="line" sid="l7">By evening the water returns</p><p class="line" sid="l8">like a dog that has been told off,</p><p class="line" sid="l9">and the shoes sail home empty,</p><p class="line" sid="l10">and nobody coughs.</p></div><div class="stanza refrain" sid="st4"><p class="line" sid="l11">Come back, come back.</p><p class="line" sid="l12">Come back, come back.</p></div></article></main>
+
+--- edit: agent-br-lines
+kind: restructure, replace-subtree, retag
+actor: agent
+note: An AI agent rewrites each stanza as one paragraph whose lines are separated by br tags, dropping the line paragraphs.
+---
+<main class="poems" sid="main"><article class="poem" sid="poem"><h2 class="title" sid="title">Low tide, Seatown</h2><p class="by" sid="by">after a photograph by M. Okafor</p><p class="stanza" sid="st1">The sea has gone out for the day<br>and left its shoes on the sand,<br>two gulls, a rope, a plastic spade,<br>somebody's lost hand.</p><p class="stanza refrain" sid="st2">Come back, come back.<br>Come back, come back.</p><p class="stanza" sid="st3">By evening the water returns<br>like a dog that has been told off,<br>and the shoes sail home empty,<br>and nobody coughs.</p><p class="stanza refrain" sid="st4">Come back, come back.<br>Come back, come back.</p></article></main>
+
+--- edit: stanza-three-above-refrain
+kind: reorder
+actor: user
+note: Drags the third stanza above the first refrain stanza.
+---
+<main class="poems" sid="main"><article class="poem" sid="poem"><h2 class="title" sid="title">Low tide, Seatown</h2><p class="by" sid="by">after a photograph by M. Okafor</p><div class="stanza" sid="st1"><p class="line" sid="l1">The sea has gone out for the day</p><p class="line" sid="l2">and left its shoes on the sand,</p><p class="line" sid="l3">two gulls, a rope, a plastic spade,</p><p class="line" sid="l4">somebody's lost hand.</p></div><div class="stanza" sid="st3"><p class="line" sid="l7">By evening the water returns</p><p class="line" sid="l8">like a dog that has been told off,</p><p class="line" sid="l9">and the shoes sail home empty,</p><p class="line" sid="l10">and nobody coughs.</p></div><div class="stanza refrain" sid="st2"><p class="line" sid="l5">Come back, come back.</p><p class="line" sid="l6">Come back, come back.</p></div><div class="stanza refrain" sid="st4"><p class="line" sid="l11">Come back, come back.</p><p class="line" sid="l12">Come back, come back.</p></div></article></main>
+
+--- edit: editor-capitalise-title-and-credit
+kind: text-edit
+actor: editor
+note: A person capitalises the title ("Low Tide, Seatown") and the first word of the credit line.
+---
+<main class="poems" sid="main"><article class="poem" sid="poem"><h2 class="title" sid="title">Low Tide, Seatown</h2><p class="by" sid="by">After a photograph by M. Okafor</p><div class="stanza" sid="st1"><p class="line" sid="l1">The sea has gone out for the day</p><p class="line" sid="l2">and left its shoes on the sand,</p><p class="line" sid="l3">two gulls, a rope, a plastic spade,</p><p class="line" sid="l4">somebody's lost hand.</p></div><div class="stanza refrain" sid="st2"><p class="line" sid="l5">Come back, come back.</p><p class="line" sid="l6">Come back, come back.</p></div><div class="stanza" sid="st3"><p class="line" sid="l7">By evening the water returns</p><p class="line" sid="l8">like a dog that has been told off,</p><p class="line" sid="l9">and the shoes sail home empty,</p><p class="line" sid="l10">and nobody coughs.</p></div><div class="stanza refrain" sid="st4"><p class="line" sid="l11">Come back, come back.</p><p class="line" sid="l12">Come back, come back.</p></div></article></main>
+
+--- both: extend-first-refrain-line + editor-capitalise-title-and-credit
+<main class="poems" sid="main"><article class="poem" sid="poem"><h2 class="title" sid="title">Low Tide, Seatown</h2><p class="by" sid="by">After a photograph by M. Okafor</p><div class="stanza" sid="st1"><p class="line" sid="l1">The sea has gone out for the day</p><p class="line" sid="l2">and left its shoes on the sand,</p><p class="line" sid="l3">two gulls, a rope, a plastic spade,</p><p class="line" sid="l4">somebody's lost hand.</p></div><div class="stanza refrain" sid="st2"><p class="line" sid="l5">Come back, come back.</p><p class="line" sid="l6">Come back, come back, come back.</p></div><div class="stanza" sid="st3"><p class="line" sid="l7">By evening the water returns</p><p class="line" sid="l8">like a dog that has been told off,</p><p class="line" sid="l9">and the shoes sail home empty,</p><p class="line" sid="l10">and nobody coughs.</p></div><div class="stanza refrain" sid="st4"><p class="line" sid="l11">Come back, come back.</p><p class="line" sid="l12">Come back, come back.</p></div></article></main>
+
+=== base: harbour-lights-lyrics
+context: Song lyrics with chords written as spans inside each lyric line, two verses and a chorus that appears twice with identical lines. No ids.
+tags: line-oriented, lyrics, repeated-text, identical-siblings, inline-formatting, pretty-printed
+
+--- before
+<article class="song" sid="song">
+  <header sid="head"><h2 class="song-title">Harbour Lights</h2><p class="artist">The Quay Street Band</p></header>
+  <section class="part verse" sid="v1">
+    <h3>Verse 1</h3>
+    <div class="lyric" sid="v1-1"><span class="chord">G</span>The ferry leaves at <span class="chord">D</span>half past nine</div>
+    <div class="lyric" sid="v1-2"><span class="chord">Em</span>and I'm still on the <span class="chord">C</span>quay</div>
+    <div class="lyric" sid="v1-3"><span class="chord">G</span>with a coat that's not my own</div>
+    <div class="lyric" sid="v1-4"><span class="chord">D</span>and a name I can't say</div>
+  </section>
+  <section class="part chorus" sid="ch1">
+    <h3>Chorus</h3>
+    <div class="lyric" sid="ch1-1"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch1-2"><span class="chord">G</span>they never ask me why</div>
+    <div class="lyric" sid="ch1-3"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch1-4"><span class="chord">D</span>they just let me by</div>
+  </section>
+  <section class="part verse" sid="v2">
+    <h3>Verse 2</h3>
+    <div class="lyric" sid="v2-1"><span class="chord">G</span>The captain tips his hat</div>
+    <div class="lyric" sid="v2-2"><span class="chord">Em</span>and the gulls fall quiet</div>
+    <div class="lyric" sid="v2-3"><span class="chord">C</span>I count the coins in my pocket</div>
+    <div class="lyric" sid="v2-4"><span class="chord">D</span>and none of them are mine</div>
+  </section>
+  <section class="part chorus" sid="ch2">
+    <h3>Chorus</h3>
+    <div class="lyric" sid="ch2-1"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch2-2"><span class="chord">G</span>they never ask me why</div>
+    <div class="lyric" sid="ch2-3"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch2-4"><span class="chord">D</span>they just let me by</div>
+  </section>
+</article>
+
+--- edit: transpose-up-a-tone
+kind: text-edit
+actor: user
+note: Clicks "transpose up 2". Every chord span in the song changes: G to A, D to E, Em to F#m and C to D.
+---
+<article class="song" sid="song">
+  <header sid="head"><h2 class="song-title">Harbour Lights</h2><p class="artist">The Quay Street Band</p></header>
+  <section class="part verse" sid="v1">
+    <h3>Verse 1</h3>
+    <div class="lyric" sid="v1-1"><span class="chord">A</span>The ferry leaves at <span class="chord">E</span>half past nine</div>
+    <div class="lyric" sid="v1-2"><span class="chord">F#m</span>and I'm still on the <span class="chord">D</span>quay</div>
+    <div class="lyric" sid="v1-3"><span class="chord">A</span>with a coat that's not my own</div>
+    <div class="lyric" sid="v1-4"><span class="chord">E</span>and a name I can't say</div>
+  </section>
+  <section class="part chorus" sid="ch1">
+    <h3>Chorus</h3>
+    <div class="lyric" sid="ch1-1"><span class="chord">D</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch1-2"><span class="chord">A</span>they never ask me why</div>
+    <div class="lyric" sid="ch1-3"><span class="chord">D</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch1-4"><span class="chord">E</span>they just let me by</div>
+  </section>
+  <section class="part verse" sid="v2">
+    <h3>Verse 2</h3>
+    <div class="lyric" sid="v2-1"><span class="chord">A</span>The captain tips his hat</div>
+    <div class="lyric" sid="v2-2"><span class="chord">F#m</span>and the gulls fall quiet</div>
+    <div class="lyric" sid="v2-3"><span class="chord">D</span>I count the coins in my pocket</div>
+    <div class="lyric" sid="v2-4"><span class="chord">E</span>and none of them are mine</div>
+  </section>
+  <section class="part chorus" sid="ch2">
+    <h3>Chorus</h3>
+    <div class="lyric" sid="ch2-1"><span class="chord">D</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch2-2"><span class="chord">A</span>they never ask me why</div>
+    <div class="lyric" sid="ch2-3"><span class="chord">D</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch2-4"><span class="chord">E</span>they just let me by</div>
+  </section>
+</article>
+
+--- edit: delete-second-chorus
+kind: delete-element
+actor: user
+note: Deletes the whole second chorus section, which is a word-for-word copy of the first.
+---
+<article class="song" sid="song">
+  <header sid="head"><h2 class="song-title">Harbour Lights</h2><p class="artist">The Quay Street Band</p></header>
+  <section class="part verse" sid="v1">
+    <h3>Verse 1</h3>
+    <div class="lyric" sid="v1-1"><span class="chord">G</span>The ferry leaves at <span class="chord">D</span>half past nine</div>
+    <div class="lyric" sid="v1-2"><span class="chord">Em</span>and I'm still on the <span class="chord">C</span>quay</div>
+    <div class="lyric" sid="v1-3"><span class="chord">G</span>with a coat that's not my own</div>
+    <div class="lyric" sid="v1-4"><span class="chord">D</span>and a name I can't say</div>
+  </section>
+  <section class="part chorus" sid="ch1">
+    <h3>Chorus</h3>
+    <div class="lyric" sid="ch1-1"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch1-2"><span class="chord">G</span>they never ask me why</div>
+    <div class="lyric" sid="ch1-3"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch1-4"><span class="chord">D</span>they just let me by</div>
+  </section>
+  <section class="part verse" sid="v2">
+    <h3>Verse 2</h3>
+    <div class="lyric" sid="v2-1"><span class="chord">G</span>The captain tips his hat</div>
+    <div class="lyric" sid="v2-2"><span class="chord">Em</span>and the gulls fall quiet</div>
+    <div class="lyric" sid="v2-3"><span class="chord">C</span>I count the coins in my pocket</div>
+    <div class="lyric" sid="v2-4"><span class="chord">D</span>and none of them are mine</div>
+  </section>
+</article>
+
+--- edit: extend-chorus-third-line
+kind: text-edit
+actor: user
+note: Types ", they glow" at the end of the third line of the first chorus. The first line has the same words, and so does the second chorus.
+---
+<article class="song" sid="song">
+  <header sid="head"><h2 class="song-title">Harbour Lights</h2><p class="artist">The Quay Street Band</p></header>
+  <section class="part verse" sid="v1">
+    <h3>Verse 1</h3>
+    <div class="lyric" sid="v1-1"><span class="chord">G</span>The ferry leaves at <span class="chord">D</span>half past nine</div>
+    <div class="lyric" sid="v1-2"><span class="chord">Em</span>and I'm still on the <span class="chord">C</span>quay</div>
+    <div class="lyric" sid="v1-3"><span class="chord">G</span>with a coat that's not my own</div>
+    <div class="lyric" sid="v1-4"><span class="chord">D</span>and a name I can't say</div>
+  </section>
+  <section class="part chorus" sid="ch1">
+    <h3>Chorus</h3>
+    <div class="lyric" sid="ch1-1"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch1-2"><span class="chord">G</span>they never ask me why</div>
+    <div class="lyric" sid="ch1-3"><span class="chord">C</span>Oh, the harbour lights, they glow</div>
+    <div class="lyric" sid="ch1-4"><span class="chord">D</span>they just let me by</div>
+  </section>
+  <section class="part verse" sid="v2">
+    <h3>Verse 2</h3>
+    <div class="lyric" sid="v2-1"><span class="chord">G</span>The captain tips his hat</div>
+    <div class="lyric" sid="v2-2"><span class="chord">Em</span>and the gulls fall quiet</div>
+    <div class="lyric" sid="v2-3"><span class="chord">C</span>I count the coins in my pocket</div>
+    <div class="lyric" sid="v2-4"><span class="chord">D</span>and none of them are mine</div>
+  </section>
+  <section class="part chorus" sid="ch2">
+    <h3>Chorus</h3>
+    <div class="lyric" sid="ch2-1"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch2-2"><span class="chord">G</span>they never ask me why</div>
+    <div class="lyric" sid="ch2-3"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch2-4"><span class="chord">D</span>they just let me by</div>
+  </section>
+</article>
+
+--- edit: agent-collapse-repeat-chorus
+kind: replace-subtree, retag, delete-element
+actor: agent
+note: An AI agent replaces the second chorus with a single "Chorus (repeat)" paragraph.
+---
+<article class="song" sid="song">
+  <header sid="head"><h2 class="song-title">Harbour Lights</h2><p class="artist">The Quay Street Band</p></header>
+  <section class="part verse" sid="v1">
+    <h3>Verse 1</h3>
+    <div class="lyric" sid="v1-1"><span class="chord">G</span>The ferry leaves at <span class="chord">D</span>half past nine</div>
+    <div class="lyric" sid="v1-2"><span class="chord">Em</span>and I'm still on the <span class="chord">C</span>quay</div>
+    <div class="lyric" sid="v1-3"><span class="chord">G</span>with a coat that's not my own</div>
+    <div class="lyric" sid="v1-4"><span class="chord">D</span>and a name I can't say</div>
+  </section>
+  <section class="part chorus" sid="ch1">
+    <h3>Chorus</h3>
+    <div class="lyric" sid="ch1-1"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch1-2"><span class="chord">G</span>they never ask me why</div>
+    <div class="lyric" sid="ch1-3"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch1-4"><span class="chord">D</span>they just let me by</div>
+  </section>
+  <section class="part verse" sid="v2">
+    <h3>Verse 2</h3>
+    <div class="lyric" sid="v2-1"><span class="chord">G</span>The captain tips his hat</div>
+    <div class="lyric" sid="v2-2"><span class="chord">Em</span>and the gulls fall quiet</div>
+    <div class="lyric" sid="v2-3"><span class="chord">C</span>I count the coins in my pocket</div>
+    <div class="lyric" sid="v2-4"><span class="chord">D</span>and none of them are mine</div>
+  </section>
+  <p class="repeat" sid="ch2">Chorus (repeat)</p>
+</article>
+
+--- edit: add-bridge-section
+kind: insert-element
+actor: user
+note: Adds a Bridge section with two lines between the second verse and the second chorus.
+---
+<article class="song" sid="song">
+  <header sid="head"><h2 class="song-title">Harbour Lights</h2><p class="artist">The Quay Street Band</p></header>
+  <section class="part verse" sid="v1">
+    <h3>Verse 1</h3>
+    <div class="lyric" sid="v1-1"><span class="chord">G</span>The ferry leaves at <span class="chord">D</span>half past nine</div>
+    <div class="lyric" sid="v1-2"><span class="chord">Em</span>and I'm still on the <span class="chord">C</span>quay</div>
+    <div class="lyric" sid="v1-3"><span class="chord">G</span>with a coat that's not my own</div>
+    <div class="lyric" sid="v1-4"><span class="chord">D</span>and a name I can't say</div>
+  </section>
+  <section class="part chorus" sid="ch1">
+    <h3>Chorus</h3>
+    <div class="lyric" sid="ch1-1"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch1-2"><span class="chord">G</span>they never ask me why</div>
+    <div class="lyric" sid="ch1-3"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch1-4"><span class="chord">D</span>they just let me by</div>
+  </section>
+  <section class="part verse" sid="v2">
+    <h3>Verse 2</h3>
+    <div class="lyric" sid="v2-1"><span class="chord">G</span>The captain tips his hat</div>
+    <div class="lyric" sid="v2-2"><span class="chord">Em</span>and the gulls fall quiet</div>
+    <div class="lyric" sid="v2-3"><span class="chord">C</span>I count the coins in my pocket</div>
+    <div class="lyric" sid="v2-4"><span class="chord">D</span>and none of them are mine</div>
+  </section>
+  <section class="part bridge" sid="br1">
+    <h3>Bridge</h3>
+    <div class="lyric" sid="br1-1"><span class="chord">Em</span>Nobody asks where I am going</div>
+    <div class="lyric" sid="br1-2"><span class="chord">D</span>nobody asks where I have been</div>
+  </section>
+  <section class="part chorus" sid="ch2">
+    <h3>Chorus</h3>
+    <div class="lyric" sid="ch2-1"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch2-2"><span class="chord">G</span>they never ask me why</div>
+    <div class="lyric" sid="ch2-3"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch2-4"><span class="chord">D</span>they just let me by</div>
+  </section>
+</article>
+
+--- edit: editor-curly-contractions
+kind: text-edit
+actor: editor
+note: A person turns the straight apostrophes in "I'm", "that's" and "can't" into curly ones.
+---
+<article class="song" sid="song">
+  <header sid="head"><h2 class="song-title">Harbour Lights</h2><p class="artist">The Quay Street Band</p></header>
+  <section class="part verse" sid="v1">
+    <h3>Verse 1</h3>
+    <div class="lyric" sid="v1-1"><span class="chord">G</span>The ferry leaves at <span class="chord">D</span>half past nine</div>
+    <div class="lyric" sid="v1-2"><span class="chord">Em</span>and I’m still on the <span class="chord">C</span>quay</div>
+    <div class="lyric" sid="v1-3"><span class="chord">G</span>with a coat that’s not my own</div>
+    <div class="lyric" sid="v1-4"><span class="chord">D</span>and a name I can’t say</div>
+  </section>
+  <section class="part chorus" sid="ch1">
+    <h3>Chorus</h3>
+    <div class="lyric" sid="ch1-1"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch1-2"><span class="chord">G</span>they never ask me why</div>
+    <div class="lyric" sid="ch1-3"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch1-4"><span class="chord">D</span>they just let me by</div>
+  </section>
+  <section class="part verse" sid="v2">
+    <h3>Verse 2</h3>
+    <div class="lyric" sid="v2-1"><span class="chord">G</span>The captain tips his hat</div>
+    <div class="lyric" sid="v2-2"><span class="chord">Em</span>and the gulls fall quiet</div>
+    <div class="lyric" sid="v2-3"><span class="chord">C</span>I count the coins in my pocket</div>
+    <div class="lyric" sid="v2-4"><span class="chord">D</span>and none of them are mine</div>
+  </section>
+  <section class="part chorus" sid="ch2">
+    <h3>Chorus</h3>
+    <div class="lyric" sid="ch2-1"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch2-2"><span class="chord">G</span>they never ask me why</div>
+    <div class="lyric" sid="ch2-3"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch2-4"><span class="chord">D</span>they just let me by</div>
+  </section>
+</article>
+
+--- both: add-bridge-section + editor-curly-contractions
+<article class="song" sid="song">
+  <header sid="head"><h2 class="song-title">Harbour Lights</h2><p class="artist">The Quay Street Band</p></header>
+  <section class="part verse" sid="v1">
+    <h3>Verse 1</h3>
+    <div class="lyric" sid="v1-1"><span class="chord">G</span>The ferry leaves at <span class="chord">D</span>half past nine</div>
+    <div class="lyric" sid="v1-2"><span class="chord">Em</span>and I’m still on the <span class="chord">C</span>quay</div>
+    <div class="lyric" sid="v1-3"><span class="chord">G</span>with a coat that’s not my own</div>
+    <div class="lyric" sid="v1-4"><span class="chord">D</span>and a name I can’t say</div>
+  </section>
+  <section class="part chorus" sid="ch1">
+    <h3>Chorus</h3>
+    <div class="lyric" sid="ch1-1"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch1-2"><span class="chord">G</span>they never ask me why</div>
+    <div class="lyric" sid="ch1-3"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch1-4"><span class="chord">D</span>they just let me by</div>
+  </section>
+  <section class="part verse" sid="v2">
+    <h3>Verse 2</h3>
+    <div class="lyric" sid="v2-1"><span class="chord">G</span>The captain tips his hat</div>
+    <div class="lyric" sid="v2-2"><span class="chord">Em</span>and the gulls fall quiet</div>
+    <div class="lyric" sid="v2-3"><span class="chord">C</span>I count the coins in my pocket</div>
+    <div class="lyric" sid="v2-4"><span class="chord">D</span>and none of them are mine</div>
+  </section>
+  <section class="part bridge" sid="br1">
+    <h3>Bridge</h3>
+    <div class="lyric" sid="br1-1"><span class="chord">Em</span>Nobody asks where I am going</div>
+    <div class="lyric" sid="br1-2"><span class="chord">D</span>nobody asks where I have been</div>
+  </section>
+  <section class="part chorus" sid="ch2">
+    <h3>Chorus</h3>
+    <div class="lyric" sid="ch2-1"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch2-2"><span class="chord">G</span>they never ask me why</div>
+    <div class="lyric" sid="ch2-3"><span class="chord">C</span>Oh, the harbour lights</div>
+    <div class="lyric" sid="ch2-4"><span class="chord">D</span>they just let me by</div>
+  </section>
+</article>
+
+=== base: release-prep-chat-log
+context: A team chat room saved compact: a header with a message count, seven messages as list items with a name, a time and a text, three of them just "ok", and a message composer form. No ids.
+tags: line-oriented, chat, compact, no-whitespace, identical-siblings, derived-values, forms
+
+--- before
+<div class="chat" sid="chat"><div class="chat-head" sid="head"><span class="room">#release-prep</span><span class="count">7 messages</span></div><ul class="messages" sid="msgs"><li class="msg" sid="m1"><span class="who">priya</span><time>09:02</time><span class="text">morning, are we still shipping at noon?</span></li><li class="msg" sid="m2"><span class="who">dev</span><time>09:03</time><span class="text">yes</span></li><li class="msg" sid="m3"><span class="who">dev</span><time>09:03</time><span class="text">pending one flaky test</span></li><li class="msg" sid="m4"><span class="who">priya</span><time>09:05</time><span class="text">ok</span></li><li class="msg" sid="m5"><span class="who">marcus</span><time>09:06</time><span class="text">ok</span></li><li class="msg" sid="m6"><span class="who">elena</span><time>09:08</time><span class="text">👍</span></li><li class="msg" sid="m7"><span class="who">priya</span><time>09:10</time><span class="text">ok</span></li></ul><form class="composer" sid="composer"><input type="text" placeholder="Message #release-prep" value=""><button type="submit">Send</button></form></div>
+
+--- edit: new-message-at-end
+kind: insert-element, text-edit
+actor: user
+note: Elena posts a new message at the bottom. The header count goes from 7 to 8.
+---
+<div class="chat" sid="chat"><div class="chat-head" sid="head"><span class="room">#release-prep</span><span class="count">8 messages</span></div><ul class="messages" sid="msgs"><li class="msg" sid="m1"><span class="who">priya</span><time>09:02</time><span class="text">morning, are we still shipping at noon?</span></li><li class="msg" sid="m2"><span class="who">dev</span><time>09:03</time><span class="text">yes</span></li><li class="msg" sid="m3"><span class="who">dev</span><time>09:03</time><span class="text">pending one flaky test</span></li><li class="msg" sid="m4"><span class="who">priya</span><time>09:05</time><span class="text">ok</span></li><li class="msg" sid="m5"><span class="who">marcus</span><time>09:06</time><span class="text">ok</span></li><li class="msg" sid="m6"><span class="who">elena</span><time>09:08</time><span class="text">👍</span></li><li class="msg" sid="m7"><span class="who">priya</span><time>09:10</time><span class="text">ok</span></li><li class="msg" sid="m8"><span class="who">elena</span><time>09:12</time><span class="text">flaky test fixed, merging now</span></li></ul><form class="composer" sid="composer"><input type="text" placeholder="Message #release-prep" value=""><button type="submit">Send</button></form></div>
+
+--- edit: delete-marcus-ok
+kind: delete-element, text-edit
+actor: user
+note: Marcus deletes his "ok" message. The count drops to 6. Two other messages say exactly "ok".
+---
+<div class="chat" sid="chat"><div class="chat-head" sid="head"><span class="room">#release-prep</span><span class="count">6 messages</span></div><ul class="messages" sid="msgs"><li class="msg" sid="m1"><span class="who">priya</span><time>09:02</time><span class="text">morning, are we still shipping at noon?</span></li><li class="msg" sid="m2"><span class="who">dev</span><time>09:03</time><span class="text">yes</span></li><li class="msg" sid="m3"><span class="who">dev</span><time>09:03</time><span class="text">pending one flaky test</span></li><li class="msg" sid="m4"><span class="who">priya</span><time>09:05</time><span class="text">ok</span></li><li class="msg" sid="m6"><span class="who">elena</span><time>09:08</time><span class="text">👍</span></li><li class="msg" sid="m7"><span class="who">priya</span><time>09:10</time><span class="text">ok</span></li></ul><form class="composer" sid="composer"><input type="text" placeholder="Message #release-prep" value=""><button type="submit">Send</button></form></div>
+
+--- edit: edit-own-message
+kind: text-edit, insert-element
+actor: user
+note: Priya edits her first message by adding "today". The chat app adds a small "(edited)" label after the text.
+---
+<div class="chat" sid="chat"><div class="chat-head" sid="head"><span class="room">#release-prep</span><span class="count">7 messages</span></div><ul class="messages" sid="msgs"><li class="msg" sid="m1"><span class="who">priya</span><time>09:02</time><span class="text">morning, are we still shipping at noon today?</span><span class="edited">(edited)</span></li><li class="msg" sid="m2"><span class="who">dev</span><time>09:03</time><span class="text">yes</span></li><li class="msg" sid="m3"><span class="who">dev</span><time>09:03</time><span class="text">pending one flaky test</span></li><li class="msg" sid="m4"><span class="who">priya</span><time>09:05</time><span class="text">ok</span></li><li class="msg" sid="m5"><span class="who">marcus</span><time>09:06</time><span class="text">ok</span></li><li class="msg" sid="m6"><span class="who">elena</span><time>09:08</time><span class="text">👍</span></li><li class="msg" sid="m7"><span class="who">priya</span><time>09:10</time><span class="text">ok</span></li></ul><form class="composer" sid="composer"><input type="text" placeholder="Message #release-prep" value=""><button type="submit">Send</button></form></div>
+
+--- edit: app-group-same-sender
+kind: restructure, retag, delete-element
+actor: app
+note: The chat script groups two consecutive messages from the same person: the second text moves into the first message, and its own list item disappears.
+---
+<div class="chat" sid="chat"><div class="chat-head" sid="head"><span class="room">#release-prep</span><span class="count">7 messages</span></div><ul class="messages" sid="msgs"><li class="msg" sid="m1"><span class="who">priya</span><time>09:02</time><span class="text">morning, are we still shipping at noon?</span></li><li class="msg" sid="m2"><span class="who">dev</span><time>09:03</time><span class="text">yes</span><span class="text" sid="m3">pending one flaky test</span></li><li class="msg" sid="m4"><span class="who">priya</span><time>09:05</time><span class="text">ok</span></li><li class="msg" sid="m5"><span class="who">marcus</span><time>09:06</time><span class="text">ok</span></li><li class="msg" sid="m6"><span class="who">elena</span><time>09:08</time><span class="text">👍</span></li><li class="msg" sid="m7"><span class="who">priya</span><time>09:10</time><span class="text">ok</span></li></ul><form class="composer" sid="composer"><input type="text" placeholder="Message #release-prep" value=""><button type="submit">Send</button></form></div>
+
+--- edit: agent-reactions-instead-of-replies
+kind: multi, restructure, delete-element, insert-element, text-edit
+actor: agent
+note: An AI agent replaces the four short reply messages with reaction chips on the flaky test message and updates the count to 3.
+---
+<div class="chat" sid="chat"><div class="chat-head" sid="head"><span class="room">#release-prep</span><span class="count">3 messages</span></div><ul class="messages" sid="msgs"><li class="msg" sid="m1"><span class="who">priya</span><time>09:02</time><span class="text">morning, are we still shipping at noon?</span></li><li class="msg" sid="m2"><span class="who">dev</span><time>09:03</time><span class="text">yes</span></li><li class="msg" sid="m3"><span class="who">dev</span><time>09:03</time><span class="text">pending one flaky test</span><span class="reactions"><span class="chip">ok ×3</span><span class="chip">👍</span></span></li></ul><form class="composer" sid="composer"><input type="text" placeholder="Message #release-prep" value=""><button type="submit">Send</button></form></div>
+
+--- edit: editor-capitalise-names
+kind: text-edit
+actor: editor
+note: A person capitalises the first letter of every sender name in the file.
+---
+<div class="chat" sid="chat"><div class="chat-head" sid="head"><span class="room">#release-prep</span><span class="count">7 messages</span></div><ul class="messages" sid="msgs"><li class="msg" sid="m1"><span class="who">Priya</span><time>09:02</time><span class="text">morning, are we still shipping at noon?</span></li><li class="msg" sid="m2"><span class="who">Dev</span><time>09:03</time><span class="text">yes</span></li><li class="msg" sid="m3"><span class="who">Dev</span><time>09:03</time><span class="text">pending one flaky test</span></li><li class="msg" sid="m4"><span class="who">Priya</span><time>09:05</time><span class="text">ok</span></li><li class="msg" sid="m5"><span class="who">Marcus</span><time>09:06</time><span class="text">ok</span></li><li class="msg" sid="m6"><span class="who">Elena</span><time>09:08</time><span class="text">👍</span></li><li class="msg" sid="m7"><span class="who">Priya</span><time>09:10</time><span class="text">ok</span></li></ul><form class="composer" sid="composer"><input type="text" placeholder="Message #release-prep" value=""><button type="submit">Send</button></form></div>
+
+--- both: edit-own-message + new-message-at-end
+<div class="chat" sid="chat"><div class="chat-head" sid="head"><span class="room">#release-prep</span><span class="count">8 messages</span></div><ul class="messages" sid="msgs"><li class="msg" sid="m1"><span class="who">priya</span><time>09:02</time><span class="text">morning, are we still shipping at noon today?</span><span class="edited">(edited)</span></li><li class="msg" sid="m2"><span class="who">dev</span><time>09:03</time><span class="text">yes</span></li><li class="msg" sid="m3"><span class="who">dev</span><time>09:03</time><span class="text">pending one flaky test</span></li><li class="msg" sid="m4"><span class="who">priya</span><time>09:05</time><span class="text">ok</span></li><li class="msg" sid="m5"><span class="who">marcus</span><time>09:06</time><span class="text">ok</span></li><li class="msg" sid="m6"><span class="who">elena</span><time>09:08</time><span class="text">👍</span></li><li class="msg" sid="m7"><span class="who">priya</span><time>09:10</time><span class="text">ok</span></li><li class="msg" sid="m8"><span class="who">elena</span><time>09:12</time><span class="text">flaky test fixed, merging now</span></li></ul><form class="composer" sid="composer"><input type="text" placeholder="Message #release-prep" value=""><button type="submit">Send</button></form></div>
+
+=== base: ceramicist-interview-transcript
+context: An interview transcript where every turn is a div with a timestamp, a speaker label and the speech, and the interviewer's "Mm-hm." turns repeat. No ids.
+tags: line-oriented, transcript, identical-siblings, repeated-text, pretty-printed
+
+--- before
+<article class="transcript" sid="transcript">
+  <header sid="head"><h2>Interview with Adaeze Nwosu, ceramicist</h2><p class="meta">Recorded 3 March, 41 minutes</p></header>
+  <div class="turns" sid="turns">
+    <div class="turn q" sid="t1"><span class="stamp">[00:00:12]</span> <strong class="speaker">Interviewer:</strong> <span class="speech">How did you start working with clay?</span></div>
+    <div class="turn a" sid="t2"><span class="stamp">[00:00:20]</span> <strong class="speaker">Adaeze:</strong> <span class="speech">By accident, really. My aunt had a kiln in her garage.</span></div>
+    <div class="turn q" sid="t3"><span class="stamp">[00:00:41]</span> <strong class="speaker">Interviewer:</strong> <span class="speech">Mm-hm.</span></div>
+    <div class="turn a" sid="t4"><span class="stamp">[00:00:43]</span> <strong class="speaker">Adaeze:</strong> <span class="speech">And I stayed for the glaze tests. They were like chemistry.</span></div>
+    <div class="turn q" sid="t5"><span class="stamp">[00:01:05]</span> <strong class="speaker">Interviewer:</strong> <span class="speech">Mm-hm.</span></div>
+    <div class="turn a" sid="t6"><span class="stamp">[00:01:07]</span> <strong class="speaker">Adaeze:</strong> <span class="speech">Right. Every firing was a small surprise.</span></div>
+  </div>
+</article>
+
+--- edit: name-the-interviewer
+kind: text-edit
+actor: user
+note: Types the interviewer's real name: every "Interviewer:" label becomes "Kenji:".
+---
+<article class="transcript" sid="transcript">
+  <header sid="head"><h2>Interview with Adaeze Nwosu, ceramicist</h2><p class="meta">Recorded 3 March, 41 minutes</p></header>
+  <div class="turns" sid="turns">
+    <div class="turn q" sid="t1"><span class="stamp">[00:00:12]</span> <strong class="speaker">Kenji:</strong> <span class="speech">How did you start working with clay?</span></div>
+    <div class="turn a" sid="t2"><span class="stamp">[00:00:20]</span> <strong class="speaker">Adaeze:</strong> <span class="speech">By accident, really. My aunt had a kiln in her garage.</span></div>
+    <div class="turn q" sid="t3"><span class="stamp">[00:00:41]</span> <strong class="speaker">Kenji:</strong> <span class="speech">Mm-hm.</span></div>
+    <div class="turn a" sid="t4"><span class="stamp">[00:00:43]</span> <strong class="speaker">Adaeze:</strong> <span class="speech">And I stayed for the glaze tests. They were like chemistry.</span></div>
+    <div class="turn q" sid="t5"><span class="stamp">[00:01:05]</span> <strong class="speaker">Kenji:</strong> <span class="speech">Mm-hm.</span></div>
+    <div class="turn a" sid="t6"><span class="stamp">[00:01:07]</span> <strong class="speaker">Adaeze:</strong> <span class="speech">Right. Every firing was a small surprise.</span></div>
+  </div>
+</article>
+
+--- edit: delete-first-mm-hm
+kind: delete-element
+actor: user
+note: Deletes the first "Mm-hm." turn. The second one has the same text and the same speaker.
+---
+<article class="transcript" sid="transcript">
+  <header sid="head"><h2>Interview with Adaeze Nwosu, ceramicist</h2><p class="meta">Recorded 3 March, 41 minutes</p></header>
+  <div class="turns" sid="turns">
+    <div class="turn q" sid="t1"><span class="stamp">[00:00:12]</span> <strong class="speaker">Interviewer:</strong> <span class="speech">How did you start working with clay?</span></div>
+    <div class="turn a" sid="t2"><span class="stamp">[00:00:20]</span> <strong class="speaker">Adaeze:</strong> <span class="speech">By accident, really. My aunt had a kiln in her garage.</span></div>
+    <div class="turn a" sid="t4"><span class="stamp">[00:00:43]</span> <strong class="speaker">Adaeze:</strong> <span class="speech">And I stayed for the glaze tests. They were like chemistry.</span></div>
+    <div class="turn q" sid="t5"><span class="stamp">[00:01:05]</span> <strong class="speaker">Interviewer:</strong> <span class="speech">Mm-hm.</span></div>
+    <div class="turn a" sid="t6"><span class="stamp">[00:01:07]</span> <strong class="speaker">Adaeze:</strong> <span class="speech">Right. Every firing was a small surprise.</span></div>
+  </div>
+</article>
+
+--- edit: split-chemistry-sentence
+kind: split-block
+actor: user
+note: Presses Enter before "They were like chemistry." The editor creates a new turn for the same speaker with its own timestamp.
+---
+<article class="transcript" sid="transcript">
+  <header sid="head"><h2>Interview with Adaeze Nwosu, ceramicist</h2><p class="meta">Recorded 3 March, 41 minutes</p></header>
+  <div class="turns" sid="turns">
+    <div class="turn q" sid="t1"><span class="stamp">[00:00:12]</span> <strong class="speaker">Interviewer:</strong> <span class="speech">How did you start working with clay?</span></div>
+    <div class="turn a" sid="t2"><span class="stamp">[00:00:20]</span> <strong class="speaker">Adaeze:</strong> <span class="speech">By accident, really. My aunt had a kiln in her garage.</span></div>
+    <div class="turn q" sid="t3"><span class="stamp">[00:00:41]</span> <strong class="speaker">Interviewer:</strong> <span class="speech">Mm-hm.</span></div>
+    <div class="turn a" sid="t4"><span class="stamp">[00:00:43]</span> <strong class="speaker">Adaeze:</strong> <span class="speech">And I stayed for the glaze tests.</span></div>
+    <div class="turn a" sid="t4b"><span class="stamp">[00:00:50]</span> <strong class="speaker">Adaeze:</strong> <span class="speech">They were like chemistry.</span></div>
+    <div class="turn q" sid="t5"><span class="stamp">[00:01:05]</span> <strong class="speaker">Interviewer:</strong> <span class="speech">Mm-hm.</span></div>
+    <div class="turn a" sid="t6"><span class="stamp">[00:01:07]</span> <strong class="speaker">Adaeze:</strong> <span class="speech">Right. Every firing was a small surprise.</span></div>
+  </div>
+</article>
+
+--- edit: correct-second-mm-hm-stamp
+kind: text-edit
+actor: user
+note: Corrects the timestamp of the second "Mm-hm." from [00:01:05] to [00:01:03].
+---
+<article class="transcript" sid="transcript">
+  <header sid="head"><h2>Interview with Adaeze Nwosu, ceramicist</h2><p class="meta">Recorded 3 March, 41 minutes</p></header>
+  <div class="turns" sid="turns">
+    <div class="turn q" sid="t1"><span class="stamp">[00:00:12]</span> <strong class="speaker">Interviewer:</strong> <span class="speech">How did you start working with clay?</span></div>
+    <div class="turn a" sid="t2"><span class="stamp">[00:00:20]</span> <strong class="speaker">Adaeze:</strong> <span class="speech">By accident, really. My aunt had a kiln in her garage.</span></div>
+    <div class="turn q" sid="t3"><span class="stamp">[00:00:41]</span> <strong class="speaker">Interviewer:</strong> <span class="speech">Mm-hm.</span></div>
+    <div class="turn a" sid="t4"><span class="stamp">[00:00:43]</span> <strong class="speaker">Adaeze:</strong> <span class="speech">And I stayed for the glaze tests. They were like chemistry.</span></div>
+    <div class="turn q" sid="t5"><span class="stamp">[00:01:03]</span> <strong class="speaker">Interviewer:</strong> <span class="speech">Mm-hm.</span></div>
+    <div class="turn a" sid="t6"><span class="stamp">[00:01:07]</span> <strong class="speaker">Adaeze:</strong> <span class="speech">Right. Every firing was a small surprise.</span></div>
+  </div>
+</article>
+
+--- edit: agent-cues-and-time-elements
+kind: multi, retag, insert-element
+actor: agent
+note: An AI agent adds a [laughs] cue to Adaeze's first answer and changes every timestamp span into a time element.
+---
+<article class="transcript" sid="transcript">
+  <header sid="head"><h2>Interview with Adaeze Nwosu, ceramicist</h2><p class="meta">Recorded 3 March, 41 minutes</p></header>
+  <div class="turns" sid="turns">
+    <div class="turn q" sid="t1"><time class="stamp">[00:00:12]</time> <strong class="speaker">Interviewer:</strong> <span class="speech">How did you start working with clay?</span></div>
+    <div class="turn a" sid="t2"><time class="stamp">[00:00:20]</time> <strong class="speaker">Adaeze:</strong> <span class="speech">By accident, really. <em class="cue">[laughs]</em> My aunt had a kiln in her garage.</span></div>
+    <div class="turn q" sid="t3"><time class="stamp">[00:00:41]</time> <strong class="speaker">Interviewer:</strong> <span class="speech">Mm-hm.</span></div>
+    <div class="turn a" sid="t4"><time class="stamp">[00:00:43]</time> <strong class="speaker">Adaeze:</strong> <span class="speech">And I stayed for the glaze tests. They were like chemistry.</span></div>
+    <div class="turn q" sid="t5"><time class="stamp">[00:01:05]</time> <strong class="speaker">Interviewer:</strong> <span class="speech">Mm-hm.</span></div>
+    <div class="turn a" sid="t6"><time class="stamp">[00:01:07]</time> <strong class="speaker">Adaeze:</strong> <span class="speech">Right. Every firing was a small surprise.</span></div>
+  </div>
+</article>
+
+--- edit: editor-drop-backchannels
+kind: delete-element
+actor: editor
+note: A person cuts both "Mm-hm." turns to make the transcript easier to read.
+---
+<article class="transcript" sid="transcript">
+  <header sid="head"><h2>Interview with Adaeze Nwosu, ceramicist</h2><p class="meta">Recorded 3 March, 41 minutes</p></header>
+  <div class="turns" sid="turns">
+    <div class="turn q" sid="t1"><span class="stamp">[00:00:12]</span> <strong class="speaker">Interviewer:</strong> <span class="speech">How did you start working with clay?</span></div>
+    <div class="turn a" sid="t2"><span class="stamp">[00:00:20]</span> <strong class="speaker">Adaeze:</strong> <span class="speech">By accident, really. My aunt had a kiln in her garage.</span></div>
+    <div class="turn a" sid="t4"><span class="stamp">[00:00:43]</span> <strong class="speaker">Adaeze:</strong> <span class="speech">And I stayed for the glaze tests. They were like chemistry.</span></div>
+    <div class="turn a" sid="t6"><span class="stamp">[00:01:07]</span> <strong class="speaker">Adaeze:</strong> <span class="speech">Right. Every firing was a small surprise.</span></div>
+  </div>
+</article>
+
+--- both: name-the-interviewer + correct-second-mm-hm-stamp
+<article class="transcript" sid="transcript">
+  <header sid="head"><h2>Interview with Adaeze Nwosu, ceramicist</h2><p class="meta">Recorded 3 March, 41 minutes</p></header>
+  <div class="turns" sid="turns">
+    <div class="turn q" sid="t1"><span class="stamp">[00:00:12]</span> <strong class="speaker">Kenji:</strong> <span class="speech">How did you start working with clay?</span></div>
+    <div class="turn a" sid="t2"><span class="stamp">[00:00:20]</span> <strong class="speaker">Adaeze:</strong> <span class="speech">By accident, really. My aunt had a kiln in her garage.</span></div>
+    <div class="turn q" sid="t3"><span class="stamp">[00:00:41]</span> <strong class="speaker">Kenji:</strong> <span class="speech">Mm-hm.</span></div>
+    <div class="turn a" sid="t4"><span class="stamp">[00:00:43]</span> <strong class="speaker">Adaeze:</strong> <span class="speech">And I stayed for the glaze tests. They were like chemistry.</span></div>
+    <div class="turn q" sid="t5"><span class="stamp">[00:01:03]</span> <strong class="speaker">Kenji:</strong> <span class="speech">Mm-hm.</span></div>
+    <div class="turn a" sid="t6"><span class="stamp">[00:01:07]</span> <strong class="speaker">Adaeze:</strong> <span class="speech">Right. Every firing was a small surprise.</span></div>
+  </div>
+</article>
+

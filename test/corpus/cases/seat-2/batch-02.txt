@@ -1,0 +1,764 @@
+=== base: wedding-todos-duplicate-subtasks
+context: Wedding planning to-do list with two parent tasks whose subtasks repeat the same words ("Call the venue", "Confirm headcount"), and a done counter in the heading.
+tags: todo, nested-lists, identical-text, form-state, pretty-printed, contenteditable, derived-counts
+
+--- before
+<section class="todo">
+  <h2>Wedding to-dos <span class="todo__count">2 of 9 done</span></h2>
+  <ul class="todo__list">
+    <li class="task" sid="t-ceremony">
+      <input type="checkbox"> <span class="task__text" contenteditable>Ceremony</span>
+      <ul class="todo__list">
+        <li class="task done" sid="t-cer-venue"><input type="checkbox" checked> <span class="task__text" contenteditable>Call the venue</span></li>
+        <li class="task" sid="t-cer-count"><input type="checkbox"> <span class="task__text" contenteditable>Confirm headcount</span></li>
+        <li class="task" sid="t-cer-rings"><input type="checkbox"> <span class="task__text" contenteditable>Pick up rings from Haller Jewelers, order boutonnieres</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="t-reception">
+      <input type="checkbox"> <span class="task__text" contenteditable>Reception</span>
+      <ul class="todo__list">
+        <li class="task" sid="t-rec-venue"><input type="checkbox"> <span class="task__text" contenteditable>Call the venue</span></li>
+        <li class="task" sid="t-rec-count"><input type="checkbox"> <span class="task__text" contenteditable>Confirm headcount</span></li>
+        <li class="task done" sid="t-rec-cake"><input type="checkbox" checked> <span class="task__text" contenteditable>Cake tasting Saturday 11am</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="t-band"><input type="checkbox"> <span class="task__text" contenteditable>Send the band the first-dance song</span></li>
+  </ul>
+</section>
+
+--- edit: check-reception-venue
+kind: form-state, class-toggle, text-edit
+actor: user
+note: Ticks the second "Call the venue" (under Reception); the app adds the done class and the counter becomes 3 of 9.
+---
+<section class="todo">
+  <h2>Wedding to-dos <span class="todo__count">3 of 9 done</span></h2>
+  <ul class="todo__list">
+    <li class="task" sid="t-ceremony">
+      <input type="checkbox"> <span class="task__text" contenteditable>Ceremony</span>
+      <ul class="todo__list">
+        <li class="task done" sid="t-cer-venue"><input type="checkbox" checked> <span class="task__text" contenteditable>Call the venue</span></li>
+        <li class="task" sid="t-cer-count"><input type="checkbox"> <span class="task__text" contenteditable>Confirm headcount</span></li>
+        <li class="task" sid="t-cer-rings"><input type="checkbox"> <span class="task__text" contenteditable>Pick up rings from Haller Jewelers, order boutonnieres</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="t-reception">
+      <input type="checkbox"> <span class="task__text" contenteditable>Reception</span>
+      <ul class="todo__list">
+        <li class="task done" sid="t-rec-venue"><input type="checkbox" checked> <span class="task__text" contenteditable>Call the venue</span></li>
+        <li class="task" sid="t-rec-count"><input type="checkbox"> <span class="task__text" contenteditable>Confirm headcount</span></li>
+        <li class="task done" sid="t-rec-cake"><input type="checkbox" checked> <span class="task__text" contenteditable>Cake tasting Saturday 11am</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="t-band"><input type="checkbox"> <span class="task__text" contenteditable>Send the band the first-dance song</span></li>
+  </ul>
+</section>
+
+--- edit: delete-ceremony-venue
+kind: delete-element, text-edit
+actor: user
+note: Deletes the first "Call the venue" (under Ceremony, already ticked) and the counter becomes 1 of 8.
+---
+<section class="todo">
+  <h2>Wedding to-dos <span class="todo__count">1 of 8 done</span></h2>
+  <ul class="todo__list">
+    <li class="task" sid="t-ceremony">
+      <input type="checkbox"> <span class="task__text" contenteditable>Ceremony</span>
+      <ul class="todo__list">
+        <li class="task" sid="t-cer-count"><input type="checkbox"> <span class="task__text" contenteditable>Confirm headcount</span></li>
+        <li class="task" sid="t-cer-rings"><input type="checkbox"> <span class="task__text" contenteditable>Pick up rings from Haller Jewelers, order boutonnieres</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="t-reception">
+      <input type="checkbox"> <span class="task__text" contenteditable>Reception</span>
+      <ul class="todo__list">
+        <li class="task" sid="t-rec-venue"><input type="checkbox"> <span class="task__text" contenteditable>Call the venue</span></li>
+        <li class="task" sid="t-rec-count"><input type="checkbox"> <span class="task__text" contenteditable>Confirm headcount</span></li>
+        <li class="task done" sid="t-rec-cake"><input type="checkbox" checked> <span class="task__text" contenteditable>Cake tasting Saturday 11am</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="t-band"><input type="checkbox"> <span class="task__text" contenteditable>Send the band the first-dance song</span></li>
+  </ul>
+</section>
+
+--- edit: split-rings-task
+kind: split-block, insert-element, text-edit
+actor: user
+note: Puts the caret after the comma in the rings task and presses Enter; the app moves the rest of the text into a new subtask below and the counter shows 10.
+---
+<section class="todo">
+  <h2>Wedding to-dos <span class="todo__count">2 of 10 done</span></h2>
+  <ul class="todo__list">
+    <li class="task" sid="t-ceremony">
+      <input type="checkbox"> <span class="task__text" contenteditable>Ceremony</span>
+      <ul class="todo__list">
+        <li class="task done" sid="t-cer-venue"><input type="checkbox" checked> <span class="task__text" contenteditable>Call the venue</span></li>
+        <li class="task" sid="t-cer-count"><input type="checkbox"> <span class="task__text" contenteditable>Confirm headcount</span></li>
+        <li class="task" sid="t-cer-rings"><input type="checkbox"> <span class="task__text" contenteditable>Pick up rings from Haller Jewelers,</span></li>
+        <li class="task" sid="t-cer-boutonnieres"><input type="checkbox"> <span class="task__text" contenteditable>order boutonnieres</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="t-reception">
+      <input type="checkbox"> <span class="task__text" contenteditable>Reception</span>
+      <ul class="todo__list">
+        <li class="task" sid="t-rec-venue"><input type="checkbox"> <span class="task__text" contenteditable>Call the venue</span></li>
+        <li class="task" sid="t-rec-count"><input type="checkbox"> <span class="task__text" contenteditable>Confirm headcount</span></li>
+        <li class="task done" sid="t-rec-cake"><input type="checkbox" checked> <span class="task__text" contenteditable>Cake tasting Saturday 11am</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="t-band"><input type="checkbox"> <span class="task__text" contenteditable>Send the band the first-dance song</span></li>
+  </ul>
+</section>
+
+--- edit: indent-band-under-reception
+kind: move-cross-parent
+actor: user
+note: Presses Tab on the band task, which moves it into the Reception subtasks as the last item.
+---
+<section class="todo">
+  <h2>Wedding to-dos <span class="todo__count">2 of 9 done</span></h2>
+  <ul class="todo__list">
+    <li class="task" sid="t-ceremony">
+      <input type="checkbox"> <span class="task__text" contenteditable>Ceremony</span>
+      <ul class="todo__list">
+        <li class="task done" sid="t-cer-venue"><input type="checkbox" checked> <span class="task__text" contenteditable>Call the venue</span></li>
+        <li class="task" sid="t-cer-count"><input type="checkbox"> <span class="task__text" contenteditable>Confirm headcount</span></li>
+        <li class="task" sid="t-cer-rings"><input type="checkbox"> <span class="task__text" contenteditable>Pick up rings from Haller Jewelers, order boutonnieres</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="t-reception">
+      <input type="checkbox"> <span class="task__text" contenteditable>Reception</span>
+      <ul class="todo__list">
+        <li class="task" sid="t-rec-venue"><input type="checkbox"> <span class="task__text" contenteditable>Call the venue</span></li>
+        <li class="task" sid="t-rec-count"><input type="checkbox"> <span class="task__text" contenteditable>Confirm headcount</span></li>
+        <li class="task done" sid="t-rec-cake"><input type="checkbox" checked> <span class="task__text" contenteditable>Cake tasting Saturday 11am</span></li>
+        <li class="task" sid="t-band"><input type="checkbox"> <span class="task__text" contenteditable>Send the band the first-dance song</span></li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+--- edit: agent-groups-in-details
+kind: wrap, restructure
+actor: agent
+note: An agent wraps the parent text and subtask list of Ceremony and Reception in an open details element with the parent text as its summary, re-indenting the subtasks.
+---
+<section class="todo">
+  <h2>Wedding to-dos <span class="todo__count">2 of 9 done</span></h2>
+  <ul class="todo__list">
+    <li class="task" sid="t-ceremony">
+      <details class="task__group" open>
+        <summary><input type="checkbox"> <span class="task__text" contenteditable>Ceremony</span></summary>
+        <ul class="todo__list">
+          <li class="task done" sid="t-cer-venue"><input type="checkbox" checked> <span class="task__text" contenteditable>Call the venue</span></li>
+          <li class="task" sid="t-cer-count"><input type="checkbox"> <span class="task__text" contenteditable>Confirm headcount</span></li>
+          <li class="task" sid="t-cer-rings"><input type="checkbox"> <span class="task__text" contenteditable>Pick up rings from Haller Jewelers, order boutonnieres</span></li>
+        </ul>
+      </details>
+    </li>
+    <li class="task" sid="t-reception">
+      <details class="task__group" open>
+        <summary><input type="checkbox"> <span class="task__text" contenteditable>Reception</span></summary>
+        <ul class="todo__list">
+          <li class="task" sid="t-rec-venue"><input type="checkbox"> <span class="task__text" contenteditable>Call the venue</span></li>
+          <li class="task" sid="t-rec-count"><input type="checkbox"> <span class="task__text" contenteditable>Confirm headcount</span></li>
+          <li class="task done" sid="t-rec-cake"><input type="checkbox" checked> <span class="task__text" contenteditable>Cake tasting Saturday 11am</span></li>
+        </ul>
+      </details>
+    </li>
+    <li class="task" sid="t-band"><input type="checkbox"> <span class="task__text" contenteditable>Send the band the first-dance song</span></li>
+  </ul>
+</section>
+
+--- edit: hide-completed-filter
+kind: attr-change
+actor: app
+note: The "Hide completed" toggle makes the app add hidden to both ticked subtasks.
+---
+<section class="todo">
+  <h2>Wedding to-dos <span class="todo__count">2 of 9 done</span></h2>
+  <ul class="todo__list">
+    <li class="task" sid="t-ceremony">
+      <input type="checkbox"> <span class="task__text" contenteditable>Ceremony</span>
+      <ul class="todo__list">
+        <li class="task done" sid="t-cer-venue" hidden><input type="checkbox" checked> <span class="task__text" contenteditable>Call the venue</span></li>
+        <li class="task" sid="t-cer-count"><input type="checkbox"> <span class="task__text" contenteditable>Confirm headcount</span></li>
+        <li class="task" sid="t-cer-rings"><input type="checkbox"> <span class="task__text" contenteditable>Pick up rings from Haller Jewelers, order boutonnieres</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="t-reception">
+      <input type="checkbox"> <span class="task__text" contenteditable>Reception</span>
+      <ul class="todo__list">
+        <li class="task" sid="t-rec-venue"><input type="checkbox"> <span class="task__text" contenteditable>Call the venue</span></li>
+        <li class="task" sid="t-rec-count"><input type="checkbox"> <span class="task__text" contenteditable>Confirm headcount</span></li>
+        <li class="task done" sid="t-rec-cake" hidden><input type="checkbox" checked> <span class="task__text" contenteditable>Cake tasting Saturday 11am</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="t-band"><input type="checkbox"> <span class="task__text" contenteditable>Send the band the first-dance song</span></li>
+  </ul>
+</section>
+
+--- both: check-reception-venue + split-rings-task
+<section class="todo">
+  <h2>Wedding to-dos <span class="todo__count">3 of 10 done</span></h2>
+  <ul class="todo__list">
+    <li class="task" sid="t-ceremony">
+      <input type="checkbox"> <span class="task__text" contenteditable>Ceremony</span>
+      <ul class="todo__list">
+        <li class="task done" sid="t-cer-venue"><input type="checkbox" checked> <span class="task__text" contenteditable>Call the venue</span></li>
+        <li class="task" sid="t-cer-count"><input type="checkbox"> <span class="task__text" contenteditable>Confirm headcount</span></li>
+        <li class="task" sid="t-cer-rings"><input type="checkbox"> <span class="task__text" contenteditable>Pick up rings from Haller Jewelers,</span></li>
+        <li class="task" sid="t-cer-boutonnieres"><input type="checkbox"> <span class="task__text" contenteditable>order boutonnieres</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="t-reception">
+      <input type="checkbox"> <span class="task__text" contenteditable>Reception</span>
+      <ul class="todo__list">
+        <li class="task done" sid="t-rec-venue"><input type="checkbox" checked> <span class="task__text" contenteditable>Call the venue</span></li>
+        <li class="task" sid="t-rec-count"><input type="checkbox"> <span class="task__text" contenteditable>Confirm headcount</span></li>
+        <li class="task done" sid="t-rec-cake"><input type="checkbox" checked> <span class="task__text" contenteditable>Cake tasting Saturday 11am</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="t-band"><input type="checkbox"> <span class="task__text" contenteditable>Send the band the first-dance song</span></li>
+  </ul>
+</section>
+
+=== base: chem-lab-prep-stations
+context: A chemistry course's lab-prep checklist: three stations, each with the same rinse and waste-beaker steps, using custom role="checkbox" widgets and a ready counter.
+tags: todo, nested-lists, compact, identical-text, aria-widgets, derived-counts
+
+--- before
+<div class="prep"><ol class="prep__stations"><li class="station" sid="st-a"><h4 class="station__title">Station A: titration</h4><ol class="station__steps"><li class="step" sid="a-rinse"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li><li class="step" sid="a-fill"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Fill burette with 0.1 M NaOH to 0.00 mL</span></li><li class="step" sid="a-waste"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li></ol></li><li class="station" sid="st-b"><h4 class="station__title">Station B: flame tests</h4><ol class="station__steps"><li class="step" sid="b-rinse"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li><li class="step" sid="b-burner"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Light the Bunsen burner, blue flame</span></li><li class="step" sid="b-waste"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li></ol></li><li class="station" sid="st-c"><h4 class="station__title">Station C: paper chromatography</h4><ol class="station__steps"><li class="step" sid="c-rinse"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li><li class="step" sid="c-strips"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Cut filter paper into 2 cm strips</span></li><li class="step" sid="c-waste"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li></ol></li></ol><p class="prep__progress">Ready: <b>3</b> / 9 steps</p></div>
+
+--- edit: tick-station-b-rinse
+kind: form-state, text-edit
+actor: user
+note: Ticks the rinse step at Station B (the second of three identical rinse steps); aria-checked flips and the counter becomes 4.
+---
+<div class="prep"><ol class="prep__stations"><li class="station" sid="st-a"><h4 class="station__title">Station A: titration</h4><ol class="station__steps"><li class="step" sid="a-rinse"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li><li class="step" sid="a-fill"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Fill burette with 0.1 M NaOH to 0.00 mL</span></li><li class="step" sid="a-waste"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li></ol></li><li class="station" sid="st-b"><h4 class="station__title">Station B: flame tests</h4><ol class="station__steps"><li class="step" sid="b-rinse"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li><li class="step" sid="b-burner"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Light the Bunsen burner, blue flame</span></li><li class="step" sid="b-waste"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li></ol></li><li class="station" sid="st-c"><h4 class="station__title">Station C: paper chromatography</h4><ol class="station__steps"><li class="step" sid="c-rinse"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li><li class="step" sid="c-strips"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Cut filter paper into 2 cm strips</span></li><li class="step" sid="c-waste"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li></ol></li></ol><p class="prep__progress">Ready: <b>4</b> / 9 steps</p></div>
+
+--- edit: tick-station-a-waste
+kind: form-state, text-edit
+actor: user
+note: A lab partner on another laptop ticks the waste-beaker step at Station A; their counter also says 4.
+---
+<div class="prep"><ol class="prep__stations"><li class="station" sid="st-a"><h4 class="station__title">Station A: titration</h4><ol class="station__steps"><li class="step" sid="a-rinse"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li><li class="step" sid="a-fill"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Fill burette with 0.1 M NaOH to 0.00 mL</span></li><li class="step" sid="a-waste"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li></ol></li><li class="station" sid="st-b"><h4 class="station__title">Station B: flame tests</h4><ol class="station__steps"><li class="step" sid="b-rinse"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li><li class="step" sid="b-burner"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Light the Bunsen burner, blue flame</span></li><li class="step" sid="b-waste"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li></ol></li><li class="station" sid="st-c"><h4 class="station__title">Station C: paper chromatography</h4><ol class="station__steps"><li class="step" sid="c-rinse"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li><li class="step" sid="c-strips"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Cut filter paper into 2 cm strips</span></li><li class="step" sid="c-waste"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li></ol></li></ol><p class="prep__progress">Ready: <b>4</b> / 9 steps</p></div>
+
+--- edit: hide-done-steps
+kind: attr-change
+actor: app
+note: The "Hide done" filter adds hidden to the three ticked steps, two of which share the same rinse text.
+---
+<div class="prep"><ol class="prep__stations"><li class="station" sid="st-a"><h4 class="station__title">Station A: titration</h4><ol class="station__steps"><li class="step" sid="a-rinse" hidden><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li><li class="step" sid="a-fill"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Fill burette with 0.1 M NaOH to 0.00 mL</span></li><li class="step" sid="a-waste"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li></ol></li><li class="station" sid="st-b"><h4 class="station__title">Station B: flame tests</h4><ol class="station__steps"><li class="step" sid="b-rinse"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li><li class="step" sid="b-burner"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Light the Bunsen burner, blue flame</span></li><li class="step" sid="b-waste"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li></ol></li><li class="station" sid="st-c"><h4 class="station__title">Station C: paper chromatography</h4><ol class="station__steps"><li class="step" sid="c-rinse" hidden><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li><li class="step" sid="c-strips"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Cut filter paper into 2 cm strips</span></li><li class="step" sid="c-waste" hidden><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li></ol></li></ol><p class="prep__progress">Ready: <b>3</b> / 9 steps</p></div>
+
+--- edit: swap-stations-b-c
+kind: reorder
+actor: user
+note: Drags Station C above Station B.
+---
+<div class="prep"><ol class="prep__stations"><li class="station" sid="st-a"><h4 class="station__title">Station A: titration</h4><ol class="station__steps"><li class="step" sid="a-rinse"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li><li class="step" sid="a-fill"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Fill burette with 0.1 M NaOH to 0.00 mL</span></li><li class="step" sid="a-waste"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li></ol></li><li class="station" sid="st-c"><h4 class="station__title">Station C: paper chromatography</h4><ol class="station__steps"><li class="step" sid="c-rinse"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li><li class="step" sid="c-strips"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Cut filter paper into 2 cm strips</span></li><li class="step" sid="c-waste"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li></ol></li><li class="station" sid="st-b"><h4 class="station__title">Station B: flame tests</h4><ol class="station__steps"><li class="step" sid="b-rinse"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li><li class="step" sid="b-burner"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Light the Bunsen burner, blue flame</span></li><li class="step" sid="b-waste"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li></ol></li></ol><p class="prep__progress">Ready: <b>3</b> / 9 steps</p></div>
+
+--- edit: agent-adds-goggles-step
+kind: insert-element, text-edit
+actor: agent
+note: An agent adds the same "Put on safety goggles" step at the top of every station and changes the total to 12.
+---
+<div class="prep"><ol class="prep__stations"><li class="station" sid="st-a"><h4 class="station__title">Station A: titration</h4><ol class="station__steps"><li class="step" sid="a-goggles"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Put on safety goggles</span></li><li class="step" sid="a-rinse"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li><li class="step" sid="a-fill"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Fill burette with 0.1 M NaOH to 0.00 mL</span></li><li class="step" sid="a-waste"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li></ol></li><li class="station" sid="st-b"><h4 class="station__title">Station B: flame tests</h4><ol class="station__steps"><li class="step" sid="b-goggles"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Put on safety goggles</span></li><li class="step" sid="b-rinse"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li><li class="step" sid="b-burner"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Light the Bunsen burner, blue flame</span></li><li class="step" sid="b-waste"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li></ol></li><li class="station" sid="st-c"><h4 class="station__title">Station C: paper chromatography</h4><ol class="station__steps"><li class="step" sid="c-goggles"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Put on safety goggles</span></li><li class="step" sid="c-rinse"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li><li class="step" sid="c-strips"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Cut filter paper into 2 cm strips</span></li><li class="step" sid="c-waste"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li></ol></li></ol><p class="prep__progress">Ready: <b>3</b> / 12 steps</p></div>
+
+--- edit: editor-pretty-print
+kind: reformat
+actor: editor
+note: The instructor runs a formatter that puts every list item on its own indented line; no text or attribute changes.
+---
+<div class="prep">
+  <ol class="prep__stations">
+    <li class="station" sid="st-a">
+      <h4 class="station__title">Station A: titration</h4>
+      <ol class="station__steps">
+        <li class="step" sid="a-rinse"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li>
+        <li class="step" sid="a-fill"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Fill burette with 0.1 M NaOH to 0.00 mL</span></li>
+        <li class="step" sid="a-waste"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li>
+      </ol>
+    </li>
+    <li class="station" sid="st-b">
+      <h4 class="station__title">Station B: flame tests</h4>
+      <ol class="station__steps">
+        <li class="step" sid="b-rinse"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li>
+        <li class="step" sid="b-burner"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Light the Bunsen burner, blue flame</span></li>
+        <li class="step" sid="b-waste"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li>
+      </ol>
+    </li>
+    <li class="station" sid="st-c">
+      <h4 class="station__title">Station C: paper chromatography</h4>
+      <ol class="station__steps">
+        <li class="step" sid="c-rinse"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li>
+        <li class="step" sid="c-strips"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Cut filter paper into 2 cm strips</span></li>
+        <li class="step" sid="c-waste"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li>
+      </ol>
+    </li>
+  </ol>
+  <p class="prep__progress">Ready: <b>3</b> / 9 steps</p>
+</div>
+
+--- both: tick-station-b-rinse + swap-stations-b-c
+<div class="prep"><ol class="prep__stations"><li class="station" sid="st-a"><h4 class="station__title">Station A: titration</h4><ol class="station__steps"><li class="step" sid="a-rinse"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li><li class="step" sid="a-fill"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Fill burette with 0.1 M NaOH to 0.00 mL</span></li><li class="step" sid="a-waste"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li></ol></li><li class="station" sid="st-c"><h4 class="station__title">Station C: paper chromatography</h4><ol class="station__steps"><li class="step" sid="c-rinse"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li><li class="step" sid="c-strips"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Cut filter paper into 2 cm strips</span></li><li class="step" sid="c-waste"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li></ol></li><li class="station" sid="st-b"><h4 class="station__title">Station B: flame tests</h4><ol class="station__steps"><li class="step" sid="b-rinse"><span class="box" role="checkbox" aria-checked="true" tabindex="0"></span><span class="step__text">Rinse glassware with deionized water</span></li><li class="step" sid="b-burner"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Light the Bunsen burner, blue flame</span></li><li class="step" sid="b-waste"><span class="box" role="checkbox" aria-checked="false" tabindex="0"></span><span class="step__text">Label the waste beaker</span></li></ol></li></ol><p class="prep__progress">Ready: <b>4</b> / 9 steps</p></div>
+
+=== base: workout-sets-identical
+context: A workout tracker's set list for one session: three identical squat sets, two identical planks and one lunge set, with a done summary.
+tags: todo, minimal, identical-siblings, form-state, derived-counts
+
+--- before
+<div class="workout">
+  <ul class="sets">
+    <li sid="sq-1"><label><input type="checkbox" checked> Squats ×12</label></li>
+    <li sid="sq-2"><label><input type="checkbox" checked> Squats ×12</label></li>
+    <li sid="sq-3"><label><input type="checkbox"> Squats ×12</label></li>
+    <li sid="pl-1"><label><input type="checkbox"> Plank 45 s</label></li>
+    <li sid="pl-2"><label><input type="checkbox"> Plank 45 s</label></li>
+    <li sid="lu-1"><label><input type="checkbox"> Lunges ×10 each leg</label></li>
+  </ul>
+  <p class="sets__summary">2 of 6 sets done</p>
+</div>
+
+--- edit: tick-third-squat
+kind: form-state, text-edit
+actor: user
+note: Ticks the third squat set; the summary becomes 3 of 6.
+---
+<div class="workout">
+  <ul class="sets">
+    <li sid="sq-1"><label><input type="checkbox" checked> Squats ×12</label></li>
+    <li sid="sq-2"><label><input type="checkbox" checked> Squats ×12</label></li>
+    <li sid="sq-3"><label><input type="checkbox" checked> Squats ×12</label></li>
+    <li sid="pl-1"><label><input type="checkbox"> Plank 45 s</label></li>
+    <li sid="pl-2"><label><input type="checkbox"> Plank 45 s</label></li>
+    <li sid="lu-1"><label><input type="checkbox"> Lunges ×10 each leg</label></li>
+  </ul>
+  <p class="sets__summary">3 of 6 sets done</p>
+</div>
+
+--- edit: delete-second-plank
+kind: delete-element, text-edit
+actor: user
+note: Deletes the second of the two identical plank sets; the summary becomes 2 of 5.
+---
+<div class="workout">
+  <ul class="sets">
+    <li sid="sq-1"><label><input type="checkbox" checked> Squats ×12</label></li>
+    <li sid="sq-2"><label><input type="checkbox" checked> Squats ×12</label></li>
+    <li sid="sq-3"><label><input type="checkbox"> Squats ×12</label></li>
+    <li sid="pl-1"><label><input type="checkbox"> Plank 45 s</label></li>
+    <li sid="lu-1"><label><input type="checkbox"> Lunges ×10 each leg</label></li>
+  </ul>
+  <p class="sets__summary">2 of 5 sets done</p>
+</div>
+
+--- edit: add-fourth-squat-set
+kind: insert-element, text-edit
+actor: user
+note: Clicks "+ set" on the squats, which adds a fourth identical, unticked squat set after the third; the summary becomes 2 of 7.
+---
+<div class="workout">
+  <ul class="sets">
+    <li sid="sq-1"><label><input type="checkbox" checked> Squats ×12</label></li>
+    <li sid="sq-2"><label><input type="checkbox" checked> Squats ×12</label></li>
+    <li sid="sq-3"><label><input type="checkbox"> Squats ×12</label></li>
+    <li sid="sq-4"><label><input type="checkbox"> Squats ×12</label></li>
+    <li sid="pl-1"><label><input type="checkbox"> Plank 45 s</label></li>
+    <li sid="pl-2"><label><input type="checkbox"> Plank 45 s</label></li>
+    <li sid="lu-1"><label><input type="checkbox"> Lunges ×10 each leg</label></li>
+  </ul>
+  <p class="sets__summary">2 of 7 sets done</p>
+</div>
+
+--- edit: new-day-reset
+kind: form-state, text-edit
+actor: app
+note: The next morning the app clears every tick and the summary goes to 0 of 6.
+---
+<div class="workout">
+  <ul class="sets">
+    <li sid="sq-1"><label><input type="checkbox"> Squats ×12</label></li>
+    <li sid="sq-2"><label><input type="checkbox"> Squats ×12</label></li>
+    <li sid="sq-3"><label><input type="checkbox"> Squats ×12</label></li>
+    <li sid="pl-1"><label><input type="checkbox"> Plank 45 s</label></li>
+    <li sid="pl-2"><label><input type="checkbox"> Plank 45 s</label></li>
+    <li sid="lu-1"><label><input type="checkbox"> Lunges ×10 each leg</label></li>
+  </ul>
+  <p class="sets__summary">0 of 6 sets done</p>
+</div>
+
+--- edit: editor-planks-first
+kind: reorder
+actor: editor
+note: The user edits the file by hand, cutting both plank lines and pasting them above the squats.
+---
+<div class="workout">
+  <ul class="sets">
+    <li sid="pl-1"><label><input type="checkbox"> Plank 45 s</label></li>
+    <li sid="pl-2"><label><input type="checkbox"> Plank 45 s</label></li>
+    <li sid="sq-1"><label><input type="checkbox" checked> Squats ×12</label></li>
+    <li sid="sq-2"><label><input type="checkbox" checked> Squats ×12</label></li>
+    <li sid="sq-3"><label><input type="checkbox"> Squats ×12</label></li>
+    <li sid="lu-1"><label><input type="checkbox"> Lunges ×10 each leg</label></li>
+  </ul>
+  <p class="sets__summary">2 of 6 sets done</p>
+</div>
+
+--- edit: untick-first-squat
+kind: form-state, text-edit
+actor: user
+note: Unticks the first squat set by mistake; the summary becomes 1 of 6.
+---
+<div class="workout">
+  <ul class="sets">
+    <li sid="sq-1"><label><input type="checkbox"> Squats ×12</label></li>
+    <li sid="sq-2"><label><input type="checkbox" checked> Squats ×12</label></li>
+    <li sid="sq-3"><label><input type="checkbox"> Squats ×12</label></li>
+    <li sid="pl-1"><label><input type="checkbox"> Plank 45 s</label></li>
+    <li sid="pl-2"><label><input type="checkbox"> Plank 45 s</label></li>
+    <li sid="lu-1"><label><input type="checkbox"> Lunges ×10 each leg</label></li>
+  </ul>
+  <p class="sets__summary">1 of 6 sets done</p>
+</div>
+
+--- both: tick-third-squat + delete-second-plank
+<div class="workout">
+  <ul class="sets">
+    <li sid="sq-1"><label><input type="checkbox" checked> Squats ×12</label></li>
+    <li sid="sq-2"><label><input type="checkbox" checked> Squats ×12</label></li>
+    <li sid="sq-3"><label><input type="checkbox" checked> Squats ×12</label></li>
+    <li sid="pl-1"><label><input type="checkbox"> Plank 45 s</label></li>
+    <li sid="lu-1"><label><input type="checkbox"> Lunges ×10 each leg</label></li>
+  </ul>
+  <p class="sets__summary">3 of 5 sets done</p>
+</div>
+
+=== base: release-checklist-template
+context: A release checklist HTML file app with sortable, persisted tasks, subtasks that repeat platform names (macOS, Windows) under two parents, a template for new tasks and a progress label.
+tags: todo, nested-lists, clayjs-style, identical-text, template, has-ids, pretty-printed, derived-counts
+
+--- before
+<div class="checklist" id="release-checklist">
+  <header class="checklist__head">
+    <h2 contenteditable>v2.4 release</h2>
+    <span class="checklist__progress" text="Tasks.progress()">3 of 11</span>
+  </header>
+  <ul class="tasks" sortable="tasks" persist>
+    <li class="task is-done" sid="r-changelog"><input type="checkbox" checked><span contenteditable>Write the changelog</span>
+      <ul class="subtasks" sortable="tasks">
+        <li class="task is-done" sid="r-cl-fixes"><input type="checkbox" checked><span contenteditable>List bug fixes</span></li>
+        <li class="task" sid="r-cl-thanks"><input type="checkbox"><span contenteditable>Thank contributors</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="r-test"><input type="checkbox"><span contenteditable>Run the test suite</span>
+      <ul class="subtasks" sortable="tasks">
+        <li class="task is-done" sid="r-test-mac"><input type="checkbox" checked><span contenteditable>macOS</span></li>
+        <li class="task" sid="r-test-win"><input type="checkbox"><span contenteditable>Windows</span></li>
+        <li class="task" sid="r-test-linux"><input type="checkbox"><span contenteditable>Linux</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="r-tag"><input type="checkbox"><span contenteditable>Tag the release</span></li>
+    <li class="task" sid="r-smoke"><input type="checkbox"><span contenteditable>Smoke test after deploy</span>
+      <ul class="subtasks" sortable="tasks">
+        <li class="task" sid="r-smoke-mac"><input type="checkbox"><span contenteditable>macOS</span></li>
+        <li class="task" sid="r-smoke-win"><input type="checkbox"><span contenteditable>Windows</span></li>
+      </ul>
+    </li>
+  </ul>
+  <template class="task-template"><li class="task"><input type="checkbox"><span contenteditable></span></li></template>
+</div>
+
+--- edit: add-arm-subtask
+kind: insert-element, text-edit
+actor: user
+note: Adds a subtask "Linux on ARM" after Linux under the test suite, cloned from the template; progress becomes 3 of 12.
+---
+<div class="checklist" id="release-checklist">
+  <header class="checklist__head">
+    <h2 contenteditable>v2.4 release</h2>
+    <span class="checklist__progress" text="Tasks.progress()">3 of 12</span>
+  </header>
+  <ul class="tasks" sortable="tasks" persist>
+    <li class="task is-done" sid="r-changelog"><input type="checkbox" checked><span contenteditable>Write the changelog</span>
+      <ul class="subtasks" sortable="tasks">
+        <li class="task is-done" sid="r-cl-fixes"><input type="checkbox" checked><span contenteditable>List bug fixes</span></li>
+        <li class="task" sid="r-cl-thanks"><input type="checkbox"><span contenteditable>Thank contributors</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="r-test"><input type="checkbox"><span contenteditable>Run the test suite</span>
+      <ul class="subtasks" sortable="tasks">
+        <li class="task is-done" sid="r-test-mac"><input type="checkbox" checked><span contenteditable>macOS</span></li>
+        <li class="task" sid="r-test-win"><input type="checkbox"><span contenteditable>Windows</span></li>
+        <li class="task" sid="r-test-linux"><input type="checkbox"><span contenteditable>Linux</span></li>
+        <li class="task" sid="r-test-arm"><input type="checkbox"><span contenteditable>Linux on ARM</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="r-tag"><input type="checkbox"><span contenteditable>Tag the release</span></li>
+    <li class="task" sid="r-smoke"><input type="checkbox"><span contenteditable>Smoke test after deploy</span>
+      <ul class="subtasks" sortable="tasks">
+        <li class="task" sid="r-smoke-mac"><input type="checkbox"><span contenteditable>macOS</span></li>
+        <li class="task" sid="r-smoke-win"><input type="checkbox"><span contenteditable>Windows</span></li>
+      </ul>
+    </li>
+  </ul>
+  <template class="task-template"><li class="task"><input type="checkbox"><span contenteditable></span></li></template>
+</div>
+
+--- edit: check-test-windows
+kind: form-state, class-toggle, text-edit
+actor: user
+note: Ticks Windows under "Run the test suite" (the first of the two Windows subtasks); progress becomes 4 of 11.
+---
+<div class="checklist" id="release-checklist">
+  <header class="checklist__head">
+    <h2 contenteditable>v2.4 release</h2>
+    <span class="checklist__progress" text="Tasks.progress()">4 of 11</span>
+  </header>
+  <ul class="tasks" sortable="tasks" persist>
+    <li class="task is-done" sid="r-changelog"><input type="checkbox" checked><span contenteditable>Write the changelog</span>
+      <ul class="subtasks" sortable="tasks">
+        <li class="task is-done" sid="r-cl-fixes"><input type="checkbox" checked><span contenteditable>List bug fixes</span></li>
+        <li class="task" sid="r-cl-thanks"><input type="checkbox"><span contenteditable>Thank contributors</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="r-test"><input type="checkbox"><span contenteditable>Run the test suite</span>
+      <ul class="subtasks" sortable="tasks">
+        <li class="task is-done" sid="r-test-mac"><input type="checkbox" checked><span contenteditable>macOS</span></li>
+        <li class="task is-done" sid="r-test-win"><input type="checkbox" checked><span contenteditable>Windows</span></li>
+        <li class="task" sid="r-test-linux"><input type="checkbox"><span contenteditable>Linux</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="r-tag"><input type="checkbox"><span contenteditable>Tag the release</span></li>
+    <li class="task" sid="r-smoke"><input type="checkbox"><span contenteditable>Smoke test after deploy</span>
+      <ul class="subtasks" sortable="tasks">
+        <li class="task" sid="r-smoke-mac"><input type="checkbox"><span contenteditable>macOS</span></li>
+        <li class="task" sid="r-smoke-win"><input type="checkbox"><span contenteditable>Windows</span></li>
+      </ul>
+    </li>
+  </ul>
+  <template class="task-template"><li class="task"><input type="checkbox"><span contenteditable></span></li></template>
+</div>
+
+--- edit: check-smoke-windows
+kind: form-state, class-toggle, text-edit
+actor: user
+note: In another tab a teammate ticks Windows under "Smoke test after deploy"; their progress also reads 4 of 11.
+---
+<div class="checklist" id="release-checklist">
+  <header class="checklist__head">
+    <h2 contenteditable>v2.4 release</h2>
+    <span class="checklist__progress" text="Tasks.progress()">4 of 11</span>
+  </header>
+  <ul class="tasks" sortable="tasks" persist>
+    <li class="task is-done" sid="r-changelog"><input type="checkbox" checked><span contenteditable>Write the changelog</span>
+      <ul class="subtasks" sortable="tasks">
+        <li class="task is-done" sid="r-cl-fixes"><input type="checkbox" checked><span contenteditable>List bug fixes</span></li>
+        <li class="task" sid="r-cl-thanks"><input type="checkbox"><span contenteditable>Thank contributors</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="r-test"><input type="checkbox"><span contenteditable>Run the test suite</span>
+      <ul class="subtasks" sortable="tasks">
+        <li class="task is-done" sid="r-test-mac"><input type="checkbox" checked><span contenteditable>macOS</span></li>
+        <li class="task" sid="r-test-win"><input type="checkbox"><span contenteditable>Windows</span></li>
+        <li class="task" sid="r-test-linux"><input type="checkbox"><span contenteditable>Linux</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="r-tag"><input type="checkbox"><span contenteditable>Tag the release</span></li>
+    <li class="task" sid="r-smoke"><input type="checkbox"><span contenteditable>Smoke test after deploy</span>
+      <ul class="subtasks" sortable="tasks">
+        <li class="task" sid="r-smoke-mac"><input type="checkbox"><span contenteditable>macOS</span></li>
+        <li class="task is-done" sid="r-smoke-win"><input type="checkbox" checked><span contenteditable>Windows</span></li>
+      </ul>
+    </li>
+  </ul>
+  <template class="task-template"><li class="task"><input type="checkbox"><span contenteditable></span></li></template>
+</div>
+
+--- edit: join-thanks-into-fixes
+kind: join-block, delete-element, text-edit
+actor: user
+note: Presses Backspace at the start of "Thank contributors", so its text joins the end of "List bug fixes" and its item disappears; progress becomes 3 of 10.
+---
+<div class="checklist" id="release-checklist">
+  <header class="checklist__head">
+    <h2 contenteditable>v2.4 release</h2>
+    <span class="checklist__progress" text="Tasks.progress()">3 of 10</span>
+  </header>
+  <ul class="tasks" sortable="tasks" persist>
+    <li class="task is-done" sid="r-changelog"><input type="checkbox" checked><span contenteditable>Write the changelog</span>
+      <ul class="subtasks" sortable="tasks">
+        <li class="task is-done" sid="r-cl-fixes"><input type="checkbox" checked><span contenteditable>List bug fixesThank contributors</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="r-test"><input type="checkbox"><span contenteditable>Run the test suite</span>
+      <ul class="subtasks" sortable="tasks">
+        <li class="task is-done" sid="r-test-mac"><input type="checkbox" checked><span contenteditable>macOS</span></li>
+        <li class="task" sid="r-test-win"><input type="checkbox"><span contenteditable>Windows</span></li>
+        <li class="task" sid="r-test-linux"><input type="checkbox"><span contenteditable>Linux</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="r-tag"><input type="checkbox"><span contenteditable>Tag the release</span></li>
+    <li class="task" sid="r-smoke"><input type="checkbox"><span contenteditable>Smoke test after deploy</span>
+      <ul class="subtasks" sortable="tasks">
+        <li class="task" sid="r-smoke-mac"><input type="checkbox"><span contenteditable>macOS</span></li>
+        <li class="task" sid="r-smoke-win"><input type="checkbox"><span contenteditable>Windows</span></li>
+      </ul>
+    </li>
+  </ul>
+  <template class="task-template"><li class="task"><input type="checkbox"><span contenteditable></span></li></template>
+</div>
+
+--- edit: agent-renames-classes
+kind: multi, attr-change, text-edit
+actor: agent
+note: An agent renames the subtasks class to task-children and is-done to done everywhere, and changes the title to "Release v2.4.0".
+---
+<div class="checklist" id="release-checklist">
+  <header class="checklist__head">
+    <h2 contenteditable>Release v2.4.0</h2>
+    <span class="checklist__progress" text="Tasks.progress()">3 of 11</span>
+  </header>
+  <ul class="tasks" sortable="tasks" persist>
+    <li class="task done" sid="r-changelog"><input type="checkbox" checked><span contenteditable>Write the changelog</span>
+      <ul class="task-children" sortable="tasks">
+        <li class="task done" sid="r-cl-fixes"><input type="checkbox" checked><span contenteditable>List bug fixes</span></li>
+        <li class="task" sid="r-cl-thanks"><input type="checkbox"><span contenteditable>Thank contributors</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="r-test"><input type="checkbox"><span contenteditable>Run the test suite</span>
+      <ul class="task-children" sortable="tasks">
+        <li class="task done" sid="r-test-mac"><input type="checkbox" checked><span contenteditable>macOS</span></li>
+        <li class="task" sid="r-test-win"><input type="checkbox"><span contenteditable>Windows</span></li>
+        <li class="task" sid="r-test-linux"><input type="checkbox"><span contenteditable>Linux</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="r-tag"><input type="checkbox"><span contenteditable>Tag the release</span></li>
+    <li class="task" sid="r-smoke"><input type="checkbox"><span contenteditable>Smoke test after deploy</span>
+      <ul class="task-children" sortable="tasks">
+        <li class="task" sid="r-smoke-mac"><input type="checkbox"><span contenteditable>macOS</span></li>
+        <li class="task" sid="r-smoke-win"><input type="checkbox"><span contenteditable>Windows</span></li>
+      </ul>
+    </li>
+  </ul>
+  <template class="task-template"><li class="task"><input type="checkbox"><span contenteditable></span></li></template>
+</div>
+
+--- edit: editor-nests-smoke-under-tests
+kind: move-cross-parent
+actor: editor
+note: A developer cuts the smoke-test task with its subtasks and pastes it inside "Run the test suite" after Linux, re-indenting it.
+---
+<div class="checklist" id="release-checklist">
+  <header class="checklist__head">
+    <h2 contenteditable>v2.4 release</h2>
+    <span class="checklist__progress" text="Tasks.progress()">3 of 11</span>
+  </header>
+  <ul class="tasks" sortable="tasks" persist>
+    <li class="task is-done" sid="r-changelog"><input type="checkbox" checked><span contenteditable>Write the changelog</span>
+      <ul class="subtasks" sortable="tasks">
+        <li class="task is-done" sid="r-cl-fixes"><input type="checkbox" checked><span contenteditable>List bug fixes</span></li>
+        <li class="task" sid="r-cl-thanks"><input type="checkbox"><span contenteditable>Thank contributors</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="r-test"><input type="checkbox"><span contenteditable>Run the test suite</span>
+      <ul class="subtasks" sortable="tasks">
+        <li class="task is-done" sid="r-test-mac"><input type="checkbox" checked><span contenteditable>macOS</span></li>
+        <li class="task" sid="r-test-win"><input type="checkbox"><span contenteditable>Windows</span></li>
+        <li class="task" sid="r-test-linux"><input type="checkbox"><span contenteditable>Linux</span></li>
+        <li class="task" sid="r-smoke"><input type="checkbox"><span contenteditable>Smoke test after deploy</span>
+          <ul class="subtasks" sortable="tasks">
+            <li class="task" sid="r-smoke-mac"><input type="checkbox"><span contenteditable>macOS</span></li>
+            <li class="task" sid="r-smoke-win"><input type="checkbox"><span contenteditable>Windows</span></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li class="task" sid="r-tag"><input type="checkbox"><span contenteditable>Tag the release</span></li>
+  </ul>
+  <template class="task-template"><li class="task"><input type="checkbox"><span contenteditable></span></li></template>
+</div>
+
+--- both: check-test-windows + add-arm-subtask
+<div class="checklist" id="release-checklist">
+  <header class="checklist__head">
+    <h2 contenteditable>v2.4 release</h2>
+    <span class="checklist__progress" text="Tasks.progress()">4 of 12</span>
+  </header>
+  <ul class="tasks" sortable="tasks" persist>
+    <li class="task is-done" sid="r-changelog"><input type="checkbox" checked><span contenteditable>Write the changelog</span>
+      <ul class="subtasks" sortable="tasks">
+        <li class="task is-done" sid="r-cl-fixes"><input type="checkbox" checked><span contenteditable>List bug fixes</span></li>
+        <li class="task" sid="r-cl-thanks"><input type="checkbox"><span contenteditable>Thank contributors</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="r-test"><input type="checkbox"><span contenteditable>Run the test suite</span>
+      <ul class="subtasks" sortable="tasks">
+        <li class="task is-done" sid="r-test-mac"><input type="checkbox" checked><span contenteditable>macOS</span></li>
+        <li class="task is-done" sid="r-test-win"><input type="checkbox" checked><span contenteditable>Windows</span></li>
+        <li class="task" sid="r-test-linux"><input type="checkbox"><span contenteditable>Linux</span></li>
+        <li class="task" sid="r-test-arm"><input type="checkbox"><span contenteditable>Linux on ARM</span></li>
+      </ul>
+    </li>
+    <li class="task" sid="r-tag"><input type="checkbox"><span contenteditable>Tag the release</span></li>
+    <li class="task" sid="r-smoke"><input type="checkbox"><span contenteditable>Smoke test after deploy</span>
+      <ul class="subtasks" sortable="tasks">
+        <li class="task" sid="r-smoke-mac"><input type="checkbox"><span contenteditable>macOS</span></li>
+        <li class="task" sid="r-smoke-win"><input type="checkbox"><span contenteditable>Windows</span></li>
+      </ul>
+    </li>
+  </ul>
+  <template class="task-template"><li class="task"><input type="checkbox"><span contenteditable></span></li></template>
+</div>
+
+=== base: thai-cooking-class-prep
+context: Prep list for a Thai cooking class, in Thai with a few emoji: two dishes with subtasks, where "slice lemongrass" appears under both dishes.
+tags: todo, nested-lists, compact, thai-text, emoji, identical-text, form-state
+
+--- before
+<div class="prep-list" data-day="wed"><h3 class="prep-list__title">เตรียมของ · Cooking class prep 🍲</h3><ul class="prep-list__items"><li class="todo" sid="th-curry"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ตำพริกแกงเขียวหวาน</span><ul class="todo__sub"><li class="todo todo--done" sid="th-curry-lemongrass"><button class="todo__box" aria-pressed="true" aria-label="เสร็จแล้ว"></button><span class="todo__label">หั่นตะไคร้</span></li><li class="todo" sid="th-curry-garlic"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ปอกกระเทียม</span></li><li class="todo" sid="th-curry-chili"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">แช่พริกแห้ง 🌶️</span></li></ul></li><li class="todo" sid="th-tomyum"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ทำต้มยำกุ้ง</span><ul class="todo__sub"><li class="todo" sid="th-ty-lemongrass"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">หั่นตะไคร้</span></li><li class="todo" sid="th-ty-shrimp"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ปอกกุ้ง</span></li><li class="todo" sid="th-ty-lime"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">บีบมะนาว 🍋</span></li></ul></li><li class="todo" sid="th-ice"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ซื้อน้ำแข็ง 🧊</span></li></ul><p class="prep-list__foot">1/9</p></div>
+
+--- edit: check-tomyum-lemongrass
+kind: form-state, class-toggle, text-edit
+actor: user
+note: Taps the box on the tom yum "slice lemongrass" (the second of the two identical ones); the app marks it done and the footer shows 2/9.
+---
+<div class="prep-list" data-day="wed"><h3 class="prep-list__title">เตรียมของ · Cooking class prep 🍲</h3><ul class="prep-list__items"><li class="todo" sid="th-curry"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ตำพริกแกงเขียวหวาน</span><ul class="todo__sub"><li class="todo todo--done" sid="th-curry-lemongrass"><button class="todo__box" aria-pressed="true" aria-label="เสร็จแล้ว"></button><span class="todo__label">หั่นตะไคร้</span></li><li class="todo" sid="th-curry-garlic"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ปอกกระเทียม</span></li><li class="todo" sid="th-curry-chili"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">แช่พริกแห้ง 🌶️</span></li></ul></li><li class="todo" sid="th-tomyum"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ทำต้มยำกุ้ง</span><ul class="todo__sub"><li class="todo todo--done" sid="th-ty-lemongrass"><button class="todo__box" aria-pressed="true" aria-label="เสร็จแล้ว"></button><span class="todo__label">หั่นตะไคร้</span></li><li class="todo" sid="th-ty-shrimp"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ปอกกุ้ง</span></li><li class="todo" sid="th-ty-lime"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">บีบมะนาว 🍋</span></li></ul></li><li class="todo" sid="th-ice"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ซื้อน้ำแข็ง 🧊</span></li></ul><p class="prep-list__foot">2/9</p></div>
+
+--- edit: type-into-garlic
+kind: text-insert
+actor: user
+note: Types ไทย and " 2 หัว" onto the garlic subtask, in Thai with no spaces between words.
+---
+<div class="prep-list" data-day="wed"><h3 class="prep-list__title">เตรียมของ · Cooking class prep 🍲</h3><ul class="prep-list__items"><li class="todo" sid="th-curry"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ตำพริกแกงเขียวหวาน</span><ul class="todo__sub"><li class="todo todo--done" sid="th-curry-lemongrass"><button class="todo__box" aria-pressed="true" aria-label="เสร็จแล้ว"></button><span class="todo__label">หั่นตะไคร้</span></li><li class="todo" sid="th-curry-garlic"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ปอกกระเทียมไทย 2 หัว</span></li><li class="todo" sid="th-curry-chili"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">แช่พริกแห้ง 🌶️</span></li></ul></li><li class="todo" sid="th-tomyum"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ทำต้มยำกุ้ง</span><ul class="todo__sub"><li class="todo" sid="th-ty-lemongrass"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">หั่นตะไคร้</span></li><li class="todo" sid="th-ty-shrimp"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ปอกกุ้ง</span></li><li class="todo" sid="th-ty-lime"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">บีบมะนาว 🍋</span></li></ul></li><li class="todo" sid="th-ice"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ซื้อน้ำแข็ง 🧊</span></li></ul><p class="prep-list__foot">1/9</p></div>
+
+--- edit: lift-curry-lemongrass-to-top
+kind: move-cross-parent
+actor: user
+note: Drags the curry "slice lemongrass" subtask out of its dish and drops it at the top of the main list.
+---
+<div class="prep-list" data-day="wed"><h3 class="prep-list__title">เตรียมของ · Cooking class prep 🍲</h3><ul class="prep-list__items"><li class="todo todo--done" sid="th-curry-lemongrass"><button class="todo__box" aria-pressed="true" aria-label="เสร็จแล้ว"></button><span class="todo__label">หั่นตะไคร้</span></li><li class="todo" sid="th-curry"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ตำพริกแกงเขียวหวาน</span><ul class="todo__sub"><li class="todo" sid="th-curry-garlic"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ปอกกระเทียม</span></li><li class="todo" sid="th-curry-chili"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">แช่พริกแห้ง 🌶️</span></li></ul></li><li class="todo" sid="th-tomyum"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ทำต้มยำกุ้ง</span><ul class="todo__sub"><li class="todo" sid="th-ty-lemongrass"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">หั่นตะไคร้</span></li><li class="todo" sid="th-ty-shrimp"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ปอกกุ้ง</span></li><li class="todo" sid="th-ty-lime"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">บีบมะนาว 🍋</span></li></ul></li><li class="todo" sid="th-ice"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ซื้อน้ำแข็ง 🧊</span></li></ul><p class="prep-list__foot">1/9</p></div>
+
+--- edit: delete-tomyum-lemongrass
+kind: delete-element, text-edit
+actor: user
+note: In another tab the teacher deletes the tom yum "slice lemongrass" because it is done once for both dishes; the footer shows 1/8.
+---
+<div class="prep-list" data-day="wed"><h3 class="prep-list__title">เตรียมของ · Cooking class prep 🍲</h3><ul class="prep-list__items"><li class="todo" sid="th-curry"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ตำพริกแกงเขียวหวาน</span><ul class="todo__sub"><li class="todo todo--done" sid="th-curry-lemongrass"><button class="todo__box" aria-pressed="true" aria-label="เสร็จแล้ว"></button><span class="todo__label">หั่นตะไคร้</span></li><li class="todo" sid="th-curry-garlic"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ปอกกระเทียม</span></li><li class="todo" sid="th-curry-chili"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">แช่พริกแห้ง 🌶️</span></li></ul></li><li class="todo" sid="th-tomyum"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ทำต้มยำกุ้ง</span><ul class="todo__sub"><li class="todo" sid="th-ty-shrimp"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ปอกกุ้ง</span></li><li class="todo" sid="th-ty-lime"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">บีบมะนาว 🍋</span></li></ul></li><li class="todo" sid="th-ice"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ซื้อน้ำแข็ง 🧊</span></li></ul><p class="prep-list__foot">1/8</p></div>
+
+--- edit: agent-adds-english-glosses
+kind: insert-element
+actor: agent
+note: An agent adds a small English gloss after every Thai label, so both lemongrass items get the same new element.
+---
+<div class="prep-list" data-day="wed"><h3 class="prep-list__title">เตรียมของ · Cooking class prep 🍲</h3><ul class="prep-list__items"><li class="todo" sid="th-curry"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ตำพริกแกงเขียวหวาน</span><small class="todo__gloss" lang="en">Pound green curry paste</small><ul class="todo__sub"><li class="todo todo--done" sid="th-curry-lemongrass"><button class="todo__box" aria-pressed="true" aria-label="เสร็จแล้ว"></button><span class="todo__label">หั่นตะไคร้</span><small class="todo__gloss" lang="en">Slice lemongrass</small></li><li class="todo" sid="th-curry-garlic"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ปอกกระเทียม</span><small class="todo__gloss" lang="en">Peel garlic</small></li><li class="todo" sid="th-curry-chili"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">แช่พริกแห้ง 🌶️</span><small class="todo__gloss" lang="en">Soak dried chilies</small></li></ul></li><li class="todo" sid="th-tomyum"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ทำต้มยำกุ้ง</span><small class="todo__gloss" lang="en">Make tom yum goong</small><ul class="todo__sub"><li class="todo" sid="th-ty-lemongrass"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">หั่นตะไคร้</span><small class="todo__gloss" lang="en">Slice lemongrass</small></li><li class="todo" sid="th-ty-shrimp"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ปอกกุ้ง</span><small class="todo__gloss" lang="en">Peel shrimp</small></li><li class="todo" sid="th-ty-lime"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">บีบมะนาว 🍋</span><small class="todo__gloss" lang="en">Squeeze limes</small></li></ul></li><li class="todo" sid="th-ice"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ซื้อน้ำแข็ง 🧊</span><small class="todo__gloss" lang="en">Buy ice</small></li></ul><p class="prep-list__foot">1/9</p></div>
+
+--- edit: app-rerender-attribute-order
+kind: replace-subtree, reformat
+actor: app
+note: The app re-renders the list from its store with the same data, writing each button's attributes in a different order.
+---
+<div class="prep-list" data-day="wed"><h3 class="prep-list__title">เตรียมของ · Cooking class prep 🍲</h3><ul class="prep-list__items"><li class="todo" sid="th-curry"><button aria-label="เสร็จแล้ว" aria-pressed="false" class="todo__box"></button><span class="todo__label">ตำพริกแกงเขียวหวาน</span><ul class="todo__sub"><li class="todo todo--done" sid="th-curry-lemongrass"><button aria-label="เสร็จแล้ว" aria-pressed="true" class="todo__box"></button><span class="todo__label">หั่นตะไคร้</span></li><li class="todo" sid="th-curry-garlic"><button aria-label="เสร็จแล้ว" aria-pressed="false" class="todo__box"></button><span class="todo__label">ปอกกระเทียม</span></li><li class="todo" sid="th-curry-chili"><button aria-label="เสร็จแล้ว" aria-pressed="false" class="todo__box"></button><span class="todo__label">แช่พริกแห้ง 🌶️</span></li></ul></li><li class="todo" sid="th-tomyum"><button aria-label="เสร็จแล้ว" aria-pressed="false" class="todo__box"></button><span class="todo__label">ทำต้มยำกุ้ง</span><ul class="todo__sub"><li class="todo" sid="th-ty-lemongrass"><button aria-label="เสร็จแล้ว" aria-pressed="false" class="todo__box"></button><span class="todo__label">หั่นตะไคร้</span></li><li class="todo" sid="th-ty-shrimp"><button aria-label="เสร็จแล้ว" aria-pressed="false" class="todo__box"></button><span class="todo__label">ปอกกุ้ง</span></li><li class="todo" sid="th-ty-lime"><button aria-label="เสร็จแล้ว" aria-pressed="false" class="todo__box"></button><span class="todo__label">บีบมะนาว 🍋</span></li></ul></li><li class="todo" sid="th-ice"><button aria-label="เสร็จแล้ว" aria-pressed="false" class="todo__box"></button><span class="todo__label">ซื้อน้ำแข็ง 🧊</span></li></ul><p class="prep-list__foot">1/9</p></div>
+
+--- both: type-into-garlic + check-tomyum-lemongrass
+<div class="prep-list" data-day="wed"><h3 class="prep-list__title">เตรียมของ · Cooking class prep 🍲</h3><ul class="prep-list__items"><li class="todo" sid="th-curry"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ตำพริกแกงเขียวหวาน</span><ul class="todo__sub"><li class="todo todo--done" sid="th-curry-lemongrass"><button class="todo__box" aria-pressed="true" aria-label="เสร็จแล้ว"></button><span class="todo__label">หั่นตะไคร้</span></li><li class="todo" sid="th-curry-garlic"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ปอกกระเทียมไทย 2 หัว</span></li><li class="todo" sid="th-curry-chili"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">แช่พริกแห้ง 🌶️</span></li></ul></li><li class="todo" sid="th-tomyum"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ทำต้มยำกุ้ง</span><ul class="todo__sub"><li class="todo todo--done" sid="th-ty-lemongrass"><button class="todo__box" aria-pressed="true" aria-label="เสร็จแล้ว"></button><span class="todo__label">หั่นตะไคร้</span></li><li class="todo" sid="th-ty-shrimp"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ปอกกุ้ง</span></li><li class="todo" sid="th-ty-lime"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">บีบมะนาว 🍋</span></li></ul></li><li class="todo" sid="th-ice"><button class="todo__box" aria-pressed="false" aria-label="เสร็จแล้ว"></button><span class="todo__label">ซื้อน้ำแข็ง 🧊</span></li></ul><p class="prep-list__foot">2/9</p></div>

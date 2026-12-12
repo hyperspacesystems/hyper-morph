@@ -1,0 +1,894 @@
+=== base: settings-form-with-nested-subscribe-form
+context: Account settings form that contains a second newsletter form nested inside it; the browser ignores the inner form tag and the first closing form tag ends the outer form, so the danger zone and Save button fall outside it.
+tags: parser-hostile, forms, nested-forms, form-state, pretty-printed
+
+--- before
+<form class="settings" action="/settings" method="post" sid="settings">
+  <h2>Account</h2>
+  <label class="field" sid="f-name"><span>Display name</span><input type="text" name="display" value="Rosa Menéndez"></label>
+  <label class="field" sid="f-email"><span>Email</span><input type="email" name="email" value="rosa@example.com"></label>
+  <section class="box" sid="newsletter">
+    <h3>Newsletter</h3>
+    <form class="subscribe" action="/subscribe" method="post">
+      <label class="field" sid="f-sub-email"><span>Send the weekly letter to</span><input type="email" name="sub_email" value="rosa@example.com"></label>
+      <label class="check" sid="f-sub-daily"><input type="checkbox" name="daily"> Also send the daily edition</label>
+      <button type="submit" class="btn" sid="sub-btn">Subscribe</button>
+    </form>
+  </section>
+  <fieldset class="danger" sid="danger"><legend>Danger zone</legend><button type="button" class="btn btn--danger" sid="del">Delete account</button></fieldset>
+  <button type="submit" class="btn btn--primary" sid="save">Save settings</button>
+</form>
+
+--- edit: rename-display
+kind: form-state
+actor: user
+note: Types a new display name.
+---
+<form class="settings" action="/settings" method="post" sid="settings">
+  <h2>Account</h2>
+  <label class="field" sid="f-name"><span>Display name</span><input type="text" name="display" value="Rosa Menéndez-Ortiz"></label>
+  <label class="field" sid="f-email"><span>Email</span><input type="email" name="email" value="rosa@example.com"></label>
+  <section class="box" sid="newsletter">
+    <h3>Newsletter</h3>
+    <form class="subscribe" action="/subscribe" method="post">
+      <label class="field" sid="f-sub-email"><span>Send the weekly letter to</span><input type="email" name="sub_email" value="rosa@example.com"></label>
+      <label class="check" sid="f-sub-daily"><input type="checkbox" name="daily"> Also send the daily edition</label>
+      <button type="submit" class="btn" sid="sub-btn">Subscribe</button>
+    </form>
+  </section>
+  <fieldset class="danger" sid="danger"><legend>Danger zone</legend><button type="button" class="btn btn--danger" sid="del">Delete account</button></fieldset>
+  <button type="submit" class="btn btn--primary" sid="save">Save settings</button>
+</form>
+
+--- edit: type-sub-email
+kind: form-state
+actor: user
+note: Types a different address into the newsletter email field.
+---
+<form class="settings" action="/settings" method="post" sid="settings">
+  <h2>Account</h2>
+  <label class="field" sid="f-name"><span>Display name</span><input type="text" name="display" value="Rosa Menéndez"></label>
+  <label class="field" sid="f-email"><span>Email</span><input type="email" name="email" value="rosa@example.com"></label>
+  <section class="box" sid="newsletter">
+    <h3>Newsletter</h3>
+    <form class="subscribe" action="/subscribe" method="post">
+      <label class="field" sid="f-sub-email"><span>Send the weekly letter to</span><input type="email" name="sub_email" value="letters@menendez.example"></label>
+      <label class="check" sid="f-sub-daily"><input type="checkbox" name="daily"> Also send the daily edition</label>
+      <button type="submit" class="btn" sid="sub-btn">Subscribe</button>
+    </form>
+  </section>
+  <fieldset class="danger" sid="danger"><legend>Danger zone</legend><button type="button" class="btn btn--danger" sid="del">Delete account</button></fieldset>
+  <button type="submit" class="btn btn--primary" sid="save">Save settings</button>
+</form>
+
+--- edit: tick-daily
+kind: form-state
+actor: user
+note: Ticks the daily edition box.
+---
+<form class="settings" action="/settings" method="post" sid="settings">
+  <h2>Account</h2>
+  <label class="field" sid="f-name"><span>Display name</span><input type="text" name="display" value="Rosa Menéndez"></label>
+  <label class="field" sid="f-email"><span>Email</span><input type="email" name="email" value="rosa@example.com"></label>
+  <section class="box" sid="newsletter">
+    <h3>Newsletter</h3>
+    <form class="subscribe" action="/subscribe" method="post">
+      <label class="field" sid="f-sub-email"><span>Send the weekly letter to</span><input type="email" name="sub_email" value="rosa@example.com"></label>
+      <label class="check" sid="f-sub-daily"><input type="checkbox" name="daily" checked> Also send the daily edition</label>
+      <button type="submit" class="btn" sid="sub-btn">Subscribe</button>
+    </form>
+  </section>
+  <fieldset class="danger" sid="danger"><legend>Danger zone</legend><button type="button" class="btn btn--danger" sid="del">Delete account</button></fieldset>
+  <button type="submit" class="btn btn--primary" sid="save">Save settings</button>
+</form>
+
+--- edit: same-new-email-twice
+kind: form-state
+actor: user
+note: Types the same new address into the account email and the newsletter email, as the page copies it across.
+---
+<form class="settings" action="/settings" method="post" sid="settings">
+  <h2>Account</h2>
+  <label class="field" sid="f-name"><span>Display name</span><input type="text" name="display" value="Rosa Menéndez"></label>
+  <label class="field" sid="f-email"><span>Email</span><input type="email" name="email" value="rosa@menendez.example"></label>
+  <section class="box" sid="newsletter">
+    <h3>Newsletter</h3>
+    <form class="subscribe" action="/subscribe" method="post">
+      <label class="field" sid="f-sub-email"><span>Send the weekly letter to</span><input type="email" name="sub_email" value="rosa@menendez.example"></label>
+      <label class="check" sid="f-sub-daily"><input type="checkbox" name="daily"> Also send the daily edition</label>
+      <button type="submit" class="btn" sid="sub-btn">Subscribe</button>
+    </form>
+  </section>
+  <fieldset class="danger" sid="danger"><legend>Danger zone</legend><button type="button" class="btn btn--danger" sid="del">Delete account</button></fieldset>
+  <button type="submit" class="btn btn--primary" sid="save">Save settings</button>
+</form>
+
+--- edit: editor-nested-action-and-label
+kind: attr-change, text-edit
+actor: editor
+note: An editor changes the inner form action to /newsletter/subscribe (invisible after parsing) and renames its button to Join.
+---
+<form class="settings" action="/settings" method="post" sid="settings">
+  <h2>Account</h2>
+  <label class="field" sid="f-name"><span>Display name</span><input type="text" name="display" value="Rosa Menéndez"></label>
+  <label class="field" sid="f-email"><span>Email</span><input type="email" name="email" value="rosa@example.com"></label>
+  <section class="box" sid="newsletter">
+    <h3>Newsletter</h3>
+    <form class="subscribe" action="/newsletter/subscribe" method="post">
+      <label class="field" sid="f-sub-email"><span>Send the weekly letter to</span><input type="email" name="sub_email" value="rosa@example.com"></label>
+      <label class="check" sid="f-sub-daily"><input type="checkbox" name="daily"> Also send the daily edition</label>
+      <button type="submit" class="btn" sid="sub-btn">Join the letter</button>
+    </form>
+  </section>
+  <fieldset class="danger" sid="danger"><legend>Danger zone</legend><button type="button" class="btn btn--danger" sid="del">Delete account</button></fieldset>
+  <button type="submit" class="btn btn--primary" sid="save">Save settings</button>
+</form>
+
+--- edit: agent-unnest-form
+kind: restructure, move-cross-parent
+actor: agent
+note: An agent closes the outer form before the newsletter box and moves the newsletter form out to its own place, so it becomes a real second form.
+---
+<form class="settings" action="/settings" method="post" sid="settings">
+  <h2>Account</h2>
+  <label class="field" sid="f-name"><span>Display name</span><input type="text" name="display" value="Rosa Menéndez"></label>
+  <label class="field" sid="f-email"><span>Email</span><input type="email" name="email" value="rosa@example.com"></label>
+  <fieldset class="danger" sid="danger"><legend>Danger zone</legend><button type="button" class="btn btn--danger" sid="del">Delete account</button></fieldset>
+  <button type="submit" class="btn btn--primary" sid="save">Save settings</button>
+</form>
+<section class="box" sid="newsletter">
+  <h3>Newsletter</h3>
+  <form class="subscribe" action="/subscribe" method="post">
+    <label class="field" sid="f-sub-email"><span>Send the weekly letter to</span><input type="email" name="sub_email" value="rosa@example.com"></label>
+    <label class="check" sid="f-sub-daily"><input type="checkbox" name="daily"> Also send the daily edition</label>
+    <button type="submit" class="btn" sid="sub-btn">Subscribe</button>
+  </form>
+</section>
+
+--- both: rename-display + tick-daily
+<form class="settings" action="/settings" method="post" sid="settings">
+  <h2>Account</h2>
+  <label class="field" sid="f-name"><span>Display name</span><input type="text" name="display" value="Rosa Menéndez-Ortiz"></label>
+  <label class="field" sid="f-email"><span>Email</span><input type="email" name="email" value="rosa@example.com"></label>
+  <section class="box" sid="newsletter">
+    <h3>Newsletter</h3>
+    <form class="subscribe" action="/subscribe" method="post">
+      <label class="field" sid="f-sub-email"><span>Send the weekly letter to</span><input type="email" name="sub_email" value="rosa@example.com"></label>
+      <label class="check" sid="f-sub-daily"><input type="checkbox" name="daily" checked> Also send the daily edition</label>
+      <button type="submit" class="btn" sid="sub-btn">Subscribe</button>
+    </form>
+  </section>
+  <fieldset class="danger" sid="danger"><legend>Danger zone</legend><button type="button" class="btn btn--danger" sid="del">Delete account</button></fieldset>
+  <button type="submit" class="btn btn--primary" sid="save">Save settings</button>
+</form>
+
+=== base: rota-table-form-between-rows
+context: Volunteer rota table whose form element sits between table sections: the parser makes an empty form and leaves the rows as plain siblings, while their inputs still belong to it.
+tags: parser-hostile, forms, tables, form-state, repeated-siblings, pretty-printed
+
+--- before
+<table class="rota" sid="rota">
+  <caption>Volunteer rota, week 12</caption>
+  <thead><tr><th>Volunteer</th><th>Shift</th><th>Confirmed</th></tr></thead>
+  <tbody>
+  <form action="/rota/confirm" method="post" sid="rota-form">
+    <tr sid="r-lena"><td>Lena Fischer</td><td><select name="shift_lena"><option selected>Morning</option><option>Afternoon</option></select></td><td><input type="checkbox" name="ok_lena" checked></td></tr>
+    <tr sid="r-omar"><td>Omar Said</td><td><select name="shift_omar"><option selected>Morning</option><option>Afternoon</option></select></td><td><input type="checkbox" name="ok_omar"></td></tr>
+    <tr sid="r-priya"><td>Priya Nair</td><td><select name="shift_priya"><option>Morning</option><option selected>Afternoon</option></select></td><td><input type="checkbox" name="ok_priya"></td></tr>
+  </form>
+  <tr class="total" sid="r-total"><td colspan="3"><button type="submit" class="btn" sid="confirm">Confirm all</button></td></tr>
+  </tbody>
+</table>
+
+--- edit: confirm-omar
+kind: form-state
+actor: user
+note: Ticks the Confirmed box on Omar's row.
+---
+<table class="rota" sid="rota">
+  <caption>Volunteer rota, week 12</caption>
+  <thead><tr><th>Volunteer</th><th>Shift</th><th>Confirmed</th></tr></thead>
+  <tbody>
+  <form action="/rota/confirm" method="post" sid="rota-form">
+    <tr sid="r-lena"><td>Lena Fischer</td><td><select name="shift_lena"><option selected>Morning</option><option>Afternoon</option></select></td><td><input type="checkbox" name="ok_lena" checked></td></tr>
+    <tr sid="r-omar"><td>Omar Said</td><td><select name="shift_omar"><option selected>Morning</option><option>Afternoon</option></select></td><td><input type="checkbox" name="ok_omar" checked></td></tr>
+    <tr sid="r-priya"><td>Priya Nair</td><td><select name="shift_priya"><option>Morning</option><option selected>Afternoon</option></select></td><td><input type="checkbox" name="ok_priya"></td></tr>
+  </form>
+  <tr class="total" sid="r-total"><td colspan="3"><button type="submit" class="btn" sid="confirm">Confirm all</button></td></tr>
+  </tbody>
+</table>
+
+--- edit: omar-afternoon
+kind: form-state
+actor: user
+note: Moves Omar to the afternoon shift.
+---
+<table class="rota" sid="rota">
+  <caption>Volunteer rota, week 12</caption>
+  <thead><tr><th>Volunteer</th><th>Shift</th><th>Confirmed</th></tr></thead>
+  <tbody>
+  <form action="/rota/confirm" method="post" sid="rota-form">
+    <tr sid="r-lena"><td>Lena Fischer</td><td><select name="shift_lena"><option selected>Morning</option><option>Afternoon</option></select></td><td><input type="checkbox" name="ok_lena" checked></td></tr>
+    <tr sid="r-omar"><td>Omar Said</td><td><select name="shift_omar"><option>Morning</option><option selected>Afternoon</option></select></td><td><input type="checkbox" name="ok_omar"></td></tr>
+    <tr sid="r-priya"><td>Priya Nair</td><td><select name="shift_priya"><option>Morning</option><option selected>Afternoon</option></select></td><td><input type="checkbox" name="ok_priya"></td></tr>
+  </form>
+  <tr class="total" sid="r-total"><td colspan="3"><button type="submit" class="btn" sid="confirm">Confirm all</button></td></tr>
+  </tbody>
+</table>
+
+--- edit: add-volunteer-row
+kind: insert-element
+actor: user
+note: Adds a new volunteer row at the end of the form rows, cloned from a template: no name, the first shift, not confirmed.
+---
+<table class="rota" sid="rota">
+  <caption>Volunteer rota, week 12</caption>
+  <thead><tr><th>Volunteer</th><th>Shift</th><th>Confirmed</th></tr></thead>
+  <tbody>
+  <form action="/rota/confirm" method="post" sid="rota-form">
+    <tr sid="r-lena"><td>Lena Fischer</td><td><select name="shift_lena"><option selected>Morning</option><option>Afternoon</option></select></td><td><input type="checkbox" name="ok_lena" checked></td></tr>
+    <tr sid="r-omar"><td>Omar Said</td><td><select name="shift_omar"><option selected>Morning</option><option>Afternoon</option></select></td><td><input type="checkbox" name="ok_omar"></td></tr>
+    <tr sid="r-priya"><td>Priya Nair</td><td><select name="shift_priya"><option>Morning</option><option selected>Afternoon</option></select></td><td><input type="checkbox" name="ok_priya"></td></tr>
+    <tr sid="r-new"><td></td><td><select name="shift_new"><option selected>Morning</option><option>Afternoon</option></select></td><td><input type="checkbox" name="ok_new"></td></tr>
+  </form>
+  <tr class="total" sid="r-total"><td colspan="3"><button type="submit" class="btn" sid="confirm">Confirm all</button></td></tr>
+  </tbody>
+</table>
+
+--- edit: delete-priya
+kind: delete-element
+actor: user
+note: Removes Priya's row.
+---
+<table class="rota" sid="rota">
+  <caption>Volunteer rota, week 12</caption>
+  <thead><tr><th>Volunteer</th><th>Shift</th><th>Confirmed</th></tr></thead>
+  <tbody>
+  <form action="/rota/confirm" method="post" sid="rota-form">
+    <tr sid="r-lena"><td>Lena Fischer</td><td><select name="shift_lena"><option selected>Morning</option><option>Afternoon</option></select></td><td><input type="checkbox" name="ok_lena" checked></td></tr>
+    <tr sid="r-omar"><td>Omar Said</td><td><select name="shift_omar"><option selected>Morning</option><option>Afternoon</option></select></td><td><input type="checkbox" name="ok_omar"></td></tr>
+  </form>
+  <tr class="total" sid="r-total"><td colspan="3"><button type="submit" class="btn" sid="confirm">Confirm all</button></td></tr>
+  </tbody>
+</table>
+
+--- edit: agent-wrap-table-in-form
+kind: wrap, restructure, move-cross-parent
+actor: agent
+note: An agent fixes the markup: the form now wraps the whole table and the stray form element between the rows is removed.
+---
+<form action="/rota/confirm" method="post" sid="rota-form">
+<table class="rota" sid="rota">
+  <caption>Volunteer rota, week 12</caption>
+  <thead><tr><th>Volunteer</th><th>Shift</th><th>Confirmed</th></tr></thead>
+  <tbody>
+    <tr sid="r-lena"><td>Lena Fischer</td><td><select name="shift_lena"><option selected>Morning</option><option>Afternoon</option></select></td><td><input type="checkbox" name="ok_lena" checked></td></tr>
+    <tr sid="r-omar"><td>Omar Said</td><td><select name="shift_omar"><option selected>Morning</option><option>Afternoon</option></select></td><td><input type="checkbox" name="ok_omar"></td></tr>
+    <tr sid="r-priya"><td>Priya Nair</td><td><select name="shift_priya"><option>Morning</option><option selected>Afternoon</option></select></td><td><input type="checkbox" name="ok_priya"></td></tr>
+  <tr class="total" sid="r-total"><td colspan="3"><button type="submit" class="btn" sid="confirm">Confirm all</button></td></tr>
+  </tbody>
+</table>
+</form>
+
+--- edit: editor-priya-first
+kind: reorder
+actor: editor
+note: An editor moves Priya's row above Lena's.
+---
+<table class="rota" sid="rota">
+  <caption>Volunteer rota, week 12</caption>
+  <thead><tr><th>Volunteer</th><th>Shift</th><th>Confirmed</th></tr></thead>
+  <tbody>
+  <form action="/rota/confirm" method="post" sid="rota-form">
+    <tr sid="r-priya"><td>Priya Nair</td><td><select name="shift_priya"><option>Morning</option><option selected>Afternoon</option></select></td><td><input type="checkbox" name="ok_priya"></td></tr>
+    <tr sid="r-lena"><td>Lena Fischer</td><td><select name="shift_lena"><option selected>Morning</option><option>Afternoon</option></select></td><td><input type="checkbox" name="ok_lena" checked></td></tr>
+    <tr sid="r-omar"><td>Omar Said</td><td><select name="shift_omar"><option selected>Morning</option><option>Afternoon</option></select></td><td><input type="checkbox" name="ok_omar"></td></tr>
+  </form>
+  <tr class="total" sid="r-total"><td colspan="3"><button type="submit" class="btn" sid="confirm">Confirm all</button></td></tr>
+  </tbody>
+</table>
+
+--- both: confirm-omar + delete-priya
+<table class="rota" sid="rota">
+  <caption>Volunteer rota, week 12</caption>
+  <thead><tr><th>Volunteer</th><th>Shift</th><th>Confirmed</th></tr></thead>
+  <tbody>
+  <form action="/rota/confirm" method="post" sid="rota-form">
+    <tr sid="r-lena"><td>Lena Fischer</td><td><select name="shift_lena"><option selected>Morning</option><option>Afternoon</option></select></td><td><input type="checkbox" name="ok_lena" checked></td></tr>
+    <tr sid="r-omar"><td>Omar Said</td><td><select name="shift_omar"><option selected>Morning</option><option>Afternoon</option></select></td><td><input type="checkbox" name="ok_omar" checked></td></tr>
+  </form>
+  <tr class="total" sid="r-total"><td colspan="3"><button type="submit" class="btn" sid="confirm">Confirm all</button></td></tr>
+  </tbody>
+</table>
+
+=== base: toggle-cards-label-in-label
+context: Settings cards where every card is a label that contains another label with a checkbox, plus a toolbar whose Save button contains a second menu button; the parser splits the buttons into siblings.
+tags: parser-hostile, forms, nested-labels, nested-buttons, form-state, repeated-siblings, pretty-printed
+
+--- before
+<div class="options" sid="options">
+  <label class="card" sid="card-notify"><span class="card__title" contenteditable>Notifications</span>
+    <label class="switch" sid="sw-notify"><input type="checkbox" name="notify" checked> On</label>
+  </label>
+  <label class="card" sid="card-sync"><span class="card__title" contenteditable>Sync</span>
+    <label class="switch" sid="sw-sync"><input type="checkbox" name="sync"> On</label>
+  </label>
+  <label class="card" sid="card-backup"><span class="card__title" contenteditable>Backups</span>
+    <label class="switch" sid="sw-backup"><input type="checkbox" name="backup" checked> On</label>
+  </label>
+  <div class="toolbar" sid="toolbar">
+    <button type="button" class="btn" sid="b-save"><span>Save</span> <button type="button" class="btn-menu" aria-label="More save options" sid="b-save-menu">▾</button></button>
+    <button type="reset" class="btn" sid="b-reset">Reset</button>
+  </div>
+</div>
+
+--- edit: sync-on
+kind: form-state
+actor: user
+note: Turns the Sync toggle on.
+---
+<div class="options" sid="options">
+  <label class="card" sid="card-notify"><span class="card__title" contenteditable>Notifications</span>
+    <label class="switch" sid="sw-notify"><input type="checkbox" name="notify" checked> On</label>
+  </label>
+  <label class="card" sid="card-sync"><span class="card__title" contenteditable>Sync</span>
+    <label class="switch" sid="sw-sync"><input type="checkbox" name="sync" checked> On</label>
+  </label>
+  <label class="card" sid="card-backup"><span class="card__title" contenteditable>Backups</span>
+    <label class="switch" sid="sw-backup"><input type="checkbox" name="backup" checked> On</label>
+  </label>
+  <div class="toolbar" sid="toolbar">
+    <button type="button" class="btn" sid="b-save"><span>Save</span> <button type="button" class="btn-menu" aria-label="More save options" sid="b-save-menu">▾</button></button>
+    <button type="reset" class="btn" sid="b-reset">Reset</button>
+  </div>
+</div>
+
+--- edit: notify-off
+kind: form-state
+actor: user
+note: Turns the Notifications toggle off.
+---
+<div class="options" sid="options">
+  <label class="card" sid="card-notify"><span class="card__title" contenteditable>Notifications</span>
+    <label class="switch" sid="sw-notify"><input type="checkbox" name="notify"> On</label>
+  </label>
+  <label class="card" sid="card-sync"><span class="card__title" contenteditable>Sync</span>
+    <label class="switch" sid="sw-sync"><input type="checkbox" name="sync"> On</label>
+  </label>
+  <label class="card" sid="card-backup"><span class="card__title" contenteditable>Backups</span>
+    <label class="switch" sid="sw-backup"><input type="checkbox" name="backup" checked> On</label>
+  </label>
+  <div class="toolbar" sid="toolbar">
+    <button type="button" class="btn" sid="b-save"><span>Save</span> <button type="button" class="btn-menu" aria-label="More save options" sid="b-save-menu">▾</button></button>
+    <button type="reset" class="btn" sid="b-reset">Reset</button>
+  </div>
+</div>
+
+--- edit: duplicate-backup-card
+kind: duplicate
+actor: user
+note: Duplicates the Backups card; the copy follows the original with the same ticked state.
+---
+<div class="options" sid="options">
+  <label class="card" sid="card-notify"><span class="card__title" contenteditable>Notifications</span>
+    <label class="switch" sid="sw-notify"><input type="checkbox" name="notify" checked> On</label>
+  </label>
+  <label class="card" sid="card-sync"><span class="card__title" contenteditable>Sync</span>
+    <label class="switch" sid="sw-sync"><input type="checkbox" name="sync"> On</label>
+  </label>
+  <label class="card" sid="card-backup"><span class="card__title" contenteditable>Backups</span>
+    <label class="switch" sid="sw-backup"><input type="checkbox" name="backup" checked> On</label>
+  </label>
+  <label class="card" sid="card-backup2"><span class="card__title" contenteditable>Backups</span>
+    <label class="switch" sid="sw-backup2"><input type="checkbox" name="backup2" checked> On</label>
+  </label>
+  <div class="toolbar" sid="toolbar">
+    <button type="button" class="btn" sid="b-save"><span>Save</span> <button type="button" class="btn-menu" aria-label="More save options" sid="b-save-menu">▾</button></button>
+    <button type="reset" class="btn" sid="b-reset">Reset</button>
+  </div>
+</div>
+
+--- edit: rename-sync-title
+kind: text-edit
+actor: user
+note: Edits the Sync card title to "Sync devices".
+---
+<div class="options" sid="options">
+  <label class="card" sid="card-notify"><span class="card__title" contenteditable>Notifications</span>
+    <label class="switch" sid="sw-notify"><input type="checkbox" name="notify" checked> On</label>
+  </label>
+  <label class="card" sid="card-sync"><span class="card__title" contenteditable>Sync devices</span>
+    <label class="switch" sid="sw-sync"><input type="checkbox" name="sync"> On</label>
+  </label>
+  <label class="card" sid="card-backup"><span class="card__title" contenteditable>Backups</span>
+    <label class="switch" sid="sw-backup"><input type="checkbox" name="backup" checked> On</label>
+  </label>
+  <div class="toolbar" sid="toolbar">
+    <button type="button" class="btn" sid="b-save"><span>Save</span> <button type="button" class="btn-menu" aria-label="More save options" sid="b-save-menu">▾</button></button>
+    <button type="reset" class="btn" sid="b-reset">Reset</button>
+  </div>
+</div>
+
+--- edit: agent-cards-to-divs
+kind: retag, restructure
+actor: agent
+note: An agent turns each outer card label into a div so labels no longer nest.
+---
+<div class="options" sid="options">
+  <div class="card" sid="card-notify"><span class="card__title" contenteditable>Notifications</span>
+    <label class="switch" sid="sw-notify"><input type="checkbox" name="notify" checked> On</label>
+  </div>
+  <div class="card" sid="card-sync"><span class="card__title" contenteditable>Sync</span>
+    <label class="switch" sid="sw-sync"><input type="checkbox" name="sync"> On</label>
+  </div>
+  <div class="card" sid="card-backup"><span class="card__title" contenteditable>Backups</span>
+    <label class="switch" sid="sw-backup"><input type="checkbox" name="backup" checked> On</label>
+  </div>
+  <div class="toolbar" sid="toolbar">
+    <button type="button" class="btn" sid="b-save"><span>Save</span> <button type="button" class="btn-menu" aria-label="More save options" sid="b-save-menu">▾</button></button>
+    <button type="reset" class="btn" sid="b-reset">Reset</button>
+  </div>
+</div>
+
+--- edit: editor-split-button
+kind: wrap, restructure
+actor: editor
+note: An editor pulls the menu button out of the Save button and wraps both in a split-button div.
+---
+<div class="options" sid="options">
+  <label class="card" sid="card-notify"><span class="card__title" contenteditable>Notifications</span>
+    <label class="switch" sid="sw-notify"><input type="checkbox" name="notify" checked> On</label>
+  </label>
+  <label class="card" sid="card-sync"><span class="card__title" contenteditable>Sync</span>
+    <label class="switch" sid="sw-sync"><input type="checkbox" name="sync"> On</label>
+  </label>
+  <label class="card" sid="card-backup"><span class="card__title" contenteditable>Backups</span>
+    <label class="switch" sid="sw-backup"><input type="checkbox" name="backup" checked> On</label>
+  </label>
+  <div class="toolbar" sid="toolbar">
+    <div class="split">
+      <button type="button" class="btn" sid="b-save"><span>Save</span></button>
+      <button type="button" class="btn-menu" aria-label="More save options" sid="b-save-menu">▾</button>
+    </div>
+    <button type="reset" class="btn" sid="b-reset">Reset</button>
+  </div>
+</div>
+
+--- both: sync-on + editor-split-button
+<div class="options" sid="options">
+  <label class="card" sid="card-notify"><span class="card__title" contenteditable>Notifications</span>
+    <label class="switch" sid="sw-notify"><input type="checkbox" name="notify" checked> On</label>
+  </label>
+  <label class="card" sid="card-sync"><span class="card__title" contenteditable>Sync</span>
+    <label class="switch" sid="sw-sync"><input type="checkbox" name="sync" checked> On</label>
+  </label>
+  <label class="card" sid="card-backup"><span class="card__title" contenteditable>Backups</span>
+    <label class="switch" sid="sw-backup"><input type="checkbox" name="backup" checked> On</label>
+  </label>
+  <div class="toolbar" sid="toolbar">
+    <div class="split">
+      <button type="button" class="btn" sid="b-save"><span>Save</span></button>
+      <button type="button" class="btn-menu" aria-label="More save options" sid="b-save-menu">▾</button>
+    </div>
+    <button type="reset" class="btn" sid="b-reset">Reset</button>
+  </div>
+</div>
+
+=== base: order-form-attribute-controls
+context: Order page whose submit button, gift note, country select and terms box live outside the form and point at it with the form attribute (with unclosed option elements), next to an empty promo form.
+tags: parser-hostile, forms, form-attribute, ids, form-state, pretty-printed
+
+--- before
+<div class="order-page" sid="page">
+  <form id="order" action="/order" method="post" sid="order-form">
+    <fieldset sid="shipping"><legend>Shipping</legend>
+      <label class="field"><span>Name</span><input type="text" name="name" value="Hana Ito" sid="in-name"></label>
+      <label class="field"><span>Address</span><input type="text" name="address" value="3-14 Aoba-dori" sid="in-address"></label>
+    </fieldset>
+  </form>
+  <form id="promo" action="/promo" method="post" sid="promo-form"></form>
+  <aside class="summary" sid="summary">
+    <h3>Order summary</h3>
+    <label class="field"><span>Gift note</span><textarea name="note" form="order" sid="note"></textarea></label>
+    <label class="field"><span>Country</span><select name="country" form="order" sid="country">
+      <option value="gb" selected>United Kingdom
+      <option value="jp">Japan
+      <option value="us">United States
+    </select></label>
+    <label class="field"><span>Promo code</span><input type="text" name="code" form="promo" value="" sid="code"></label>
+    <button type="submit" form="promo" class="btn btn--ghost" sid="apply">Apply</button>
+    <label class="check"><input type="checkbox" name="terms" form="order" sid="terms"> I accept the terms</label>
+    <button type="submit" form="order" class="btn btn--primary" sid="place">Place order</button>
+  </aside>
+</div>
+
+--- edit: type-gift-note
+kind: text-insert
+actor: user
+note: Types a gift note into the textarea that belongs to the order form from outside it.
+---
+<div class="order-page" sid="page">
+  <form id="order" action="/order" method="post" sid="order-form">
+    <fieldset sid="shipping"><legend>Shipping</legend>
+      <label class="field"><span>Name</span><input type="text" name="name" value="Hana Ito" sid="in-name"></label>
+      <label class="field"><span>Address</span><input type="text" name="address" value="3-14 Aoba-dori" sid="in-address"></label>
+    </fieldset>
+  </form>
+  <form id="promo" action="/promo" method="post" sid="promo-form"></form>
+  <aside class="summary" sid="summary">
+    <h3>Order summary</h3>
+    <label class="field"><span>Gift note</span><textarea name="note" form="order" sid="note">Happy birthday, Mika!</textarea></label>
+    <label class="field"><span>Country</span><select name="country" form="order" sid="country">
+      <option value="gb" selected>United Kingdom
+      <option value="jp">Japan
+      <option value="us">United States
+    </select></label>
+    <label class="field"><span>Promo code</span><input type="text" name="code" form="promo" value="" sid="code"></label>
+    <button type="submit" form="promo" class="btn btn--ghost" sid="apply">Apply</button>
+    <label class="check"><input type="checkbox" name="terms" form="order" sid="terms"> I accept the terms</label>
+    <button type="submit" form="order" class="btn btn--primary" sid="place">Place order</button>
+  </aside>
+</div>
+
+--- edit: type-promo-code
+kind: form-state
+actor: user
+note: Types a promo code into the field tied to the promo form.
+---
+<div class="order-page" sid="page">
+  <form id="order" action="/order" method="post" sid="order-form">
+    <fieldset sid="shipping"><legend>Shipping</legend>
+      <label class="field"><span>Name</span><input type="text" name="name" value="Hana Ito" sid="in-name"></label>
+      <label class="field"><span>Address</span><input type="text" name="address" value="3-14 Aoba-dori" sid="in-address"></label>
+    </fieldset>
+  </form>
+  <form id="promo" action="/promo" method="post" sid="promo-form"></form>
+  <aside class="summary" sid="summary">
+    <h3>Order summary</h3>
+    <label class="field"><span>Gift note</span><textarea name="note" form="order" sid="note"></textarea></label>
+    <label class="field"><span>Country</span><select name="country" form="order" sid="country">
+      <option value="gb" selected>United Kingdom
+      <option value="jp">Japan
+      <option value="us">United States
+    </select></label>
+    <label class="field"><span>Promo code</span><input type="text" name="code" form="promo" value="WELCOME10" sid="code"></label>
+    <button type="submit" form="promo" class="btn btn--ghost" sid="apply">Apply</button>
+    <label class="check"><input type="checkbox" name="terms" form="order" sid="terms"> I accept the terms</label>
+    <button type="submit" form="order" class="btn btn--primary" sid="place">Place order</button>
+  </aside>
+</div>
+
+--- edit: tick-terms
+kind: form-state
+actor: user
+note: Ticks the terms checkbox.
+---
+<div class="order-page" sid="page">
+  <form id="order" action="/order" method="post" sid="order-form">
+    <fieldset sid="shipping"><legend>Shipping</legend>
+      <label class="field"><span>Name</span><input type="text" name="name" value="Hana Ito" sid="in-name"></label>
+      <label class="field"><span>Address</span><input type="text" name="address" value="3-14 Aoba-dori" sid="in-address"></label>
+    </fieldset>
+  </form>
+  <form id="promo" action="/promo" method="post" sid="promo-form"></form>
+  <aside class="summary" sid="summary">
+    <h3>Order summary</h3>
+    <label class="field"><span>Gift note</span><textarea name="note" form="order" sid="note"></textarea></label>
+    <label class="field"><span>Country</span><select name="country" form="order" sid="country">
+      <option value="gb" selected>United Kingdom
+      <option value="jp">Japan
+      <option value="us">United States
+    </select></label>
+    <label class="field"><span>Promo code</span><input type="text" name="code" form="promo" value="" sid="code"></label>
+    <button type="submit" form="promo" class="btn btn--ghost" sid="apply">Apply</button>
+    <label class="check"><input type="checkbox" name="terms" form="order" checked sid="terms"> I accept the terms</label>
+    <button type="submit" form="order" class="btn btn--primary" sid="place">Place order</button>
+  </aside>
+</div>
+
+--- edit: country-japan
+kind: form-state
+actor: user
+note: Chooses Japan in the country select.
+---
+<div class="order-page" sid="page">
+  <form id="order" action="/order" method="post" sid="order-form">
+    <fieldset sid="shipping"><legend>Shipping</legend>
+      <label class="field"><span>Name</span><input type="text" name="name" value="Hana Ito" sid="in-name"></label>
+      <label class="field"><span>Address</span><input type="text" name="address" value="3-14 Aoba-dori" sid="in-address"></label>
+    </fieldset>
+  </form>
+  <form id="promo" action="/promo" method="post" sid="promo-form"></form>
+  <aside class="summary" sid="summary">
+    <h3>Order summary</h3>
+    <label class="field"><span>Gift note</span><textarea name="note" form="order" sid="note"></textarea></label>
+    <label class="field"><span>Country</span><select name="country" form="order" sid="country">
+      <option value="gb">United Kingdom
+      <option value="jp" selected>Japan
+      <option value="us">United States
+    </select></label>
+    <label class="field"><span>Promo code</span><input type="text" name="code" form="promo" value="" sid="code"></label>
+    <button type="submit" form="promo" class="btn btn--ghost" sid="apply">Apply</button>
+    <label class="check"><input type="checkbox" name="terms" form="order" sid="terms"> I accept the terms</label>
+    <button type="submit" form="order" class="btn btn--primary" sid="place">Place order</button>
+  </aside>
+</div>
+
+--- edit: editor-rename-form-id
+kind: id-change, attr-change, multi
+actor: editor
+note: An editor renames the form id from "order" to "checkout" and updates every form attribute that points at it.
+---
+<div class="order-page" sid="page">
+  <form id="checkout" action="/order" method="post" sid="order-form">
+    <fieldset sid="shipping"><legend>Shipping</legend>
+      <label class="field"><span>Name</span><input type="text" name="name" value="Hana Ito" sid="in-name"></label>
+      <label class="field"><span>Address</span><input type="text" name="address" value="3-14 Aoba-dori" sid="in-address"></label>
+    </fieldset>
+  </form>
+  <form id="promo" action="/promo" method="post" sid="promo-form"></form>
+  <aside class="summary" sid="summary">
+    <h3>Order summary</h3>
+    <label class="field"><span>Gift note</span><textarea name="note" form="checkout" sid="note"></textarea></label>
+    <label class="field"><span>Country</span><select name="country" form="checkout" sid="country">
+      <option value="gb" selected>United Kingdom
+      <option value="jp">Japan
+      <option value="us">United States
+    </select></label>
+    <label class="field"><span>Promo code</span><input type="text" name="code" form="promo" value="" sid="code"></label>
+    <button type="submit" form="promo" class="btn btn--ghost" sid="apply">Apply</button>
+    <label class="check"><input type="checkbox" name="terms" form="checkout" sid="terms"> I accept the terms</label>
+    <button type="submit" form="checkout" class="btn btn--primary" sid="place">Place order</button>
+  </aside>
+</div>
+
+--- edit: agent-fold-into-form
+kind: move-cross-parent, attr-change
+actor: agent
+note: An agent moves the gift note into the shipping fieldset and drops the form attribute from the note and from the Place order button.
+---
+<div class="order-page" sid="page">
+  <form id="order" action="/order" method="post" sid="order-form">
+    <fieldset sid="shipping"><legend>Shipping</legend>
+      <label class="field"><span>Name</span><input type="text" name="name" value="Hana Ito" sid="in-name"></label>
+      <label class="field"><span>Address</span><input type="text" name="address" value="3-14 Aoba-dori" sid="in-address"></label>
+      <label class="field"><span>Gift note</span><textarea name="note" sid="note"></textarea></label>
+    </fieldset>
+  </form>
+  <form id="promo" action="/promo" method="post" sid="promo-form"></form>
+  <aside class="summary" sid="summary">
+    <h3>Order summary</h3>
+    <label class="field"><span>Country</span><select name="country" form="order" sid="country">
+      <option value="gb" selected>United Kingdom
+      <option value="jp">Japan
+      <option value="us">United States
+    </select></label>
+    <label class="field"><span>Promo code</span><input type="text" name="code" form="promo" value="" sid="code"></label>
+    <button type="submit" form="promo" class="btn btn--ghost" sid="apply">Apply</button>
+    <label class="check"><input type="checkbox" name="terms" form="order" sid="terms"> I accept the terms</label>
+    <button type="submit" class="btn btn--primary" sid="place">Place order</button>
+  </aside>
+</div>
+
+--- both: type-promo-code + tick-terms
+<div class="order-page" sid="page">
+  <form id="order" action="/order" method="post" sid="order-form">
+    <fieldset sid="shipping"><legend>Shipping</legend>
+      <label class="field"><span>Name</span><input type="text" name="name" value="Hana Ito" sid="in-name"></label>
+      <label class="field"><span>Address</span><input type="text" name="address" value="3-14 Aoba-dori" sid="in-address"></label>
+    </fieldset>
+  </form>
+  <form id="promo" action="/promo" method="post" sid="promo-form"></form>
+  <aside class="summary" sid="summary">
+    <h3>Order summary</h3>
+    <label class="field"><span>Gift note</span><textarea name="note" form="order" sid="note"></textarea></label>
+    <label class="field"><span>Country</span><select name="country" form="order" sid="country">
+      <option value="gb" selected>United Kingdom
+      <option value="jp">Japan
+      <option value="us">United States
+    </select></label>
+    <label class="field"><span>Promo code</span><input type="text" name="code" form="promo" value="WELCOME10" sid="code"></label>
+    <button type="submit" form="promo" class="btn btn--ghost" sid="apply">Apply</button>
+    <label class="check"><input type="checkbox" name="terms" form="order" checked sid="terms"> I accept the terms</label>
+    <button type="submit" form="order" class="btn btn--primary" sid="place">Place order</button>
+  </aside>
+</div>
+
+=== base: legacy-unclosed-rsvp-markup
+context: Registration form written in old CMS style: unclosed p, option and li tags, a span inside a select, and a label wrapped around a select and a list item.
+tags: parser-hostile, forms, form-state, unclosed-tags, repeated-siblings, pretty-printed
+
+--- before
+<form class="legacy" action="/rsvp" method="post" sid="legacy">
+<h3>Open day registration</h3>
+<p class="intro" sid="intro">Please tell us who is coming.
+<p class="row" sid="row-name"><label>Name <input type="text" name="name" value="Gwen Powell"></label>
+<p class="row" sid="row-ticket"><label>Ticket
+<select name="ticket">
+<option value="adult" selected>Adult
+<option value="child">Child
+<option value="family">Family (2+2)
+<span class="note">Prices shown at checkout</span>
+</select></label>
+<p class="row" sid="row-diet"><label>Dietary needs <textarea name="diet" rows="2">Vegetarian, no mushrooms</textarea></label>
+<ul class="extras" sid="extras">
+<li sid="x-tour"><label><input type="checkbox" name="x" value="tour" checked> Guided tour
+<li sid="x-lunch"><label><input type="checkbox" name="x" value="lunch"> Lunch voucher
+<li sid="x-parking"><label><input type="checkbox" name="x" value="parking"> Parking pass
+</ul>
+<p class="actions"><button type="submit" sid="go">Register</button>
+</form>
+
+--- edit: ticket-family
+kind: form-state
+actor: user
+note: Chooses the Family ticket in the select.
+---
+<form class="legacy" action="/rsvp" method="post" sid="legacy">
+<h3>Open day registration</h3>
+<p class="intro" sid="intro">Please tell us who is coming.
+<p class="row" sid="row-name"><label>Name <input type="text" name="name" value="Gwen Powell"></label>
+<p class="row" sid="row-ticket"><label>Ticket
+<select name="ticket">
+<option value="adult">Adult
+<option value="child">Child
+<option value="family" selected>Family (2+2)
+<span class="note">Prices shown at checkout</span>
+</select></label>
+<p class="row" sid="row-diet"><label>Dietary needs <textarea name="diet" rows="2">Vegetarian, no mushrooms</textarea></label>
+<ul class="extras" sid="extras">
+<li sid="x-tour"><label><input type="checkbox" name="x" value="tour" checked> Guided tour
+<li sid="x-lunch"><label><input type="checkbox" name="x" value="lunch"> Lunch voucher
+<li sid="x-parking"><label><input type="checkbox" name="x" value="parking"> Parking pass
+</ul>
+<p class="actions"><button type="submit" sid="go">Register</button>
+</form>
+
+--- edit: tick-lunch
+kind: form-state
+actor: user
+note: Ticks the lunch voucher.
+---
+<form class="legacy" action="/rsvp" method="post" sid="legacy">
+<h3>Open day registration</h3>
+<p class="intro" sid="intro">Please tell us who is coming.
+<p class="row" sid="row-name"><label>Name <input type="text" name="name" value="Gwen Powell"></label>
+<p class="row" sid="row-ticket"><label>Ticket
+<select name="ticket">
+<option value="adult" selected>Adult
+<option value="child">Child
+<option value="family">Family (2+2)
+<span class="note">Prices shown at checkout</span>
+</select></label>
+<p class="row" sid="row-diet"><label>Dietary needs <textarea name="diet" rows="2">Vegetarian, no mushrooms</textarea></label>
+<ul class="extras" sid="extras">
+<li sid="x-tour"><label><input type="checkbox" name="x" value="tour" checked> Guided tour
+<li sid="x-lunch"><label><input type="checkbox" name="x" value="lunch" checked> Lunch voucher
+<li sid="x-parking"><label><input type="checkbox" name="x" value="parking"> Parking pass
+</ul>
+<p class="actions"><button type="submit" sid="go">Register</button>
+</form>
+
+--- edit: editor-add-comments
+kind: other
+actor: editor
+note: An editor leaves two HTML comments in the source, one before the dietary needs paragraph and one before the extras list.
+---
+<form class="legacy" action="/rsvp" method="post" sid="legacy">
+<h3>Open day registration</h3>
+<p class="intro" sid="intro">Please tell us who is coming.
+<p class="row" sid="row-name"><label>Name <input type="text" name="name" value="Gwen Powell"></label>
+<p class="row" sid="row-ticket"><label>Ticket
+<select name="ticket">
+<option value="adult" selected>Adult
+<option value="child">Child
+<option value="family">Family (2+2)
+<span class="note">Prices shown at checkout</span>
+</select></label>
+<!-- TODO: ask about allergies separately -->
+<p class="row" sid="row-diet"><label>Dietary needs <textarea name="diet" rows="2">Vegetarian, no mushrooms</textarea></label>
+<!-- extras are paid on the day -->
+<ul class="extras" sid="extras">
+<li sid="x-tour"><label><input type="checkbox" name="x" value="tour" checked> Guided tour
+<li sid="x-lunch"><label><input type="checkbox" name="x" value="lunch"> Lunch voucher
+<li sid="x-parking"><label><input type="checkbox" name="x" value="parking"> Parking pass
+</ul>
+<p class="actions"><button type="submit" sid="go">Register</button>
+</form>
+
+--- edit: add-guests-row
+kind: insert-element
+actor: user
+note: Adds a Guests number row after the dietary needs row, in the same unclosed style.
+---
+<form class="legacy" action="/rsvp" method="post" sid="legacy">
+<h3>Open day registration</h3>
+<p class="intro" sid="intro">Please tell us who is coming.
+<p class="row" sid="row-name"><label>Name <input type="text" name="name" value="Gwen Powell"></label>
+<p class="row" sid="row-ticket"><label>Ticket
+<select name="ticket">
+<option value="adult" selected>Adult
+<option value="child">Child
+<option value="family">Family (2+2)
+<span class="note">Prices shown at checkout</span>
+</select></label>
+<p class="row" sid="row-guests"><label>Guests <input type="number" name="guests" value="1" min="1"></label>
+<p class="row" sid="row-diet"><label>Dietary needs <textarea name="diet" rows="2">Vegetarian, no mushrooms</textarea></label>
+<ul class="extras" sid="extras">
+<li sid="x-tour"><label><input type="checkbox" name="x" value="tour" checked> Guided tour
+<li sid="x-lunch"><label><input type="checkbox" name="x" value="lunch"> Lunch voucher
+<li sid="x-parking"><label><input type="checkbox" name="x" value="parking"> Parking pass
+</ul>
+<p class="actions"><button type="submit" sid="go">Register</button>
+</form>
+
+--- edit: agent-close-tags
+kind: reformat, text-edit, move-cross-parent
+actor: agent
+note: An agent closes every p, option and li tag, moves the price note out of the select into its own paragraph and shortens the intro.
+---
+<form class="legacy" action="/rsvp" method="post" sid="legacy">
+<h3>Open day registration</h3>
+<p class="intro" sid="intro">Tell us who is coming.</p>
+<p class="row" sid="row-name"><label>Name <input type="text" name="name" value="Gwen Powell"></label></p>
+<p class="row" sid="row-ticket"><label>Ticket
+<select name="ticket">
+<option value="adult" selected>Adult</option>
+<option value="child">Child</option>
+<option value="family">Family (2+2)</option>
+</select></label></p>
+<p class="note">Prices shown at checkout</p>
+<p class="row" sid="row-diet"><label>Dietary needs <textarea name="diet" rows="2">Vegetarian, no mushrooms</textarea></label></p>
+<ul class="extras" sid="extras">
+<li sid="x-tour"><label><input type="checkbox" name="x" value="tour" checked> Guided tour</label></li>
+<li sid="x-lunch"><label><input type="checkbox" name="x" value="lunch"> Lunch voucher</label></li>
+<li sid="x-parking"><label><input type="checkbox" name="x" value="parking"> Parking pass</label></li>
+</ul>
+<p class="actions"><button type="submit" sid="go">Register</button></p>
+</form>
+
+--- edit: editor-parking-first
+kind: reorder
+actor: editor
+note: An editor moves the parking pass to the top of the extras list.
+---
+<form class="legacy" action="/rsvp" method="post" sid="legacy">
+<h3>Open day registration</h3>
+<p class="intro" sid="intro">Please tell us who is coming.
+<p class="row" sid="row-name"><label>Name <input type="text" name="name" value="Gwen Powell"></label>
+<p class="row" sid="row-ticket"><label>Ticket
+<select name="ticket">
+<option value="adult" selected>Adult
+<option value="child">Child
+<option value="family">Family (2+2)
+<span class="note">Prices shown at checkout</span>
+</select></label>
+<p class="row" sid="row-diet"><label>Dietary needs <textarea name="diet" rows="2">Vegetarian, no mushrooms</textarea></label>
+<ul class="extras" sid="extras">
+<li sid="x-parking"><label><input type="checkbox" name="x" value="parking"> Parking pass
+<li sid="x-tour"><label><input type="checkbox" name="x" value="tour" checked> Guided tour
+<li sid="x-lunch"><label><input type="checkbox" name="x" value="lunch"> Lunch voucher
+</ul>
+<p class="actions"><button type="submit" sid="go">Register</button>
+</form>
+
+--- both: ticket-family + tick-lunch
+<form class="legacy" action="/rsvp" method="post" sid="legacy">
+<h3>Open day registration</h3>
+<p class="intro" sid="intro">Please tell us who is coming.
+<p class="row" sid="row-name"><label>Name <input type="text" name="name" value="Gwen Powell"></label>
+<p class="row" sid="row-ticket"><label>Ticket
+<select name="ticket">
+<option value="adult">Adult
+<option value="child">Child
+<option value="family" selected>Family (2+2)
+<span class="note">Prices shown at checkout</span>
+</select></label>
+<p class="row" sid="row-diet"><label>Dietary needs <textarea name="diet" rows="2">Vegetarian, no mushrooms</textarea></label>
+<ul class="extras" sid="extras">
+<li sid="x-tour"><label><input type="checkbox" name="x" value="tour" checked> Guided tour
+<li sid="x-lunch"><label><input type="checkbox" name="x" value="lunch" checked> Lunch voucher
+<li sid="x-parking"><label><input type="checkbox" name="x" value="parking"> Parking pass
+</ul>
+<p class="actions"><button type="submit" sid="go">Register</button>
+</form>

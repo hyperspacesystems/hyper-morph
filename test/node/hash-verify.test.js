@@ -250,17 +250,15 @@ test("I1-K splitCrossRewrites: colliding rewrites of two paragraphs are not one 
   assert.deepEqual(kinds(report), ["text:"]);
 });
 
-test("I1-L per-parent echo: alike inserts whose hashes collide are a collision, never a silent keep", async () => {
+test("I1-L per-parent echo: alike inserts whose hashes collide are two elements, both kept", async () => {
   // A shared suffix keeps a djb2 collision: T1 + s and T2 + s collide too.
+  // Neither copy extends the other, so they are two inserts, never one.
   const b = `<section><p>one</p><p>two</p></section>`;
   const l = `<section><p>one</p><p>${T1} alpha beta</p><p>two</p></section>`;
   const r = `<section><p>one</p><p>${T2} alpha beta</p><p>two</p></section>`;
-  const { html, report } = await dirtyLive(b, l, r);
-  assert.ok(
-    html.includes(T2) || kinds(report).includes("structure:insert-collision"),
-    html,
-  );
-  assert.ok(kinds(report).length > 0, "two different inserts merged silently");
+  const { html } = await dirtyLive(b, l, r);
+  assert.ok(html.includes(T1 + " alpha beta"), html);
+  assert.ok(html.includes(T2 + " alpha beta"), html);
 });
 
 // A shared suffix after the colliding pair keeps the collision, so a

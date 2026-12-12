@@ -1,0 +1,823 @@
+=== base: band-setlist-numbered
+context: A band's setlist page for one show: numbered songs in a main set and an encore, where the numbers run on into the encore and the header shows song count and running time.
+tags: ordered-list, visible-numbering, derived-counts, near-identical-text, pretty-printed
+
+--- before
+<section class="setlist">
+  <header class="setlist__head">
+    <h2>The Lanterns, Glasgow Barrowland, 14 March</h2>
+    <p class="setlist__total"><span>9 songs</span> · <span>36:35</span></p>
+  </header>
+  <ol class="setlist__songs" sortable>
+    <li class="song" sid="s-intro"><span class="song__n">1</span><span class="song__title">Intro (tape)</span><span class="song__len">1:30</span></li>
+    <li class="song" sid="s-harbour"><span class="song__n">2</span><span class="song__title">Harbour Lights</span><span class="song__len">4:10</span></li>
+    <li class="song" sid="s-crowns"><span class="song__n">3</span><span class="song__title">Paper Crowns</span><span class="song__len">3:45</span></li>
+    <li class="song" sid="s-kelvin"><span class="song__n">4</span><span class="song__title">Kelvin Way</span><span class="song__len">5:20</span></li>
+    <li class="song" sid="s-harbour-ac"><span class="song__n">5</span><span class="song__title">Harbour Lights (acoustic)</span><span class="song__len">3:50</span></li>
+    <li class="song" sid="s-train"><span class="song__n">6</span><span class="song__title">Slow Train North</span><span class="song__len">6:05</span></li>
+    <li class="song" sid="s-everything"><span class="song__n">7</span><span class="song__title">Everything at Once</span><span class="song__len">4:40</span></li>
+  </ol>
+  <h3>Encore</h3>
+  <ol class="setlist__songs setlist__songs--encore" sortable>
+    <li class="song" sid="s-crowns-rep"><span class="song__n">8</span><span class="song__title">Paper Crowns (reprise)</span><span class="song__len">2:15</span></li>
+    <li class="song" sid="s-lastbus"><span class="song__n">9</span><span class="song__title">Last Bus Home</span><span class="song__len">5:00</span></li>
+  </ol>
+</section>
+
+--- edit: move-slow-train-to-second
+kind: reorder, text-edit
+actor: user
+note: Drags "Slow Train North" from position 6 to position 2; the app renumbers songs 2 to 6.
+---
+<section class="setlist">
+  <header class="setlist__head">
+    <h2>The Lanterns, Glasgow Barrowland, 14 March</h2>
+    <p class="setlist__total"><span>9 songs</span> · <span>36:35</span></p>
+  </header>
+  <ol class="setlist__songs" sortable>
+    <li class="song" sid="s-intro"><span class="song__n">1</span><span class="song__title">Intro (tape)</span><span class="song__len">1:30</span></li>
+    <li class="song" sid="s-train"><span class="song__n">2</span><span class="song__title">Slow Train North</span><span class="song__len">6:05</span></li>
+    <li class="song" sid="s-harbour"><span class="song__n">3</span><span class="song__title">Harbour Lights</span><span class="song__len">4:10</span></li>
+    <li class="song" sid="s-crowns"><span class="song__n">4</span><span class="song__title">Paper Crowns</span><span class="song__len">3:45</span></li>
+    <li class="song" sid="s-kelvin"><span class="song__n">5</span><span class="song__title">Kelvin Way</span><span class="song__len">5:20</span></li>
+    <li class="song" sid="s-harbour-ac"><span class="song__n">6</span><span class="song__title">Harbour Lights (acoustic)</span><span class="song__len">3:50</span></li>
+    <li class="song" sid="s-everything"><span class="song__n">7</span><span class="song__title">Everything at Once</span><span class="song__len">4:40</span></li>
+  </ol>
+  <h3>Encore</h3>
+  <ol class="setlist__songs setlist__songs--encore" sortable>
+    <li class="song" sid="s-crowns-rep"><span class="song__n">8</span><span class="song__title">Paper Crowns (reprise)</span><span class="song__len">2:15</span></li>
+    <li class="song" sid="s-lastbus"><span class="song__n">9</span><span class="song__title">Last Bus Home</span><span class="song__len">5:00</span></li>
+  </ol>
+</section>
+
+--- edit: move-everything-to-second
+kind: reorder, text-edit
+actor: user
+note: The drummer, on another laptop, drags "Everything at Once" from position 7 to position 2; songs 2 to 7 renumber.
+---
+<section class="setlist">
+  <header class="setlist__head">
+    <h2>The Lanterns, Glasgow Barrowland, 14 March</h2>
+    <p class="setlist__total"><span>9 songs</span> · <span>36:35</span></p>
+  </header>
+  <ol class="setlist__songs" sortable>
+    <li class="song" sid="s-intro"><span class="song__n">1</span><span class="song__title">Intro (tape)</span><span class="song__len">1:30</span></li>
+    <li class="song" sid="s-everything"><span class="song__n">2</span><span class="song__title">Everything at Once</span><span class="song__len">4:40</span></li>
+    <li class="song" sid="s-harbour"><span class="song__n">3</span><span class="song__title">Harbour Lights</span><span class="song__len">4:10</span></li>
+    <li class="song" sid="s-crowns"><span class="song__n">4</span><span class="song__title">Paper Crowns</span><span class="song__len">3:45</span></li>
+    <li class="song" sid="s-kelvin"><span class="song__n">5</span><span class="song__title">Kelvin Way</span><span class="song__len">5:20</span></li>
+    <li class="song" sid="s-harbour-ac"><span class="song__n">6</span><span class="song__title">Harbour Lights (acoustic)</span><span class="song__len">3:50</span></li>
+    <li class="song" sid="s-train"><span class="song__n">7</span><span class="song__title">Slow Train North</span><span class="song__len">6:05</span></li>
+  </ol>
+  <h3>Encore</h3>
+  <ol class="setlist__songs setlist__songs--encore" sortable>
+    <li class="song" sid="s-crowns-rep"><span class="song__n">8</span><span class="song__title">Paper Crowns (reprise)</span><span class="song__len">2:15</span></li>
+    <li class="song" sid="s-lastbus"><span class="song__n">9</span><span class="song__title">Last Bus Home</span><span class="song__len">5:00</span></li>
+  </ol>
+</section>
+
+--- edit: drop-acoustic-harbour
+kind: delete-element, text-edit
+actor: user
+note: Deletes "Harbour Lights (acoustic)" (not the plain "Harbour Lights"); every later number drops by one and the header shows 8 songs and the new time.
+---
+<section class="setlist">
+  <header class="setlist__head">
+    <h2>The Lanterns, Glasgow Barrowland, 14 March</h2>
+    <p class="setlist__total"><span>8 songs</span> · <span>32:45</span></p>
+  </header>
+  <ol class="setlist__songs" sortable>
+    <li class="song" sid="s-intro"><span class="song__n">1</span><span class="song__title">Intro (tape)</span><span class="song__len">1:30</span></li>
+    <li class="song" sid="s-harbour"><span class="song__n">2</span><span class="song__title">Harbour Lights</span><span class="song__len">4:10</span></li>
+    <li class="song" sid="s-crowns"><span class="song__n">3</span><span class="song__title">Paper Crowns</span><span class="song__len">3:45</span></li>
+    <li class="song" sid="s-kelvin"><span class="song__n">4</span><span class="song__title">Kelvin Way</span><span class="song__len">5:20</span></li>
+    <li class="song" sid="s-train"><span class="song__n">5</span><span class="song__title">Slow Train North</span><span class="song__len">6:05</span></li>
+    <li class="song" sid="s-everything"><span class="song__n">6</span><span class="song__title">Everything at Once</span><span class="song__len">4:40</span></li>
+  </ol>
+  <h3>Encore</h3>
+  <ol class="setlist__songs setlist__songs--encore" sortable>
+    <li class="song" sid="s-crowns-rep"><span class="song__n">7</span><span class="song__title">Paper Crowns (reprise)</span><span class="song__len">2:15</span></li>
+    <li class="song" sid="s-lastbus"><span class="song__n">8</span><span class="song__title">Last Bus Home</span><span class="song__len">5:00</span></li>
+  </ol>
+</section>
+
+--- edit: add-cover-to-encore
+kind: insert-element, text-edit
+actor: user
+note: Adds "Dancing in the Dark (cover)" between the two encore songs; the last song becomes 10 and the header updates.
+---
+<section class="setlist">
+  <header class="setlist__head">
+    <h2>The Lanterns, Glasgow Barrowland, 14 March</h2>
+    <p class="setlist__total"><span>10 songs</span> · <span>40:35</span></p>
+  </header>
+  <ol class="setlist__songs" sortable>
+    <li class="song" sid="s-intro"><span class="song__n">1</span><span class="song__title">Intro (tape)</span><span class="song__len">1:30</span></li>
+    <li class="song" sid="s-harbour"><span class="song__n">2</span><span class="song__title">Harbour Lights</span><span class="song__len">4:10</span></li>
+    <li class="song" sid="s-crowns"><span class="song__n">3</span><span class="song__title">Paper Crowns</span><span class="song__len">3:45</span></li>
+    <li class="song" sid="s-kelvin"><span class="song__n">4</span><span class="song__title">Kelvin Way</span><span class="song__len">5:20</span></li>
+    <li class="song" sid="s-harbour-ac"><span class="song__n">5</span><span class="song__title">Harbour Lights (acoustic)</span><span class="song__len">3:50</span></li>
+    <li class="song" sid="s-train"><span class="song__n">6</span><span class="song__title">Slow Train North</span><span class="song__len">6:05</span></li>
+    <li class="song" sid="s-everything"><span class="song__n">7</span><span class="song__title">Everything at Once</span><span class="song__len">4:40</span></li>
+  </ol>
+  <h3>Encore</h3>
+  <ol class="setlist__songs setlist__songs--encore" sortable>
+    <li class="song" sid="s-crowns-rep"><span class="song__n">8</span><span class="song__title">Paper Crowns (reprise)</span><span class="song__len">2:15</span></li>
+    <li class="song" sid="s-cover"><span class="song__n">9</span><span class="song__title">Dancing in the Dark (cover)</span><span class="song__len">4:00</span></li>
+    <li class="song" sid="s-lastbus"><span class="song__n">10</span><span class="song__title">Last Bus Home</span><span class="song__len">5:00</span></li>
+  </ol>
+</section>
+
+--- edit: agent-native-numbering
+kind: restructure, delete-element, attr-change
+actor: agent
+note: An agent removes the hand-written number spans from every song and gives the encore list start="8" so the browser numbers it instead.
+---
+<section class="setlist">
+  <header class="setlist__head">
+    <h2>The Lanterns, Glasgow Barrowland, 14 March</h2>
+    <p class="setlist__total"><span>9 songs</span> · <span>36:35</span></p>
+  </header>
+  <ol class="setlist__songs" sortable>
+    <li class="song" sid="s-intro"><span class="song__title">Intro (tape)</span><span class="song__len">1:30</span></li>
+    <li class="song" sid="s-harbour"><span class="song__title">Harbour Lights</span><span class="song__len">4:10</span></li>
+    <li class="song" sid="s-crowns"><span class="song__title">Paper Crowns</span><span class="song__len">3:45</span></li>
+    <li class="song" sid="s-kelvin"><span class="song__title">Kelvin Way</span><span class="song__len">5:20</span></li>
+    <li class="song" sid="s-harbour-ac"><span class="song__title">Harbour Lights (acoustic)</span><span class="song__len">3:50</span></li>
+    <li class="song" sid="s-train"><span class="song__title">Slow Train North</span><span class="song__len">6:05</span></li>
+    <li class="song" sid="s-everything"><span class="song__title">Everything at Once</span><span class="song__len">4:40</span></li>
+  </ol>
+  <h3>Encore</h3>
+  <ol class="setlist__songs setlist__songs--encore" start="8" sortable>
+    <li class="song" sid="s-crowns-rep"><span class="song__title">Paper Crowns (reprise)</span><span class="song__len">2:15</span></li>
+    <li class="song" sid="s-lastbus"><span class="song__title">Last Bus Home</span><span class="song__len">5:00</span></li>
+  </ol>
+</section>
+
+--- edit: retitle-paper-crowns
+kind: text-insert
+actor: user
+note: Adds "(new arrangement)" to "Paper Crowns" in the main set, which now looks even more like "Paper Crowns (reprise)" in the encore.
+---
+<section class="setlist">
+  <header class="setlist__head">
+    <h2>The Lanterns, Glasgow Barrowland, 14 March</h2>
+    <p class="setlist__total"><span>9 songs</span> · <span>36:35</span></p>
+  </header>
+  <ol class="setlist__songs" sortable>
+    <li class="song" sid="s-intro"><span class="song__n">1</span><span class="song__title">Intro (tape)</span><span class="song__len">1:30</span></li>
+    <li class="song" sid="s-harbour"><span class="song__n">2</span><span class="song__title">Harbour Lights</span><span class="song__len">4:10</span></li>
+    <li class="song" sid="s-crowns"><span class="song__n">3</span><span class="song__title">Paper Crowns (new arrangement)</span><span class="song__len">3:45</span></li>
+    <li class="song" sid="s-kelvin"><span class="song__n">4</span><span class="song__title">Kelvin Way</span><span class="song__len">5:20</span></li>
+    <li class="song" sid="s-harbour-ac"><span class="song__n">5</span><span class="song__title">Harbour Lights (acoustic)</span><span class="song__len">3:50</span></li>
+    <li class="song" sid="s-train"><span class="song__n">6</span><span class="song__title">Slow Train North</span><span class="song__len">6:05</span></li>
+    <li class="song" sid="s-everything"><span class="song__n">7</span><span class="song__title">Everything at Once</span><span class="song__len">4:40</span></li>
+  </ol>
+  <h3>Encore</h3>
+  <ol class="setlist__songs setlist__songs--encore" sortable>
+    <li class="song" sid="s-crowns-rep"><span class="song__n">8</span><span class="song__title">Paper Crowns (reprise)</span><span class="song__len">2:15</span></li>
+    <li class="song" sid="s-lastbus"><span class="song__n">9</span><span class="song__title">Last Bus Home</span><span class="song__len">5:00</span></li>
+  </ol>
+</section>
+
+--- both: drop-acoustic-harbour + add-cover-to-encore
+<section class="setlist">
+  <header class="setlist__head">
+    <h2>The Lanterns, Glasgow Barrowland, 14 March</h2>
+    <p class="setlist__total"><span>9 songs</span> · <span>36:45</span></p>
+  </header>
+  <ol class="setlist__songs" sortable>
+    <li class="song" sid="s-intro"><span class="song__n">1</span><span class="song__title">Intro (tape)</span><span class="song__len">1:30</span></li>
+    <li class="song" sid="s-harbour"><span class="song__n">2</span><span class="song__title">Harbour Lights</span><span class="song__len">4:10</span></li>
+    <li class="song" sid="s-crowns"><span class="song__n">3</span><span class="song__title">Paper Crowns</span><span class="song__len">3:45</span></li>
+    <li class="song" sid="s-kelvin"><span class="song__n">4</span><span class="song__title">Kelvin Way</span><span class="song__len">5:20</span></li>
+    <li class="song" sid="s-train"><span class="song__n">5</span><span class="song__title">Slow Train North</span><span class="song__len">6:05</span></li>
+    <li class="song" sid="s-everything"><span class="song__n">6</span><span class="song__title">Everything at Once</span><span class="song__len">4:40</span></li>
+  </ol>
+  <h3>Encore</h3>
+  <ol class="setlist__songs setlist__songs--encore" sortable>
+    <li class="song" sid="s-crowns-rep"><span class="song__n">7</span><span class="song__title">Paper Crowns (reprise)</span><span class="song__len">2:15</span></li>
+    <li class="song" sid="s-cover"><span class="song__n">8</span><span class="song__title">Dancing in the Dark (cover)</span><span class="song__len">4:00</span></li>
+    <li class="song" sid="s-lastbus"><span class="song__n">9</span><span class="song__title">Last Bus Home</span><span class="song__len">5:00</span></li>
+  </ol>
+</section>
+
+=== base: deli-counter-queue
+context: Ticket queue display at a deli counter, polled by htmx: each ticket shows its position, number, name and estimated wait, and one customer holds two tickets under the same name.
+tags: ordered-list, visible-numbering, compact, htmx, identical-text, derived-counts
+
+--- before
+<div class="queue" hx-get="/deli/queue" hx-trigger="every 5s" hx-swap="outerHTML"><div class="queue__now">Now serving <strong>41</strong></div><ol class="queue__list"><li class="ticket" sid="q-42"><span class="ticket__pos">1</span><span class="ticket__no">#42</span><span class="ticket__name">Marco</span><span class="ticket__wait">~2 min</span></li><li class="ticket" sid="q-43"><span class="ticket__pos">2</span><span class="ticket__no">#43</span><span class="ticket__name">Marco</span><span class="ticket__wait">~4 min</span></li><li class="ticket" sid="q-44"><span class="ticket__pos">3</span><span class="ticket__no">#44</span><span class="ticket__name">Ilse</span><span class="ticket__wait">~6 min</span></li><li class="ticket" sid="q-45"><span class="ticket__pos">4</span><span class="ticket__no">#45</span><span class="ticket__name">Yusuf</span><span class="ticket__wait">~8 min</span></li><li class="ticket" sid="q-46"><span class="ticket__pos">5</span><span class="ticket__no">#46</span><span class="ticket__name">Dot</span><span class="ticket__wait">~10 min</span></li></ol><p class="queue__foot">5 waiting</p></div>
+
+--- edit: serve-next-ticket
+kind: delete-element, text-edit
+actor: app
+note: The counter calls ticket 42; the display shows "Now serving 42", removes that ticket and every position and wait below it shifts up.
+---
+<div class="queue" hx-get="/deli/queue" hx-trigger="every 5s" hx-swap="outerHTML"><div class="queue__now">Now serving <strong>42</strong></div><ol class="queue__list"><li class="ticket" sid="q-43"><span class="ticket__pos">1</span><span class="ticket__no">#43</span><span class="ticket__name">Marco</span><span class="ticket__wait">~2 min</span></li><li class="ticket" sid="q-44"><span class="ticket__pos">2</span><span class="ticket__no">#44</span><span class="ticket__name">Ilse</span><span class="ticket__wait">~4 min</span></li><li class="ticket" sid="q-45"><span class="ticket__pos">3</span><span class="ticket__no">#45</span><span class="ticket__name">Yusuf</span><span class="ticket__wait">~6 min</span></li><li class="ticket" sid="q-46"><span class="ticket__pos">4</span><span class="ticket__no">#46</span><span class="ticket__name">Dot</span><span class="ticket__wait">~8 min</span></li></ol><p class="queue__foot">4 waiting</p></div>
+
+--- edit: join-queue-ticket-47
+kind: insert-element, text-edit
+actor: user
+note: A customer takes ticket 47 at the kiosk; it is added at position 6 with a 12 minute wait and the footer says 6 waiting.
+---
+<div class="queue" hx-get="/deli/queue" hx-trigger="every 5s" hx-swap="outerHTML"><div class="queue__now">Now serving <strong>41</strong></div><ol class="queue__list"><li class="ticket" sid="q-42"><span class="ticket__pos">1</span><span class="ticket__no">#42</span><span class="ticket__name">Marco</span><span class="ticket__wait">~2 min</span></li><li class="ticket" sid="q-43"><span class="ticket__pos">2</span><span class="ticket__no">#43</span><span class="ticket__name">Marco</span><span class="ticket__wait">~4 min</span></li><li class="ticket" sid="q-44"><span class="ticket__pos">3</span><span class="ticket__no">#44</span><span class="ticket__name">Ilse</span><span class="ticket__wait">~6 min</span></li><li class="ticket" sid="q-45"><span class="ticket__pos">4</span><span class="ticket__no">#45</span><span class="ticket__name">Yusuf</span><span class="ticket__wait">~8 min</span></li><li class="ticket" sid="q-46"><span class="ticket__pos">5</span><span class="ticket__no">#46</span><span class="ticket__name">Dot</span><span class="ticket__wait">~10 min</span></li><li class="ticket" sid="q-47"><span class="ticket__pos">6</span><span class="ticket__no">#47</span><span class="ticket__name">Ren</span><span class="ticket__wait">~12 min</span></li></ol><p class="queue__foot">6 waiting</p></div>
+
+--- edit: marco-cancels-second-ticket
+kind: delete-element, text-edit
+actor: user
+note: Marco cancels his second ticket, 43; the tickets after it renumber.
+---
+<div class="queue" hx-get="/deli/queue" hx-trigger="every 5s" hx-swap="outerHTML"><div class="queue__now">Now serving <strong>41</strong></div><ol class="queue__list"><li class="ticket" sid="q-42"><span class="ticket__pos">1</span><span class="ticket__no">#42</span><span class="ticket__name">Marco</span><span class="ticket__wait">~2 min</span></li><li class="ticket" sid="q-44"><span class="ticket__pos">2</span><span class="ticket__no">#44</span><span class="ticket__name">Ilse</span><span class="ticket__wait">~4 min</span></li><li class="ticket" sid="q-45"><span class="ticket__pos">3</span><span class="ticket__no">#45</span><span class="ticket__name">Yusuf</span><span class="ticket__wait">~6 min</span></li><li class="ticket" sid="q-46"><span class="ticket__pos">4</span><span class="ticket__no">#46</span><span class="ticket__name">Dot</span><span class="ticket__wait">~8 min</span></li></ol><p class="queue__foot">4 waiting</p></div>
+
+--- edit: staff-bumps-yusuf-pre-order
+kind: reorder, text-edit
+actor: user
+note: Staff move Yusuf's pre-order ticket 45 to the front; all positions and waits are recomputed.
+---
+<div class="queue" hx-get="/deli/queue" hx-trigger="every 5s" hx-swap="outerHTML"><div class="queue__now">Now serving <strong>41</strong></div><ol class="queue__list"><li class="ticket" sid="q-45"><span class="ticket__pos">1</span><span class="ticket__no">#45</span><span class="ticket__name">Yusuf</span><span class="ticket__wait">~2 min</span></li><li class="ticket" sid="q-42"><span class="ticket__pos">2</span><span class="ticket__no">#42</span><span class="ticket__name">Marco</span><span class="ticket__wait">~4 min</span></li><li class="ticket" sid="q-43"><span class="ticket__pos">3</span><span class="ticket__no">#43</span><span class="ticket__name">Marco</span><span class="ticket__wait">~6 min</span></li><li class="ticket" sid="q-44"><span class="ticket__pos">4</span><span class="ticket__no">#44</span><span class="ticket__name">Ilse</span><span class="ticket__wait">~8 min</span></li><li class="ticket" sid="q-46"><span class="ticket__pos">5</span><span class="ticket__no">#46</span><span class="ticket__name">Dot</span><span class="ticket__wait">~10 min</span></li></ol><p class="queue__foot">5 waiting</p></div>
+
+--- edit: htmx-poll-reformatted
+kind: replace-subtree, reformat
+actor: app
+note: The next poll swaps in the same queue, but a new server template writes one ticket per line with attributes in a different order.
+---
+<div class="queue" hx-get="/deli/queue" hx-trigger="every 5s" hx-swap="outerHTML"><div class="queue__now">Now serving <strong>41</strong></div><ol class="queue__list">
+  <li sid="q-42" class="ticket"><span class="ticket__pos">1</span><span class="ticket__no">#42</span><span class="ticket__name">Marco</span><span class="ticket__wait">~2 min</span></li>
+  <li sid="q-43" class="ticket"><span class="ticket__pos">2</span><span class="ticket__no">#43</span><span class="ticket__name">Marco</span><span class="ticket__wait">~4 min</span></li>
+  <li sid="q-44" class="ticket"><span class="ticket__pos">3</span><span class="ticket__no">#44</span><span class="ticket__name">Ilse</span><span class="ticket__wait">~6 min</span></li>
+  <li sid="q-45" class="ticket"><span class="ticket__pos">4</span><span class="ticket__no">#45</span><span class="ticket__name">Yusuf</span><span class="ticket__wait">~8 min</span></li>
+  <li sid="q-46" class="ticket"><span class="ticket__pos">5</span><span class="ticket__no">#46</span><span class="ticket__name">Dot</span><span class="ticket__wait">~10 min</span></li>
+</ol><p class="queue__foot">5 waiting</p></div>
+
+--- edit: agent-renames-ticket-class
+kind: attr-change
+actor: agent
+note: An agent renames the ticket class prefix to queue-ticket on every ticket and its parts, and marks the now-serving line as a polite live region.
+---
+<div class="queue" hx-get="/deli/queue" hx-trigger="every 5s" hx-swap="outerHTML"><div class="queue__now" role="status" aria-live="polite">Now serving <strong>41</strong></div><ol class="queue__list"><li class="queue-ticket" sid="q-42"><span class="queue-ticket__pos">1</span><span class="queue-ticket__no">#42</span><span class="queue-ticket__name">Marco</span><span class="queue-ticket__wait">~2 min</span></li><li class="queue-ticket" sid="q-43"><span class="queue-ticket__pos">2</span><span class="queue-ticket__no">#43</span><span class="queue-ticket__name">Marco</span><span class="queue-ticket__wait">~4 min</span></li><li class="queue-ticket" sid="q-44"><span class="queue-ticket__pos">3</span><span class="queue-ticket__no">#44</span><span class="queue-ticket__name">Ilse</span><span class="queue-ticket__wait">~6 min</span></li><li class="queue-ticket" sid="q-45"><span class="queue-ticket__pos">4</span><span class="queue-ticket__no">#45</span><span class="queue-ticket__name">Yusuf</span><span class="queue-ticket__wait">~8 min</span></li><li class="queue-ticket" sid="q-46"><span class="queue-ticket__pos">5</span><span class="queue-ticket__no">#46</span><span class="queue-ticket__name">Dot</span><span class="queue-ticket__wait">~10 min</span></li></ol><p class="queue__foot">5 waiting</p></div>
+
+--- both: join-queue-ticket-47 + staff-bumps-yusuf-pre-order
+<div class="queue" hx-get="/deli/queue" hx-trigger="every 5s" hx-swap="outerHTML"><div class="queue__now">Now serving <strong>41</strong></div><ol class="queue__list"><li class="ticket" sid="q-45"><span class="ticket__pos">1</span><span class="ticket__no">#45</span><span class="ticket__name">Yusuf</span><span class="ticket__wait">~2 min</span></li><li class="ticket" sid="q-42"><span class="ticket__pos">2</span><span class="ticket__no">#42</span><span class="ticket__name">Marco</span><span class="ticket__wait">~4 min</span></li><li class="ticket" sid="q-43"><span class="ticket__pos">3</span><span class="ticket__no">#43</span><span class="ticket__name">Marco</span><span class="ticket__wait">~6 min</span></li><li class="ticket" sid="q-44"><span class="ticket__pos">4</span><span class="ticket__no">#44</span><span class="ticket__name">Ilse</span><span class="ticket__wait">~8 min</span></li><li class="ticket" sid="q-46"><span class="ticket__pos">5</span><span class="ticket__no">#46</span><span class="ticket__name">Dot</span><span class="ticket__wait">~10 min</span></li><li class="ticket" sid="q-47"><span class="ticket__pos">6</span><span class="ticket__no">#47</span><span class="ticket__name">Ren</span><span class="ticket__wait">~12 min</span></li></ol><p class="queue__foot">6 waiting</p></div>
+
+=== base: chess-club-ladder
+context: A chess club's ranking ladder: players sorted by rating with visible rank numbers, where two players tied on rating share the rank "=3".
+tags: ordered-list, visible-numbering, ranking, derived-counts, ties, has-ids, pretty-printed
+
+--- before
+<section class="ladder" id="ladder">
+  <h2 class="ladder__title">Club ladder, winter season</h2>
+  <ol class="ladder__list">
+    <li class="ladder__row" sid="pl-oksana">
+      <span class="ladder__rank">1</span>
+      <span class="ladder__name">Oksana Hryhorenko</span>
+      <span class="ladder__rating">1934</span>
+      <span class="ladder__record">12–3–1</span>
+    </li>
+    <li class="ladder__row" sid="pl-tom">
+      <span class="ladder__rank">2</span>
+      <span class="ladder__name">Tom Abernathy</span>
+      <span class="ladder__rating">1887</span>
+      <span class="ladder__record">10–4–2</span>
+    </li>
+    <li class="ladder__row" sid="pl-wei">
+      <span class="ladder__rank">=3</span>
+      <span class="ladder__name">Wei Chen</span>
+      <span class="ladder__rating">1712</span>
+      <span class="ladder__record">7–6–3</span>
+    </li>
+    <li class="ladder__row" sid="pl-mira">
+      <span class="ladder__rank">=3</span>
+      <span class="ladder__name">Mira Patel</span>
+      <span class="ladder__rating">1712</span>
+      <span class="ladder__record">8–7–1</span>
+    </li>
+    <li class="ladder__row" sid="pl-fergus">
+      <span class="ladder__rank">5</span>
+      <span class="ladder__name">Fergus Doyle</span>
+      <span class="ladder__rating">1611</span>
+      <span class="ladder__record">8–6–0</span>
+    </li>
+    <li class="ladder__row" sid="pl-ama">
+      <span class="ladder__rank">6</span>
+      <span class="ladder__name">Ama Mensah</span>
+      <span class="ladder__rating">1598</span>
+      <span class="ladder__record">7–5–2</span>
+    </li>
+  </ol>
+</section>
+
+--- edit: ama-beats-fergus
+kind: reorder, text-edit
+actor: user
+note: The secretary records Ama Mensah's win over Fergus Doyle; both ratings and records change and the two swap places at ranks 5 and 6.
+---
+<section class="ladder" id="ladder">
+  <h2 class="ladder__title">Club ladder, winter season</h2>
+  <ol class="ladder__list">
+    <li class="ladder__row" sid="pl-oksana">
+      <span class="ladder__rank">1</span>
+      <span class="ladder__name">Oksana Hryhorenko</span>
+      <span class="ladder__rating">1934</span>
+      <span class="ladder__record">12–3–1</span>
+    </li>
+    <li class="ladder__row" sid="pl-tom">
+      <span class="ladder__rank">2</span>
+      <span class="ladder__name">Tom Abernathy</span>
+      <span class="ladder__rating">1887</span>
+      <span class="ladder__record">10–4–2</span>
+    </li>
+    <li class="ladder__row" sid="pl-wei">
+      <span class="ladder__rank">=3</span>
+      <span class="ladder__name">Wei Chen</span>
+      <span class="ladder__rating">1712</span>
+      <span class="ladder__record">7–6–3</span>
+    </li>
+    <li class="ladder__row" sid="pl-mira">
+      <span class="ladder__rank">=3</span>
+      <span class="ladder__name">Mira Patel</span>
+      <span class="ladder__rating">1712</span>
+      <span class="ladder__record">8–7–1</span>
+    </li>
+    <li class="ladder__row" sid="pl-ama">
+      <span class="ladder__rank">5</span>
+      <span class="ladder__name">Ama Mensah</span>
+      <span class="ladder__rating">1617</span>
+      <span class="ladder__record">8–5–2</span>
+    </li>
+    <li class="ladder__row" sid="pl-fergus">
+      <span class="ladder__rank">6</span>
+      <span class="ladder__name">Fergus Doyle</span>
+      <span class="ladder__rating">1592</span>
+      <span class="ladder__record">8–7–0</span>
+    </li>
+  </ol>
+</section>
+
+--- edit: wei-beats-tom-breaks-tie
+kind: reorder, text-edit
+actor: user
+note: Another officer records Wei Chen's win over Tom Abernathy; the tie at "=3" breaks into 3 for Wei and 4 for Mira.
+---
+<section class="ladder" id="ladder">
+  <h2 class="ladder__title">Club ladder, winter season</h2>
+  <ol class="ladder__list">
+    <li class="ladder__row" sid="pl-oksana">
+      <span class="ladder__rank">1</span>
+      <span class="ladder__name">Oksana Hryhorenko</span>
+      <span class="ladder__rating">1934</span>
+      <span class="ladder__record">12–3–1</span>
+    </li>
+    <li class="ladder__row" sid="pl-tom">
+      <span class="ladder__rank">2</span>
+      <span class="ladder__name">Tom Abernathy</span>
+      <span class="ladder__rating">1873</span>
+      <span class="ladder__record">10–5–2</span>
+    </li>
+    <li class="ladder__row" sid="pl-wei">
+      <span class="ladder__rank">3</span>
+      <span class="ladder__name">Wei Chen</span>
+      <span class="ladder__rating">1726</span>
+      <span class="ladder__record">8–6–3</span>
+    </li>
+    <li class="ladder__row" sid="pl-mira">
+      <span class="ladder__rank">4</span>
+      <span class="ladder__name">Mira Patel</span>
+      <span class="ladder__rating">1712</span>
+      <span class="ladder__record">8–7–1</span>
+    </li>
+    <li class="ladder__row" sid="pl-fergus">
+      <span class="ladder__rank">5</span>
+      <span class="ladder__name">Fergus Doyle</span>
+      <span class="ladder__rating">1611</span>
+      <span class="ladder__record">8–6–0</span>
+    </li>
+    <li class="ladder__row" sid="pl-ama">
+      <span class="ladder__rank">6</span>
+      <span class="ladder__name">Ama Mensah</span>
+      <span class="ladder__rating">1598</span>
+      <span class="ladder__record">7–5–2</span>
+    </li>
+  </ol>
+</section>
+
+--- edit: new-member-at-bottom
+kind: insert-element
+actor: user
+note: Adds new member Jonas Lindgren with a provisional 1500 rating, which puts him at rank 7.
+---
+<section class="ladder" id="ladder">
+  <h2 class="ladder__title">Club ladder, winter season</h2>
+  <ol class="ladder__list">
+    <li class="ladder__row" sid="pl-oksana">
+      <span class="ladder__rank">1</span>
+      <span class="ladder__name">Oksana Hryhorenko</span>
+      <span class="ladder__rating">1934</span>
+      <span class="ladder__record">12–3–1</span>
+    </li>
+    <li class="ladder__row" sid="pl-tom">
+      <span class="ladder__rank">2</span>
+      <span class="ladder__name">Tom Abernathy</span>
+      <span class="ladder__rating">1887</span>
+      <span class="ladder__record">10–4–2</span>
+    </li>
+    <li class="ladder__row" sid="pl-wei">
+      <span class="ladder__rank">=3</span>
+      <span class="ladder__name">Wei Chen</span>
+      <span class="ladder__rating">1712</span>
+      <span class="ladder__record">7–6–3</span>
+    </li>
+    <li class="ladder__row" sid="pl-mira">
+      <span class="ladder__rank">=3</span>
+      <span class="ladder__name">Mira Patel</span>
+      <span class="ladder__rating">1712</span>
+      <span class="ladder__record">8–7–1</span>
+    </li>
+    <li class="ladder__row" sid="pl-fergus">
+      <span class="ladder__rank">5</span>
+      <span class="ladder__name">Fergus Doyle</span>
+      <span class="ladder__rating">1611</span>
+      <span class="ladder__record">8–6–0</span>
+    </li>
+    <li class="ladder__row" sid="pl-ama">
+      <span class="ladder__rank">6</span>
+      <span class="ladder__name">Ama Mensah</span>
+      <span class="ladder__rating">1598</span>
+      <span class="ladder__record">7–5–2</span>
+    </li>
+    <li class="ladder__row" sid="pl-jonas">
+      <span class="ladder__rank">7</span>
+      <span class="ladder__name">Jonas Lindgren</span>
+      <span class="ladder__rating">1500</span>
+      <span class="ladder__record">0–0–0</span>
+    </li>
+  </ol>
+</section>
+
+--- edit: agent-adds-games-played
+kind: insert-element
+actor: agent
+note: An agent adds a games-played span to every row, worked out from the win-loss-draw record.
+---
+<section class="ladder" id="ladder">
+  <h2 class="ladder__title">Club ladder, winter season</h2>
+  <ol class="ladder__list">
+    <li class="ladder__row" sid="pl-oksana">
+      <span class="ladder__rank">1</span>
+      <span class="ladder__name">Oksana Hryhorenko</span>
+      <span class="ladder__rating">1934</span>
+      <span class="ladder__record">12–3–1</span>
+      <span class="ladder__games">16 games</span>
+    </li>
+    <li class="ladder__row" sid="pl-tom">
+      <span class="ladder__rank">2</span>
+      <span class="ladder__name">Tom Abernathy</span>
+      <span class="ladder__rating">1887</span>
+      <span class="ladder__record">10–4–2</span>
+      <span class="ladder__games">16 games</span>
+    </li>
+    <li class="ladder__row" sid="pl-wei">
+      <span class="ladder__rank">=3</span>
+      <span class="ladder__name">Wei Chen</span>
+      <span class="ladder__rating">1712</span>
+      <span class="ladder__record">7–6–3</span>
+      <span class="ladder__games">16 games</span>
+    </li>
+    <li class="ladder__row" sid="pl-mira">
+      <span class="ladder__rank">=3</span>
+      <span class="ladder__name">Mira Patel</span>
+      <span class="ladder__rating">1712</span>
+      <span class="ladder__record">8–7–1</span>
+      <span class="ladder__games">16 games</span>
+    </li>
+    <li class="ladder__row" sid="pl-fergus">
+      <span class="ladder__rank">5</span>
+      <span class="ladder__name">Fergus Doyle</span>
+      <span class="ladder__rating">1611</span>
+      <span class="ladder__record">8–6–0</span>
+      <span class="ladder__games">14 games</span>
+    </li>
+    <li class="ladder__row" sid="pl-ama">
+      <span class="ladder__rank">6</span>
+      <span class="ladder__name">Ama Mensah</span>
+      <span class="ladder__rating">1598</span>
+      <span class="ladder__record">7–5–2</span>
+      <span class="ladder__games">14 games</span>
+    </li>
+  </ol>
+</section>
+
+--- edit: tom-leaves-club
+kind: delete-element, text-edit
+actor: user
+note: Removes Tom Abernathy, who left the club; everyone below him moves up a rank and the tie becomes "=2".
+---
+<section class="ladder" id="ladder">
+  <h2 class="ladder__title">Club ladder, winter season</h2>
+  <ol class="ladder__list">
+    <li class="ladder__row" sid="pl-oksana">
+      <span class="ladder__rank">1</span>
+      <span class="ladder__name">Oksana Hryhorenko</span>
+      <span class="ladder__rating">1934</span>
+      <span class="ladder__record">12–3–1</span>
+    </li>
+    <li class="ladder__row" sid="pl-wei">
+      <span class="ladder__rank">=2</span>
+      <span class="ladder__name">Wei Chen</span>
+      <span class="ladder__rating">1712</span>
+      <span class="ladder__record">7–6–3</span>
+    </li>
+    <li class="ladder__row" sid="pl-mira">
+      <span class="ladder__rank">=2</span>
+      <span class="ladder__name">Mira Patel</span>
+      <span class="ladder__rating">1712</span>
+      <span class="ladder__record">8–7–1</span>
+    </li>
+    <li class="ladder__row" sid="pl-fergus">
+      <span class="ladder__rank">4</span>
+      <span class="ladder__name">Fergus Doyle</span>
+      <span class="ladder__rating">1611</span>
+      <span class="ladder__record">8–6–0</span>
+    </li>
+    <li class="ladder__row" sid="pl-ama">
+      <span class="ladder__rank">5</span>
+      <span class="ladder__name">Ama Mensah</span>
+      <span class="ladder__rating">1598</span>
+      <span class="ladder__record">7–5–2</span>
+    </li>
+  </ol>
+</section>
+
+--- edit: editor-renames-row-class
+kind: attr-change, reformat
+actor: editor
+note: A developer renames ladder__row to ladder-entry by find-and-replace, and the formatter switches the file to four-space indentation.
+---
+<section class="ladder" id="ladder">
+    <h2 class="ladder__title">Club ladder, winter season</h2>
+    <ol class="ladder__list">
+        <li class="ladder-entry" sid="pl-oksana">
+            <span class="ladder__rank">1</span>
+            <span class="ladder__name">Oksana Hryhorenko</span>
+            <span class="ladder__rating">1934</span>
+            <span class="ladder__record">12–3–1</span>
+        </li>
+        <li class="ladder-entry" sid="pl-tom">
+            <span class="ladder__rank">2</span>
+            <span class="ladder__name">Tom Abernathy</span>
+            <span class="ladder__rating">1887</span>
+            <span class="ladder__record">10–4–2</span>
+        </li>
+        <li class="ladder-entry" sid="pl-wei">
+            <span class="ladder__rank">=3</span>
+            <span class="ladder__name">Wei Chen</span>
+            <span class="ladder__rating">1712</span>
+            <span class="ladder__record">7–6–3</span>
+        </li>
+        <li class="ladder-entry" sid="pl-mira">
+            <span class="ladder__rank">=3</span>
+            <span class="ladder__name">Mira Patel</span>
+            <span class="ladder__rating">1712</span>
+            <span class="ladder__record">8–7–1</span>
+        </li>
+        <li class="ladder-entry" sid="pl-fergus">
+            <span class="ladder__rank">5</span>
+            <span class="ladder__name">Fergus Doyle</span>
+            <span class="ladder__rating">1611</span>
+            <span class="ladder__record">8–6–0</span>
+        </li>
+        <li class="ladder-entry" sid="pl-ama">
+            <span class="ladder__rank">6</span>
+            <span class="ladder__name">Ama Mensah</span>
+            <span class="ladder__rating">1598</span>
+            <span class="ladder__record">7–5–2</span>
+        </li>
+    </ol>
+</section>
+
+--- both: ama-beats-fergus + wei-beats-tom-breaks-tie
+<section class="ladder" id="ladder">
+  <h2 class="ladder__title">Club ladder, winter season</h2>
+  <ol class="ladder__list">
+    <li class="ladder__row" sid="pl-oksana">
+      <span class="ladder__rank">1</span>
+      <span class="ladder__name">Oksana Hryhorenko</span>
+      <span class="ladder__rating">1934</span>
+      <span class="ladder__record">12–3–1</span>
+    </li>
+    <li class="ladder__row" sid="pl-tom">
+      <span class="ladder__rank">2</span>
+      <span class="ladder__name">Tom Abernathy</span>
+      <span class="ladder__rating">1873</span>
+      <span class="ladder__record">10–5–2</span>
+    </li>
+    <li class="ladder__row" sid="pl-wei">
+      <span class="ladder__rank">3</span>
+      <span class="ladder__name">Wei Chen</span>
+      <span class="ladder__rating">1726</span>
+      <span class="ladder__record">8–6–3</span>
+    </li>
+    <li class="ladder__row" sid="pl-mira">
+      <span class="ladder__rank">4</span>
+      <span class="ladder__name">Mira Patel</span>
+      <span class="ladder__rating">1712</span>
+      <span class="ladder__record">8–7–1</span>
+    </li>
+    <li class="ladder__row" sid="pl-ama">
+      <span class="ladder__rank">5</span>
+      <span class="ladder__name">Ama Mensah</span>
+      <span class="ladder__rating">1617</span>
+      <span class="ladder__record">8–5–2</span>
+    </li>
+    <li class="ladder__row" sid="pl-fergus">
+      <span class="ladder__rank">6</span>
+      <span class="ladder__name">Fergus Doyle</span>
+      <span class="ladder__rating">1592</span>
+      <span class="ladder__record">8–7–0</span>
+    </li>
+  </ol>
+</section>
+
+=== base: shop-setup-wizard-steps
+context: Numbered setup steps for a new online shop, with done ticks, the current step marked by aria-current and a "Step 3 of 5" label.
+tags: ordered-list, visible-numbering, compact, aria-current, derived-counts
+
+--- before
+<nav class="wizard" aria-label="Set up your shop"><p class="wizard__progress">Step 3 of 5</p><ol class="wizard__steps"><li class="wizard__step is-done" sid="w-account"><span class="wizard__num">1</span><a href="/setup/account">Create account</a><span class="wizard__check" aria-label="done">✓</span></li><li class="wizard__step is-done" sid="w-shop"><span class="wizard__num">2</span><a href="/setup/shop">Name your shop</a><span class="wizard__check" aria-label="done">✓</span></li><li class="wizard__step" aria-current="step" sid="w-products"><span class="wizard__num">3</span><a href="/setup/products">Add products</a></li><li class="wizard__step" sid="w-payments"><span class="wizard__num">4</span><a href="/setup/payments">Set up payments</a></li><li class="wizard__step" sid="w-launch"><span class="wizard__num">5</span><a href="/setup/launch">Launch</a></li></ol></nav>
+
+--- edit: finish-products-step
+kind: class-toggle, attr-change, insert-element, text-edit
+actor: user
+note: Finishes "Add products"; it gets a done class and tick, aria-current moves to "Set up payments" and the label reads Step 4 of 5.
+---
+<nav class="wizard" aria-label="Set up your shop"><p class="wizard__progress">Step 4 of 5</p><ol class="wizard__steps"><li class="wizard__step is-done" sid="w-account"><span class="wizard__num">1</span><a href="/setup/account">Create account</a><span class="wizard__check" aria-label="done">✓</span></li><li class="wizard__step is-done" sid="w-shop"><span class="wizard__num">2</span><a href="/setup/shop">Name your shop</a><span class="wizard__check" aria-label="done">✓</span></li><li class="wizard__step is-done" sid="w-products"><span class="wizard__num">3</span><a href="/setup/products">Add products</a><span class="wizard__check" aria-label="done">✓</span></li><li class="wizard__step" aria-current="step" sid="w-payments"><span class="wizard__num">4</span><a href="/setup/payments">Set up payments</a></li><li class="wizard__step" sid="w-launch"><span class="wizard__num">5</span><a href="/setup/launch">Launch</a></li></ol></nav>
+
+--- edit: agent-inserts-shipping-step
+kind: insert-element, text-edit
+actor: agent
+note: An agent adds a "Set up shipping" step before payments; payments and launch renumber to 5 and 6 and the label reads Step 3 of 6.
+---
+<nav class="wizard" aria-label="Set up your shop"><p class="wizard__progress">Step 3 of 6</p><ol class="wizard__steps"><li class="wizard__step is-done" sid="w-account"><span class="wizard__num">1</span><a href="/setup/account">Create account</a><span class="wizard__check" aria-label="done">✓</span></li><li class="wizard__step is-done" sid="w-shop"><span class="wizard__num">2</span><a href="/setup/shop">Name your shop</a><span class="wizard__check" aria-label="done">✓</span></li><li class="wizard__step" aria-current="step" sid="w-products"><span class="wizard__num">3</span><a href="/setup/products">Add products</a></li><li class="wizard__step" sid="w-shipping"><span class="wizard__num">4</span><a href="/setup/shipping">Set up shipping</a></li><li class="wizard__step" sid="w-payments"><span class="wizard__num">5</span><a href="/setup/payments">Set up payments</a></li><li class="wizard__step" sid="w-launch"><span class="wizard__num">6</span><a href="/setup/launch">Launch</a></li></ol></nav>
+
+--- edit: editor-payments-before-products
+kind: reorder, text-edit
+actor: editor
+note: A developer moves the payments step above products in the template; the two swap numbers and the current products step is now Step 4 of 5.
+---
+<nav class="wizard" aria-label="Set up your shop"><p class="wizard__progress">Step 4 of 5</p><ol class="wizard__steps"><li class="wizard__step is-done" sid="w-account"><span class="wizard__num">1</span><a href="/setup/account">Create account</a><span class="wizard__check" aria-label="done">✓</span></li><li class="wizard__step is-done" sid="w-shop"><span class="wizard__num">2</span><a href="/setup/shop">Name your shop</a><span class="wizard__check" aria-label="done">✓</span></li><li class="wizard__step" sid="w-payments"><span class="wizard__num">3</span><a href="/setup/payments">Set up payments</a></li><li class="wizard__step" aria-current="step" sid="w-products"><span class="wizard__num">4</span><a href="/setup/products">Add products</a></li><li class="wizard__step" sid="w-launch"><span class="wizard__num">5</span><a href="/setup/launch">Launch</a></li></ol></nav>
+
+--- edit: go-back-to-shop-name
+kind: attr-change, text-edit
+actor: user
+note: Clicks back to "Name your shop"; aria-current moves there and the label reads Step 2 of 5, while the done ticks stay.
+---
+<nav class="wizard" aria-label="Set up your shop"><p class="wizard__progress">Step 2 of 5</p><ol class="wizard__steps"><li class="wizard__step is-done" sid="w-account"><span class="wizard__num">1</span><a href="/setup/account">Create account</a><span class="wizard__check" aria-label="done">✓</span></li><li class="wizard__step is-done" aria-current="step" sid="w-shop"><span class="wizard__num">2</span><a href="/setup/shop">Name your shop</a><span class="wizard__check" aria-label="done">✓</span></li><li class="wizard__step" sid="w-products"><span class="wizard__num">3</span><a href="/setup/products">Add products</a></li><li class="wizard__step" sid="w-payments"><span class="wizard__num">4</span><a href="/setup/payments">Set up payments</a></li><li class="wizard__step" sid="w-launch"><span class="wizard__num">5</span><a href="/setup/launch">Launch</a></li></ol></nav>
+
+--- edit: switch-language-german
+kind: replace-subtree, text-edit
+actor: user
+note: Switches the interface to German; the script re-renders the whole wizard with German labels and the same structure.
+---
+<nav class="wizard" aria-label="Shop einrichten"><p class="wizard__progress">Schritt 3 von 5</p><ol class="wizard__steps"><li class="wizard__step is-done" sid="w-account"><span class="wizard__num">1</span><a href="/setup/account">Konto erstellen</a><span class="wizard__check" aria-label="done">✓</span></li><li class="wizard__step is-done" sid="w-shop"><span class="wizard__num">2</span><a href="/setup/shop">Shop benennen</a><span class="wizard__check" aria-label="done">✓</span></li><li class="wizard__step" aria-current="step" sid="w-products"><span class="wizard__num">3</span><a href="/setup/products">Produkte hinzufügen</a></li><li class="wizard__step" sid="w-payments"><span class="wizard__num">4</span><a href="/setup/payments">Zahlungen einrichten</a></li><li class="wizard__step" sid="w-launch"><span class="wizard__num">5</span><a href="/setup/launch">Starten</a></li></ol></nav>
+
+--- edit: app-flags-payments-error
+kind: class-toggle, insert-element
+actor: app
+note: A background check finds the payment account unverified and the app adds an error class and a warning mark to the payments step.
+---
+<nav class="wizard" aria-label="Set up your shop"><p class="wizard__progress">Step 3 of 5</p><ol class="wizard__steps"><li class="wizard__step is-done" sid="w-account"><span class="wizard__num">1</span><a href="/setup/account">Create account</a><span class="wizard__check" aria-label="done">✓</span></li><li class="wizard__step is-done" sid="w-shop"><span class="wizard__num">2</span><a href="/setup/shop">Name your shop</a><span class="wizard__check" aria-label="done">✓</span></li><li class="wizard__step" aria-current="step" sid="w-products"><span class="wizard__num">3</span><a href="/setup/products">Add products</a></li><li class="wizard__step has-error" sid="w-payments"><span class="wizard__num">4</span><a href="/setup/payments">Set up payments</a><span class="wizard__warn" title="Stripe account not verified">!</span></li><li class="wizard__step" sid="w-launch"><span class="wizard__num">5</span><a href="/setup/launch">Launch</a></li></ol></nav>
+
+--- both: finish-products-step + app-flags-payments-error
+<nav class="wizard" aria-label="Set up your shop"><p class="wizard__progress">Step 4 of 5</p><ol class="wizard__steps"><li class="wizard__step is-done" sid="w-account"><span class="wizard__num">1</span><a href="/setup/account">Create account</a><span class="wizard__check" aria-label="done">✓</span></li><li class="wizard__step is-done" sid="w-shop"><span class="wizard__num">2</span><a href="/setup/shop">Name your shop</a><span class="wizard__check" aria-label="done">✓</span></li><li class="wizard__step is-done" sid="w-products"><span class="wizard__num">3</span><a href="/setup/products">Add products</a><span class="wizard__check" aria-label="done">✓</span></li><li class="wizard__step has-error" aria-current="step" sid="w-payments"><span class="wizard__num">4</span><a href="/setup/payments">Set up payments</a><span class="wizard__warn" title="Stripe account not verified">!</span></li><li class="wizard__step" sid="w-launch"><span class="wizard__num">5</span><a href="/setup/launch">Launch</a></li></ol></nav>
+
+=== base: office-print-queue
+context: An office printer's job queue page: a flat list of jobs with data-pos positions, four of them called "Untitled document" and three of those also 2 pages long.
+tags: ordered-list, visible-numbering, minimal, identical-siblings, derived-counts
+
+--- before
+<div class="printer">
+  <ol class="print-queue">
+    <li data-pos="1" sid="j-1">Untitled document · 2 pages</li>
+    <li data-pos="2" sid="j-2">Untitled document · 2 pages</li>
+    <li data-pos="3" sid="j-3">Invoice 2291.pdf · 1 page</li>
+    <li data-pos="4" sid="j-4">Untitled document · 2 pages</li>
+    <li data-pos="5" sid="j-5">Boarding pass · 1 page</li>
+    <li data-pos="6" sid="j-6">Untitled document · 14 pages</li>
+  </ol>
+  <p class="printer__status">6 jobs waiting · 3 printed today</p>
+</div>
+
+--- edit: cancel-second-job
+kind: delete-element, attr-change, text-edit
+actor: user
+note: Cancels the second job (the second of the identical "Untitled document · 2 pages" jobs); the jobs after it get new data-pos values and the status says 5 jobs waiting.
+---
+<div class="printer">
+  <ol class="print-queue">
+    <li data-pos="1" sid="j-1">Untitled document · 2 pages</li>
+    <li data-pos="2" sid="j-3">Invoice 2291.pdf · 1 page</li>
+    <li data-pos="3" sid="j-4">Untitled document · 2 pages</li>
+    <li data-pos="4" sid="j-5">Boarding pass · 1 page</li>
+    <li data-pos="5" sid="j-6">Untitled document · 14 pages</li>
+  </ol>
+  <p class="printer__status">5 jobs waiting · 3 printed today</p>
+</div>
+
+--- edit: printer-finishes-first-job
+kind: delete-element, attr-change, text-edit
+actor: app
+note: The printer finishes the first job; the app removes it, renumbers every other job and counts 4 printed today.
+---
+<div class="printer">
+  <ol class="print-queue">
+    <li data-pos="1" sid="j-2">Untitled document · 2 pages</li>
+    <li data-pos="2" sid="j-3">Invoice 2291.pdf · 1 page</li>
+    <li data-pos="3" sid="j-4">Untitled document · 2 pages</li>
+    <li data-pos="4" sid="j-5">Boarding pass · 1 page</li>
+    <li data-pos="5" sid="j-6">Untitled document · 14 pages</li>
+  </ol>
+  <p class="printer__status">5 jobs waiting · 4 printed today</p>
+</div>
+
+--- edit: boarding-pass-to-top
+kind: reorder, attr-change
+actor: user
+note: Moves the boarding pass to the top of the queue; every job above its old place gets a new position.
+---
+<div class="printer">
+  <ol class="print-queue">
+    <li data-pos="1" sid="j-5">Boarding pass · 1 page</li>
+    <li data-pos="2" sid="j-1">Untitled document · 2 pages</li>
+    <li data-pos="3" sid="j-2">Untitled document · 2 pages</li>
+    <li data-pos="4" sid="j-3">Invoice 2291.pdf · 1 page</li>
+    <li data-pos="5" sid="j-4">Untitled document · 2 pages</li>
+    <li data-pos="6" sid="j-6">Untitled document · 14 pages</li>
+  </ol>
+  <p class="printer__status">6 jobs waiting · 3 printed today</p>
+</div>
+
+--- edit: print-job-4-again
+kind: duplicate, attr-change, text-edit
+actor: user
+note: Uses "Print again" on job 4, which adds an identical job at the end as position 7.
+---
+<div class="printer">
+  <ol class="print-queue">
+    <li data-pos="1" sid="j-1">Untitled document · 2 pages</li>
+    <li data-pos="2" sid="j-2">Untitled document · 2 pages</li>
+    <li data-pos="3" sid="j-3">Invoice 2291.pdf · 1 page</li>
+    <li data-pos="4" sid="j-4">Untitled document · 2 pages</li>
+    <li data-pos="5" sid="j-5">Boarding pass · 1 page</li>
+    <li data-pos="6" sid="j-6">Untitled document · 14 pages</li>
+    <li data-pos="7" sid="j-4-again">Untitled document · 2 pages</li>
+  </ol>
+  <p class="printer__status">7 jobs waiting · 3 printed today</p>
+</div>
+
+--- edit: editor-renames-pos-attribute
+kind: attr-change
+actor: editor
+note: A developer renames data-pos to data-position everywhere with find-and-replace.
+---
+<div class="printer">
+  <ol class="print-queue">
+    <li data-position="1" sid="j-1">Untitled document · 2 pages</li>
+    <li data-position="2" sid="j-2">Untitled document · 2 pages</li>
+    <li data-position="3" sid="j-3">Invoice 2291.pdf · 1 page</li>
+    <li data-position="4" sid="j-4">Untitled document · 2 pages</li>
+    <li data-position="5" sid="j-5">Boarding pass · 1 page</li>
+    <li data-position="6" sid="j-6">Untitled document · 14 pages</li>
+  </ol>
+  <p class="printer__status">6 jobs waiting · 3 printed today</p>
+</div>
+
+--- edit: first-job-starts-printing
+kind: class-toggle, text-insert
+actor: app
+note: The first job starts printing; the app adds an is-printing class and the words "· printing".
+---
+<div class="printer">
+  <ol class="print-queue">
+    <li data-pos="1" class="is-printing" sid="j-1">Untitled document · 2 pages · printing</li>
+    <li data-pos="2" sid="j-2">Untitled document · 2 pages</li>
+    <li data-pos="3" sid="j-3">Invoice 2291.pdf · 1 page</li>
+    <li data-pos="4" sid="j-4">Untitled document · 2 pages</li>
+    <li data-pos="5" sid="j-5">Boarding pass · 1 page</li>
+    <li data-pos="6" sid="j-6">Untitled document · 14 pages</li>
+  </ol>
+  <p class="printer__status">6 jobs waiting · 3 printed today</p>
+</div>
+
+--- both: boarding-pass-to-top + print-job-4-again
+<div class="printer">
+  <ol class="print-queue">
+    <li data-pos="1" sid="j-5">Boarding pass · 1 page</li>
+    <li data-pos="2" sid="j-1">Untitled document · 2 pages</li>
+    <li data-pos="3" sid="j-2">Untitled document · 2 pages</li>
+    <li data-pos="4" sid="j-3">Invoice 2291.pdf · 1 page</li>
+    <li data-pos="5" sid="j-4">Untitled document · 2 pages</li>
+    <li data-pos="6" sid="j-6">Untitled document · 14 pages</li>
+    <li data-pos="7" sid="j-4-again">Untitled document · 2 pages</li>
+  </ol>
+  <p class="printer__status">7 jobs waiting · 3 printed today</p>
+</div>

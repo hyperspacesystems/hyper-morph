@@ -1,0 +1,985 @@
+=== base: bike-shop-repair-board
+context: Repair board in a bike shop: three columns of job cards with service chips, due labels, mechanic avatars and one card with a checklist. No ids.
+tags: kanban, repeated-siblings, identical-siblings, form-state, pretty-printed, contenteditable
+
+--- before
+<div class="board" sortable="columns">
+  <section class="column" sid="col-waiting">
+    <header class="column__head"><h2>Waiting</h2><span class="column__count">3</span></header>
+    <ol class="column__cards" sortable="cards">
+      <li class="card" sid="card-trek">
+        <p class="card__title" contenteditable>Tune-up, Trek FX 3</p>
+        <div class="card__meta"><span class="chip chip--service">Service</span><span class="due">Due Fri</span><span class="avatar" title="Marta Ruiz">MR</span></div>
+      </li>
+      <li class="card" sid="card-flat-1">
+        <p class="card__title" contenteditable>Flat tire, rear</p>
+        <div class="card__meta"><span class="chip chip--quick">Quick fix</span><span class="due">Due today</span><span class="avatar" title="Owen Park">OP</span></div>
+      </li>
+      <li class="card" sid="card-flat-2">
+        <p class="card__title" contenteditable>Flat tire, rear</p>
+        <div class="card__meta"><span class="chip chip--quick">Quick fix</span><span class="due">Due today</span><span class="avatar" title="Owen Park">OP</span></div>
+      </li>
+    </ol>
+  </section>
+  <section class="column" sid="col-stand">
+    <header class="column__head"><h2>On the stand</h2><span class="column__count">1</span></header>
+    <ol class="column__cards" sortable="cards">
+      <li class="card" sid="card-ebike">
+        <p class="card__title" contenteditable>E-bike brake bleed, Gazelle</p>
+        <ul class="checklist">
+          <li sid="chk-pads"><label><input type="checkbox" checked> Swap pads</label></li>
+          <li sid="chk-bleed"><label><input type="checkbox"> Bleed front</label></li>
+          <li sid="chk-ride"><label><input type="checkbox"> Test ride</label></li>
+        </ul>
+        <div class="card__meta"><span class="chip chip--service">Service</span><span class="progress">1/3</span><span class="avatar" title="Marta Ruiz">MR</span></div>
+      </li>
+    </ol>
+  </section>
+  <section class="column" sid="col-ready">
+    <header class="column__head"><h2>Ready for pickup</h2><span class="column__count">0</span></header>
+    <ol class="column__cards" sortable="cards"></ol>
+  </section>
+</div>
+
+--- edit: drag-second-flat-to-stand
+kind: move-cross-parent, text-edit
+actor: user
+note: Drags the second of the two identical "Flat tire, rear" cards onto the stand, above the e-bike card. The app updates both column counts.
+---
+<div class="board" sortable="columns">
+  <section class="column" sid="col-waiting">
+    <header class="column__head"><h2>Waiting</h2><span class="column__count">2</span></header>
+    <ol class="column__cards" sortable="cards">
+      <li class="card" sid="card-trek">
+        <p class="card__title" contenteditable>Tune-up, Trek FX 3</p>
+        <div class="card__meta"><span class="chip chip--service">Service</span><span class="due">Due Fri</span><span class="avatar" title="Marta Ruiz">MR</span></div>
+      </li>
+      <li class="card" sid="card-flat-1">
+        <p class="card__title" contenteditable>Flat tire, rear</p>
+        <div class="card__meta"><span class="chip chip--quick">Quick fix</span><span class="due">Due today</span><span class="avatar" title="Owen Park">OP</span></div>
+      </li>
+    </ol>
+  </section>
+  <section class="column" sid="col-stand">
+    <header class="column__head"><h2>On the stand</h2><span class="column__count">2</span></header>
+    <ol class="column__cards" sortable="cards">
+      <li class="card" sid="card-flat-2">
+        <p class="card__title" contenteditable>Flat tire, rear</p>
+        <div class="card__meta"><span class="chip chip--quick">Quick fix</span><span class="due">Due today</span><span class="avatar" title="Owen Park">OP</span></div>
+      </li>
+      <li class="card" sid="card-ebike">
+        <p class="card__title" contenteditable>E-bike brake bleed, Gazelle</p>
+        <ul class="checklist">
+          <li sid="chk-pads"><label><input type="checkbox" checked> Swap pads</label></li>
+          <li sid="chk-bleed"><label><input type="checkbox"> Bleed front</label></li>
+          <li sid="chk-ride"><label><input type="checkbox"> Test ride</label></li>
+        </ul>
+        <div class="card__meta"><span class="chip chip--service">Service</span><span class="progress">1/3</span><span class="avatar" title="Marta Ruiz">MR</span></div>
+      </li>
+    </ol>
+  </section>
+  <section class="column" sid="col-ready">
+    <header class="column__head"><h2>Ready for pickup</h2><span class="column__count">0</span></header>
+    <ol class="column__cards" sortable="cards"></ol>
+  </section>
+</div>
+
+--- edit: delete-first-flat
+kind: delete-element, text-edit
+actor: user
+note: Deletes the first of the two identical flat-tire cards because the customer cancelled; the Waiting count drops to 2.
+---
+<div class="board" sortable="columns">
+  <section class="column" sid="col-waiting">
+    <header class="column__head"><h2>Waiting</h2><span class="column__count">2</span></header>
+    <ol class="column__cards" sortable="cards">
+      <li class="card" sid="card-trek">
+        <p class="card__title" contenteditable>Tune-up, Trek FX 3</p>
+        <div class="card__meta"><span class="chip chip--service">Service</span><span class="due">Due Fri</span><span class="avatar" title="Marta Ruiz">MR</span></div>
+      </li>
+      <li class="card" sid="card-flat-2">
+        <p class="card__title" contenteditable>Flat tire, rear</p>
+        <div class="card__meta"><span class="chip chip--quick">Quick fix</span><span class="due">Due today</span><span class="avatar" title="Owen Park">OP</span></div>
+      </li>
+    </ol>
+  </section>
+  <section class="column" sid="col-stand">
+    <header class="column__head"><h2>On the stand</h2><span class="column__count">1</span></header>
+    <ol class="column__cards" sortable="cards">
+      <li class="card" sid="card-ebike">
+        <p class="card__title" contenteditable>E-bike brake bleed, Gazelle</p>
+        <ul class="checklist">
+          <li sid="chk-pads"><label><input type="checkbox" checked> Swap pads</label></li>
+          <li sid="chk-bleed"><label><input type="checkbox"> Bleed front</label></li>
+          <li sid="chk-ride"><label><input type="checkbox"> Test ride</label></li>
+        </ul>
+        <div class="card__meta"><span class="chip chip--service">Service</span><span class="progress">1/3</span><span class="avatar" title="Marta Ruiz">MR</span></div>
+      </li>
+    </ol>
+  </section>
+  <section class="column" sid="col-ready">
+    <header class="column__head"><h2>Ready for pickup</h2><span class="column__count">0</span></header>
+    <ol class="column__cards" sortable="cards"></ol>
+  </section>
+</div>
+
+--- edit: retitle-trek
+kind: text-edit
+actor: user
+note: Edits the Trek card title in place to say it is a full tune-up with a new chain.
+---
+<div class="board" sortable="columns">
+  <section class="column" sid="col-waiting">
+    <header class="column__head"><h2>Waiting</h2><span class="column__count">3</span></header>
+    <ol class="column__cards" sortable="cards">
+      <li class="card" sid="card-trek">
+        <p class="card__title" contenteditable>Full tune-up, Trek FX 3, new chain</p>
+        <div class="card__meta"><span class="chip chip--service">Service</span><span class="due">Due Fri</span><span class="avatar" title="Marta Ruiz">MR</span></div>
+      </li>
+      <li class="card" sid="card-flat-1">
+        <p class="card__title" contenteditable>Flat tire, rear</p>
+        <div class="card__meta"><span class="chip chip--quick">Quick fix</span><span class="due">Due today</span><span class="avatar" title="Owen Park">OP</span></div>
+      </li>
+      <li class="card" sid="card-flat-2">
+        <p class="card__title" contenteditable>Flat tire, rear</p>
+        <div class="card__meta"><span class="chip chip--quick">Quick fix</span><span class="due">Due today</span><span class="avatar" title="Owen Park">OP</span></div>
+      </li>
+    </ol>
+  </section>
+  <section class="column" sid="col-stand">
+    <header class="column__head"><h2>On the stand</h2><span class="column__count">1</span></header>
+    <ol class="column__cards" sortable="cards">
+      <li class="card" sid="card-ebike">
+        <p class="card__title" contenteditable>E-bike brake bleed, Gazelle</p>
+        <ul class="checklist">
+          <li sid="chk-pads"><label><input type="checkbox" checked> Swap pads</label></li>
+          <li sid="chk-bleed"><label><input type="checkbox"> Bleed front</label></li>
+          <li sid="chk-ride"><label><input type="checkbox"> Test ride</label></li>
+        </ul>
+        <div class="card__meta"><span class="chip chip--service">Service</span><span class="progress">1/3</span><span class="avatar" title="Marta Ruiz">MR</span></div>
+      </li>
+    </ol>
+  </section>
+  <section class="column" sid="col-ready">
+    <header class="column__head"><h2>Ready for pickup</h2><span class="column__count">0</span></header>
+    <ol class="column__cards" sortable="cards"></ol>
+  </section>
+</div>
+
+--- edit: tick-bleed-front
+kind: form-state, text-edit
+actor: user
+note: Ticks "Bleed front" on the e-bike checklist; the app writes checked and updates the progress label to 2/3.
+---
+<div class="board" sortable="columns">
+  <section class="column" sid="col-waiting">
+    <header class="column__head"><h2>Waiting</h2><span class="column__count">3</span></header>
+    <ol class="column__cards" sortable="cards">
+      <li class="card" sid="card-trek">
+        <p class="card__title" contenteditable>Tune-up, Trek FX 3</p>
+        <div class="card__meta"><span class="chip chip--service">Service</span><span class="due">Due Fri</span><span class="avatar" title="Marta Ruiz">MR</span></div>
+      </li>
+      <li class="card" sid="card-flat-1">
+        <p class="card__title" contenteditable>Flat tire, rear</p>
+        <div class="card__meta"><span class="chip chip--quick">Quick fix</span><span class="due">Due today</span><span class="avatar" title="Owen Park">OP</span></div>
+      </li>
+      <li class="card" sid="card-flat-2">
+        <p class="card__title" contenteditable>Flat tire, rear</p>
+        <div class="card__meta"><span class="chip chip--quick">Quick fix</span><span class="due">Due today</span><span class="avatar" title="Owen Park">OP</span></div>
+      </li>
+    </ol>
+  </section>
+  <section class="column" sid="col-stand">
+    <header class="column__head"><h2>On the stand</h2><span class="column__count">1</span></header>
+    <ol class="column__cards" sortable="cards">
+      <li class="card" sid="card-ebike">
+        <p class="card__title" contenteditable>E-bike brake bleed, Gazelle</p>
+        <ul class="checklist">
+          <li sid="chk-pads"><label><input type="checkbox" checked> Swap pads</label></li>
+          <li sid="chk-bleed"><label><input type="checkbox" checked> Bleed front</label></li>
+          <li sid="chk-ride"><label><input type="checkbox"> Test ride</label></li>
+        </ul>
+        <div class="card__meta"><span class="chip chip--service">Service</span><span class="progress">2/3</span><span class="avatar" title="Marta Ruiz">MR</span></div>
+      </li>
+    </ol>
+  </section>
+  <section class="column" sid="col-ready">
+    <header class="column__head"><h2>Ready for pickup</h2><span class="column__count">0</span></header>
+    <ol class="column__cards" sortable="cards"></ol>
+  </section>
+</div>
+
+--- edit: clock-marks-overdue
+kind: class-toggle, text-edit
+actor: app
+note: At closing time the app marks every "Due today" label as overdue, which hits both identical flat-tire cards the same way.
+---
+<div class="board" sortable="columns">
+  <section class="column" sid="col-waiting">
+    <header class="column__head"><h2>Waiting</h2><span class="column__count">3</span></header>
+    <ol class="column__cards" sortable="cards">
+      <li class="card" sid="card-trek">
+        <p class="card__title" contenteditable>Tune-up, Trek FX 3</p>
+        <div class="card__meta"><span class="chip chip--service">Service</span><span class="due">Due Fri</span><span class="avatar" title="Marta Ruiz">MR</span></div>
+      </li>
+      <li class="card" sid="card-flat-1">
+        <p class="card__title" contenteditable>Flat tire, rear</p>
+        <div class="card__meta"><span class="chip chip--quick">Quick fix</span><span class="due due--late">Overdue</span><span class="avatar" title="Owen Park">OP</span></div>
+      </li>
+      <li class="card" sid="card-flat-2">
+        <p class="card__title" contenteditable>Flat tire, rear</p>
+        <div class="card__meta"><span class="chip chip--quick">Quick fix</span><span class="due due--late">Overdue</span><span class="avatar" title="Owen Park">OP</span></div>
+      </li>
+    </ol>
+  </section>
+  <section class="column" sid="col-stand">
+    <header class="column__head"><h2>On the stand</h2><span class="column__count">1</span></header>
+    <ol class="column__cards" sortable="cards">
+      <li class="card" sid="card-ebike">
+        <p class="card__title" contenteditable>E-bike brake bleed, Gazelle</p>
+        <ul class="checklist">
+          <li sid="chk-pads"><label><input type="checkbox" checked> Swap pads</label></li>
+          <li sid="chk-bleed"><label><input type="checkbox"> Bleed front</label></li>
+          <li sid="chk-ride"><label><input type="checkbox"> Test ride</label></li>
+        </ul>
+        <div class="card__meta"><span class="chip chip--service">Service</span><span class="progress">1/3</span><span class="avatar" title="Marta Ruiz">MR</span></div>
+      </li>
+    </ol>
+  </section>
+  <section class="column" sid="col-ready">
+    <header class="column__head"><h2>Ready for pickup</h2><span class="column__count">0</span></header>
+    <ol class="column__cards" sortable="cards"></ol>
+  </section>
+</div>
+
+--- edit: agent-semantic-cards
+kind: restructure, retag, attr-change
+actor: agent
+note: An agent turns every card title paragraph into an h3, every meta div into a footer, and renames the chip classes to tag classes.
+---
+<div class="board" sortable="columns">
+  <section class="column" sid="col-waiting">
+    <header class="column__head"><h2>Waiting</h2><span class="column__count">3</span></header>
+    <ol class="column__cards" sortable="cards">
+      <li class="card" sid="card-trek">
+        <h3 class="card__title" contenteditable>Tune-up, Trek FX 3</h3>
+        <footer class="card__meta"><span class="tag tag--service">Service</span><span class="due">Due Fri</span><span class="avatar" title="Marta Ruiz">MR</span></footer>
+      </li>
+      <li class="card" sid="card-flat-1">
+        <h3 class="card__title" contenteditable>Flat tire, rear</h3>
+        <footer class="card__meta"><span class="tag tag--quick">Quick fix</span><span class="due">Due today</span><span class="avatar" title="Owen Park">OP</span></footer>
+      </li>
+      <li class="card" sid="card-flat-2">
+        <h3 class="card__title" contenteditable>Flat tire, rear</h3>
+        <footer class="card__meta"><span class="tag tag--quick">Quick fix</span><span class="due">Due today</span><span class="avatar" title="Owen Park">OP</span></footer>
+      </li>
+    </ol>
+  </section>
+  <section class="column" sid="col-stand">
+    <header class="column__head"><h2>On the stand</h2><span class="column__count">1</span></header>
+    <ol class="column__cards" sortable="cards">
+      <li class="card" sid="card-ebike">
+        <h3 class="card__title" contenteditable>E-bike brake bleed, Gazelle</h3>
+        <ul class="checklist">
+          <li sid="chk-pads"><label><input type="checkbox" checked> Swap pads</label></li>
+          <li sid="chk-bleed"><label><input type="checkbox"> Bleed front</label></li>
+          <li sid="chk-ride"><label><input type="checkbox"> Test ride</label></li>
+        </ul>
+        <footer class="card__meta"><span class="tag tag--service">Service</span><span class="progress">1/3</span><span class="avatar" title="Marta Ruiz">MR</span></footer>
+      </li>
+    </ol>
+  </section>
+  <section class="column" sid="col-ready">
+    <header class="column__head"><h2>Ready for pickup</h2><span class="column__count">0</span></header>
+    <ol class="column__cards" sortable="cards"></ol>
+  </section>
+</div>
+
+--- both: drag-second-flat-to-stand + tick-bleed-front
+<div class="board" sortable="columns">
+  <section class="column" sid="col-waiting">
+    <header class="column__head"><h2>Waiting</h2><span class="column__count">2</span></header>
+    <ol class="column__cards" sortable="cards">
+      <li class="card" sid="card-trek">
+        <p class="card__title" contenteditable>Tune-up, Trek FX 3</p>
+        <div class="card__meta"><span class="chip chip--service">Service</span><span class="due">Due Fri</span><span class="avatar" title="Marta Ruiz">MR</span></div>
+      </li>
+      <li class="card" sid="card-flat-1">
+        <p class="card__title" contenteditable>Flat tire, rear</p>
+        <div class="card__meta"><span class="chip chip--quick">Quick fix</span><span class="due">Due today</span><span class="avatar" title="Owen Park">OP</span></div>
+      </li>
+    </ol>
+  </section>
+  <section class="column" sid="col-stand">
+    <header class="column__head"><h2>On the stand</h2><span class="column__count">2</span></header>
+    <ol class="column__cards" sortable="cards">
+      <li class="card" sid="card-flat-2">
+        <p class="card__title" contenteditable>Flat tire, rear</p>
+        <div class="card__meta"><span class="chip chip--quick">Quick fix</span><span class="due">Due today</span><span class="avatar" title="Owen Park">OP</span></div>
+      </li>
+      <li class="card" sid="card-ebike">
+        <p class="card__title" contenteditable>E-bike brake bleed, Gazelle</p>
+        <ul class="checklist">
+          <li sid="chk-pads"><label><input type="checkbox" checked> Swap pads</label></li>
+          <li sid="chk-bleed"><label><input type="checkbox" checked> Bleed front</label></li>
+          <li sid="chk-ride"><label><input type="checkbox"> Test ride</label></li>
+        </ul>
+        <div class="card__meta"><span class="chip chip--service">Service</span><span class="progress">2/3</span><span class="avatar" title="Marta Ruiz">MR</span></div>
+      </li>
+    </ol>
+  </section>
+  <section class="column" sid="col-ready">
+    <header class="column__head"><h2>Ready for pickup</h2><span class="column__count">0</span></header>
+    <ol class="column__cards" sortable="cards"></ol>
+  </section>
+</div>
+
+=== base: hiring-pipeline-two-sam-lees
+context: Hiring pipeline board built with Alpine and Tailwind: four stage columns of candidate cards, two of them for different people both named Sam Lee.
+tags: kanban, compact, utility-classes, alpine, near-identical-siblings, derived-counts
+
+--- before
+<div x-data="pipeline()" class="flex gap-4 overflow-x-auto p-4 text-sm">
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-applied"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Applied<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('applied')">3</span></h3><ul class="space-y-2" x-sort="move('applied')"><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-sam-be"><div class="flex items-center justify-between"><span class="font-medium">Sam Lee</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">3d</span></p></li><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-sam-da"><div class="flex items-center justify-between"><span class="font-medium">Sam Lee</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Data analyst · <span class="tabular-nums">3d</span></p></li><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-elif"><div class="flex items-center justify-between"><span class="font-medium">Elif Kaya</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">6d</span></p></li></ul></section>
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-screen"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Phone screen<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('screen')">1</span></h3><ul class="space-y-2" x-sort="move('screen')"><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-priya"><div class="flex items-center justify-between"><span class="font-medium">Priya Natarajan</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">2d</span></p></li></ul></section>
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-onsite"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Onsite<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('onsite')">1</span></h3><ul class="space-y-2" x-sort="move('onsite')"><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-jonah"><div class="flex items-center justify-between"><span class="font-medium">Jonah Abrams</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Data analyst · <span class="tabular-nums">9d</span></p></li></ul></section>
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-offer"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Offer<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('offer')">0</span></h3><ul class="space-y-2" x-sort="move('offer')"></ul></section>
+</div>
+
+--- edit: drag-sam-analyst-to-screen
+kind: move-cross-parent, text-edit
+actor: user
+note: Drags Sam Lee (Data analyst) from Applied to the bottom of Phone screen; Alpine updates both stage counts.
+---
+<div x-data="pipeline()" class="flex gap-4 overflow-x-auto p-4 text-sm">
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-applied"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Applied<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('applied')">2</span></h3><ul class="space-y-2" x-sort="move('applied')"><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-sam-be"><div class="flex items-center justify-between"><span class="font-medium">Sam Lee</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">3d</span></p></li><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-elif"><div class="flex items-center justify-between"><span class="font-medium">Elif Kaya</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">6d</span></p></li></ul></section>
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-screen"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Phone screen<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('screen')">2</span></h3><ul class="space-y-2" x-sort="move('screen')"><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-priya"><div class="flex items-center justify-between"><span class="font-medium">Priya Natarajan</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">2d</span></p></li><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-sam-da"><div class="flex items-center justify-between"><span class="font-medium">Sam Lee</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Data analyst · <span class="tabular-nums">3d</span></p></li></ul></section>
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-onsite"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Onsite<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('onsite')">1</span></h3><ul class="space-y-2" x-sort="move('onsite')"><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-jonah"><div class="flex items-center justify-between"><span class="font-medium">Jonah Abrams</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Data analyst · <span class="tabular-nums">9d</span></p></li></ul></section>
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-offer"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Offer<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('offer')">0</span></h3><ul class="space-y-2" x-sort="move('offer')"></ul></section>
+</div>
+
+--- edit: drag-sam-backend-to-screen
+kind: move-cross-parent, text-edit
+actor: user
+note: In another tab a recruiter drags the other Sam Lee (Backend engineer) to the top of Phone screen; both counts update.
+---
+<div x-data="pipeline()" class="flex gap-4 overflow-x-auto p-4 text-sm">
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-applied"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Applied<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('applied')">2</span></h3><ul class="space-y-2" x-sort="move('applied')"><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-sam-da"><div class="flex items-center justify-between"><span class="font-medium">Sam Lee</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Data analyst · <span class="tabular-nums">3d</span></p></li><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-elif"><div class="flex items-center justify-between"><span class="font-medium">Elif Kaya</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">6d</span></p></li></ul></section>
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-screen"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Phone screen<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('screen')">2</span></h3><ul class="space-y-2" x-sort="move('screen')"><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-sam-be"><div class="flex items-center justify-between"><span class="font-medium">Sam Lee</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">3d</span></p></li><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-priya"><div class="flex items-center justify-between"><span class="font-medium">Priya Natarajan</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">2d</span></p></li></ul></section>
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-onsite"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Onsite<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('onsite')">1</span></h3><ul class="space-y-2" x-sort="move('onsite')"><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-jonah"><div class="flex items-center justify-between"><span class="font-medium">Jonah Abrams</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Data analyst · <span class="tabular-nums">9d</span></p></li></ul></section>
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-offer"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Offer<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('offer')">0</span></h3><ul class="space-y-2" x-sort="move('offer')"></ul></section>
+</div>
+
+--- edit: star-priya
+kind: class-toggle, attr-change
+actor: user
+note: Clicks the star on Priya Natarajan; the button gets an amber class and aria-pressed="true".
+---
+<div x-data="pipeline()" class="flex gap-4 overflow-x-auto p-4 text-sm">
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-applied"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Applied<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('applied')">3</span></h3><ul class="space-y-2" x-sort="move('applied')"><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-sam-be"><div class="flex items-center justify-between"><span class="font-medium">Sam Lee</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">3d</span></p></li><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-sam-da"><div class="flex items-center justify-between"><span class="font-medium">Sam Lee</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Data analyst · <span class="tabular-nums">3d</span></p></li><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-elif"><div class="flex items-center justify-between"><span class="font-medium">Elif Kaya</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">6d</span></p></li></ul></section>
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-screen"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Phone screen<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('screen')">1</span></h3><ul class="space-y-2" x-sort="move('screen')"><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-priya"><div class="flex items-center justify-between"><span class="font-medium">Priya Natarajan</span><button class="text-amber-400" aria-pressed="true" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">2d</span></p></li></ul></section>
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-onsite"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Onsite<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('onsite')">1</span></h3><ul class="space-y-2" x-sort="move('onsite')"><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-jonah"><div class="flex items-center justify-between"><span class="font-medium">Jonah Abrams</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Data analyst · <span class="tabular-nums">9d</span></p></li></ul></section>
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-offer"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Offer<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('offer')">0</span></h3><ul class="space-y-2" x-sort="move('offer')"></ul></section>
+</div>
+
+--- edit: days-in-stage-tick
+kind: text-edit
+actor: app
+note: At midnight the app adds one day to the days-in-stage figure on every card.
+---
+<div x-data="pipeline()" class="flex gap-4 overflow-x-auto p-4 text-sm">
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-applied"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Applied<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('applied')">3</span></h3><ul class="space-y-2" x-sort="move('applied')"><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-sam-be"><div class="flex items-center justify-between"><span class="font-medium">Sam Lee</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">4d</span></p></li><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-sam-da"><div class="flex items-center justify-between"><span class="font-medium">Sam Lee</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Data analyst · <span class="tabular-nums">4d</span></p></li><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-elif"><div class="flex items-center justify-between"><span class="font-medium">Elif Kaya</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">7d</span></p></li></ul></section>
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-screen"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Phone screen<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('screen')">1</span></h3><ul class="space-y-2" x-sort="move('screen')"><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-priya"><div class="flex items-center justify-between"><span class="font-medium">Priya Natarajan</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">3d</span></p></li></ul></section>
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-onsite"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Onsite<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('onsite')">1</span></h3><ul class="space-y-2" x-sort="move('onsite')"><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-jonah"><div class="flex items-center justify-between"><span class="font-medium">Jonah Abrams</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Data analyst · <span class="tabular-nums">10d</span></p></li></ul></section>
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-offer"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Offer<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('offer')">0</span></h3><ul class="space-y-2" x-sort="move('offer')"></ul></section>
+</div>
+
+--- edit: agent-adds-rejected-stage
+kind: insert-element, move-cross-parent, class-toggle, text-edit
+actor: agent
+note: An agent adds a Rejected stage after Offer, moves Elif Kaya into it with a faded class, and fixes the Applied count.
+---
+<div x-data="pipeline()" class="flex gap-4 overflow-x-auto p-4 text-sm">
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-applied"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Applied<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('applied')">2</span></h3><ul class="space-y-2" x-sort="move('applied')"><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-sam-be"><div class="flex items-center justify-between"><span class="font-medium">Sam Lee</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">3d</span></p></li><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-sam-da"><div class="flex items-center justify-between"><span class="font-medium">Sam Lee</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Data analyst · <span class="tabular-nums">3d</span></p></li></ul></section>
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-screen"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Phone screen<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('screen')">1</span></h3><ul class="space-y-2" x-sort="move('screen')"><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-priya"><div class="flex items-center justify-between"><span class="font-medium">Priya Natarajan</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">2d</span></p></li></ul></section>
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-onsite"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Onsite<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('onsite')">1</span></h3><ul class="space-y-2" x-sort="move('onsite')"><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-jonah"><div class="flex items-center justify-between"><span class="font-medium">Jonah Abrams</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Data analyst · <span class="tabular-nums">9d</span></p></li></ul></section>
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-offer"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Offer<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('offer')">0</span></h3><ul class="space-y-2" x-sort="move('offer')"></ul></section>
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-rejected"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Rejected<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('rejected')">1</span></h3><ul class="space-y-2" x-sort="move('rejected')"><li class="rounded-md bg-white p-3 shadow-sm opacity-60" sid="cand-elif"><div class="flex items-center justify-between"><span class="font-medium">Elif Kaya</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">6d</span></p></li></ul></section>
+</div>
+
+--- edit: prettier-run
+kind: reformat
+actor: editor
+note: A developer runs the formatter on the file, which breaks the long lines into indented blocks without changing any text or attribute.
+---
+<div x-data="pipeline()" class="flex gap-4 overflow-x-auto p-4 text-sm">
+  <section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-applied">
+    <h3 class="mb-2 flex justify-between font-semibold text-slate-700">Applied<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('applied')">3</span></h3>
+    <ul class="space-y-2" x-sort="move('applied')">
+      <li class="rounded-md bg-white p-3 shadow-sm" sid="cand-sam-be">
+        <div class="flex items-center justify-between"><span class="font-medium">Sam Lee</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div>
+        <p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">3d</span></p>
+      </li>
+      <li class="rounded-md bg-white p-3 shadow-sm" sid="cand-sam-da">
+        <div class="flex items-center justify-between"><span class="font-medium">Sam Lee</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div>
+        <p class="text-xs text-slate-500">Data analyst · <span class="tabular-nums">3d</span></p>
+      </li>
+      <li class="rounded-md bg-white p-3 shadow-sm" sid="cand-elif">
+        <div class="flex items-center justify-between"><span class="font-medium">Elif Kaya</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div>
+        <p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">6d</span></p>
+      </li>
+    </ul>
+  </section>
+  <section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-screen">
+    <h3 class="mb-2 flex justify-between font-semibold text-slate-700">Phone screen<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('screen')">1</span></h3>
+    <ul class="space-y-2" x-sort="move('screen')">
+      <li class="rounded-md bg-white p-3 shadow-sm" sid="cand-priya">
+        <div class="flex items-center justify-between"><span class="font-medium">Priya Natarajan</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div>
+        <p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">2d</span></p>
+      </li>
+    </ul>
+  </section>
+  <section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-onsite">
+    <h3 class="mb-2 flex justify-between font-semibold text-slate-700">Onsite<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('onsite')">1</span></h3>
+    <ul class="space-y-2" x-sort="move('onsite')">
+      <li class="rounded-md bg-white p-3 shadow-sm" sid="cand-jonah">
+        <div class="flex items-center justify-between"><span class="font-medium">Jonah Abrams</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div>
+        <p class="text-xs text-slate-500">Data analyst · <span class="tabular-nums">9d</span></p>
+      </li>
+    </ul>
+  </section>
+  <section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-offer">
+    <h3 class="mb-2 flex justify-between font-semibold text-slate-700">Offer<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('offer')">0</span></h3>
+    <ul class="space-y-2" x-sort="move('offer')"></ul>
+  </section>
+</div>
+
+--- both: star-priya + days-in-stage-tick
+<div x-data="pipeline()" class="flex gap-4 overflow-x-auto p-4 text-sm">
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-applied"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Applied<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('applied')">3</span></h3><ul class="space-y-2" x-sort="move('applied')"><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-sam-be"><div class="flex items-center justify-between"><span class="font-medium">Sam Lee</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">4d</span></p></li><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-sam-da"><div class="flex items-center justify-between"><span class="font-medium">Sam Lee</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Data analyst · <span class="tabular-nums">4d</span></p></li><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-elif"><div class="flex items-center justify-between"><span class="font-medium">Elif Kaya</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">7d</span></p></li></ul></section>
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-screen"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Phone screen<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('screen')">1</span></h3><ul class="space-y-2" x-sort="move('screen')"><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-priya"><div class="flex items-center justify-between"><span class="font-medium">Priya Natarajan</span><button class="text-amber-400" aria-pressed="true" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Backend engineer · <span class="tabular-nums">3d</span></p></li></ul></section>
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-onsite"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Onsite<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('onsite')">1</span></h3><ul class="space-y-2" x-sort="move('onsite')"><li class="rounded-md bg-white p-3 shadow-sm" sid="cand-jonah"><div class="flex items-center justify-between"><span class="font-medium">Jonah Abrams</span><button class="text-slate-300" aria-pressed="false" @click="toggleStar">★</button></div><p class="text-xs text-slate-500">Data analyst · <span class="tabular-nums">10d</span></p></li></ul></section>
+<section class="w-64 shrink-0 rounded-lg bg-slate-100 p-3" sid="stage-offer"><h3 class="mb-2 flex justify-between font-semibold text-slate-700">Offer<span class="rounded bg-slate-200 px-2 text-xs" x-text="count('offer')">0</span></h3><ul class="space-y-2" x-sort="move('offer')"></ul></section>
+</div>
+
+=== base: bakery-wholesale-orders-board
+context: Kanban board in a ClayJS-style HTML file app for a bakery's wholesale orders: To bake, In the oven and Packed, with label chips, baker faces and delivery times.
+tags: kanban, clayjs-style, near-identical-siblings, pretty-printed, has-ids, sortable
+
+--- before
+<main class="board" id="orders-board" sortable="lists" sortable-label="Move list">
+  <section class="list" sid="list-bake">
+    <h2 class="list-title" contenteditable>To bake</h2>
+    <span class="count" text="item.cards.length">3</span>
+    <ol class="cards" sortable="cards" persist>
+      <li class="card" sid="card-sour-corner"><span class="face-title" text="item.title">Sourdough ×24, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span></span><span class="due" show="item.due">Tue 5:30</span></li>
+      <li class="card" sid="card-sour-hill"><span class="face-title" text="item.title">Sourdough ×24, Hill Street Deli</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span></span><span class="due" show="item.due">Tue 5:30</span></li>
+      <li class="card" sid="card-crois"><span class="face-title" text="item.title">Croissants ×60, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span><span class="chip" data-color="rose">Laminated</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span><span class="face" title="Tomás Ortega">TO</span></span><span class="due" show="item.due">Tue 6:00</span></li>
+    </ol>
+  </section>
+  <section class="list" sid="list-oven">
+    <h2 class="list-title" contenteditable>In the oven</h2>
+    <span class="count" text="item.cards.length">2</span>
+    <ol class="cards" sortable="cards" persist>
+      <li class="card" sid="card-rye"><span class="face-title" text="item.title">Rye ×12, Hill Street Deli</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Tomás Ortega">TO</span></span><span class="due" show="item.due">Tue 5:00</span></li>
+      <li class="card" sid="card-gf"><span class="face-title" text="item.title">Gluten-free rolls ×30, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span><span class="chip" data-color="green">Gluten-free</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span></span><span class="due" show="item.due">Tue 4:45</span></li>
+    </ol>
+  </section>
+  <section class="list" sid="list-packed">
+    <h2 class="list-title" contenteditable>Packed</h2>
+    <span class="count" text="item.cards.length">0</span>
+    <ol class="cards" sortable="cards" persist></ol>
+  </section>
+  <span class="save-chip" clay="freeze" role="status">Saved</span>
+</main>
+
+--- edit: drag-hill-sourdough-to-oven
+kind: move-cross-parent, text-edit
+actor: user
+note: Drags the Hill Street sourdough card to the top of In the oven; the counts become 2 and 3.
+---
+<main class="board" id="orders-board" sortable="lists" sortable-label="Move list">
+  <section class="list" sid="list-bake">
+    <h2 class="list-title" contenteditable>To bake</h2>
+    <span class="count" text="item.cards.length">2</span>
+    <ol class="cards" sortable="cards" persist>
+      <li class="card" sid="card-sour-corner"><span class="face-title" text="item.title">Sourdough ×24, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span></span><span class="due" show="item.due">Tue 5:30</span></li>
+      <li class="card" sid="card-crois"><span class="face-title" text="item.title">Croissants ×60, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span><span class="chip" data-color="rose">Laminated</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span><span class="face" title="Tomás Ortega">TO</span></span><span class="due" show="item.due">Tue 6:00</span></li>
+    </ol>
+  </section>
+  <section class="list" sid="list-oven">
+    <h2 class="list-title" contenteditable>In the oven</h2>
+    <span class="count" text="item.cards.length">3</span>
+    <ol class="cards" sortable="cards" persist>
+      <li class="card" sid="card-sour-hill"><span class="face-title" text="item.title">Sourdough ×24, Hill Street Deli</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span></span><span class="due" show="item.due">Tue 5:30</span></li>
+      <li class="card" sid="card-rye"><span class="face-title" text="item.title">Rye ×12, Hill Street Deli</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Tomás Ortega">TO</span></span><span class="due" show="item.due">Tue 5:00</span></li>
+      <li class="card" sid="card-gf"><span class="face-title" text="item.title">Gluten-free rolls ×30, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span><span class="chip" data-color="green">Gluten-free</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span></span><span class="due" show="item.due">Tue 4:45</span></li>
+    </ol>
+  </section>
+  <section class="list" sid="list-packed">
+    <h2 class="list-title" contenteditable>Packed</h2>
+    <span class="count" text="item.cards.length">0</span>
+    <ol class="cards" sortable="cards" persist></ol>
+  </section>
+  <span class="save-chip" clay="freeze" role="status">Saved</span>
+</main>
+
+--- edit: hill-sourdough-to-30
+kind: text-edit
+actor: user
+note: In another tab the owner changes the Hill Street sourdough order from 24 to 30 loaves, leaving the identical-looking Corner Café card alone.
+---
+<main class="board" id="orders-board" sortable="lists" sortable-label="Move list">
+  <section class="list" sid="list-bake">
+    <h2 class="list-title" contenteditable>To bake</h2>
+    <span class="count" text="item.cards.length">3</span>
+    <ol class="cards" sortable="cards" persist>
+      <li class="card" sid="card-sour-corner"><span class="face-title" text="item.title">Sourdough ×24, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span></span><span class="due" show="item.due">Tue 5:30</span></li>
+      <li class="card" sid="card-sour-hill"><span class="face-title" text="item.title">Sourdough ×30, Hill Street Deli</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span></span><span class="due" show="item.due">Tue 5:30</span></li>
+      <li class="card" sid="card-crois"><span class="face-title" text="item.title">Croissants ×60, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span><span class="chip" data-color="rose">Laminated</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span><span class="face" title="Tomás Ortega">TO</span></span><span class="due" show="item.due">Tue 6:00</span></li>
+    </ol>
+  </section>
+  <section class="list" sid="list-oven">
+    <h2 class="list-title" contenteditable>In the oven</h2>
+    <span class="count" text="item.cards.length">2</span>
+    <ol class="cards" sortable="cards" persist>
+      <li class="card" sid="card-rye"><span class="face-title" text="item.title">Rye ×12, Hill Street Deli</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Tomás Ortega">TO</span></span><span class="due" show="item.due">Tue 5:00</span></li>
+      <li class="card" sid="card-gf"><span class="face-title" text="item.title">Gluten-free rolls ×30, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span><span class="chip" data-color="green">Gluten-free</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span></span><span class="due" show="item.due">Tue 4:45</span></li>
+    </ol>
+  </section>
+  <section class="list" sid="list-packed">
+    <h2 class="list-title" contenteditable>Packed</h2>
+    <span class="count" text="item.cards.length">0</span>
+    <ol class="cards" sortable="cards" persist></ol>
+  </section>
+  <span class="save-chip" clay="freeze" role="status">Saved</span>
+</main>
+
+--- edit: assign-tomas-to-corner-sourdough
+kind: insert-element
+actor: user
+note: Adds Tomás as a second baker on the Corner Café sourdough card.
+---
+<main class="board" id="orders-board" sortable="lists" sortable-label="Move list">
+  <section class="list" sid="list-bake">
+    <h2 class="list-title" contenteditable>To bake</h2>
+    <span class="count" text="item.cards.length">3</span>
+    <ol class="cards" sortable="cards" persist>
+      <li class="card" sid="card-sour-corner"><span class="face-title" text="item.title">Sourdough ×24, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span><span class="face" title="Tomás Ortega">TO</span></span><span class="due" show="item.due">Tue 5:30</span></li>
+      <li class="card" sid="card-sour-hill"><span class="face-title" text="item.title">Sourdough ×24, Hill Street Deli</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span></span><span class="due" show="item.due">Tue 5:30</span></li>
+      <li class="card" sid="card-crois"><span class="face-title" text="item.title">Croissants ×60, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span><span class="chip" data-color="rose">Laminated</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span><span class="face" title="Tomás Ortega">TO</span></span><span class="due" show="item.due">Tue 6:00</span></li>
+    </ol>
+  </section>
+  <section class="list" sid="list-oven">
+    <h2 class="list-title" contenteditable>In the oven</h2>
+    <span class="count" text="item.cards.length">2</span>
+    <ol class="cards" sortable="cards" persist>
+      <li class="card" sid="card-rye"><span class="face-title" text="item.title">Rye ×12, Hill Street Deli</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Tomás Ortega">TO</span></span><span class="due" show="item.due">Tue 5:00</span></li>
+      <li class="card" sid="card-gf"><span class="face-title" text="item.title">Gluten-free rolls ×30, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span><span class="chip" data-color="green">Gluten-free</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span></span><span class="due" show="item.due">Tue 4:45</span></li>
+    </ol>
+  </section>
+  <section class="list" sid="list-packed">
+    <h2 class="list-title" contenteditable>Packed</h2>
+    <span class="count" text="item.cards.length">0</span>
+    <ol class="cards" sortable="cards" persist></ol>
+  </section>
+  <span class="save-chip" clay="freeze" role="status">Saved</span>
+</main>
+
+--- edit: app-sorts-oven-by-time
+kind: reorder
+actor: app
+note: The app keeps In the oven sorted by delivery time, so the 4:45 gluten-free rolls move above the 5:00 rye.
+---
+<main class="board" id="orders-board" sortable="lists" sortable-label="Move list">
+  <section class="list" sid="list-bake">
+    <h2 class="list-title" contenteditable>To bake</h2>
+    <span class="count" text="item.cards.length">3</span>
+    <ol class="cards" sortable="cards" persist>
+      <li class="card" sid="card-sour-corner"><span class="face-title" text="item.title">Sourdough ×24, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span></span><span class="due" show="item.due">Tue 5:30</span></li>
+      <li class="card" sid="card-sour-hill"><span class="face-title" text="item.title">Sourdough ×24, Hill Street Deli</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span></span><span class="due" show="item.due">Tue 5:30</span></li>
+      <li class="card" sid="card-crois"><span class="face-title" text="item.title">Croissants ×60, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span><span class="chip" data-color="rose">Laminated</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span><span class="face" title="Tomás Ortega">TO</span></span><span class="due" show="item.due">Tue 6:00</span></li>
+    </ol>
+  </section>
+  <section class="list" sid="list-oven">
+    <h2 class="list-title" contenteditable>In the oven</h2>
+    <span class="count" text="item.cards.length">2</span>
+    <ol class="cards" sortable="cards" persist>
+      <li class="card" sid="card-gf"><span class="face-title" text="item.title">Gluten-free rolls ×30, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span><span class="chip" data-color="green">Gluten-free</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span></span><span class="due" show="item.due">Tue 4:45</span></li>
+      <li class="card" sid="card-rye"><span class="face-title" text="item.title">Rye ×12, Hill Street Deli</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Tomás Ortega">TO</span></span><span class="due" show="item.due">Tue 5:00</span></li>
+    </ol>
+  </section>
+  <section class="list" sid="list-packed">
+    <h2 class="list-title" contenteditable>Packed</h2>
+    <span class="count" text="item.cards.length">0</span>
+    <ol class="cards" sortable="cards" persist></ol>
+  </section>
+  <span class="save-chip" clay="freeze" role="status">Saved</span>
+</main>
+
+--- edit: agent-adds-card-ids
+kind: id-change, attr-change
+actor: agent
+note: An agent gives every card a data-id and renames the face-title class to card-title on all cards.
+---
+<main class="board" id="orders-board" sortable="lists" sortable-label="Move list">
+  <section class="list" sid="list-bake">
+    <h2 class="list-title" contenteditable>To bake</h2>
+    <span class="count" text="item.cards.length">3</span>
+    <ol class="cards" sortable="cards" persist>
+      <li class="card" data-id="c-sour-corner" sid="card-sour-corner"><span class="card-title" text="item.title">Sourdough ×24, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span></span><span class="due" show="item.due">Tue 5:30</span></li>
+      <li class="card" data-id="c-sour-hill" sid="card-sour-hill"><span class="card-title" text="item.title">Sourdough ×24, Hill Street Deli</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span></span><span class="due" show="item.due">Tue 5:30</span></li>
+      <li class="card" data-id="c-crois-corner" sid="card-crois"><span class="card-title" text="item.title">Croissants ×60, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span><span class="chip" data-color="rose">Laminated</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span><span class="face" title="Tomás Ortega">TO</span></span><span class="due" show="item.due">Tue 6:00</span></li>
+    </ol>
+  </section>
+  <section class="list" sid="list-oven">
+    <h2 class="list-title" contenteditable>In the oven</h2>
+    <span class="count" text="item.cards.length">2</span>
+    <ol class="cards" sortable="cards" persist>
+      <li class="card" data-id="c-rye-hill" sid="card-rye"><span class="card-title" text="item.title">Rye ×12, Hill Street Deli</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Tomás Ortega">TO</span></span><span class="due" show="item.due">Tue 5:00</span></li>
+      <li class="card" data-id="c-gf-corner" sid="card-gf"><span class="card-title" text="item.title">Gluten-free rolls ×30, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span><span class="chip" data-color="green">Gluten-free</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span></span><span class="due" show="item.due">Tue 4:45</span></li>
+    </ol>
+  </section>
+  <section class="list" sid="list-packed">
+    <h2 class="list-title" contenteditable>Packed</h2>
+    <span class="count" text="item.cards.length">0</span>
+    <ol class="cards" sortable="cards" persist></ol>
+  </section>
+  <span class="save-chip" clay="freeze" role="status">Saved</span>
+</main>
+
+--- edit: duplicate-croissants
+kind: duplicate, text-edit
+actor: user
+note: Uses "Duplicate card" on the croissants; the copy appears right below with "(copy)" in its title and To bake now shows 4.
+---
+<main class="board" id="orders-board" sortable="lists" sortable-label="Move list">
+  <section class="list" sid="list-bake">
+    <h2 class="list-title" contenteditable>To bake</h2>
+    <span class="count" text="item.cards.length">4</span>
+    <ol class="cards" sortable="cards" persist>
+      <li class="card" sid="card-sour-corner"><span class="face-title" text="item.title">Sourdough ×24, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span></span><span class="due" show="item.due">Tue 5:30</span></li>
+      <li class="card" sid="card-sour-hill"><span class="face-title" text="item.title">Sourdough ×24, Hill Street Deli</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span></span><span class="due" show="item.due">Tue 5:30</span></li>
+      <li class="card" sid="card-crois"><span class="face-title" text="item.title">Croissants ×60, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span><span class="chip" data-color="rose">Laminated</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span><span class="face" title="Tomás Ortega">TO</span></span><span class="due" show="item.due">Tue 6:00</span></li>
+      <li class="card" sid="card-crois-copy"><span class="face-title" text="item.title">Croissants ×60, Corner Café (copy)</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span><span class="chip" data-color="rose">Laminated</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span><span class="face" title="Tomás Ortega">TO</span></span><span class="due" show="item.due">Tue 6:00</span></li>
+    </ol>
+  </section>
+  <section class="list" sid="list-oven">
+    <h2 class="list-title" contenteditable>In the oven</h2>
+    <span class="count" text="item.cards.length">2</span>
+    <ol class="cards" sortable="cards" persist>
+      <li class="card" sid="card-rye"><span class="face-title" text="item.title">Rye ×12, Hill Street Deli</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Tomás Ortega">TO</span></span><span class="due" show="item.due">Tue 5:00</span></li>
+      <li class="card" sid="card-gf"><span class="face-title" text="item.title">Gluten-free rolls ×30, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span><span class="chip" data-color="green">Gluten-free</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span></span><span class="due" show="item.due">Tue 4:45</span></li>
+    </ol>
+  </section>
+  <section class="list" sid="list-packed">
+    <h2 class="list-title" contenteditable>Packed</h2>
+    <span class="count" text="item.cards.length">0</span>
+    <ol class="cards" sortable="cards" persist></ol>
+  </section>
+  <span class="save-chip" clay="freeze" role="status">Saved</span>
+</main>
+
+--- both: drag-hill-sourdough-to-oven + assign-tomas-to-corner-sourdough
+<main class="board" id="orders-board" sortable="lists" sortable-label="Move list">
+  <section class="list" sid="list-bake">
+    <h2 class="list-title" contenteditable>To bake</h2>
+    <span class="count" text="item.cards.length">2</span>
+    <ol class="cards" sortable="cards" persist>
+      <li class="card" sid="card-sour-corner"><span class="face-title" text="item.title">Sourdough ×24, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span><span class="face" title="Tomás Ortega">TO</span></span><span class="due" show="item.due">Tue 5:30</span></li>
+      <li class="card" sid="card-crois"><span class="face-title" text="item.title">Croissants ×60, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span><span class="chip" data-color="rose">Laminated</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span><span class="face" title="Tomás Ortega">TO</span></span><span class="due" show="item.due">Tue 6:00</span></li>
+    </ol>
+  </section>
+  <section class="list" sid="list-oven">
+    <h2 class="list-title" contenteditable>In the oven</h2>
+    <span class="count" text="item.cards.length">3</span>
+    <ol class="cards" sortable="cards" persist>
+      <li class="card" sid="card-sour-hill"><span class="face-title" text="item.title">Sourdough ×24, Hill Street Deli</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span></span><span class="due" show="item.due">Tue 5:30</span></li>
+      <li class="card" sid="card-rye"><span class="face-title" text="item.title">Rye ×12, Hill Street Deli</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span></span><span class="faces"><span class="face" title="Tomás Ortega">TO</span></span><span class="due" show="item.due">Tue 5:00</span></li>
+      <li class="card" sid="card-gf"><span class="face-title" text="item.title">Gluten-free rolls ×30, Corner Café</span><span class="chips"><span class="chip" data-color="amber">Wholesale</span><span class="chip" data-color="green">Gluten-free</span></span><span class="faces"><span class="face" title="Ines Duarte">ID</span></span><span class="due" show="item.due">Tue 4:45</span></li>
+    </ol>
+  </section>
+  <section class="list" sid="list-packed">
+    <h2 class="list-title" contenteditable>Packed</h2>
+    <span class="count" text="item.cards.length">0</span>
+    <ol class="cards" sortable="cards" persist></ol>
+  </section>
+  <span class="save-chip" clay="freeze" role="status">Saved</span>
+</main>
+
+=== base: newsroom-story-budget-vue
+context: A newsroom story budget rendered by Vue with scoped-style attributes: lanes Pitched, Drafting, Editing and Published, each holding story cards with slug, word count, reporter and deadline.
+tags: kanban, compact, vue-scoped, identical-text, framework-attributes
+
+--- before
+<div data-v-7a1c class="budget"><div data-v-7a1c class="lane" sid="lane-pitched"><h4 data-v-7a1c class="lane__name">Pitched <b data-v-7a1c>2</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-weather-am"><h5 data-v-7a1c class="story__slug">WEATHER</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>300w</span><span data-v-7a1c>RK</span><time data-v-7a1c>6am</time></p></article><article data-v-7a1c class="story" sid="st-weather-pm"><h5 data-v-7a1c class="story__slug">WEATHER</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>300w</span><span data-v-7a1c>RK</span><time data-v-7a1c>6pm</time></p></article></div></div><div data-v-7a1c class="lane" sid="lane-drafting"><h4 data-v-7a1c class="lane__name">Drafting <b data-v-7a1c>2</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-city"><h5 data-v-7a1c class="story__slug">CITY-BUDGET</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>800w</span><span data-v-7a1c>JM</span><time data-v-7a1c>6pm</time></p></article><article data-v-7a1c class="story" sid="st-school"><h5 data-v-7a1c class="story__slug">SCHOOL-BOARD</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>650w</span><span data-v-7a1c>AT</span><time data-v-7a1c>6pm</time></p></article></div></div><div data-v-7a1c class="lane" sid="lane-editing"><h4 data-v-7a1c class="lane__name">Editing <b data-v-7a1c>1</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-ferry"><h5 data-v-7a1c class="story__slug">FERRY-FARES</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>500w</span><span data-v-7a1c>JM</span><time data-v-7a1c>4pm</time></p></article></div></div><div data-v-7a1c class="lane" sid="lane-published"><h4 data-v-7a1c class="lane__name">Published <b data-v-7a1c>1</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-obit"><h5 data-v-7a1c class="story__slug">OBIT-HALVORSEN</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>400w</span><span data-v-7a1c>AT</span><time data-v-7a1c>11am</time></p></article></div></div></div>
+
+--- edit: move-city-budget-to-editing
+kind: move-cross-parent, text-edit
+actor: user
+note: Drags CITY-BUDGET from Drafting to the end of Editing; the lane counts become 1 and 2.
+---
+<div data-v-7a1c class="budget"><div data-v-7a1c class="lane" sid="lane-pitched"><h4 data-v-7a1c class="lane__name">Pitched <b data-v-7a1c>2</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-weather-am"><h5 data-v-7a1c class="story__slug">WEATHER</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>300w</span><span data-v-7a1c>RK</span><time data-v-7a1c>6am</time></p></article><article data-v-7a1c class="story" sid="st-weather-pm"><h5 data-v-7a1c class="story__slug">WEATHER</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>300w</span><span data-v-7a1c>RK</span><time data-v-7a1c>6pm</time></p></article></div></div><div data-v-7a1c class="lane" sid="lane-drafting"><h4 data-v-7a1c class="lane__name">Drafting <b data-v-7a1c>1</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-school"><h5 data-v-7a1c class="story__slug">SCHOOL-BOARD</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>650w</span><span data-v-7a1c>AT</span><time data-v-7a1c>6pm</time></p></article></div></div><div data-v-7a1c class="lane" sid="lane-editing"><h4 data-v-7a1c class="lane__name">Editing <b data-v-7a1c>2</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-ferry"><h5 data-v-7a1c class="story__slug">FERRY-FARES</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>500w</span><span data-v-7a1c>JM</span><time data-v-7a1c>4pm</time></p></article><article data-v-7a1c class="story" sid="st-city"><h5 data-v-7a1c class="story__slug">CITY-BUDGET</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>800w</span><span data-v-7a1c>JM</span><time data-v-7a1c>6pm</time></p></article></div></div><div data-v-7a1c class="lane" sid="lane-published"><h4 data-v-7a1c class="lane__name">Published <b data-v-7a1c>1</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-obit"><h5 data-v-7a1c class="story__slug">OBIT-HALVORSEN</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>400w</span><span data-v-7a1c>AT</span><time data-v-7a1c>11am</time></p></article></div></div></div>
+
+--- edit: agent-drops-pitched-lane
+kind: restructure, delete-element, move-cross-parent
+actor: agent
+note: An agent removes the Pitched lane from the template and puts both WEATHER stories at the top of Drafting, which now counts 4.
+---
+<div data-v-7a1c class="budget"><div data-v-7a1c class="lane" sid="lane-drafting"><h4 data-v-7a1c class="lane__name">Drafting <b data-v-7a1c>4</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-weather-am"><h5 data-v-7a1c class="story__slug">WEATHER</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>300w</span><span data-v-7a1c>RK</span><time data-v-7a1c>6am</time></p></article><article data-v-7a1c class="story" sid="st-weather-pm"><h5 data-v-7a1c class="story__slug">WEATHER</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>300w</span><span data-v-7a1c>RK</span><time data-v-7a1c>6pm</time></p></article><article data-v-7a1c class="story" sid="st-city"><h5 data-v-7a1c class="story__slug">CITY-BUDGET</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>800w</span><span data-v-7a1c>JM</span><time data-v-7a1c>6pm</time></p></article><article data-v-7a1c class="story" sid="st-school"><h5 data-v-7a1c class="story__slug">SCHOOL-BOARD</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>650w</span><span data-v-7a1c>AT</span><time data-v-7a1c>6pm</time></p></article></div></div><div data-v-7a1c class="lane" sid="lane-editing"><h4 data-v-7a1c class="lane__name">Editing <b data-v-7a1c>1</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-ferry"><h5 data-v-7a1c class="story__slug">FERRY-FARES</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>500w</span><span data-v-7a1c>JM</span><time data-v-7a1c>4pm</time></p></article></div></div><div data-v-7a1c class="lane" sid="lane-published"><h4 data-v-7a1c class="lane__name">Published <b data-v-7a1c>1</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-obit"><h5 data-v-7a1c class="story__slug">OBIT-HALVORSEN</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>400w</span><span data-v-7a1c>AT</span><time data-v-7a1c>11am</time></p></article></div></div></div>
+
+--- edit: evening-weather-to-450-words
+kind: text-edit
+actor: user
+note: The desk editor raises the evening WEATHER story (the second of the two identical slugs) from 300 to 450 words.
+---
+<div data-v-7a1c class="budget"><div data-v-7a1c class="lane" sid="lane-pitched"><h4 data-v-7a1c class="lane__name">Pitched <b data-v-7a1c>2</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-weather-am"><h5 data-v-7a1c class="story__slug">WEATHER</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>300w</span><span data-v-7a1c>RK</span><time data-v-7a1c>6am</time></p></article><article data-v-7a1c class="story" sid="st-weather-pm"><h5 data-v-7a1c class="story__slug">WEATHER</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>450w</span><span data-v-7a1c>RK</span><time data-v-7a1c>6pm</time></p></article></div></div><div data-v-7a1c class="lane" sid="lane-drafting"><h4 data-v-7a1c class="lane__name">Drafting <b data-v-7a1c>2</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-city"><h5 data-v-7a1c class="story__slug">CITY-BUDGET</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>800w</span><span data-v-7a1c>JM</span><time data-v-7a1c>6pm</time></p></article><article data-v-7a1c class="story" sid="st-school"><h5 data-v-7a1c class="story__slug">SCHOOL-BOARD</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>650w</span><span data-v-7a1c>AT</span><time data-v-7a1c>6pm</time></p></article></div></div><div data-v-7a1c class="lane" sid="lane-editing"><h4 data-v-7a1c class="lane__name">Editing <b data-v-7a1c>1</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-ferry"><h5 data-v-7a1c class="story__slug">FERRY-FARES</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>500w</span><span data-v-7a1c>JM</span><time data-v-7a1c>4pm</time></p></article></div></div><div data-v-7a1c class="lane" sid="lane-published"><h4 data-v-7a1c class="lane__name">Published <b data-v-7a1c>1</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-obit"><h5 data-v-7a1c class="story__slug">OBIT-HALVORSEN</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>400w</span><span data-v-7a1c>AT</span><time data-v-7a1c>11am</time></p></article></div></div></div>
+
+--- edit: flag-school-board-urgent
+kind: class-toggle
+actor: user
+note: Flags SCHOOL-BOARD as urgent, which adds a modifier class to its card.
+---
+<div data-v-7a1c class="budget"><div data-v-7a1c class="lane" sid="lane-pitched"><h4 data-v-7a1c class="lane__name">Pitched <b data-v-7a1c>2</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-weather-am"><h5 data-v-7a1c class="story__slug">WEATHER</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>300w</span><span data-v-7a1c>RK</span><time data-v-7a1c>6am</time></p></article><article data-v-7a1c class="story" sid="st-weather-pm"><h5 data-v-7a1c class="story__slug">WEATHER</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>300w</span><span data-v-7a1c>RK</span><time data-v-7a1c>6pm</time></p></article></div></div><div data-v-7a1c class="lane" sid="lane-drafting"><h4 data-v-7a1c class="lane__name">Drafting <b data-v-7a1c>2</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-city"><h5 data-v-7a1c class="story__slug">CITY-BUDGET</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>800w</span><span data-v-7a1c>JM</span><time data-v-7a1c>6pm</time></p></article><article data-v-7a1c class="story story--urgent" sid="st-school"><h5 data-v-7a1c class="story__slug">SCHOOL-BOARD</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>650w</span><span data-v-7a1c>AT</span><time data-v-7a1c>6pm</time></p></article></div></div><div data-v-7a1c class="lane" sid="lane-editing"><h4 data-v-7a1c class="lane__name">Editing <b data-v-7a1c>1</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-ferry"><h5 data-v-7a1c class="story__slug">FERRY-FARES</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>500w</span><span data-v-7a1c>JM</span><time data-v-7a1c>4pm</time></p></article></div></div><div data-v-7a1c class="lane" sid="lane-published"><h4 data-v-7a1c class="lane__name">Published <b data-v-7a1c>1</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-obit"><h5 data-v-7a1c class="story__slug">OBIT-HALVORSEN</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>400w</span><span data-v-7a1c>AT</span><time data-v-7a1c>11am</time></p></article></div></div></div>
+
+--- edit: hot-reload-new-scope-hash
+kind: replace-subtree, attr-change
+actor: app
+note: A hot reload re-renders the whole budget with the same data, and every element gets the new scoped attribute data-v-3f9e instead of data-v-7a1c.
+---
+<div data-v-3f9e class="budget"><div data-v-3f9e class="lane" sid="lane-pitched"><h4 data-v-3f9e class="lane__name">Pitched <b data-v-3f9e>2</b></h4><div data-v-3f9e class="lane__body"><article data-v-3f9e class="story" sid="st-weather-am"><h5 data-v-3f9e class="story__slug">WEATHER</h5><p data-v-3f9e class="story__meta"><span data-v-3f9e>300w</span><span data-v-3f9e>RK</span><time data-v-3f9e>6am</time></p></article><article data-v-3f9e class="story" sid="st-weather-pm"><h5 data-v-3f9e class="story__slug">WEATHER</h5><p data-v-3f9e class="story__meta"><span data-v-3f9e>300w</span><span data-v-3f9e>RK</span><time data-v-3f9e>6pm</time></p></article></div></div><div data-v-3f9e class="lane" sid="lane-drafting"><h4 data-v-3f9e class="lane__name">Drafting <b data-v-3f9e>2</b></h4><div data-v-3f9e class="lane__body"><article data-v-3f9e class="story" sid="st-city"><h5 data-v-3f9e class="story__slug">CITY-BUDGET</h5><p data-v-3f9e class="story__meta"><span data-v-3f9e>800w</span><span data-v-3f9e>JM</span><time data-v-3f9e>6pm</time></p></article><article data-v-3f9e class="story" sid="st-school"><h5 data-v-3f9e class="story__slug">SCHOOL-BOARD</h5><p data-v-3f9e class="story__meta"><span data-v-3f9e>650w</span><span data-v-3f9e>AT</span><time data-v-3f9e>6pm</time></p></article></div></div><div data-v-3f9e class="lane" sid="lane-editing"><h4 data-v-3f9e class="lane__name">Editing <b data-v-3f9e>1</b></h4><div data-v-3f9e class="lane__body"><article data-v-3f9e class="story" sid="st-ferry"><h5 data-v-3f9e class="story__slug">FERRY-FARES</h5><p data-v-3f9e class="story__meta"><span data-v-3f9e>500w</span><span data-v-3f9e>JM</span><time data-v-3f9e>4pm</time></p></article></div></div><div data-v-3f9e class="lane" sid="lane-published"><h4 data-v-3f9e class="lane__name">Published <b data-v-3f9e>1</b></h4><div data-v-3f9e class="lane__body"><article data-v-3f9e class="story" sid="st-obit"><h5 data-v-3f9e class="story__slug">OBIT-HALVORSEN</h5><p data-v-3f9e class="story__meta"><span data-v-3f9e>400w</span><span data-v-3f9e>AT</span><time data-v-3f9e>11am</time></p></article></div></div></div>
+
+--- edit: editor-24-hour-times
+kind: text-edit
+actor: editor
+note: A developer runs a find-and-replace that switches every deadline to 24-hour time.
+---
+<div data-v-7a1c class="budget"><div data-v-7a1c class="lane" sid="lane-pitched"><h4 data-v-7a1c class="lane__name">Pitched <b data-v-7a1c>2</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-weather-am"><h5 data-v-7a1c class="story__slug">WEATHER</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>300w</span><span data-v-7a1c>RK</span><time data-v-7a1c>06:00</time></p></article><article data-v-7a1c class="story" sid="st-weather-pm"><h5 data-v-7a1c class="story__slug">WEATHER</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>300w</span><span data-v-7a1c>RK</span><time data-v-7a1c>18:00</time></p></article></div></div><div data-v-7a1c class="lane" sid="lane-drafting"><h4 data-v-7a1c class="lane__name">Drafting <b data-v-7a1c>2</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-city"><h5 data-v-7a1c class="story__slug">CITY-BUDGET</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>800w</span><span data-v-7a1c>JM</span><time data-v-7a1c>18:00</time></p></article><article data-v-7a1c class="story" sid="st-school"><h5 data-v-7a1c class="story__slug">SCHOOL-BOARD</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>650w</span><span data-v-7a1c>AT</span><time data-v-7a1c>18:00</time></p></article></div></div><div data-v-7a1c class="lane" sid="lane-editing"><h4 data-v-7a1c class="lane__name">Editing <b data-v-7a1c>1</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-ferry"><h5 data-v-7a1c class="story__slug">FERRY-FARES</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>500w</span><span data-v-7a1c>JM</span><time data-v-7a1c>16:00</time></p></article></div></div><div data-v-7a1c class="lane" sid="lane-published"><h4 data-v-7a1c class="lane__name">Published <b data-v-7a1c>1</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-obit"><h5 data-v-7a1c class="story__slug">OBIT-HALVORSEN</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>400w</span><span data-v-7a1c>AT</span><time data-v-7a1c>11:00</time></p></article></div></div></div>
+
+--- both: flag-school-board-urgent + editor-24-hour-times
+<div data-v-7a1c class="budget"><div data-v-7a1c class="lane" sid="lane-pitched"><h4 data-v-7a1c class="lane__name">Pitched <b data-v-7a1c>2</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-weather-am"><h5 data-v-7a1c class="story__slug">WEATHER</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>300w</span><span data-v-7a1c>RK</span><time data-v-7a1c>06:00</time></p></article><article data-v-7a1c class="story" sid="st-weather-pm"><h5 data-v-7a1c class="story__slug">WEATHER</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>300w</span><span data-v-7a1c>RK</span><time data-v-7a1c>18:00</time></p></article></div></div><div data-v-7a1c class="lane" sid="lane-drafting"><h4 data-v-7a1c class="lane__name">Drafting <b data-v-7a1c>2</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-city"><h5 data-v-7a1c class="story__slug">CITY-BUDGET</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>800w</span><span data-v-7a1c>JM</span><time data-v-7a1c>18:00</time></p></article><article data-v-7a1c class="story story--urgent" sid="st-school"><h5 data-v-7a1c class="story__slug">SCHOOL-BOARD</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>650w</span><span data-v-7a1c>AT</span><time data-v-7a1c>18:00</time></p></article></div></div><div data-v-7a1c class="lane" sid="lane-editing"><h4 data-v-7a1c class="lane__name">Editing <b data-v-7a1c>1</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-ferry"><h5 data-v-7a1c class="story__slug">FERRY-FARES</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>500w</span><span data-v-7a1c>JM</span><time data-v-7a1c>16:00</time></p></article></div></div><div data-v-7a1c class="lane" sid="lane-published"><h4 data-v-7a1c class="lane__name">Published <b data-v-7a1c>1</b></h4><div data-v-7a1c class="lane__body"><article data-v-7a1c class="story" sid="st-obit"><h5 data-v-7a1c class="story__slug">OBIT-HALVORSEN</h5><p data-v-7a1c class="story__meta"><span data-v-7a1c>400w</span><span data-v-7a1c>AT</span><time data-v-7a1c>11:00</time></p></article></div></div></div>
+
+=== base: moving-house-board-japanese
+context: A small personal kanban for moving house, written in Japanese: three columns with cards that have a title and a date, two cards with the same title.
+tags: kanban, cjk-text, near-identical-siblings, pretty-printed
+
+--- before
+<div class="kanban" lang="ja">
+  <div class="kanban-col" sid="col-todo">
+    <h3>未着手 <small>3</small></h3>
+    <ul class="kanban-list">
+      <li class="kanban-card" sid="k-boxes-1" draggable="true"><p>段ボールを買う</p><time datetime="2027-03-01">3/1</time></li>
+      <li class="kanban-card" sid="k-boxes-2" draggable="true"><p>段ボールを買う</p><time datetime="2027-03-08">3/8</time></li>
+      <li class="kanban-card" sid="k-gas" draggable="true"><p>ガスの開栓を予約する</p><time datetime="2027-03-10">3/10</time></li>
+    </ul>
+  </div>
+  <div class="kanban-col" sid="col-doing">
+    <h3>進行中 <small>1</small></h3>
+    <ul class="kanban-list">
+      <li class="kanban-card" sid="k-address" draggable="true"><p>住所変更届を出す（市役所）</p><time datetime="2027-02-27">2/27</time></li>
+    </ul>
+  </div>
+  <div class="kanban-col" sid="col-done">
+    <h3>完了 <small>1</small></h3>
+    <ul class="kanban-list">
+      <li class="kanban-card is-done" sid="k-quote" draggable="true"><p>引越し業者の見積もり</p><time datetime="2027-02-20">2/20</time></li>
+    </ul>
+  </div>
+</div>
+
+--- edit: type-into-gas-card
+kind: text-insert
+actor: user
+note: Types 東京 at the start and 電話で in the middle of the gas card title, so there is no space to split words on.
+---
+<div class="kanban" lang="ja">
+  <div class="kanban-col" sid="col-todo">
+    <h3>未着手 <small>3</small></h3>
+    <ul class="kanban-list">
+      <li class="kanban-card" sid="k-boxes-1" draggable="true"><p>段ボールを買う</p><time datetime="2027-03-01">3/1</time></li>
+      <li class="kanban-card" sid="k-boxes-2" draggable="true"><p>段ボールを買う</p><time datetime="2027-03-08">3/8</time></li>
+      <li class="kanban-card" sid="k-gas" draggable="true"><p>東京ガスの開栓を電話で予約する</p><time datetime="2027-03-10">3/10</time></li>
+    </ul>
+  </div>
+  <div class="kanban-col" sid="col-doing">
+    <h3>進行中 <small>1</small></h3>
+    <ul class="kanban-list">
+      <li class="kanban-card" sid="k-address" draggable="true"><p>住所変更届を出す（市役所）</p><time datetime="2027-02-27">2/27</time></li>
+    </ul>
+  </div>
+  <div class="kanban-col" sid="col-done">
+    <h3>完了 <small>1</small></h3>
+    <ul class="kanban-list">
+      <li class="kanban-card is-done" sid="k-quote" draggable="true"><p>引越し業者の見積もり</p><time datetime="2027-02-20">2/20</time></li>
+    </ul>
+  </div>
+</div>
+
+--- edit: finish-address-change
+kind: move-cross-parent, class-toggle, text-edit
+actor: user
+note: Drags the address-change card to the top of 完了; the app adds is-done and both column counts change.
+---
+<div class="kanban" lang="ja">
+  <div class="kanban-col" sid="col-todo">
+    <h3>未着手 <small>3</small></h3>
+    <ul class="kanban-list">
+      <li class="kanban-card" sid="k-boxes-1" draggable="true"><p>段ボールを買う</p><time datetime="2027-03-01">3/1</time></li>
+      <li class="kanban-card" sid="k-boxes-2" draggable="true"><p>段ボールを買う</p><time datetime="2027-03-08">3/8</time></li>
+      <li class="kanban-card" sid="k-gas" draggable="true"><p>ガスの開栓を予約する</p><time datetime="2027-03-10">3/10</time></li>
+    </ul>
+  </div>
+  <div class="kanban-col" sid="col-doing">
+    <h3>進行中 <small>0</small></h3>
+    <ul class="kanban-list">
+    </ul>
+  </div>
+  <div class="kanban-col" sid="col-done">
+    <h3>完了 <small>2</small></h3>
+    <ul class="kanban-list">
+      <li class="kanban-card is-done" sid="k-address" draggable="true"><p>住所変更届を出す（市役所）</p><time datetime="2027-02-27">2/27</time></li>
+      <li class="kanban-card is-done" sid="k-quote" draggable="true"><p>引越し業者の見積もり</p><time datetime="2027-02-20">2/20</time></li>
+    </ul>
+  </div>
+</div>
+
+--- edit: gas-card-to-top
+kind: reorder
+actor: user
+note: Drags the gas card to the top of 未着手, above both box-buying cards.
+---
+<div class="kanban" lang="ja">
+  <div class="kanban-col" sid="col-todo">
+    <h3>未着手 <small>3</small></h3>
+    <ul class="kanban-list">
+      <li class="kanban-card" sid="k-gas" draggable="true"><p>ガスの開栓を予約する</p><time datetime="2027-03-10">3/10</time></li>
+      <li class="kanban-card" sid="k-boxes-1" draggable="true"><p>段ボールを買う</p><time datetime="2027-03-01">3/1</time></li>
+      <li class="kanban-card" sid="k-boxes-2" draggable="true"><p>段ボールを買う</p><time datetime="2027-03-08">3/8</time></li>
+    </ul>
+  </div>
+  <div class="kanban-col" sid="col-doing">
+    <h3>進行中 <small>1</small></h3>
+    <ul class="kanban-list">
+      <li class="kanban-card" sid="k-address" draggable="true"><p>住所変更届を出す（市役所）</p><time datetime="2027-02-27">2/27</time></li>
+    </ul>
+  </div>
+  <div class="kanban-col" sid="col-done">
+    <h3>完了 <small>1</small></h3>
+    <ul class="kanban-list">
+      <li class="kanban-card is-done" sid="k-quote" draggable="true"><p>引越し業者の見積もり</p><time datetime="2027-02-20">2/20</time></li>
+    </ul>
+  </div>
+</div>
+
+--- edit: delete-later-boxes-card
+kind: delete-element, text-edit
+actor: user
+note: Deletes the second 段ボールを買う card (the one dated 3/8) and the column count drops to 2.
+---
+<div class="kanban" lang="ja">
+  <div class="kanban-col" sid="col-todo">
+    <h3>未着手 <small>2</small></h3>
+    <ul class="kanban-list">
+      <li class="kanban-card" sid="k-boxes-1" draggable="true"><p>段ボールを買う</p><time datetime="2027-03-01">3/1</time></li>
+      <li class="kanban-card" sid="k-gas" draggable="true"><p>ガスの開栓を予約する</p><time datetime="2027-03-10">3/10</time></li>
+    </ul>
+  </div>
+  <div class="kanban-col" sid="col-doing">
+    <h3>進行中 <small>1</small></h3>
+    <ul class="kanban-list">
+      <li class="kanban-card" sid="k-address" draggable="true"><p>住所変更届を出す（市役所）</p><time datetime="2027-02-27">2/27</time></li>
+    </ul>
+  </div>
+  <div class="kanban-col" sid="col-done">
+    <h3>完了 <small>1</small></h3>
+    <ul class="kanban-list">
+      <li class="kanban-card is-done" sid="k-quote" draggable="true"><p>引越し業者の見積もり</p><time datetime="2027-02-20">2/20</time></li>
+    </ul>
+  </div>
+</div>
+
+--- edit: note-on-later-boxes-card
+kind: text-insert
+actor: user
+note: In another tab, adds （20枚） to the title of the same 3/8 box-buying card that the other edit deletes.
+---
+<div class="kanban" lang="ja">
+  <div class="kanban-col" sid="col-todo">
+    <h3>未着手 <small>3</small></h3>
+    <ul class="kanban-list">
+      <li class="kanban-card" sid="k-boxes-1" draggable="true"><p>段ボールを買う</p><time datetime="2027-03-01">3/1</time></li>
+      <li class="kanban-card" sid="k-boxes-2" draggable="true"><p>段ボールを買う（20枚）</p><time datetime="2027-03-08">3/8</time></li>
+      <li class="kanban-card" sid="k-gas" draggable="true"><p>ガスの開栓を予約する</p><time datetime="2027-03-10">3/10</time></li>
+    </ul>
+  </div>
+  <div class="kanban-col" sid="col-doing">
+    <h3>進行中 <small>1</small></h3>
+    <ul class="kanban-list">
+      <li class="kanban-card" sid="k-address" draggable="true"><p>住所変更届を出す（市役所）</p><time datetime="2027-02-27">2/27</time></li>
+    </ul>
+  </div>
+  <div class="kanban-col" sid="col-done">
+    <h3>完了 <small>1</small></h3>
+    <ul class="kanban-list">
+      <li class="kanban-card is-done" sid="k-quote" draggable="true"><p>引越し業者の見積もり</p><time datetime="2027-02-20">2/20</time></li>
+    </ul>
+  </div>
+</div>
+
+--- edit: agent-bilingual-scroll-wrap
+kind: wrap, text-edit
+actor: agent
+note: An agent wraps each column's card list in a scroll container, re-indents it, and adds English names after the Japanese column headers.
+---
+<div class="kanban" lang="ja">
+  <div class="kanban-col" sid="col-todo">
+    <h3>未着手 · To do <small>3</small></h3>
+    <div class="kanban-scroll">
+      <ul class="kanban-list">
+        <li class="kanban-card" sid="k-boxes-1" draggable="true"><p>段ボールを買う</p><time datetime="2027-03-01">3/1</time></li>
+        <li class="kanban-card" sid="k-boxes-2" draggable="true"><p>段ボールを買う</p><time datetime="2027-03-08">3/8</time></li>
+        <li class="kanban-card" sid="k-gas" draggable="true"><p>ガスの開栓を予約する</p><time datetime="2027-03-10">3/10</time></li>
+      </ul>
+    </div>
+  </div>
+  <div class="kanban-col" sid="col-doing">
+    <h3>進行中 · Doing <small>1</small></h3>
+    <div class="kanban-scroll">
+      <ul class="kanban-list">
+        <li class="kanban-card" sid="k-address" draggable="true"><p>住所変更届を出す（市役所）</p><time datetime="2027-02-27">2/27</time></li>
+      </ul>
+    </div>
+  </div>
+  <div class="kanban-col" sid="col-done">
+    <h3>完了 · Done <small>1</small></h3>
+    <div class="kanban-scroll">
+      <ul class="kanban-list">
+        <li class="kanban-card is-done" sid="k-quote" draggable="true"><p>引越し業者の見積もり</p><time datetime="2027-02-20">2/20</time></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+--- both: type-into-gas-card + finish-address-change
+<div class="kanban" lang="ja">
+  <div class="kanban-col" sid="col-todo">
+    <h3>未着手 <small>3</small></h3>
+    <ul class="kanban-list">
+      <li class="kanban-card" sid="k-boxes-1" draggable="true"><p>段ボールを買う</p><time datetime="2027-03-01">3/1</time></li>
+      <li class="kanban-card" sid="k-boxes-2" draggable="true"><p>段ボールを買う</p><time datetime="2027-03-08">3/8</time></li>
+      <li class="kanban-card" sid="k-gas" draggable="true"><p>東京ガスの開栓を電話で予約する</p><time datetime="2027-03-10">3/10</time></li>
+    </ul>
+  </div>
+  <div class="kanban-col" sid="col-doing">
+    <h3>進行中 <small>0</small></h3>
+    <ul class="kanban-list">
+    </ul>
+  </div>
+  <div class="kanban-col" sid="col-done">
+    <h3>完了 <small>2</small></h3>
+    <ul class="kanban-list">
+      <li class="kanban-card is-done" sid="k-address" draggable="true"><p>住所変更届を出す（市役所）</p><time datetime="2027-02-27">2/27</time></li>
+      <li class="kanban-card is-done" sid="k-quote" draggable="true"><p>引越し業者の見積もり</p><time datetime="2027-02-20">2/20</time></li>
+    </ul>
+  </div>
+</div>

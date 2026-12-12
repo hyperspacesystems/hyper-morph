@@ -1,0 +1,873 @@
+=== base: saas-terms-of-service
+context: Terms of service with numbered clauses and lettered sub-clauses. Two clauses refer to other clauses by number in plain text, so adding or moving a clause makes those references stale. No ids.
+tags: legal, numbered-clauses, nested-lists, cross-reference, derived-values, pretty-printed
+
+--- before
+<article class="terms" sid="terms">
+  <h2 sid="title">Terms of Service</h2>
+  <ol class="clauses" sid="clauses">
+    <li sid="c1"><strong>Using the service.</strong> You must be at least 16 years old. You are responsible for all activity under your account.
+      <ol type="a">
+        <li sid="c1a">Keep your password confidential.</li>
+        <li sid="c1b">Tell us promptly if you suspect unauthorised access.</li>
+      </ol>
+    </li>
+    <li sid="c2"><strong>Payment.</strong> Fees are charged monthly in advance and are non-refundable except as stated in clause 4.
+      <ol type="a">
+        <li sid="c2a">We may change fees on 30 days' written notice.</li>
+        <li sid="c2b">Late payments accrue interest at 1% per month.</li>
+      </ol>
+    </li>
+    <li sid="c3"><strong>Your content.</strong> You keep ownership of everything you upload. You give us a licence to host it so that we can provide the service.</li>
+    <li sid="c4"><strong>Cancellation and refunds.</strong> You may cancel at any time. If we end the service without cause, we will refund the unused part of your prepaid fees as described in clause 2(a).</li>
+    <li sid="c5"><strong>Liability.</strong> Nothing in these terms limits liability that cannot be limited by law. Otherwise our total liability is capped at the fees paid in the last 12 months.</li>
+  </ol>
+</article>
+
+--- edit: insert-acceptable-use
+kind: insert-element, text-edit
+actor: user
+note: Adds a new clause "Acceptable use" after clause 2. The old clause 4 is now clause 5, so the author also updates the reference in clause 2.
+---
+<article class="terms" sid="terms">
+  <h2 sid="title">Terms of Service</h2>
+  <ol class="clauses" sid="clauses">
+    <li sid="c1"><strong>Using the service.</strong> You must be at least 16 years old. You are responsible for all activity under your account.
+      <ol type="a">
+        <li sid="c1a">Keep your password confidential.</li>
+        <li sid="c1b">Tell us promptly if you suspect unauthorised access.</li>
+      </ol>
+    </li>
+    <li sid="c2"><strong>Payment.</strong> Fees are charged monthly in advance and are non-refundable except as stated in clause 5.
+      <ol type="a">
+        <li sid="c2a">We may change fees on 30 days' written notice.</li>
+        <li sid="c2b">Late payments accrue interest at 1% per month.</li>
+      </ol>
+    </li>
+    <li sid="c-aup"><strong>Acceptable use.</strong> You must not use the service to send spam, to break the law or to attack other people's systems.</li>
+    <li sid="c3"><strong>Your content.</strong> You keep ownership of everything you upload. You give us a licence to host it so that we can provide the service.</li>
+    <li sid="c4"><strong>Cancellation and refunds.</strong> You may cancel at any time. If we end the service without cause, we will refund the unused part of your prepaid fees as described in clause 2(a).</li>
+    <li sid="c5"><strong>Liability.</strong> Nothing in these terms limits liability that cannot be limited by law. Otherwise our total liability is capped at the fees paid in the last 12 months.</li>
+  </ol>
+</article>
+
+--- edit: agent-plain-english
+kind: multi, text-edit
+actor: agent
+note: An AI agent rewrites the payment clause and the cancellation clause in plain English. Most words change, and the clause references are reworded too.
+---
+<article class="terms" sid="terms">
+  <h2 sid="title">Terms of Service</h2>
+  <ol class="clauses" sid="clauses">
+    <li sid="c1"><strong>Using the service.</strong> You must be at least 16 years old. You are responsible for all activity under your account.
+      <ol type="a">
+        <li sid="c1a">Keep your password confidential.</li>
+        <li sid="c1b">Tell us promptly if you suspect unauthorised access.</li>
+      </ol>
+    </li>
+    <li sid="c2"><strong>Payment.</strong> You pay each month in advance. We do not give refunds, apart from the cases in clause 4.
+      <ol type="a">
+        <li sid="c2a">We may change fees on 30 days' written notice.</li>
+        <li sid="c2b">Late payments accrue interest at 1% per month.</li>
+      </ol>
+    </li>
+    <li sid="c3"><strong>Your content.</strong> You keep ownership of everything you upload. You give us a licence to host it so that we can provide the service.</li>
+    <li sid="c4"><strong>Cancellation and refunds.</strong> You can cancel whenever you like. If we stop the service without a good reason, we will pay back the part of your prepaid fees you have not used, as clause 2(a) explains.</li>
+    <li sid="c5"><strong>Liability.</strong> Nothing in these terms limits liability that cannot be limited by law. Otherwise our total liability is capped at the fees paid in the last 12 months.</li>
+  </ol>
+</article>
+
+--- edit: enter-after-age-rule
+kind: split-block
+actor: user
+note: Presses Enter after "16 years old." in clause 1. The second sentence becomes a new clause and takes the lettered sub-clauses with it.
+---
+<article class="terms" sid="terms">
+  <h2 sid="title">Terms of Service</h2>
+  <ol class="clauses" sid="clauses">
+    <li sid="c1"><strong>Using the service.</strong> You must be at least 16 years old.</li>
+    <li sid="c1b-part">You are responsible for all activity under your account.
+      <ol type="a">
+        <li sid="c1a">Keep your password confidential.</li>
+        <li sid="c1b">Tell us promptly if you suspect unauthorised access.</li>
+      </ol>
+    </li>
+    <li sid="c2"><strong>Payment.</strong> Fees are charged monthly in advance and are non-refundable except as stated in clause 4.
+      <ol type="a">
+        <li sid="c2a">We may change fees on 30 days' written notice.</li>
+        <li sid="c2b">Late payments accrue interest at 1% per month.</li>
+      </ol>
+    </li>
+    <li sid="c3"><strong>Your content.</strong> You keep ownership of everything you upload. You give us a licence to host it so that we can provide the service.</li>
+    <li sid="c4"><strong>Cancellation and refunds.</strong> You may cancel at any time. If we end the service without cause, we will refund the unused part of your prepaid fees as described in clause 2(a).</li>
+    <li sid="c5"><strong>Liability.</strong> Nothing in these terms limits liability that cannot be limited by law. Otherwise our total liability is capped at the fees paid in the last 12 months.</li>
+  </ol>
+</article>
+
+--- edit: promote-late-payments
+kind: move-cross-parent
+actor: user
+note: Presses Shift+Tab on the late payment sub-clause. It becomes a clause of its own after clause 2.
+---
+<article class="terms" sid="terms">
+  <h2 sid="title">Terms of Service</h2>
+  <ol class="clauses" sid="clauses">
+    <li sid="c1"><strong>Using the service.</strong> You must be at least 16 years old. You are responsible for all activity under your account.
+      <ol type="a">
+        <li sid="c1a">Keep your password confidential.</li>
+        <li sid="c1b">Tell us promptly if you suspect unauthorised access.</li>
+      </ol>
+    </li>
+    <li sid="c2"><strong>Payment.</strong> Fees are charged monthly in advance and are non-refundable except as stated in clause 4.
+      <ol type="a">
+        <li sid="c2a">We may change fees on 30 days' written notice.</li>
+      </ol>
+    </li>
+    <li sid="c2b">Late payments accrue interest at 1% per month.</li>
+    <li sid="c3"><strong>Your content.</strong> You keep ownership of everything you upload. You give us a licence to host it so that we can provide the service.</li>
+    <li sid="c4"><strong>Cancellation and refunds.</strong> You may cancel at any time. If we end the service without cause, we will refund the unused part of your prepaid fees as described in clause 2(a).</li>
+    <li sid="c5"><strong>Liability.</strong> Nothing in these terms limits liability that cannot be limited by law. Otherwise our total liability is capped at the fees paid in the last 12 months.</li>
+  </ol>
+</article>
+
+--- edit: swap-fee-subclauses
+kind: reorder
+actor: user
+note: Drags the late payments sub-clause above the fee change sub-clause.
+---
+<article class="terms" sid="terms">
+  <h2 sid="title">Terms of Service</h2>
+  <ol class="clauses" sid="clauses">
+    <li sid="c1"><strong>Using the service.</strong> You must be at least 16 years old. You are responsible for all activity under your account.
+      <ol type="a">
+        <li sid="c1a">Keep your password confidential.</li>
+        <li sid="c1b">Tell us promptly if you suspect unauthorised access.</li>
+      </ol>
+    </li>
+    <li sid="c2"><strong>Payment.</strong> Fees are charged monthly in advance and are non-refundable except as stated in clause 4.
+      <ol type="a">
+        <li sid="c2b">Late payments accrue interest at 1% per month.</li>
+        <li sid="c2a">We may change fees on 30 days' written notice.</li>
+      </ol>
+    </li>
+    <li sid="c3"><strong>Your content.</strong> You keep ownership of everything you upload. You give us a licence to host it so that we can provide the service.</li>
+    <li sid="c4"><strong>Cancellation and refunds.</strong> You may cancel at any time. If we end the service without cause, we will refund the unused part of your prepaid fees as described in clause 2(a).</li>
+    <li sid="c5"><strong>Liability.</strong> Nothing in these terms limits liability that cannot be limited by law. Otherwise our total liability is capped at the fees paid in the last 12 months.</li>
+  </ol>
+</article>
+
+--- edit: editor-capitalise-defined-term
+kind: text-edit
+actor: editor
+note: Find and replace turns "the service" into the defined term "the Service" in three clauses.
+---
+<article class="terms" sid="terms">
+  <h2 sid="title">Terms of Service</h2>
+  <ol class="clauses" sid="clauses">
+    <li sid="c1"><strong>Using the Service.</strong> You must be at least 16 years old. You are responsible for all activity under your account.
+      <ol type="a">
+        <li sid="c1a">Keep your password confidential.</li>
+        <li sid="c1b">Tell us promptly if you suspect unauthorised access.</li>
+      </ol>
+    </li>
+    <li sid="c2"><strong>Payment.</strong> Fees are charged monthly in advance and are non-refundable except as stated in clause 4.
+      <ol type="a">
+        <li sid="c2a">We may change fees on 30 days' written notice.</li>
+        <li sid="c2b">Late payments accrue interest at 1% per month.</li>
+      </ol>
+    </li>
+    <li sid="c3"><strong>Your content.</strong> You keep ownership of everything you upload. You give us a licence to host it so that we can provide the Service.</li>
+    <li sid="c4"><strong>Cancellation and refunds.</strong> You may cancel at any time. If we end the Service without cause, we will refund the unused part of your prepaid fees as described in clause 2(a).</li>
+    <li sid="c5"><strong>Liability.</strong> Nothing in these terms limits liability that cannot be limited by law. Otherwise our total liability is capped at the fees paid in the last 12 months.</li>
+  </ol>
+</article>
+
+--- both: swap-fee-subclauses + editor-capitalise-defined-term
+<article class="terms" sid="terms">
+  <h2 sid="title">Terms of Service</h2>
+  <ol class="clauses" sid="clauses">
+    <li sid="c1"><strong>Using the Service.</strong> You must be at least 16 years old. You are responsible for all activity under your account.
+      <ol type="a">
+        <li sid="c1a">Keep your password confidential.</li>
+        <li sid="c1b">Tell us promptly if you suspect unauthorised access.</li>
+      </ol>
+    </li>
+    <li sid="c2"><strong>Payment.</strong> Fees are charged monthly in advance and are non-refundable except as stated in clause 4.
+      <ol type="a">
+        <li sid="c2b">Late payments accrue interest at 1% per month.</li>
+        <li sid="c2a">We may change fees on 30 days' written notice.</li>
+      </ol>
+    </li>
+    <li sid="c3"><strong>Your content.</strong> You keep ownership of everything you upload. You give us a licence to host it so that we can provide the Service.</li>
+    <li sid="c4"><strong>Cancellation and refunds.</strong> You may cancel at any time. If we end the Service without cause, we will refund the unused part of your prepaid fees as described in clause 2(a).</li>
+    <li sid="c5"><strong>Liability.</strong> Nothing in these terms limits liability that cannot be limited by law. Otherwise our total liability is capped at the fees paid in the last 12 months.</li>
+  </ol>
+</article>
+
+=== base: lease-definitions-schedule
+context: A tenancy agreement schedule of definitions written as a definition list with dfn terms, saved compact, with a note below. Two definitions mention the same amount. No ids.
+tags: legal, definition-list, compact, no-whitespace, repeated-text, inline-formatting
+
+--- before
+<section class="lease" sid="lease"><h2 sid="title">Schedule 1: Definitions</h2><dl class="definitions" sid="defs"><dt sid="t-landlord"><dfn>Landlord</dfn></dt><dd sid="d-landlord">means Harbour Row Properties Ltd and its successors in title.</dd><dt sid="t-tenant"><dfn>Tenant</dfn></dt><dd sid="d-tenant">means the person named in the Particulars.</dd><dt sid="t-premises"><dfn>Premises</dfn></dt><dd sid="d-premises">means Flat 4, 12 Quay Street, shown edged red on the Plan, <em>including</em> the internal walls but <em>excluding</em> the structure.</dd><dt sid="t-term"><dfn>Term</dfn></dt><dd sid="d-term">means 12 months beginning on the Start Date.</dd><dt sid="t-start"><dfn>Start Date</dfn></dt><dd sid="d-start">means 1 March 2027.</dd><dt sid="t-rent"><dfn>Rent</dfn></dt><dd sid="d-rent">means £1,150 per calendar month, payable in advance.</dd><dt sid="t-deposit"><dfn>Deposit</dfn></dt><dd sid="d-deposit">means £1,150 held under clause 9.</dd></dl><p class="note" sid="note">Capitalised words have the meanings given above.</p></section>
+
+--- edit: raise-rent
+kind: text-edit
+actor: user
+note: Changes the rent from £1,150 to £1,200. The deposit definition still says £1,150.
+---
+<section class="lease" sid="lease"><h2 sid="title">Schedule 1: Definitions</h2><dl class="definitions" sid="defs"><dt sid="t-landlord"><dfn>Landlord</dfn></dt><dd sid="d-landlord">means Harbour Row Properties Ltd and its successors in title.</dd><dt sid="t-tenant"><dfn>Tenant</dfn></dt><dd sid="d-tenant">means the person named in the Particulars.</dd><dt sid="t-premises"><dfn>Premises</dfn></dt><dd sid="d-premises">means Flat 4, 12 Quay Street, shown edged red on the Plan, <em>including</em> the internal walls but <em>excluding</em> the structure.</dd><dt sid="t-term"><dfn>Term</dfn></dt><dd sid="d-term">means 12 months beginning on the Start Date.</dd><dt sid="t-start"><dfn>Start Date</dfn></dt><dd sid="d-start">means 1 March 2027.</dd><dt sid="t-rent"><dfn>Rent</dfn></dt><dd sid="d-rent">means £1,200 per calendar month, payable in advance.</dd><dt sid="t-deposit"><dfn>Deposit</dfn></dt><dd sid="d-deposit">means £1,150 held under clause 9.</dd></dl><p class="note" sid="note">Capitalised words have the meanings given above.</p></section>
+
+--- edit: add-guarantor-definition
+kind: insert-element
+actor: user
+note: Adds a definition for "Guarantor" after "Tenant". It is a dt and a dd.
+---
+<section class="lease" sid="lease"><h2 sid="title">Schedule 1: Definitions</h2><dl class="definitions" sid="defs"><dt sid="t-landlord"><dfn>Landlord</dfn></dt><dd sid="d-landlord">means Harbour Row Properties Ltd and its successors in title.</dd><dt sid="t-tenant"><dfn>Tenant</dfn></dt><dd sid="d-tenant">means the person named in the Particulars.</dd><dt sid="t-guarantor"><dfn>Guarantor</dfn></dt><dd sid="d-guarantor">means the person who signs the guarantee in Schedule 3.</dd><dt sid="t-premises"><dfn>Premises</dfn></dt><dd sid="d-premises">means Flat 4, 12 Quay Street, shown edged red on the Plan, <em>including</em> the internal walls but <em>excluding</em> the structure.</dd><dt sid="t-term"><dfn>Term</dfn></dt><dd sid="d-term">means 12 months beginning on the Start Date.</dd><dt sid="t-start"><dfn>Start Date</dfn></dt><dd sid="d-start">means 1 March 2027.</dd><dt sid="t-rent"><dfn>Rent</dfn></dt><dd sid="d-rent">means £1,150 per calendar month, payable in advance.</dd><dt sid="t-deposit"><dfn>Deposit</dfn></dt><dd sid="d-deposit">means £1,150 held under clause 9.</dd></dl><p class="note" sid="note">Capitalised words have the meanings given above.</p></section>
+
+--- edit: editor-alphabetical-order
+kind: reorder
+actor: editor
+note: A person sorts the seven definitions alphabetically by term, so every dt and dd pair moves except where the order already fits.
+---
+<section class="lease" sid="lease"><h2 sid="title">Schedule 1: Definitions</h2><dl class="definitions" sid="defs"><dt sid="t-deposit"><dfn>Deposit</dfn></dt><dd sid="d-deposit">means £1,150 held under clause 9.</dd><dt sid="t-landlord"><dfn>Landlord</dfn></dt><dd sid="d-landlord">means Harbour Row Properties Ltd and its successors in title.</dd><dt sid="t-premises"><dfn>Premises</dfn></dt><dd sid="d-premises">means Flat 4, 12 Quay Street, shown edged red on the Plan, <em>including</em> the internal walls but <em>excluding</em> the structure.</dd><dt sid="t-rent"><dfn>Rent</dfn></dt><dd sid="d-rent">means £1,150 per calendar month, payable in advance.</dd><dt sid="t-start"><dfn>Start Date</dfn></dt><dd sid="d-start">means 1 March 2027.</dd><dt sid="t-tenant"><dfn>Tenant</dfn></dt><dd sid="d-tenant">means the person named in the Particulars.</dd><dt sid="t-term"><dfn>Term</dfn></dt><dd sid="d-term">means 12 months beginning on the Start Date.</dd></dl><p class="note" sid="note">Capitalised words have the meanings given above.</p></section>
+
+--- edit: agent-emphasise-defined-terms
+kind: multi, format-inline, insert-element
+actor: agent
+note: An AI agent bolds the defined terms used inside other definitions and turns the clause 9 reference into a link.
+---
+<section class="lease" sid="lease"><h2 sid="title">Schedule 1: Definitions</h2><dl class="definitions" sid="defs"><dt sid="t-landlord"><dfn>Landlord</dfn></dt><dd sid="d-landlord">means Harbour Row Properties Ltd and its successors in title.</dd><dt sid="t-tenant"><dfn>Tenant</dfn></dt><dd sid="d-tenant">means the person named in the <strong>Particulars</strong>.</dd><dt sid="t-premises"><dfn>Premises</dfn></dt><dd sid="d-premises">means Flat 4, 12 Quay Street, shown edged red on the <strong>Plan</strong>, <em>including</em> the internal walls but <em>excluding</em> the structure.</dd><dt sid="t-term"><dfn>Term</dfn></dt><dd sid="d-term">means 12 months beginning on the <strong>Start Date</strong>.</dd><dt sid="t-start"><dfn>Start Date</dfn></dt><dd sid="d-start">means 1 March 2027.</dd><dt sid="t-rent"><dfn>Rent</dfn></dt><dd sid="d-rent">means £1,150 per calendar month, payable in advance.</dd><dt sid="t-deposit"><dfn>Deposit</dfn></dt><dd sid="d-deposit">means £1,150 held under <a href="/lease/clauses#9">clause 9</a>.</dd></dl><p class="note" sid="note">Capitalised words have the meanings given above.</p></section>
+
+--- edit: delete-start-date-definition
+kind: delete-element
+actor: user
+note: Deletes the "Start Date" definition, dt and dd, even though the Term definition still mentions it.
+---
+<section class="lease" sid="lease"><h2 sid="title">Schedule 1: Definitions</h2><dl class="definitions" sid="defs"><dt sid="t-landlord"><dfn>Landlord</dfn></dt><dd sid="d-landlord">means Harbour Row Properties Ltd and its successors in title.</dd><dt sid="t-tenant"><dfn>Tenant</dfn></dt><dd sid="d-tenant">means the person named in the Particulars.</dd><dt sid="t-premises"><dfn>Premises</dfn></dt><dd sid="d-premises">means Flat 4, 12 Quay Street, shown edged red on the Plan, <em>including</em> the internal walls but <em>excluding</em> the structure.</dd><dt sid="t-term"><dfn>Term</dfn></dt><dd sid="d-term">means 12 months beginning on the Start Date.</dd><dt sid="t-rent"><dfn>Rent</dfn></dt><dd sid="d-rent">means £1,150 per calendar month, payable in advance.</dd><dt sid="t-deposit"><dfn>Deposit</dfn></dt><dd sid="d-deposit">means £1,150 held under clause 9.</dd></dl><p class="note" sid="note">Capitalised words have the meanings given above.</p></section>
+
+--- edit: fix-premises-wording
+kind: text-edit
+actor: user
+note: Fixes the wording "shown edged red on the Plan" to "shown edged in red on the Plan".
+---
+<section class="lease" sid="lease"><h2 sid="title">Schedule 1: Definitions</h2><dl class="definitions" sid="defs"><dt sid="t-landlord"><dfn>Landlord</dfn></dt><dd sid="d-landlord">means Harbour Row Properties Ltd and its successors in title.</dd><dt sid="t-tenant"><dfn>Tenant</dfn></dt><dd sid="d-tenant">means the person named in the Particulars.</dd><dt sid="t-premises"><dfn>Premises</dfn></dt><dd sid="d-premises">means Flat 4, 12 Quay Street, shown edged in red on the Plan, <em>including</em> the internal walls but <em>excluding</em> the structure.</dd><dt sid="t-term"><dfn>Term</dfn></dt><dd sid="d-term">means 12 months beginning on the Start Date.</dd><dt sid="t-start"><dfn>Start Date</dfn></dt><dd sid="d-start">means 1 March 2027.</dd><dt sid="t-rent"><dfn>Rent</dfn></dt><dd sid="d-rent">means £1,150 per calendar month, payable in advance.</dd><dt sid="t-deposit"><dfn>Deposit</dfn></dt><dd sid="d-deposit">means £1,150 held under clause 9.</dd></dl><p class="note" sid="note">Capitalised words have the meanings given above.</p></section>
+
+--- both: raise-rent + add-guarantor-definition
+<section class="lease" sid="lease"><h2 sid="title">Schedule 1: Definitions</h2><dl class="definitions" sid="defs"><dt sid="t-landlord"><dfn>Landlord</dfn></dt><dd sid="d-landlord">means Harbour Row Properties Ltd and its successors in title.</dd><dt sid="t-tenant"><dfn>Tenant</dfn></dt><dd sid="d-tenant">means the person named in the Particulars.</dd><dt sid="t-guarantor"><dfn>Guarantor</dfn></dt><dd sid="d-guarantor">means the person who signs the guarantee in Schedule 3.</dd><dt sid="t-premises"><dfn>Premises</dfn></dt><dd sid="d-premises">means Flat 4, 12 Quay Street, shown edged red on the Plan, <em>including</em> the internal walls but <em>excluding</em> the structure.</dd><dt sid="t-term"><dfn>Term</dfn></dt><dd sid="d-term">means 12 months beginning on the Start Date.</dd><dt sid="t-start"><dfn>Start Date</dfn></dt><dd sid="d-start">means 1 March 2027.</dd><dt sid="t-rent"><dfn>Rent</dfn></dt><dd sid="d-rent">means £1,200 per calendar month, payable in advance.</dd><dt sid="t-deposit"><dfn>Deposit</dfn></dt><dd sid="d-deposit">means £1,150 held under clause 9.</dd></dl><p class="note" sid="note">Capitalised words have the meanings given above.</p></section>
+
+=== base: privacy-policy-with-contents
+context: A privacy policy with a table of contents whose links point to section ids. Headings carry typed numbers, and a paragraph links back to another section. Sections and links use ids.
+tags: legal, ids, anchors, derived-values, cross-reference, pretty-printed
+
+--- before
+<article class="policy" sid="policy">
+  <h1 sid="title">Privacy policy</h1>
+  <nav class="toc" sid="toc">
+    <ol>
+      <li sid="toc-collect"><a href="#collect">What we collect</a></li>
+      <li sid="toc-use"><a href="#use">How we use it</a></li>
+      <li sid="toc-rights"><a href="#rights">Your rights</a></li>
+    </ol>
+  </nav>
+  <section id="collect" sid="s-collect">
+    <h2>1. What we collect</h2>
+    <p>We collect your email address, your name, and the pages you visit. We do not collect payment card numbers; our payment provider handles those.</p>
+    <ul>
+      <li sid="col-email">Email address and name, when you register</li>
+      <li sid="col-usage">Pages visited and time on page</li>
+      <li sid="col-device">Browser and device type</li>
+    </ul>
+  </section>
+  <section id="use" sid="s-use">
+    <h2>2. How we use it</h2>
+    <p>We use this information to run your account and to improve the site. We never sell it. See <a href="#rights">your rights</a> for how to opt out.</p>
+  </section>
+  <section id="rights" sid="s-rights">
+    <h2>3. Your rights</h2>
+    <p>You can ask us for a copy of your data or ask us to delete it. Write to <a href="mailto:privacy@example.com">privacy@example.com</a> and we will reply within 30 days.</p>
+  </section>
+</article>
+
+--- edit: add-cookies-section
+kind: insert-element, text-edit
+actor: user
+note: Adds a new "Cookies" section before "Your rights" and a contents entry for it. "Your rights" is renumbered from 3 to 4.
+---
+<article class="policy" sid="policy">
+  <h1 sid="title">Privacy policy</h1>
+  <nav class="toc" sid="toc">
+    <ol>
+      <li sid="toc-collect"><a href="#collect">What we collect</a></li>
+      <li sid="toc-use"><a href="#use">How we use it</a></li>
+      <li sid="toc-cookies"><a href="#cookies">Cookies</a></li>
+      <li sid="toc-rights"><a href="#rights">Your rights</a></li>
+    </ol>
+  </nav>
+  <section id="collect" sid="s-collect">
+    <h2>1. What we collect</h2>
+    <p>We collect your email address, your name, and the pages you visit. We do not collect payment card numbers; our payment provider handles those.</p>
+    <ul>
+      <li sid="col-email">Email address and name, when you register</li>
+      <li sid="col-usage">Pages visited and time on page</li>
+      <li sid="col-device">Browser and device type</li>
+    </ul>
+  </section>
+  <section id="use" sid="s-use">
+    <h2>2. How we use it</h2>
+    <p>We use this information to run your account and to improve the site. We never sell it. See <a href="#rights">your rights</a> for how to opt out.</p>
+  </section>
+  <section id="cookies" sid="s-cookies">
+    <h2>3. Cookies</h2>
+    <p>We use one cookie to keep you signed in. We do not use advertising cookies.</p>
+  </section>
+  <section id="rights" sid="s-rights">
+    <h2>4. Your rights</h2>
+    <p>You can ask us for a copy of your data or ask us to delete it. Write to <a href="mailto:privacy@example.com">privacy@example.com</a> and we will reply within 30 days.</p>
+  </section>
+</article>
+
+--- edit: rights-before-use
+kind: reorder, text-edit
+actor: user
+note: Moves the "Your rights" section above "How we use it" and does the same in the contents list. The two headings swap numbers.
+---
+<article class="policy" sid="policy">
+  <h1 sid="title">Privacy policy</h1>
+  <nav class="toc" sid="toc">
+    <ol>
+      <li sid="toc-collect"><a href="#collect">What we collect</a></li>
+      <li sid="toc-rights"><a href="#rights">Your rights</a></li>
+      <li sid="toc-use"><a href="#use">How we use it</a></li>
+    </ol>
+  </nav>
+  <section id="collect" sid="s-collect">
+    <h2>1. What we collect</h2>
+    <p>We collect your email address, your name, and the pages you visit. We do not collect payment card numbers; our payment provider handles those.</p>
+    <ul>
+      <li sid="col-email">Email address and name, when you register</li>
+      <li sid="col-usage">Pages visited and time on page</li>
+      <li sid="col-device">Browser and device type</li>
+    </ul>
+  </section>
+  <section id="rights" sid="s-rights">
+    <h2>2. Your rights</h2>
+    <p>You can ask us for a copy of your data or ask us to delete it. Write to <a href="mailto:privacy@example.com">privacy@example.com</a> and we will reply within 30 days.</p>
+  </section>
+  <section id="use" sid="s-use">
+    <h2>3. How we use it</h2>
+    <p>We use this information to run your account and to improve the site. We never sell it. See <a href="#rights">your rights</a> for how to opt out.</p>
+  </section>
+</article>
+
+--- edit: shorten-reply-time
+kind: text-edit
+actor: user
+note: Changes the promised reply time from 30 days to 14 days.
+---
+<article class="policy" sid="policy">
+  <h1 sid="title">Privacy policy</h1>
+  <nav class="toc" sid="toc">
+    <ol>
+      <li sid="toc-collect"><a href="#collect">What we collect</a></li>
+      <li sid="toc-use"><a href="#use">How we use it</a></li>
+      <li sid="toc-rights"><a href="#rights">Your rights</a></li>
+    </ol>
+  </nav>
+  <section id="collect" sid="s-collect">
+    <h2>1. What we collect</h2>
+    <p>We collect your email address, your name, and the pages you visit. We do not collect payment card numbers; our payment provider handles those.</p>
+    <ul>
+      <li sid="col-email">Email address and name, when you register</li>
+      <li sid="col-usage">Pages visited and time on page</li>
+      <li sid="col-device">Browser and device type</li>
+    </ul>
+  </section>
+  <section id="use" sid="s-use">
+    <h2>2. How we use it</h2>
+    <p>We use this information to run your account and to improve the site. We never sell it. See <a href="#rights">your rights</a> for how to opt out.</p>
+  </section>
+  <section id="rights" sid="s-rights">
+    <h2>3. Your rights</h2>
+    <p>You can ask us for a copy of your data or ask us to delete it. Write to <a href="mailto:privacy@example.com">privacy@example.com</a> and we will reply within 14 days.</p>
+  </section>
+</article>
+
+--- edit: agent-aria-labels
+kind: multi, attr-change, id-change
+actor: agent
+note: An AI agent labels the contents nav, gives each section heading an id and points the section at it with aria-labelledby.
+---
+<article class="policy" sid="policy">
+  <h1 sid="title">Privacy policy</h1>
+  <nav class="toc" aria-label="Contents" sid="toc">
+    <ol>
+      <li sid="toc-collect"><a href="#collect">What we collect</a></li>
+      <li sid="toc-use"><a href="#use">How we use it</a></li>
+      <li sid="toc-rights"><a href="#rights">Your rights</a></li>
+    </ol>
+  </nav>
+  <section id="collect" aria-labelledby="collect-h" sid="s-collect">
+    <h2 id="collect-h">1. What we collect</h2>
+    <p>We collect your email address, your name, and the pages you visit. We do not collect payment card numbers; our payment provider handles those.</p>
+    <ul>
+      <li sid="col-email">Email address and name, when you register</li>
+      <li sid="col-usage">Pages visited and time on page</li>
+      <li sid="col-device">Browser and device type</li>
+    </ul>
+  </section>
+  <section id="use" aria-labelledby="use-h" sid="s-use">
+    <h2 id="use-h">2. How we use it</h2>
+    <p>We use this information to run your account and to improve the site. We never sell it. See <a href="#rights">your rights</a> for how to opt out.</p>
+  </section>
+  <section id="rights" aria-labelledby="rights-h" sid="s-rights">
+    <h2 id="rights-h">3. Your rights</h2>
+    <p>You can ask us for a copy of your data or ask us to delete it. Write to <a href="mailto:privacy@example.com">privacy@example.com</a> and we will reply within 30 days.</p>
+  </section>
+</article>
+
+--- edit: editor-rename-use-anchor
+kind: id-change, attr-change
+actor: editor
+note: A person renames the anchor "use" to "how-we-use", in the section id and in the contents link.
+---
+<article class="policy" sid="policy">
+  <h1 sid="title">Privacy policy</h1>
+  <nav class="toc" sid="toc">
+    <ol>
+      <li sid="toc-collect"><a href="#collect">What we collect</a></li>
+      <li sid="toc-use"><a href="#how-we-use">How we use it</a></li>
+      <li sid="toc-rights"><a href="#rights">Your rights</a></li>
+    </ol>
+  </nav>
+  <section id="collect" sid="s-collect">
+    <h2>1. What we collect</h2>
+    <p>We collect your email address, your name, and the pages you visit. We do not collect payment card numbers; our payment provider handles those.</p>
+    <ul>
+      <li sid="col-email">Email address and name, when you register</li>
+      <li sid="col-usage">Pages visited and time on page</li>
+      <li sid="col-device">Browser and device type</li>
+    </ul>
+  </section>
+  <section id="how-we-use" sid="s-use">
+    <h2>2. How we use it</h2>
+    <p>We use this information to run your account and to improve the site. We never sell it. See <a href="#rights">your rights</a> for how to opt out.</p>
+  </section>
+  <section id="rights" sid="s-rights">
+    <h2>3. Your rights</h2>
+    <p>You can ask us for a copy of your data or ask us to delete it. Write to <a href="mailto:privacy@example.com">privacy@example.com</a> and we will reply within 30 days.</p>
+  </section>
+</article>
+
+--- edit: delete-device-item
+kind: delete-element
+actor: user
+note: Deletes the bullet "Browser and device type".
+---
+<article class="policy" sid="policy">
+  <h1 sid="title">Privacy policy</h1>
+  <nav class="toc" sid="toc">
+    <ol>
+      <li sid="toc-collect"><a href="#collect">What we collect</a></li>
+      <li sid="toc-use"><a href="#use">How we use it</a></li>
+      <li sid="toc-rights"><a href="#rights">Your rights</a></li>
+    </ol>
+  </nav>
+  <section id="collect" sid="s-collect">
+    <h2>1. What we collect</h2>
+    <p>We collect your email address, your name, and the pages you visit. We do not collect payment card numbers; our payment provider handles those.</p>
+    <ul>
+      <li sid="col-email">Email address and name, when you register</li>
+      <li sid="col-usage">Pages visited and time on page</li>
+    </ul>
+  </section>
+  <section id="use" sid="s-use">
+    <h2>2. How we use it</h2>
+    <p>We use this information to run your account and to improve the site. We never sell it. See <a href="#rights">your rights</a> for how to opt out.</p>
+  </section>
+  <section id="rights" sid="s-rights">
+    <h2>3. Your rights</h2>
+    <p>You can ask us for a copy of your data or ask us to delete it. Write to <a href="mailto:privacy@example.com">privacy@example.com</a> and we will reply within 30 days.</p>
+  </section>
+</article>
+
+--- both: shorten-reply-time + delete-device-item
+<article class="policy" sid="policy">
+  <h1 sid="title">Privacy policy</h1>
+  <nav class="toc" sid="toc">
+    <ol>
+      <li sid="toc-collect"><a href="#collect">What we collect</a></li>
+      <li sid="toc-use"><a href="#use">How we use it</a></li>
+      <li sid="toc-rights"><a href="#rights">Your rights</a></li>
+    </ol>
+  </nav>
+  <section id="collect" sid="s-collect">
+    <h2>1. What we collect</h2>
+    <p>We collect your email address, your name, and the pages you visit. We do not collect payment card numbers; our payment provider handles those.</p>
+    <ul>
+      <li sid="col-email">Email address and name, when you register</li>
+      <li sid="col-usage">Pages visited and time on page</li>
+    </ul>
+  </section>
+  <section id="use" sid="s-use">
+    <h2>2. How we use it</h2>
+    <p>We use this information to run your account and to improve the site. We never sell it. See <a href="#rights">your rights</a> for how to opt out.</p>
+  </section>
+  <section id="rights" sid="s-rights">
+    <h2>3. Your rights</h2>
+    <p>You can ask us for a copy of your data or ask us to delete it. Write to <a href="mailto:privacy@example.com">privacy@example.com</a> and we will reply within 14 days.</p>
+  </section>
+</article>
+
+=== base: employment-key-terms
+context: Key terms of an employment agreement as numbered clauses with bold headings, saved compact. The number 30 appears in two clauses, one as notice and one as pay in place of notice. No ids.
+tags: legal, numbered-clauses, compact, no-whitespace, repeated-text, inline-formatting
+
+--- before
+<div class="contract" sid="contract"><h2 sid="title">Employment agreement, key terms</h2><ol class="terms" sid="terms"><li sid="k-role"><strong>Role.</strong> The Employee will work as Senior Technician at the Leeds depot.</li><li sid="k-hours"><strong>Hours.</strong> Normal hours are 37.5 per week, Monday to Friday.</li><li sid="k-probation"><strong>Probation.</strong> The first <span class="num">6</span> months are a probation period. Either party may end the agreement on <span class="num">7</span> days' written notice during probation.</li><li sid="k-notice"><strong>Notice.</strong> After probation, either party must give <span class="num">30</span> days' written notice. The Employer may pay <span class="num">30</span> days' salary instead of notice.</li><li sid="k-leave"><strong>Leave.</strong> The Employee is entitled to <span class="num">25</span> days' paid holiday per year plus public holidays.</li></ol><p class="sign" sid="sign">Signed for the Employer: ______ Date: ______</p></div>
+
+--- edit: notice-to-60
+kind: text-edit
+actor: user
+note: Changes the notice period from 30 to 60 days in the notice clause. The 30 days of pay in place of notice stays as it was.
+---
+<div class="contract" sid="contract"><h2 sid="title">Employment agreement, key terms</h2><ol class="terms" sid="terms"><li sid="k-role"><strong>Role.</strong> The Employee will work as Senior Technician at the Leeds depot.</li><li sid="k-hours"><strong>Hours.</strong> Normal hours are 37.5 per week, Monday to Friday.</li><li sid="k-probation"><strong>Probation.</strong> The first <span class="num">6</span> months are a probation period. Either party may end the agreement on <span class="num">7</span> days' written notice during probation.</li><li sid="k-notice"><strong>Notice.</strong> After probation, either party must give <span class="num">60</span> days' written notice. The Employer may pay <span class="num">30</span> days' salary instead of notice.</li><li sid="k-leave"><strong>Leave.</strong> The Employee is entitled to <span class="num">25</span> days' paid holiday per year plus public holidays.</li></ol><p class="sign" sid="sign">Signed for the Employer: ______ Date: ______</p></div>
+
+--- edit: agent-plain-wording
+kind: multi, text-edit
+actor: agent
+note: An AI agent rewrites the probation and notice clauses in plain English, keeping the numbers.
+---
+<div class="contract" sid="contract"><h2 sid="title">Employment agreement, key terms</h2><ol class="terms" sid="terms"><li sid="k-role"><strong>Role.</strong> The Employee will work as Senior Technician at the Leeds depot.</li><li sid="k-hours"><strong>Hours.</strong> Normal hours are 37.5 per week, Monday to Friday.</li><li sid="k-probation"><strong>Probation.</strong> For the first <span class="num">6</span> months you are on probation, and during that time either of us can end the agreement by giving <span class="num">7</span> days' written notice.</li><li sid="k-notice"><strong>Notice.</strong> Once probation ends, each of us must give <span class="num">30</span> days' written notice to end the agreement. The Employer may pay <span class="num">30</span> days' salary instead of notice.</li><li sid="k-leave"><strong>Leave.</strong> The Employee is entitled to <span class="num">25</span> days' paid holiday per year plus public holidays.</li></ol><p class="sign" sid="sign">Signed for the Employer: ______ Date: ______</p></div>
+
+--- edit: split-notice-clause
+kind: split-block
+actor: user
+note: Presses Enter between the two sentences of the notice clause. The second sentence becomes a clause of its own without a heading.
+---
+<div class="contract" sid="contract"><h2 sid="title">Employment agreement, key terms</h2><ol class="terms" sid="terms"><li sid="k-role"><strong>Role.</strong> The Employee will work as Senior Technician at the Leeds depot.</li><li sid="k-hours"><strong>Hours.</strong> Normal hours are 37.5 per week, Monday to Friday.</li><li sid="k-probation"><strong>Probation.</strong> The first <span class="num">6</span> months are a probation period. Either party may end the agreement on <span class="num">7</span> days' written notice during probation.</li><li sid="k-notice"><strong>Notice.</strong> After probation, either party must give <span class="num">30</span> days' written notice.</li><li sid="k-notice2">The Employer may pay <span class="num">30</span> days' salary instead of notice.</li><li sid="k-leave"><strong>Leave.</strong> The Employee is entitled to <span class="num">25</span> days' paid holiday per year plus public holidays.</li></ol><p class="sign" sid="sign">Signed for the Employer: ______ Date: ______</p></div>
+
+--- edit: join-notice-into-probation
+kind: join-block
+actor: user
+note: Presses Backspace at the start of the notice clause, which joins it, heading included, onto the end of the probation clause.
+---
+<div class="contract" sid="contract"><h2 sid="title">Employment agreement, key terms</h2><ol class="terms" sid="terms"><li sid="k-role"><strong>Role.</strong> The Employee will work as Senior Technician at the Leeds depot.</li><li sid="k-hours"><strong>Hours.</strong> Normal hours are 37.5 per week, Monday to Friday.</li><li sid="k-probation"><strong>Probation.</strong> The first <span class="num">6</span> months are a probation period. Either party may end the agreement on <span class="num">7</span> days' written notice during probation.<strong>Notice.</strong> After probation, either party must give <span class="num">30</span> days' written notice. The Employer may pay <span class="num">30</span> days' salary instead of notice.</li><li sid="k-leave"><strong>Leave.</strong> The Employee is entitled to <span class="num">25</span> days' paid holiday per year plus public holidays.</li></ol><p class="sign" sid="sign">Signed for the Employer: ______ Date: ______</p></div>
+
+--- edit: add-pension-clause
+kind: insert-element
+actor: user
+note: Adds a "Pension" clause between the notice clause and the leave clause.
+---
+<div class="contract" sid="contract"><h2 sid="title">Employment agreement, key terms</h2><ol class="terms" sid="terms"><li sid="k-role"><strong>Role.</strong> The Employee will work as Senior Technician at the Leeds depot.</li><li sid="k-hours"><strong>Hours.</strong> Normal hours are 37.5 per week, Monday to Friday.</li><li sid="k-probation"><strong>Probation.</strong> The first <span class="num">6</span> months are a probation period. Either party may end the agreement on <span class="num">7</span> days' written notice during probation.</li><li sid="k-notice"><strong>Notice.</strong> After probation, either party must give <span class="num">30</span> days' written notice. The Employer may pay <span class="num">30</span> days' salary instead of notice.</li><li sid="k-pension"><strong>Pension.</strong> The Employer will enrol the Employee in its workplace pension scheme after probation.</li><li sid="k-leave"><strong>Leave.</strong> The Employee is entitled to <span class="num">25</span> days' paid holiday per year plus public holidays.</li></ol><p class="sign" sid="sign">Signed for the Employer: ______ Date: ______</p></div>
+
+--- edit: editor-curly-apostrophes
+kind: text-edit
+actor: editor
+note: A person replaces the straight apostrophe in "days'" with a curly one in all four clauses that have it.
+---
+<div class="contract" sid="contract"><h2 sid="title">Employment agreement, key terms</h2><ol class="terms" sid="terms"><li sid="k-role"><strong>Role.</strong> The Employee will work as Senior Technician at the Leeds depot.</li><li sid="k-hours"><strong>Hours.</strong> Normal hours are 37.5 per week, Monday to Friday.</li><li sid="k-probation"><strong>Probation.</strong> The first <span class="num">6</span> months are a probation period. Either party may end the agreement on <span class="num">7</span> days’ written notice during probation.</li><li sid="k-notice"><strong>Notice.</strong> After probation, either party must give <span class="num">30</span> days’ written notice. The Employer may pay <span class="num">30</span> days’ salary instead of notice.</li><li sid="k-leave"><strong>Leave.</strong> The Employee is entitled to <span class="num">25</span> days’ paid holiday per year plus public holidays.</li></ol><p class="sign" sid="sign">Signed for the Employer: ______ Date: ______</p></div>
+
+--- both: add-pension-clause + editor-curly-apostrophes
+<div class="contract" sid="contract"><h2 sid="title">Employment agreement, key terms</h2><ol class="terms" sid="terms"><li sid="k-role"><strong>Role.</strong> The Employee will work as Senior Technician at the Leeds depot.</li><li sid="k-hours"><strong>Hours.</strong> Normal hours are 37.5 per week, Monday to Friday.</li><li sid="k-probation"><strong>Probation.</strong> The first <span class="num">6</span> months are a probation period. Either party may end the agreement on <span class="num">7</span> days’ written notice during probation.</li><li sid="k-notice"><strong>Notice.</strong> After probation, either party must give <span class="num">30</span> days’ written notice. The Employer may pay <span class="num">30</span> days’ salary instead of notice.</li><li sid="k-pension"><strong>Pension.</strong> The Employer will enrol the Employee in its workplace pension scheme after probation.</li><li sid="k-leave"><strong>Leave.</strong> The Employee is entitled to <span class="num">25</span> days’ paid holiday per year plus public holidays.</li></ol><p class="sign" sid="sign">Signed for the Employer: ______ Date: ______</p></div>
+
+=== base: community-code-of-conduct
+context: A community code of conduct: pledge, expected and unacceptable behaviour as bullet lists with one nested level, and an enforcement section. Two sections refer to others by an italic heading name. No ids.
+tags: legal, policy, nested-lists, cross-reference, repeated-text, pretty-printed
+
+--- before
+<article class="policy" sid="coc">
+  <h2 sid="title">Community code of conduct</h2>
+  <section class="pledge" sid="pledge">
+    <h3>Our pledge</h3>
+    <p>We want everyone to feel welcome. This applies to every space we run, including the forum, the chat and in-person events.</p>
+  </section>
+  <section class="standards" sid="standards">
+    <h3>Expected behaviour</h3>
+    <ul>
+      <li sid="e-respect">Be respectful of differing views and experiences.
+        <ul>
+          <li sid="e-respect-1">Give feedback kindly and accept it gracefully.</li>
+          <li sid="e-respect-2">Use the name and pronouns a person asks for.</li>
+        </ul>
+      </li>
+      <li sid="e-focus">Focus on what is best for the community.</li>
+      <li sid="e-listen">Listen before you reply.</li>
+    </ul>
+  </section>
+  <section class="unacceptable" sid="unacceptable">
+    <h3>Unacceptable behaviour</h3>
+    <ul>
+      <li sid="u-harass">Harassment, insults or demeaning comments.</li>
+      <li sid="u-doxx">Publishing private information without permission.</li>
+      <li sid="u-spam">Spam and unwanted promotion. Repeated offences are handled under <em>Enforcement</em> below.</li>
+    </ul>
+  </section>
+  <section class="enforcement" sid="enforcement">
+    <h3>Enforcement</h3>
+    <p>Report problems to <a href="mailto:team@example.org">team@example.org</a>. A moderator will reply within two working days. Behaviour listed under <em>Unacceptable behaviour</em> may lead to removal from the community.</p>
+  </section>
+</article>
+
+--- edit: rename-enforcement-heading
+kind: text-edit
+actor: user
+note: Retypes the heading "Enforcement" as "How we enforce this". The italic reference to it in the section above is left as it was.
+---
+<article class="policy" sid="coc">
+  <h2 sid="title">Community code of conduct</h2>
+  <section class="pledge" sid="pledge">
+    <h3>Our pledge</h3>
+    <p>We want everyone to feel welcome. This applies to every space we run, including the forum, the chat and in-person events.</p>
+  </section>
+  <section class="standards" sid="standards">
+    <h3>Expected behaviour</h3>
+    <ul>
+      <li sid="e-respect">Be respectful of differing views and experiences.
+        <ul>
+          <li sid="e-respect-1">Give feedback kindly and accept it gracefully.</li>
+          <li sid="e-respect-2">Use the name and pronouns a person asks for.</li>
+        </ul>
+      </li>
+      <li sid="e-focus">Focus on what is best for the community.</li>
+      <li sid="e-listen">Listen before you reply.</li>
+    </ul>
+  </section>
+  <section class="unacceptable" sid="unacceptable">
+    <h3>Unacceptable behaviour</h3>
+    <ul>
+      <li sid="u-harass">Harassment, insults or demeaning comments.</li>
+      <li sid="u-doxx">Publishing private information without permission.</li>
+      <li sid="u-spam">Spam and unwanted promotion. Repeated offences are handled under <em>Enforcement</em> below.</li>
+    </ul>
+  </section>
+  <section class="enforcement" sid="enforcement">
+    <h3>How we enforce this</h3>
+    <p>Report problems to <a href="mailto:team@example.org">team@example.org</a>. A moderator will reply within two working days. Behaviour listed under <em>Unacceptable behaviour</em> may lead to removal from the community.</p>
+  </section>
+</article>
+
+--- edit: agent-rename-sections-consistently
+kind: multi, text-edit
+actor: agent
+note: An AI agent renames two section headings and updates the italic cross-references to match: "Enforcement" becomes "Enforcement and reporting" and "Unacceptable behaviour" becomes "Unacceptable conduct".
+---
+<article class="policy" sid="coc">
+  <h2 sid="title">Community code of conduct</h2>
+  <section class="pledge" sid="pledge">
+    <h3>Our pledge</h3>
+    <p>We want everyone to feel welcome. This applies to every space we run, including the forum, the chat and in-person events.</p>
+  </section>
+  <section class="standards" sid="standards">
+    <h3>Expected behaviour</h3>
+    <ul>
+      <li sid="e-respect">Be respectful of differing views and experiences.
+        <ul>
+          <li sid="e-respect-1">Give feedback kindly and accept it gracefully.</li>
+          <li sid="e-respect-2">Use the name and pronouns a person asks for.</li>
+        </ul>
+      </li>
+      <li sid="e-focus">Focus on what is best for the community.</li>
+      <li sid="e-listen">Listen before you reply.</li>
+    </ul>
+  </section>
+  <section class="unacceptable" sid="unacceptable">
+    <h3>Unacceptable conduct</h3>
+    <ul>
+      <li sid="u-harass">Harassment, insults or demeaning comments.</li>
+      <li sid="u-doxx">Publishing private information without permission.</li>
+      <li sid="u-spam">Spam and unwanted promotion. Repeated offences are handled under <em>Enforcement and reporting</em> below.</li>
+    </ul>
+  </section>
+  <section class="enforcement" sid="enforcement">
+    <h3>Enforcement and reporting</h3>
+    <p>Report problems to <a href="mailto:team@example.org">team@example.org</a>. A moderator will reply within two working days. Behaviour listed under <em>Unacceptable conduct</em> may lead to removal from the community.</p>
+  </section>
+</article>
+
+--- edit: move-listen-first
+kind: reorder
+actor: user
+note: Drags "Listen before you reply." to the top of the expected behaviour list.
+---
+<article class="policy" sid="coc">
+  <h2 sid="title">Community code of conduct</h2>
+  <section class="pledge" sid="pledge">
+    <h3>Our pledge</h3>
+    <p>We want everyone to feel welcome. This applies to every space we run, including the forum, the chat and in-person events.</p>
+  </section>
+  <section class="standards" sid="standards">
+    <h3>Expected behaviour</h3>
+    <ul>
+      <li sid="e-listen">Listen before you reply.</li>
+      <li sid="e-respect">Be respectful of differing views and experiences.
+        <ul>
+          <li sid="e-respect-1">Give feedback kindly and accept it gracefully.</li>
+          <li sid="e-respect-2">Use the name and pronouns a person asks for.</li>
+        </ul>
+      </li>
+      <li sid="e-focus">Focus on what is best for the community.</li>
+    </ul>
+  </section>
+  <section class="unacceptable" sid="unacceptable">
+    <h3>Unacceptable behaviour</h3>
+    <ul>
+      <li sid="u-harass">Harassment, insults or demeaning comments.</li>
+      <li sid="u-doxx">Publishing private information without permission.</li>
+      <li sid="u-spam">Spam and unwanted promotion. Repeated offences are handled under <em>Enforcement</em> below.</li>
+    </ul>
+  </section>
+  <section class="enforcement" sid="enforcement">
+    <h3>Enforcement</h3>
+    <p>Report problems to <a href="mailto:team@example.org">team@example.org</a>. A moderator will reply within two working days. Behaviour listed under <em>Unacceptable behaviour</em> may lead to removal from the community.</p>
+  </section>
+</article>
+
+--- edit: outdent-pronouns
+kind: move-cross-parent
+actor: user
+note: Presses Shift+Tab on the pronouns bullet. It leaves the nested list and becomes a top-level bullet after "Be respectful".
+---
+<article class="policy" sid="coc">
+  <h2 sid="title">Community code of conduct</h2>
+  <section class="pledge" sid="pledge">
+    <h3>Our pledge</h3>
+    <p>We want everyone to feel welcome. This applies to every space we run, including the forum, the chat and in-person events.</p>
+  </section>
+  <section class="standards" sid="standards">
+    <h3>Expected behaviour</h3>
+    <ul>
+      <li sid="e-respect">Be respectful of differing views and experiences.
+        <ul>
+          <li sid="e-respect-1">Give feedback kindly and accept it gracefully.</li>
+        </ul>
+      </li>
+      <li sid="e-respect-2">Use the name and pronouns a person asks for.</li>
+      <li sid="e-focus">Focus on what is best for the community.</li>
+      <li sid="e-listen">Listen before you reply.</li>
+    </ul>
+  </section>
+  <section class="unacceptable" sid="unacceptable">
+    <h3>Unacceptable behaviour</h3>
+    <ul>
+      <li sid="u-harass">Harassment, insults or demeaning comments.</li>
+      <li sid="u-doxx">Publishing private information without permission.</li>
+      <li sid="u-spam">Spam and unwanted promotion. Repeated offences are handled under <em>Enforcement</em> below.</li>
+    </ul>
+  </section>
+  <section class="enforcement" sid="enforcement">
+    <h3>Enforcement</h3>
+    <p>Report problems to <a href="mailto:team@example.org">team@example.org</a>. A moderator will reply within two working days. Behaviour listed under <em>Unacceptable behaviour</em> may lead to removal from the community.</p>
+  </section>
+</article>
+
+--- edit: editor-american-spelling
+kind: text-edit
+actor: editor
+note: Find and replace turns lowercase "behaviour" into "behavior" in two headings and in the cross-reference. The capital "Behaviour" at the start of a sentence in the enforcement paragraph is missed.
+---
+<article class="policy" sid="coc">
+  <h2 sid="title">Community code of conduct</h2>
+  <section class="pledge" sid="pledge">
+    <h3>Our pledge</h3>
+    <p>We want everyone to feel welcome. This applies to every space we run, including the forum, the chat and in-person events.</p>
+  </section>
+  <section class="standards" sid="standards">
+    <h3>Expected behavior</h3>
+    <ul>
+      <li sid="e-respect">Be respectful of differing views and experiences.
+        <ul>
+          <li sid="e-respect-1">Give feedback kindly and accept it gracefully.</li>
+          <li sid="e-respect-2">Use the name and pronouns a person asks for.</li>
+        </ul>
+      </li>
+      <li sid="e-focus">Focus on what is best for the community.</li>
+      <li sid="e-listen">Listen before you reply.</li>
+    </ul>
+  </section>
+  <section class="unacceptable" sid="unacceptable">
+    <h3>Unacceptable behavior</h3>
+    <ul>
+      <li sid="u-harass">Harassment, insults or demeaning comments.</li>
+      <li sid="u-doxx">Publishing private information without permission.</li>
+      <li sid="u-spam">Spam and unwanted promotion. Repeated offences are handled under <em>Enforcement</em> below.</li>
+    </ul>
+  </section>
+  <section class="enforcement" sid="enforcement">
+    <h3>Enforcement</h3>
+    <p>Report problems to <a href="mailto:team@example.org">team@example.org</a>. A moderator will reply within two working days. Behaviour listed under <em>Unacceptable behavior</em> may lead to removal from the community.</p>
+  </section>
+</article>
+
+--- edit: add-in-person-contact
+kind: text-insert
+actor: user
+note: Types a sentence after "two working days.": "You can also tell any moderator in person at an event."
+---
+<article class="policy" sid="coc">
+  <h2 sid="title">Community code of conduct</h2>
+  <section class="pledge" sid="pledge">
+    <h3>Our pledge</h3>
+    <p>We want everyone to feel welcome. This applies to every space we run, including the forum, the chat and in-person events.</p>
+  </section>
+  <section class="standards" sid="standards">
+    <h3>Expected behaviour</h3>
+    <ul>
+      <li sid="e-respect">Be respectful of differing views and experiences.
+        <ul>
+          <li sid="e-respect-1">Give feedback kindly and accept it gracefully.</li>
+          <li sid="e-respect-2">Use the name and pronouns a person asks for.</li>
+        </ul>
+      </li>
+      <li sid="e-focus">Focus on what is best for the community.</li>
+      <li sid="e-listen">Listen before you reply.</li>
+    </ul>
+  </section>
+  <section class="unacceptable" sid="unacceptable">
+    <h3>Unacceptable behaviour</h3>
+    <ul>
+      <li sid="u-harass">Harassment, insults or demeaning comments.</li>
+      <li sid="u-doxx">Publishing private information without permission.</li>
+      <li sid="u-spam">Spam and unwanted promotion. Repeated offences are handled under <em>Enforcement</em> below.</li>
+    </ul>
+  </section>
+  <section class="enforcement" sid="enforcement">
+    <h3>Enforcement</h3>
+    <p>Report problems to <a href="mailto:team@example.org">team@example.org</a>. A moderator will reply within two working days. You can also tell any moderator in person at an event. Behaviour listed under <em>Unacceptable behaviour</em> may lead to removal from the community.</p>
+  </section>
+</article>
+
+--- both: move-listen-first + add-in-person-contact
+<article class="policy" sid="coc">
+  <h2 sid="title">Community code of conduct</h2>
+  <section class="pledge" sid="pledge">
+    <h3>Our pledge</h3>
+    <p>We want everyone to feel welcome. This applies to every space we run, including the forum, the chat and in-person events.</p>
+  </section>
+  <section class="standards" sid="standards">
+    <h3>Expected behaviour</h3>
+    <ul>
+      <li sid="e-listen">Listen before you reply.</li>
+      <li sid="e-respect">Be respectful of differing views and experiences.
+        <ul>
+          <li sid="e-respect-1">Give feedback kindly and accept it gracefully.</li>
+          <li sid="e-respect-2">Use the name and pronouns a person asks for.</li>
+        </ul>
+      </li>
+      <li sid="e-focus">Focus on what is best for the community.</li>
+    </ul>
+  </section>
+  <section class="unacceptable" sid="unacceptable">
+    <h3>Unacceptable behaviour</h3>
+    <ul>
+      <li sid="u-harass">Harassment, insults or demeaning comments.</li>
+      <li sid="u-doxx">Publishing private information without permission.</li>
+      <li sid="u-spam">Spam and unwanted promotion. Repeated offences are handled under <em>Enforcement</em> below.</li>
+    </ul>
+  </section>
+  <section class="enforcement" sid="enforcement">
+    <h3>Enforcement</h3>
+    <p>Report problems to <a href="mailto:team@example.org">team@example.org</a>. A moderator will reply within two working days. You can also tell any moderator in person at an event. Behaviour listed under <em>Unacceptable behaviour</em> may lead to removal from the community.</p>
+  </section>
+</article>
+

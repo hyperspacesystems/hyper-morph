@@ -55,11 +55,13 @@ export interface CommonOptions {
   remoteWins?: (el: Element, isRoot: boolean) => boolean;
   /** Attributes left out of the merge and of every report. While attributes are applied, `merged` is the element the live one is becoming. */
   ignoreAttribute?: (el: Element, name: string, merged?: Element) => boolean;
-  /** How a shared attribute merges when both sides changed it: "tokens" merges it as a three-way set of whitespace-separated tokens, "max" takes the larger of two numbers. Nothing keeps today's conflict. */
+  /** How a shared attribute merges when both sides changed it: "tokens" merges it as a three-way set of whitespace-separated tokens, "max" takes the larger of two numbers, "words" merges it word by word, "json" key by key, "whole" keeps it one value (no guess). Nothing leaves it to the engine's guesses. */
   attributeMerge?: (
     el: Element,
     name: string,
-  ) => "tokens" | "max" | null | undefined;
+  ) => "tokens" | "max" | "words" | "json" | "whole" | null | undefined;
+  /** The engine's guesses: one active member of a group of siblings, prose attributes merged by words, JSON in data attributes merged by key. false turns all off; an object turns off the ones set to false. Default true. A merge-literal attribute in the page turns them off for its subtree. */
+  guess?: boolean | { oneOfMany?: boolean; json?: boolean; words?: boolean };
   /** The element merges, but its live children are never touched. Pass merge inputs in which it is empty. */
   opaque?: (el: Element) => boolean;
   /** Resolution for overlapping edits. "both" is text only. Default "remote". */
@@ -87,6 +89,8 @@ export interface CommonOptions {
   hooks?: Hooks;
   /** Called with the merged document before any live mutation. */
   beforeApply?: (mergedDoc: Document) => void;
+  /** Check the merge result against the three inputs and report the verdict in `report.check`; it never changes the result. Default true. `merge3` runs no check. */
+  check?: boolean;
 }
 
 export interface LineageOptions {
@@ -161,6 +165,16 @@ export type Decision =
       node: Text | Element | null;
       source: Side;
       applied: boolean;
+      /**
+       * Set when one side's change was given up without a conflict:
+       * "single-value", two different values typed over one number, date or
+       * time (base, local, remote and resolved hold the values).
+       */
+      detail?: "single-value";
+      base?: string;
+      local?: string;
+      remote?: string;
+      resolved?: string;
     }
   | {
       kind: "attr";
@@ -168,9 +182,47 @@ export type Decision =
       name: string;
       source: Side;
       applied: boolean;
+      /**
+       * "one-of-many": the two sides gave one state of a group (the checked
+       * radio, the selected option, an "active" class) to different
+       * members; the member whose text, then markup, sorts later keeps it,
+       * the same in every tab. "single-value": two
+       * values typed over one number inside an attribute merged by words.
+       */
+      detail?: "one-of-many" | "single-value";
+      base?: string;
+      local?: string;
+      remote?: string;
+      resolved?: string;
     }
-  | { kind: "insert"; el: Element | null; source: Side; applied: boolean }
-  | { kind: "remove"; source: Side; applied: boolean; base: Element }
+  | {
+      kind: "insert";
+      el: Element | null;
+      source: Side;
+      applied: boolean;
+      /**
+       * "kept-beside-rebuild": the other side rebuilt this element (a list
+       * redone as a table) and the edit could not be carried into the new
+       * structure, so what the side added or changed stays directly after
+       * it; `base` is the element that was rebuilt.
+       */
+      detail?: "kept-beside-rebuild";
+      base?: Element;
+    }
+  | {
+      kind: "remove";
+      source: Side;
+      applied: boolean;
+      base: Element;
+      /**
+       * "delete-beats-bulk-change": the other side changed every sibling of
+       * this element alike (a column added to each row) and typed nothing
+       * new in this one, so the delete stands; `edited` is that side's
+       * version, whose added content is dropped with it.
+       */
+      detail?: "delete-beats-bulk-change";
+      edited?: Element;
+    }
   | { kind: "move"; el: Element | null; source: Side; applied: boolean };
 
 export type StructureDetail =
@@ -356,6 +408,22 @@ export interface MergeStats {
   fastPathFallback: FastPathBail | null;
 }
 
+export interface CheckFailure {
+  kind: "lost" | "extra" | "duplicate-id" | "several-chosen" | "clean-differs";
+  what: "word" | "element" | "attribute" | "id" | "choice" | "page";
+  /** How many distinct words, elements, attribute values, ids or groups failed. */
+  count: number;
+}
+
+export interface CheckReport {
+  /** False when the merged result holds content no correct merge could hold. */
+  ok: boolean;
+  /** Milliseconds the check took. */
+  ms: number;
+  /** One entry per kind and what: counts only, never page content. */
+  failures: CheckFailure[];
+}
+
 export interface MergeReport {
   /** What apply did to the live DOM, in order. */
   applied: Applied[];
@@ -372,6 +440,8 @@ export interface MergeReport {
   replaced: Node[];
   /** Per-apply counters: numbers only, never content. */
   stats: MergeStats;
+  /** The result check, present when the `check` option is on (the default). */
+  check?: CheckReport;
   /** Present only when `lineage` was requested; it locates protection and never authorizes a recovery write. */
   lineage?: ElementLineage;
 }

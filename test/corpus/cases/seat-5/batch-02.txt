@@ -1,0 +1,1076 @@
+=== base: pi-backup-guide-pre-blocks
+context: A how-to page for nightly Raspberry Pi backups with three multi-line shell code blocks.
+tags: pre-whitespace, code-blocks, pretty-printed, nested-lists
+
+--- before
+<article class="guide">
+  <h1>Nightly backups to a USB drive</h1>
+  <ol class="steps">
+    <li class="step" sid="mount">
+      <h2>Mount the drive</h2>
+      <p>Find the drive's UUID, then add it to <code>/etc/fstab</code> so it mounts on boot.</p>
+      <pre class="shell" sid="mount-cmd"><code>sudo blkid /dev/sda1
+echo 'UUID=4f2a-91c3 /mnt/backup ext4 defaults,nofail 0 2' | sudo tee -a /etc/fstab
+sudo mount -a</code></pre>
+    </li>
+    <li class="step" sid="script">
+      <h2>Write the script</h2>
+      <p>Save this as <code>~/bin/nightly.sh</code> and make it executable.</p>
+      <pre class="shell" sid="script-cmd"><code>#!/bin/sh
+set -eu
+rsync -a --delete \
+    --exclude '.cache/' \
+    /home/pi/ /mnt/backup/pi/</code></pre>
+    </li>
+    <li class="step" sid="cron">
+      <h2>Schedule it</h2>
+      <p>Run <code>crontab -e</code> and add one line:</p>
+      <pre class="shell" sid="cron-cmd"><code>15 3 * * * /home/pi/bin/nightly.sh &gt;&gt; /home/pi/backup.log 2&gt;&amp;1</code></pre>
+    </li>
+  </ol>
+  <p class="aside" sid="aside">Check <code>backup.log</code> after the first night.</p>
+</article>
+
+--- edit: editor-reindents-four-spaces
+kind: reformat
+actor: editor
+note: A formatter re-indents the file from two spaces to four and correctly leaves the text inside each pre block alone.
+---
+<article class="guide">
+    <h1>Nightly backups to a USB drive</h1>
+    <ol class="steps">
+        <li class="step" sid="mount">
+            <h2>Mount the drive</h2>
+            <p>Find the drive's UUID, then add it to <code>/etc/fstab</code> so it mounts on boot.</p>
+            <pre class="shell" sid="mount-cmd"><code>sudo blkid /dev/sda1
+echo 'UUID=4f2a-91c3 /mnt/backup ext4 defaults,nofail 0 2' | sudo tee -a /etc/fstab
+sudo mount -a</code></pre>
+        </li>
+        <li class="step" sid="script">
+            <h2>Write the script</h2>
+            <p>Save this as <code>~/bin/nightly.sh</code> and make it executable.</p>
+            <pre class="shell" sid="script-cmd"><code>#!/bin/sh
+set -eu
+rsync -a --delete \
+    --exclude '.cache/' \
+    /home/pi/ /mnt/backup/pi/</code></pre>
+        </li>
+        <li class="step" sid="cron">
+            <h2>Schedule it</h2>
+            <p>Run <code>crontab -e</code> and add one line:</p>
+            <pre class="shell" sid="cron-cmd"><code>15 3 * * * /home/pi/bin/nightly.sh &gt;&gt; /home/pi/backup.log 2&gt;&amp;1</code></pre>
+        </li>
+    </ol>
+    <p class="aside" sid="aside">Check <code>backup.log</code> after the first night.</p>
+</article>
+
+--- edit: agent-indents-code-blocks
+kind: reformat, text-edit
+actor: agent
+note: An agent tidies the file and also indents the commands inside each pre block to line up with the markup, which changes the real content of every code block.
+---
+<article class="guide">
+  <h1>Nightly backups to a USB drive</h1>
+  <ol class="steps">
+    <li class="step" sid="mount">
+      <h2>Mount the drive</h2>
+      <p>Find the drive's UUID, then add it to <code>/etc/fstab</code> so it mounts on boot.</p>
+      <pre class="shell" sid="mount-cmd"><code>
+        sudo blkid /dev/sda1
+        echo 'UUID=4f2a-91c3 /mnt/backup ext4 defaults,nofail 0 2' | sudo tee -a /etc/fstab
+        sudo mount -a
+      </code></pre>
+    </li>
+    <li class="step" sid="script">
+      <h2>Write the script</h2>
+      <p>Save this as <code>~/bin/nightly.sh</code> and make it executable.</p>
+      <pre class="shell" sid="script-cmd"><code>
+        #!/bin/sh
+        set -eu
+        rsync -a --delete \
+          --exclude '.cache/' \
+          /home/pi/ /mnt/backup/pi/
+      </code></pre>
+    </li>
+    <li class="step" sid="cron">
+      <h2>Schedule it</h2>
+      <p>Run <code>crontab -e</code> and add one line:</p>
+      <pre class="shell" sid="cron-cmd"><code>
+        15 3 * * * /home/pi/bin/nightly.sh &gt;&gt; /home/pi/backup.log 2&gt;&amp;1
+      </code></pre>
+    </li>
+  </ol>
+  <p class="aside" sid="aside">Check <code>backup.log</code> after the first night.</p>
+</article>
+
+--- edit: user-fixes-uuid
+kind: text-edit
+actor: user
+note: The author fixes one character of the UUID inside the first code block.
+---
+<article class="guide">
+  <h1>Nightly backups to a USB drive</h1>
+  <ol class="steps">
+    <li class="step" sid="mount">
+      <h2>Mount the drive</h2>
+      <p>Find the drive's UUID, then add it to <code>/etc/fstab</code> so it mounts on boot.</p>
+      <pre class="shell" sid="mount-cmd"><code>sudo blkid /dev/sda1
+echo 'UUID=4f2a-91c7 /mnt/backup ext4 defaults,nofail 0 2' | sudo tee -a /etc/fstab
+sudo mount -a</code></pre>
+    </li>
+    <li class="step" sid="script">
+      <h2>Write the script</h2>
+      <p>Save this as <code>~/bin/nightly.sh</code> and make it executable.</p>
+      <pre class="shell" sid="script-cmd"><code>#!/bin/sh
+set -eu
+rsync -a --delete \
+    --exclude '.cache/' \
+    /home/pi/ /mnt/backup/pi/</code></pre>
+    </li>
+    <li class="step" sid="cron">
+      <h2>Schedule it</h2>
+      <p>Run <code>crontab -e</code> and add one line:</p>
+      <pre class="shell" sid="cron-cmd"><code>15 3 * * * /home/pi/bin/nightly.sh &gt;&gt; /home/pi/backup.log 2&gt;&amp;1</code></pre>
+    </li>
+  </ol>
+  <p class="aside" sid="aside">Check <code>backup.log</code> after the first night.</p>
+</article>
+
+--- edit: user-adds-restore-step
+kind: insert-element
+actor: user
+note: The author clicks Add step after the last step and fills in a restore test.
+---
+<article class="guide">
+  <h1>Nightly backups to a USB drive</h1>
+  <ol class="steps">
+    <li class="step" sid="mount">
+      <h2>Mount the drive</h2>
+      <p>Find the drive's UUID, then add it to <code>/etc/fstab</code> so it mounts on boot.</p>
+      <pre class="shell" sid="mount-cmd"><code>sudo blkid /dev/sda1
+echo 'UUID=4f2a-91c3 /mnt/backup ext4 defaults,nofail 0 2' | sudo tee -a /etc/fstab
+sudo mount -a</code></pre>
+    </li>
+    <li class="step" sid="script">
+      <h2>Write the script</h2>
+      <p>Save this as <code>~/bin/nightly.sh</code> and make it executable.</p>
+      <pre class="shell" sid="script-cmd"><code>#!/bin/sh
+set -eu
+rsync -a --delete \
+    --exclude '.cache/' \
+    /home/pi/ /mnt/backup/pi/</code></pre>
+    </li>
+    <li class="step" sid="cron">
+      <h2>Schedule it</h2>
+      <p>Run <code>crontab -e</code> and add one line:</p>
+      <pre class="shell" sid="cron-cmd"><code>15 3 * * * /home/pi/bin/nightly.sh &gt;&gt; /home/pi/backup.log 2&gt;&amp;1</code></pre>
+    </li>
+    <li class="step" sid="restore">
+      <h2>Test a restore</h2>
+      <p>Once a month, copy one folder back and compare.</p>
+      <pre class="shell" sid="restore-cmd"><code>rsync -an /mnt/backup/pi/Documents/ /tmp/restore-test/</code></pre>
+    </li>
+  </ol>
+  <p class="aside" sid="aside">Check <code>backup.log</code> after the first night.</p>
+</article>
+
+--- edit: editor-adds-exclude-line
+kind: text-insert
+actor: editor
+note: Someone adds one more --exclude line inside the script code block, keeping its four-space continuation indent.
+---
+<article class="guide">
+  <h1>Nightly backups to a USB drive</h1>
+  <ol class="steps">
+    <li class="step" sid="mount">
+      <h2>Mount the drive</h2>
+      <p>Find the drive's UUID, then add it to <code>/etc/fstab</code> so it mounts on boot.</p>
+      <pre class="shell" sid="mount-cmd"><code>sudo blkid /dev/sda1
+echo 'UUID=4f2a-91c3 /mnt/backup ext4 defaults,nofail 0 2' | sudo tee -a /etc/fstab
+sudo mount -a</code></pre>
+    </li>
+    <li class="step" sid="script">
+      <h2>Write the script</h2>
+      <p>Save this as <code>~/bin/nightly.sh</code> and make it executable.</p>
+      <pre class="shell" sid="script-cmd"><code>#!/bin/sh
+set -eu
+rsync -a --delete \
+    --exclude '.cache/' \
+    --exclude 'Downloads/' \
+    /home/pi/ /mnt/backup/pi/</code></pre>
+    </li>
+    <li class="step" sid="cron">
+      <h2>Schedule it</h2>
+      <p>Run <code>crontab -e</code> and add one line:</p>
+      <pre class="shell" sid="cron-cmd"><code>15 3 * * * /home/pi/bin/nightly.sh &gt;&gt; /home/pi/backup.log 2&gt;&amp;1</code></pre>
+    </li>
+  </ol>
+  <p class="aside" sid="aside">Check <code>backup.log</code> after the first night.</p>
+</article>
+
+--- edit: app-wraps-code-with-copy-buttons
+kind: wrap, insert-element
+actor: app
+note: The docs script wraps every pre block in a div and adds a Copy button after it.
+---
+<article class="guide">
+  <h1>Nightly backups to a USB drive</h1>
+  <ol class="steps">
+    <li class="step" sid="mount">
+      <h2>Mount the drive</h2>
+      <p>Find the drive's UUID, then add it to <code>/etc/fstab</code> so it mounts on boot.</p>
+      <div class="code-block"><pre class="shell" sid="mount-cmd"><code>sudo blkid /dev/sda1
+echo 'UUID=4f2a-91c3 /mnt/backup ext4 defaults,nofail 0 2' | sudo tee -a /etc/fstab
+sudo mount -a</code></pre><button class="copy" type="button">Copy</button></div>
+    </li>
+    <li class="step" sid="script">
+      <h2>Write the script</h2>
+      <p>Save this as <code>~/bin/nightly.sh</code> and make it executable.</p>
+      <div class="code-block"><pre class="shell" sid="script-cmd"><code>#!/bin/sh
+set -eu
+rsync -a --delete \
+    --exclude '.cache/' \
+    /home/pi/ /mnt/backup/pi/</code></pre><button class="copy" type="button">Copy</button></div>
+    </li>
+    <li class="step" sid="cron">
+      <h2>Schedule it</h2>
+      <p>Run <code>crontab -e</code> and add one line:</p>
+      <div class="code-block"><pre class="shell" sid="cron-cmd"><code>15 3 * * * /home/pi/bin/nightly.sh &gt;&gt; /home/pi/backup.log 2&gt;&amp;1</code></pre><button class="copy" type="button">Copy</button></div>
+    </li>
+  </ol>
+  <p class="aside" sid="aside">Check <code>backup.log</code> after the first night.</p>
+</article>
+
+--- both: editor-reindents-four-spaces + user-fixes-uuid
+<article class="guide">
+    <h1>Nightly backups to a USB drive</h1>
+    <ol class="steps">
+        <li class="step" sid="mount">
+            <h2>Mount the drive</h2>
+            <p>Find the drive's UUID, then add it to <code>/etc/fstab</code> so it mounts on boot.</p>
+            <pre class="shell" sid="mount-cmd"><code>sudo blkid /dev/sda1
+echo 'UUID=4f2a-91c7 /mnt/backup ext4 defaults,nofail 0 2' | sudo tee -a /etc/fstab
+sudo mount -a</code></pre>
+        </li>
+        <li class="step" sid="script">
+            <h2>Write the script</h2>
+            <p>Save this as <code>~/bin/nightly.sh</code> and make it executable.</p>
+            <pre class="shell" sid="script-cmd"><code>#!/bin/sh
+set -eu
+rsync -a --delete \
+    --exclude '.cache/' \
+    /home/pi/ /mnt/backup/pi/</code></pre>
+        </li>
+        <li class="step" sid="cron">
+            <h2>Schedule it</h2>
+            <p>Run <code>crontab -e</code> and add one line:</p>
+            <pre class="shell" sid="cron-cmd"><code>15 3 * * * /home/pi/bin/nightly.sh &gt;&gt; /home/pi/backup.log 2&gt;&amp;1</code></pre>
+        </li>
+    </ol>
+    <p class="aside" sid="aside">Check <code>backup.log</code> after the first night.</p>
+</article>
+
+=== base: print-order-form-textarea-whitespace
+context: An order form for a print shop with radio chips, a copies field and a multi-line delivery notes textarea.
+tags: forms, form-state, textarea-whitespace, formatter, pretty-printed
+
+--- before
+<form class="order" method="post" action="/orders">
+  <div class="order__row" sid="size-row">
+    <span class="order__label">Size</span>
+    <label class="chip" sid="a5"><input type="radio" name="size" value="a5"> A5</label>
+    <label class="chip" sid="a4"><input type="radio" name="size" value="a4" checked> A4</label>
+    <label class="chip" sid="a3"><input type="radio" name="size" value="a3"> A3</label>
+  </div>
+  <div class="order__row" sid="qty-row">
+    <label class="order__label">Copies <input type="number" name="qty" value="250" min="50" step="50"></label>
+  </div>
+  <div class="order__row" sid="notes-row">
+    <label class="order__label">Delivery notes
+      <textarea name="notes" rows="4">Back door on Carver Street.
+Ring twice, then wait:
+    the lift is slow.</textarea>
+    </label>
+  </div>
+  <p class="order__total" sid="total">Total <output name="total">£41.50</output></p>
+</form>
+
+--- edit: editor-prettier-attribute-wrap
+kind: reformat
+actor: editor
+note: Prettier wraps long tags one attribute per line, hugs the inline labels with dangling > marks, adds /> to void tags, and leaves the textarea text as it was apart from a newline the parser drops.
+---
+<form class="order" method="post" action="/orders">
+  <div class="order__row" sid="size-row">
+    <span class="order__label">Size</span>
+    <label class="chip" sid="a5"
+      ><input type="radio" name="size" value="a5" /> A5</label
+    >
+    <label class="chip" sid="a4"
+      ><input type="radio" name="size" value="a4" checked /> A4</label
+    >
+    <label class="chip" sid="a3"
+      ><input type="radio" name="size" value="a3" /> A3</label
+    >
+  </div>
+  <div class="order__row" sid="qty-row">
+    <label class="order__label"
+      >Copies
+      <input
+        type="number"
+        name="qty"
+        value="250"
+        min="50"
+        step="50"
+    /></label>
+  </div>
+  <div class="order__row" sid="notes-row">
+    <label class="order__label"
+      >Delivery notes
+      <textarea name="notes" rows="4">
+Back door on Carver Street.
+Ring twice, then wait:
+    the lift is slow.</textarea
+      >
+    </label>
+  </div>
+  <p class="order__total" sid="total">
+    Total <output name="total">£41.50</output>
+  </p>
+</form>
+
+--- edit: user-rewrites-delivery-notes
+kind: form-state, text-edit
+actor: user
+note: The customer rewrites the last line of the textarea, removes its leading spaces and adds a new line; the app writes the text into the textarea.
+---
+<form class="order" method="post" action="/orders">
+  <div class="order__row" sid="size-row">
+    <span class="order__label">Size</span>
+    <label class="chip" sid="a5"><input type="radio" name="size" value="a5"> A5</label>
+    <label class="chip" sid="a4"><input type="radio" name="size" value="a4" checked> A4</label>
+    <label class="chip" sid="a3"><input type="radio" name="size" value="a3"> A3</label>
+  </div>
+  <div class="order__row" sid="qty-row">
+    <label class="order__label">Copies <input type="number" name="qty" value="250" min="50" step="50"></label>
+  </div>
+  <div class="order__row" sid="notes-row">
+    <label class="order__label">Delivery notes
+      <textarea name="notes" rows="4">Back door on Carver Street.
+Ring twice, then wait:
+the lift is slow.
+Leave it with the café if nobody answers.</textarea>
+    </label>
+  </div>
+  <p class="order__total" sid="total">Total <output name="total">£41.50</output></p>
+</form>
+
+--- edit: user-picks-a3
+kind: form-state, text-edit
+actor: user
+note: The customer picks A3; the app moves the checked attribute and updates the total.
+---
+<form class="order" method="post" action="/orders">
+  <div class="order__row" sid="size-row">
+    <span class="order__label">Size</span>
+    <label class="chip" sid="a5"><input type="radio" name="size" value="a5"> A5</label>
+    <label class="chip" sid="a4"><input type="radio" name="size" value="a4"> A4</label>
+    <label class="chip" sid="a3"><input type="radio" name="size" value="a3" checked> A3</label>
+  </div>
+  <div class="order__row" sid="qty-row">
+    <label class="order__label">Copies <input type="number" name="qty" value="250" min="50" step="50"></label>
+  </div>
+  <div class="order__row" sid="notes-row">
+    <label class="order__label">Delivery notes
+      <textarea name="notes" rows="4">Back door on Carver Street.
+Ring twice, then wait:
+    the lift is slow.</textarea>
+    </label>
+  </div>
+  <p class="order__total" sid="total">Total <output name="total">£78.00</output></p>
+</form>
+
+--- edit: agent-minifies-form
+kind: reformat
+actor: agent
+note: An agent minifies the form onto one line, which also removes the spaces between the inline size chips, while keeping the textarea text.
+---
+<form class="order" method="post" action="/orders"><div class="order__row" sid="size-row"><span class="order__label">Size</span><label class="chip" sid="a5"><input type="radio" name="size" value="a5"> A5</label><label class="chip" sid="a4"><input type="radio" name="size" value="a4" checked> A4</label><label class="chip" sid="a3"><input type="radio" name="size" value="a3"> A3</label></div><div class="order__row" sid="qty-row"><label class="order__label">Copies <input type="number" name="qty" value="250" min="50" step="50"></label></div><div class="order__row" sid="notes-row"><label class="order__label">Delivery notes <textarea name="notes" rows="4">Back door on Carver Street.
+Ring twice, then wait:
+    the lift is slow.</textarea></label></div><p class="order__total" sid="total">Total <output name="total">£41.50</output></p></form>
+
+--- edit: editor-adds-a2-chip
+kind: insert-element
+actor: editor
+note: Someone adds an A2 size chip after A3.
+---
+<form class="order" method="post" action="/orders">
+  <div class="order__row" sid="size-row">
+    <span class="order__label">Size</span>
+    <label class="chip" sid="a5"><input type="radio" name="size" value="a5"> A5</label>
+    <label class="chip" sid="a4"><input type="radio" name="size" value="a4" checked> A4</label>
+    <label class="chip" sid="a3"><input type="radio" name="size" value="a3"> A3</label>
+    <label class="chip" sid="a2"><input type="radio" name="size" value="a2"> A2</label>
+  </div>
+  <div class="order__row" sid="qty-row">
+    <label class="order__label">Copies <input type="number" name="qty" value="250" min="50" step="50"></label>
+  </div>
+  <div class="order__row" sid="notes-row">
+    <label class="order__label">Delivery notes
+      <textarea name="notes" rows="4">Back door on Carver Street.
+Ring twice, then wait:
+    the lift is slow.</textarea>
+    </label>
+  </div>
+  <p class="order__total" sid="total">Total <output name="total">£41.50</output></p>
+</form>
+
+--- edit: agent-adds-proof-row-reindents
+kind: insert-element, reformat
+actor: agent
+note: An agent adds a Send me a proof checkbox row, re-indents everything to four spaces, and moves the textarea text onto its own line, where the parser drops the leading newline.
+---
+<form class="order" method="post" action="/orders">
+    <div class="order__row" sid="size-row">
+        <span class="order__label">Size</span>
+        <label class="chip" sid="a5"><input type="radio" name="size" value="a5"> A5</label>
+        <label class="chip" sid="a4"><input type="radio" name="size" value="a4" checked> A4</label>
+        <label class="chip" sid="a3"><input type="radio" name="size" value="a3"> A3</label>
+    </div>
+    <div class="order__row" sid="qty-row">
+        <label class="order__label">Copies <input type="number" name="qty" value="250" min="50" step="50"></label>
+    </div>
+    <div class="order__row" sid="notes-row">
+        <label class="order__label">Delivery notes
+            <textarea name="notes" rows="4">
+Back door on Carver Street.
+Ring twice, then wait:
+    the lift is slow.</textarea>
+        </label>
+    </div>
+    <div class="order__row" sid="proof-row">
+        <label class="order__check"><input type="checkbox" name="proof" checked> Send me a proof first</label>
+    </div>
+    <p class="order__total" sid="total">Total <output name="total">£41.50</output></p>
+</form>
+
+--- both: editor-prettier-attribute-wrap + user-picks-a3
+<form class="order" method="post" action="/orders">
+  <div class="order__row" sid="size-row">
+    <span class="order__label">Size</span>
+    <label class="chip" sid="a5"
+      ><input type="radio" name="size" value="a5" /> A5</label
+    >
+    <label class="chip" sid="a4"
+      ><input type="radio" name="size" value="a4" /> A4</label
+    >
+    <label class="chip" sid="a3"
+      ><input type="radio" name="size" value="a3" checked /> A3</label
+    >
+  </div>
+  <div class="order__row" sid="qty-row">
+    <label class="order__label"
+      >Copies
+      <input
+        type="number"
+        name="qty"
+        value="250"
+        min="50"
+        step="50"
+    /></label>
+  </div>
+  <div class="order__row" sid="notes-row">
+    <label class="order__label"
+      >Delivery notes
+      <textarea name="notes" rows="4">
+Back door on Carver Street.
+Ring twice, then wait:
+    the lift is slow.</textarea
+      >
+    </label>
+  </div>
+  <p class="order__total" sid="total">
+    Total <output name="total">£78.00</output>
+  </p>
+</form>
+
+=== base: nature-gallery-pills-inline-gaps
+context: The filter pills and pager of a nature photo gallery, rendered by a script on one line with single spaces between inline-block items.
+tags: compact, inline-block-whitespace, repeated-siblings, derived-values
+
+--- before
+<nav class="gallery-bar"><div class="filters" role="group" aria-label="Filter photos"><button class="pill is-on" type="button" aria-pressed="true" sid="all">All</button> <button class="pill" type="button" aria-pressed="false" sid="birds">Birds</button> <button class="pill" type="button" aria-pressed="false" sid="moths">Moths</button> <button class="pill" type="button" aria-pressed="false" sid="fungi">Fungi</button></div><ul class="pager"><li class="pager__item" sid="p1"><a href="?p=1" aria-current="page">1</a></li> <li class="pager__item" sid="p2"><a href="?p=2">2</a></li> <li class="pager__item" sid="p3"><a href="?p=3">3</a></li> <li class="pager__item pager__gap" sid="gap">…</li> <li class="pager__item" sid="p12"><a href="?p=12">12</a></li> <li class="pager__item pager__next" sid="next"><a href="?p=2" rel="next">Next</a></li></ul><p class="gallery-count" sid="count"><span class="n">412</span> photos from <span class="n">38</span> walks</p></nav>
+
+--- edit: agent-pretty-prints-bar
+kind: reformat
+actor: agent
+note: An agent pretty-prints the one-line bar so every pill and pager item sits on its own line; the single spaces between them become newlines and indents.
+---
+<nav class="gallery-bar">
+  <div class="filters" role="group" aria-label="Filter photos">
+    <button class="pill is-on" type="button" aria-pressed="true" sid="all">All</button>
+    <button class="pill" type="button" aria-pressed="false" sid="birds">Birds</button>
+    <button class="pill" type="button" aria-pressed="false" sid="moths">Moths</button>
+    <button class="pill" type="button" aria-pressed="false" sid="fungi">Fungi</button>
+  </div>
+  <ul class="pager">
+    <li class="pager__item" sid="p1"><a href="?p=1" aria-current="page">1</a></li>
+    <li class="pager__item" sid="p2"><a href="?p=2">2</a></li>
+    <li class="pager__item" sid="p3"><a href="?p=3">3</a></li>
+    <li class="pager__item pager__gap" sid="gap">…</li>
+    <li class="pager__item" sid="p12"><a href="?p=12">12</a></li>
+    <li class="pager__item pager__next" sid="next"><a href="?p=2" rel="next">Next</a></li>
+  </ul>
+  <p class="gallery-count" sid="count"><span class="n">412</span> photos from <span class="n">38</span> walks</p>
+</nav>
+
+--- edit: editor-minifier-drops-gaps
+kind: reformat
+actor: editor
+note: A build minifier strips the single spaces between the inline-block pills and pager items, so the gaps between them disappear on screen.
+---
+<nav class="gallery-bar"><div class="filters" role="group" aria-label="Filter photos"><button class="pill is-on" type="button" aria-pressed="true" sid="all">All</button><button class="pill" type="button" aria-pressed="false" sid="birds">Birds</button><button class="pill" type="button" aria-pressed="false" sid="moths">Moths</button><button class="pill" type="button" aria-pressed="false" sid="fungi">Fungi</button></div><ul class="pager"><li class="pager__item" sid="p1"><a href="?p=1" aria-current="page">1</a></li><li class="pager__item" sid="p2"><a href="?p=2">2</a></li><li class="pager__item" sid="p3"><a href="?p=3">3</a></li><li class="pager__item pager__gap" sid="gap">…</li><li class="pager__item" sid="p12"><a href="?p=12">12</a></li><li class="pager__item pager__next" sid="next"><a href="?p=2" rel="next">Next</a></li></ul><p class="gallery-count" sid="count"><span class="n">412</span> photos from <span class="n">38</span> walks</p></nav>
+
+--- edit: user-filters-moths
+kind: class-toggle, attr-change, text-edit
+actor: user
+note: The visitor picks Moths; the script moves is-on and aria-pressed and rewrites the counts.
+---
+<nav class="gallery-bar"><div class="filters" role="group" aria-label="Filter photos"><button class="pill" type="button" aria-pressed="false" sid="all">All</button> <button class="pill" type="button" aria-pressed="false" sid="birds">Birds</button> <button class="pill is-on" type="button" aria-pressed="true" sid="moths">Moths</button> <button class="pill" type="button" aria-pressed="false" sid="fungi">Fungi</button></div><ul class="pager"><li class="pager__item" sid="p1"><a href="?p=1" aria-current="page">1</a></li> <li class="pager__item" sid="p2"><a href="?p=2">2</a></li> <li class="pager__item" sid="p3"><a href="?p=3">3</a></li> <li class="pager__item pager__gap" sid="gap">…</li> <li class="pager__item" sid="p12"><a href="?p=12">12</a></li> <li class="pager__item pager__next" sid="next"><a href="?p=2" rel="next">Next</a></li></ul><p class="gallery-count" sid="count"><span class="n">57</span> photos from <span class="n">11</span> walks</p></nav>
+
+--- edit: user-goes-to-page-two
+kind: attr-change, insert-element
+actor: user
+note: The visitor clicks page 2; the script re-renders the pager with a Previous link, the current marker on 2 and Next pointing at 3.
+---
+<nav class="gallery-bar"><div class="filters" role="group" aria-label="Filter photos"><button class="pill is-on" type="button" aria-pressed="true" sid="all">All</button> <button class="pill" type="button" aria-pressed="false" sid="birds">Birds</button> <button class="pill" type="button" aria-pressed="false" sid="moths">Moths</button> <button class="pill" type="button" aria-pressed="false" sid="fungi">Fungi</button></div><ul class="pager"><li class="pager__item pager__prev" sid="prev"><a href="?p=1" rel="prev">Previous</a></li> <li class="pager__item" sid="p1"><a href="?p=1">1</a></li> <li class="pager__item" sid="p2"><a href="?p=2" aria-current="page">2</a></li> <li class="pager__item" sid="p3"><a href="?p=3">3</a></li> <li class="pager__item pager__gap" sid="gap">…</li> <li class="pager__item" sid="p12"><a href="?p=12">12</a></li> <li class="pager__item pager__next" sid="next"><a href="?p=3" rel="next">Next</a></li></ul><p class="gallery-count" sid="count"><span class="n">412</span> photos from <span class="n">38</span> walks</p></nav>
+
+--- edit: app-counts-new-uploads
+kind: text-edit
+actor: app
+note: Three new photos arrive and the script bumps the photo count from 412 to 415.
+---
+<nav class="gallery-bar"><div class="filters" role="group" aria-label="Filter photos"><button class="pill is-on" type="button" aria-pressed="true" sid="all">All</button> <button class="pill" type="button" aria-pressed="false" sid="birds">Birds</button> <button class="pill" type="button" aria-pressed="false" sid="moths">Moths</button> <button class="pill" type="button" aria-pressed="false" sid="fungi">Fungi</button></div><ul class="pager"><li class="pager__item" sid="p1"><a href="?p=1" aria-current="page">1</a></li> <li class="pager__item" sid="p2"><a href="?p=2">2</a></li> <li class="pager__item" sid="p3"><a href="?p=3">3</a></li> <li class="pager__item pager__gap" sid="gap">…</li> <li class="pager__item" sid="p12"><a href="?p=12">12</a></li> <li class="pager__item pager__next" sid="next"><a href="?p=2" rel="next">Next</a></li></ul><p class="gallery-count" sid="count"><span class="n">415</span> photos from <span class="n">38</span> walks</p></nav>
+
+--- edit: editor-adds-lichens-pill
+kind: insert-element
+actor: editor
+note: Someone adds a Lichens pill after Fungi with the same single space before it.
+---
+<nav class="gallery-bar"><div class="filters" role="group" aria-label="Filter photos"><button class="pill is-on" type="button" aria-pressed="true" sid="all">All</button> <button class="pill" type="button" aria-pressed="false" sid="birds">Birds</button> <button class="pill" type="button" aria-pressed="false" sid="moths">Moths</button> <button class="pill" type="button" aria-pressed="false" sid="fungi">Fungi</button> <button class="pill" type="button" aria-pressed="false" sid="lichens">Lichens</button></div><ul class="pager"><li class="pager__item" sid="p1"><a href="?p=1" aria-current="page">1</a></li> <li class="pager__item" sid="p2"><a href="?p=2">2</a></li> <li class="pager__item" sid="p3"><a href="?p=3">3</a></li> <li class="pager__item pager__gap" sid="gap">…</li> <li class="pager__item" sid="p12"><a href="?p=12">12</a></li> <li class="pager__item pager__next" sid="next"><a href="?p=2" rel="next">Next</a></li></ul><p class="gallery-count" sid="count"><span class="n">412</span> photos from <span class="n">38</span> walks</p></nav>
+
+--- both: user-filters-moths + user-goes-to-page-two
+<nav class="gallery-bar"><div class="filters" role="group" aria-label="Filter photos"><button class="pill" type="button" aria-pressed="false" sid="all">All</button> <button class="pill" type="button" aria-pressed="false" sid="birds">Birds</button> <button class="pill is-on" type="button" aria-pressed="true" sid="moths">Moths</button> <button class="pill" type="button" aria-pressed="false" sid="fungi">Fungi</button></div><ul class="pager"><li class="pager__item pager__prev" sid="prev"><a href="?p=1" rel="prev">Previous</a></li> <li class="pager__item" sid="p1"><a href="?p=1">1</a></li> <li class="pager__item" sid="p2"><a href="?p=2" aria-current="page">2</a></li> <li class="pager__item" sid="p3"><a href="?p=3">3</a></li> <li class="pager__item pager__gap" sid="gap">…</li> <li class="pager__item" sid="p12"><a href="?p=12">12</a></li> <li class="pager__item pager__next" sid="next"><a href="?p=3" rel="next">Next</a></li></ul><p class="gallery-count" sid="count"><span class="n">57</span> photos from <span class="n">11</span> walks</p></nav>
+
+=== base: school-lunch-menu-tab-indented
+context: A primary school weekly lunch menu table, hand-written with tab indentation and repeated dish names.
+tags: tables, tabs, near-identical-cells, pretty-printed
+
+--- before
+<div class="menu-week">
+	<h2 sid="heading">Lunch menu, week of 13 January</h2>
+	<table class="menu">
+		<thead>
+			<tr><th>Day</th><th>Main</th><th>Vegetarian</th><th>Pudding</th></tr>
+		</thead>
+		<tbody>
+			<tr sid="mon"><td>Monday</td><td>Shepherd's pie</td><td>Lentil cottage pie</td><td>Apple crumble</td></tr>
+			<tr sid="tue"><td>Tuesday</td><td>Chicken curry</td><td>Chickpea curry</td><td>Fruit and yoghurt</td></tr>
+			<tr sid="wed"><td>Wednesday</td><td>Roast pork</td><td>Nut roast</td><td>Jam sponge</td></tr>
+			<tr sid="thu"><td>Thursday</td><td>Fish fingers</td><td>Veggie fingers</td><td>Fruit and yoghurt</td></tr>
+			<tr sid="fri"><td>Friday</td><td>Pizza</td><td>Pizza</td><td>Ice cream</td></tr>
+		</tbody>
+	</table>
+	<p class="allergens" sid="allergens">Allergen sheets are at the <a href="/kitchen/allergens.pdf">kitchen office</a>.</p>
+</div>
+
+--- edit: editor-tabs-to-spaces
+kind: reformat
+actor: editor
+note: The editor converts every tab of indentation to two spaces.
+---
+<div class="menu-week">
+  <h2 sid="heading">Lunch menu, week of 13 January</h2>
+  <table class="menu">
+    <thead>
+      <tr><th>Day</th><th>Main</th><th>Vegetarian</th><th>Pudding</th></tr>
+    </thead>
+    <tbody>
+      <tr sid="mon"><td>Monday</td><td>Shepherd's pie</td><td>Lentil cottage pie</td><td>Apple crumble</td></tr>
+      <tr sid="tue"><td>Tuesday</td><td>Chicken curry</td><td>Chickpea curry</td><td>Fruit and yoghurt</td></tr>
+      <tr sid="wed"><td>Wednesday</td><td>Roast pork</td><td>Nut roast</td><td>Jam sponge</td></tr>
+      <tr sid="thu"><td>Thursday</td><td>Fish fingers</td><td>Veggie fingers</td><td>Fruit and yoghurt</td></tr>
+      <tr sid="fri"><td>Friday</td><td>Pizza</td><td>Pizza</td><td>Ice cream</td></tr>
+    </tbody>
+  </table>
+  <p class="allergens" sid="allergens">Allergen sheets are at the <a href="/kitchen/allergens.pdf">kitchen office</a>.</p>
+</div>
+
+--- edit: user-fixes-thursday-pudding
+kind: text-edit
+actor: user
+note: The cook changes Thursday pudding to Rice pudding; Tuesday has the identical text Fruit and yoghurt and must stay.
+---
+<div class="menu-week">
+	<h2 sid="heading">Lunch menu, week of 13 January</h2>
+	<table class="menu">
+		<thead>
+			<tr><th>Day</th><th>Main</th><th>Vegetarian</th><th>Pudding</th></tr>
+		</thead>
+		<tbody>
+			<tr sid="mon"><td>Monday</td><td>Shepherd's pie</td><td>Lentil cottage pie</td><td>Apple crumble</td></tr>
+			<tr sid="tue"><td>Tuesday</td><td>Chicken curry</td><td>Chickpea curry</td><td>Fruit and yoghurt</td></tr>
+			<tr sid="wed"><td>Wednesday</td><td>Roast pork</td><td>Nut roast</td><td>Jam sponge</td></tr>
+			<tr sid="thu"><td>Thursday</td><td>Fish fingers</td><td>Veggie fingers</td><td>Rice pudding</td></tr>
+			<tr sid="fri"><td>Friday</td><td>Pizza</td><td>Pizza</td><td>Ice cream</td></tr>
+		</tbody>
+	</table>
+	<p class="allergens" sid="allergens">Allergen sheets are at the <a href="/kitchen/allergens.pdf">kitchen office</a>.</p>
+</div>
+
+--- edit: agent-merges-pizza-cells
+kind: restructure, attr-change, reformat
+actor: agent
+note: An agent re-indents with four spaces and merges the two identical Friday Pizza cells into one cell spanning two columns with new wording.
+---
+<div class="menu-week">
+    <h2 sid="heading">Lunch menu, week of 13 January</h2>
+    <table class="menu">
+        <thead>
+            <tr><th>Day</th><th>Main</th><th>Vegetarian</th><th>Pudding</th></tr>
+        </thead>
+        <tbody>
+            <tr sid="mon"><td>Monday</td><td>Shepherd's pie</td><td>Lentil cottage pie</td><td>Apple crumble</td></tr>
+            <tr sid="tue"><td>Tuesday</td><td>Chicken curry</td><td>Chickpea curry</td><td>Fruit and yoghurt</td></tr>
+            <tr sid="wed"><td>Wednesday</td><td>Roast pork</td><td>Nut roast</td><td>Jam sponge</td></tr>
+            <tr sid="thu"><td>Thursday</td><td>Fish fingers</td><td>Veggie fingers</td><td>Fruit and yoghurt</td></tr>
+            <tr sid="fri"><td>Friday</td><td colspan="2">Pizza: cheese, or ham and pineapple</td><td>Ice cream</td></tr>
+        </tbody>
+    </table>
+    <p class="allergens" sid="allergens">Allergen sheets are at the <a href="/kitchen/allergens.pdf">kitchen office</a>.</p>
+</div>
+
+--- edit: app-highlights-today
+kind: class-toggle
+actor: app
+note: The school site script marks Wednesday as today.
+---
+<div class="menu-week">
+	<h2 sid="heading">Lunch menu, week of 13 January</h2>
+	<table class="menu">
+		<thead>
+			<tr><th>Day</th><th>Main</th><th>Vegetarian</th><th>Pudding</th></tr>
+		</thead>
+		<tbody>
+			<tr sid="mon"><td>Monday</td><td>Shepherd's pie</td><td>Lentil cottage pie</td><td>Apple crumble</td></tr>
+			<tr sid="tue"><td>Tuesday</td><td>Chicken curry</td><td>Chickpea curry</td><td>Fruit and yoghurt</td></tr>
+			<tr sid="wed" class="today"><td>Wednesday</td><td>Roast pork</td><td>Nut roast</td><td>Jam sponge</td></tr>
+			<tr sid="thu"><td>Thursday</td><td>Fish fingers</td><td>Veggie fingers</td><td>Fruit and yoghurt</td></tr>
+			<tr sid="fri"><td>Friday</td><td>Pizza</td><td>Pizza</td><td>Ice cream</td></tr>
+		</tbody>
+	</table>
+	<p class="allergens" sid="allergens">Allergen sheets are at the <a href="/kitchen/allergens.pdf">kitchen office</a>.</p>
+</div>
+
+--- edit: user-changes-week-date
+kind: text-edit
+actor: user
+note: The cook changes the week in the heading from 13 to 20 January.
+---
+<div class="menu-week">
+	<h2 sid="heading">Lunch menu, week of 20 January</h2>
+	<table class="menu">
+		<thead>
+			<tr><th>Day</th><th>Main</th><th>Vegetarian</th><th>Pudding</th></tr>
+		</thead>
+		<tbody>
+			<tr sid="mon"><td>Monday</td><td>Shepherd's pie</td><td>Lentil cottage pie</td><td>Apple crumble</td></tr>
+			<tr sid="tue"><td>Tuesday</td><td>Chicken curry</td><td>Chickpea curry</td><td>Fruit and yoghurt</td></tr>
+			<tr sid="wed"><td>Wednesday</td><td>Roast pork</td><td>Nut roast</td><td>Jam sponge</td></tr>
+			<tr sid="thu"><td>Thursday</td><td>Fish fingers</td><td>Veggie fingers</td><td>Fruit and yoghurt</td></tr>
+			<tr sid="fri"><td>Friday</td><td>Pizza</td><td>Pizza</td><td>Ice cream</td></tr>
+		</tbody>
+	</table>
+	<p class="allergens" sid="allergens">Allergen sheets are at the <a href="/kitchen/allergens.pdf">kitchen office</a>.</p>
+</div>
+
+--- edit: editor-moves-allergen-note-up
+kind: reorder
+actor: editor
+note: Someone cuts the allergen line and pastes it above the table, under the heading.
+---
+<div class="menu-week">
+	<h2 sid="heading">Lunch menu, week of 13 January</h2>
+	<p class="allergens" sid="allergens">Allergen sheets are at the <a href="/kitchen/allergens.pdf">kitchen office</a>.</p>
+	<table class="menu">
+		<thead>
+			<tr><th>Day</th><th>Main</th><th>Vegetarian</th><th>Pudding</th></tr>
+		</thead>
+		<tbody>
+			<tr sid="mon"><td>Monday</td><td>Shepherd's pie</td><td>Lentil cottage pie</td><td>Apple crumble</td></tr>
+			<tr sid="tue"><td>Tuesday</td><td>Chicken curry</td><td>Chickpea curry</td><td>Fruit and yoghurt</td></tr>
+			<tr sid="wed"><td>Wednesday</td><td>Roast pork</td><td>Nut roast</td><td>Jam sponge</td></tr>
+			<tr sid="thu"><td>Thursday</td><td>Fish fingers</td><td>Veggie fingers</td><td>Fruit and yoghurt</td></tr>
+			<tr sid="fri"><td>Friday</td><td>Pizza</td><td>Pizza</td><td>Ice cream</td></tr>
+		</tbody>
+	</table>
+</div>
+
+--- both: editor-tabs-to-spaces + user-fixes-thursday-pudding
+<div class="menu-week">
+  <h2 sid="heading">Lunch menu, week of 13 January</h2>
+  <table class="menu">
+    <thead>
+      <tr><th>Day</th><th>Main</th><th>Vegetarian</th><th>Pudding</th></tr>
+    </thead>
+    <tbody>
+      <tr sid="mon"><td>Monday</td><td>Shepherd's pie</td><td>Lentil cottage pie</td><td>Apple crumble</td></tr>
+      <tr sid="tue"><td>Tuesday</td><td>Chicken curry</td><td>Chickpea curry</td><td>Fruit and yoghurt</td></tr>
+      <tr sid="wed"><td>Wednesday</td><td>Roast pork</td><td>Nut roast</td><td>Jam sponge</td></tr>
+      <tr sid="thu"><td>Thursday</td><td>Fish fingers</td><td>Veggie fingers</td><td>Rice pudding</td></tr>
+      <tr sid="fri"><td>Friday</td><td>Pizza</td><td>Pizza</td><td>Ice cream</td></tr>
+    </tbody>
+  </table>
+  <p class="allergens" sid="allergens">Allergen sheets are at the <a href="/kitchen/allergens.pdf">kitchen office</a>.</p>
+</div>
+
+=== base: podcast-episodes-alpine-prettier
+context: A podcast site list of three near-identical episode cards using Alpine.js attributes such as x-data, :class and @click.
+tags: framework-attributes, repeated-siblings, formatter, pretty-printed
+
+--- before
+<section class="episodes" x-data="{ playing: null }">
+  <h2 class="episodes__title">Recent episodes</h2>
+  <article class="ep" x-data="{ open: false }" :class="{ 'ep--playing': playing === 214 }" sid="ep214">
+    <button class="ep__play" type="button" @click="playing = 214" aria-label="Play episode 214">▶</button>
+    <div class="ep__body">
+      <h3 class="ep__name">214. The town that banned lawns</h3>
+      <p class="ep__meta"><time datetime="2026-03-02">2 Mar</time> · 48 min</p>
+      <p class="ep__notes" x-show="open">Guest: Priya Natarajan, Tucson water board.</p>
+      <button class="ep__more" type="button" @click="open = !open">Show notes</button>
+    </div>
+  </article>
+  <article class="ep" x-data="{ open: false }" :class="{ 'ep--playing': playing === 213 }" sid="ep213">
+    <button class="ep__play" type="button" @click="playing = 213" aria-label="Play episode 213">▶</button>
+    <div class="ep__body">
+      <h3 class="ep__name">213. Why your compost smells</h3>
+      <p class="ep__meta"><time datetime="2026-02-23">23 Feb</time> · 41 min</p>
+      <p class="ep__notes" x-show="open">Guest: Mo Hassan, soil scientist at Reading.</p>
+      <button class="ep__more" type="button" @click="open = !open">Show notes</button>
+    </div>
+  </article>
+  <article class="ep" x-data="{ open: false }" :class="{ 'ep--playing': playing === 212 }" sid="ep212">
+    <button class="ep__play" type="button" @click="playing = 212" aria-label="Play episode 212">▶</button>
+    <div class="ep__body">
+      <h3 class="ep__name">212. Listener mail: hedgehogs</h3>
+      <p class="ep__meta"><time datetime="2026-02-16">16 Feb</time> · 36 min</p>
+      <p class="ep__notes" x-show="open">No guest this week, just your letters.</p>
+      <button class="ep__more" type="button" @click="open = !open">Show notes</button>
+    </div>
+  </article>
+</section>
+
+--- edit: editor-prettier-one-attr-per-line
+kind: reformat
+actor: editor
+note: Prettier puts each attribute of the long article and play button tags on its own line and breaks long text onto indented lines.
+---
+<section class="episodes" x-data="{ playing: null }">
+  <h2 class="episodes__title">Recent episodes</h2>
+  <article
+    class="ep"
+    x-data="{ open: false }"
+    :class="{ 'ep--playing': playing === 214 }"
+    sid="ep214"
+  >
+    <button
+      class="ep__play"
+      type="button"
+      @click="playing = 214"
+      aria-label="Play episode 214"
+    >
+      ▶
+    </button>
+    <div class="ep__body">
+      <h3 class="ep__name">214. The town that banned lawns</h3>
+      <p class="ep__meta"><time datetime="2026-03-02">2 Mar</time> · 48 min</p>
+      <p class="ep__notes" x-show="open">
+        Guest: Priya Natarajan, Tucson water board.
+      </p>
+      <button class="ep__more" type="button" @click="open = !open">
+        Show notes
+      </button>
+    </div>
+  </article>
+  <article
+    class="ep"
+    x-data="{ open: false }"
+    :class="{ 'ep--playing': playing === 213 }"
+    sid="ep213"
+  >
+    <button
+      class="ep__play"
+      type="button"
+      @click="playing = 213"
+      aria-label="Play episode 213"
+    >
+      ▶
+    </button>
+    <div class="ep__body">
+      <h3 class="ep__name">213. Why your compost smells</h3>
+      <p class="ep__meta"><time datetime="2026-02-23">23 Feb</time> · 41 min</p>
+      <p class="ep__notes" x-show="open">
+        Guest: Mo Hassan, soil scientist at Reading.
+      </p>
+      <button class="ep__more" type="button" @click="open = !open">
+        Show notes
+      </button>
+    </div>
+  </article>
+  <article
+    class="ep"
+    x-data="{ open: false }"
+    :class="{ 'ep--playing': playing === 212 }"
+    sid="ep212"
+  >
+    <button
+      class="ep__play"
+      type="button"
+      @click="playing = 212"
+      aria-label="Play episode 212"
+    >
+      ▶
+    </button>
+    <div class="ep__body">
+      <h3 class="ep__name">212. Listener mail: hedgehogs</h3>
+      <p class="ep__meta"><time datetime="2026-02-16">16 Feb</time> · 36 min</p>
+      <p class="ep__notes" x-show="open">
+        No guest this week, just your letters.
+      </p>
+      <button class="ep__more" type="button" @click="open = !open">
+        Show notes
+      </button>
+    </div>
+  </article>
+</section>
+
+--- edit: user-plays-213
+kind: class-toggle
+actor: user
+note: The listener plays episode 213 and Alpine adds the ep--playing class to that article.
+---
+<section class="episodes" x-data="{ playing: null }">
+  <h2 class="episodes__title">Recent episodes</h2>
+  <article class="ep" x-data="{ open: false }" :class="{ 'ep--playing': playing === 214 }" sid="ep214">
+    <button class="ep__play" type="button" @click="playing = 214" aria-label="Play episode 214">▶</button>
+    <div class="ep__body">
+      <h3 class="ep__name">214. The town that banned lawns</h3>
+      <p class="ep__meta"><time datetime="2026-03-02">2 Mar</time> · 48 min</p>
+      <p class="ep__notes" x-show="open">Guest: Priya Natarajan, Tucson water board.</p>
+      <button class="ep__more" type="button" @click="open = !open">Show notes</button>
+    </div>
+  </article>
+  <article class="ep ep--playing" x-data="{ open: false }" :class="{ 'ep--playing': playing === 213 }" sid="ep213">
+    <button class="ep__play" type="button" @click="playing = 213" aria-label="Play episode 213">▶</button>
+    <div class="ep__body">
+      <h3 class="ep__name">213. Why your compost smells</h3>
+      <p class="ep__meta"><time datetime="2026-02-23">23 Feb</time> · 41 min</p>
+      <p class="ep__notes" x-show="open">Guest: Mo Hassan, soil scientist at Reading.</p>
+      <button class="ep__more" type="button" @click="open = !open">Show notes</button>
+    </div>
+  </article>
+  <article class="ep" x-data="{ open: false }" :class="{ 'ep--playing': playing === 212 }" sid="ep212">
+    <button class="ep__play" type="button" @click="playing = 212" aria-label="Play episode 212">▶</button>
+    <div class="ep__body">
+      <h3 class="ep__name">212. Listener mail: hedgehogs</h3>
+      <p class="ep__meta"><time datetime="2026-02-16">16 Feb</time> · 36 min</p>
+      <p class="ep__notes" x-show="open">No guest this week, just your letters.</p>
+      <button class="ep__more" type="button" @click="open = !open">Show notes</button>
+    </div>
+  </article>
+</section>
+
+--- edit: app-alpine-hides-notes
+kind: style-change
+actor: app
+note: Alpine starts and writes display none on all three hidden notes paragraphs before the page is saved.
+---
+<section class="episodes" x-data="{ playing: null }">
+  <h2 class="episodes__title">Recent episodes</h2>
+  <article class="ep" x-data="{ open: false }" :class="{ 'ep--playing': playing === 214 }" sid="ep214">
+    <button class="ep__play" type="button" @click="playing = 214" aria-label="Play episode 214">▶</button>
+    <div class="ep__body">
+      <h3 class="ep__name">214. The town that banned lawns</h3>
+      <p class="ep__meta"><time datetime="2026-03-02">2 Mar</time> · 48 min</p>
+      <p class="ep__notes" x-show="open" style="display: none;">Guest: Priya Natarajan, Tucson water board.</p>
+      <button class="ep__more" type="button" @click="open = !open">Show notes</button>
+    </div>
+  </article>
+  <article class="ep" x-data="{ open: false }" :class="{ 'ep--playing': playing === 213 }" sid="ep213">
+    <button class="ep__play" type="button" @click="playing = 213" aria-label="Play episode 213">▶</button>
+    <div class="ep__body">
+      <h3 class="ep__name">213. Why your compost smells</h3>
+      <p class="ep__meta"><time datetime="2026-02-23">23 Feb</time> · 41 min</p>
+      <p class="ep__notes" x-show="open" style="display: none;">Guest: Mo Hassan, soil scientist at Reading.</p>
+      <button class="ep__more" type="button" @click="open = !open">Show notes</button>
+    </div>
+  </article>
+  <article class="ep" x-data="{ open: false }" :class="{ 'ep--playing': playing === 212 }" sid="ep212">
+    <button class="ep__play" type="button" @click="playing = 212" aria-label="Play episode 212">▶</button>
+    <div class="ep__body">
+      <h3 class="ep__name">212. Listener mail: hedgehogs</h3>
+      <p class="ep__meta"><time datetime="2026-02-16">16 Feb</time> · 36 min</p>
+      <p class="ep__notes" x-show="open" style="display: none;">No guest this week, just your letters.</p>
+      <button class="ep__more" type="button" @click="open = !open">Show notes</button>
+    </div>
+  </article>
+</section>
+
+--- edit: agent-renames-bem-and-directives
+kind: attr-change, multi
+actor: agent
+note: An agent renames the ep block to episode in every class and binding, renames the title class, and rewrites each @click as x-on:click.
+---
+<section class="episodes" x-data="{ playing: null }">
+  <h2 class="episodes__heading">Recent episodes</h2>
+  <article class="episode" x-data="{ open: false }" :class="{ 'episode--playing': playing === 214 }" sid="ep214">
+    <button class="episode__play" type="button" x-on:click="playing = 214" aria-label="Play episode 214">▶</button>
+    <div class="episode__body">
+      <h3 class="episode__name">214. The town that banned lawns</h3>
+      <p class="episode__meta"><time datetime="2026-03-02">2 Mar</time> · 48 min</p>
+      <p class="episode__notes" x-show="open">Guest: Priya Natarajan, Tucson water board.</p>
+      <button class="episode__more" type="button" x-on:click="open = !open">Show notes</button>
+    </div>
+  </article>
+  <article class="episode" x-data="{ open: false }" :class="{ 'episode--playing': playing === 213 }" sid="ep213">
+    <button class="episode__play" type="button" x-on:click="playing = 213" aria-label="Play episode 213">▶</button>
+    <div class="episode__body">
+      <h3 class="episode__name">213. Why your compost smells</h3>
+      <p class="episode__meta"><time datetime="2026-02-23">23 Feb</time> · 41 min</p>
+      <p class="episode__notes" x-show="open">Guest: Mo Hassan, soil scientist at Reading.</p>
+      <button class="episode__more" type="button" x-on:click="open = !open">Show notes</button>
+    </div>
+  </article>
+  <article class="episode" x-data="{ open: false }" :class="{ 'episode--playing': playing === 212 }" sid="ep212">
+    <button class="episode__play" type="button" x-on:click="playing = 212" aria-label="Play episode 212">▶</button>
+    <div class="episode__body">
+      <h3 class="episode__name">212. Listener mail: hedgehogs</h3>
+      <p class="episode__meta"><time datetime="2026-02-16">16 Feb</time> · 36 min</p>
+      <p class="episode__notes" x-show="open">No guest this week, just your letters.</p>
+      <button class="episode__more" type="button" x-on:click="open = !open">Show notes</button>
+    </div>
+  </article>
+</section>
+
+--- edit: user-edits-214-guest
+kind: text-insert
+actor: user
+note: The host adds a second guest to the notes of episode 214.
+---
+<section class="episodes" x-data="{ playing: null }">
+  <h2 class="episodes__title">Recent episodes</h2>
+  <article class="ep" x-data="{ open: false }" :class="{ 'ep--playing': playing === 214 }" sid="ep214">
+    <button class="ep__play" type="button" @click="playing = 214" aria-label="Play episode 214">▶</button>
+    <div class="ep__body">
+      <h3 class="ep__name">214. The town that banned lawns</h3>
+      <p class="ep__meta"><time datetime="2026-03-02">2 Mar</time> · 48 min</p>
+      <p class="ep__notes" x-show="open">Guests: Priya Natarajan, Tucson water board, and Joel Ruiz, a lawn-free gardener.</p>
+      <button class="ep__more" type="button" @click="open = !open">Show notes</button>
+    </div>
+  </article>
+  <article class="ep" x-data="{ open: false }" :class="{ 'ep--playing': playing === 213 }" sid="ep213">
+    <button class="ep__play" type="button" @click="playing = 213" aria-label="Play episode 213">▶</button>
+    <div class="ep__body">
+      <h3 class="ep__name">213. Why your compost smells</h3>
+      <p class="ep__meta"><time datetime="2026-02-23">23 Feb</time> · 41 min</p>
+      <p class="ep__notes" x-show="open">Guest: Mo Hassan, soil scientist at Reading.</p>
+      <button class="ep__more" type="button" @click="open = !open">Show notes</button>
+    </div>
+  </article>
+  <article class="ep" x-data="{ open: false }" :class="{ 'ep--playing': playing === 212 }" sid="ep212">
+    <button class="ep__play" type="button" @click="playing = 212" aria-label="Play episode 212">▶</button>
+    <div class="ep__body">
+      <h3 class="ep__name">212. Listener mail: hedgehogs</h3>
+      <p class="ep__meta"><time datetime="2026-02-16">16 Feb</time> · 36 min</p>
+      <p class="ep__notes" x-show="open">No guest this week, just your letters.</p>
+      <button class="ep__more" type="button" @click="open = !open">Show notes</button>
+    </div>
+  </article>
+</section>
+
+--- edit: app-adds-episode-215
+kind: insert-element
+actor: app
+note: The feed updates and the newest episode, 215, is rendered at the top with the same template.
+---
+<section class="episodes" x-data="{ playing: null }">
+  <h2 class="episodes__title">Recent episodes</h2>
+  <article class="ep" x-data="{ open: false }" :class="{ 'ep--playing': playing === 215 }" sid="ep215">
+    <button class="ep__play" type="button" @click="playing = 215" aria-label="Play episode 215">▶</button>
+    <div class="ep__body">
+      <h3 class="ep__name">215. Rain gardens for tiny yards</h3>
+      <p class="ep__meta"><time datetime="2026-03-09">9 Mar</time> · 44 min</p>
+      <p class="ep__notes" x-show="open">Guest: Ana Lima, landscape architect in Porto.</p>
+      <button class="ep__more" type="button" @click="open = !open">Show notes</button>
+    </div>
+  </article>
+  <article class="ep" x-data="{ open: false }" :class="{ 'ep--playing': playing === 214 }" sid="ep214">
+    <button class="ep__play" type="button" @click="playing = 214" aria-label="Play episode 214">▶</button>
+    <div class="ep__body">
+      <h3 class="ep__name">214. The town that banned lawns</h3>
+      <p class="ep__meta"><time datetime="2026-03-02">2 Mar</time> · 48 min</p>
+      <p class="ep__notes" x-show="open">Guest: Priya Natarajan, Tucson water board.</p>
+      <button class="ep__more" type="button" @click="open = !open">Show notes</button>
+    </div>
+  </article>
+  <article class="ep" x-data="{ open: false }" :class="{ 'ep--playing': playing === 213 }" sid="ep213">
+    <button class="ep__play" type="button" @click="playing = 213" aria-label="Play episode 213">▶</button>
+    <div class="ep__body">
+      <h3 class="ep__name">213. Why your compost smells</h3>
+      <p class="ep__meta"><time datetime="2026-02-23">23 Feb</time> · 41 min</p>
+      <p class="ep__notes" x-show="open">Guest: Mo Hassan, soil scientist at Reading.</p>
+      <button class="ep__more" type="button" @click="open = !open">Show notes</button>
+    </div>
+  </article>
+  <article class="ep" x-data="{ open: false }" :class="{ 'ep--playing': playing === 212 }" sid="ep212">
+    <button class="ep__play" type="button" @click="playing = 212" aria-label="Play episode 212">▶</button>
+    <div class="ep__body">
+      <h3 class="ep__name">212. Listener mail: hedgehogs</h3>
+      <p class="ep__meta"><time datetime="2026-02-16">16 Feb</time> · 36 min</p>
+      <p class="ep__notes" x-show="open">No guest this week, just your letters.</p>
+      <button class="ep__more" type="button" @click="open = !open">Show notes</button>
+    </div>
+  </article>
+</section>
+
+--- both: user-plays-213 + user-edits-214-guest
+<section class="episodes" x-data="{ playing: null }">
+  <h2 class="episodes__title">Recent episodes</h2>
+  <article class="ep" x-data="{ open: false }" :class="{ 'ep--playing': playing === 214 }" sid="ep214">
+    <button class="ep__play" type="button" @click="playing = 214" aria-label="Play episode 214">▶</button>
+    <div class="ep__body">
+      <h3 class="ep__name">214. The town that banned lawns</h3>
+      <p class="ep__meta"><time datetime="2026-03-02">2 Mar</time> · 48 min</p>
+      <p class="ep__notes" x-show="open">Guests: Priya Natarajan, Tucson water board, and Joel Ruiz, a lawn-free gardener.</p>
+      <button class="ep__more" type="button" @click="open = !open">Show notes</button>
+    </div>
+  </article>
+  <article class="ep ep--playing" x-data="{ open: false }" :class="{ 'ep--playing': playing === 213 }" sid="ep213">
+    <button class="ep__play" type="button" @click="playing = 213" aria-label="Play episode 213">▶</button>
+    <div class="ep__body">
+      <h3 class="ep__name">213. Why your compost smells</h3>
+      <p class="ep__meta"><time datetime="2026-02-23">23 Feb</time> · 41 min</p>
+      <p class="ep__notes" x-show="open">Guest: Mo Hassan, soil scientist at Reading.</p>
+      <button class="ep__more" type="button" @click="open = !open">Show notes</button>
+    </div>
+  </article>
+  <article class="ep" x-data="{ open: false }" :class="{ 'ep--playing': playing === 212 }" sid="ep212">
+    <button class="ep__play" type="button" @click="playing = 212" aria-label="Play episode 212">▶</button>
+    <div class="ep__body">
+      <h3 class="ep__name">212. Listener mail: hedgehogs</h3>
+      <p class="ep__meta"><time datetime="2026-02-16">16 Feb</time> · 36 min</p>
+      <p class="ep__notes" x-show="open">No guest this week, just your letters.</p>
+      <button class="ep__more" type="button" @click="open = !open">Show notes</button>
+    </div>
+  </article>
+</section>

@@ -1,0 +1,1318 @@
+=== base: invoice-line-items
+context: Freelance invoice form with editable line rows, a running subtotal, tax and total, and an add-line button.
+tags: forms, tables, repeated-siblings, derived-values, pretty-printed
+
+--- before
+<form class="invoice" sid="invoice">
+  <header class="invoice__head">
+    <h2>Invoice 2027-014</h2>
+    <label class="field"><span>Client</span><input type="text" name="client" value="Fernhill Bakery" sid="client"></label>
+  </header>
+  <table class="lines" sid="lines">
+    <thead>
+      <tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th><th></th></tr>
+    </thead>
+    <tbody>
+        <tr class="line" sid="logo">
+          <td><input type="text" name="desc" value="Logo and brand guide"></td>
+          <td><input type="number" name="qty" value="1" min="0"></td>
+          <td><input type="text" name="rate" value="1800.00"></td>
+          <td class="amount"><output>$1,800.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="landing">
+          <td><input type="text" name="desc" value="Landing page design (hours)"></td>
+          <td><input type="number" name="qty" value="12" min="0"></td>
+          <td><input type="text" name="rate" value="85.00"></td>
+          <td class="amount"><output>$1,020.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="icons">
+          <td><input type="text" name="desc" value="Icon set (hours)"></td>
+          <td><input type="number" name="qty" value="8" min="0"></td>
+          <td><input type="text" name="rate" value="85.00"></td>
+          <td class="amount"><output>$680.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="stock">
+          <td><input type="text" name="desc" value="Stock photo licences"></td>
+          <td><input type="number" name="qty" value="3" min="0"></td>
+          <td><input type="text" name="rate" value="29.00"></td>
+          <td class="amount"><output>$87.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+    </tbody>
+    <tfoot>
+      <tr class="sum" sid="sub"><td colspan="3">Subtotal (<span class="count">4</span> lines)</td><td><output>$3,587.00</output></td><td></td></tr>
+      <tr class="sum" sid="tax"><td colspan="3">Tax (10%)</td><td><output>$358.70</output></td><td></td></tr>
+      <tr class="sum sum--total" sid="total"><td colspan="3">Total due</td><td><output>$3,945.70</output></td><td></td></tr>
+    </tfoot>
+  </table>
+  <button type="button" class="btn btn--ghost" sid="add-line">Add line</button>
+</form>
+
+--- edit: qty-icons
+kind: form-state, text-edit
+actor: user
+note: Changes the icon set hours from 8 to 10; the line amount, subtotal, tax and total recompute.
+---
+<form class="invoice" sid="invoice">
+  <header class="invoice__head">
+    <h2>Invoice 2027-014</h2>
+    <label class="field"><span>Client</span><input type="text" name="client" value="Fernhill Bakery" sid="client"></label>
+  </header>
+  <table class="lines" sid="lines">
+    <thead>
+      <tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th><th></th></tr>
+    </thead>
+    <tbody>
+        <tr class="line" sid="logo">
+          <td><input type="text" name="desc" value="Logo and brand guide"></td>
+          <td><input type="number" name="qty" value="1" min="0"></td>
+          <td><input type="text" name="rate" value="1800.00"></td>
+          <td class="amount"><output>$1,800.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="landing">
+          <td><input type="text" name="desc" value="Landing page design (hours)"></td>
+          <td><input type="number" name="qty" value="12" min="0"></td>
+          <td><input type="text" name="rate" value="85.00"></td>
+          <td class="amount"><output>$1,020.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="icons">
+          <td><input type="text" name="desc" value="Icon set (hours)"></td>
+          <td><input type="number" name="qty" value="10" min="0"></td>
+          <td><input type="text" name="rate" value="85.00"></td>
+          <td class="amount"><output>$850.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="stock">
+          <td><input type="text" name="desc" value="Stock photo licences"></td>
+          <td><input type="number" name="qty" value="3" min="0"></td>
+          <td><input type="text" name="rate" value="29.00"></td>
+          <td class="amount"><output>$87.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+    </tbody>
+    <tfoot>
+      <tr class="sum" sid="sub"><td colspan="3">Subtotal (<span class="count">4</span> lines)</td><td><output>$3,757.00</output></td><td></td></tr>
+      <tr class="sum" sid="tax"><td colspan="3">Tax (10%)</td><td><output>$375.70</output></td><td></td></tr>
+      <tr class="sum sum--total" sid="total"><td colspan="3">Total due</td><td><output>$4,132.70</output></td><td></td></tr>
+    </tfoot>
+  </table>
+  <button type="button" class="btn btn--ghost" sid="add-line">Add line</button>
+</form>
+
+--- edit: add-blank-line
+kind: insert-element, text-edit
+actor: user
+note: Presses Add line; the app clones the row template, so the new row has empty fields and a quantity of 1.
+---
+<form class="invoice" sid="invoice">
+  <header class="invoice__head">
+    <h2>Invoice 2027-014</h2>
+    <label class="field"><span>Client</span><input type="text" name="client" value="Fernhill Bakery" sid="client"></label>
+  </header>
+  <table class="lines" sid="lines">
+    <thead>
+      <tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th><th></th></tr>
+    </thead>
+    <tbody>
+        <tr class="line" sid="logo">
+          <td><input type="text" name="desc" value="Logo and brand guide"></td>
+          <td><input type="number" name="qty" value="1" min="0"></td>
+          <td><input type="text" name="rate" value="1800.00"></td>
+          <td class="amount"><output>$1,800.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="landing">
+          <td><input type="text" name="desc" value="Landing page design (hours)"></td>
+          <td><input type="number" name="qty" value="12" min="0"></td>
+          <td><input type="text" name="rate" value="85.00"></td>
+          <td class="amount"><output>$1,020.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="icons">
+          <td><input type="text" name="desc" value="Icon set (hours)"></td>
+          <td><input type="number" name="qty" value="8" min="0"></td>
+          <td><input type="text" name="rate" value="85.00"></td>
+          <td class="amount"><output>$680.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="stock">
+          <td><input type="text" name="desc" value="Stock photo licences"></td>
+          <td><input type="number" name="qty" value="3" min="0"></td>
+          <td><input type="text" name="rate" value="29.00"></td>
+          <td class="amount"><output>$87.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="line-new">
+          <td><input type="text" name="desc" value=""></td>
+          <td><input type="number" name="qty" value="1" min="0"></td>
+          <td><input type="text" name="rate" value=""></td>
+          <td class="amount"><output>$0.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+    </tbody>
+    <tfoot>
+      <tr class="sum" sid="sub"><td colspan="3">Subtotal (<span class="count">5</span> lines)</td><td><output>$3,587.00</output></td><td></td></tr>
+      <tr class="sum" sid="tax"><td colspan="3">Tax (10%)</td><td><output>$358.70</output></td><td></td></tr>
+      <tr class="sum sum--total" sid="total"><td colspan="3">Total due</td><td><output>$3,945.70</output></td><td></td></tr>
+    </tfoot>
+  </table>
+  <button type="button" class="btn btn--ghost" sid="add-line">Add line</button>
+</form>
+
+--- edit: delete-stock
+kind: delete-element, text-edit
+actor: user
+note: Removes the stock photo line; line count and totals drop.
+---
+<form class="invoice" sid="invoice">
+  <header class="invoice__head">
+    <h2>Invoice 2027-014</h2>
+    <label class="field"><span>Client</span><input type="text" name="client" value="Fernhill Bakery" sid="client"></label>
+  </header>
+  <table class="lines" sid="lines">
+    <thead>
+      <tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th><th></th></tr>
+    </thead>
+    <tbody>
+        <tr class="line" sid="logo">
+          <td><input type="text" name="desc" value="Logo and brand guide"></td>
+          <td><input type="number" name="qty" value="1" min="0"></td>
+          <td><input type="text" name="rate" value="1800.00"></td>
+          <td class="amount"><output>$1,800.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="landing">
+          <td><input type="text" name="desc" value="Landing page design (hours)"></td>
+          <td><input type="number" name="qty" value="12" min="0"></td>
+          <td><input type="text" name="rate" value="85.00"></td>
+          <td class="amount"><output>$1,020.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="icons">
+          <td><input type="text" name="desc" value="Icon set (hours)"></td>
+          <td><input type="number" name="qty" value="8" min="0"></td>
+          <td><input type="text" name="rate" value="85.00"></td>
+          <td class="amount"><output>$680.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+    </tbody>
+    <tfoot>
+      <tr class="sum" sid="sub"><td colspan="3">Subtotal (<span class="count">3</span> lines)</td><td><output>$3,500.00</output></td><td></td></tr>
+      <tr class="sum" sid="tax"><td colspan="3">Tax (10%)</td><td><output>$350.00</output></td><td></td></tr>
+      <tr class="sum sum--total" sid="total"><td colspan="3">Total due</td><td><output>$3,850.00</output></td><td></td></tr>
+    </tfoot>
+  </table>
+  <button type="button" class="btn btn--ghost" sid="add-line">Add line</button>
+</form>
+
+--- edit: drag-icons-first
+kind: reorder
+actor: user
+note: Drags the icon set line to the top of the table.
+---
+<form class="invoice" sid="invoice">
+  <header class="invoice__head">
+    <h2>Invoice 2027-014</h2>
+    <label class="field"><span>Client</span><input type="text" name="client" value="Fernhill Bakery" sid="client"></label>
+  </header>
+  <table class="lines" sid="lines">
+    <thead>
+      <tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th><th></th></tr>
+    </thead>
+    <tbody>
+        <tr class="line" sid="icons">
+          <td><input type="text" name="desc" value="Icon set (hours)"></td>
+          <td><input type="number" name="qty" value="8" min="0"></td>
+          <td><input type="text" name="rate" value="85.00"></td>
+          <td class="amount"><output>$680.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="logo">
+          <td><input type="text" name="desc" value="Logo and brand guide"></td>
+          <td><input type="number" name="qty" value="1" min="0"></td>
+          <td><input type="text" name="rate" value="1800.00"></td>
+          <td class="amount"><output>$1,800.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="landing">
+          <td><input type="text" name="desc" value="Landing page design (hours)"></td>
+          <td><input type="number" name="qty" value="12" min="0"></td>
+          <td><input type="text" name="rate" value="85.00"></td>
+          <td class="amount"><output>$1,020.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="stock">
+          <td><input type="text" name="desc" value="Stock photo licences"></td>
+          <td><input type="number" name="qty" value="3" min="0"></td>
+          <td><input type="text" name="rate" value="29.00"></td>
+          <td class="amount"><output>$87.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+    </tbody>
+    <tfoot>
+      <tr class="sum" sid="sub"><td colspan="3">Subtotal (<span class="count">4</span> lines)</td><td><output>$3,587.00</output></td><td></td></tr>
+      <tr class="sum" sid="tax"><td colspan="3">Tax (10%)</td><td><output>$358.70</output></td><td></td></tr>
+      <tr class="sum sum--total" sid="total"><td colspan="3">Total due</td><td><output>$3,945.70</output></td><td></td></tr>
+    </tfoot>
+  </table>
+  <button type="button" class="btn btn--ghost" sid="add-line">Add line</button>
+</form>
+
+--- edit: duplicate-landing
+kind: duplicate, text-edit
+actor: user
+note: Duplicates the landing page line for a second page; it appears right below the original and the totals grow.
+---
+<form class="invoice" sid="invoice">
+  <header class="invoice__head">
+    <h2>Invoice 2027-014</h2>
+    <label class="field"><span>Client</span><input type="text" name="client" value="Fernhill Bakery" sid="client"></label>
+  </header>
+  <table class="lines" sid="lines">
+    <thead>
+      <tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th><th></th></tr>
+    </thead>
+    <tbody>
+        <tr class="line" sid="logo">
+          <td><input type="text" name="desc" value="Logo and brand guide"></td>
+          <td><input type="number" name="qty" value="1" min="0"></td>
+          <td><input type="text" name="rate" value="1800.00"></td>
+          <td class="amount"><output>$1,800.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="landing">
+          <td><input type="text" name="desc" value="Landing page design (hours)"></td>
+          <td><input type="number" name="qty" value="12" min="0"></td>
+          <td><input type="text" name="rate" value="85.00"></td>
+          <td class="amount"><output>$1,020.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="landing-copy">
+          <td><input type="text" name="desc" value="Landing page design (hours)"></td>
+          <td><input type="number" name="qty" value="12" min="0"></td>
+          <td><input type="text" name="rate" value="85.00"></td>
+          <td class="amount"><output>$1,020.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="icons">
+          <td><input type="text" name="desc" value="Icon set (hours)"></td>
+          <td><input type="number" name="qty" value="8" min="0"></td>
+          <td><input type="text" name="rate" value="85.00"></td>
+          <td class="amount"><output>$680.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="stock">
+          <td><input type="text" name="desc" value="Stock photo licences"></td>
+          <td><input type="number" name="qty" value="3" min="0"></td>
+          <td><input type="text" name="rate" value="29.00"></td>
+          <td class="amount"><output>$87.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+    </tbody>
+    <tfoot>
+      <tr class="sum" sid="sub"><td colspan="3">Subtotal (<span class="count">5</span> lines)</td><td><output>$4,607.00</output></td><td></td></tr>
+      <tr class="sum" sid="tax"><td colspan="3">Tax (10%)</td><td><output>$460.70</output></td><td></td></tr>
+      <tr class="sum sum--total" sid="total"><td colspan="3">Total due</td><td><output>$5,067.70</output></td><td></td></tr>
+    </tfoot>
+  </table>
+  <button type="button" class="btn btn--ghost" sid="add-line">Add line</button>
+</form>
+
+--- edit: agent-reprice
+kind: multi, text-edit
+actor: agent
+note: An agent raises the hourly rate to 95 on both hourly lines, shortens "(hours)" to "(hrs)" and recomputes every total.
+---
+<form class="invoice" sid="invoice">
+  <header class="invoice__head">
+    <h2>Invoice 2027-014</h2>
+    <label class="field"><span>Client</span><input type="text" name="client" value="Fernhill Bakery" sid="client"></label>
+  </header>
+  <table class="lines" sid="lines">
+    <thead>
+      <tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th><th></th></tr>
+    </thead>
+    <tbody>
+        <tr class="line" sid="logo">
+          <td><input type="text" name="desc" value="Logo and brand guide"></td>
+          <td><input type="number" name="qty" value="1" min="0"></td>
+          <td><input type="text" name="rate" value="1800.00"></td>
+          <td class="amount"><output>$1,800.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="landing">
+          <td><input type="text" name="desc" value="Landing page design (hrs)"></td>
+          <td><input type="number" name="qty" value="12" min="0"></td>
+          <td><input type="text" name="rate" value="95.00"></td>
+          <td class="amount"><output>$1,140.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="icons">
+          <td><input type="text" name="desc" value="Icon set (hrs)"></td>
+          <td><input type="number" name="qty" value="8" min="0"></td>
+          <td><input type="text" name="rate" value="95.00"></td>
+          <td class="amount"><output>$760.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="stock">
+          <td><input type="text" name="desc" value="Stock photo licences"></td>
+          <td><input type="number" name="qty" value="3" min="0"></td>
+          <td><input type="text" name="rate" value="29.00"></td>
+          <td class="amount"><output>$87.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+    </tbody>
+    <tfoot>
+      <tr class="sum" sid="sub"><td colspan="3">Subtotal (<span class="count">4</span> lines)</td><td><output>$3,787.00</output></td><td></td></tr>
+      <tr class="sum" sid="tax"><td colspan="3">Tax (10%)</td><td><output>$378.70</output></td><td></td></tr>
+      <tr class="sum sum--total" sid="total"><td colspan="3">Total due</td><td><output>$4,165.70</output></td><td></td></tr>
+    </tfoot>
+  </table>
+  <button type="button" class="btn btn--ghost" sid="add-line">Add line</button>
+</form>
+
+--- both: drag-icons-first + delete-stock
+<form class="invoice" sid="invoice">
+  <header class="invoice__head">
+    <h2>Invoice 2027-014</h2>
+    <label class="field"><span>Client</span><input type="text" name="client" value="Fernhill Bakery" sid="client"></label>
+  </header>
+  <table class="lines" sid="lines">
+    <thead>
+      <tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th><th></th></tr>
+    </thead>
+    <tbody>
+        <tr class="line" sid="icons">
+          <td><input type="text" name="desc" value="Icon set (hours)"></td>
+          <td><input type="number" name="qty" value="8" min="0"></td>
+          <td><input type="text" name="rate" value="85.00"></td>
+          <td class="amount"><output>$680.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="logo">
+          <td><input type="text" name="desc" value="Logo and brand guide"></td>
+          <td><input type="number" name="qty" value="1" min="0"></td>
+          <td><input type="text" name="rate" value="1800.00"></td>
+          <td class="amount"><output>$1,800.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+        <tr class="line" sid="landing">
+          <td><input type="text" name="desc" value="Landing page design (hours)"></td>
+          <td><input type="number" name="qty" value="12" min="0"></td>
+          <td><input type="text" name="rate" value="85.00"></td>
+          <td class="amount"><output>$1,020.00</output></td>
+          <td><button type="button" class="icon-btn" aria-label="Remove line">&times;</button></td>
+        </tr>
+    </tbody>
+    <tfoot>
+      <tr class="sum" sid="sub"><td colspan="3">Subtotal (<span class="count">3</span> lines)</td><td><output>$3,500.00</output></td><td></td></tr>
+      <tr class="sum" sid="tax"><td colspan="3">Tax (10%)</td><td><output>$350.00</output></td><td></td></tr>
+      <tr class="sum sum--total" sid="total"><td colspan="3">Total due</td><td><output>$3,850.00</output></td><td></td></tr>
+    </tfoot>
+  </table>
+  <button type="button" class="btn btn--ghost" sid="add-line">Add line</button>
+</form>
+
+=== base: expense-report-rows
+context: Expense report form from a travel-claims app: one row per expense with date, description, category select, amount and a receipt tick. Compact script-generated markup.
+tags: forms, compact, repeated-siblings, derived-values, form-state
+
+--- before
+<div class="expenses" sid="expenses"><h3 class="expenses__title">March trip to Leeds</h3><ul class="exp-list" sid="list">
+<li class="exp" sid="train-out"><input type="date" name="date" value="2027-03-02"><input type="text" name="what" value="Train to Leeds"><select name="cat"><option selected>Travel</option><option>Meals</option><option>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="48.20"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+<li class="exp" sid="sandwiches"><input type="date" name="date" value="2027-03-02"><input type="text" name="what" value="Workshop sandwiches"><select name="cat"><option>Travel</option><option selected>Meals</option><option>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="12.50"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+<li class="exp" sid="train-back"><input type="date" name="date" value="2027-03-03"><input type="text" name="what" value="Train to Leeds"><select name="cat"><option selected>Travel</option><option>Meals</option><option>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="48.20"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+<li class="exp" sid="cables"><input type="date" name="date" value="2027-03-04"><input type="text" name="what" value="USB-C cables"><select name="cat"><option>Travel</option><option>Meals</option><option selected>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="23.99"><label class="rcpt"><input type="checkbox" name="rcpt"> receipt</label></li>
+</ul><p class="expenses__total" sid="total">Total <output>$132.89</output> <span class="expenses__missing">1 missing receipts</span></p><button type="button" class="add" sid="add">Add expense</button></div>
+
+--- edit: tick-cables-receipt
+kind: form-state, text-edit
+actor: user
+note: Ticks the receipt box on the USB-C cables row; the missing-receipts count drops to 0.
+---
+<div class="expenses" sid="expenses"><h3 class="expenses__title">March trip to Leeds</h3><ul class="exp-list" sid="list">
+<li class="exp" sid="train-out"><input type="date" name="date" value="2027-03-02"><input type="text" name="what" value="Train to Leeds"><select name="cat"><option selected>Travel</option><option>Meals</option><option>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="48.20"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+<li class="exp" sid="sandwiches"><input type="date" name="date" value="2027-03-02"><input type="text" name="what" value="Workshop sandwiches"><select name="cat"><option>Travel</option><option selected>Meals</option><option>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="12.50"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+<li class="exp" sid="train-back"><input type="date" name="date" value="2027-03-03"><input type="text" name="what" value="Train to Leeds"><select name="cat"><option selected>Travel</option><option>Meals</option><option>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="48.20"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+<li class="exp" sid="cables"><input type="date" name="date" value="2027-03-04"><input type="text" name="what" value="USB-C cables"><select name="cat"><option>Travel</option><option>Meals</option><option selected>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="23.99"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+</ul><p class="expenses__total" sid="total">Total <output>$132.89</output> <span class="expenses__missing">0 missing receipts</span></p><button type="button" class="add" sid="add">Add expense</button></div>
+
+--- edit: lunch-category
+kind: form-state
+actor: user
+note: Changes the sandwiches row category from Meals to Client entertainment.
+---
+<div class="expenses" sid="expenses"><h3 class="expenses__title">March trip to Leeds</h3><ul class="exp-list" sid="list">
+<li class="exp" sid="train-out"><input type="date" name="date" value="2027-03-02"><input type="text" name="what" value="Train to Leeds"><select name="cat"><option selected>Travel</option><option>Meals</option><option>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="48.20"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+<li class="exp" sid="sandwiches"><input type="date" name="date" value="2027-03-02"><input type="text" name="what" value="Workshop sandwiches"><select name="cat"><option>Travel</option><option>Meals</option><option>Supplies</option><option selected>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="12.50"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+<li class="exp" sid="train-back"><input type="date" name="date" value="2027-03-03"><input type="text" name="what" value="Train to Leeds"><select name="cat"><option selected>Travel</option><option>Meals</option><option>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="48.20"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+<li class="exp" sid="cables"><input type="date" name="date" value="2027-03-04"><input type="text" name="what" value="USB-C cables"><select name="cat"><option>Travel</option><option>Meals</option><option selected>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="23.99"><label class="rcpt"><input type="checkbox" name="rcpt"> receipt</label></li>
+</ul><p class="expenses__total" sid="total">Total <output>$132.89</output> <span class="expenses__missing">1 missing receipts</span></p><button type="button" class="add" sid="add">Add expense</button></div>
+
+--- edit: delete-train-back
+kind: delete-element, text-edit
+actor: user
+note: Deletes the return train row, which has the same description and amount as the outbound row; the total drops.
+---
+<div class="expenses" sid="expenses"><h3 class="expenses__title">March trip to Leeds</h3><ul class="exp-list" sid="list">
+<li class="exp" sid="train-out"><input type="date" name="date" value="2027-03-02"><input type="text" name="what" value="Train to Leeds"><select name="cat"><option selected>Travel</option><option>Meals</option><option>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="48.20"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+<li class="exp" sid="sandwiches"><input type="date" name="date" value="2027-03-02"><input type="text" name="what" value="Workshop sandwiches"><select name="cat"><option>Travel</option><option selected>Meals</option><option>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="12.50"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+<li class="exp" sid="cables"><input type="date" name="date" value="2027-03-04"><input type="text" name="what" value="USB-C cables"><select name="cat"><option>Travel</option><option>Meals</option><option selected>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="23.99"><label class="rcpt"><input type="checkbox" name="rcpt"> receipt</label></li>
+</ul><p class="expenses__total" sid="total">Total <output>$84.69</output> <span class="expenses__missing">1 missing receipts</span></p><button type="button" class="add" sid="add">Add expense</button></div>
+
+--- edit: add-expense-row
+kind: insert-element, text-edit
+actor: user
+note: Presses Add expense; a blank row is cloned in with today's date and no receipt.
+---
+<div class="expenses" sid="expenses"><h3 class="expenses__title">March trip to Leeds</h3><ul class="exp-list" sid="list">
+<li class="exp" sid="train-out"><input type="date" name="date" value="2027-03-02"><input type="text" name="what" value="Train to Leeds"><select name="cat"><option selected>Travel</option><option>Meals</option><option>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="48.20"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+<li class="exp" sid="sandwiches"><input type="date" name="date" value="2027-03-02"><input type="text" name="what" value="Workshop sandwiches"><select name="cat"><option>Travel</option><option selected>Meals</option><option>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="12.50"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+<li class="exp" sid="train-back"><input type="date" name="date" value="2027-03-03"><input type="text" name="what" value="Train to Leeds"><select name="cat"><option selected>Travel</option><option>Meals</option><option>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="48.20"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+<li class="exp" sid="cables"><input type="date" name="date" value="2027-03-04"><input type="text" name="what" value="USB-C cables"><select name="cat"><option>Travel</option><option>Meals</option><option selected>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="23.99"><label class="rcpt"><input type="checkbox" name="rcpt"> receipt</label></li>
+<li class="exp" sid="new-row"><input type="date" name="date" value="2027-03-05"><input type="text" name="what" value=""><select name="cat"><option selected>Travel</option><option>Meals</option><option>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value=""><label class="rcpt"><input type="checkbox" name="rcpt"> receipt</label></li>
+</ul><p class="expenses__total" sid="total">Total <output>$132.89</output> <span class="expenses__missing">2 missing receipts</span></p><button type="button" class="add" sid="add">Add expense</button></div>
+
+--- edit: editor-sort-amount
+kind: reorder
+actor: editor
+note: An editor sorts the rows by amount, largest first (the two train rows keep their order).
+---
+<div class="expenses" sid="expenses"><h3 class="expenses__title">March trip to Leeds</h3><ul class="exp-list" sid="list">
+<li class="exp" sid="train-out"><input type="date" name="date" value="2027-03-02"><input type="text" name="what" value="Train to Leeds"><select name="cat"><option selected>Travel</option><option>Meals</option><option>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="48.20"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+<li class="exp" sid="train-back"><input type="date" name="date" value="2027-03-03"><input type="text" name="what" value="Train to Leeds"><select name="cat"><option selected>Travel</option><option>Meals</option><option>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="48.20"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+<li class="exp" sid="cables"><input type="date" name="date" value="2027-03-04"><input type="text" name="what" value="USB-C cables"><select name="cat"><option>Travel</option><option>Meals</option><option selected>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="23.99"><label class="rcpt"><input type="checkbox" name="rcpt"> receipt</label></li>
+<li class="exp" sid="sandwiches"><input type="date" name="date" value="2027-03-02"><input type="text" name="what" value="Workshop sandwiches"><select name="cat"><option>Travel</option><option selected>Meals</option><option>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="12.50"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+</ul><p class="expenses__total" sid="total">Total <output>$132.89</output> <span class="expenses__missing">1 missing receipts</span></p><button type="button" class="add" sid="add">Add expense</button></div>
+
+--- edit: agent-harden
+kind: attr-change, text-edit, multi
+actor: agent
+note: An agent makes every amount field required, renames the row class and rewords the heading.
+---
+<div class="expenses" sid="expenses"><h3 class="expenses__title">Leeds trip, March 2027</h3><ul class="exp-list" sid="list">
+<li class="expense-row" sid="train-out"><input type="date" name="date" value="2027-03-02"><input type="text" name="what" value="Train to Leeds"><select name="cat"><option selected>Travel</option><option>Meals</option><option>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" required value="48.20"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+<li class="expense-row" sid="sandwiches"><input type="date" name="date" value="2027-03-02"><input type="text" name="what" value="Workshop sandwiches"><select name="cat"><option>Travel</option><option selected>Meals</option><option>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" required value="12.50"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+<li class="expense-row" sid="train-back"><input type="date" name="date" value="2027-03-03"><input type="text" name="what" value="Train to Leeds"><select name="cat"><option selected>Travel</option><option>Meals</option><option>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" required value="48.20"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+<li class="expense-row" sid="cables"><input type="date" name="date" value="2027-03-04"><input type="text" name="what" value="USB-C cables"><select name="cat"><option>Travel</option><option>Meals</option><option selected>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" required value="23.99"><label class="rcpt"><input type="checkbox" name="rcpt"> receipt</label></li>
+</ul><p class="expenses__total" sid="total">Total <output>$132.89</output> <span class="expenses__missing">1 missing receipts</span></p><button type="button" class="add" sid="add">Add expense</button></div>
+
+--- both: tick-cables-receipt + lunch-category
+<div class="expenses" sid="expenses"><h3 class="expenses__title">March trip to Leeds</h3><ul class="exp-list" sid="list">
+<li class="exp" sid="train-out"><input type="date" name="date" value="2027-03-02"><input type="text" name="what" value="Train to Leeds"><select name="cat"><option selected>Travel</option><option>Meals</option><option>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="48.20"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+<li class="exp" sid="sandwiches"><input type="date" name="date" value="2027-03-02"><input type="text" name="what" value="Workshop sandwiches"><select name="cat"><option>Travel</option><option>Meals</option><option>Supplies</option><option selected>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="12.50"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+<li class="exp" sid="train-back"><input type="date" name="date" value="2027-03-03"><input type="text" name="what" value="Train to Leeds"><select name="cat"><option selected>Travel</option><option>Meals</option><option>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="48.20"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+<li class="exp" sid="cables"><input type="date" name="date" value="2027-03-04"><input type="text" name="what" value="USB-C cables"><select name="cat"><option>Travel</option><option>Meals</option><option selected>Supplies</option><option>Client entertainment</option></select><input type="number" name="amt" step="0.01" value="23.99"><label class="rcpt"><input type="checkbox" name="rcpt" checked> receipt</label></li>
+</ul><p class="expenses__total" sid="total">Total <output>$132.89</output> <span class="expenses__missing">0 missing receipts</span></p><button type="button" class="add" sid="add">Add expense</button></div>
+
+=== base: recipe-ingredient-rows
+context: Recipe page with a servings box and an editable ingredient list; two lines are both "olive oil" with different amounts.
+tags: forms, repeated-siblings, contenteditable, derived-values, clay-style, pretty-printed
+
+--- before
+<article class="recipe" sid="recipe">
+  <h2 class="recipe__title" contenteditable>Weeknight spaghetti arrabbiata</h2>
+  <label class="servings" sid="servings">Servings <input type="number" name="servings" value="4" min="1"></label>
+  <section class="ingredients" sid="ingredients">
+    <h3>Ingredients</h3>
+    <ul class="ingredients__list">
+      <li class="ingredient" sid="spaghetti">
+        <label class="have"><input type="checkbox" name="have" checked></label>
+        <input type="text" class="qty" name="qty" value="400" size="3">
+        <span class="unit" contenteditable>g</span>
+        <span class="name" contenteditable>spaghetti</span>
+      </li>
+      <li class="ingredient" sid="oil-sauce">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="2" size="3">
+        <span class="unit" contenteditable>tbsp</span>
+        <span class="name" contenteditable>olive oil</span>
+      </li>
+      <li class="ingredient" sid="oil-pan">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="1" size="3">
+        <span class="unit" contenteditable>tbsp</span>
+        <span class="name" contenteditable>olive oil</span>
+      </li>
+      <li class="ingredient" sid="garlic">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="3" size="3">
+        <span class="unit" contenteditable>cloves</span>
+        <span class="name" contenteditable>garlic</span>
+      </li>
+      <li class="ingredient" sid="tomatoes">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="1" size="3">
+        <span class="unit" contenteditable>tin</span>
+        <span class="name" contenteditable>chopped tomatoes</span>
+      </li>
+      <li class="ingredient" sid="chilli">
+        <label class="have"><input type="checkbox" name="have" checked></label>
+        <input type="text" class="qty" name="qty" value="1" size="3">
+        <span class="unit" contenteditable>tsp</span>
+        <span class="name" contenteditable>chilli flakes</span>
+      </li>
+    </ul>
+  </section>
+</article>
+
+--- edit: servings-eight
+kind: form-state, text-edit
+actor: user
+note: Changes servings from 4 to 8; the app doubles every quantity box.
+---
+<article class="recipe" sid="recipe">
+  <h2 class="recipe__title" contenteditable>Weeknight spaghetti arrabbiata</h2>
+  <label class="servings" sid="servings">Servings <input type="number" name="servings" value="8" min="1"></label>
+  <section class="ingredients" sid="ingredients">
+    <h3>Ingredients</h3>
+    <ul class="ingredients__list">
+      <li class="ingredient" sid="spaghetti">
+        <label class="have"><input type="checkbox" name="have" checked></label>
+        <input type="text" class="qty" name="qty" value="800" size="3">
+        <span class="unit" contenteditable>g</span>
+        <span class="name" contenteditable>spaghetti</span>
+      </li>
+      <li class="ingredient" sid="oil-sauce">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="4" size="3">
+        <span class="unit" contenteditable>tbsp</span>
+        <span class="name" contenteditable>olive oil</span>
+      </li>
+      <li class="ingredient" sid="oil-pan">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="2" size="3">
+        <span class="unit" contenteditable>tbsp</span>
+        <span class="name" contenteditable>olive oil</span>
+      </li>
+      <li class="ingredient" sid="garlic">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="6" size="3">
+        <span class="unit" contenteditable>cloves</span>
+        <span class="name" contenteditable>garlic</span>
+      </li>
+      <li class="ingredient" sid="tomatoes">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="2" size="3">
+        <span class="unit" contenteditable>tin</span>
+        <span class="name" contenteditable>chopped tomatoes</span>
+      </li>
+      <li class="ingredient" sid="chilli">
+        <label class="have"><input type="checkbox" name="have" checked></label>
+        <input type="text" class="qty" name="qty" value="2" size="3">
+        <span class="unit" contenteditable>tsp</span>
+        <span class="name" contenteditable>chilli flakes</span>
+      </li>
+    </ul>
+  </section>
+</article>
+
+--- edit: tick-garlic
+kind: form-state
+actor: user
+note: Ticks "have it" on the garlic row.
+---
+<article class="recipe" sid="recipe">
+  <h2 class="recipe__title" contenteditable>Weeknight spaghetti arrabbiata</h2>
+  <label class="servings" sid="servings">Servings <input type="number" name="servings" value="4" min="1"></label>
+  <section class="ingredients" sid="ingredients">
+    <h3>Ingredients</h3>
+    <ul class="ingredients__list">
+      <li class="ingredient" sid="spaghetti">
+        <label class="have"><input type="checkbox" name="have" checked></label>
+        <input type="text" class="qty" name="qty" value="400" size="3">
+        <span class="unit" contenteditable>g</span>
+        <span class="name" contenteditable>spaghetti</span>
+      </li>
+      <li class="ingredient" sid="oil-sauce">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="2" size="3">
+        <span class="unit" contenteditable>tbsp</span>
+        <span class="name" contenteditable>olive oil</span>
+      </li>
+      <li class="ingredient" sid="oil-pan">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="1" size="3">
+        <span class="unit" contenteditable>tbsp</span>
+        <span class="name" contenteditable>olive oil</span>
+      </li>
+      <li class="ingredient" sid="garlic">
+        <label class="have"><input type="checkbox" name="have" checked></label>
+        <input type="text" class="qty" name="qty" value="3" size="3">
+        <span class="unit" contenteditable>cloves</span>
+        <span class="name" contenteditable>garlic</span>
+      </li>
+      <li class="ingredient" sid="tomatoes">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="1" size="3">
+        <span class="unit" contenteditable>tin</span>
+        <span class="name" contenteditable>chopped tomatoes</span>
+      </li>
+      <li class="ingredient" sid="chilli">
+        <label class="have"><input type="checkbox" name="have" checked></label>
+        <input type="text" class="qty" name="qty" value="1" size="3">
+        <span class="unit" contenteditable>tsp</span>
+        <span class="name" contenteditable>chilli flakes</span>
+      </li>
+    </ul>
+  </section>
+</article>
+
+--- edit: duplicate-oil
+kind: duplicate
+actor: user
+note: Duplicates the 2 tbsp olive oil row, so three rows now read "olive oil".
+---
+<article class="recipe" sid="recipe">
+  <h2 class="recipe__title" contenteditable>Weeknight spaghetti arrabbiata</h2>
+  <label class="servings" sid="servings">Servings <input type="number" name="servings" value="4" min="1"></label>
+  <section class="ingredients" sid="ingredients">
+    <h3>Ingredients</h3>
+    <ul class="ingredients__list">
+      <li class="ingredient" sid="spaghetti">
+        <label class="have"><input type="checkbox" name="have" checked></label>
+        <input type="text" class="qty" name="qty" value="400" size="3">
+        <span class="unit" contenteditable>g</span>
+        <span class="name" contenteditable>spaghetti</span>
+      </li>
+      <li class="ingredient" sid="oil-sauce">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="2" size="3">
+        <span class="unit" contenteditable>tbsp</span>
+        <span class="name" contenteditable>olive oil</span>
+      </li>
+      <li class="ingredient" sid="oil-copy">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="2" size="3">
+        <span class="unit" contenteditable>tbsp</span>
+        <span class="name" contenteditable>olive oil</span>
+      </li>
+      <li class="ingredient" sid="oil-pan">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="1" size="3">
+        <span class="unit" contenteditable>tbsp</span>
+        <span class="name" contenteditable>olive oil</span>
+      </li>
+      <li class="ingredient" sid="garlic">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="3" size="3">
+        <span class="unit" contenteditable>cloves</span>
+        <span class="name" contenteditable>garlic</span>
+      </li>
+      <li class="ingredient" sid="tomatoes">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="1" size="3">
+        <span class="unit" contenteditable>tin</span>
+        <span class="name" contenteditable>chopped tomatoes</span>
+      </li>
+      <li class="ingredient" sid="chilli">
+        <label class="have"><input type="checkbox" name="have" checked></label>
+        <input type="text" class="qty" name="qty" value="1" size="3">
+        <span class="unit" contenteditable>tsp</span>
+        <span class="name" contenteditable>chilli flakes</span>
+      </li>
+    </ul>
+  </section>
+</article>
+
+--- edit: delete-pan-oil
+kind: delete-element
+actor: user
+note: Deletes the second olive oil row (1 tbsp).
+---
+<article class="recipe" sid="recipe">
+  <h2 class="recipe__title" contenteditable>Weeknight spaghetti arrabbiata</h2>
+  <label class="servings" sid="servings">Servings <input type="number" name="servings" value="4" min="1"></label>
+  <section class="ingredients" sid="ingredients">
+    <h3>Ingredients</h3>
+    <ul class="ingredients__list">
+      <li class="ingredient" sid="spaghetti">
+        <label class="have"><input type="checkbox" name="have" checked></label>
+        <input type="text" class="qty" name="qty" value="400" size="3">
+        <span class="unit" contenteditable>g</span>
+        <span class="name" contenteditable>spaghetti</span>
+      </li>
+      <li class="ingredient" sid="oil-sauce">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="2" size="3">
+        <span class="unit" contenteditable>tbsp</span>
+        <span class="name" contenteditable>olive oil</span>
+      </li>
+      <li class="ingredient" sid="garlic">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="3" size="3">
+        <span class="unit" contenteditable>cloves</span>
+        <span class="name" contenteditable>garlic</span>
+      </li>
+      <li class="ingredient" sid="tomatoes">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="1" size="3">
+        <span class="unit" contenteditable>tin</span>
+        <span class="name" contenteditable>chopped tomatoes</span>
+      </li>
+      <li class="ingredient" sid="chilli">
+        <label class="have"><input type="checkbox" name="have" checked></label>
+        <input type="text" class="qty" name="qty" value="1" size="3">
+        <span class="unit" contenteditable>tsp</span>
+        <span class="name" contenteditable>chilli flakes</span>
+      </li>
+    </ul>
+  </section>
+</article>
+
+--- edit: chilli-first
+kind: reorder, text-edit
+actor: editor
+note: An editor moves the chilli flakes row to the top and changes its unit text to "tsp, dried".
+---
+<article class="recipe" sid="recipe">
+  <h2 class="recipe__title" contenteditable>Weeknight spaghetti arrabbiata</h2>
+  <label class="servings" sid="servings">Servings <input type="number" name="servings" value="4" min="1"></label>
+  <section class="ingredients" sid="ingredients">
+    <h3>Ingredients</h3>
+    <ul class="ingredients__list">
+      <li class="ingredient" sid="chilli">
+        <label class="have"><input type="checkbox" name="have" checked></label>
+        <input type="text" class="qty" name="qty" value="1" size="3">
+        <span class="unit" contenteditable>tsp, dried</span>
+        <span class="name" contenteditable>chilli flakes</span>
+      </li>
+      <li class="ingredient" sid="spaghetti">
+        <label class="have"><input type="checkbox" name="have" checked></label>
+        <input type="text" class="qty" name="qty" value="400" size="3">
+        <span class="unit" contenteditable>g</span>
+        <span class="name" contenteditable>spaghetti</span>
+      </li>
+      <li class="ingredient" sid="oil-sauce">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="2" size="3">
+        <span class="unit" contenteditable>tbsp</span>
+        <span class="name" contenteditable>olive oil</span>
+      </li>
+      <li class="ingredient" sid="oil-pan">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="1" size="3">
+        <span class="unit" contenteditable>tbsp</span>
+        <span class="name" contenteditable>olive oil</span>
+      </li>
+      <li class="ingredient" sid="garlic">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="3" size="3">
+        <span class="unit" contenteditable>cloves</span>
+        <span class="name" contenteditable>garlic</span>
+      </li>
+      <li class="ingredient" sid="tomatoes">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="1" size="3">
+        <span class="unit" contenteditable>tin</span>
+        <span class="name" contenteditable>chopped tomatoes</span>
+      </li>
+    </ul>
+  </section>
+</article>
+
+--- edit: agent-group-sections
+kind: wrap, restructure, move-cross-parent, text-edit
+actor: agent
+note: An agent splits the list into a pasta group and a sauce group with headings; the pan oil goes with the pasta.
+---
+<article class="recipe" sid="recipe">
+  <h2 class="recipe__title" contenteditable>Weeknight spaghetti arrabbiata</h2>
+  <label class="servings" sid="servings">Servings <input type="number" name="servings" value="4" min="1"></label>
+  <section class="ingredients" sid="ingredients">
+    <h3>Ingredients</h3>
+    <section class="ingredients__group" sid="g-pasta">
+      <h4>For the pasta</h4>
+      <ul class="ingredients__list">
+      <li class="ingredient" sid="spaghetti">
+        <label class="have"><input type="checkbox" name="have" checked></label>
+        <input type="text" class="qty" name="qty" value="400" size="3">
+        <span class="unit" contenteditable>g</span>
+        <span class="name" contenteditable>spaghetti</span>
+      </li>
+      <li class="ingredient" sid="oil-pan">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="1" size="3">
+        <span class="unit" contenteditable>tbsp</span>
+        <span class="name" contenteditable>olive oil</span>
+      </li>
+      </ul>
+    </section>
+    <section class="ingredients__group" sid="g-sauce">
+      <h4>For the sauce</h4>
+      <ul class="ingredients__list">
+      <li class="ingredient" sid="oil-sauce">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="2" size="3">
+        <span class="unit" contenteditable>tbsp</span>
+        <span class="name" contenteditable>olive oil</span>
+      </li>
+      <li class="ingredient" sid="garlic">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="3" size="3">
+        <span class="unit" contenteditable>cloves</span>
+        <span class="name" contenteditable>garlic</span>
+      </li>
+      <li class="ingredient" sid="tomatoes">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="1" size="3">
+        <span class="unit" contenteditable>tin</span>
+        <span class="name" contenteditable>chopped tomatoes</span>
+      </li>
+      <li class="ingredient" sid="chilli">
+        <label class="have"><input type="checkbox" name="have" checked></label>
+        <input type="text" class="qty" name="qty" value="1" size="3">
+        <span class="unit" contenteditable>tsp</span>
+        <span class="name" contenteditable>chilli flakes</span>
+      </li>
+      </ul>
+    </section>
+  </section>
+</article>
+
+--- both: tick-garlic + delete-pan-oil
+<article class="recipe" sid="recipe">
+  <h2 class="recipe__title" contenteditable>Weeknight spaghetti arrabbiata</h2>
+  <label class="servings" sid="servings">Servings <input type="number" name="servings" value="4" min="1"></label>
+  <section class="ingredients" sid="ingredients">
+    <h3>Ingredients</h3>
+    <ul class="ingredients__list">
+      <li class="ingredient" sid="spaghetti">
+        <label class="have"><input type="checkbox" name="have" checked></label>
+        <input type="text" class="qty" name="qty" value="400" size="3">
+        <span class="unit" contenteditable>g</span>
+        <span class="name" contenteditable>spaghetti</span>
+      </li>
+      <li class="ingredient" sid="oil-sauce">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="2" size="3">
+        <span class="unit" contenteditable>tbsp</span>
+        <span class="name" contenteditable>olive oil</span>
+      </li>
+      <li class="ingredient" sid="garlic">
+        <label class="have"><input type="checkbox" name="have" checked></label>
+        <input type="text" class="qty" name="qty" value="3" size="3">
+        <span class="unit" contenteditable>cloves</span>
+        <span class="name" contenteditable>garlic</span>
+      </li>
+      <li class="ingredient" sid="tomatoes">
+        <label class="have"><input type="checkbox" name="have"></label>
+        <input type="text" class="qty" name="qty" value="1" size="3">
+        <span class="unit" contenteditable>tin</span>
+        <span class="name" contenteditable>chopped tomatoes</span>
+      </li>
+      <li class="ingredient" sid="chilli">
+        <label class="have"><input type="checkbox" name="have" checked></label>
+        <input type="text" class="qty" name="qty" value="1" size="3">
+        <span class="unit" contenteditable>tsp</span>
+        <span class="name" contenteditable>chilli flakes</span>
+      </li>
+    </ul>
+  </section>
+</article>
+
+=== base: weekly-timesheet-grid
+context: Freelancer weekly timesheet: a row per project, five day cells of hours, row totals and column totals. Compact generated markup.
+tags: forms, tables, compact, repeated-siblings, derived-values, identical-cells
+
+--- before
+<form class="timesheet" sid="ts"><h3>Week of 8 March</h3><table class="grid" sid="grid"><thead><tr><th>Project</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Total</th></tr></thead><tbody>
+<tr class="proj" sid="p-site"><th scope="row"><input type="text" name="project" value="Website rebuild"></th><td><input type="number" name="h" value="4" min="0" max="24"></td><td><input type="number" name="h" value="4" min="0" max="24"></td><td><input type="number" name="h" value="0" min="0" max="24"></td><td><input type="number" name="h" value="6" min="0" max="24"></td><td><input type="number" name="h" value="3" min="0" max="24"></td><td class="tot"><output>17</output></td></tr>
+<tr class="proj" sid="p-support"><th scope="row"><input type="text" name="project" value="Support retainer"></th><td><input type="number" name="h" value="2" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="2" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="2" min="0" max="24"></td><td class="tot"><output>8</output></td></tr>
+<tr class="proj" sid="p-admin"><th scope="row"><input type="text" name="project" value="Admin"></th><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td class="tot"><output>5</output></td></tr>
+</tbody><tfoot><tr class="sum" sid="sum"><th scope="row">Total</th><td><output>7</output></td><td><output>6</output></td><td><output>3</output></td><td><output>8</output></td><td><output>6</output></td><td class="tot"><output>30</output></td></tr></tfoot></table><button type="button" class="add" sid="add-row">Add project</button></form>
+
+--- edit: admin-wednesday
+kind: form-state, text-edit
+actor: user
+note: Changes the Admin hours on Wednesday from 1 to 3; the row total, the Wednesday total and the grand total follow.
+---
+<form class="timesheet" sid="ts"><h3>Week of 8 March</h3><table class="grid" sid="grid"><thead><tr><th>Project</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Total</th></tr></thead><tbody>
+<tr class="proj" sid="p-site"><th scope="row"><input type="text" name="project" value="Website rebuild"></th><td><input type="number" name="h" value="4" min="0" max="24"></td><td><input type="number" name="h" value="4" min="0" max="24"></td><td><input type="number" name="h" value="0" min="0" max="24"></td><td><input type="number" name="h" value="6" min="0" max="24"></td><td><input type="number" name="h" value="3" min="0" max="24"></td><td class="tot"><output>17</output></td></tr>
+<tr class="proj" sid="p-support"><th scope="row"><input type="text" name="project" value="Support retainer"></th><td><input type="number" name="h" value="2" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="2" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="2" min="0" max="24"></td><td class="tot"><output>8</output></td></tr>
+<tr class="proj" sid="p-admin"><th scope="row"><input type="text" name="project" value="Admin"></th><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="3" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td class="tot"><output>7</output></td></tr>
+</tbody><tfoot><tr class="sum" sid="sum"><th scope="row">Total</th><td><output>7</output></td><td><output>6</output></td><td><output>5</output></td><td><output>8</output></td><td><output>6</output></td><td class="tot"><output>32</output></td></tr></tfoot></table><button type="button" class="add" sid="add-row">Add project</button></form>
+
+--- edit: add-project-row
+kind: insert-element
+actor: user
+note: Presses Add project; a blank row of zero hours is cloned in above the footer.
+---
+<form class="timesheet" sid="ts"><h3>Week of 8 March</h3><table class="grid" sid="grid"><thead><tr><th>Project</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Total</th></tr></thead><tbody>
+<tr class="proj" sid="p-site"><th scope="row"><input type="text" name="project" value="Website rebuild"></th><td><input type="number" name="h" value="4" min="0" max="24"></td><td><input type="number" name="h" value="4" min="0" max="24"></td><td><input type="number" name="h" value="0" min="0" max="24"></td><td><input type="number" name="h" value="6" min="0" max="24"></td><td><input type="number" name="h" value="3" min="0" max="24"></td><td class="tot"><output>17</output></td></tr>
+<tr class="proj" sid="p-support"><th scope="row"><input type="text" name="project" value="Support retainer"></th><td><input type="number" name="h" value="2" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="2" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="2" min="0" max="24"></td><td class="tot"><output>8</output></td></tr>
+<tr class="proj" sid="p-admin"><th scope="row"><input type="text" name="project" value="Admin"></th><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td class="tot"><output>5</output></td></tr>
+<tr class="proj" sid="p-new"><th scope="row"><input type="text" name="project" value=""></th><td><input type="number" name="h" value="0" min="0" max="24"></td><td><input type="number" name="h" value="0" min="0" max="24"></td><td><input type="number" name="h" value="0" min="0" max="24"></td><td><input type="number" name="h" value="0" min="0" max="24"></td><td><input type="number" name="h" value="0" min="0" max="24"></td><td class="tot"><output>0</output></td></tr>
+</tbody><tfoot><tr class="sum" sid="sum"><th scope="row">Total</th><td><output>7</output></td><td><output>6</output></td><td><output>3</output></td><td><output>8</output></td><td><output>6</output></td><td class="tot"><output>30</output></td></tr></tfoot></table><button type="button" class="add" sid="add-row">Add project</button></form>
+
+--- edit: delete-admin
+kind: delete-element, text-edit
+actor: user
+note: Deletes the Admin row; column and grand totals shrink.
+---
+<form class="timesheet" sid="ts"><h3>Week of 8 March</h3><table class="grid" sid="grid"><thead><tr><th>Project</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Total</th></tr></thead><tbody>
+<tr class="proj" sid="p-site"><th scope="row"><input type="text" name="project" value="Website rebuild"></th><td><input type="number" name="h" value="4" min="0" max="24"></td><td><input type="number" name="h" value="4" min="0" max="24"></td><td><input type="number" name="h" value="0" min="0" max="24"></td><td><input type="number" name="h" value="6" min="0" max="24"></td><td><input type="number" name="h" value="3" min="0" max="24"></td><td class="tot"><output>17</output></td></tr>
+<tr class="proj" sid="p-support"><th scope="row"><input type="text" name="project" value="Support retainer"></th><td><input type="number" name="h" value="2" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="2" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="2" min="0" max="24"></td><td class="tot"><output>8</output></td></tr>
+</tbody><tfoot><tr class="sum" sid="sum"><th scope="row">Total</th><td><output>6</output></td><td><output>5</output></td><td><output>2</output></td><td><output>7</output></td><td><output>5</output></td><td class="tot"><output>25</output></td></tr></tfoot></table><button type="button" class="add" sid="add-row">Add project</button></form>
+
+--- edit: admin-first
+kind: reorder
+actor: user
+note: Drags the Admin row to the top of the table.
+---
+<form class="timesheet" sid="ts"><h3>Week of 8 March</h3><table class="grid" sid="grid"><thead><tr><th>Project</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Total</th></tr></thead><tbody>
+<tr class="proj" sid="p-admin"><th scope="row"><input type="text" name="project" value="Admin"></th><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td class="tot"><output>5</output></td></tr>
+<tr class="proj" sid="p-site"><th scope="row"><input type="text" name="project" value="Website rebuild"></th><td><input type="number" name="h" value="4" min="0" max="24"></td><td><input type="number" name="h" value="4" min="0" max="24"></td><td><input type="number" name="h" value="0" min="0" max="24"></td><td><input type="number" name="h" value="6" min="0" max="24"></td><td><input type="number" name="h" value="3" min="0" max="24"></td><td class="tot"><output>17</output></td></tr>
+<tr class="proj" sid="p-support"><th scope="row"><input type="text" name="project" value="Support retainer"></th><td><input type="number" name="h" value="2" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="2" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="2" min="0" max="24"></td><td class="tot"><output>8</output></td></tr>
+</tbody><tfoot><tr class="sum" sid="sum"><th scope="row">Total</th><td><output>7</output></td><td><output>6</output></td><td><output>3</output></td><td><output>8</output></td><td><output>6</output></td><td class="tot"><output>30</output></td></tr></tfoot></table><button type="button" class="add" sid="add-row">Add project</button></form>
+
+--- edit: duplicate-support
+kind: duplicate, text-edit
+actor: user
+note: Duplicates the Support retainer row, hours included; every column total grows.
+---
+<form class="timesheet" sid="ts"><h3>Week of 8 March</h3><table class="grid" sid="grid"><thead><tr><th>Project</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Total</th></tr></thead><tbody>
+<tr class="proj" sid="p-site"><th scope="row"><input type="text" name="project" value="Website rebuild"></th><td><input type="number" name="h" value="4" min="0" max="24"></td><td><input type="number" name="h" value="4" min="0" max="24"></td><td><input type="number" name="h" value="0" min="0" max="24"></td><td><input type="number" name="h" value="6" min="0" max="24"></td><td><input type="number" name="h" value="3" min="0" max="24"></td><td class="tot"><output>17</output></td></tr>
+<tr class="proj" sid="p-support"><th scope="row"><input type="text" name="project" value="Support retainer"></th><td><input type="number" name="h" value="2" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="2" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="2" min="0" max="24"></td><td class="tot"><output>8</output></td></tr>
+<tr class="proj" sid="p-support-2"><th scope="row"><input type="text" name="project" value="Support retainer"></th><td><input type="number" name="h" value="2" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="2" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="2" min="0" max="24"></td><td class="tot"><output>8</output></td></tr>
+<tr class="proj" sid="p-admin"><th scope="row"><input type="text" name="project" value="Admin"></th><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td class="tot"><output>5</output></td></tr>
+</tbody><tfoot><tr class="sum" sid="sum"><th scope="row">Total</th><td><output>9</output></td><td><output>7</output></td><td><output>5</output></td><td><output>9</output></td><td><output>8</output></td><td class="tot"><output>38</output></td></tr></tfoot></table><button type="button" class="add" sid="add-row">Add project</button></form>
+
+--- edit: agent-half-hours
+kind: attr-change, text-edit, multi
+actor: agent
+note: An agent allows half hours on every cell, renames Support retainer and adds the year to the heading.
+---
+<form class="timesheet" sid="ts"><h3>Week of 8 March 2027</h3><table class="grid" sid="grid"><thead><tr><th>Project</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Total</th></tr></thead><tbody>
+<tr class="proj" sid="p-site"><th scope="row"><input type="text" name="project" value="Website rebuild"></th><td><input type="number" name="h" value="4" min="0" max="24" step="0.5"></td><td><input type="number" name="h" value="4" min="0" max="24" step="0.5"></td><td><input type="number" name="h" value="0" min="0" max="24" step="0.5"></td><td><input type="number" name="h" value="6" min="0" max="24" step="0.5"></td><td><input type="number" name="h" value="3" min="0" max="24" step="0.5"></td><td class="tot"><output>17</output></td></tr>
+<tr class="proj" sid="p-support"><th scope="row"><input type="text" name="project" value="Support (retainer)"></th><td><input type="number" name="h" value="2" min="0" max="24" step="0.5"></td><td><input type="number" name="h" value="1" min="0" max="24" step="0.5"></td><td><input type="number" name="h" value="2" min="0" max="24" step="0.5"></td><td><input type="number" name="h" value="1" min="0" max="24" step="0.5"></td><td><input type="number" name="h" value="2" min="0" max="24" step="0.5"></td><td class="tot"><output>8</output></td></tr>
+<tr class="proj" sid="p-admin"><th scope="row"><input type="text" name="project" value="Admin"></th><td><input type="number" name="h" value="1" min="0" max="24" step="0.5"></td><td><input type="number" name="h" value="1" min="0" max="24" step="0.5"></td><td><input type="number" name="h" value="1" min="0" max="24" step="0.5"></td><td><input type="number" name="h" value="1" min="0" max="24" step="0.5"></td><td><input type="number" name="h" value="1" min="0" max="24" step="0.5"></td><td class="tot"><output>5</output></td></tr>
+</tbody><tfoot><tr class="sum" sid="sum"><th scope="row">Total</th><td><output>7</output></td><td><output>6</output></td><td><output>3</output></td><td><output>8</output></td><td><output>6</output></td><td class="tot"><output>30</output></td></tr></tfoot></table><button type="button" class="add" sid="add-row">Add project</button></form>
+
+--- both: admin-wednesday + add-project-row
+<form class="timesheet" sid="ts"><h3>Week of 8 March</h3><table class="grid" sid="grid"><thead><tr><th>Project</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Total</th></tr></thead><tbody>
+<tr class="proj" sid="p-site"><th scope="row"><input type="text" name="project" value="Website rebuild"></th><td><input type="number" name="h" value="4" min="0" max="24"></td><td><input type="number" name="h" value="4" min="0" max="24"></td><td><input type="number" name="h" value="0" min="0" max="24"></td><td><input type="number" name="h" value="6" min="0" max="24"></td><td><input type="number" name="h" value="3" min="0" max="24"></td><td class="tot"><output>17</output></td></tr>
+<tr class="proj" sid="p-support"><th scope="row"><input type="text" name="project" value="Support retainer"></th><td><input type="number" name="h" value="2" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="2" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="2" min="0" max="24"></td><td class="tot"><output>8</output></td></tr>
+<tr class="proj" sid="p-admin"><th scope="row"><input type="text" name="project" value="Admin"></th><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="3" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td><input type="number" name="h" value="1" min="0" max="24"></td><td class="tot"><output>7</output></td></tr>
+<tr class="proj" sid="p-new"><th scope="row"><input type="text" name="project" value=""></th><td><input type="number" name="h" value="0" min="0" max="24"></td><td><input type="number" name="h" value="0" min="0" max="24"></td><td><input type="number" name="h" value="0" min="0" max="24"></td><td><input type="number" name="h" value="0" min="0" max="24"></td><td><input type="number" name="h" value="0" min="0" max="24"></td><td class="tot"><output>0</output></td></tr>
+</tbody><tfoot><tr class="sum" sid="sum"><th scope="row">Total</th><td><output>7</output></td><td><output>6</output></td><td><output>5</output></td><td><output>8</output></td><td><output>6</output></td><td class="tot"><output>32</output></td></tr></tfoot></table><button type="button" class="add" sid="add-row">Add project</button></form>
+
+=== base: bike-shop-estimate-grid
+context: Workshop estimate of a bike shop: ARIA grid of editable part lines with an approve tick per line, and a total and an approved total.
+tags: forms, repeated-siblings, derived-values, form-state, aria, pretty-printed
+
+--- before
+<section class="estimate" sid="estimate">
+  <h2>Service estimate: Kestrel 700c commuter</h2>
+  <div class="grid" role="table" aria-label="Estimate lines" sid="grid">
+    <div class="grid__row grid__row--head" role="row"><span role="columnheader">Part</span><span role="columnheader">Qty</span><span role="columnheader">Price</span><span role="columnheader">OK</span></div>
+    <div class="grid__row" role="row" sid="chain">
+      <input class="part" type="text" name="part" value="Chain, 9-speed">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="24.00">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="pads-1">
+      <input class="part" type="text" name="part" value="Brake pad set">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="11.50">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="pads-2">
+      <input class="part" type="text" name="part" value="Brake pad set">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="11.50">
+      <label class="ok"><input type="checkbox" name="ok"> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="tubes">
+      <input class="part" type="text" name="part" value="Inner tube 700x28">
+      <input class="qty" type="number" name="qty" value="2" min="0">
+      <input class="price" type="text" name="price" value="6.00">
+      <label class="ok"><input type="checkbox" name="ok"> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="labour">
+      <input class="part" type="text" name="part" value="Labour: full service">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="45.00">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+  </div>
+  <p class="estimate__total" sid="total">Total <output>$104.00</output>, approved so far <output>$80.50</output></p>
+</section>
+
+--- edit: approve-pads-2
+kind: form-state, text-edit
+actor: user
+note: Ticks OK on the second brake pad line; the approved total grows by $11.50.
+---
+<section class="estimate" sid="estimate">
+  <h2>Service estimate: Kestrel 700c commuter</h2>
+  <div class="grid" role="table" aria-label="Estimate lines" sid="grid">
+    <div class="grid__row grid__row--head" role="row"><span role="columnheader">Part</span><span role="columnheader">Qty</span><span role="columnheader">Price</span><span role="columnheader">OK</span></div>
+    <div class="grid__row" role="row" sid="chain">
+      <input class="part" type="text" name="part" value="Chain, 9-speed">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="24.00">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="pads-1">
+      <input class="part" type="text" name="part" value="Brake pad set">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="11.50">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="pads-2">
+      <input class="part" type="text" name="part" value="Brake pad set">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="11.50">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="tubes">
+      <input class="part" type="text" name="part" value="Inner tube 700x28">
+      <input class="qty" type="number" name="qty" value="2" min="0">
+      <input class="price" type="text" name="price" value="6.00">
+      <label class="ok"><input type="checkbox" name="ok"> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="labour">
+      <input class="part" type="text" name="part" value="Labour: full service">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="45.00">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+  </div>
+  <p class="estimate__total" sid="total">Total <output>$104.00</output>, approved so far <output>$92.00</output></p>
+</section>
+
+--- edit: one-tube
+kind: form-state, text-edit
+actor: user
+note: Changes the inner tube quantity from 2 to 1; both totals that include it change.
+---
+<section class="estimate" sid="estimate">
+  <h2>Service estimate: Kestrel 700c commuter</h2>
+  <div class="grid" role="table" aria-label="Estimate lines" sid="grid">
+    <div class="grid__row grid__row--head" role="row"><span role="columnheader">Part</span><span role="columnheader">Qty</span><span role="columnheader">Price</span><span role="columnheader">OK</span></div>
+    <div class="grid__row" role="row" sid="chain">
+      <input class="part" type="text" name="part" value="Chain, 9-speed">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="24.00">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="pads-1">
+      <input class="part" type="text" name="part" value="Brake pad set">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="11.50">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="pads-2">
+      <input class="part" type="text" name="part" value="Brake pad set">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="11.50">
+      <label class="ok"><input type="checkbox" name="ok"> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="tubes">
+      <input class="part" type="text" name="part" value="Inner tube 700x28">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="6.00">
+      <label class="ok"><input type="checkbox" name="ok"> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="labour">
+      <input class="part" type="text" name="part" value="Labour: full service">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="45.00">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+  </div>
+  <p class="estimate__total" sid="total">Total <output>$98.00</output>, approved so far <output>$80.50</output></p>
+</section>
+
+--- edit: remove-pads-1
+kind: delete-element, text-edit
+actor: user
+note: Removes the first brake pad line (the approved one) and keeps the identical second one.
+---
+<section class="estimate" sid="estimate">
+  <h2>Service estimate: Kestrel 700c commuter</h2>
+  <div class="grid" role="table" aria-label="Estimate lines" sid="grid">
+    <div class="grid__row grid__row--head" role="row"><span role="columnheader">Part</span><span role="columnheader">Qty</span><span role="columnheader">Price</span><span role="columnheader">OK</span></div>
+    <div class="grid__row" role="row" sid="chain">
+      <input class="part" type="text" name="part" value="Chain, 9-speed">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="24.00">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="pads-2">
+      <input class="part" type="text" name="part" value="Brake pad set">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="11.50">
+      <label class="ok"><input type="checkbox" name="ok"> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="tubes">
+      <input class="part" type="text" name="part" value="Inner tube 700x28">
+      <input class="qty" type="number" name="qty" value="2" min="0">
+      <input class="price" type="text" name="price" value="6.00">
+      <label class="ok"><input type="checkbox" name="ok"> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="labour">
+      <input class="part" type="text" name="part" value="Labour: full service">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="45.00">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+  </div>
+  <p class="estimate__total" sid="total">Total <output>$92.50</output>, approved so far <output>$69.00</output></p>
+</section>
+
+--- edit: agent-rebuild-grid
+kind: replace-subtree, reformat, attr-change
+actor: agent
+note: An agent regenerates every line in a different shape: one line per row, attributes reordered, a data-kind added.
+---
+<section class="estimate" sid="estimate">
+  <h2>Service estimate: Kestrel 700c commuter</h2>
+  <div class="grid" role="table" aria-label="Estimate lines" sid="grid">
+    <div class="grid__row grid__row--head" role="row"><span role="columnheader">Part</span><span role="columnheader">Qty</span><span role="columnheader">Price</span><span role="columnheader">OK</span></div>
+        <div role="row" class="grid__row grid__row--line" data-kind="part" sid="chain"><input name="part" type="text" class="part" value="Chain, 9-speed"><input name="qty" type="number" class="qty" min="0" value="1"><input name="price" type="text" class="price" value="24.00"><label class="ok"><input name="ok" type="checkbox" checked> OK</label></div>
+        <div role="row" class="grid__row grid__row--line" data-kind="part" sid="pads-1"><input name="part" type="text" class="part" value="Brake pad set"><input name="qty" type="number" class="qty" min="0" value="1"><input name="price" type="text" class="price" value="11.50"><label class="ok"><input name="ok" type="checkbox" checked> OK</label></div>
+        <div role="row" class="grid__row grid__row--line" data-kind="part" sid="pads-2"><input name="part" type="text" class="part" value="Brake pad set"><input name="qty" type="number" class="qty" min="0" value="1"><input name="price" type="text" class="price" value="11.50"><label class="ok"><input name="ok" type="checkbox"> OK</label></div>
+        <div role="row" class="grid__row grid__row--line" data-kind="part" sid="tubes"><input name="part" type="text" class="part" value="Inner tube 700x28"><input name="qty" type="number" class="qty" min="0" value="2"><input name="price" type="text" class="price" value="6.00"><label class="ok"><input name="ok" type="checkbox"> OK</label></div>
+        <div role="row" class="grid__row grid__row--line" data-kind="labour" sid="labour"><input name="part" type="text" class="part" value="Labour: full service"><input name="qty" type="number" class="qty" min="0" value="1"><input name="price" type="text" class="price" value="45.00"><label class="ok"><input name="ok" type="checkbox" checked> OK</label></div>
+  </div>
+  <p class="estimate__total" sid="total">Total <output>$104.00</output>, approved so far <output>$80.50</output></p>
+</section>
+
+--- edit: labour-first
+kind: reorder
+actor: editor
+note: An editor moves the labour line to the top of the grid.
+---
+<section class="estimate" sid="estimate">
+  <h2>Service estimate: Kestrel 700c commuter</h2>
+  <div class="grid" role="table" aria-label="Estimate lines" sid="grid">
+    <div class="grid__row grid__row--head" role="row"><span role="columnheader">Part</span><span role="columnheader">Qty</span><span role="columnheader">Price</span><span role="columnheader">OK</span></div>
+    <div class="grid__row" role="row" sid="labour">
+      <input class="part" type="text" name="part" value="Labour: full service">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="45.00">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="chain">
+      <input class="part" type="text" name="part" value="Chain, 9-speed">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="24.00">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="pads-1">
+      <input class="part" type="text" name="part" value="Brake pad set">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="11.50">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="pads-2">
+      <input class="part" type="text" name="part" value="Brake pad set">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="11.50">
+      <label class="ok"><input type="checkbox" name="ok"> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="tubes">
+      <input class="part" type="text" name="part" value="Inner tube 700x28">
+      <input class="qty" type="number" name="qty" value="2" min="0">
+      <input class="price" type="text" name="price" value="6.00">
+      <label class="ok"><input type="checkbox" name="ok"> OK</label>
+    </div>
+  </div>
+  <p class="estimate__total" sid="total">Total <output>$104.00</output>, approved so far <output>$80.50</output></p>
+</section>
+
+--- edit: shop-fee-line
+kind: insert-element, text-edit
+actor: app
+note: The shop software appends a $2.50 shop supplies line, already approved, and updates both totals.
+---
+<section class="estimate" sid="estimate">
+  <h2>Service estimate: Kestrel 700c commuter</h2>
+  <div class="grid" role="table" aria-label="Estimate lines" sid="grid">
+    <div class="grid__row grid__row--head" role="row"><span role="columnheader">Part</span><span role="columnheader">Qty</span><span role="columnheader">Price</span><span role="columnheader">OK</span></div>
+    <div class="grid__row" role="row" sid="chain">
+      <input class="part" type="text" name="part" value="Chain, 9-speed">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="24.00">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="pads-1">
+      <input class="part" type="text" name="part" value="Brake pad set">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="11.50">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="pads-2">
+      <input class="part" type="text" name="part" value="Brake pad set">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="11.50">
+      <label class="ok"><input type="checkbox" name="ok"> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="tubes">
+      <input class="part" type="text" name="part" value="Inner tube 700x28">
+      <input class="qty" type="number" name="qty" value="2" min="0">
+      <input class="price" type="text" name="price" value="6.00">
+      <label class="ok"><input type="checkbox" name="ok"> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="labour">
+      <input class="part" type="text" name="part" value="Labour: full service">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="45.00">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="fee">
+      <input class="part" type="text" name="part" value="Shop supplies">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="2.50">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+  </div>
+  <p class="estimate__total" sid="total">Total <output>$106.50</output>, approved so far <output>$83.00</output></p>
+</section>
+
+--- both: approve-pads-2 + one-tube
+<section class="estimate" sid="estimate">
+  <h2>Service estimate: Kestrel 700c commuter</h2>
+  <div class="grid" role="table" aria-label="Estimate lines" sid="grid">
+    <div class="grid__row grid__row--head" role="row"><span role="columnheader">Part</span><span role="columnheader">Qty</span><span role="columnheader">Price</span><span role="columnheader">OK</span></div>
+    <div class="grid__row" role="row" sid="chain">
+      <input class="part" type="text" name="part" value="Chain, 9-speed">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="24.00">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="pads-1">
+      <input class="part" type="text" name="part" value="Brake pad set">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="11.50">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="pads-2">
+      <input class="part" type="text" name="part" value="Brake pad set">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="11.50">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="tubes">
+      <input class="part" type="text" name="part" value="Inner tube 700x28">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="6.00">
+      <label class="ok"><input type="checkbox" name="ok"> OK</label>
+    </div>
+    <div class="grid__row" role="row" sid="labour">
+      <input class="part" type="text" name="part" value="Labour: full service">
+      <input class="qty" type="number" name="qty" value="1" min="0">
+      <input class="price" type="text" name="price" value="45.00">
+      <label class="ok"><input type="checkbox" name="ok" checked> OK</label>
+    </div>
+  </div>
+  <p class="estimate__total" sid="total">Total <output>$98.00</output>, approved so far <output>$92.00</output></p>
+</section>

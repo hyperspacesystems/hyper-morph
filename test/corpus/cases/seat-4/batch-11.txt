@@ -1,0 +1,672 @@
+=== base: support-team-user-card-slots
+context: Team page that lists three custom user-card elements, each filled through named slots for name, role and contact link; two of the cards share the same role text.
+tags: custom-elements, slots, repeated-siblings, near-identical-cards, pretty-printed
+
+--- before
+<section class="team" sid="team">
+  <h2 sid="team-title">Support team</h2>
+  <div class="team__grid" sid="grid">
+    <user-card data-user="u-14" variant="compact" sid="card-1">
+      <span slot="name" sid="n-1">Lena Fischer</span>
+      <span slot="role" sid="r-1">Support lead</span>
+      <a slot="contact" href="mailto:lena@brightdesk.example" sid="c-1">Email Lena</a>
+    </user-card>
+    <user-card data-user="u-19" variant="compact" sid="card-2">
+      <span slot="name" sid="n-2">Tomas Reyes</span>
+      <span slot="role" sid="r-2">Support agent</span>
+      <a slot="contact" href="mailto:tomas@brightdesk.example" sid="c-2">Email Tomas</a>
+    </user-card>
+    <user-card data-user="u-23" variant="compact" sid="card-3">
+      <span slot="name" sid="n-3">Kofi Mensah</span>
+      <span slot="role" sid="r-3">Support agent</span>
+      <a slot="contact" href="mailto:kofi@brightdesk.example" sid="c-3">Email Kofi</a>
+    </user-card>
+  </div>
+</section>
+
+--- edit: promote-tomas-to-lead
+kind: text-edit
+actor: user
+note: Changes the role slot of the second card from Support agent to Support lead, while the third card keeps the same Support agent text.
+---
+<section class="team" sid="team">
+  <h2 sid="team-title">Support team</h2>
+  <div class="team__grid" sid="grid">
+    <user-card data-user="u-14" variant="compact" sid="card-1">
+      <span slot="name" sid="n-1">Lena Fischer</span>
+      <span slot="role" sid="r-1">Support lead</span>
+      <a slot="contact" href="mailto:lena@brightdesk.example" sid="c-1">Email Lena</a>
+    </user-card>
+    <user-card data-user="u-19" variant="compact" sid="card-2">
+      <span slot="name" sid="n-2">Tomas Reyes</span>
+      <span slot="role" sid="r-2">Support lead</span>
+      <a slot="contact" href="mailto:tomas@brightdesk.example" sid="c-2">Email Tomas</a>
+    </user-card>
+    <user-card data-user="u-23" variant="compact" sid="card-3">
+      <span slot="name" sid="n-3">Kofi Mensah</span>
+      <span slot="role" sid="r-3">Support agent</span>
+      <a slot="contact" href="mailto:kofi@brightdesk.example" sid="c-3">Email Kofi</a>
+    </user-card>
+  </div>
+</section>
+
+--- edit: delete-kofi-card
+kind: delete-element
+actor: user
+note: Deletes the third card, the one for Kofi Mensah.
+---
+<section class="team" sid="team">
+  <h2 sid="team-title">Support team</h2>
+  <div class="team__grid" sid="grid">
+    <user-card data-user="u-14" variant="compact" sid="card-1">
+      <span slot="name" sid="n-1">Lena Fischer</span>
+      <span slot="role" sid="r-1">Support lead</span>
+      <a slot="contact" href="mailto:lena@brightdesk.example" sid="c-1">Email Lena</a>
+    </user-card>
+    <user-card data-user="u-19" variant="compact" sid="card-2">
+      <span slot="name" sid="n-2">Tomas Reyes</span>
+      <span slot="role" sid="r-2">Support agent</span>
+      <a slot="contact" href="mailto:tomas@brightdesk.example" sid="c-2">Email Tomas</a>
+    </user-card>
+  </div>
+</section>
+
+--- edit: drag-kofi-first
+kind: reorder
+actor: user
+note: Drags the Kofi Mensah card in front of the Lena Fischer card.
+---
+<section class="team" sid="team">
+  <h2 sid="team-title">Support team</h2>
+  <div class="team__grid" sid="grid">
+    <user-card data-user="u-23" variant="compact" sid="card-3">
+      <span slot="name" sid="n-3">Kofi Mensah</span>
+      <span slot="role" sid="r-3">Support agent</span>
+      <a slot="contact" href="mailto:kofi@brightdesk.example" sid="c-3">Email Kofi</a>
+    </user-card>
+    <user-card data-user="u-14" variant="compact" sid="card-1">
+      <span slot="name" sid="n-1">Lena Fischer</span>
+      <span slot="role" sid="r-1">Support lead</span>
+      <a slot="contact" href="mailto:lena@brightdesk.example" sid="c-1">Email Lena</a>
+    </user-card>
+    <user-card data-user="u-19" variant="compact" sid="card-2">
+      <span slot="name" sid="n-2">Tomas Reyes</span>
+      <span slot="role" sid="r-2">Support agent</span>
+      <a slot="contact" href="mailto:tomas@brightdesk.example" sid="c-2">Email Tomas</a>
+    </user-card>
+  </div>
+</section>
+
+--- edit: cards-upgraded
+kind: attr-change
+actor: app
+note: The page script defines the user-card element and marks each card with an upgraded attribute.
+---
+<section class="team" sid="team">
+  <h2 sid="team-title">Support team</h2>
+  <div class="team__grid" sid="grid">
+    <user-card data-user="u-14" variant="compact" upgraded sid="card-1">
+      <span slot="name" sid="n-1">Lena Fischer</span>
+      <span slot="role" sid="r-1">Support lead</span>
+      <a slot="contact" href="mailto:lena@brightdesk.example" sid="c-1">Email Lena</a>
+    </user-card>
+    <user-card data-user="u-19" variant="compact" upgraded sid="card-2">
+      <span slot="name" sid="n-2">Tomas Reyes</span>
+      <span slot="role" sid="r-2">Support agent</span>
+      <a slot="contact" href="mailto:tomas@brightdesk.example" sid="c-2">Email Tomas</a>
+    </user-card>
+    <user-card data-user="u-23" variant="compact" upgraded sid="card-3">
+      <span slot="name" sid="n-3">Kofi Mensah</span>
+      <span slot="role" sid="r-3">Support agent</span>
+      <a slot="contact" href="mailto:kofi@brightdesk.example" sid="c-3">Email Kofi</a>
+    </user-card>
+  </div>
+</section>
+
+--- edit: agent-avatars-and-actions-slot
+kind: insert-element, attr-change, multi
+actor: agent
+note: An agent adds an avatar image in a new avatar slot at the start of every card and renames the contact slot to actions.
+---
+<section class="team" sid="team">
+  <h2 sid="team-title">Support team</h2>
+  <div class="team__grid" sid="grid">
+    <user-card data-user="u-14" variant="compact" sid="card-1">
+      <img slot="avatar" src="/team/lena.jpg" alt="" width="48" height="48">
+      <span slot="name" sid="n-1">Lena Fischer</span>
+      <span slot="role" sid="r-1">Support lead</span>
+      <a slot="actions" href="mailto:lena@brightdesk.example" sid="c-1">Email Lena</a>
+    </user-card>
+    <user-card data-user="u-19" variant="compact" sid="card-2">
+      <img slot="avatar" src="/team/tomas.jpg" alt="" width="48" height="48">
+      <span slot="name" sid="n-2">Tomas Reyes</span>
+      <span slot="role" sid="r-2">Support agent</span>
+      <a slot="actions" href="mailto:tomas@brightdesk.example" sid="c-2">Email Tomas</a>
+    </user-card>
+    <user-card data-user="u-23" variant="compact" sid="card-3">
+      <img slot="avatar" src="/team/kofi.jpg" alt="" width="48" height="48">
+      <span slot="name" sid="n-3">Kofi Mensah</span>
+      <span slot="role" sid="r-3">Support agent</span>
+      <a slot="actions" href="mailto:kofi@brightdesk.example" sid="c-3">Email Kofi</a>
+    </user-card>
+  </div>
+</section>
+
+--- edit: editor-card-attribute-order
+kind: reformat
+actor: editor
+note: A developer writes variant before data-user on every user-card. Only the attribute order changes.
+---
+<section class="team" sid="team">
+  <h2 sid="team-title">Support team</h2>
+  <div class="team__grid" sid="grid">
+    <user-card variant="compact" data-user="u-14" sid="card-1">
+      <span slot="name" sid="n-1">Lena Fischer</span>
+      <span slot="role" sid="r-1">Support lead</span>
+      <a slot="contact" href="mailto:lena@brightdesk.example" sid="c-1">Email Lena</a>
+    </user-card>
+    <user-card variant="compact" data-user="u-19" sid="card-2">
+      <span slot="name" sid="n-2">Tomas Reyes</span>
+      <span slot="role" sid="r-2">Support agent</span>
+      <a slot="contact" href="mailto:tomas@brightdesk.example" sid="c-2">Email Tomas</a>
+    </user-card>
+    <user-card variant="compact" data-user="u-23" sid="card-3">
+      <span slot="name" sid="n-3">Kofi Mensah</span>
+      <span slot="role" sid="r-3">Support agent</span>
+      <a slot="contact" href="mailto:kofi@brightdesk.example" sid="c-3">Email Kofi</a>
+    </user-card>
+  </div>
+</section>
+
+--- both: drag-kofi-first + agent-avatars-and-actions-slot
+<section class="team" sid="team">
+  <h2 sid="team-title">Support team</h2>
+  <div class="team__grid" sid="grid">
+    <user-card data-user="u-23" variant="compact" sid="card-3">
+      <img slot="avatar" src="/team/kofi.jpg" alt="" width="48" height="48">
+      <span slot="name" sid="n-3">Kofi Mensah</span>
+      <span slot="role" sid="r-3">Support agent</span>
+      <a slot="actions" href="mailto:kofi@brightdesk.example" sid="c-3">Email Kofi</a>
+    </user-card>
+    <user-card data-user="u-14" variant="compact" sid="card-1">
+      <img slot="avatar" src="/team/lena.jpg" alt="" width="48" height="48">
+      <span slot="name" sid="n-1">Lena Fischer</span>
+      <span slot="role" sid="r-1">Support lead</span>
+      <a slot="actions" href="mailto:lena@brightdesk.example" sid="c-1">Email Lena</a>
+    </user-card>
+    <user-card data-user="u-19" variant="compact" sid="card-2">
+      <img slot="avatar" src="/team/tomas.jpg" alt="" width="48" height="48">
+      <span slot="name" sid="n-2">Tomas Reyes</span>
+      <span slot="role" sid="r-2">Support agent</span>
+      <a slot="actions" href="mailto:tomas@brightdesk.example" sid="c-2">Email Tomas</a>
+    </user-card>
+  </div>
+</section>
+
+=== base: pantry-stock-row-template
+context: Pantry stock table with three rendered rows, two of which have the same item name, a count line, and a template element holding the empty row the script clones for each new item.
+tags: templates, custom-elements, tables, repeated-siblings, near-identical-rows, derived-values, has-ids, pretty-printed
+
+--- before
+<div class="stock" data-row-template="row-tpl" sid="stock">
+  <h2 sid="stock-title">Pantry stock</h2>
+  <table class="stock__table" sid="table">
+    <thead><tr><th>Item</th><th>Qty</th><th>Unit</th></tr></thead>
+    <tbody sid="rows">
+      <tr data-sku="OAT-1" sid="row-1"><td class="name">Rolled oats</td><td class="qty">12</td><td>kg</td></tr>
+      <tr data-sku="LEN-2" sid="row-2"><td class="name">Red lentils</td><td class="qty">8</td><td>kg</td></tr>
+      <tr data-sku="LEN-3" sid="row-3"><td class="name">Red lentils</td><td class="qty">3</td><td>kg</td></tr>
+    </tbody>
+  </table>
+  <p class="stock__count" sid="count">3 items</p>
+  <template id="row-tpl">
+    <tr data-sku="" sid="tpl-row"><td class="name" sid="tpl-name"></td><td class="qty" sid="tpl-qty"></td><td sid="tpl-unit"></td></tr>
+  </template>
+</div>
+
+--- edit: add-bulgur-row
+kind: insert-element, text-edit
+actor: app
+note: The page script clones the row template for a new item, appends a Bulgur wheat row and updates the count to 4 items.
+---
+<div class="stock" data-row-template="row-tpl" sid="stock">
+  <h2 sid="stock-title">Pantry stock</h2>
+  <table class="stock__table" sid="table">
+    <thead><tr><th>Item</th><th>Qty</th><th>Unit</th></tr></thead>
+    <tbody sid="rows">
+      <tr data-sku="OAT-1" sid="row-1"><td class="name">Rolled oats</td><td class="qty">12</td><td>kg</td></tr>
+      <tr data-sku="LEN-2" sid="row-2"><td class="name">Red lentils</td><td class="qty">8</td><td>kg</td></tr>
+      <tr data-sku="LEN-3" sid="row-3"><td class="name">Red lentils</td><td class="qty">3</td><td>kg</td></tr>
+      <tr data-sku="BUL-4" sid="row-4"><td class="name">Bulgur wheat</td><td class="qty">5</td><td>kg</td></tr>
+    </tbody>
+  </table>
+  <p class="stock__count" sid="count">4 items</p>
+  <template id="row-tpl">
+    <tr data-sku="" sid="tpl-row"><td class="name" sid="tpl-name"></td><td class="qty" sid="tpl-qty"></td><td sid="tpl-unit"></td></tr>
+  </template>
+</div>
+
+--- edit: lentils-pack-down-to-two
+kind: text-edit
+actor: user
+note: Changes the quantity of the last Red lentils row from 3 to 2.
+---
+<div class="stock" data-row-template="row-tpl" sid="stock">
+  <h2 sid="stock-title">Pantry stock</h2>
+  <table class="stock__table" sid="table">
+    <thead><tr><th>Item</th><th>Qty</th><th>Unit</th></tr></thead>
+    <tbody sid="rows">
+      <tr data-sku="OAT-1" sid="row-1"><td class="name">Rolled oats</td><td class="qty">12</td><td>kg</td></tr>
+      <tr data-sku="LEN-2" sid="row-2"><td class="name">Red lentils</td><td class="qty">8</td><td>kg</td></tr>
+      <tr data-sku="LEN-3" sid="row-3"><td class="name">Red lentils</td><td class="qty">2</td><td>kg</td></tr>
+    </tbody>
+  </table>
+  <p class="stock__count" sid="count">3 items</p>
+  <template id="row-tpl">
+    <tr data-sku="" sid="tpl-row"><td class="name" sid="tpl-name"></td><td class="qty" sid="tpl-qty"></td><td sid="tpl-unit"></td></tr>
+  </template>
+</div>
+
+--- edit: delete-second-lentils-row
+kind: delete-element, text-edit
+actor: user
+note: Deletes the second Red lentils row, which is the one with the smaller quantity, and the count drops to 2 items.
+---
+<div class="stock" data-row-template="row-tpl" sid="stock">
+  <h2 sid="stock-title">Pantry stock</h2>
+  <table class="stock__table" sid="table">
+    <thead><tr><th>Item</th><th>Qty</th><th>Unit</th></tr></thead>
+    <tbody sid="rows">
+      <tr data-sku="OAT-1" sid="row-1"><td class="name">Rolled oats</td><td class="qty">12</td><td>kg</td></tr>
+      <tr data-sku="LEN-2" sid="row-2"><td class="name">Red lentils</td><td class="qty">8</td><td>kg</td></tr>
+    </tbody>
+  </table>
+  <p class="stock__count" sid="count">2 items</p>
+  <template id="row-tpl">
+    <tr data-sku="" sid="tpl-row"><td class="name" sid="tpl-name"></td><td class="qty" sid="tpl-qty"></td><td sid="tpl-unit"></td></tr>
+  </template>
+</div>
+
+--- edit: agent-actions-column
+kind: insert-element, multi
+actor: agent
+note: An agent adds an Actions column: a header cell, an Edit button cell in every row, and the same cell in the template row so cloned rows match.
+---
+<div class="stock" data-row-template="row-tpl" sid="stock">
+  <h2 sid="stock-title">Pantry stock</h2>
+  <table class="stock__table" sid="table">
+    <thead><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Actions</th></tr></thead>
+    <tbody sid="rows">
+      <tr data-sku="OAT-1" sid="row-1"><td class="name">Rolled oats</td><td class="qty">12</td><td>kg</td><td class="actions" sid="act-1"><button type="button" class="link" data-act="edit">Edit</button></td></tr>
+      <tr data-sku="LEN-2" sid="row-2"><td class="name">Red lentils</td><td class="qty">8</td><td>kg</td><td class="actions" sid="act-2"><button type="button" class="link" data-act="edit">Edit</button></td></tr>
+      <tr data-sku="LEN-3" sid="row-3"><td class="name">Red lentils</td><td class="qty">3</td><td>kg</td><td class="actions" sid="act-3"><button type="button" class="link" data-act="edit">Edit</button></td></tr>
+    </tbody>
+  </table>
+  <p class="stock__count" sid="count">3 items</p>
+  <template id="row-tpl">
+    <tr data-sku="" sid="tpl-row"><td class="name" sid="tpl-name"></td><td class="qty" sid="tpl-qty"></td><td sid="tpl-unit"></td><td class="actions" sid="tpl-actions"><button type="button" class="link" data-act="edit">Edit</button></td></tr>
+  </template>
+</div>
+
+--- edit: editor-rename-template-id
+kind: id-change, attr-change
+actor: editor
+note: A developer renames the template id from row-tpl to stock-row-tpl and updates the data-row-template attribute that points to it.
+---
+<div class="stock" data-row-template="stock-row-tpl" sid="stock">
+  <h2 sid="stock-title">Pantry stock</h2>
+  <table class="stock__table" sid="table">
+    <thead><tr><th>Item</th><th>Qty</th><th>Unit</th></tr></thead>
+    <tbody sid="rows">
+      <tr data-sku="OAT-1" sid="row-1"><td class="name">Rolled oats</td><td class="qty">12</td><td>kg</td></tr>
+      <tr data-sku="LEN-2" sid="row-2"><td class="name">Red lentils</td><td class="qty">8</td><td>kg</td></tr>
+      <tr data-sku="LEN-3" sid="row-3"><td class="name">Red lentils</td><td class="qty">3</td><td>kg</td></tr>
+    </tbody>
+  </table>
+  <p class="stock__count" sid="count">3 items</p>
+  <template id="stock-row-tpl">
+    <tr data-sku="" sid="tpl-row"><td class="name" sid="tpl-name"></td><td class="qty" sid="tpl-qty"></td><td sid="tpl-unit"></td></tr>
+  </template>
+</div>
+
+--- edit: sort-by-quantity
+kind: reorder
+actor: user
+note: Sorts the rows by quantity, smallest first, so the last row moves to the top and the order is reversed.
+---
+<div class="stock" data-row-template="row-tpl" sid="stock">
+  <h2 sid="stock-title">Pantry stock</h2>
+  <table class="stock__table" sid="table">
+    <thead><tr><th>Item</th><th>Qty</th><th>Unit</th></tr></thead>
+    <tbody sid="rows">
+      <tr data-sku="LEN-3" sid="row-3"><td class="name">Red lentils</td><td class="qty">3</td><td>kg</td></tr>
+      <tr data-sku="LEN-2" sid="row-2"><td class="name">Red lentils</td><td class="qty">8</td><td>kg</td></tr>
+      <tr data-sku="OAT-1" sid="row-1"><td class="name">Rolled oats</td><td class="qty">12</td><td>kg</td></tr>
+    </tbody>
+  </table>
+  <p class="stock__count" sid="count">3 items</p>
+  <template id="row-tpl">
+    <tr data-sku="" sid="tpl-row"><td class="name" sid="tpl-name"></td><td class="qty" sid="tpl-qty"></td><td sid="tpl-unit"></td></tr>
+  </template>
+</div>
+
+--- both: add-bulgur-row + lentils-pack-down-to-two
+<div class="stock" data-row-template="row-tpl" sid="stock">
+  <h2 sid="stock-title">Pantry stock</h2>
+  <table class="stock__table" sid="table">
+    <thead><tr><th>Item</th><th>Qty</th><th>Unit</th></tr></thead>
+    <tbody sid="rows">
+      <tr data-sku="OAT-1" sid="row-1"><td class="name">Rolled oats</td><td class="qty">12</td><td>kg</td></tr>
+      <tr data-sku="LEN-2" sid="row-2"><td class="name">Red lentils</td><td class="qty">8</td><td>kg</td></tr>
+      <tr data-sku="LEN-3" sid="row-3"><td class="name">Red lentils</td><td class="qty">2</td><td>kg</td></tr>
+      <tr data-sku="BUL-4" sid="row-4"><td class="name">Bulgur wheat</td><td class="qty">5</td><td>kg</td></tr>
+    </tbody>
+  </table>
+  <p class="stock__count" sid="count">4 items</p>
+  <template id="row-tpl">
+    <tr data-sku="" sid="tpl-row"><td class="name" sid="tpl-name"></td><td class="qty" sid="tpl-qty"></td><td sid="tpl-unit"></td></tr>
+  </template>
+</div>
+
+=== base: weather-chips-declarative-shadow
+context: Weather summary with three weather-chip custom elements, each carrying the same declarative shadow root template with a style rule and slots, plus slotted city and temperature text.
+tags: custom-elements, shadow-dom, templates, repeated-siblings, style-block, compact
+
+--- before
+<section class="now" sid="now"><h2 sid="now-title">Current conditions</h2><div class="now__chips" sid="chips"><weather-chip city="Oslo" sid="chip-1"><template shadowrootmode="open"><style>.chip{border:1px solid #888;padding:4px 8px}</style><div class="chip" sid="in-1"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-1">Oslo</span><span slot="temp" sid="temp-1">4°C</span></weather-chip><weather-chip city="Lisbon" sid="chip-2"><template shadowrootmode="open"><style>.chip{border:1px solid #888;padding:4px 8px}</style><div class="chip" sid="in-2"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-2">Lisbon</span><span slot="temp" sid="temp-2">17°C</span></weather-chip><weather-chip city="Cairo" sid="chip-3"><template shadowrootmode="open"><style>.chip{border:1px solid #888;padding:4px 8px}</style><div class="chip" sid="in-3"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-3">Cairo</span><span slot="temp" sid="temp-3">31°C</span></weather-chip></div></section>
+
+--- edit: oslo-temperature-update
+kind: text-edit
+actor: app
+note: A refresh updates the slotted temperature for Oslo from 4°C to 3°C.
+---
+<section class="now" sid="now"><h2 sid="now-title">Current conditions</h2><div class="now__chips" sid="chips"><weather-chip city="Oslo" sid="chip-1"><template shadowrootmode="open"><style>.chip{border:1px solid #888;padding:4px 8px}</style><div class="chip" sid="in-1"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-1">Oslo</span><span slot="temp" sid="temp-1">3°C</span></weather-chip><weather-chip city="Lisbon" sid="chip-2"><template shadowrootmode="open"><style>.chip{border:1px solid #888;padding:4px 8px}</style><div class="chip" sid="in-2"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-2">Lisbon</span><span slot="temp" sid="temp-2">17°C</span></weather-chip><weather-chip city="Cairo" sid="chip-3"><template shadowrootmode="open"><style>.chip{border:1px solid #888;padding:4px 8px}</style><div class="chip" sid="in-3"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-3">Cairo</span><span slot="temp" sid="temp-3">31°C</span></weather-chip></div></section>
+
+--- edit: rename-lisbon-to-porto
+kind: text-edit, attr-change, multi
+actor: user
+note: Replaces Lisbon with Porto in both the city attribute and the slotted city name.
+---
+<section class="now" sid="now"><h2 sid="now-title">Current conditions</h2><div class="now__chips" sid="chips"><weather-chip city="Oslo" sid="chip-1"><template shadowrootmode="open"><style>.chip{border:1px solid #888;padding:4px 8px}</style><div class="chip" sid="in-1"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-1">Oslo</span><span slot="temp" sid="temp-1">4°C</span></weather-chip><weather-chip city="Porto" sid="chip-2"><template shadowrootmode="open"><style>.chip{border:1px solid #888;padding:4px 8px}</style><div class="chip" sid="in-2"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-2">Porto</span><span slot="temp" sid="temp-2">17°C</span></weather-chip><weather-chip city="Cairo" sid="chip-3"><template shadowrootmode="open"><style>.chip{border:1px solid #888;padding:4px 8px}</style><div class="chip" sid="in-3"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-3">Cairo</span><span slot="temp" sid="temp-3">31°C</span></weather-chip></div></section>
+
+--- edit: delete-oslo-chip
+kind: delete-element
+actor: user
+note: Deletes the Oslo chip, including its shadow root template.
+---
+<section class="now" sid="now"><h2 sid="now-title">Current conditions</h2><div class="now__chips" sid="chips"><weather-chip city="Lisbon" sid="chip-2"><template shadowrootmode="open"><style>.chip{border:1px solid #888;padding:4px 8px}</style><div class="chip" sid="in-2"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-2">Lisbon</span><span slot="temp" sid="temp-2">17°C</span></weather-chip><weather-chip city="Cairo" sid="chip-3"><template shadowrootmode="open"><style>.chip{border:1px solid #888;padding:4px 8px}</style><div class="chip" sid="in-3"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-3">Cairo</span><span slot="temp" sid="temp-3">31°C</span></weather-chip></div></section>
+
+--- edit: agent-chip-border-colour
+kind: style-change
+actor: agent
+note: An agent changes the border colour in the style rule inside every shadow root template from grey to slate blue.
+---
+<section class="now" sid="now"><h2 sid="now-title">Current conditions</h2><div class="now__chips" sid="chips"><weather-chip city="Oslo" sid="chip-1"><template shadowrootmode="open"><style>.chip{border:1px solid #5b6b7b;padding:4px 8px}</style><div class="chip" sid="in-1"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-1">Oslo</span><span slot="temp" sid="temp-1">4°C</span></weather-chip><weather-chip city="Lisbon" sid="chip-2"><template shadowrootmode="open"><style>.chip{border:1px solid #5b6b7b;padding:4px 8px}</style><div class="chip" sid="in-2"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-2">Lisbon</span><span slot="temp" sid="temp-2">17°C</span></weather-chip><weather-chip city="Cairo" sid="chip-3"><template shadowrootmode="open"><style>.chip{border:1px solid #5b6b7b;padding:4px 8px}</style><div class="chip" sid="in-3"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-3">Cairo</span><span slot="temp" sid="temp-3">31°C</span></weather-chip></div></section>
+
+--- edit: drag-oslo-last
+kind: reorder
+actor: user
+note: Drags the Oslo chip to the end of the chip list.
+---
+<section class="now" sid="now"><h2 sid="now-title">Current conditions</h2><div class="now__chips" sid="chips"><weather-chip city="Lisbon" sid="chip-2"><template shadowrootmode="open"><style>.chip{border:1px solid #888;padding:4px 8px}</style><div class="chip" sid="in-2"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-2">Lisbon</span><span slot="temp" sid="temp-2">17°C</span></weather-chip><weather-chip city="Cairo" sid="chip-3"><template shadowrootmode="open"><style>.chip{border:1px solid #888;padding:4px 8px}</style><div class="chip" sid="in-3"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-3">Cairo</span><span slot="temp" sid="temp-3">31°C</span></weather-chip><weather-chip city="Oslo" sid="chip-1"><template shadowrootmode="open"><style>.chip{border:1px solid #888;padding:4px 8px}</style><div class="chip" sid="in-1"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-1">Oslo</span><span slot="temp" sid="temp-1">4°C</span></weather-chip></div></section>
+
+--- edit: editor-shadow-clonable
+kind: attr-change
+actor: editor
+note: A developer adds the shadowrootclonable attribute to every declarative shadow root template.
+---
+<section class="now" sid="now"><h2 sid="now-title">Current conditions</h2><div class="now__chips" sid="chips"><weather-chip city="Oslo" sid="chip-1"><template shadowrootmode="open" shadowrootclonable><style>.chip{border:1px solid #888;padding:4px 8px}</style><div class="chip" sid="in-1"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-1">Oslo</span><span slot="temp" sid="temp-1">4°C</span></weather-chip><weather-chip city="Lisbon" sid="chip-2"><template shadowrootmode="open" shadowrootclonable><style>.chip{border:1px solid #888;padding:4px 8px}</style><div class="chip" sid="in-2"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-2">Lisbon</span><span slot="temp" sid="temp-2">17°C</span></weather-chip><weather-chip city="Cairo" sid="chip-3"><template shadowrootmode="open" shadowrootclonable><style>.chip{border:1px solid #888;padding:4px 8px}</style><div class="chip" sid="in-3"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-3">Cairo</span><span slot="temp" sid="temp-3">31°C</span></weather-chip></div></section>
+
+--- both: rename-lisbon-to-porto + agent-chip-border-colour
+<section class="now" sid="now"><h2 sid="now-title">Current conditions</h2><div class="now__chips" sid="chips"><weather-chip city="Oslo" sid="chip-1"><template shadowrootmode="open"><style>.chip{border:1px solid #5b6b7b;padding:4px 8px}</style><div class="chip" sid="in-1"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-1">Oslo</span><span slot="temp" sid="temp-1">4°C</span></weather-chip><weather-chip city="Porto" sid="chip-2"><template shadowrootmode="open"><style>.chip{border:1px solid #5b6b7b;padding:4px 8px}</style><div class="chip" sid="in-2"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-2">Porto</span><span slot="temp" sid="temp-2">17°C</span></weather-chip><weather-chip city="Cairo" sid="chip-3"><template shadowrootmode="open"><style>.chip{border:1px solid #5b6b7b;padding:4px 8px}</style><div class="chip" sid="in-3"><slot name="city"></slot> <slot name="temp"></slot></div></template><span slot="city" sid="city-3">Cairo</span><span slot="temp" sid="temp-3">31°C</span></weather-chip></div></section>
+
+=== base: shelf-bracket-star-ratings
+context: Product reviews with an average line and three review-item custom elements, each holding a star-rating custom element whose value attribute and fallback text must agree.
+tags: custom-elements, derived-values, aria-state, repeated-siblings, pretty-printed
+
+--- before
+<section class="reviews" sid="reviews">
+  <header class="reviews__head" sid="head"><h2 sid="title">Customer reviews</h2><p class="reviews__avg" sid="avg">Average 4.3 out of 5, 3 reviews</p></header>
+  <div class="reviews__list" sid="list">
+    <review-item data-review="r-81" sid="rev-1">
+      <star-rating value="5" max="5" sid="stars-1">5 out of 5</star-rating>
+      <p class="review__text" sid="text-1">Arrived early and fits the shelf perfectly.</p>
+      <p class="review__by" sid="by-1">Hannah, verified buyer</p>
+    </review-item>
+    <review-item data-review="r-82" sid="rev-2">
+      <star-rating value="4" max="5" sid="stars-2">4 out of 5</star-rating>
+      <p class="review__text" sid="text-2">Good quality, the colour is slightly darker than the photo.</p>
+      <p class="review__by" sid="by-2">Marcus, verified buyer</p>
+    </review-item>
+    <review-item data-review="r-83" sid="rev-3">
+      <star-rating value="4" max="5" sid="stars-3">4 out of 5</star-rating>
+      <p class="review__text" sid="text-3">Solid build. The instructions could be clearer.</p>
+      <p class="review__by" sid="by-3">Priyanka, verified buyer</p>
+    </review-item>
+  </div>
+</section>
+
+--- edit: marcus-raises-to-five
+kind: attr-change, text-edit, multi
+actor: user
+note: Marcus changes his rating from 4 to 5 stars: the value attribute, the fallback text and the average line all change.
+---
+<section class="reviews" sid="reviews">
+  <header class="reviews__head" sid="head"><h2 sid="title">Customer reviews</h2><p class="reviews__avg" sid="avg">Average 4.7 out of 5, 3 reviews</p></header>
+  <div class="reviews__list" sid="list">
+    <review-item data-review="r-81" sid="rev-1">
+      <star-rating value="5" max="5" sid="stars-1">5 out of 5</star-rating>
+      <p class="review__text" sid="text-1">Arrived early and fits the shelf perfectly.</p>
+      <p class="review__by" sid="by-1">Hannah, verified buyer</p>
+    </review-item>
+    <review-item data-review="r-82" sid="rev-2">
+      <star-rating value="5" max="5" sid="stars-2">5 out of 5</star-rating>
+      <p class="review__text" sid="text-2">Good quality, the colour is slightly darker than the photo.</p>
+      <p class="review__by" sid="by-2">Marcus, verified buyer</p>
+    </review-item>
+    <review-item data-review="r-83" sid="rev-3">
+      <star-rating value="4" max="5" sid="stars-3">4 out of 5</star-rating>
+      <p class="review__text" sid="text-3">Solid build. The instructions could be clearer.</p>
+      <p class="review__by" sid="by-3">Priyanka, verified buyer</p>
+    </review-item>
+  </div>
+</section>
+
+--- edit: delete-priyanka-review
+kind: delete-element, text-edit
+actor: user
+note: Deletes the third review, so the average line becomes 4.5 out of 5 from 2 reviews.
+---
+<section class="reviews" sid="reviews">
+  <header class="reviews__head" sid="head"><h2 sid="title">Customer reviews</h2><p class="reviews__avg" sid="avg">Average 4.5 out of 5, 2 reviews</p></header>
+  <div class="reviews__list" sid="list">
+    <review-item data-review="r-81" sid="rev-1">
+      <star-rating value="5" max="5" sid="stars-1">5 out of 5</star-rating>
+      <p class="review__text" sid="text-1">Arrived early and fits the shelf perfectly.</p>
+      <p class="review__by" sid="by-1">Hannah, verified buyer</p>
+    </review-item>
+    <review-item data-review="r-82" sid="rev-2">
+      <star-rating value="4" max="5" sid="stars-2">4 out of 5</star-rating>
+      <p class="review__text" sid="text-2">Good quality, the colour is slightly darker than the photo.</p>
+      <p class="review__by" sid="by-2">Marcus, verified buyer</p>
+    </review-item>
+  </div>
+</section>
+
+--- edit: ratings-get-aria-labels
+kind: attr-change, multi
+actor: app
+note: The star-rating script adds a role and an aria-label that matches the value to every star-rating element.
+---
+<section class="reviews" sid="reviews">
+  <header class="reviews__head" sid="head"><h2 sid="title">Customer reviews</h2><p class="reviews__avg" sid="avg">Average 4.3 out of 5, 3 reviews</p></header>
+  <div class="reviews__list" sid="list">
+    <review-item data-review="r-81" sid="rev-1">
+      <star-rating value="5" max="5" role="img" aria-label="Rated 5 out of 5" sid="stars-1">5 out of 5</star-rating>
+      <p class="review__text" sid="text-1">Arrived early and fits the shelf perfectly.</p>
+      <p class="review__by" sid="by-1">Hannah, verified buyer</p>
+    </review-item>
+    <review-item data-review="r-82" sid="rev-2">
+      <star-rating value="4" max="5" role="img" aria-label="Rated 4 out of 5" sid="stars-2">4 out of 5</star-rating>
+      <p class="review__text" sid="text-2">Good quality, the colour is slightly darker than the photo.</p>
+      <p class="review__by" sid="by-2">Marcus, verified buyer</p>
+    </review-item>
+    <review-item data-review="r-83" sid="rev-3">
+      <star-rating value="4" max="5" role="img" aria-label="Rated 4 out of 5" sid="stars-3">4 out of 5</star-rating>
+      <p class="review__text" sid="text-3">Solid build. The instructions could be clearer.</p>
+      <p class="review__by" sid="by-3">Priyanka, verified buyer</p>
+    </review-item>
+  </div>
+</section>
+
+--- edit: agent-rename-star-element
+kind: retag
+actor: agent
+note: An agent renames the star-rating custom element to rating-stars in every opening and closing tag.
+---
+<section class="reviews" sid="reviews">
+  <header class="reviews__head" sid="head"><h2 sid="title">Customer reviews</h2><p class="reviews__avg" sid="avg">Average 4.3 out of 5, 3 reviews</p></header>
+  <div class="reviews__list" sid="list">
+    <review-item data-review="r-81" sid="rev-1">
+      <rating-stars value="5" max="5" sid="stars-1">5 out of 5</rating-stars>
+      <p class="review__text" sid="text-1">Arrived early and fits the shelf perfectly.</p>
+      <p class="review__by" sid="by-1">Hannah, verified buyer</p>
+    </review-item>
+    <review-item data-review="r-82" sid="rev-2">
+      <rating-stars value="4" max="5" sid="stars-2">4 out of 5</rating-stars>
+      <p class="review__text" sid="text-2">Good quality, the colour is slightly darker than the photo.</p>
+      <p class="review__by" sid="by-2">Marcus, verified buyer</p>
+    </review-item>
+    <review-item data-review="r-83" sid="rev-3">
+      <rating-stars value="4" max="5" sid="stars-3">4 out of 5</rating-stars>
+      <p class="review__text" sid="text-3">Solid build. The instructions could be clearer.</p>
+      <p class="review__by" sid="by-3">Priyanka, verified buyer</p>
+    </review-item>
+  </div>
+</section>
+
+--- edit: hannah-early-detail
+kind: text-edit
+actor: user
+note: Hannah adds that the shelf arrived two days early.
+---
+<section class="reviews" sid="reviews">
+  <header class="reviews__head" sid="head"><h2 sid="title">Customer reviews</h2><p class="reviews__avg" sid="avg">Average 4.3 out of 5, 3 reviews</p></header>
+  <div class="reviews__list" sid="list">
+    <review-item data-review="r-81" sid="rev-1">
+      <star-rating value="5" max="5" sid="stars-1">5 out of 5</star-rating>
+      <p class="review__text" sid="text-1">Arrived two days early and fits the shelf perfectly.</p>
+      <p class="review__by" sid="by-1">Hannah, verified buyer</p>
+    </review-item>
+    <review-item data-review="r-82" sid="rev-2">
+      <star-rating value="4" max="5" sid="stars-2">4 out of 5</star-rating>
+      <p class="review__text" sid="text-2">Good quality, the colour is slightly darker than the photo.</p>
+      <p class="review__by" sid="by-2">Marcus, verified buyer</p>
+    </review-item>
+    <review-item data-review="r-83" sid="rev-3">
+      <star-rating value="4" max="5" sid="stars-3">4 out of 5</star-rating>
+      <p class="review__text" sid="text-3">Solid build. The instructions could be clearer.</p>
+      <p class="review__by" sid="by-3">Priyanka, verified buyer</p>
+    </review-item>
+  </div>
+</section>
+
+--- edit: editor-max-before-value
+kind: reformat
+actor: editor
+note: A developer writes max before value on every star-rating element. Only the attribute order changes.
+---
+<section class="reviews" sid="reviews">
+  <header class="reviews__head" sid="head"><h2 sid="title">Customer reviews</h2><p class="reviews__avg" sid="avg">Average 4.3 out of 5, 3 reviews</p></header>
+  <div class="reviews__list" sid="list">
+    <review-item data-review="r-81" sid="rev-1">
+      <star-rating max="5" value="5" sid="stars-1">5 out of 5</star-rating>
+      <p class="review__text" sid="text-1">Arrived early and fits the shelf perfectly.</p>
+      <p class="review__by" sid="by-1">Hannah, verified buyer</p>
+    </review-item>
+    <review-item data-review="r-82" sid="rev-2">
+      <star-rating max="5" value="4" sid="stars-2">4 out of 5</star-rating>
+      <p class="review__text" sid="text-2">Good quality, the colour is slightly darker than the photo.</p>
+      <p class="review__by" sid="by-2">Marcus, verified buyer</p>
+    </review-item>
+    <review-item data-review="r-83" sid="rev-3">
+      <star-rating max="5" value="4" sid="stars-3">4 out of 5</star-rating>
+      <p class="review__text" sid="text-3">Solid build. The instructions could be clearer.</p>
+      <p class="review__by" sid="by-3">Priyanka, verified buyer</p>
+    </review-item>
+  </div>
+</section>
+
+--- both: hannah-early-detail + agent-rename-star-element
+<section class="reviews" sid="reviews">
+  <header class="reviews__head" sid="head"><h2 sid="title">Customer reviews</h2><p class="reviews__avg" sid="avg">Average 4.3 out of 5, 3 reviews</p></header>
+  <div class="reviews__list" sid="list">
+    <review-item data-review="r-81" sid="rev-1">
+      <rating-stars value="5" max="5" sid="stars-1">5 out of 5</rating-stars>
+      <p class="review__text" sid="text-1">Arrived two days early and fits the shelf perfectly.</p>
+      <p class="review__by" sid="by-1">Hannah, verified buyer</p>
+    </review-item>
+    <review-item data-review="r-82" sid="rev-2">
+      <rating-stars value="4" max="5" sid="stars-2">4 out of 5</rating-stars>
+      <p class="review__text" sid="text-2">Good quality, the colour is slightly darker than the photo.</p>
+      <p class="review__by" sid="by-2">Marcus, verified buyer</p>
+    </review-item>
+    <review-item data-review="r-83" sid="rev-3">
+      <rating-stars value="4" max="5" sid="stars-3">4 out of 5</rating-stars>
+      <p class="review__text" sid="text-3">Solid build. The instructions could be clearer.</p>
+      <p class="review__by" sid="by-3">Priyanka, verified buyer</p>
+    </review-item>
+  </div>
+</section>
+
+=== base: checkout-enhanced-select-shipping
+context: Checkout shipping step where an enhanced-select custom element wraps a native select, shows the chosen label in a span, and drives a shipping cost line and an order total.
+tags: custom-elements, form-state, derived-values, aria-state, compact
+
+--- before
+<form class="ship" action="/checkout/shipping" method="post" sid="ship"><h2 class="ship__title" sid="title">Shipping method</h2><enhanced-select name="method" data-value="standard" sid="picker"><label class="ship__label" sid="lbl">Delivery speed<select name="method" sid="sel"><option value="economy" sid="o-1">Economy, 5 to 8 days</option><option value="standard" selected sid="o-2">Standard, 3 to 5 days</option><option value="express" sid="o-3">Express, next day</option></select></label><span class="enhanced__value" sid="shown">Standard, 3 to 5 days</span></enhanced-select><p class="ship__cost" sid="cost">Shipping: $6.90</p><p class="ship__total" sid="total">Order total: $54.90</p><p class="ship__note" sid="note">Orders placed before 2 pm ship the same day.</p><button type="submit" class="btn" sid="go">Continue to payment</button></form>
+
+--- edit: choose-express
+kind: form-state, attr-change, text-edit, multi
+actor: user
+note: Picks Express: the selected option moves to the third option, the element data-value changes, the shown label, the shipping cost and the order total all change.
+---
+<form class="ship" action="/checkout/shipping" method="post" sid="ship"><h2 class="ship__title" sid="title">Shipping method</h2><enhanced-select name="method" data-value="express" sid="picker"><label class="ship__label" sid="lbl">Delivery speed<select name="method" sid="sel"><option value="economy" sid="o-1">Economy, 5 to 8 days</option><option value="standard" sid="o-2">Standard, 3 to 5 days</option><option value="express" selected sid="o-3">Express, next day</option></select></label><span class="enhanced__value" sid="shown">Express, next day</span></enhanced-select><p class="ship__cost" sid="cost">Shipping: $14.90</p><p class="ship__total" sid="total">Order total: $62.90</p><p class="ship__note" sid="note">Orders placed before 2 pm ship the same day.</p><button type="submit" class="btn" sid="go">Continue to payment</button></form>
+
+--- edit: choose-economy
+kind: form-state, attr-change, text-edit, multi
+actor: user
+note: Picks Economy: the selected option moves to the first option, the element data-value changes, the shown label, the shipping cost and the order total all change.
+---
+<form class="ship" action="/checkout/shipping" method="post" sid="ship"><h2 class="ship__title" sid="title">Shipping method</h2><enhanced-select name="method" data-value="economy" sid="picker"><label class="ship__label" sid="lbl">Delivery speed<select name="method" sid="sel"><option value="economy" selected sid="o-1">Economy, 5 to 8 days</option><option value="standard" sid="o-2">Standard, 3 to 5 days</option><option value="express" sid="o-3">Express, next day</option></select></label><span class="enhanced__value" sid="shown">Economy, 5 to 8 days</span></enhanced-select><p class="ship__cost" sid="cost">Shipping: $3.90</p><p class="ship__total" sid="total">Order total: $51.90</p><p class="ship__note" sid="note">Orders placed before 2 pm ship the same day.</p><button type="submit" class="btn" sid="go">Continue to payment</button></form>
+
+--- edit: picker-opens
+kind: attr-change
+actor: app
+note: The custom element opens its list: it gets an open attribute and aria-expanded set to true.
+---
+<form class="ship" action="/checkout/shipping" method="post" sid="ship"><h2 class="ship__title" sid="title">Shipping method</h2><enhanced-select name="method" data-value="standard" open aria-expanded="true" sid="picker"><label class="ship__label" sid="lbl">Delivery speed<select name="method" sid="sel"><option value="economy" sid="o-1">Economy, 5 to 8 days</option><option value="standard" selected sid="o-2">Standard, 3 to 5 days</option><option value="express" sid="o-3">Express, next day</option></select></label><span class="enhanced__value" sid="shown">Standard, 3 to 5 days</span></enhanced-select><p class="ship__cost" sid="cost">Shipping: $6.90</p><p class="ship__total" sid="total">Order total: $54.90</p><p class="ship__note" sid="note">Orders placed before 2 pm ship the same day.</p><button type="submit" class="btn" sid="go">Continue to payment</button></form>
+
+--- edit: agent-express-cutoff
+kind: attr-change, text-edit, multi
+actor: agent
+note: An agent disables the Express option after the 2 pm cutoff, adds the reason to its label and changes the note under the form.
+---
+<form class="ship" action="/checkout/shipping" method="post" sid="ship"><h2 class="ship__title" sid="title">Shipping method</h2><enhanced-select name="method" data-value="standard" sid="picker"><label class="ship__label" sid="lbl">Delivery speed<select name="method" sid="sel"><option value="economy" sid="o-1">Economy, 5 to 8 days</option><option value="standard" selected sid="o-2">Standard, 3 to 5 days</option><option value="express" disabled sid="o-3">Express, next day (unavailable after 2 pm)</option></select></label><span class="enhanced__value" sid="shown">Standard, 3 to 5 days</span></enhanced-select><p class="ship__cost" sid="cost">Shipping: $6.90</p><p class="ship__total" sid="total">Order total: $54.90</p><p class="ship__note" sid="note">Express is unavailable after 2 pm.</p><button type="submit" class="btn" sid="go">Continue to payment</button></form>
+
+--- edit: standard-takes-two-to-four
+kind: text-edit
+actor: user
+note: Changes the Standard label from 3 to 5 days to 2 to 4 days in both the option and the shown label.
+---
+<form class="ship" action="/checkout/shipping" method="post" sid="ship"><h2 class="ship__title" sid="title">Shipping method</h2><enhanced-select name="method" data-value="standard" sid="picker"><label class="ship__label" sid="lbl">Delivery speed<select name="method" sid="sel"><option value="economy" sid="o-1">Economy, 5 to 8 days</option><option value="standard" selected sid="o-2">Standard, 2 to 4 days</option><option value="express" sid="o-3">Express, next day</option></select></label><span class="enhanced__value" sid="shown">Standard, 2 to 4 days</span></enhanced-select><p class="ship__cost" sid="cost">Shipping: $6.90</p><p class="ship__total" sid="total">Order total: $54.90</p><p class="ship__note" sid="note">Orders placed before 2 pm ship the same day.</p><button type="submit" class="btn" sid="go">Continue to payment</button></form>
+
+--- edit: editor-label-text-span
+kind: wrap
+actor: editor
+note: A developer wraps the Delivery speed label text in a span so it can be styled on its own.
+---
+<form class="ship" action="/checkout/shipping" method="post" sid="ship"><h2 class="ship__title" sid="title">Shipping method</h2><enhanced-select name="method" data-value="standard" sid="picker"><label class="ship__label" sid="lbl"><span class="ship__label-text" sid="lbl-text">Delivery speed</span><select name="method" sid="sel"><option value="economy" sid="o-1">Economy, 5 to 8 days</option><option value="standard" selected sid="o-2">Standard, 3 to 5 days</option><option value="express" sid="o-3">Express, next day</option></select></label><span class="enhanced__value" sid="shown">Standard, 3 to 5 days</span></enhanced-select><p class="ship__cost" sid="cost">Shipping: $6.90</p><p class="ship__total" sid="total">Order total: $54.90</p><p class="ship__note" sid="note">Orders placed before 2 pm ship the same day.</p><button type="submit" class="btn" sid="go">Continue to payment</button></form>
+
+--- both: picker-opens + choose-economy
+<form class="ship" action="/checkout/shipping" method="post" sid="ship"><h2 class="ship__title" sid="title">Shipping method</h2><enhanced-select name="method" data-value="economy" open aria-expanded="true" sid="picker"><label class="ship__label" sid="lbl">Delivery speed<select name="method" sid="sel"><option value="economy" selected sid="o-1">Economy, 5 to 8 days</option><option value="standard" sid="o-2">Standard, 3 to 5 days</option><option value="express" sid="o-3">Express, next day</option></select></label><span class="enhanced__value" sid="shown">Economy, 5 to 8 days</span></enhanced-select><p class="ship__cost" sid="cost">Shipping: $3.90</p><p class="ship__total" sid="total">Order total: $51.90</p><p class="ship__note" sid="note">Orders placed before 2 pm ship the same day.</p><button type="submit" class="btn" sid="go">Continue to payment</button></form>

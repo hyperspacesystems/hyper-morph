@@ -1,0 +1,1083 @@
+=== base: studio-software-pricing-tiers
+context: Pricing section for yoga and dance studio software: a monthly or annual toggle and three plan cards with a Most popular badge on the middle one.
+tags: cards, pricing, repeated-siblings, derived-values, pretty-printed
+
+--- before
+<section class="pricing" data-billing="monthly" sid="pricing">
+  <header class="pricing__head" sid="p-head">
+    <h2 class="pricing__title" sid="p-title">Pick a plan for your studio</h2>
+    <div class="billing-toggle" role="group" aria-label="Billing period" sid="toggle">
+      <button type="button" class="billing-toggle__btn is-on" aria-pressed="true" data-period="monthly" sid="t-monthly">Monthly</button>
+      <button type="button" class="billing-toggle__btn" aria-pressed="false" data-period="annual" sid="t-annual">Annual, save 20%</button>
+    </div>
+  </header>
+  <div class="plans" sid="plans">
+    <article class="plan" sid="plan-starter">
+      <header class="plan__head"><h3 class="plan__name" sid="name-starter">Starter</h3><p class="plan__price"><span class="plan__amount" sid="amt-starter">$12</span><span class="plan__per">/month</span></p></header>
+      <ul class="plan__features" sid="feat-starter">
+        <li class="feature" sid="f-starter-1">1 studio</li>
+        <li class="feature" sid="f-starter-2">Up to 3 teachers</li>
+        <li class="feature" sid="f-starter-3">Class booking page</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--outline" href="/signup?plan=starter" sid="cta-starter">Start free trial</a></footer>
+    </article>
+    <article class="plan plan--featured" sid="plan-team">
+      <span class="plan__badge" sid="badge-team">Most popular</span>
+      <header class="plan__head"><h3 class="plan__name" sid="name-team">Team</h3><p class="plan__price"><span class="plan__amount" sid="amt-team">$29</span><span class="plan__per">/month</span></p></header>
+      <ul class="plan__features" sid="feat-team">
+        <li class="feature" sid="f-team-1">Up to 3 studios</li>
+        <li class="feature" sid="f-team-2">Unlimited teachers</li>
+        <li class="feature" sid="f-team-3">Booking page and widgets</li>
+        <li class="feature" sid="f-team-4">Email reminders</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--primary" href="/signup?plan=team" sid="cta-team">Start free trial</a></footer>
+    </article>
+    <article class="plan" sid="plan-business">
+      <header class="plan__head"><h3 class="plan__name" sid="name-business">Business</h3><p class="plan__price"><span class="plan__amount" sid="amt-business">$79</span><span class="plan__per">/month</span></p></header>
+      <ul class="plan__features" sid="feat-business">
+        <li class="feature" sid="f-business-1">Unlimited studios</li>
+        <li class="feature" sid="f-business-2">Payroll export</li>
+        <li class="feature" sid="f-business-3">Custom domain</li>
+        <li class="feature" sid="f-business-4">Phone support</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--outline" href="/signup?plan=business" sid="cta-business">Talk to sales</a></footer>
+    </article>
+  </div>
+</section>
+
+--- edit: feature-business-instead
+kind: move-cross-parent, class-toggle, attr-change, multi
+actor: user
+note: Sets Business as the featured plan: the Most popular badge moves from Team to Business, the featured class moves with it, and the buttons swap between primary and outline.
+---
+<section class="pricing" data-billing="monthly" sid="pricing">
+  <header class="pricing__head" sid="p-head">
+    <h2 class="pricing__title" sid="p-title">Pick a plan for your studio</h2>
+    <div class="billing-toggle" role="group" aria-label="Billing period" sid="toggle">
+      <button type="button" class="billing-toggle__btn is-on" aria-pressed="true" data-period="monthly" sid="t-monthly">Monthly</button>
+      <button type="button" class="billing-toggle__btn" aria-pressed="false" data-period="annual" sid="t-annual">Annual, save 20%</button>
+    </div>
+  </header>
+  <div class="plans" sid="plans">
+    <article class="plan" sid="plan-starter">
+      <header class="plan__head"><h3 class="plan__name" sid="name-starter">Starter</h3><p class="plan__price"><span class="plan__amount" sid="amt-starter">$12</span><span class="plan__per">/month</span></p></header>
+      <ul class="plan__features" sid="feat-starter">
+        <li class="feature" sid="f-starter-1">1 studio</li>
+        <li class="feature" sid="f-starter-2">Up to 3 teachers</li>
+        <li class="feature" sid="f-starter-3">Class booking page</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--outline" href="/signup?plan=starter" sid="cta-starter">Start free trial</a></footer>
+    </article>
+    <article class="plan" sid="plan-team">
+      <header class="plan__head"><h3 class="plan__name" sid="name-team">Team</h3><p class="plan__price"><span class="plan__amount" sid="amt-team">$29</span><span class="plan__per">/month</span></p></header>
+      <ul class="plan__features" sid="feat-team">
+        <li class="feature" sid="f-team-1">Up to 3 studios</li>
+        <li class="feature" sid="f-team-2">Unlimited teachers</li>
+        <li class="feature" sid="f-team-3">Booking page and widgets</li>
+        <li class="feature" sid="f-team-4">Email reminders</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--outline" href="/signup?plan=team" sid="cta-team">Start free trial</a></footer>
+    </article>
+    <article class="plan plan--featured" sid="plan-business">
+      <span class="plan__badge" sid="badge-team">Most popular</span>
+      <header class="plan__head"><h3 class="plan__name" sid="name-business">Business</h3><p class="plan__price"><span class="plan__amount" sid="amt-business">$79</span><span class="plan__per">/month</span></p></header>
+      <ul class="plan__features" sid="feat-business">
+        <li class="feature" sid="f-business-1">Unlimited studios</li>
+        <li class="feature" sid="f-business-2">Payroll export</li>
+        <li class="feature" sid="f-business-3">Custom domain</li>
+        <li class="feature" sid="f-business-4">Phone support</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--primary" href="/signup?plan=business" sid="cta-business">Talk to sales</a></footer>
+    </article>
+  </div>
+</section>
+
+--- edit: switch-to-annual
+kind: attr-change, class-toggle, text-edit, multi
+actor: user
+note: Clicks the annual button: the toggle buttons swap their pressed state, all three prices drop to their per-month yearly rate, and each billing note changes.
+---
+<section class="pricing" data-billing="annual" sid="pricing">
+  <header class="pricing__head" sid="p-head">
+    <h2 class="pricing__title" sid="p-title">Pick a plan for your studio</h2>
+    <div class="billing-toggle" role="group" aria-label="Billing period" sid="toggle">
+      <button type="button" class="billing-toggle__btn" aria-pressed="false" data-period="monthly" sid="t-monthly">Monthly</button>
+      <button type="button" class="billing-toggle__btn is-on" aria-pressed="true" data-period="annual" sid="t-annual">Annual, save 20%</button>
+    </div>
+  </header>
+  <div class="plans" sid="plans">
+    <article class="plan" sid="plan-starter">
+      <header class="plan__head"><h3 class="plan__name" sid="name-starter">Starter</h3><p class="plan__price"><span class="plan__amount" sid="amt-starter">$10</span><span class="plan__per">/month, billed yearly</span></p></header>
+      <ul class="plan__features" sid="feat-starter">
+        <li class="feature" sid="f-starter-1">1 studio</li>
+        <li class="feature" sid="f-starter-2">Up to 3 teachers</li>
+        <li class="feature" sid="f-starter-3">Class booking page</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--outline" href="/signup?plan=starter" sid="cta-starter">Start free trial</a></footer>
+    </article>
+    <article class="plan plan--featured" sid="plan-team">
+      <span class="plan__badge" sid="badge-team">Most popular</span>
+      <header class="plan__head"><h3 class="plan__name" sid="name-team">Team</h3><p class="plan__price"><span class="plan__amount" sid="amt-team">$24</span><span class="plan__per">/month, billed yearly</span></p></header>
+      <ul class="plan__features" sid="feat-team">
+        <li class="feature" sid="f-team-1">Up to 3 studios</li>
+        <li class="feature" sid="f-team-2">Unlimited teachers</li>
+        <li class="feature" sid="f-team-3">Booking page and widgets</li>
+        <li class="feature" sid="f-team-4">Email reminders</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--primary" href="/signup?plan=team" sid="cta-team">Start free trial</a></footer>
+    </article>
+    <article class="plan" sid="plan-business">
+      <header class="plan__head"><h3 class="plan__name" sid="name-business">Business</h3><p class="plan__price"><span class="plan__amount" sid="amt-business">$66</span><span class="plan__per">/month, billed yearly</span></p></header>
+      <ul class="plan__features" sid="feat-business">
+        <li class="feature" sid="f-business-1">Unlimited studios</li>
+        <li class="feature" sid="f-business-2">Payroll export</li>
+        <li class="feature" sid="f-business-3">Custom domain</li>
+        <li class="feature" sid="f-business-4">Phone support</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--outline" href="/signup?plan=business" sid="cta-business">Talk to sales</a></footer>
+    </article>
+  </div>
+</section>
+
+--- edit: add-team-priority-support
+kind: insert-element
+actor: user
+note: Adds a fifth feature, Priority support, to the end of the Team plan list.
+---
+<section class="pricing" data-billing="monthly" sid="pricing">
+  <header class="pricing__head" sid="p-head">
+    <h2 class="pricing__title" sid="p-title">Pick a plan for your studio</h2>
+    <div class="billing-toggle" role="group" aria-label="Billing period" sid="toggle">
+      <button type="button" class="billing-toggle__btn is-on" aria-pressed="true" data-period="monthly" sid="t-monthly">Monthly</button>
+      <button type="button" class="billing-toggle__btn" aria-pressed="false" data-period="annual" sid="t-annual">Annual, save 20%</button>
+    </div>
+  </header>
+  <div class="plans" sid="plans">
+    <article class="plan" sid="plan-starter">
+      <header class="plan__head"><h3 class="plan__name" sid="name-starter">Starter</h3><p class="plan__price"><span class="plan__amount" sid="amt-starter">$12</span><span class="plan__per">/month</span></p></header>
+      <ul class="plan__features" sid="feat-starter">
+        <li class="feature" sid="f-starter-1">1 studio</li>
+        <li class="feature" sid="f-starter-2">Up to 3 teachers</li>
+        <li class="feature" sid="f-starter-3">Class booking page</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--outline" href="/signup?plan=starter" sid="cta-starter">Start free trial</a></footer>
+    </article>
+    <article class="plan plan--featured" sid="plan-team">
+      <span class="plan__badge" sid="badge-team">Most popular</span>
+      <header class="plan__head"><h3 class="plan__name" sid="name-team">Team</h3><p class="plan__price"><span class="plan__amount" sid="amt-team">$29</span><span class="plan__per">/month</span></p></header>
+      <ul class="plan__features" sid="feat-team">
+        <li class="feature" sid="f-team-1">Up to 3 studios</li>
+        <li class="feature" sid="f-team-2">Unlimited teachers</li>
+        <li class="feature" sid="f-team-3">Booking page and widgets</li>
+        <li class="feature" sid="f-team-4">Email reminders</li>
+        <li class="feature" sid="f-team-5">Priority support</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--primary" href="/signup?plan=team" sid="cta-team">Start free trial</a></footer>
+    </article>
+    <article class="plan" sid="plan-business">
+      <header class="plan__head"><h3 class="plan__name" sid="name-business">Business</h3><p class="plan__price"><span class="plan__amount" sid="amt-business">$79</span><span class="plan__per">/month</span></p></header>
+      <ul class="plan__features" sid="feat-business">
+        <li class="feature" sid="f-business-1">Unlimited studios</li>
+        <li class="feature" sid="f-business-2">Payroll export</li>
+        <li class="feature" sid="f-business-3">Custom domain</li>
+        <li class="feature" sid="f-business-4">Phone support</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--outline" href="/signup?plan=business" sid="cta-business">Talk to sales</a></footer>
+    </article>
+  </div>
+</section>
+
+--- edit: agent-rename-business
+kind: text-edit, attr-change, multi
+actor: agent
+note: An agent renames the Business plan to Studio Pro in the name and the sign-up link, adds a data-plan attribute to each card and rewrites the section title.
+---
+<section class="pricing" data-billing="monthly" sid="pricing">
+  <header class="pricing__head" sid="p-head">
+    <h2 class="pricing__title" sid="p-title">Simple pricing for yoga and dance studios</h2>
+    <div class="billing-toggle" role="group" aria-label="Billing period" sid="toggle">
+      <button type="button" class="billing-toggle__btn is-on" aria-pressed="true" data-period="monthly" sid="t-monthly">Monthly</button>
+      <button type="button" class="billing-toggle__btn" aria-pressed="false" data-period="annual" sid="t-annual">Annual, save 20%</button>
+    </div>
+  </header>
+  <div class="plans" sid="plans">
+    <article class="plan" data-plan="starter" sid="plan-starter">
+      <header class="plan__head"><h3 class="plan__name" sid="name-starter">Starter</h3><p class="plan__price"><span class="plan__amount" sid="amt-starter">$12</span><span class="plan__per">/month</span></p></header>
+      <ul class="plan__features" sid="feat-starter">
+        <li class="feature" sid="f-starter-1">1 studio</li>
+        <li class="feature" sid="f-starter-2">Up to 3 teachers</li>
+        <li class="feature" sid="f-starter-3">Class booking page</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--outline" href="/signup?plan=starter" sid="cta-starter">Start free trial</a></footer>
+    </article>
+    <article class="plan plan--featured" data-plan="team" sid="plan-team">
+      <span class="plan__badge" sid="badge-team">Most popular</span>
+      <header class="plan__head"><h3 class="plan__name" sid="name-team">Team</h3><p class="plan__price"><span class="plan__amount" sid="amt-team">$29</span><span class="plan__per">/month</span></p></header>
+      <ul class="plan__features" sid="feat-team">
+        <li class="feature" sid="f-team-1">Up to 3 studios</li>
+        <li class="feature" sid="f-team-2">Unlimited teachers</li>
+        <li class="feature" sid="f-team-3">Booking page and widgets</li>
+        <li class="feature" sid="f-team-4">Email reminders</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--primary" href="/signup?plan=team" sid="cta-team">Start free trial</a></footer>
+    </article>
+    <article class="plan" data-plan="studio-pro" sid="plan-business">
+      <header class="plan__head"><h3 class="plan__name" sid="name-business">Studio Pro</h3><p class="plan__price"><span class="plan__amount" sid="amt-business">$79</span><span class="plan__per">/month</span></p></header>
+      <ul class="plan__features" sid="feat-business">
+        <li class="feature" sid="f-business-1">Unlimited studios</li>
+        <li class="feature" sid="f-business-2">Payroll export</li>
+        <li class="feature" sid="f-business-3">Custom domain</li>
+        <li class="feature" sid="f-business-4">Phone support</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--outline" href="/signup?plan=studio-pro" sid="cta-business">Talk to sales</a></footer>
+    </article>
+  </div>
+</section>
+
+--- edit: promo-badge-on-starter
+kind: insert-element
+actor: app
+note: A promotion script adds a First month free badge at the top of the Starter card.
+---
+<section class="pricing" data-billing="monthly" sid="pricing">
+  <header class="pricing__head" sid="p-head">
+    <h2 class="pricing__title" sid="p-title">Pick a plan for your studio</h2>
+    <div class="billing-toggle" role="group" aria-label="Billing period" sid="toggle">
+      <button type="button" class="billing-toggle__btn is-on" aria-pressed="true" data-period="monthly" sid="t-monthly">Monthly</button>
+      <button type="button" class="billing-toggle__btn" aria-pressed="false" data-period="annual" sid="t-annual">Annual, save 20%</button>
+    </div>
+  </header>
+  <div class="plans" sid="plans">
+    <article class="plan" sid="plan-starter">
+      <span class="plan__badge plan__badge--promo" sid="badge-starter">First month free</span>
+      <header class="plan__head"><h3 class="plan__name" sid="name-starter">Starter</h3><p class="plan__price"><span class="plan__amount" sid="amt-starter">$12</span><span class="plan__per">/month</span></p></header>
+      <ul class="plan__features" sid="feat-starter">
+        <li class="feature" sid="f-starter-1">1 studio</li>
+        <li class="feature" sid="f-starter-2">Up to 3 teachers</li>
+        <li class="feature" sid="f-starter-3">Class booking page</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--outline" href="/signup?plan=starter" sid="cta-starter">Start free trial</a></footer>
+    </article>
+    <article class="plan plan--featured" sid="plan-team">
+      <span class="plan__badge" sid="badge-team">Most popular</span>
+      <header class="plan__head"><h3 class="plan__name" sid="name-team">Team</h3><p class="plan__price"><span class="plan__amount" sid="amt-team">$29</span><span class="plan__per">/month</span></p></header>
+      <ul class="plan__features" sid="feat-team">
+        <li class="feature" sid="f-team-1">Up to 3 studios</li>
+        <li class="feature" sid="f-team-2">Unlimited teachers</li>
+        <li class="feature" sid="f-team-3">Booking page and widgets</li>
+        <li class="feature" sid="f-team-4">Email reminders</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--primary" href="/signup?plan=team" sid="cta-team">Start free trial</a></footer>
+    </article>
+    <article class="plan" sid="plan-business">
+      <header class="plan__head"><h3 class="plan__name" sid="name-business">Business</h3><p class="plan__price"><span class="plan__amount" sid="amt-business">$79</span><span class="plan__per">/month</span></p></header>
+      <ul class="plan__features" sid="feat-business">
+        <li class="feature" sid="f-business-1">Unlimited studios</li>
+        <li class="feature" sid="f-business-2">Payroll export</li>
+        <li class="feature" sid="f-business-3">Custom domain</li>
+        <li class="feature" sid="f-business-4">Phone support</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--outline" href="/signup?plan=business" sid="cta-business">Talk to sales</a></footer>
+    </article>
+  </div>
+</section>
+
+--- edit: editor-reverse-plan-order
+kind: reorder
+actor: editor
+note: A developer cuts the Starter card and pastes it after Business so the plans run from largest to smallest.
+---
+<section class="pricing" data-billing="monthly" sid="pricing">
+  <header class="pricing__head" sid="p-head">
+    <h2 class="pricing__title" sid="p-title">Pick a plan for your studio</h2>
+    <div class="billing-toggle" role="group" aria-label="Billing period" sid="toggle">
+      <button type="button" class="billing-toggle__btn is-on" aria-pressed="true" data-period="monthly" sid="t-monthly">Monthly</button>
+      <button type="button" class="billing-toggle__btn" aria-pressed="false" data-period="annual" sid="t-annual">Annual, save 20%</button>
+    </div>
+  </header>
+  <div class="plans" sid="plans">
+    <article class="plan plan--featured" sid="plan-team">
+      <span class="plan__badge" sid="badge-team">Most popular</span>
+      <header class="plan__head"><h3 class="plan__name" sid="name-team">Team</h3><p class="plan__price"><span class="plan__amount" sid="amt-team">$29</span><span class="plan__per">/month</span></p></header>
+      <ul class="plan__features" sid="feat-team">
+        <li class="feature" sid="f-team-1">Up to 3 studios</li>
+        <li class="feature" sid="f-team-2">Unlimited teachers</li>
+        <li class="feature" sid="f-team-3">Booking page and widgets</li>
+        <li class="feature" sid="f-team-4">Email reminders</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--primary" href="/signup?plan=team" sid="cta-team">Start free trial</a></footer>
+    </article>
+    <article class="plan" sid="plan-business">
+      <header class="plan__head"><h3 class="plan__name" sid="name-business">Business</h3><p class="plan__price"><span class="plan__amount" sid="amt-business">$79</span><span class="plan__per">/month</span></p></header>
+      <ul class="plan__features" sid="feat-business">
+        <li class="feature" sid="f-business-1">Unlimited studios</li>
+        <li class="feature" sid="f-business-2">Payroll export</li>
+        <li class="feature" sid="f-business-3">Custom domain</li>
+        <li class="feature" sid="f-business-4">Phone support</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--outline" href="/signup?plan=business" sid="cta-business">Talk to sales</a></footer>
+    </article>
+    <article class="plan" sid="plan-starter">
+      <header class="plan__head"><h3 class="plan__name" sid="name-starter">Starter</h3><p class="plan__price"><span class="plan__amount" sid="amt-starter">$12</span><span class="plan__per">/month</span></p></header>
+      <ul class="plan__features" sid="feat-starter">
+        <li class="feature" sid="f-starter-1">1 studio</li>
+        <li class="feature" sid="f-starter-2">Up to 3 teachers</li>
+        <li class="feature" sid="f-starter-3">Class booking page</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--outline" href="/signup?plan=starter" sid="cta-starter">Start free trial</a></footer>
+    </article>
+  </div>
+</section>
+
+--- both: add-team-priority-support + promo-badge-on-starter
+<section class="pricing" data-billing="monthly" sid="pricing">
+  <header class="pricing__head" sid="p-head">
+    <h2 class="pricing__title" sid="p-title">Pick a plan for your studio</h2>
+    <div class="billing-toggle" role="group" aria-label="Billing period" sid="toggle">
+      <button type="button" class="billing-toggle__btn is-on" aria-pressed="true" data-period="monthly" sid="t-monthly">Monthly</button>
+      <button type="button" class="billing-toggle__btn" aria-pressed="false" data-period="annual" sid="t-annual">Annual, save 20%</button>
+    </div>
+  </header>
+  <div class="plans" sid="plans">
+    <article class="plan" sid="plan-starter">
+      <span class="plan__badge plan__badge--promo" sid="badge-starter">First month free</span>
+      <header class="plan__head"><h3 class="plan__name" sid="name-starter">Starter</h3><p class="plan__price"><span class="plan__amount" sid="amt-starter">$12</span><span class="plan__per">/month</span></p></header>
+      <ul class="plan__features" sid="feat-starter">
+        <li class="feature" sid="f-starter-1">1 studio</li>
+        <li class="feature" sid="f-starter-2">Up to 3 teachers</li>
+        <li class="feature" sid="f-starter-3">Class booking page</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--outline" href="/signup?plan=starter" sid="cta-starter">Start free trial</a></footer>
+    </article>
+    <article class="plan plan--featured" sid="plan-team">
+      <span class="plan__badge" sid="badge-team">Most popular</span>
+      <header class="plan__head"><h3 class="plan__name" sid="name-team">Team</h3><p class="plan__price"><span class="plan__amount" sid="amt-team">$29</span><span class="plan__per">/month</span></p></header>
+      <ul class="plan__features" sid="feat-team">
+        <li class="feature" sid="f-team-1">Up to 3 studios</li>
+        <li class="feature" sid="f-team-2">Unlimited teachers</li>
+        <li class="feature" sid="f-team-3">Booking page and widgets</li>
+        <li class="feature" sid="f-team-4">Email reminders</li>
+        <li class="feature" sid="f-team-5">Priority support</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--primary" href="/signup?plan=team" sid="cta-team">Start free trial</a></footer>
+    </article>
+    <article class="plan" sid="plan-business">
+      <header class="plan__head"><h3 class="plan__name" sid="name-business">Business</h3><p class="plan__price"><span class="plan__amount" sid="amt-business">$79</span><span class="plan__per">/month</span></p></header>
+      <ul class="plan__features" sid="feat-business">
+        <li class="feature" sid="f-business-1">Unlimited studios</li>
+        <li class="feature" sid="f-business-2">Payroll export</li>
+        <li class="feature" sid="f-business-3">Custom domain</li>
+        <li class="feature" sid="f-business-4">Phone support</li>
+      </ul>
+      <footer class="plan__foot"><a class="btn btn--outline" href="/signup?plan=business" sid="cta-business">Talk to sales</a></footer>
+    </article>
+  </div>
+</section>
+
+=== base: craft-school-course-cards
+context: Course catalog for a craft school: a list of three course cards with picture, level, title, schedule, spots left, price, an Enroll button and a Save heart. Two cards share a title.
+tags: cards, media, repeated-siblings, near-identical-cards, form-state, compact
+
+--- before
+<ul class="catalog" sid="catalog"><li class="course-card" sid="c-pottery-tue"><div class="course-card__media" sid="m-pottery-tue"><picture><source srcset="/img/wheel.webp" type="image/webp"><img src="/img/wheel.jpg" alt="Hands shaping clay on a wheel" width="320" height="180"></picture><span class="course-card__level">Beginner</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-pottery-tue">Wheel Throwing Basics</h3><p class="course-card__meta">6 weeks, Tuesdays 6 pm</p><p class="course-card__spots" sid="spots-pottery-tue">4 spots left</p><p class="course-card__price">$240</p></div><div class="course-card__actions"><button type="button" class="btn btn--primary" data-act="enroll" sid="enroll-pottery-tue">Enroll</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-pottery-tue"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li><li class="course-card" sid="c-pottery-sat"><div class="course-card__media" sid="m-pottery-sat"><picture><source srcset="/img/wheel.webp" type="image/webp"><img src="/img/wheel.jpg" alt="Hands shaping clay on a wheel" width="320" height="180"></picture><span class="course-card__level">Beginner</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-pottery-sat">Wheel Throwing Basics</h3><p class="course-card__meta">6 weeks, Saturdays 10 am</p><p class="course-card__spots" sid="spots-pottery-sat">6 spots left</p><p class="course-card__price">$240</p></div><div class="course-card__actions"><button type="button" class="btn btn--primary" data-act="enroll" sid="enroll-pottery-sat">Enroll</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-pottery-sat"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li><li class="course-card" sid="c-bread"><div class="course-card__media" sid="m-bread"><picture><source srcset="/img/bread.webp" type="image/webp"><img src="/img/bread.jpg" alt="Sliced sourdough loaf" width="320" height="180"></picture><span class="course-card__level">All levels</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-bread">Sourdough Baking</h3><p class="course-card__meta">4 weeks, Thursdays 7 pm</p><p class="course-card__spots" sid="spots-bread">2 spots left</p><p class="course-card__price">$180</p></div><div class="course-card__actions"><button type="button" class="btn btn--primary" data-act="enroll" sid="enroll-bread">Enroll</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-bread"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li></ul>
+
+--- edit: save-tuesday-course
+kind: attr-change, class-toggle
+actor: user
+note: Clicks the heart on the Tuesday wheel throwing course: the button becomes pressed and gets a saved class.
+---
+<ul class="catalog" sid="catalog"><li class="course-card" sid="c-pottery-tue"><div class="course-card__media" sid="m-pottery-tue"><picture><source srcset="/img/wheel.webp" type="image/webp"><img src="/img/wheel.jpg" alt="Hands shaping clay on a wheel" width="320" height="180"></picture><span class="course-card__level">Beginner</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-pottery-tue">Wheel Throwing Basics</h3><p class="course-card__meta">6 weeks, Tuesdays 6 pm</p><p class="course-card__spots" sid="spots-pottery-tue">4 spots left</p><p class="course-card__price">$240</p></div><div class="course-card__actions"><button type="button" class="btn btn--primary" data-act="enroll" sid="enroll-pottery-tue">Enroll</button><button type="button" class="btn btn--icon is-saved" aria-pressed="true" aria-label="Save course" data-act="save" sid="save-pottery-tue"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li><li class="course-card" sid="c-pottery-sat"><div class="course-card__media" sid="m-pottery-sat"><picture><source srcset="/img/wheel.webp" type="image/webp"><img src="/img/wheel.jpg" alt="Hands shaping clay on a wheel" width="320" height="180"></picture><span class="course-card__level">Beginner</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-pottery-sat">Wheel Throwing Basics</h3><p class="course-card__meta">6 weeks, Saturdays 10 am</p><p class="course-card__spots" sid="spots-pottery-sat">6 spots left</p><p class="course-card__price">$240</p></div><div class="course-card__actions"><button type="button" class="btn btn--primary" data-act="enroll" sid="enroll-pottery-sat">Enroll</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-pottery-sat"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li><li class="course-card" sid="c-bread"><div class="course-card__media" sid="m-bread"><picture><source srcset="/img/bread.webp" type="image/webp"><img src="/img/bread.jpg" alt="Sliced sourdough loaf" width="320" height="180"></picture><span class="course-card__level">All levels</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-bread">Sourdough Baking</h3><p class="course-card__meta">4 weeks, Thursdays 7 pm</p><p class="course-card__spots" sid="spots-bread">2 spots left</p><p class="course-card__price">$180</p></div><div class="course-card__actions"><button type="button" class="btn btn--primary" data-act="enroll" sid="enroll-bread">Enroll</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-bread"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li></ul>
+
+--- edit: enroll-saturday-course
+kind: text-edit, class-toggle, form-state
+actor: user
+note: Enrolls in the Saturday course: the button becomes a disabled Enrolled button and the spots left drop from 6 to 5.
+---
+<ul class="catalog" sid="catalog"><li class="course-card" sid="c-pottery-tue"><div class="course-card__media" sid="m-pottery-tue"><picture><source srcset="/img/wheel.webp" type="image/webp"><img src="/img/wheel.jpg" alt="Hands shaping clay on a wheel" width="320" height="180"></picture><span class="course-card__level">Beginner</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-pottery-tue">Wheel Throwing Basics</h3><p class="course-card__meta">6 weeks, Tuesdays 6 pm</p><p class="course-card__spots" sid="spots-pottery-tue">4 spots left</p><p class="course-card__price">$240</p></div><div class="course-card__actions"><button type="button" class="btn btn--primary" data-act="enroll" sid="enroll-pottery-tue">Enroll</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-pottery-tue"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li><li class="course-card" sid="c-pottery-sat"><div class="course-card__media" sid="m-pottery-sat"><picture><source srcset="/img/wheel.webp" type="image/webp"><img src="/img/wheel.jpg" alt="Hands shaping clay on a wheel" width="320" height="180"></picture><span class="course-card__level">Beginner</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-pottery-sat">Wheel Throwing Basics</h3><p class="course-card__meta">6 weeks, Saturdays 10 am</p><p class="course-card__spots" sid="spots-pottery-sat">5 spots left</p><p class="course-card__price">$240</p></div><div class="course-card__actions"><button type="button" class="btn btn--done" data-act="enroll" disabled sid="enroll-pottery-sat">Enrolled</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-pottery-sat"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li><li class="course-card" sid="c-bread"><div class="course-card__media" sid="m-bread"><picture><source srcset="/img/bread.webp" type="image/webp"><img src="/img/bread.jpg" alt="Sliced sourdough loaf" width="320" height="180"></picture><span class="course-card__level">All levels</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-bread">Sourdough Baking</h3><p class="course-card__meta">4 weeks, Thursdays 7 pm</p><p class="course-card__spots" sid="spots-bread">2 spots left</p><p class="course-card__price">$180</p></div><div class="course-card__actions"><button type="button" class="btn btn--primary" data-act="enroll" sid="enroll-bread">Enroll</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-bread"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li></ul>
+
+--- edit: bread-class-sells-out
+kind: text-edit, class-toggle, attr-change, multi
+actor: app
+note: The last two seats in Sourdough Baking are taken: the card gets a sold out class, the spots line says Sold out and the button becomes Join waitlist.
+---
+<ul class="catalog" sid="catalog"><li class="course-card" sid="c-pottery-tue"><div class="course-card__media" sid="m-pottery-tue"><picture><source srcset="/img/wheel.webp" type="image/webp"><img src="/img/wheel.jpg" alt="Hands shaping clay on a wheel" width="320" height="180"></picture><span class="course-card__level">Beginner</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-pottery-tue">Wheel Throwing Basics</h3><p class="course-card__meta">6 weeks, Tuesdays 6 pm</p><p class="course-card__spots" sid="spots-pottery-tue">4 spots left</p><p class="course-card__price">$240</p></div><div class="course-card__actions"><button type="button" class="btn btn--primary" data-act="enroll" sid="enroll-pottery-tue">Enroll</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-pottery-tue"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li><li class="course-card" sid="c-pottery-sat"><div class="course-card__media" sid="m-pottery-sat"><picture><source srcset="/img/wheel.webp" type="image/webp"><img src="/img/wheel.jpg" alt="Hands shaping clay on a wheel" width="320" height="180"></picture><span class="course-card__level">Beginner</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-pottery-sat">Wheel Throwing Basics</h3><p class="course-card__meta">6 weeks, Saturdays 10 am</p><p class="course-card__spots" sid="spots-pottery-sat">6 spots left</p><p class="course-card__price">$240</p></div><div class="course-card__actions"><button type="button" class="btn btn--primary" data-act="enroll" sid="enroll-pottery-sat">Enroll</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-pottery-sat"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li><li class="course-card course-card--soldout" sid="c-bread"><div class="course-card__media" sid="m-bread"><picture><source srcset="/img/bread.webp" type="image/webp"><img src="/img/bread.jpg" alt="Sliced sourdough loaf" width="320" height="180"></picture><span class="course-card__level">All levels</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-bread">Sourdough Baking</h3><p class="course-card__meta">4 weeks, Thursdays 7 pm</p><p class="course-card__spots" sid="spots-bread">Sold out</p><p class="course-card__price">$180</p></div><div class="course-card__actions"><button type="button" class="btn btn--secondary" data-act="waitlist" sid="enroll-bread">Join waitlist</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-bread"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li></ul>
+
+--- edit: agent-new-flag-and-image-polish
+kind: insert-element, attr-change, text-edit, multi
+actor: agent
+note: An agent adds a New flag to the sourdough card, makes both wheel throwing photos lazy loading, and writes a longer alt text for the wheel photo.
+---
+<ul class="catalog" sid="catalog"><li class="course-card" sid="c-pottery-tue"><div class="course-card__media" sid="m-pottery-tue"><picture><source srcset="/img/wheel.webp" type="image/webp"><img loading="lazy" src="/img/wheel.jpg" alt="Two hands shaping a clay bowl on a spinning wheel" width="320" height="180"></picture><span class="course-card__level">Beginner</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-pottery-tue">Wheel Throwing Basics</h3><p class="course-card__meta">6 weeks, Tuesdays 6 pm</p><p class="course-card__spots" sid="spots-pottery-tue">4 spots left</p><p class="course-card__price">$240</p></div><div class="course-card__actions"><button type="button" class="btn btn--primary" data-act="enroll" sid="enroll-pottery-tue">Enroll</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-pottery-tue"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li><li class="course-card" sid="c-pottery-sat"><div class="course-card__media" sid="m-pottery-sat"><picture><source srcset="/img/wheel.webp" type="image/webp"><img loading="lazy" src="/img/wheel.jpg" alt="Two hands shaping a clay bowl on a spinning wheel" width="320" height="180"></picture><span class="course-card__level">Beginner</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-pottery-sat">Wheel Throwing Basics</h3><p class="course-card__meta">6 weeks, Saturdays 10 am</p><p class="course-card__spots" sid="spots-pottery-sat">6 spots left</p><p class="course-card__price">$240</p></div><div class="course-card__actions"><button type="button" class="btn btn--primary" data-act="enroll" sid="enroll-pottery-sat">Enroll</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-pottery-sat"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li><li class="course-card" sid="c-bread"><div class="course-card__media" sid="m-bread"><picture><source srcset="/img/bread.webp" type="image/webp"><img loading="lazy" src="/img/bread.jpg" alt="Sliced sourdough loaf" width="320" height="180"></picture><span class="course-card__level">All levels</span><span class="course-card__flag" sid="flag-bread">New</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-bread">Sourdough Baking</h3><p class="course-card__meta">4 weeks, Thursdays 7 pm</p><p class="course-card__spots" sid="spots-bread">2 spots left</p><p class="course-card__price">$180</p></div><div class="course-card__actions"><button type="button" class="btn btn--primary" data-act="enroll" sid="enroll-bread">Enroll</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-bread"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li></ul>
+
+--- edit: move-saturday-first
+kind: reorder
+actor: user
+note: Drags the Saturday wheel throwing card above the Tuesday one.
+---
+<ul class="catalog" sid="catalog"><li class="course-card" sid="c-pottery-sat"><div class="course-card__media" sid="m-pottery-sat"><picture><source srcset="/img/wheel.webp" type="image/webp"><img src="/img/wheel.jpg" alt="Hands shaping clay on a wheel" width="320" height="180"></picture><span class="course-card__level">Beginner</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-pottery-sat">Wheel Throwing Basics</h3><p class="course-card__meta">6 weeks, Saturdays 10 am</p><p class="course-card__spots" sid="spots-pottery-sat">6 spots left</p><p class="course-card__price">$240</p></div><div class="course-card__actions"><button type="button" class="btn btn--primary" data-act="enroll" sid="enroll-pottery-sat">Enroll</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-pottery-sat"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li><li class="course-card" sid="c-pottery-tue"><div class="course-card__media" sid="m-pottery-tue"><picture><source srcset="/img/wheel.webp" type="image/webp"><img src="/img/wheel.jpg" alt="Hands shaping clay on a wheel" width="320" height="180"></picture><span class="course-card__level">Beginner</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-pottery-tue">Wheel Throwing Basics</h3><p class="course-card__meta">6 weeks, Tuesdays 6 pm</p><p class="course-card__spots" sid="spots-pottery-tue">4 spots left</p><p class="course-card__price">$240</p></div><div class="course-card__actions"><button type="button" class="btn btn--primary" data-act="enroll" sid="enroll-pottery-tue">Enroll</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-pottery-tue"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li><li class="course-card" sid="c-bread"><div class="course-card__media" sid="m-bread"><picture><source srcset="/img/bread.webp" type="image/webp"><img src="/img/bread.jpg" alt="Sliced sourdough loaf" width="320" height="180"></picture><span class="course-card__level">All levels</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-bread">Sourdough Baking</h3><p class="course-card__meta">4 weeks, Thursdays 7 pm</p><p class="course-card__spots" sid="spots-bread">2 spots left</p><p class="course-card__price">$180</p></div><div class="course-card__actions"><button type="button" class="btn btn--primary" data-act="enroll" sid="enroll-bread">Enroll</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-bread"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li></ul>
+
+--- edit: editor-duplicate-bread-card
+kind: duplicate
+actor: editor
+note: A developer copies the whole sourdough card and pastes the copy after it as a starting point for the next course.
+---
+<ul class="catalog" sid="catalog"><li class="course-card" sid="c-pottery-tue"><div class="course-card__media" sid="m-pottery-tue"><picture><source srcset="/img/wheel.webp" type="image/webp"><img src="/img/wheel.jpg" alt="Hands shaping clay on a wheel" width="320" height="180"></picture><span class="course-card__level">Beginner</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-pottery-tue">Wheel Throwing Basics</h3><p class="course-card__meta">6 weeks, Tuesdays 6 pm</p><p class="course-card__spots" sid="spots-pottery-tue">4 spots left</p><p class="course-card__price">$240</p></div><div class="course-card__actions"><button type="button" class="btn btn--primary" data-act="enroll" sid="enroll-pottery-tue">Enroll</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-pottery-tue"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li><li class="course-card" sid="c-pottery-sat"><div class="course-card__media" sid="m-pottery-sat"><picture><source srcset="/img/wheel.webp" type="image/webp"><img src="/img/wheel.jpg" alt="Hands shaping clay on a wheel" width="320" height="180"></picture><span class="course-card__level">Beginner</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-pottery-sat">Wheel Throwing Basics</h3><p class="course-card__meta">6 weeks, Saturdays 10 am</p><p class="course-card__spots" sid="spots-pottery-sat">6 spots left</p><p class="course-card__price">$240</p></div><div class="course-card__actions"><button type="button" class="btn btn--primary" data-act="enroll" sid="enroll-pottery-sat">Enroll</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-pottery-sat"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li><li class="course-card" sid="c-bread"><div class="course-card__media" sid="m-bread"><picture><source srcset="/img/bread.webp" type="image/webp"><img src="/img/bread.jpg" alt="Sliced sourdough loaf" width="320" height="180"></picture><span class="course-card__level">All levels</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-bread">Sourdough Baking</h3><p class="course-card__meta">4 weeks, Thursdays 7 pm</p><p class="course-card__spots" sid="spots-bread">2 spots left</p><p class="course-card__price">$180</p></div><div class="course-card__actions"><button type="button" class="btn btn--primary" data-act="enroll" sid="enroll-bread">Enroll</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-bread"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li><li class="course-card" sid="c-bread-copy"><div class="course-card__media" sid="m-bread-copy"><picture><source srcset="/img/bread.webp" type="image/webp"><img src="/img/bread.jpg" alt="Sliced sourdough loaf" width="320" height="180"></picture><span class="course-card__level">All levels</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-bread-copy">Sourdough Baking</h3><p class="course-card__meta">4 weeks, Thursdays 7 pm</p><p class="course-card__spots" sid="spots-bread-copy">2 spots left</p><p class="course-card__price">$180</p></div><div class="course-card__actions"><button type="button" class="btn btn--primary" data-act="enroll" sid="enroll-bread-copy">Enroll</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-bread-copy"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li></ul>
+
+--- both: save-tuesday-course + bread-class-sells-out
+<ul class="catalog" sid="catalog"><li class="course-card" sid="c-pottery-tue"><div class="course-card__media" sid="m-pottery-tue"><picture><source srcset="/img/wheel.webp" type="image/webp"><img src="/img/wheel.jpg" alt="Hands shaping clay on a wheel" width="320" height="180"></picture><span class="course-card__level">Beginner</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-pottery-tue">Wheel Throwing Basics</h3><p class="course-card__meta">6 weeks, Tuesdays 6 pm</p><p class="course-card__spots" sid="spots-pottery-tue">4 spots left</p><p class="course-card__price">$240</p></div><div class="course-card__actions"><button type="button" class="btn btn--primary" data-act="enroll" sid="enroll-pottery-tue">Enroll</button><button type="button" class="btn btn--icon is-saved" aria-pressed="true" aria-label="Save course" data-act="save" sid="save-pottery-tue"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li><li class="course-card" sid="c-pottery-sat"><div class="course-card__media" sid="m-pottery-sat"><picture><source srcset="/img/wheel.webp" type="image/webp"><img src="/img/wheel.jpg" alt="Hands shaping clay on a wheel" width="320" height="180"></picture><span class="course-card__level">Beginner</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-pottery-sat">Wheel Throwing Basics</h3><p class="course-card__meta">6 weeks, Saturdays 10 am</p><p class="course-card__spots" sid="spots-pottery-sat">6 spots left</p><p class="course-card__price">$240</p></div><div class="course-card__actions"><button type="button" class="btn btn--primary" data-act="enroll" sid="enroll-pottery-sat">Enroll</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-pottery-sat"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li><li class="course-card course-card--soldout" sid="c-bread"><div class="course-card__media" sid="m-bread"><picture><source srcset="/img/bread.webp" type="image/webp"><img src="/img/bread.jpg" alt="Sliced sourdough loaf" width="320" height="180"></picture><span class="course-card__level">All levels</span></div><div class="course-card__body"><h3 class="course-card__title" sid="t-bread">Sourdough Baking</h3><p class="course-card__meta">4 weeks, Thursdays 7 pm</p><p class="course-card__spots" sid="spots-bread">Sold out</p><p class="course-card__price">$180</p></div><div class="course-card__actions"><button type="button" class="btn btn--secondary" data-act="waitlist" sid="enroll-bread">Join waitlist</button><button type="button" class="btn btn--icon" aria-pressed="false" aria-label="Save course" data-act="save" sid="save-bread"><svg viewBox="0 0 20 20"><path d="M10 17s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.6-7 9-7 9z"/></svg></button></div></li></ul>
+
+=== base: riverton-home-listing-cards
+context: Search results on a real estate site: three listing cards with photo, price tag, save heart, address, facts, agent line and View link.
+tags: cards, media, repeated-siblings, near-identical-cards, pretty-printed
+
+--- before
+<div class="listings" sid="listings">
+  <article class="listing" sid="l-maple">
+    <div class="listing__media" sid="media-maple">
+      <img src="/photos/maple.jpg" alt="Front of 14 Maple Court" width="480" height="320">
+      <span class="listing__price" sid="price-maple">$485,000</span>
+      <button type="button" class="fav" aria-pressed="false" aria-label="Save listing" sid="fav-maple">♡</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-maple">14 Maple Court</h3>
+      <p class="listing__city" sid="city-maple">Riverton</p>
+      <ul class="facts" sid="facts-maple"><li>3 beds</li><li>2 baths</li><li>1,640 sq ft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Carla Ruiz</span><a class="btn btn--small" href="/listings/maple" sid="view-maple">View</a></footer>
+  </article>
+  <article class="listing" sid="l-birch">
+    <div class="listing__media" sid="media-birch">
+      <img src="/photos/birch.jpg" alt="Front of 27 Birch Lane" width="480" height="320">
+      <span class="listing__price" sid="price-birch">$485,000</span>
+      <button type="button" class="fav" aria-pressed="false" aria-label="Save listing" sid="fav-birch">♡</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-birch">27 Birch Lane</h3>
+      <p class="listing__city" sid="city-birch">Riverton</p>
+      <ul class="facts" sid="facts-birch"><li>3 beds</li><li>2 baths</li><li>1,655 sq ft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Carla Ruiz</span><a class="btn btn--small" href="/listings/birch" sid="view-birch">View</a></footer>
+  </article>
+  <article class="listing" sid="l-cedar">
+    <div class="listing__media" sid="media-cedar">
+      <img src="/photos/cedar.jpg" alt="Front of 9 Cedar Row" width="480" height="320">
+      <span class="listing__price" sid="price-cedar">$512,500</span>
+      <button type="button" class="fav" aria-pressed="false" aria-label="Save listing" sid="fav-cedar">♡</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-cedar">9 Cedar Row</h3>
+      <p class="listing__city" sid="city-cedar">Millbrook</p>
+      <ul class="facts" sid="facts-cedar"><li>4 beds</li><li>3 baths</li><li>2,010 sq ft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Dev Anand</span><a class="btn btn--small" href="/listings/cedar" sid="view-cedar">View</a></footer>
+  </article>
+</div>
+
+--- edit: price-drop-on-birch
+kind: text-edit, insert-element
+actor: app
+note: The listing feed lowers the Birch Lane price from $485,000 to $469,000 and adds a Price drop flag next to the price.
+---
+<div class="listings" sid="listings">
+  <article class="listing" sid="l-maple">
+    <div class="listing__media" sid="media-maple">
+      <img src="/photos/maple.jpg" alt="Front of 14 Maple Court" width="480" height="320">
+      <span class="listing__price" sid="price-maple">$485,000</span>
+      <button type="button" class="fav" aria-pressed="false" aria-label="Save listing" sid="fav-maple">♡</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-maple">14 Maple Court</h3>
+      <p class="listing__city" sid="city-maple">Riverton</p>
+      <ul class="facts" sid="facts-maple"><li>3 beds</li><li>2 baths</li><li>1,640 sq ft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Carla Ruiz</span><a class="btn btn--small" href="/listings/maple" sid="view-maple">View</a></footer>
+  </article>
+  <article class="listing" sid="l-birch">
+    <div class="listing__media" sid="media-birch">
+      <img src="/photos/birch.jpg" alt="Front of 27 Birch Lane" width="480" height="320">
+      <span class="listing__price" sid="price-birch">$469,000</span>
+      <span class="listing__flag" sid="flag-birch">Price drop</span>
+      <button type="button" class="fav" aria-pressed="false" aria-label="Save listing" sid="fav-birch">♡</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-birch">27 Birch Lane</h3>
+      <p class="listing__city" sid="city-birch">Riverton</p>
+      <ul class="facts" sid="facts-birch"><li>3 beds</li><li>2 baths</li><li>1,655 sq ft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Carla Ruiz</span><a class="btn btn--small" href="/listings/birch" sid="view-birch">View</a></footer>
+  </article>
+  <article class="listing" sid="l-cedar">
+    <div class="listing__media" sid="media-cedar">
+      <img src="/photos/cedar.jpg" alt="Front of 9 Cedar Row" width="480" height="320">
+      <span class="listing__price" sid="price-cedar">$512,500</span>
+      <button type="button" class="fav" aria-pressed="false" aria-label="Save listing" sid="fav-cedar">♡</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-cedar">9 Cedar Row</h3>
+      <p class="listing__city" sid="city-cedar">Millbrook</p>
+      <ul class="facts" sid="facts-cedar"><li>4 beds</li><li>3 baths</li><li>2,010 sq ft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Dev Anand</span><a class="btn btn--small" href="/listings/cedar" sid="view-cedar">View</a></footer>
+  </article>
+</div>
+
+--- edit: save-cedar
+kind: attr-change, class-toggle, text-edit
+actor: user
+note: Clicks the heart on Cedar Row: the button is pressed, its label changes to Remove from saved, it gets an on class and the heart is filled in.
+---
+<div class="listings" sid="listings">
+  <article class="listing" sid="l-maple">
+    <div class="listing__media" sid="media-maple">
+      <img src="/photos/maple.jpg" alt="Front of 14 Maple Court" width="480" height="320">
+      <span class="listing__price" sid="price-maple">$485,000</span>
+      <button type="button" class="fav" aria-pressed="false" aria-label="Save listing" sid="fav-maple">♡</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-maple">14 Maple Court</h3>
+      <p class="listing__city" sid="city-maple">Riverton</p>
+      <ul class="facts" sid="facts-maple"><li>3 beds</li><li>2 baths</li><li>1,640 sq ft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Carla Ruiz</span><a class="btn btn--small" href="/listings/maple" sid="view-maple">View</a></footer>
+  </article>
+  <article class="listing" sid="l-birch">
+    <div class="listing__media" sid="media-birch">
+      <img src="/photos/birch.jpg" alt="Front of 27 Birch Lane" width="480" height="320">
+      <span class="listing__price" sid="price-birch">$485,000</span>
+      <button type="button" class="fav" aria-pressed="false" aria-label="Save listing" sid="fav-birch">♡</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-birch">27 Birch Lane</h3>
+      <p class="listing__city" sid="city-birch">Riverton</p>
+      <ul class="facts" sid="facts-birch"><li>3 beds</li><li>2 baths</li><li>1,655 sq ft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Carla Ruiz</span><a class="btn btn--small" href="/listings/birch" sid="view-birch">View</a></footer>
+  </article>
+  <article class="listing" sid="l-cedar">
+    <div class="listing__media" sid="media-cedar">
+      <img src="/photos/cedar.jpg" alt="Front of 9 Cedar Row" width="480" height="320">
+      <span class="listing__price" sid="price-cedar">$512,500</span>
+      <button type="button" class="fav is-on" aria-pressed="true" aria-label="Remove from saved" sid="fav-cedar">♥</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-cedar">9 Cedar Row</h3>
+      <p class="listing__city" sid="city-cedar">Millbrook</p>
+      <ul class="facts" sid="facts-cedar"><li>4 beds</li><li>3 baths</li><li>2,010 sq ft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Dev Anand</span><a class="btn btn--small" href="/listings/cedar" sid="view-cedar">View</a></footer>
+  </article>
+</div>
+
+--- edit: mark-maple-sold
+kind: class-toggle, insert-element, delete-element
+actor: user
+note: Marks the Maple Court listing as sold: the card gets a sold class and a Sold flag, and the View link is removed.
+---
+<div class="listings" sid="listings">
+  <article class="listing listing--sold" sid="l-maple">
+    <div class="listing__media" sid="media-maple">
+      <img src="/photos/maple.jpg" alt="Front of 14 Maple Court" width="480" height="320">
+      <span class="listing__price" sid="price-maple">$485,000</span>
+      <span class="listing__flag listing__flag--sold" sid="flag-maple">Sold</span>
+      <button type="button" class="fav" aria-pressed="false" aria-label="Save listing" sid="fav-maple">♡</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-maple">14 Maple Court</h3>
+      <p class="listing__city" sid="city-maple">Riverton</p>
+      <ul class="facts" sid="facts-maple"><li>3 beds</li><li>2 baths</li><li>1,640 sq ft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Carla Ruiz</span></footer>
+  </article>
+  <article class="listing" sid="l-birch">
+    <div class="listing__media" sid="media-birch">
+      <img src="/photos/birch.jpg" alt="Front of 27 Birch Lane" width="480" height="320">
+      <span class="listing__price" sid="price-birch">$485,000</span>
+      <button type="button" class="fav" aria-pressed="false" aria-label="Save listing" sid="fav-birch">♡</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-birch">27 Birch Lane</h3>
+      <p class="listing__city" sid="city-birch">Riverton</p>
+      <ul class="facts" sid="facts-birch"><li>3 beds</li><li>2 baths</li><li>1,655 sq ft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Carla Ruiz</span><a class="btn btn--small" href="/listings/birch" sid="view-birch">View</a></footer>
+  </article>
+  <article class="listing" sid="l-cedar">
+    <div class="listing__media" sid="media-cedar">
+      <img src="/photos/cedar.jpg" alt="Front of 9 Cedar Row" width="480" height="320">
+      <span class="listing__price" sid="price-cedar">$512,500</span>
+      <button type="button" class="fav" aria-pressed="false" aria-label="Save listing" sid="fav-cedar">♡</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-cedar">9 Cedar Row</h3>
+      <p class="listing__city" sid="city-cedar">Millbrook</p>
+      <ul class="facts" sid="facts-cedar"><li>4 beds</li><li>3 baths</li><li>2,010 sq ft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Dev Anand</span><a class="btn btn--small" href="/listings/cedar" sid="view-cedar">View</a></footer>
+  </article>
+</div>
+
+--- edit: agent-open-house-and-lazy-images
+kind: insert-element, attr-change, text-edit, multi
+actor: agent
+note: An agent adds an open house line to the Cedar Row card, sets every photo to load lazily and writes a more detailed alt text for the Maple Court photo.
+---
+<div class="listings" sid="listings">
+  <article class="listing" sid="l-maple">
+    <div class="listing__media" sid="media-maple">
+      <img loading="lazy" src="/photos/maple.jpg" alt="Brick front of 14 Maple Court with a blue door" width="480" height="320">
+      <span class="listing__price" sid="price-maple">$485,000</span>
+      <button type="button" class="fav" aria-pressed="false" aria-label="Save listing" sid="fav-maple">♡</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-maple">14 Maple Court</h3>
+      <p class="listing__city" sid="city-maple">Riverton</p>
+      <ul class="facts" sid="facts-maple"><li>3 beds</li><li>2 baths</li><li>1,640 sq ft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Carla Ruiz</span><a class="btn btn--small" href="/listings/maple" sid="view-maple">View</a></footer>
+  </article>
+  <article class="listing" sid="l-birch">
+    <div class="listing__media" sid="media-birch">
+      <img loading="lazy" src="/photos/birch.jpg" alt="Front of 27 Birch Lane" width="480" height="320">
+      <span class="listing__price" sid="price-birch">$485,000</span>
+      <button type="button" class="fav" aria-pressed="false" aria-label="Save listing" sid="fav-birch">♡</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-birch">27 Birch Lane</h3>
+      <p class="listing__city" sid="city-birch">Riverton</p>
+      <ul class="facts" sid="facts-birch"><li>3 beds</li><li>2 baths</li><li>1,655 sq ft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Carla Ruiz</span><a class="btn btn--small" href="/listings/birch" sid="view-birch">View</a></footer>
+  </article>
+  <article class="listing" sid="l-cedar">
+    <div class="listing__media" sid="media-cedar">
+      <img loading="lazy" src="/photos/cedar.jpg" alt="Front of 9 Cedar Row" width="480" height="320">
+      <span class="listing__price" sid="price-cedar">$512,500</span>
+      <button type="button" class="fav" aria-pressed="false" aria-label="Save listing" sid="fav-cedar">♡</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-cedar">9 Cedar Row</h3>
+      <p class="listing__city" sid="city-cedar">Millbrook</p>
+      <p class="listing__open" sid="open-cedar">Open house Saturday, 10 am to 12 pm</p>
+      <ul class="facts" sid="facts-cedar"><li>4 beds</li><li>3 baths</li><li>2,010 sq ft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Dev Anand</span><a class="btn btn--small" href="/listings/cedar" sid="view-cedar">View</a></footer>
+  </article>
+</div>
+
+--- edit: drag-cedar-first
+kind: reorder
+actor: user
+note: Drags the Cedar Row card to the top of the results.
+---
+<div class="listings" sid="listings">
+  <article class="listing" sid="l-cedar">
+    <div class="listing__media" sid="media-cedar">
+      <img src="/photos/cedar.jpg" alt="Front of 9 Cedar Row" width="480" height="320">
+      <span class="listing__price" sid="price-cedar">$512,500</span>
+      <button type="button" class="fav" aria-pressed="false" aria-label="Save listing" sid="fav-cedar">♡</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-cedar">9 Cedar Row</h3>
+      <p class="listing__city" sid="city-cedar">Millbrook</p>
+      <ul class="facts" sid="facts-cedar"><li>4 beds</li><li>3 baths</li><li>2,010 sq ft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Dev Anand</span><a class="btn btn--small" href="/listings/cedar" sid="view-cedar">View</a></footer>
+  </article>
+  <article class="listing" sid="l-maple">
+    <div class="listing__media" sid="media-maple">
+      <img src="/photos/maple.jpg" alt="Front of 14 Maple Court" width="480" height="320">
+      <span class="listing__price" sid="price-maple">$485,000</span>
+      <button type="button" class="fav" aria-pressed="false" aria-label="Save listing" sid="fav-maple">♡</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-maple">14 Maple Court</h3>
+      <p class="listing__city" sid="city-maple">Riverton</p>
+      <ul class="facts" sid="facts-maple"><li>3 beds</li><li>2 baths</li><li>1,640 sq ft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Carla Ruiz</span><a class="btn btn--small" href="/listings/maple" sid="view-maple">View</a></footer>
+  </article>
+  <article class="listing" sid="l-birch">
+    <div class="listing__media" sid="media-birch">
+      <img src="/photos/birch.jpg" alt="Front of 27 Birch Lane" width="480" height="320">
+      <span class="listing__price" sid="price-birch">$485,000</span>
+      <button type="button" class="fav" aria-pressed="false" aria-label="Save listing" sid="fav-birch">♡</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-birch">27 Birch Lane</h3>
+      <p class="listing__city" sid="city-birch">Riverton</p>
+      <ul class="facts" sid="facts-birch"><li>3 beds</li><li>2 baths</li><li>1,655 sq ft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Carla Ruiz</span><a class="btn btn--small" href="/listings/birch" sid="view-birch">View</a></footer>
+  </article>
+</div>
+
+--- edit: editor-sqft-spelling
+kind: text-edit
+actor: editor
+note: A find-and-replace changes "sq ft" to "sqft" in every facts list.
+---
+<div class="listings" sid="listings">
+  <article class="listing" sid="l-maple">
+    <div class="listing__media" sid="media-maple">
+      <img src="/photos/maple.jpg" alt="Front of 14 Maple Court" width="480" height="320">
+      <span class="listing__price" sid="price-maple">$485,000</span>
+      <button type="button" class="fav" aria-pressed="false" aria-label="Save listing" sid="fav-maple">♡</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-maple">14 Maple Court</h3>
+      <p class="listing__city" sid="city-maple">Riverton</p>
+      <ul class="facts" sid="facts-maple"><li>3 beds</li><li>2 baths</li><li>1,640 sqft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Carla Ruiz</span><a class="btn btn--small" href="/listings/maple" sid="view-maple">View</a></footer>
+  </article>
+  <article class="listing" sid="l-birch">
+    <div class="listing__media" sid="media-birch">
+      <img src="/photos/birch.jpg" alt="Front of 27 Birch Lane" width="480" height="320">
+      <span class="listing__price" sid="price-birch">$485,000</span>
+      <button type="button" class="fav" aria-pressed="false" aria-label="Save listing" sid="fav-birch">♡</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-birch">27 Birch Lane</h3>
+      <p class="listing__city" sid="city-birch">Riverton</p>
+      <ul class="facts" sid="facts-birch"><li>3 beds</li><li>2 baths</li><li>1,655 sqft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Carla Ruiz</span><a class="btn btn--small" href="/listings/birch" sid="view-birch">View</a></footer>
+  </article>
+  <article class="listing" sid="l-cedar">
+    <div class="listing__media" sid="media-cedar">
+      <img src="/photos/cedar.jpg" alt="Front of 9 Cedar Row" width="480" height="320">
+      <span class="listing__price" sid="price-cedar">$512,500</span>
+      <button type="button" class="fav" aria-pressed="false" aria-label="Save listing" sid="fav-cedar">♡</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-cedar">9 Cedar Row</h3>
+      <p class="listing__city" sid="city-cedar">Millbrook</p>
+      <ul class="facts" sid="facts-cedar"><li>4 beds</li><li>3 baths</li><li>2,010 sqft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Dev Anand</span><a class="btn btn--small" href="/listings/cedar" sid="view-cedar">View</a></footer>
+  </article>
+</div>
+
+--- both: save-cedar + price-drop-on-birch
+<div class="listings" sid="listings">
+  <article class="listing" sid="l-maple">
+    <div class="listing__media" sid="media-maple">
+      <img src="/photos/maple.jpg" alt="Front of 14 Maple Court" width="480" height="320">
+      <span class="listing__price" sid="price-maple">$485,000</span>
+      <button type="button" class="fav" aria-pressed="false" aria-label="Save listing" sid="fav-maple">♡</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-maple">14 Maple Court</h3>
+      <p class="listing__city" sid="city-maple">Riverton</p>
+      <ul class="facts" sid="facts-maple"><li>3 beds</li><li>2 baths</li><li>1,640 sq ft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Carla Ruiz</span><a class="btn btn--small" href="/listings/maple" sid="view-maple">View</a></footer>
+  </article>
+  <article class="listing" sid="l-birch">
+    <div class="listing__media" sid="media-birch">
+      <img src="/photos/birch.jpg" alt="Front of 27 Birch Lane" width="480" height="320">
+      <span class="listing__price" sid="price-birch">$469,000</span>
+      <span class="listing__flag" sid="flag-birch">Price drop</span>
+      <button type="button" class="fav" aria-pressed="false" aria-label="Save listing" sid="fav-birch">♡</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-birch">27 Birch Lane</h3>
+      <p class="listing__city" sid="city-birch">Riverton</p>
+      <ul class="facts" sid="facts-birch"><li>3 beds</li><li>2 baths</li><li>1,655 sq ft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Carla Ruiz</span><a class="btn btn--small" href="/listings/birch" sid="view-birch">View</a></footer>
+  </article>
+  <article class="listing" sid="l-cedar">
+    <div class="listing__media" sid="media-cedar">
+      <img src="/photos/cedar.jpg" alt="Front of 9 Cedar Row" width="480" height="320">
+      <span class="listing__price" sid="price-cedar">$512,500</span>
+      <button type="button" class="fav is-on" aria-pressed="true" aria-label="Remove from saved" sid="fav-cedar">♥</button>
+    </div>
+    <div class="listing__body">
+      <h3 class="listing__addr" sid="addr-cedar">9 Cedar Row</h3>
+      <p class="listing__city" sid="city-cedar">Millbrook</p>
+      <ul class="facts" sid="facts-cedar"><li>4 beds</li><li>3 baths</li><li>2,010 sq ft</li></ul>
+    </div>
+    <footer class="listing__foot"><span class="agent">Listed by Dev Anand</span><a class="btn btn--small" href="/listings/cedar" sid="view-cedar">View</a></footer>
+  </article>
+</div>
+
+=== base: notes-app-plan-comparison-table
+context: Plan comparison table for a note-taking app: three plan columns, rows of features with yes or no marks, a highlighted column for the popular plan and a row of sign-up buttons in the footer.
+tags: cards, pricing, tables, columns, repeated-siblings, pretty-printed
+
+--- before
+<table class="compare" sid="compare">
+  <caption class="sr-only">Compare plans</caption>
+  <thead>
+    <tr sid="r-head">
+      <th scope="col" class="compare__feature" sid="h-feature">Features</th>
+      <th scope="col" class="compare__plan" sid="h-free">Free</th>
+      <th scope="col" class="compare__plan compare__plan--featured" sid="h-pro">Pro <span class="tag" sid="tag-pro">Popular</span></th>
+      <th scope="col" class="compare__plan" sid="h-team">Team</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr sid="r-price"><th scope="row">Price per month</th><td sid="c-price-free">$0</td><td class="is-featured" sid="c-price-pro">$15</td><td sid="c-price-team">$40</td></tr>
+    <tr sid="r-storage"><th scope="row">Storage</th><td sid="c-storage-free">5 GB</td><td class="is-featured" sid="c-storage-pro">200 GB</td><td sid="c-storage-team">1 TB</td></tr>
+    <tr sid="r-share"><th scope="row">Shared links</th><td sid="c-share-free">No</td><td class="is-featured" sid="c-share-pro">Yes</td><td sid="c-share-team">Yes</td></tr>
+    <tr sid="r-sso"><th scope="row">Single sign-on</th><td sid="c-sso-free">No</td><td class="is-featured" sid="c-sso-pro">No</td><td sid="c-sso-team">Yes</td></tr>
+  </tbody>
+  <tfoot>
+    <tr sid="r-cta"><td></td><td sid="c-cta-free"><a class="btn" href="/signup?plan=free">Choose Free</a></td><td class="is-featured" sid="c-cta-pro"><a class="btn btn--primary" href="/signup?plan=pro">Choose Pro</a></td><td sid="c-cta-team"><a class="btn" href="/signup?plan=team">Choose Team</a></td></tr>
+  </tfoot>
+</table>
+
+--- edit: experiment-highlights-team
+kind: class-toggle, move-cross-parent, attr-change, multi
+actor: app
+note: An experiment script moves the highlight from the Pro column to the Team column: the featured class, the Popular tag and the primary button all move across every row.
+---
+<table class="compare" sid="compare">
+  <caption class="sr-only">Compare plans</caption>
+  <thead>
+    <tr sid="r-head">
+      <th scope="col" class="compare__feature" sid="h-feature">Features</th>
+      <th scope="col" class="compare__plan" sid="h-free">Free</th>
+      <th scope="col" class="compare__plan" sid="h-pro">Pro</th>
+      <th scope="col" class="compare__plan compare__plan--featured" sid="h-team">Team <span class="tag" sid="tag-pro">Popular</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr sid="r-price"><th scope="row">Price per month</th><td sid="c-price-free">$0</td><td sid="c-price-pro">$15</td><td class="is-featured" sid="c-price-team">$40</td></tr>
+    <tr sid="r-storage"><th scope="row">Storage</th><td sid="c-storage-free">5 GB</td><td sid="c-storage-pro">200 GB</td><td class="is-featured" sid="c-storage-team">1 TB</td></tr>
+    <tr sid="r-share"><th scope="row">Shared links</th><td sid="c-share-free">No</td><td sid="c-share-pro">Yes</td><td class="is-featured" sid="c-share-team">Yes</td></tr>
+    <tr sid="r-sso"><th scope="row">Single sign-on</th><td sid="c-sso-free">No</td><td sid="c-sso-pro">No</td><td class="is-featured" sid="c-sso-team">Yes</td></tr>
+  </tbody>
+  <tfoot>
+    <tr sid="r-cta"><td></td><td sid="c-cta-free"><a class="btn" href="/signup?plan=free">Choose Free</a></td><td sid="c-cta-pro"><a class="btn" href="/signup?plan=pro">Choose Pro</a></td><td class="is-featured" sid="c-cta-team"><a class="btn btn--primary" href="/signup?plan=team">Choose Team</a></td></tr>
+  </tfoot>
+</table>
+
+--- edit: raise-pro-price
+kind: text-edit
+actor: user
+note: Changes the Pro monthly price from $15 to $18.
+---
+<table class="compare" sid="compare">
+  <caption class="sr-only">Compare plans</caption>
+  <thead>
+    <tr sid="r-head">
+      <th scope="col" class="compare__feature" sid="h-feature">Features</th>
+      <th scope="col" class="compare__plan" sid="h-free">Free</th>
+      <th scope="col" class="compare__plan compare__plan--featured" sid="h-pro">Pro <span class="tag" sid="tag-pro">Popular</span></th>
+      <th scope="col" class="compare__plan" sid="h-team">Team</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr sid="r-price"><th scope="row">Price per month</th><td sid="c-price-free">$0</td><td class="is-featured" sid="c-price-pro">$18</td><td sid="c-price-team">$40</td></tr>
+    <tr sid="r-storage"><th scope="row">Storage</th><td sid="c-storage-free">5 GB</td><td class="is-featured" sid="c-storage-pro">200 GB</td><td sid="c-storage-team">1 TB</td></tr>
+    <tr sid="r-share"><th scope="row">Shared links</th><td sid="c-share-free">No</td><td class="is-featured" sid="c-share-pro">Yes</td><td sid="c-share-team">Yes</td></tr>
+    <tr sid="r-sso"><th scope="row">Single sign-on</th><td sid="c-sso-free">No</td><td class="is-featured" sid="c-sso-pro">No</td><td sid="c-sso-team">Yes</td></tr>
+  </tbody>
+  <tfoot>
+    <tr sid="r-cta"><td></td><td sid="c-cta-free"><a class="btn" href="/signup?plan=free">Choose Free</a></td><td class="is-featured" sid="c-cta-pro"><a class="btn btn--primary" href="/signup?plan=pro">Choose Pro</a></td><td sid="c-cta-team"><a class="btn" href="/signup?plan=team">Choose Team</a></td></tr>
+  </tfoot>
+</table>
+
+--- edit: add-api-access-row
+kind: insert-element
+actor: user
+note: Adds an API access row at the bottom of the feature rows, with Pro and Team both marked Yes.
+---
+<table class="compare" sid="compare">
+  <caption class="sr-only">Compare plans</caption>
+  <thead>
+    <tr sid="r-head">
+      <th scope="col" class="compare__feature" sid="h-feature">Features</th>
+      <th scope="col" class="compare__plan" sid="h-free">Free</th>
+      <th scope="col" class="compare__plan compare__plan--featured" sid="h-pro">Pro <span class="tag" sid="tag-pro">Popular</span></th>
+      <th scope="col" class="compare__plan" sid="h-team">Team</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr sid="r-price"><th scope="row">Price per month</th><td sid="c-price-free">$0</td><td class="is-featured" sid="c-price-pro">$15</td><td sid="c-price-team">$40</td></tr>
+    <tr sid="r-storage"><th scope="row">Storage</th><td sid="c-storage-free">5 GB</td><td class="is-featured" sid="c-storage-pro">200 GB</td><td sid="c-storage-team">1 TB</td></tr>
+    <tr sid="r-share"><th scope="row">Shared links</th><td sid="c-share-free">No</td><td class="is-featured" sid="c-share-pro">Yes</td><td sid="c-share-team">Yes</td></tr>
+    <tr sid="r-sso"><th scope="row">Single sign-on</th><td sid="c-sso-free">No</td><td class="is-featured" sid="c-sso-pro">No</td><td sid="c-sso-team">Yes</td></tr>
+    <tr sid="r-api"><th scope="row">API access</th><td sid="c-api-free">No</td><td class="is-featured" sid="c-api-pro">Yes</td><td sid="c-api-team">Yes</td></tr>
+  </tbody>
+  <tfoot>
+    <tr sid="r-cta"><td></td><td sid="c-cta-free"><a class="btn" href="/signup?plan=free">Choose Free</a></td><td class="is-featured" sid="c-cta-pro"><a class="btn btn--primary" href="/signup?plan=pro">Choose Pro</a></td><td sid="c-cta-team"><a class="btn" href="/signup?plan=team">Choose Team</a></td></tr>
+  </tfoot>
+</table>
+
+--- edit: agent-team-before-pro
+kind: reorder
+actor: agent
+note: An agent swaps the Pro and Team columns in the header, every body row and the footer so that Team comes before Pro.
+---
+<table class="compare" sid="compare">
+  <caption class="sr-only">Compare plans</caption>
+  <thead>
+    <tr sid="r-head">
+      <th scope="col" class="compare__feature" sid="h-feature">Features</th>
+      <th scope="col" class="compare__plan" sid="h-free">Free</th>
+      <th scope="col" class="compare__plan" sid="h-team">Team</th>
+      <th scope="col" class="compare__plan compare__plan--featured" sid="h-pro">Pro <span class="tag" sid="tag-pro">Popular</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr sid="r-price"><th scope="row">Price per month</th><td sid="c-price-free">$0</td><td sid="c-price-team">$40</td><td class="is-featured" sid="c-price-pro">$15</td></tr>
+    <tr sid="r-storage"><th scope="row">Storage</th><td sid="c-storage-free">5 GB</td><td sid="c-storage-team">1 TB</td><td class="is-featured" sid="c-storage-pro">200 GB</td></tr>
+    <tr sid="r-share"><th scope="row">Shared links</th><td sid="c-share-free">No</td><td sid="c-share-team">Yes</td><td class="is-featured" sid="c-share-pro">Yes</td></tr>
+    <tr sid="r-sso"><th scope="row">Single sign-on</th><td sid="c-sso-free">No</td><td sid="c-sso-team">Yes</td><td class="is-featured" sid="c-sso-pro">No</td></tr>
+  </tbody>
+  <tfoot>
+    <tr sid="r-cta"><td></td><td sid="c-cta-free"><a class="btn" href="/signup?plan=free">Choose Free</a></td><td sid="c-cta-team"><a class="btn" href="/signup?plan=team">Choose Team</a></td><td class="is-featured" sid="c-cta-pro"><a class="btn btn--primary" href="/signup?plan=pro">Choose Pro</a></td></tr>
+  </tfoot>
+</table>
+
+--- edit: delete-sso-row
+kind: delete-element
+actor: user
+note: Deletes the Single sign-on row.
+---
+<table class="compare" sid="compare">
+  <caption class="sr-only">Compare plans</caption>
+  <thead>
+    <tr sid="r-head">
+      <th scope="col" class="compare__feature" sid="h-feature">Features</th>
+      <th scope="col" class="compare__plan" sid="h-free">Free</th>
+      <th scope="col" class="compare__plan compare__plan--featured" sid="h-pro">Pro <span class="tag" sid="tag-pro">Popular</span></th>
+      <th scope="col" class="compare__plan" sid="h-team">Team</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr sid="r-price"><th scope="row">Price per month</th><td sid="c-price-free">$0</td><td class="is-featured" sid="c-price-pro">$15</td><td sid="c-price-team">$40</td></tr>
+    <tr sid="r-storage"><th scope="row">Storage</th><td sid="c-storage-free">5 GB</td><td class="is-featured" sid="c-storage-pro">200 GB</td><td sid="c-storage-team">1 TB</td></tr>
+    <tr sid="r-share"><th scope="row">Shared links</th><td sid="c-share-free">No</td><td class="is-featured" sid="c-share-pro">Yes</td><td sid="c-share-team">Yes</td></tr>
+  </tbody>
+  <tfoot>
+    <tr sid="r-cta"><td></td><td sid="c-cta-free"><a class="btn" href="/signup?plan=free">Choose Free</a></td><td class="is-featured" sid="c-cta-pro"><a class="btn btn--primary" href="/signup?plan=pro">Choose Pro</a></td><td sid="c-cta-team"><a class="btn" href="/signup?plan=team">Choose Team</a></td></tr>
+  </tfoot>
+</table>
+
+--- edit: editor-one-cell-per-line
+kind: reformat
+actor: editor
+note: A formatter breaks every body and footer row so each cell sits on its own line. The table means the same thing.
+---
+<table class="compare" sid="compare">
+  <caption class="sr-only">Compare plans</caption>
+  <thead>
+    <tr sid="r-head">
+      <th scope="col" class="compare__feature" sid="h-feature">Features</th>
+      <th scope="col" class="compare__plan" sid="h-free">Free</th>
+      <th scope="col" class="compare__plan compare__plan--featured" sid="h-pro">Pro <span class="tag" sid="tag-pro">Popular</span></th>
+      <th scope="col" class="compare__plan" sid="h-team">Team</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr sid="r-price">
+      <th scope="row">Price per month</th>
+      <td sid="c-price-free">$0</td>
+      <td class="is-featured" sid="c-price-pro">$15</td>
+      <td sid="c-price-team">$40</td>
+    </tr>
+    <tr sid="r-storage">
+      <th scope="row">Storage</th>
+      <td sid="c-storage-free">5 GB</td>
+      <td class="is-featured" sid="c-storage-pro">200 GB</td>
+      <td sid="c-storage-team">1 TB</td>
+    </tr>
+    <tr sid="r-share">
+      <th scope="row">Shared links</th>
+      <td sid="c-share-free">No</td>
+      <td class="is-featured" sid="c-share-pro">Yes</td>
+      <td sid="c-share-team">Yes</td>
+    </tr>
+    <tr sid="r-sso">
+      <th scope="row">Single sign-on</th>
+      <td sid="c-sso-free">No</td>
+      <td class="is-featured" sid="c-sso-pro">No</td>
+      <td sid="c-sso-team">Yes</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr sid="r-cta">
+      <td></td>
+      <td sid="c-cta-free"><a class="btn" href="/signup?plan=free">Choose Free</a></td>
+      <td class="is-featured" sid="c-cta-pro"><a class="btn btn--primary" href="/signup?plan=pro">Choose Pro</a></td>
+      <td sid="c-cta-team"><a class="btn" href="/signup?plan=team">Choose Team</a></td>
+    </tr>
+  </tfoot>
+</table>
+
+--- both: raise-pro-price + delete-sso-row
+<table class="compare" sid="compare">
+  <caption class="sr-only">Compare plans</caption>
+  <thead>
+    <tr sid="r-head">
+      <th scope="col" class="compare__feature" sid="h-feature">Features</th>
+      <th scope="col" class="compare__plan" sid="h-free">Free</th>
+      <th scope="col" class="compare__plan compare__plan--featured" sid="h-pro">Pro <span class="tag" sid="tag-pro">Popular</span></th>
+      <th scope="col" class="compare__plan" sid="h-team">Team</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr sid="r-price"><th scope="row">Price per month</th><td sid="c-price-free">$0</td><td class="is-featured" sid="c-price-pro">$18</td><td sid="c-price-team">$40</td></tr>
+    <tr sid="r-storage"><th scope="row">Storage</th><td sid="c-storage-free">5 GB</td><td class="is-featured" sid="c-storage-pro">200 GB</td><td sid="c-storage-team">1 TB</td></tr>
+    <tr sid="r-share"><th scope="row">Shared links</th><td sid="c-share-free">No</td><td class="is-featured" sid="c-share-pro">Yes</td><td sid="c-share-team">Yes</td></tr>
+  </tbody>
+  <tfoot>
+    <tr sid="r-cta"><td></td><td sid="c-cta-free"><a class="btn" href="/signup?plan=free">Choose Free</a></td><td class="is-featured" sid="c-cta-pro"><a class="btn btn--primary" href="/signup?plan=pro">Choose Pro</a></td><td sid="c-cta-team"><a class="btn" href="/signup?plan=team">Choose Team</a></td></tr>
+  </tfoot>
+</table>
+
+=== base: bike-shop-team-cards
+context: About page of a bike shop: a heading and three staff cards with photo, name, role, short bio and contact links. Two mechanics have almost the same role and bio.
+tags: cards, media, repeated-siblings, near-identical-cards, compact
+
+--- before
+<section class="team" sid="team"><h2 sid="team-title">Meet the crew</h2><div class="team__grid" sid="grid"><article class="person" sid="p-asha"><div class="person__photo" sid="ph-asha"><img src="/team/asha.jpg" alt="Asha Verma" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-asha">Asha Verma</h3><p class="person__role" sid="r-asha">Head mechanic</p><p class="person__bio" sid="b-asha">Twenty years on the stand. Ask her about wheel truing.</p></div><ul class="person__links" sid="links-asha"><li><a href="mailto:asha@spokeandchain.example">Email</a></li><li><a href="https://instagram.com/asha.spokes">Instagram</a></li></ul></article><article class="person" sid="p-tomas"><div class="person__photo" sid="ph-tomas"><img src="/team/tomas.jpg" alt="Tomás Rey" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-tomas">Tomás Rey</h3><p class="person__role" sid="r-tomas">Mechanic</p><p class="person__bio" sid="b-tomas">Specialises in wheel builds and e-bike repairs.</p></div><ul class="person__links" sid="links-tomas"><li><a href="mailto:tomas@spokeandchain.example">Email</a></li><li><a href="https://instagram.com/tomas.rey.bikes">Instagram</a></li></ul></article><article class="person" sid="p-jun"><div class="person__photo" sid="ph-jun"><img src="/team/jun.jpg" alt="Jun Park" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-jun">Jun Park</h3><p class="person__role" sid="r-jun">Mechanic</p><p class="person__bio" sid="b-jun">Specialises in wheel builds and cargo bike repairs.</p></div><ul class="person__links" sid="links-jun"><li><a href="mailto:jun@spokeandchain.example">Email</a></li><li><a href="https://instagram.com/jun.on.wheels">Instagram</a></li></ul></article></div></section>
+
+--- edit: promote-jun
+kind: text-edit, text-insert
+actor: user
+note: Changes Jun Park's role from Mechanic to Workshop lead and adds a sentence about the Saturday repair clinic to the bio.
+---
+<section class="team" sid="team"><h2 sid="team-title">Meet the crew</h2><div class="team__grid" sid="grid"><article class="person" sid="p-asha"><div class="person__photo" sid="ph-asha"><img src="/team/asha.jpg" alt="Asha Verma" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-asha">Asha Verma</h3><p class="person__role" sid="r-asha">Head mechanic</p><p class="person__bio" sid="b-asha">Twenty years on the stand. Ask her about wheel truing.</p></div><ul class="person__links" sid="links-asha"><li><a href="mailto:asha@spokeandchain.example">Email</a></li><li><a href="https://instagram.com/asha.spokes">Instagram</a></li></ul></article><article class="person" sid="p-tomas"><div class="person__photo" sid="ph-tomas"><img src="/team/tomas.jpg" alt="Tomás Rey" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-tomas">Tomás Rey</h3><p class="person__role" sid="r-tomas">Mechanic</p><p class="person__bio" sid="b-tomas">Specialises in wheel builds and e-bike repairs.</p></div><ul class="person__links" sid="links-tomas"><li><a href="mailto:tomas@spokeandchain.example">Email</a></li><li><a href="https://instagram.com/tomas.rey.bikes">Instagram</a></li></ul></article><article class="person" sid="p-jun"><div class="person__photo" sid="ph-jun"><img src="/team/jun.jpg" alt="Jun Park" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-jun">Jun Park</h3><p class="person__role" sid="r-jun">Workshop lead</p><p class="person__bio" sid="b-jun">Specialises in wheel builds and cargo bike repairs. Runs the Saturday repair clinic.</p></div><ul class="person__links" sid="links-jun"><li><a href="mailto:jun@spokeandchain.example">Email</a></li><li><a href="https://instagram.com/jun.on.wheels">Instagram</a></li></ul></article></div></section>
+
+--- edit: add-new-hire
+kind: insert-element
+actor: user
+note: Adds a card for a new sales assistant, Priya Nair, at the end of the grid.
+---
+<section class="team" sid="team"><h2 sid="team-title">Meet the crew</h2><div class="team__grid" sid="grid"><article class="person" sid="p-asha"><div class="person__photo" sid="ph-asha"><img src="/team/asha.jpg" alt="Asha Verma" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-asha">Asha Verma</h3><p class="person__role" sid="r-asha">Head mechanic</p><p class="person__bio" sid="b-asha">Twenty years on the stand. Ask her about wheel truing.</p></div><ul class="person__links" sid="links-asha"><li><a href="mailto:asha@spokeandchain.example">Email</a></li><li><a href="https://instagram.com/asha.spokes">Instagram</a></li></ul></article><article class="person" sid="p-tomas"><div class="person__photo" sid="ph-tomas"><img src="/team/tomas.jpg" alt="Tomás Rey" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-tomas">Tomás Rey</h3><p class="person__role" sid="r-tomas">Mechanic</p><p class="person__bio" sid="b-tomas">Specialises in wheel builds and e-bike repairs.</p></div><ul class="person__links" sid="links-tomas"><li><a href="mailto:tomas@spokeandchain.example">Email</a></li><li><a href="https://instagram.com/tomas.rey.bikes">Instagram</a></li></ul></article><article class="person" sid="p-jun"><div class="person__photo" sid="ph-jun"><img src="/team/jun.jpg" alt="Jun Park" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-jun">Jun Park</h3><p class="person__role" sid="r-jun">Mechanic</p><p class="person__bio" sid="b-jun">Specialises in wheel builds and cargo bike repairs.</p></div><ul class="person__links" sid="links-jun"><li><a href="mailto:jun@spokeandchain.example">Email</a></li><li><a href="https://instagram.com/jun.on.wheels">Instagram</a></li></ul></article></div><article class="person" sid="p-priya"><div class="person__photo" sid="ph-priya"><img src="/team/priya.jpg" alt="Priya Nair" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-priya">Priya Nair</h3><p class="person__role" sid="r-priya">Sales assistant</p><p class="person__bio" sid="b-priya">Knows the stock better than the computer does.</p></div><ul class="person__links" sid="links-priya"><li><a href="mailto:priya@spokeandchain.example">Email</a></li><li><a href="https://instagram.com/priya.at.the.shop">Instagram</a></li></ul></article></section>
+
+--- edit: lazy-load-photos
+kind: attr-change
+actor: app
+note: A script adds loading lazy and decoding async to every staff photo.
+---
+<section class="team" sid="team"><h2 sid="team-title">Meet the crew</h2><div class="team__grid" sid="grid"><article class="person" sid="p-asha"><div class="person__photo" sid="ph-asha"><img loading="lazy" decoding="async" src="/team/asha.jpg" alt="Asha Verma" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-asha">Asha Verma</h3><p class="person__role" sid="r-asha">Head mechanic</p><p class="person__bio" sid="b-asha">Twenty years on the stand. Ask her about wheel truing.</p></div><ul class="person__links" sid="links-asha"><li><a href="mailto:asha@spokeandchain.example">Email</a></li><li><a href="https://instagram.com/asha.spokes">Instagram</a></li></ul></article><article class="person" sid="p-tomas"><div class="person__photo" sid="ph-tomas"><img loading="lazy" decoding="async" src="/team/tomas.jpg" alt="Tomás Rey" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-tomas">Tomás Rey</h3><p class="person__role" sid="r-tomas">Mechanic</p><p class="person__bio" sid="b-tomas">Specialises in wheel builds and e-bike repairs.</p></div><ul class="person__links" sid="links-tomas"><li><a href="mailto:tomas@spokeandchain.example">Email</a></li><li><a href="https://instagram.com/tomas.rey.bikes">Instagram</a></li></ul></article><article class="person" sid="p-jun"><div class="person__photo" sid="ph-jun"><img loading="lazy" decoding="async" src="/team/jun.jpg" alt="Jun Park" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-jun">Jun Park</h3><p class="person__role" sid="r-jun">Mechanic</p><p class="person__bio" sid="b-jun">Specialises in wheel builds and cargo bike repairs.</p></div><ul class="person__links" sid="links-jun"><li><a href="mailto:jun@spokeandchain.example">Email</a></li><li><a href="https://instagram.com/jun.on.wheels">Instagram</a></li></ul></article></div></section>
+
+--- edit: agent-icon-links
+kind: restructure, insert-element, text-edit, multi
+actor: agent
+note: An agent replaces each Email and Instagram text link with an icon and a hidden text label, and lengthens the heading.
+---
+<section class="team" sid="team"><h2 sid="team-title">Meet the Spoke and Chain crew</h2><div class="team__grid" sid="grid"><article class="person" sid="p-asha"><div class="person__photo" sid="ph-asha"><img src="/team/asha.jpg" alt="Asha Verma" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-asha">Asha Verma</h3><p class="person__role" sid="r-asha">Head mechanic</p><p class="person__bio" sid="b-asha">Twenty years on the stand. Ask her about wheel truing.</p></div><ul class="person__links" sid="links-asha"><li><a href="mailto:asha@spokeandchain.example" aria-label="Email"><svg class="icon" viewBox="0 0 20 20"><path d="M2 5h16v10H2zM2 5l8 6 8-6"/></svg><span class="sr-only">Email</span></a></li><li><a href="https://instagram.com/asha.spokes" aria-label="Instagram"><svg class="icon" viewBox="0 0 20 20"><path d="M6 2h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4zM10 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><span class="sr-only">Instagram</span></a></li></ul></article><article class="person" sid="p-tomas"><div class="person__photo" sid="ph-tomas"><img src="/team/tomas.jpg" alt="Tomás Rey" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-tomas">Tomás Rey</h3><p class="person__role" sid="r-tomas">Mechanic</p><p class="person__bio" sid="b-tomas">Specialises in wheel builds and e-bike repairs.</p></div><ul class="person__links" sid="links-tomas"><li><a href="mailto:tomas@spokeandchain.example" aria-label="Email"><svg class="icon" viewBox="0 0 20 20"><path d="M2 5h16v10H2zM2 5l8 6 8-6"/></svg><span class="sr-only">Email</span></a></li><li><a href="https://instagram.com/tomas.rey.bikes" aria-label="Instagram"><svg class="icon" viewBox="0 0 20 20"><path d="M6 2h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4zM10 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><span class="sr-only">Instagram</span></a></li></ul></article><article class="person" sid="p-jun"><div class="person__photo" sid="ph-jun"><img src="/team/jun.jpg" alt="Jun Park" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-jun">Jun Park</h3><p class="person__role" sid="r-jun">Mechanic</p><p class="person__bio" sid="b-jun">Specialises in wheel builds and cargo bike repairs.</p></div><ul class="person__links" sid="links-jun"><li><a href="mailto:jun@spokeandchain.example" aria-label="Email"><svg class="icon" viewBox="0 0 20 20"><path d="M2 5h16v10H2zM2 5l8 6 8-6"/></svg><span class="sr-only">Email</span></a></li><li><a href="https://instagram.com/jun.on.wheels" aria-label="Instagram"><svg class="icon" viewBox="0 0 20 20"><path d="M6 2h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4zM10 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><span class="sr-only">Instagram</span></a></li></ul></article></div></section>
+
+--- edit: delete-tomas
+kind: delete-element
+actor: user
+note: Removes the card for Tomás Rey from the grid.
+---
+<section class="team" sid="team"><h2 sid="team-title">Meet the crew</h2><div class="team__grid" sid="grid"><article class="person" sid="p-asha"><div class="person__photo" sid="ph-asha"><img src="/team/asha.jpg" alt="Asha Verma" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-asha">Asha Verma</h3><p class="person__role" sid="r-asha">Head mechanic</p><p class="person__bio" sid="b-asha">Twenty years on the stand. Ask her about wheel truing.</p></div><ul class="person__links" sid="links-asha"><li><a href="mailto:asha@spokeandchain.example">Email</a></li><li><a href="https://instagram.com/asha.spokes">Instagram</a></li></ul></article><article class="person" sid="p-jun"><div class="person__photo" sid="ph-jun"><img src="/team/jun.jpg" alt="Jun Park" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-jun">Jun Park</h3><p class="person__role" sid="r-jun">Mechanic</p><p class="person__bio" sid="b-jun">Specialises in wheel builds and cargo bike repairs.</p></div><ul class="person__links" sid="links-jun"><li><a href="mailto:jun@spokeandchain.example">Email</a></li><li><a href="https://instagram.com/jun.on.wheels">Instagram</a></li></ul></article></div></section>
+
+--- edit: editor-alphabetical-order
+kind: reorder
+actor: editor
+note: A developer sorts the two mechanic cards alphabetically by first name, so Jun moves before Tomás.
+---
+<section class="team" sid="team"><h2 sid="team-title">Meet the crew</h2><div class="team__grid" sid="grid"><article class="person" sid="p-asha"><div class="person__photo" sid="ph-asha"><img src="/team/asha.jpg" alt="Asha Verma" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-asha">Asha Verma</h3><p class="person__role" sid="r-asha">Head mechanic</p><p class="person__bio" sid="b-asha">Twenty years on the stand. Ask her about wheel truing.</p></div><ul class="person__links" sid="links-asha"><li><a href="mailto:asha@spokeandchain.example">Email</a></li><li><a href="https://instagram.com/asha.spokes">Instagram</a></li></ul></article><article class="person" sid="p-jun"><div class="person__photo" sid="ph-jun"><img src="/team/jun.jpg" alt="Jun Park" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-jun">Jun Park</h3><p class="person__role" sid="r-jun">Mechanic</p><p class="person__bio" sid="b-jun">Specialises in wheel builds and cargo bike repairs.</p></div><ul class="person__links" sid="links-jun"><li><a href="mailto:jun@spokeandchain.example">Email</a></li><li><a href="https://instagram.com/jun.on.wheels">Instagram</a></li></ul></article><article class="person" sid="p-tomas"><div class="person__photo" sid="ph-tomas"><img src="/team/tomas.jpg" alt="Tomás Rey" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-tomas">Tomás Rey</h3><p class="person__role" sid="r-tomas">Mechanic</p><p class="person__bio" sid="b-tomas">Specialises in wheel builds and e-bike repairs.</p></div><ul class="person__links" sid="links-tomas"><li><a href="mailto:tomas@spokeandchain.example">Email</a></li><li><a href="https://instagram.com/tomas.rey.bikes">Instagram</a></li></ul></article></div></section>
+
+--- both: promote-jun + add-new-hire
+<section class="team" sid="team"><h2 sid="team-title">Meet the crew</h2><div class="team__grid" sid="grid"><article class="person" sid="p-asha"><div class="person__photo" sid="ph-asha"><img src="/team/asha.jpg" alt="Asha Verma" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-asha">Asha Verma</h3><p class="person__role" sid="r-asha">Head mechanic</p><p class="person__bio" sid="b-asha">Twenty years on the stand. Ask her about wheel truing.</p></div><ul class="person__links" sid="links-asha"><li><a href="mailto:asha@spokeandchain.example">Email</a></li><li><a href="https://instagram.com/asha.spokes">Instagram</a></li></ul></article><article class="person" sid="p-tomas"><div class="person__photo" sid="ph-tomas"><img src="/team/tomas.jpg" alt="Tomás Rey" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-tomas">Tomás Rey</h3><p class="person__role" sid="r-tomas">Mechanic</p><p class="person__bio" sid="b-tomas">Specialises in wheel builds and e-bike repairs.</p></div><ul class="person__links" sid="links-tomas"><li><a href="mailto:tomas@spokeandchain.example">Email</a></li><li><a href="https://instagram.com/tomas.rey.bikes">Instagram</a></li></ul></article><article class="person" sid="p-jun"><div class="person__photo" sid="ph-jun"><img src="/team/jun.jpg" alt="Jun Park" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-jun">Jun Park</h3><p class="person__role" sid="r-jun">Workshop lead</p><p class="person__bio" sid="b-jun">Specialises in wheel builds and cargo bike repairs. Runs the Saturday repair clinic.</p></div><ul class="person__links" sid="links-jun"><li><a href="mailto:jun@spokeandchain.example">Email</a></li><li><a href="https://instagram.com/jun.on.wheels">Instagram</a></li></ul></article></div><article class="person" sid="p-priya"><div class="person__photo" sid="ph-priya"><img src="/team/priya.jpg" alt="Priya Nair" width="160" height="160"></div><div class="person__info"><h3 class="person__name" sid="n-priya">Priya Nair</h3><p class="person__role" sid="r-priya">Sales assistant</p><p class="person__bio" sid="b-priya">Knows the stock better than the computer does.</p></div><ul class="person__links" sid="links-priya"><li><a href="mailto:priya@spokeandchain.example">Email</a></li><li><a href="https://instagram.com/priya.at.the.shop">Instagram</a></li></ul></article></section>

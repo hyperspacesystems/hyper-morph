@@ -1,0 +1,797 @@
+=== base: helpdesk-tickets-by-status
+context: Helpdesk ticket list grouped by status (Open, Pending, Solved) with counts in the group headers; three tickets share the subject "Can’t reset password".
+tags: grouped, identical-text, regrouping, derived-counts, pretty-printed
+
+--- before
+<div class="tickets" data-group-by="status">
+  <section class="tickets__group" sid="grp-open">
+    <h3 class="tickets__head">Open <span class="n">3</span></h3>
+    <ul class="tickets__list">
+      <li class="ticket" sid="t-2201"><span class="ticket__id">#2201</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Lin</span></li>
+      <li class="ticket" sid="t-2203"><span class="ticket__id">#2203</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Abebe</span></li>
+      <li class="ticket" sid="t-2207"><span class="ticket__id">#2207</span> <span class="ticket__subject">Invoice shows wrong VAT</span> <span class="ticket__who">Lin</span></li>
+    </ul>
+  </section>
+  <section class="tickets__group" sid="grp-pending">
+    <h3 class="tickets__head">Pending <span class="n">1</span></h3>
+    <ul class="tickets__list">
+      <li class="ticket" sid="t-2190"><span class="ticket__id">#2190</span> <span class="ticket__subject">Export to CSV times out</span> <span class="ticket__who">Abebe</span></li>
+    </ul>
+  </section>
+  <section class="tickets__group" sid="grp-solved">
+    <h3 class="tickets__head">Solved <span class="n">2</span></h3>
+    <ul class="tickets__list">
+      <li class="ticket" sid="t-2185"><span class="ticket__id">#2185</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Lin</span></li>
+      <li class="ticket" sid="t-2188"><span class="ticket__id">#2188</span> <span class="ticket__subject">Dark mode toggle missing</span> <span class="ticket__who">Abebe</span></li>
+    </ul>
+  </section>
+</div>
+
+--- edit: solve-2203
+kind: move-cross-parent, text-edit
+actor: user
+note: Marks #2203 solved; it moves to the top of Solved and the Open and Solved counts change.
+---
+<div class="tickets" data-group-by="status">
+  <section class="tickets__group" sid="grp-open">
+    <h3 class="tickets__head">Open <span class="n">2</span></h3>
+    <ul class="tickets__list">
+      <li class="ticket" sid="t-2201"><span class="ticket__id">#2201</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Lin</span></li>
+      <li class="ticket" sid="t-2207"><span class="ticket__id">#2207</span> <span class="ticket__subject">Invoice shows wrong VAT</span> <span class="ticket__who">Lin</span></li>
+    </ul>
+  </section>
+  <section class="tickets__group" sid="grp-pending">
+    <h3 class="tickets__head">Pending <span class="n">1</span></h3>
+    <ul class="tickets__list">
+      <li class="ticket" sid="t-2190"><span class="ticket__id">#2190</span> <span class="ticket__subject">Export to CSV times out</span> <span class="ticket__who">Abebe</span></li>
+    </ul>
+  </section>
+  <section class="tickets__group" sid="grp-solved">
+    <h3 class="tickets__head">Solved <span class="n">3</span></h3>
+    <ul class="tickets__list">
+      <li class="ticket" sid="t-2203"><span class="ticket__id">#2203</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Abebe</span></li>
+      <li class="ticket" sid="t-2185"><span class="ticket__id">#2185</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Lin</span></li>
+      <li class="ticket" sid="t-2188"><span class="ticket__id">#2188</span> <span class="ticket__subject">Dark mode toggle missing</span> <span class="ticket__who">Abebe</span></li>
+    </ul>
+  </section>
+</div>
+
+--- edit: solve-last-pending
+kind: move-cross-parent, delete-element, text-edit
+actor: user
+note: Another agent marks #2190 solved; it moves to Solved and the now-empty Pending group, header and all, disappears.
+---
+<div class="tickets" data-group-by="status">
+  <section class="tickets__group" sid="grp-open">
+    <h3 class="tickets__head">Open <span class="n">3</span></h3>
+    <ul class="tickets__list">
+      <li class="ticket" sid="t-2201"><span class="ticket__id">#2201</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Lin</span></li>
+      <li class="ticket" sid="t-2203"><span class="ticket__id">#2203</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Abebe</span></li>
+      <li class="ticket" sid="t-2207"><span class="ticket__id">#2207</span> <span class="ticket__subject">Invoice shows wrong VAT</span> <span class="ticket__who">Lin</span></li>
+    </ul>
+  </section>
+  <section class="tickets__group" sid="grp-solved">
+    <h3 class="tickets__head">Solved <span class="n">3</span></h3>
+    <ul class="tickets__list">
+      <li class="ticket" sid="t-2190"><span class="ticket__id">#2190</span> <span class="ticket__subject">Export to CSV times out</span> <span class="ticket__who">Abebe</span></li>
+      <li class="ticket" sid="t-2185"><span class="ticket__id">#2185</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Lin</span></li>
+      <li class="ticket" sid="t-2188"><span class="ticket__id">#2188</span> <span class="ticket__subject">Dark mode toggle missing</span> <span class="ticket__who">Abebe</span></li>
+    </ul>
+  </section>
+</div>
+
+--- edit: group-by-assignee
+kind: replace-subtree, restructure, move-cross-parent, attr-change
+actor: user
+note: Switches "Group by" to assignee; the list is rebuilt as a Lin group and an Abebe group holding the same tickets, sorted by number.
+---
+<div class="tickets" data-group-by="assignee">
+  <section class="tickets__group" sid="grp-lin">
+    <h3 class="tickets__head">Lin <span class="n">3</span></h3>
+    <ul class="tickets__list">
+      <li class="ticket" sid="t-2185"><span class="ticket__id">#2185</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Lin</span></li>
+      <li class="ticket" sid="t-2201"><span class="ticket__id">#2201</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Lin</span></li>
+      <li class="ticket" sid="t-2207"><span class="ticket__id">#2207</span> <span class="ticket__subject">Invoice shows wrong VAT</span> <span class="ticket__who">Lin</span></li>
+    </ul>
+  </section>
+  <section class="tickets__group" sid="grp-abebe">
+    <h3 class="tickets__head">Abebe <span class="n">3</span></h3>
+    <ul class="tickets__list">
+      <li class="ticket" sid="t-2188"><span class="ticket__id">#2188</span> <span class="ticket__subject">Dark mode toggle missing</span> <span class="ticket__who">Abebe</span></li>
+      <li class="ticket" sid="t-2190"><span class="ticket__id">#2190</span> <span class="ticket__subject">Export to CSV times out</span> <span class="ticket__who">Abebe</span></li>
+      <li class="ticket" sid="t-2203"><span class="ticket__id">#2203</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Abebe</span></li>
+    </ul>
+  </section>
+</div>
+
+--- edit: new-ticket-arrives
+kind: insert-element, text-edit
+actor: app
+note: A new ticket #2209, again "Can’t reset password", arrives at the top of Open and the Open count becomes 4.
+---
+<div class="tickets" data-group-by="status">
+  <section class="tickets__group" sid="grp-open">
+    <h3 class="tickets__head">Open <span class="n">4</span></h3>
+    <ul class="tickets__list">
+      <li class="ticket" sid="t-2209"><span class="ticket__id">#2209</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Lin</span></li>
+      <li class="ticket" sid="t-2201"><span class="ticket__id">#2201</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Lin</span></li>
+      <li class="ticket" sid="t-2203"><span class="ticket__id">#2203</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Abebe</span></li>
+      <li class="ticket" sid="t-2207"><span class="ticket__id">#2207</span> <span class="ticket__subject">Invoice shows wrong VAT</span> <span class="ticket__who">Lin</span></li>
+    </ul>
+  </section>
+  <section class="tickets__group" sid="grp-pending">
+    <h3 class="tickets__head">Pending <span class="n">1</span></h3>
+    <ul class="tickets__list">
+      <li class="ticket" sid="t-2190"><span class="ticket__id">#2190</span> <span class="ticket__subject">Export to CSV times out</span> <span class="ticket__who">Abebe</span></li>
+    </ul>
+  </section>
+  <section class="tickets__group" sid="grp-solved">
+    <h3 class="tickets__head">Solved <span class="n">2</span></h3>
+    <ul class="tickets__list">
+      <li class="ticket" sid="t-2185"><span class="ticket__id">#2185</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Lin</span></li>
+      <li class="ticket" sid="t-2188"><span class="ticket__id">#2188</span> <span class="ticket__subject">Dark mode toggle missing</span> <span class="ticket__who">Abebe</span></li>
+    </ul>
+  </section>
+</div>
+
+--- edit: agent-adds-priority-chips
+kind: insert-element
+actor: agent
+note: An agent adds priority chips to three tickets in different groups.
+---
+<div class="tickets" data-group-by="status">
+  <section class="tickets__group" sid="grp-open">
+    <h3 class="tickets__head">Open <span class="n">3</span></h3>
+    <ul class="tickets__list">
+      <li class="ticket" sid="t-2201"><span class="ticket__id">#2201</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Lin</span></li>
+      <li class="ticket" sid="t-2203"><span class="ticket__id">#2203</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Abebe</span></li>
+      <li class="ticket" sid="t-2207"><span class="ticket__id">#2207</span> <span class="ticket__subject">Invoice shows wrong VAT</span> <span class="ticket__who">Lin</span> <span class="chip chip--high">High</span></li>
+    </ul>
+  </section>
+  <section class="tickets__group" sid="grp-pending">
+    <h3 class="tickets__head">Pending <span class="n">1</span></h3>
+    <ul class="tickets__list">
+      <li class="ticket" sid="t-2190"><span class="ticket__id">#2190</span> <span class="ticket__subject">Export to CSV times out</span> <span class="ticket__who">Abebe</span> <span class="chip chip--high">High</span></li>
+    </ul>
+  </section>
+  <section class="tickets__group" sid="grp-solved">
+    <h3 class="tickets__head">Solved <span class="n">2</span></h3>
+    <ul class="tickets__list">
+      <li class="ticket" sid="t-2185"><span class="ticket__id">#2185</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Lin</span></li>
+      <li class="ticket" sid="t-2188"><span class="ticket__id">#2188</span> <span class="ticket__subject">Dark mode toggle missing</span> <span class="ticket__who">Abebe</span> <span class="chip chip--low">Low</span></li>
+    </ul>
+  </section>
+</div>
+
+--- edit: editor-solved-group-first
+kind: reorder
+actor: editor
+note: A developer moves the Solved group above Open in the template.
+---
+<div class="tickets" data-group-by="status">
+  <section class="tickets__group" sid="grp-solved">
+    <h3 class="tickets__head">Solved <span class="n">2</span></h3>
+    <ul class="tickets__list">
+      <li class="ticket" sid="t-2185"><span class="ticket__id">#2185</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Lin</span></li>
+      <li class="ticket" sid="t-2188"><span class="ticket__id">#2188</span> <span class="ticket__subject">Dark mode toggle missing</span> <span class="ticket__who">Abebe</span></li>
+    </ul>
+  </section>
+  <section class="tickets__group" sid="grp-open">
+    <h3 class="tickets__head">Open <span class="n">3</span></h3>
+    <ul class="tickets__list">
+      <li class="ticket" sid="t-2201"><span class="ticket__id">#2201</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Lin</span></li>
+      <li class="ticket" sid="t-2203"><span class="ticket__id">#2203</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Abebe</span></li>
+      <li class="ticket" sid="t-2207"><span class="ticket__id">#2207</span> <span class="ticket__subject">Invoice shows wrong VAT</span> <span class="ticket__who">Lin</span></li>
+    </ul>
+  </section>
+  <section class="tickets__group" sid="grp-pending">
+    <h3 class="tickets__head">Pending <span class="n">1</span></h3>
+    <ul class="tickets__list">
+      <li class="ticket" sid="t-2190"><span class="ticket__id">#2190</span> <span class="ticket__subject">Export to CSV times out</span> <span class="ticket__who">Abebe</span></li>
+    </ul>
+  </section>
+</div>
+
+--- both: solve-2203 + new-ticket-arrives
+<div class="tickets" data-group-by="status">
+  <section class="tickets__group" sid="grp-open">
+    <h3 class="tickets__head">Open <span class="n">3</span></h3>
+    <ul class="tickets__list">
+      <li class="ticket" sid="t-2209"><span class="ticket__id">#2209</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Lin</span></li>
+      <li class="ticket" sid="t-2201"><span class="ticket__id">#2201</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Lin</span></li>
+      <li class="ticket" sid="t-2207"><span class="ticket__id">#2207</span> <span class="ticket__subject">Invoice shows wrong VAT</span> <span class="ticket__who">Lin</span></li>
+    </ul>
+  </section>
+  <section class="tickets__group" sid="grp-pending">
+    <h3 class="tickets__head">Pending <span class="n">1</span></h3>
+    <ul class="tickets__list">
+      <li class="ticket" sid="t-2190"><span class="ticket__id">#2190</span> <span class="ticket__subject">Export to CSV times out</span> <span class="ticket__who">Abebe</span></li>
+    </ul>
+  </section>
+  <section class="tickets__group" sid="grp-solved">
+    <h3 class="tickets__head">Solved <span class="n">3</span></h3>
+    <ul class="tickets__list">
+      <li class="ticket" sid="t-2203"><span class="ticket__id">#2203</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Abebe</span></li>
+      <li class="ticket" sid="t-2185"><span class="ticket__id">#2185</span> <span class="ticket__subject">Can’t reset password</span> <span class="ticket__who">Lin</span></li>
+      <li class="ticket" sid="t-2188"><span class="ticket__id">#2188</span> <span class="ticket__subject">Dark mode toggle missing</span> <span class="ticket__who">Abebe</span></li>
+    </ul>
+  </section>
+</div>
+
+=== base: photo-library-by-day
+context: A photo library grouped into day sections with relative headers (Today, Yesterday), where every thumbnail has identical markup apart from the file number.
+tags: grouped, gallery, compact, near-identical-siblings, relative-times, echoes
+
+--- before
+<div class="library"><section class="day" sid="day-1211"><h4 class="day__label">Today</h4><div class="day__grid"><figure class="thumb" sid="ph-3321"><img src="/lib/IMG_3321.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3322"><img src="/lib/IMG_3322.jpg" alt="" loading="lazy"></figure></div></section>
+<section class="day" sid="day-1210"><h4 class="day__label">Yesterday</h4><div class="day__grid"><figure class="thumb" sid="ph-3310"><img src="/lib/IMG_3310.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3311"><img src="/lib/IMG_3311.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3312"><img src="/lib/IMG_3312.jpg" alt="" loading="lazy"></figure></div></section>
+<section class="day" sid="day-1207"><h4 class="day__label">Mon 7 Dec</h4><div class="day__grid"><figure class="thumb" sid="ph-3290"><img src="/lib/IMG_3290.jpg" alt="" loading="lazy"></figure></div></section></div>
+
+--- edit: midnight-relabels-days
+kind: text-edit
+actor: app
+note: At midnight the headers change: Today becomes Yesterday and Yesterday becomes Thu 10 Dec.
+---
+<div class="library"><section class="day" sid="day-1211"><h4 class="day__label">Yesterday</h4><div class="day__grid"><figure class="thumb" sid="ph-3321"><img src="/lib/IMG_3321.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3322"><img src="/lib/IMG_3322.jpg" alt="" loading="lazy"></figure></div></section>
+<section class="day" sid="day-1210"><h4 class="day__label">Thu 10 Dec</h4><div class="day__grid"><figure class="thumb" sid="ph-3310"><img src="/lib/IMG_3310.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3311"><img src="/lib/IMG_3311.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3312"><img src="/lib/IMG_3312.jpg" alt="" loading="lazy"></figure></div></section>
+<section class="day" sid="day-1207"><h4 class="day__label">Mon 7 Dec</h4><div class="day__grid"><figure class="thumb" sid="ph-3290"><img src="/lib/IMG_3290.jpg" alt="" loading="lazy"></figure></div></section></div>
+
+--- edit: delete-only-monday-photo
+kind: delete-element
+actor: user
+note: Deletes the only photo from Mon 7 Dec, so that whole day section, header included, disappears.
+---
+<div class="library"><section class="day" sid="day-1211"><h4 class="day__label">Today</h4><div class="day__grid"><figure class="thumb" sid="ph-3321"><img src="/lib/IMG_3321.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3322"><img src="/lib/IMG_3322.jpg" alt="" loading="lazy"></figure></div></section>
+<section class="day" sid="day-1210"><h4 class="day__label">Yesterday</h4><div class="day__grid"><figure class="thumb" sid="ph-3310"><img src="/lib/IMG_3310.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3311"><img src="/lib/IMG_3311.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3312"><img src="/lib/IMG_3312.jpg" alt="" loading="lazy"></figure></div></section></div>
+
+--- edit: phone-uploads-one
+kind: insert-element
+actor: app
+note: The phone uploads IMG_3323 and it is appended to Today.
+---
+<div class="library"><section class="day" sid="day-1211"><h4 class="day__label">Today</h4><div class="day__grid"><figure class="thumb" sid="ph-3321"><img src="/lib/IMG_3321.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3322"><img src="/lib/IMG_3322.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3323"><img src="/lib/IMG_3323.jpg" alt="" loading="lazy"></figure></div></section>
+<section class="day" sid="day-1210"><h4 class="day__label">Yesterday</h4><div class="day__grid"><figure class="thumb" sid="ph-3310"><img src="/lib/IMG_3310.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3311"><img src="/lib/IMG_3311.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3312"><img src="/lib/IMG_3312.jpg" alt="" loading="lazy"></figure></div></section>
+<section class="day" sid="day-1207"><h4 class="day__label">Mon 7 Dec</h4><div class="day__grid"><figure class="thumb" sid="ph-3290"><img src="/lib/IMG_3290.jpg" alt="" loading="lazy"></figure></div></section></div>
+
+--- edit: laptop-receives-two
+kind: insert-element
+actor: app
+note: The laptop, synced a little later, receives the same IMG_3323 plus IMG_3324, both appended to Today.
+---
+<div class="library"><section class="day" sid="day-1211"><h4 class="day__label">Today</h4><div class="day__grid"><figure class="thumb" sid="ph-3321"><img src="/lib/IMG_3321.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3322"><img src="/lib/IMG_3322.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3323"><img src="/lib/IMG_3323.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3324"><img src="/lib/IMG_3324.jpg" alt="" loading="lazy"></figure></div></section>
+<section class="day" sid="day-1210"><h4 class="day__label">Yesterday</h4><div class="day__grid"><figure class="thumb" sid="ph-3310"><img src="/lib/IMG_3310.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3311"><img src="/lib/IMG_3311.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3312"><img src="/lib/IMG_3312.jpg" alt="" loading="lazy"></figure></div></section>
+<section class="day" sid="day-1207"><h4 class="day__label">Mon 7 Dec</h4><div class="day__grid"><figure class="thumb" sid="ph-3290"><img src="/lib/IMG_3290.jpg" alt="" loading="lazy"></figure></div></section></div>
+
+--- edit: select-yesterday-photos
+kind: class-toggle, attr-change
+actor: user
+note: Clicks "Select" on Yesterday; all three of its thumbnails get an is-selected class and aria-selected.
+---
+<div class="library"><section class="day" sid="day-1211"><h4 class="day__label">Today</h4><div class="day__grid"><figure class="thumb" sid="ph-3321"><img src="/lib/IMG_3321.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3322"><img src="/lib/IMG_3322.jpg" alt="" loading="lazy"></figure></div></section>
+<section class="day" sid="day-1210"><h4 class="day__label">Yesterday</h4><div class="day__grid"><figure class="thumb is-selected" sid="ph-3310" aria-selected="true"><img src="/lib/IMG_3310.jpg" alt="" loading="lazy"></figure><figure class="thumb is-selected" sid="ph-3311" aria-selected="true"><img src="/lib/IMG_3311.jpg" alt="" loading="lazy"></figure><figure class="thumb is-selected" sid="ph-3312" aria-selected="true"><img src="/lib/IMG_3312.jpg" alt="" loading="lazy"></figure></div></section>
+<section class="day" sid="day-1207"><h4 class="day__label">Mon 7 Dec</h4><div class="day__grid"><figure class="thumb" sid="ph-3290"><img src="/lib/IMG_3290.jpg" alt="" loading="lazy"></figure></div></section></div>
+
+--- edit: agent-grid-as-list
+kind: retag
+actor: agent
+note: An agent turns every day grid into a ul and every thumbnail figure into an li.
+---
+<div class="library"><section class="day" sid="day-1211"><h4 class="day__label">Today</h4><ul class="day__grid"><li class="thumb" sid="ph-3321"><img src="/lib/IMG_3321.jpg" alt="" loading="lazy"></li><li class="thumb" sid="ph-3322"><img src="/lib/IMG_3322.jpg" alt="" loading="lazy"></li></ul></section>
+<section class="day" sid="day-1210"><h4 class="day__label">Yesterday</h4><ul class="day__grid"><li class="thumb" sid="ph-3310"><img src="/lib/IMG_3310.jpg" alt="" loading="lazy"></li><li class="thumb" sid="ph-3311"><img src="/lib/IMG_3311.jpg" alt="" loading="lazy"></li><li class="thumb" sid="ph-3312"><img src="/lib/IMG_3312.jpg" alt="" loading="lazy"></li></ul></section>
+<section class="day" sid="day-1207"><h4 class="day__label">Mon 7 Dec</h4><ul class="day__grid"><li class="thumb" sid="ph-3290"><img src="/lib/IMG_3290.jpg" alt="" loading="lazy"></li></ul></section></div>
+
+--- both: delete-only-monday-photo + phone-uploads-one
+<div class="library"><section class="day" sid="day-1211"><h4 class="day__label">Today</h4><div class="day__grid"><figure class="thumb" sid="ph-3321"><img src="/lib/IMG_3321.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3322"><img src="/lib/IMG_3322.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3323"><img src="/lib/IMG_3323.jpg" alt="" loading="lazy"></figure></div></section>
+<section class="day" sid="day-1210"><h4 class="day__label">Yesterday</h4><div class="day__grid"><figure class="thumb" sid="ph-3310"><img src="/lib/IMG_3310.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3311"><img src="/lib/IMG_3311.jpg" alt="" loading="lazy"></figure><figure class="thumb" sid="ph-3312"><img src="/lib/IMG_3312.jpg" alt="" loading="lazy"></figure></div></section></div>
+
+=== base: event-team-tasks-by-owner
+context: Task board for an event team in an HTML file app, grouped by owner with sortable lists and counts; Kim and Leo each have a task called "Order name badges".
+tags: grouped, regrouping, identical-text, clayjs-style, has-ids, pretty-printed, derived-counts
+
+--- before
+<div class="by-owner" sortable="groups">
+  <section class="owner" id="owner-kim" sid="o-kim">
+    <h3><span class="avatar">KM</span> Kim Moreau <span class="owner__n">3</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task" sid="tk-1"><input type="checkbox"> <span contenteditable>Draft Q1 newsletter</span></li>
+      <li class="task" sid="tk-2"><input type="checkbox"> <span contenteditable>Review venue contract</span></li>
+      <li class="task" sid="tk-3"><input type="checkbox"> <span contenteditable>Order name badges</span></li>
+    </ul>
+  </section>
+  <section class="owner" id="owner-leo" sid="o-leo">
+    <h3><span class="avatar">LB</span> Leo Brandt <span class="owner__n">2</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task" sid="tk-4"><input type="checkbox"> <span contenteditable>Order name badges</span></li>
+      <li class="task" sid="tk-5"><input type="checkbox"> <span contenteditable>Book a photographer</span></li>
+    </ul>
+  </section>
+  <section class="owner" id="owner-ivy" sid="o-ivy">
+    <h3><span class="avatar">IC</span> Ivy Chen <span class="owner__n">1</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task" sid="tk-6"><input type="checkbox"> <span contenteditable>Send speaker invites</span></li>
+    </ul>
+  </section>
+</div>
+
+--- edit: reassign-kim-badges-to-leo
+kind: move-cross-parent, text-edit
+actor: user
+note: Drags Kim's "Order name badges" into Leo's list, under Leo's own task with the same name; both counts change.
+---
+<div class="by-owner" sortable="groups">
+  <section class="owner" id="owner-kim" sid="o-kim">
+    <h3><span class="avatar">KM</span> Kim Moreau <span class="owner__n">2</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task" sid="tk-1"><input type="checkbox"> <span contenteditable>Draft Q1 newsletter</span></li>
+      <li class="task" sid="tk-2"><input type="checkbox"> <span contenteditable>Review venue contract</span></li>
+    </ul>
+  </section>
+  <section class="owner" id="owner-leo" sid="o-leo">
+    <h3><span class="avatar">LB</span> Leo Brandt <span class="owner__n">3</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task" sid="tk-4"><input type="checkbox"> <span contenteditable>Order name badges</span></li>
+      <li class="task" sid="tk-5"><input type="checkbox"> <span contenteditable>Book a photographer</span></li>
+      <li class="task" sid="tk-3"><input type="checkbox"> <span contenteditable>Order name badges</span></li>
+    </ul>
+  </section>
+  <section class="owner" id="owner-ivy" sid="o-ivy">
+    <h3><span class="avatar">IC</span> Ivy Chen <span class="owner__n">1</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task" sid="tk-6"><input type="checkbox"> <span contenteditable>Send speaker invites</span></li>
+    </ul>
+  </section>
+</div>
+
+--- edit: remove-ivy-merge-into-leo
+kind: move-cross-parent, delete-element, text-edit
+actor: user
+note: Removes Ivy from the event; her only task moves to the end of Leo's list and Ivy's group disappears.
+---
+<div class="by-owner" sortable="groups">
+  <section class="owner" id="owner-kim" sid="o-kim">
+    <h3><span class="avatar">KM</span> Kim Moreau <span class="owner__n">3</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task" sid="tk-1"><input type="checkbox"> <span contenteditable>Draft Q1 newsletter</span></li>
+      <li class="task" sid="tk-2"><input type="checkbox"> <span contenteditable>Review venue contract</span></li>
+      <li class="task" sid="tk-3"><input type="checkbox"> <span contenteditable>Order name badges</span></li>
+    </ul>
+  </section>
+  <section class="owner" id="owner-leo" sid="o-leo">
+    <h3><span class="avatar">LB</span> Leo Brandt <span class="owner__n">3</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task" sid="tk-4"><input type="checkbox"> <span contenteditable>Order name badges</span></li>
+      <li class="task" sid="tk-5"><input type="checkbox"> <span contenteditable>Book a photographer</span></li>
+      <li class="task" sid="tk-6"><input type="checkbox"> <span contenteditable>Send speaker invites</span></li>
+    </ul>
+  </section>
+</div>
+
+--- edit: kim-rewords-newsletter
+kind: text-insert
+actor: user
+note: Kim edits her first task to "Draft and send Q1 newsletter".
+---
+<div class="by-owner" sortable="groups">
+  <section class="owner" id="owner-kim" sid="o-kim">
+    <h3><span class="avatar">KM</span> Kim Moreau <span class="owner__n">3</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task" sid="tk-1"><input type="checkbox"> <span contenteditable>Draft and send Q1 newsletter</span></li>
+      <li class="task" sid="tk-2"><input type="checkbox"> <span contenteditable>Review venue contract</span></li>
+      <li class="task" sid="tk-3"><input type="checkbox"> <span contenteditable>Order name badges</span></li>
+    </ul>
+  </section>
+  <section class="owner" id="owner-leo" sid="o-leo">
+    <h3><span class="avatar">LB</span> Leo Brandt <span class="owner__n">2</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task" sid="tk-4"><input type="checkbox"> <span contenteditable>Order name badges</span></li>
+      <li class="task" sid="tk-5"><input type="checkbox"> <span contenteditable>Book a photographer</span></li>
+    </ul>
+  </section>
+  <section class="owner" id="owner-ivy" sid="o-ivy">
+    <h3><span class="avatar">IC</span> Ivy Chen <span class="owner__n">1</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task" sid="tk-6"><input type="checkbox"> <span contenteditable>Send speaker invites</span></li>
+    </ul>
+  </section>
+</div>
+
+--- edit: tick-leo-badges
+kind: form-state, class-toggle
+actor: user
+note: Leo ticks his own "Order name badges" (not Kim's task with the same name).
+---
+<div class="by-owner" sortable="groups">
+  <section class="owner" id="owner-kim" sid="o-kim">
+    <h3><span class="avatar">KM</span> Kim Moreau <span class="owner__n">3</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task" sid="tk-1"><input type="checkbox"> <span contenteditable>Draft Q1 newsletter</span></li>
+      <li class="task" sid="tk-2"><input type="checkbox"> <span contenteditable>Review venue contract</span></li>
+      <li class="task" sid="tk-3"><input type="checkbox"> <span contenteditable>Order name badges</span></li>
+    </ul>
+  </section>
+  <section class="owner" id="owner-leo" sid="o-leo">
+    <h3><span class="avatar">LB</span> Leo Brandt <span class="owner__n">2</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task is-done" sid="tk-4"><input type="checkbox" checked> <span contenteditable>Order name badges</span></li>
+      <li class="task" sid="tk-5"><input type="checkbox"> <span contenteditable>Book a photographer</span></li>
+    </ul>
+  </section>
+  <section class="owner" id="owner-ivy" sid="o-ivy">
+    <h3><span class="avatar">IC</span> Ivy Chen <span class="owner__n">1</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task" sid="tk-6"><input type="checkbox"> <span contenteditable>Send speaker invites</span></li>
+    </ul>
+  </section>
+</div>
+
+--- edit: agent-sorts-owners
+kind: reorder
+actor: agent
+note: An agent sorts the owner groups alphabetically, which puts Ivy first and Kim second.
+---
+<div class="by-owner" sortable="groups">
+  <section class="owner" id="owner-ivy" sid="o-ivy">
+    <h3><span class="avatar">IC</span> Ivy Chen <span class="owner__n">1</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task" sid="tk-6"><input type="checkbox"> <span contenteditable>Send speaker invites</span></li>
+    </ul>
+  </section>
+  <section class="owner" id="owner-kim" sid="o-kim">
+    <h3><span class="avatar">KM</span> Kim Moreau <span class="owner__n">3</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task" sid="tk-1"><input type="checkbox"> <span contenteditable>Draft Q1 newsletter</span></li>
+      <li class="task" sid="tk-2"><input type="checkbox"> <span contenteditable>Review venue contract</span></li>
+      <li class="task" sid="tk-3"><input type="checkbox"> <span contenteditable>Order name badges</span></li>
+    </ul>
+  </section>
+  <section class="owner" id="owner-leo" sid="o-leo">
+    <h3><span class="avatar">LB</span> Leo Brandt <span class="owner__n">2</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task" sid="tk-4"><input type="checkbox"> <span contenteditable>Order name badges</span></li>
+      <li class="task" sid="tk-5"><input type="checkbox"> <span contenteditable>Book a photographer</span></li>
+    </ul>
+  </section>
+</div>
+
+--- edit: editor-ids-to-data-owner
+kind: id-change, attr-change
+actor: editor
+note: A developer replaces the id on every owner section with a data-owner attribute.
+---
+<div class="by-owner" sortable="groups">
+  <section class="owner" data-owner="kim" sid="o-kim">
+    <h3><span class="avatar">KM</span> Kim Moreau <span class="owner__n">3</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task" sid="tk-1"><input type="checkbox"> <span contenteditable>Draft Q1 newsletter</span></li>
+      <li class="task" sid="tk-2"><input type="checkbox"> <span contenteditable>Review venue contract</span></li>
+      <li class="task" sid="tk-3"><input type="checkbox"> <span contenteditable>Order name badges</span></li>
+    </ul>
+  </section>
+  <section class="owner" data-owner="leo" sid="o-leo">
+    <h3><span class="avatar">LB</span> Leo Brandt <span class="owner__n">2</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task" sid="tk-4"><input type="checkbox"> <span contenteditable>Order name badges</span></li>
+      <li class="task" sid="tk-5"><input type="checkbox"> <span contenteditable>Book a photographer</span></li>
+    </ul>
+  </section>
+  <section class="owner" data-owner="ivy" sid="o-ivy">
+    <h3><span class="avatar">IC</span> Ivy Chen <span class="owner__n">1</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task" sid="tk-6"><input type="checkbox"> <span contenteditable>Send speaker invites</span></li>
+    </ul>
+  </section>
+</div>
+
+--- both: kim-rewords-newsletter + tick-leo-badges
+<div class="by-owner" sortable="groups">
+  <section class="owner" id="owner-kim" sid="o-kim">
+    <h3><span class="avatar">KM</span> Kim Moreau <span class="owner__n">3</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task" sid="tk-1"><input type="checkbox"> <span contenteditable>Draft and send Q1 newsletter</span></li>
+      <li class="task" sid="tk-2"><input type="checkbox"> <span contenteditable>Review venue contract</span></li>
+      <li class="task" sid="tk-3"><input type="checkbox"> <span contenteditable>Order name badges</span></li>
+    </ul>
+  </section>
+  <section class="owner" id="owner-leo" sid="o-leo">
+    <h3><span class="avatar">LB</span> Leo Brandt <span class="owner__n">2</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task is-done" sid="tk-4"><input type="checkbox" checked> <span contenteditable>Order name badges</span></li>
+      <li class="task" sid="tk-5"><input type="checkbox"> <span contenteditable>Book a photographer</span></li>
+    </ul>
+  </section>
+  <section class="owner" id="owner-ivy" sid="o-ivy">
+    <h3><span class="avatar">IC</span> Ivy Chen <span class="owner__n">1</span></h3>
+    <ul class="owner__tasks" sortable="tasks" persist>
+      <li class="task" sid="tk-6"><input type="checkbox"> <span contenteditable>Send speaker invites</span></li>
+    </ul>
+  </section>
+</div>
+
+=== base: inbox-grouped-flat-headers
+context: A webmail inbox grouped into Pinned, Today and Earlier this week, where each group header is a sibling of its list rather than its parent, and four messages share the subject "Re: Invoice 2026-047".
+tags: grouped, compact, identical-text, flat-group-headers, echoes
+
+--- before
+<div class="inbox"><h5 class="inbox__group" sid="h-pinned">Pinned</h5><ul class="inbox__list" sid="l-pinned"><li class="mail" sid="m-1"><b class="mail__from">Haverland Bikes</b><span class="mail__subj">Re: Invoice 2026-047</span><time>Dec 8</time></li></ul><h5 class="inbox__group" sid="h-today">Today</h5><ul class="inbox__list" sid="l-today"><li class="mail is-unread" sid="m-2"><b class="mail__from">Haverland Bikes</b><span class="mail__subj">Re: Invoice 2026-047</span><time>09:14</time></li><li class="mail is-unread" sid="m-3"><b class="mail__from">Studio Vos</b><span class="mail__subj">Re: Invoice 2026-047</span><time>08:02</time></li><li class="mail" sid="m-4"><b class="mail__from">NS Railways</b><span class="mail__subj">Your e-ticket for Saturday</span><time>07:30</time></li></ul><h5 class="inbox__group" sid="h-week">Earlier this week</h5><ul class="inbox__list" sid="l-week"><li class="mail" sid="m-5"><b class="mail__from">Haverland Bikes</b><span class="mail__subj">Re: Invoice 2026-047</span><time>Wed</time></li><li class="mail is-unread" sid="m-6"><b class="mail__from">Mira</b><span class="mail__subj">Saturday?</span><time>Tue</time></li></ul></div>
+
+--- edit: archive-today-invoice-reply
+kind: delete-element
+actor: user
+note: Archives the 09:14 "Re: Invoice 2026-047" from Haverland Bikes in Today; the pinned and Wednesday messages from the same sender stay.
+---
+<div class="inbox"><h5 class="inbox__group" sid="h-pinned">Pinned</h5><ul class="inbox__list" sid="l-pinned"><li class="mail" sid="m-1"><b class="mail__from">Haverland Bikes</b><span class="mail__subj">Re: Invoice 2026-047</span><time>Dec 8</time></li></ul><h5 class="inbox__group" sid="h-today">Today</h5><ul class="inbox__list" sid="l-today"><li class="mail is-unread" sid="m-3"><b class="mail__from">Studio Vos</b><span class="mail__subj">Re: Invoice 2026-047</span><time>08:02</time></li><li class="mail" sid="m-4"><b class="mail__from">NS Railways</b><span class="mail__subj">Your e-ticket for Saturday</span><time>07:30</time></li></ul><h5 class="inbox__group" sid="h-week">Earlier this week</h5><ul class="inbox__list" sid="l-week"><li class="mail" sid="m-5"><b class="mail__from">Haverland Bikes</b><span class="mail__subj">Re: Invoice 2026-047</span><time>Wed</time></li><li class="mail is-unread" sid="m-6"><b class="mail__from">Mira</b><span class="mail__subj">Saturday?</span><time>Tue</time></li></ul></div>
+
+--- edit: pin-saturday-message
+kind: move-cross-parent
+actor: user
+note: Pins Mira's "Saturday?" message; it moves from Earlier this week to the end of Pinned.
+---
+<div class="inbox"><h5 class="inbox__group" sid="h-pinned">Pinned</h5><ul class="inbox__list" sid="l-pinned"><li class="mail" sid="m-1"><b class="mail__from">Haverland Bikes</b><span class="mail__subj">Re: Invoice 2026-047</span><time>Dec 8</time></li><li class="mail is-unread" sid="m-6"><b class="mail__from">Mira</b><span class="mail__subj">Saturday?</span><time>Tue</time></li></ul><h5 class="inbox__group" sid="h-today">Today</h5><ul class="inbox__list" sid="l-today"><li class="mail is-unread" sid="m-2"><b class="mail__from">Haverland Bikes</b><span class="mail__subj">Re: Invoice 2026-047</span><time>09:14</time></li><li class="mail is-unread" sid="m-3"><b class="mail__from">Studio Vos</b><span class="mail__subj">Re: Invoice 2026-047</span><time>08:02</time></li><li class="mail" sid="m-4"><b class="mail__from">NS Railways</b><span class="mail__subj">Your e-ticket for Saturday</span><time>07:30</time></li></ul><h5 class="inbox__group" sid="h-week">Earlier this week</h5><ul class="inbox__list" sid="l-week"><li class="mail" sid="m-5"><b class="mail__from">Haverland Bikes</b><span class="mail__subj">Re: Invoice 2026-047</span><time>Wed</time></li></ul></div>
+
+--- edit: new-invoice-reply-arrives
+kind: insert-element
+actor: app
+note: Another "Re: Invoice 2026-047" from Haverland Bikes arrives at 10:02 and is added unread at the top of Today.
+---
+<div class="inbox"><h5 class="inbox__group" sid="h-pinned">Pinned</h5><ul class="inbox__list" sid="l-pinned"><li class="mail" sid="m-1"><b class="mail__from">Haverland Bikes</b><span class="mail__subj">Re: Invoice 2026-047</span><time>Dec 8</time></li></ul><h5 class="inbox__group" sid="h-today">Today</h5><ul class="inbox__list" sid="l-today"><li class="mail is-unread" sid="m-7"><b class="mail__from">Haverland Bikes</b><span class="mail__subj">Re: Invoice 2026-047</span><time>10:02</time></li><li class="mail is-unread" sid="m-2"><b class="mail__from">Haverland Bikes</b><span class="mail__subj">Re: Invoice 2026-047</span><time>09:14</time></li><li class="mail is-unread" sid="m-3"><b class="mail__from">Studio Vos</b><span class="mail__subj">Re: Invoice 2026-047</span><time>08:02</time></li><li class="mail" sid="m-4"><b class="mail__from">NS Railways</b><span class="mail__subj">Your e-ticket for Saturday</span><time>07:30</time></li></ul><h5 class="inbox__group" sid="h-week">Earlier this week</h5><ul class="inbox__list" sid="l-week"><li class="mail" sid="m-5"><b class="mail__from">Haverland Bikes</b><span class="mail__subj">Re: Invoice 2026-047</span><time>Wed</time></li><li class="mail is-unread" sid="m-6"><b class="mail__from">Mira</b><span class="mail__subj">Saturday?</span><time>Tue</time></li></ul></div>
+
+--- edit: conversation-view-on
+kind: restructure, delete-element, text-edit
+actor: user
+note: Turns on conversation view; the unpinned invoice replies collapse into the 09:14 message, whose sender line now lists both senders and the count, and the other two rows go.
+---
+<div class="inbox"><h5 class="inbox__group" sid="h-pinned">Pinned</h5><ul class="inbox__list" sid="l-pinned"><li class="mail" sid="m-1"><b class="mail__from">Haverland Bikes</b><span class="mail__subj">Re: Invoice 2026-047</span><time>Dec 8</time></li></ul><h5 class="inbox__group" sid="h-today">Today</h5><ul class="inbox__list" sid="l-today"><li class="mail is-unread" sid="m-2"><b class="mail__from">Haverland Bikes, Studio Vos (3)</b><span class="mail__subj">Re: Invoice 2026-047</span><time>09:14</time></li><li class="mail" sid="m-4"><b class="mail__from">NS Railways</b><span class="mail__subj">Your e-ticket for Saturday</span><time>07:30</time></li></ul><h5 class="inbox__group" sid="h-week">Earlier this week</h5><ul class="inbox__list" sid="l-week"><li class="mail is-unread" sid="m-6"><b class="mail__from">Mira</b><span class="mail__subj">Saturday?</span><time>Tue</time></li></ul></div>
+
+--- edit: mark-today-read
+kind: class-toggle
+actor: user
+note: Clicks "Mark as read" on the Today group; is-unread is removed from both unread messages there.
+---
+<div class="inbox"><h5 class="inbox__group" sid="h-pinned">Pinned</h5><ul class="inbox__list" sid="l-pinned"><li class="mail" sid="m-1"><b class="mail__from">Haverland Bikes</b><span class="mail__subj">Re: Invoice 2026-047</span><time>Dec 8</time></li></ul><h5 class="inbox__group" sid="h-today">Today</h5><ul class="inbox__list" sid="l-today"><li class="mail" sid="m-2"><b class="mail__from">Haverland Bikes</b><span class="mail__subj">Re: Invoice 2026-047</span><time>09:14</time></li><li class="mail" sid="m-3"><b class="mail__from">Studio Vos</b><span class="mail__subj">Re: Invoice 2026-047</span><time>08:02</time></li><li class="mail" sid="m-4"><b class="mail__from">NS Railways</b><span class="mail__subj">Your e-ticket for Saturday</span><time>07:30</time></li></ul><h5 class="inbox__group" sid="h-week">Earlier this week</h5><ul class="inbox__list" sid="l-week"><li class="mail" sid="m-5"><b class="mail__from">Haverland Bikes</b><span class="mail__subj">Re: Invoice 2026-047</span><time>Wed</time></li><li class="mail is-unread" sid="m-6"><b class="mail__from">Mira</b><span class="mail__subj">Saturday?</span><time>Tue</time></li></ul></div>
+
+--- edit: agent-sections-per-group
+kind: wrap, retag
+actor: agent
+note: An agent wraps every header and its list in a section element and changes the headers from h5 to h2.
+---
+<div class="inbox"><section class="inbox__section"><h2 class="inbox__group" sid="h-pinned">Pinned</h2><ul class="inbox__list" sid="l-pinned"><li class="mail" sid="m-1"><b class="mail__from">Haverland Bikes</b><span class="mail__subj">Re: Invoice 2026-047</span><time>Dec 8</time></li></ul></section><section class="inbox__section"><h2 class="inbox__group" sid="h-today">Today</h2><ul class="inbox__list" sid="l-today"><li class="mail is-unread" sid="m-2"><b class="mail__from">Haverland Bikes</b><span class="mail__subj">Re: Invoice 2026-047</span><time>09:14</time></li><li class="mail is-unread" sid="m-3"><b class="mail__from">Studio Vos</b><span class="mail__subj">Re: Invoice 2026-047</span><time>08:02</time></li><li class="mail" sid="m-4"><b class="mail__from">NS Railways</b><span class="mail__subj">Your e-ticket for Saturday</span><time>07:30</time></li></ul></section><section class="inbox__section"><h2 class="inbox__group" sid="h-week">Earlier this week</h2><ul class="inbox__list" sid="l-week"><li class="mail" sid="m-5"><b class="mail__from">Haverland Bikes</b><span class="mail__subj">Re: Invoice 2026-047</span><time>Wed</time></li><li class="mail is-unread" sid="m-6"><b class="mail__from">Mira</b><span class="mail__subj">Saturday?</span><time>Tue</time></li></ul></section></div>
+
+--- both: archive-today-invoice-reply + pin-saturday-message
+<div class="inbox"><h5 class="inbox__group" sid="h-pinned">Pinned</h5><ul class="inbox__list" sid="l-pinned"><li class="mail" sid="m-1"><b class="mail__from">Haverland Bikes</b><span class="mail__subj">Re: Invoice 2026-047</span><time>Dec 8</time></li><li class="mail is-unread" sid="m-6"><b class="mail__from">Mira</b><span class="mail__subj">Saturday?</span><time>Tue</time></li></ul><h5 class="inbox__group" sid="h-today">Today</h5><ul class="inbox__list" sid="l-today"><li class="mail is-unread" sid="m-3"><b class="mail__from">Studio Vos</b><span class="mail__subj">Re: Invoice 2026-047</span><time>08:02</time></li><li class="mail" sid="m-4"><b class="mail__from">NS Railways</b><span class="mail__subj">Your e-ticket for Saturday</span><time>07:30</time></li></ul><h5 class="inbox__group" sid="h-week">Earlier this week</h5><ul class="inbox__list" sid="l-week"><li class="mail" sid="m-5"><b class="mail__from">Haverland Bikes</b><span class="mail__subj">Re: Invoice 2026-047</span><time>Wed</time></li></ul></div>
+
+=== base: conference-program-by-track
+context: A one-day conference programme grouped by track, where every track ends with an identical "14:00 Lightning talks" item.
+tags: grouped, regrouping, identical-siblings, pretty-printed, timeline
+
+--- before
+<div class="program" data-view="track">
+  <section class="track" sid="tr-web">
+    <h3>Web</h3>
+    <ol class="talks">
+      <li class="talk" sid="tk-cq"><time>10:00</time> <span class="talk__title">Container queries in practice</span></li>
+      <li class="talk" sid="tk-html"><time>11:00</time> <span class="talk__title">Shipping apps as HTML files</span></li>
+      <li class="talk" sid="tk-web-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span></li>
+    </ol>
+  </section>
+  <section class="track" sid="tr-data">
+    <h3>Data</h3>
+    <ol class="talks">
+      <li class="talk" sid="tk-pg"><time>10:00</time> <span class="talk__title">Postgres at 3 a.m.</span></li>
+      <li class="talk" sid="tk-contracts"><time>11:00</time> <span class="talk__title">Data contracts that stick</span></li>
+      <li class="talk" sid="tk-data-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span></li>
+    </ol>
+  </section>
+  <section class="track" sid="tr-people">
+    <h3>People</h3>
+    <ol class="talks">
+      <li class="talk" sid="tk-hiring"><time>11:00</time> <span class="talk__title">Hiring your first designer</span></li>
+      <li class="talk" sid="tk-people-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span></li>
+    </ol>
+  </section>
+</div>
+
+--- edit: group-by-time-slot
+kind: replace-subtree, restructure, move-cross-parent, insert-element
+actor: user
+note: Switches the view to "by time"; the programme is rebuilt as 10:00, 11:00 and 14:00 groups, each talk gaining a track label, and the three Lightning talks items end up side by side.
+---
+<div class="program" data-view="time">
+  <section class="track" sid="slot-1000">
+    <h3>10:00</h3>
+    <ol class="talks">
+      <li class="talk" sid="tk-cq"><time>10:00</time> <span class="talk__title">Container queries in practice</span> <span class="talk__track">Web</span></li>
+      <li class="talk" sid="tk-pg"><time>10:00</time> <span class="talk__title">Postgres at 3 a.m.</span> <span class="talk__track">Data</span></li>
+    </ol>
+  </section>
+  <section class="track" sid="slot-1100">
+    <h3>11:00</h3>
+    <ol class="talks">
+      <li class="talk" sid="tk-html"><time>11:00</time> <span class="talk__title">Shipping apps as HTML files</span> <span class="talk__track">Web</span></li>
+      <li class="talk" sid="tk-contracts"><time>11:00</time> <span class="talk__title">Data contracts that stick</span> <span class="talk__track">Data</span></li>
+      <li class="talk" sid="tk-hiring"><time>11:00</time> <span class="talk__title">Hiring your first designer</span> <span class="talk__track">People</span></li>
+    </ol>
+  </section>
+  <section class="track" sid="slot-1400">
+    <h3>14:00</h3>
+    <ol class="talks">
+      <li class="talk" sid="tk-web-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span> <span class="talk__track">Web</span></li>
+      <li class="talk" sid="tk-data-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span> <span class="talk__track">Data</span></li>
+      <li class="talk" sid="tk-people-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span> <span class="talk__track">People</span></li>
+    </ol>
+  </section>
+</div>
+
+--- edit: move-postgres-to-web
+kind: move-cross-parent, text-edit
+actor: user
+note: The organiser moves "Postgres at 3 a.m." from the Data track to Web at 11:30, changing its time in the same edit.
+---
+<div class="program" data-view="track">
+  <section class="track" sid="tr-web">
+    <h3>Web</h3>
+    <ol class="talks">
+      <li class="talk" sid="tk-cq"><time>10:00</time> <span class="talk__title">Container queries in practice</span></li>
+      <li class="talk" sid="tk-html"><time>11:00</time> <span class="talk__title">Shipping apps as HTML files</span></li>
+      <li class="talk" sid="tk-pg"><time>11:30</time> <span class="talk__title">Postgres at 3 a.m.</span></li>
+      <li class="talk" sid="tk-web-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span></li>
+    </ol>
+  </section>
+  <section class="track" sid="tr-data">
+    <h3>Data</h3>
+    <ol class="talks">
+      <li class="talk" sid="tk-contracts"><time>11:00</time> <span class="talk__title">Data contracts that stick</span></li>
+      <li class="talk" sid="tk-data-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span></li>
+    </ol>
+  </section>
+  <section class="track" sid="tr-people">
+    <h3>People</h3>
+    <ol class="talks">
+      <li class="talk" sid="tk-hiring"><time>11:00</time> <span class="talk__title">Hiring your first designer</span></li>
+      <li class="talk" sid="tk-people-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span></li>
+    </ol>
+  </section>
+</div>
+
+--- edit: drop-people-track
+kind: delete-element
+actor: user
+note: The People track is cancelled and its whole section is deleted.
+---
+<div class="program" data-view="track">
+  <section class="track" sid="tr-web">
+    <h3>Web</h3>
+    <ol class="talks">
+      <li class="talk" sid="tk-cq"><time>10:00</time> <span class="talk__title">Container queries in practice</span></li>
+      <li class="talk" sid="tk-html"><time>11:00</time> <span class="talk__title">Shipping apps as HTML files</span></li>
+      <li class="talk" sid="tk-web-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span></li>
+    </ol>
+  </section>
+  <section class="track" sid="tr-data">
+    <h3>Data</h3>
+    <ol class="talks">
+      <li class="talk" sid="tk-pg"><time>10:00</time> <span class="talk__title">Postgres at 3 a.m.</span></li>
+      <li class="talk" sid="tk-contracts"><time>11:00</time> <span class="talk__title">Data contracts that stick</span></li>
+      <li class="talk" sid="tk-data-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span></li>
+    </ol>
+  </section>
+</div>
+
+--- edit: retitle-hiring-talk
+kind: text-edit
+actor: user
+note: A co-organiser changes the People talk title to "Hiring your first two designers".
+---
+<div class="program" data-view="track">
+  <section class="track" sid="tr-web">
+    <h3>Web</h3>
+    <ol class="talks">
+      <li class="talk" sid="tk-cq"><time>10:00</time> <span class="talk__title">Container queries in practice</span></li>
+      <li class="talk" sid="tk-html"><time>11:00</time> <span class="talk__title">Shipping apps as HTML files</span></li>
+      <li class="talk" sid="tk-web-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span></li>
+    </ol>
+  </section>
+  <section class="track" sid="tr-data">
+    <h3>Data</h3>
+    <ol class="talks">
+      <li class="talk" sid="tk-pg"><time>10:00</time> <span class="talk__title">Postgres at 3 a.m.</span></li>
+      <li class="talk" sid="tk-contracts"><time>11:00</time> <span class="talk__title">Data contracts that stick</span></li>
+      <li class="talk" sid="tk-data-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span></li>
+    </ol>
+  </section>
+  <section class="track" sid="tr-people">
+    <h3>People</h3>
+    <ol class="talks">
+      <li class="talk" sid="tk-hiring"><time>11:00</time> <span class="talk__title">Hiring your first two designers</span></li>
+      <li class="talk" sid="tk-people-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span></li>
+    </ol>
+  </section>
+</div>
+
+--- edit: app-marks-live-talks
+kind: class-toggle
+actor: app
+note: At 10:00 the page script adds is-live to both talks starting then, in two different tracks.
+---
+<div class="program" data-view="track">
+  <section class="track" sid="tr-web">
+    <h3>Web</h3>
+    <ol class="talks">
+      <li class="talk is-live" sid="tk-cq"><time>10:00</time> <span class="talk__title">Container queries in practice</span></li>
+      <li class="talk" sid="tk-html"><time>11:00</time> <span class="talk__title">Shipping apps as HTML files</span></li>
+      <li class="talk" sid="tk-web-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span></li>
+    </ol>
+  </section>
+  <section class="track" sid="tr-data">
+    <h3>Data</h3>
+    <ol class="talks">
+      <li class="talk is-live" sid="tk-pg"><time>10:00</time> <span class="talk__title">Postgres at 3 a.m.</span></li>
+      <li class="talk" sid="tk-contracts"><time>11:00</time> <span class="talk__title">Data contracts that stick</span></li>
+      <li class="talk" sid="tk-data-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span></li>
+    </ol>
+  </section>
+  <section class="track" sid="tr-people">
+    <h3>People</h3>
+    <ol class="talks">
+      <li class="talk" sid="tk-hiring"><time>11:00</time> <span class="talk__title">Hiring your first designer</span></li>
+      <li class="talk" sid="tk-people-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span></li>
+    </ol>
+  </section>
+</div>
+
+--- edit: agent-adds-rooms
+kind: insert-element
+actor: agent
+note: An agent adds a room label to every talk, the same label for every talk in a track.
+---
+<div class="program" data-view="track">
+  <section class="track" sid="tr-web">
+    <h3>Web</h3>
+    <ol class="talks">
+      <li class="talk" sid="tk-cq"><time>10:00</time> <span class="talk__title">Container queries in practice</span> <span class="talk__room">Room A</span></li>
+      <li class="talk" sid="tk-html"><time>11:00</time> <span class="talk__title">Shipping apps as HTML files</span> <span class="talk__room">Room A</span></li>
+      <li class="talk" sid="tk-web-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span> <span class="talk__room">Room A</span></li>
+    </ol>
+  </section>
+  <section class="track" sid="tr-data">
+    <h3>Data</h3>
+    <ol class="talks">
+      <li class="talk" sid="tk-pg"><time>10:00</time> <span class="talk__title">Postgres at 3 a.m.</span> <span class="talk__room">Room B</span></li>
+      <li class="talk" sid="tk-contracts"><time>11:00</time> <span class="talk__title">Data contracts that stick</span> <span class="talk__room">Room B</span></li>
+      <li class="talk" sid="tk-data-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span> <span class="talk__room">Room B</span></li>
+    </ol>
+  </section>
+  <section class="track" sid="tr-people">
+    <h3>People</h3>
+    <ol class="talks">
+      <li class="talk" sid="tk-hiring"><time>11:00</time> <span class="talk__title">Hiring your first designer</span> <span class="talk__room">Room C</span></li>
+      <li class="talk" sid="tk-people-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span> <span class="talk__room">Room C</span></li>
+    </ol>
+  </section>
+</div>
+
+--- both: retitle-hiring-talk + app-marks-live-talks
+<div class="program" data-view="track">
+  <section class="track" sid="tr-web">
+    <h3>Web</h3>
+    <ol class="talks">
+      <li class="talk is-live" sid="tk-cq"><time>10:00</time> <span class="talk__title">Container queries in practice</span></li>
+      <li class="talk" sid="tk-html"><time>11:00</time> <span class="talk__title">Shipping apps as HTML files</span></li>
+      <li class="talk" sid="tk-web-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span></li>
+    </ol>
+  </section>
+  <section class="track" sid="tr-data">
+    <h3>Data</h3>
+    <ol class="talks">
+      <li class="talk is-live" sid="tk-pg"><time>10:00</time> <span class="talk__title">Postgres at 3 a.m.</span></li>
+      <li class="talk" sid="tk-contracts"><time>11:00</time> <span class="talk__title">Data contracts that stick</span></li>
+      <li class="talk" sid="tk-data-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span></li>
+    </ol>
+  </section>
+  <section class="track" sid="tr-people">
+    <h3>People</h3>
+    <ol class="talks">
+      <li class="talk" sid="tk-hiring"><time>11:00</time> <span class="talk__title">Hiring your first two designers</span></li>
+      <li class="talk" sid="tk-people-lt"><time>14:00</time> <span class="talk__title">Lightning talks</span></li>
+    </ol>
+  </section>
+</div>

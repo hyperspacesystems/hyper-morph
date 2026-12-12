@@ -1,0 +1,874 @@
+=== base: code-editor-file-tree
+context: File explorer sidebar of a browser-based code editor: an ARIA tree with two folders named "components" and three files named "index.ts" at different levels.
+tags: tree, nested-lists, deep-nesting, identical-text, aria-tree, pretty-printed
+
+--- before
+<nav class="explorer" aria-label="Files">
+  <ul role="tree" class="tree">
+    <li role="treeitem" aria-expanded="true" class="dir" sid="d-src"><span class="name">src</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="true" class="dir" sid="d-src-components"><span class="name">components</span>
+          <ul role="group">
+            <li role="treeitem" class="file" sid="f-button"><span class="name">Button.tsx</span></li>
+            <li role="treeitem" class="file" sid="f-src-comp-index"><span class="name">index.ts</span></li>
+          </ul>
+        </li>
+        <li role="treeitem" class="file" sid="f-app"><span class="name">App.tsx</span></li>
+        <li role="treeitem" class="file" sid="f-src-index"><span class="name">index.ts</span></li>
+      </ul>
+    </li>
+    <li role="treeitem" aria-expanded="true" class="dir" sid="d-test"><span class="name">test</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="true" class="dir" sid="d-test-components"><span class="name">components</span>
+          <ul role="group">
+            <li role="treeitem" class="file" sid="f-test-index"><span class="name">index.ts</span></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li role="treeitem" class="file" sid="f-pkg"><span class="name">package.json</span></li>
+  </ul>
+</nav>
+
+--- edit: rename-src-index-to-main
+kind: text-edit
+actor: user
+note: Renames src/index.ts (the one directly in src, not the one in src/components) to main.ts; the sort order stays the same.
+---
+<nav class="explorer" aria-label="Files">
+  <ul role="tree" class="tree">
+    <li role="treeitem" aria-expanded="true" class="dir" sid="d-src"><span class="name">src</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="true" class="dir" sid="d-src-components"><span class="name">components</span>
+          <ul role="group">
+            <li role="treeitem" class="file" sid="f-button"><span class="name">Button.tsx</span></li>
+            <li role="treeitem" class="file" sid="f-src-comp-index"><span class="name">index.ts</span></li>
+          </ul>
+        </li>
+        <li role="treeitem" class="file" sid="f-app"><span class="name">App.tsx</span></li>
+        <li role="treeitem" class="file" sid="f-src-index"><span class="name">main.ts</span></li>
+      </ul>
+    </li>
+    <li role="treeitem" aria-expanded="true" class="dir" sid="d-test"><span class="name">test</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="true" class="dir" sid="d-test-components"><span class="name">components</span>
+          <ul role="group">
+            <li role="treeitem" class="file" sid="f-test-index"><span class="name">index.ts</span></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li role="treeitem" class="file" sid="f-pkg"><span class="name">package.json</span></li>
+  </ul>
+</nav>
+
+--- edit: drag-button-up-to-src
+kind: move-cross-parent
+actor: user
+note: Drags Button.tsx out of src/components into src, where the tree sorts it after App.tsx.
+---
+<nav class="explorer" aria-label="Files">
+  <ul role="tree" class="tree">
+    <li role="treeitem" aria-expanded="true" class="dir" sid="d-src"><span class="name">src</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="true" class="dir" sid="d-src-components"><span class="name">components</span>
+          <ul role="group">
+            <li role="treeitem" class="file" sid="f-src-comp-index"><span class="name">index.ts</span></li>
+          </ul>
+        </li>
+        <li role="treeitem" class="file" sid="f-app"><span class="name">App.tsx</span></li>
+        <li role="treeitem" class="file" sid="f-button"><span class="name">Button.tsx</span></li>
+        <li role="treeitem" class="file" sid="f-src-index"><span class="name">index.ts</span></li>
+      </ul>
+    </li>
+    <li role="treeitem" aria-expanded="true" class="dir" sid="d-test"><span class="name">test</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="true" class="dir" sid="d-test-components"><span class="name">components</span>
+          <ul role="group">
+            <li role="treeitem" class="file" sid="f-test-index"><span class="name">index.ts</span></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li role="treeitem" class="file" sid="f-pkg"><span class="name">package.json</span></li>
+  </ul>
+</nav>
+
+--- edit: collapse-test-components
+kind: attr-change
+actor: user
+note: Collapses test/components; the script sets aria-expanded="false" and hides its group.
+---
+<nav class="explorer" aria-label="Files">
+  <ul role="tree" class="tree">
+    <li role="treeitem" aria-expanded="true" class="dir" sid="d-src"><span class="name">src</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="true" class="dir" sid="d-src-components"><span class="name">components</span>
+          <ul role="group">
+            <li role="treeitem" class="file" sid="f-button"><span class="name">Button.tsx</span></li>
+            <li role="treeitem" class="file" sid="f-src-comp-index"><span class="name">index.ts</span></li>
+          </ul>
+        </li>
+        <li role="treeitem" class="file" sid="f-app"><span class="name">App.tsx</span></li>
+        <li role="treeitem" class="file" sid="f-src-index"><span class="name">index.ts</span></li>
+      </ul>
+    </li>
+    <li role="treeitem" aria-expanded="true" class="dir" sid="d-test"><span class="name">test</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="false" class="dir" sid="d-test-components"><span class="name">components</span>
+          <ul role="group" hidden>
+            <li role="treeitem" class="file" sid="f-test-index"><span class="name">index.ts</span></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li role="treeitem" class="file" sid="f-pkg"><span class="name">package.json</span></li>
+  </ul>
+</nav>
+
+--- edit: git-marks-modified
+kind: class-toggle, insert-element
+actor: app
+note: The git watcher marks src/components/index.ts and test/components/index.ts as modified, adding a class and an M badge to each.
+---
+<nav class="explorer" aria-label="Files">
+  <ul role="tree" class="tree">
+    <li role="treeitem" aria-expanded="true" class="dir" sid="d-src"><span class="name">src</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="true" class="dir" sid="d-src-components"><span class="name">components</span>
+          <ul role="group">
+            <li role="treeitem" class="file" sid="f-button"><span class="name">Button.tsx</span></li>
+            <li role="treeitem" class="file is-modified" sid="f-src-comp-index"><span class="name">index.ts</span><span class="badge" title="Modified">M</span></li>
+          </ul>
+        </li>
+        <li role="treeitem" class="file" sid="f-app"><span class="name">App.tsx</span></li>
+        <li role="treeitem" class="file" sid="f-src-index"><span class="name">index.ts</span></li>
+      </ul>
+    </li>
+    <li role="treeitem" aria-expanded="true" class="dir" sid="d-test"><span class="name">test</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="true" class="dir" sid="d-test-components"><span class="name">components</span>
+          <ul role="group">
+            <li role="treeitem" class="file is-modified" sid="f-test-index"><span class="name">index.ts</span><span class="badge" title="Modified">M</span></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li role="treeitem" class="file" sid="f-pkg"><span class="name">package.json</span></li>
+  </ul>
+</nav>
+
+--- edit: agent-renames-test-folder-adds-test
+kind: multi, text-edit, insert-element
+actor: agent
+note: An agent renames test/components to __tests__ and creates Button.test.tsx in it, which the tree lists above index.ts.
+---
+<nav class="explorer" aria-label="Files">
+  <ul role="tree" class="tree">
+    <li role="treeitem" aria-expanded="true" class="dir" sid="d-src"><span class="name">src</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="true" class="dir" sid="d-src-components"><span class="name">components</span>
+          <ul role="group">
+            <li role="treeitem" class="file" sid="f-button"><span class="name">Button.tsx</span></li>
+            <li role="treeitem" class="file" sid="f-src-comp-index"><span class="name">index.ts</span></li>
+          </ul>
+        </li>
+        <li role="treeitem" class="file" sid="f-app"><span class="name">App.tsx</span></li>
+        <li role="treeitem" class="file" sid="f-src-index"><span class="name">index.ts</span></li>
+      </ul>
+    </li>
+    <li role="treeitem" aria-expanded="true" class="dir" sid="d-test"><span class="name">test</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="true" class="dir" sid="d-test-components"><span class="name">__tests__</span>
+          <ul role="group">
+            <li role="treeitem" class="file" sid="f-button-test"><span class="name">Button.test.tsx</span></li>
+            <li role="treeitem" class="file" sid="f-test-index"><span class="name">index.ts</span></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li role="treeitem" class="file" sid="f-pkg"><span class="name">package.json</span></li>
+  </ul>
+</nav>
+
+--- edit: delete-test-index
+kind: delete-element
+actor: user
+note: Deletes test/components/index.ts, leaving that folder empty.
+---
+<nav class="explorer" aria-label="Files">
+  <ul role="tree" class="tree">
+    <li role="treeitem" aria-expanded="true" class="dir" sid="d-src"><span class="name">src</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="true" class="dir" sid="d-src-components"><span class="name">components</span>
+          <ul role="group">
+            <li role="treeitem" class="file" sid="f-button"><span class="name">Button.tsx</span></li>
+            <li role="treeitem" class="file" sid="f-src-comp-index"><span class="name">index.ts</span></li>
+          </ul>
+        </li>
+        <li role="treeitem" class="file" sid="f-app"><span class="name">App.tsx</span></li>
+        <li role="treeitem" class="file" sid="f-src-index"><span class="name">index.ts</span></li>
+      </ul>
+    </li>
+    <li role="treeitem" aria-expanded="true" class="dir" sid="d-test"><span class="name">test</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="true" class="dir" sid="d-test-components"><span class="name">components</span>
+          <ul role="group">
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li role="treeitem" class="file" sid="f-pkg"><span class="name">package.json</span></li>
+  </ul>
+</nav>
+
+--- both: rename-src-index-to-main + collapse-test-components
+<nav class="explorer" aria-label="Files">
+  <ul role="tree" class="tree">
+    <li role="treeitem" aria-expanded="true" class="dir" sid="d-src"><span class="name">src</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="true" class="dir" sid="d-src-components"><span class="name">components</span>
+          <ul role="group">
+            <li role="treeitem" class="file" sid="f-button"><span class="name">Button.tsx</span></li>
+            <li role="treeitem" class="file" sid="f-src-comp-index"><span class="name">index.ts</span></li>
+          </ul>
+        </li>
+        <li role="treeitem" class="file" sid="f-app"><span class="name">App.tsx</span></li>
+        <li role="treeitem" class="file" sid="f-src-index"><span class="name">main.ts</span></li>
+      </ul>
+    </li>
+    <li role="treeitem" aria-expanded="true" class="dir" sid="d-test"><span class="name">test</span>
+      <ul role="group">
+        <li role="treeitem" aria-expanded="false" class="dir" sid="d-test-components"><span class="name">components</span>
+          <ul role="group" hidden>
+            <li role="treeitem" class="file" sid="f-test-index"><span class="name">index.ts</span></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li role="treeitem" class="file" sid="f-pkg"><span class="name">package.json</span></li>
+  </ul>
+</nav>
+
+=== base: startup-org-chart
+context: Org chart page of a small company rendered as nested lists, where two engineering managers lead teams with the same job titles.
+tags: tree, nested-lists, deep-nesting, compact, identical-text
+
+--- before
+<div class="org"><ul class="org__level"><li class="org__node" sid="o-ceo"><div class="person"><strong>Hana Sato</strong><span>Chief Executive Officer</span></div><ul class="org__level"><li class="org__node" sid="o-cto"><div class="person"><strong>Rafael Mendes</strong><span>Chief Technology Officer</span></div><ul class="org__level"><li class="org__node" sid="o-em-platform"><div class="person"><strong>Lena Fischer</strong><span>Engineering Manager</span></div><ul class="org__level"><li class="org__node" sid="o-kwame"><div class="person"><strong>Kwame Boateng</strong><span>Software Engineer</span></div></li><li class="org__node" sid="o-sofia"><div class="person"><strong>Sofia Russo</strong><span>Software Engineer</span></div></li></ul></li><li class="org__node" sid="o-em-mobile"><div class="person"><strong>Arjun Mehta</strong><span>Engineering Manager</span></div><ul class="org__level"><li class="org__node" sid="o-yuki"><div class="person"><strong>Yuki Tanaka</strong><span>Software Engineer</span></div></li></ul></li></ul></li><li class="org__node" sid="o-coo"><div class="person"><strong>Grace Liu</strong><span>Chief Operating Officer</span></div><ul class="org__level"><li class="org__node" sid="o-tomas"><div class="person"><strong>Tomas Novak</strong><span>Operations Lead</span></div></li></ul></li></ul></li></ul></div>
+
+--- edit: move-yuki-to-platform-team
+kind: move-cross-parent
+actor: user
+note: HR drags Yuki Tanaka from Arjun's team to the end of Lena's team, and the app removes Arjun's now-empty list.
+---
+<div class="org"><ul class="org__level"><li class="org__node" sid="o-ceo"><div class="person"><strong>Hana Sato</strong><span>Chief Executive Officer</span></div><ul class="org__level"><li class="org__node" sid="o-cto"><div class="person"><strong>Rafael Mendes</strong><span>Chief Technology Officer</span></div><ul class="org__level"><li class="org__node" sid="o-em-platform"><div class="person"><strong>Lena Fischer</strong><span>Engineering Manager</span></div><ul class="org__level"><li class="org__node" sid="o-kwame"><div class="person"><strong>Kwame Boateng</strong><span>Software Engineer</span></div></li><li class="org__node" sid="o-sofia"><div class="person"><strong>Sofia Russo</strong><span>Software Engineer</span></div></li><li class="org__node" sid="o-yuki"><div class="person"><strong>Yuki Tanaka</strong><span>Software Engineer</span></div></li></ul></li><li class="org__node" sid="o-em-mobile"><div class="person"><strong>Arjun Mehta</strong><span>Engineering Manager</span></div></li></ul></li><li class="org__node" sid="o-coo"><div class="person"><strong>Grace Liu</strong><span>Chief Operating Officer</span></div><ul class="org__level"><li class="org__node" sid="o-tomas"><div class="person"><strong>Tomas Novak</strong><span>Operations Lead</span></div></li></ul></li></ul></li></ul></div>
+
+--- edit: arjun-leaves-reports-move-up
+kind: unwrap, delete-element, move-cross-parent
+actor: user
+note: Another HR user removes Arjun Mehta; the app moves his only report, Yuki, up to report directly to the CTO.
+---
+<div class="org"><ul class="org__level"><li class="org__node" sid="o-ceo"><div class="person"><strong>Hana Sato</strong><span>Chief Executive Officer</span></div><ul class="org__level"><li class="org__node" sid="o-cto"><div class="person"><strong>Rafael Mendes</strong><span>Chief Technology Officer</span></div><ul class="org__level"><li class="org__node" sid="o-em-platform"><div class="person"><strong>Lena Fischer</strong><span>Engineering Manager</span></div><ul class="org__level"><li class="org__node" sid="o-kwame"><div class="person"><strong>Kwame Boateng</strong><span>Software Engineer</span></div></li><li class="org__node" sid="o-sofia"><div class="person"><strong>Sofia Russo</strong><span>Software Engineer</span></div></li></ul></li><li class="org__node" sid="o-yuki"><div class="person"><strong>Yuki Tanaka</strong><span>Software Engineer</span></div></li></ul></li><li class="org__node" sid="o-coo"><div class="person"><strong>Grace Liu</strong><span>Chief Operating Officer</span></div><ul class="org__level"><li class="org__node" sid="o-tomas"><div class="person"><strong>Tomas Novak</strong><span>Operations Lead</span></div></li></ul></li></ul></li></ul></div>
+
+--- edit: promote-sofia
+kind: text-insert
+actor: user
+note: Edits Sofia Russo's title to Senior Software Engineer.
+---
+<div class="org"><ul class="org__level"><li class="org__node" sid="o-ceo"><div class="person"><strong>Hana Sato</strong><span>Chief Executive Officer</span></div><ul class="org__level"><li class="org__node" sid="o-cto"><div class="person"><strong>Rafael Mendes</strong><span>Chief Technology Officer</span></div><ul class="org__level"><li class="org__node" sid="o-em-platform"><div class="person"><strong>Lena Fischer</strong><span>Engineering Manager</span></div><ul class="org__level"><li class="org__node" sid="o-kwame"><div class="person"><strong>Kwame Boateng</strong><span>Software Engineer</span></div></li><li class="org__node" sid="o-sofia"><div class="person"><strong>Sofia Russo</strong><span>Senior Software Engineer</span></div></li></ul></li><li class="org__node" sid="o-em-mobile"><div class="person"><strong>Arjun Mehta</strong><span>Engineering Manager</span></div><ul class="org__level"><li class="org__node" sid="o-yuki"><div class="person"><strong>Yuki Tanaka</strong><span>Software Engineer</span></div></li></ul></li></ul></li><li class="org__node" sid="o-coo"><div class="person"><strong>Grace Liu</strong><span>Chief Operating Officer</span></div><ul class="org__level"><li class="org__node" sid="o-tomas"><div class="person"><strong>Tomas Novak</strong><span>Operations Lead</span></div></li></ul></li></ul></li></ul></div>
+
+--- edit: add-priya-under-tomas
+kind: insert-element
+actor: user
+note: Adds a new hire, Priya Raman, under Tomas Novak, who had no reports, so a new nested list appears.
+---
+<div class="org"><ul class="org__level"><li class="org__node" sid="o-ceo"><div class="person"><strong>Hana Sato</strong><span>Chief Executive Officer</span></div><ul class="org__level"><li class="org__node" sid="o-cto"><div class="person"><strong>Rafael Mendes</strong><span>Chief Technology Officer</span></div><ul class="org__level"><li class="org__node" sid="o-em-platform"><div class="person"><strong>Lena Fischer</strong><span>Engineering Manager</span></div><ul class="org__level"><li class="org__node" sid="o-kwame"><div class="person"><strong>Kwame Boateng</strong><span>Software Engineer</span></div></li><li class="org__node" sid="o-sofia"><div class="person"><strong>Sofia Russo</strong><span>Software Engineer</span></div></li></ul></li><li class="org__node" sid="o-em-mobile"><div class="person"><strong>Arjun Mehta</strong><span>Engineering Manager</span></div><ul class="org__level"><li class="org__node" sid="o-yuki"><div class="person"><strong>Yuki Tanaka</strong><span>Software Engineer</span></div></li></ul></li></ul></li><li class="org__node" sid="o-coo"><div class="person"><strong>Grace Liu</strong><span>Chief Operating Officer</span></div><ul class="org__level"><li class="org__node" sid="o-tomas"><div class="person"><strong>Tomas Novak</strong><span>Operations Lead</span></div><ul class="org__level"><li class="org__node" sid="o-priya"><div class="person"><strong>Priya Raman</strong><span>Operations Analyst</span></div></li></ul></li></ul></li></ul></li></ul></div>
+
+--- edit: agent-semantic-reindent
+kind: retag, attr-change, reformat
+actor: agent
+note: An agent pretty-prints the chart, renames org__level to org-chart__children, and turns every person div into an article.
+---
+<div class="org">
+  <ul class="org-chart__children">
+    <li class="org__node" sid="o-ceo">
+      <article class="person"><strong>Hana Sato</strong><span>Chief Executive Officer</span></article>
+      <ul class="org-chart__children">
+        <li class="org__node" sid="o-cto">
+          <article class="person"><strong>Rafael Mendes</strong><span>Chief Technology Officer</span></article>
+          <ul class="org-chart__children">
+            <li class="org__node" sid="o-em-platform">
+              <article class="person"><strong>Lena Fischer</strong><span>Engineering Manager</span></article>
+              <ul class="org-chart__children">
+                <li class="org__node" sid="o-kwame">
+                  <article class="person"><strong>Kwame Boateng</strong><span>Software Engineer</span></article>
+                </li>
+                <li class="org__node" sid="o-sofia">
+                  <article class="person"><strong>Sofia Russo</strong><span>Software Engineer</span></article>
+                </li>
+              </ul>
+            </li>
+            <li class="org__node" sid="o-em-mobile">
+              <article class="person"><strong>Arjun Mehta</strong><span>Engineering Manager</span></article>
+              <ul class="org-chart__children">
+                <li class="org__node" sid="o-yuki">
+                  <article class="person"><strong>Yuki Tanaka</strong><span>Software Engineer</span></article>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li class="org__node" sid="o-coo">
+          <article class="person"><strong>Grace Liu</strong><span>Chief Operating Officer</span></article>
+          <ul class="org-chart__children">
+            <li class="org__node" sid="o-tomas">
+              <article class="person"><strong>Tomas Novak</strong><span>Operations Lead</span></article>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+--- edit: search-highlights-engineer
+kind: format-inline
+actor: user
+note: Types "Engineer" in the search box; the script wraps every match in the job titles in a mark element.
+---
+<div class="org"><ul class="org__level"><li class="org__node" sid="o-ceo"><div class="person"><strong>Hana Sato</strong><span>Chief Executive Officer</span></div><ul class="org__level"><li class="org__node" sid="o-cto"><div class="person"><strong>Rafael Mendes</strong><span>Chief Technology Officer</span></div><ul class="org__level"><li class="org__node" sid="o-em-platform"><div class="person"><strong>Lena Fischer</strong><span><mark>Engineer</mark>ing Manager</span></div><ul class="org__level"><li class="org__node" sid="o-kwame"><div class="person"><strong>Kwame Boateng</strong><span>Software <mark>Engineer</mark></span></div></li><li class="org__node" sid="o-sofia"><div class="person"><strong>Sofia Russo</strong><span>Software <mark>Engineer</mark></span></div></li></ul></li><li class="org__node" sid="o-em-mobile"><div class="person"><strong>Arjun Mehta</strong><span><mark>Engineer</mark>ing Manager</span></div><ul class="org__level"><li class="org__node" sid="o-yuki"><div class="person"><strong>Yuki Tanaka</strong><span>Software <mark>Engineer</mark></span></div></li></ul></li></ul></li><li class="org__node" sid="o-coo"><div class="person"><strong>Grace Liu</strong><span>Chief Operating Officer</span></div><ul class="org__level"><li class="org__node" sid="o-tomas"><div class="person"><strong>Tomas Novak</strong><span>Operations Lead</span></div></li></ul></li></ul></li></ul></div>
+
+--- both: promote-sofia + add-priya-under-tomas
+<div class="org"><ul class="org__level"><li class="org__node" sid="o-ceo"><div class="person"><strong>Hana Sato</strong><span>Chief Executive Officer</span></div><ul class="org__level"><li class="org__node" sid="o-cto"><div class="person"><strong>Rafael Mendes</strong><span>Chief Technology Officer</span></div><ul class="org__level"><li class="org__node" sid="o-em-platform"><div class="person"><strong>Lena Fischer</strong><span>Engineering Manager</span></div><ul class="org__level"><li class="org__node" sid="o-kwame"><div class="person"><strong>Kwame Boateng</strong><span>Software Engineer</span></div></li><li class="org__node" sid="o-sofia"><div class="person"><strong>Sofia Russo</strong><span>Senior Software Engineer</span></div></li></ul></li><li class="org__node" sid="o-em-mobile"><div class="person"><strong>Arjun Mehta</strong><span>Engineering Manager</span></div><ul class="org__level"><li class="org__node" sid="o-yuki"><div class="person"><strong>Yuki Tanaka</strong><span>Software Engineer</span></div></li></ul></li></ul></li><li class="org__node" sid="o-coo"><div class="person"><strong>Grace Liu</strong><span>Chief Operating Officer</span></div><ul class="org__level"><li class="org__node" sid="o-tomas"><div class="person"><strong>Tomas Novak</strong><span>Operations Lead</span></div><ul class="org__level"><li class="org__node" sid="o-priya"><div class="person"><strong>Priya Raman</strong><span>Operations Analyst</span></div></li></ul></li></ul></li></ul></li></ul></div>
+
+=== base: garden-shop-category-tree
+context: Category sidebar of a garden shop: Seeds and Plants each contain Vegetables, Tomatoes and Herbs, and every category shows a product count rolled up from its children.
+tags: tree, nested-lists, deep-nesting, identical-text, derived-counts, has-ids, pretty-printed
+
+--- before
+<aside class="categories">
+  <h3>Shop by category</h3>
+  <ul class="cat-tree">
+    <li class="cat" id="cat-seeds" sid="c-seeds">
+      <a href="/c/seeds">Seeds <span class="n">(58)</span></a>
+      <ul class="cat-tree__sub">
+        <li class="cat" sid="c-seeds-veg">
+          <a href="/c/seeds/vegetables">Vegetables <span class="n">(34)</span></a>
+          <ul class="cat-tree__sub">
+            <li class="cat" sid="c-seeds-tom"><a href="/c/seeds/vegetables/tomatoes">Tomatoes <span class="n">(12)</span></a></li>
+            <li class="cat" sid="c-seeds-pep"><a href="/c/seeds/vegetables/peppers">Peppers <span class="n">(22)</span></a></li>
+          </ul>
+        </li>
+        <li class="cat" sid="c-seeds-herbs"><a href="/c/seeds/herbs">Herbs <span class="n">(24)</span></a></li>
+      </ul>
+    </li>
+    <li class="cat" id="cat-plants" sid="c-plants">
+      <a href="/c/plants">Plants <span class="n">(19)</span></a>
+      <ul class="cat-tree__sub">
+        <li class="cat" sid="c-plants-veg">
+          <a href="/c/plants/vegetables">Vegetables <span class="n">(11)</span></a>
+          <ul class="cat-tree__sub">
+            <li class="cat" sid="c-plants-tom"><a href="/c/plants/vegetables/tomatoes">Tomatoes <span class="n">(11)</span></a></li>
+          </ul>
+        </li>
+        <li class="cat" sid="c-plants-herbs"><a href="/c/plants/herbs">Herbs <span class="n">(8)</span></a></li>
+      </ul>
+    </li>
+  </ul>
+</aside>
+
+--- edit: move-peppers-to-plants
+kind: move-cross-parent, text-edit, attr-change
+actor: user
+note: The shop admin drags Peppers from Seeds > Vegetables to Plants > Vegetables (same name, other branch); the link path and four counts change.
+---
+<aside class="categories">
+  <h3>Shop by category</h3>
+  <ul class="cat-tree">
+    <li class="cat" id="cat-seeds" sid="c-seeds">
+      <a href="/c/seeds">Seeds <span class="n">(36)</span></a>
+      <ul class="cat-tree__sub">
+        <li class="cat" sid="c-seeds-veg">
+          <a href="/c/seeds/vegetables">Vegetables <span class="n">(12)</span></a>
+          <ul class="cat-tree__sub">
+            <li class="cat" sid="c-seeds-tom"><a href="/c/seeds/vegetables/tomatoes">Tomatoes <span class="n">(12)</span></a></li>
+          </ul>
+        </li>
+        <li class="cat" sid="c-seeds-herbs"><a href="/c/seeds/herbs">Herbs <span class="n">(24)</span></a></li>
+      </ul>
+    </li>
+    <li class="cat" id="cat-plants" sid="c-plants">
+      <a href="/c/plants">Plants <span class="n">(41)</span></a>
+      <ul class="cat-tree__sub">
+        <li class="cat" sid="c-plants-veg">
+          <a href="/c/plants/vegetables">Vegetables <span class="n">(33)</span></a>
+          <ul class="cat-tree__sub">
+            <li class="cat" sid="c-plants-tom"><a href="/c/plants/vegetables/tomatoes">Tomatoes <span class="n">(11)</span></a></li>
+            <li class="cat" sid="c-seeds-pep"><a href="/c/plants/vegetables/peppers">Peppers <span class="n">(22)</span></a></li>
+          </ul>
+        </li>
+        <li class="cat" sid="c-plants-herbs"><a href="/c/plants/herbs">Herbs <span class="n">(8)</span></a></li>
+      </ul>
+    </li>
+  </ul>
+</aside>
+
+--- edit: rename-plant-tomatoes
+kind: text-edit, attr-change
+actor: user
+note: Renames Plants > Vegetables > Tomatoes to "Tomato plants", which also changes its link.
+---
+<aside class="categories">
+  <h3>Shop by category</h3>
+  <ul class="cat-tree">
+    <li class="cat" id="cat-seeds" sid="c-seeds">
+      <a href="/c/seeds">Seeds <span class="n">(58)</span></a>
+      <ul class="cat-tree__sub">
+        <li class="cat" sid="c-seeds-veg">
+          <a href="/c/seeds/vegetables">Vegetables <span class="n">(34)</span></a>
+          <ul class="cat-tree__sub">
+            <li class="cat" sid="c-seeds-tom"><a href="/c/seeds/vegetables/tomatoes">Tomatoes <span class="n">(12)</span></a></li>
+            <li class="cat" sid="c-seeds-pep"><a href="/c/seeds/vegetables/peppers">Peppers <span class="n">(22)</span></a></li>
+          </ul>
+        </li>
+        <li class="cat" sid="c-seeds-herbs"><a href="/c/seeds/herbs">Herbs <span class="n">(24)</span></a></li>
+      </ul>
+    </li>
+    <li class="cat" id="cat-plants" sid="c-plants">
+      <a href="/c/plants">Plants <span class="n">(19)</span></a>
+      <ul class="cat-tree__sub">
+        <li class="cat" sid="c-plants-veg">
+          <a href="/c/plants/vegetables">Vegetables <span class="n">(11)</span></a>
+          <ul class="cat-tree__sub">
+            <li class="cat" sid="c-plants-tom"><a href="/c/plants/vegetables/tomato-plants">Tomato plants <span class="n">(11)</span></a></li>
+          </ul>
+        </li>
+        <li class="cat" sid="c-plants-herbs"><a href="/c/plants/herbs">Herbs <span class="n">(8)</span></a></li>
+      </ul>
+    </li>
+  </ul>
+</aside>
+
+--- edit: nightly-count-refresh
+kind: text-edit
+actor: app
+note: The nightly stock job updates the counts: tomato seeds 12 to 10, plant herbs 8 to 9, and every parent total above them.
+---
+<aside class="categories">
+  <h3>Shop by category</h3>
+  <ul class="cat-tree">
+    <li class="cat" id="cat-seeds" sid="c-seeds">
+      <a href="/c/seeds">Seeds <span class="n">(56)</span></a>
+      <ul class="cat-tree__sub">
+        <li class="cat" sid="c-seeds-veg">
+          <a href="/c/seeds/vegetables">Vegetables <span class="n">(32)</span></a>
+          <ul class="cat-tree__sub">
+            <li class="cat" sid="c-seeds-tom"><a href="/c/seeds/vegetables/tomatoes">Tomatoes <span class="n">(10)</span></a></li>
+            <li class="cat" sid="c-seeds-pep"><a href="/c/seeds/vegetables/peppers">Peppers <span class="n">(22)</span></a></li>
+          </ul>
+        </li>
+        <li class="cat" sid="c-seeds-herbs"><a href="/c/seeds/herbs">Herbs <span class="n">(24)</span></a></li>
+      </ul>
+    </li>
+    <li class="cat" id="cat-plants" sid="c-plants">
+      <a href="/c/plants">Plants <span class="n">(20)</span></a>
+      <ul class="cat-tree__sub">
+        <li class="cat" sid="c-plants-veg">
+          <a href="/c/plants/vegetables">Vegetables <span class="n">(11)</span></a>
+          <ul class="cat-tree__sub">
+            <li class="cat" sid="c-plants-tom"><a href="/c/plants/vegetables/tomatoes">Tomatoes <span class="n">(11)</span></a></li>
+          </ul>
+        </li>
+        <li class="cat" sid="c-plants-herbs"><a href="/c/plants/herbs">Herbs <span class="n">(9)</span></a></li>
+      </ul>
+    </li>
+  </ul>
+</aside>
+
+--- edit: collapse-seeds
+kind: class-toggle, attr-change
+actor: user
+note: Collapses Seeds; the script adds is-collapsed to it and hides its sublist.
+---
+<aside class="categories">
+  <h3>Shop by category</h3>
+  <ul class="cat-tree">
+    <li class="cat is-collapsed" id="cat-seeds" sid="c-seeds">
+      <a href="/c/seeds">Seeds <span class="n">(58)</span></a>
+      <ul class="cat-tree__sub" hidden>
+        <li class="cat" sid="c-seeds-veg">
+          <a href="/c/seeds/vegetables">Vegetables <span class="n">(34)</span></a>
+          <ul class="cat-tree__sub">
+            <li class="cat" sid="c-seeds-tom"><a href="/c/seeds/vegetables/tomatoes">Tomatoes <span class="n">(12)</span></a></li>
+            <li class="cat" sid="c-seeds-pep"><a href="/c/seeds/vegetables/peppers">Peppers <span class="n">(22)</span></a></li>
+          </ul>
+        </li>
+        <li class="cat" sid="c-seeds-herbs"><a href="/c/seeds/herbs">Herbs <span class="n">(24)</span></a></li>
+      </ul>
+    </li>
+    <li class="cat" id="cat-plants" sid="c-plants">
+      <a href="/c/plants">Plants <span class="n">(19)</span></a>
+      <ul class="cat-tree__sub">
+        <li class="cat" sid="c-plants-veg">
+          <a href="/c/plants/vegetables">Vegetables <span class="n">(11)</span></a>
+          <ul class="cat-tree__sub">
+            <li class="cat" sid="c-plants-tom"><a href="/c/plants/vegetables/tomatoes">Tomatoes <span class="n">(11)</span></a></li>
+          </ul>
+        </li>
+        <li class="cat" sid="c-plants-herbs"><a href="/c/plants/herbs">Herbs <span class="n">(8)</span></a></li>
+      </ul>
+    </li>
+  </ul>
+</aside>
+
+--- edit: agent-adds-fruit-branch
+kind: insert-element, text-edit
+actor: agent
+note: An agent adds a Fruit category with Strawberries under Plants and updates the Plants count.
+---
+<aside class="categories">
+  <h3>Shop by category</h3>
+  <ul class="cat-tree">
+    <li class="cat" id="cat-seeds" sid="c-seeds">
+      <a href="/c/seeds">Seeds <span class="n">(58)</span></a>
+      <ul class="cat-tree__sub">
+        <li class="cat" sid="c-seeds-veg">
+          <a href="/c/seeds/vegetables">Vegetables <span class="n">(34)</span></a>
+          <ul class="cat-tree__sub">
+            <li class="cat" sid="c-seeds-tom"><a href="/c/seeds/vegetables/tomatoes">Tomatoes <span class="n">(12)</span></a></li>
+            <li class="cat" sid="c-seeds-pep"><a href="/c/seeds/vegetables/peppers">Peppers <span class="n">(22)</span></a></li>
+          </ul>
+        </li>
+        <li class="cat" sid="c-seeds-herbs"><a href="/c/seeds/herbs">Herbs <span class="n">(24)</span></a></li>
+      </ul>
+    </li>
+    <li class="cat" id="cat-plants" sid="c-plants">
+      <a href="/c/plants">Plants <span class="n">(25)</span></a>
+      <ul class="cat-tree__sub">
+        <li class="cat" sid="c-plants-veg">
+          <a href="/c/plants/vegetables">Vegetables <span class="n">(11)</span></a>
+          <ul class="cat-tree__sub">
+            <li class="cat" sid="c-plants-tom"><a href="/c/plants/vegetables/tomatoes">Tomatoes <span class="n">(11)</span></a></li>
+          </ul>
+        </li>
+        <li class="cat" sid="c-plants-herbs"><a href="/c/plants/herbs">Herbs <span class="n">(8)</span></a></li>
+        <li class="cat" sid="c-plants-fruit">
+          <a href="/c/plants/fruit">Fruit <span class="n">(6)</span></a>
+          <ul class="cat-tree__sub">
+            <li class="cat" sid="c-plants-straw"><a href="/c/plants/fruit/strawberries">Strawberries <span class="n">(6)</span></a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</aside>
+
+--- edit: editor-sorts-alphabetically
+kind: reorder
+actor: editor
+note: A developer sorts every level of the category list alphabetically in the source: Plants moves above Seeds, Herbs above Vegetables in both branches, and Peppers above Tomatoes.
+---
+<aside class="categories">
+  <h3>Shop by category</h3>
+  <ul class="cat-tree">
+    <li class="cat" id="cat-plants" sid="c-plants">
+      <a href="/c/plants">Plants <span class="n">(19)</span></a>
+      <ul class="cat-tree__sub">
+        <li class="cat" sid="c-plants-herbs"><a href="/c/plants/herbs">Herbs <span class="n">(8)</span></a></li>
+        <li class="cat" sid="c-plants-veg">
+          <a href="/c/plants/vegetables">Vegetables <span class="n">(11)</span></a>
+          <ul class="cat-tree__sub">
+            <li class="cat" sid="c-plants-tom"><a href="/c/plants/vegetables/tomatoes">Tomatoes <span class="n">(11)</span></a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li class="cat" id="cat-seeds" sid="c-seeds">
+      <a href="/c/seeds">Seeds <span class="n">(58)</span></a>
+      <ul class="cat-tree__sub">
+        <li class="cat" sid="c-seeds-herbs"><a href="/c/seeds/herbs">Herbs <span class="n">(24)</span></a></li>
+        <li class="cat" sid="c-seeds-veg">
+          <a href="/c/seeds/vegetables">Vegetables <span class="n">(34)</span></a>
+          <ul class="cat-tree__sub">
+            <li class="cat" sid="c-seeds-pep"><a href="/c/seeds/vegetables/peppers">Peppers <span class="n">(22)</span></a></li>
+            <li class="cat" sid="c-seeds-tom"><a href="/c/seeds/vegetables/tomatoes">Tomatoes <span class="n">(12)</span></a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</aside>
+
+--- both: rename-plant-tomatoes + collapse-seeds
+<aside class="categories">
+  <h3>Shop by category</h3>
+  <ul class="cat-tree">
+    <li class="cat is-collapsed" id="cat-seeds" sid="c-seeds">
+      <a href="/c/seeds">Seeds <span class="n">(58)</span></a>
+      <ul class="cat-tree__sub" hidden>
+        <li class="cat" sid="c-seeds-veg">
+          <a href="/c/seeds/vegetables">Vegetables <span class="n">(34)</span></a>
+          <ul class="cat-tree__sub">
+            <li class="cat" sid="c-seeds-tom"><a href="/c/seeds/vegetables/tomatoes">Tomatoes <span class="n">(12)</span></a></li>
+            <li class="cat" sid="c-seeds-pep"><a href="/c/seeds/vegetables/peppers">Peppers <span class="n">(22)</span></a></li>
+          </ul>
+        </li>
+        <li class="cat" sid="c-seeds-herbs"><a href="/c/seeds/herbs">Herbs <span class="n">(24)</span></a></li>
+      </ul>
+    </li>
+    <li class="cat" id="cat-plants" sid="c-plants">
+      <a href="/c/plants">Plants <span class="n">(19)</span></a>
+      <ul class="cat-tree__sub">
+        <li class="cat" sid="c-plants-veg">
+          <a href="/c/plants/vegetables">Vegetables <span class="n">(11)</span></a>
+          <ul class="cat-tree__sub">
+            <li class="cat" sid="c-plants-tom"><a href="/c/plants/vegetables/tomato-plants">Tomato plants <span class="n">(11)</span></a></li>
+          </ul>
+        </li>
+        <li class="cat" sid="c-plants-herbs"><a href="/c/plants/herbs">Herbs <span class="n">(8)</span></a></li>
+      </ul>
+    </li>
+  </ul>
+</aside>
+
+=== base: trip-outliner-repeated-headings
+context: A personal outliner note edited in a contenteditable div: nested bullets where the bullet "Questions" appears under four different parents.
+tags: tree, nested-lists, contenteditable, identical-text, compact, splits-and-joins
+
+--- before
+<div class="outline" contenteditable="true" spellcheck="false">
+<ul><li sid="n-trip">Trip to Lisbon<ul><li sid="n-flights">Flights<ul><li sid="n-fl-q">Questions</li><li sid="n-fl-book">Book TAP 1427, aisle seat</li></ul></li><li sid="n-hotel">Hotel<ul><li sid="n-ho-q">Questions</li><li sid="n-ho-opt">Alfama guesthouse or Príncipe Real flat</li></ul></li><li sid="n-packing">Packing<ul><li sid="n-pk-adapter">Plug adapter (type F)</li><li sid="n-pk-q">Questions</li></ul></li></ul></li>
+<li sid="n-work">Work<ul><li sid="n-wk-q">Questions</li><li sid="n-wk-deck">Q3 review deck due Friday</li></ul></li></ul>
+</div>
+
+--- edit: tab-indents-hotel-option
+kind: move-cross-parent
+actor: user
+note: Presses Tab on the hotel options bullet, which nests it under the Hotel "Questions" bullet just above it.
+---
+<div class="outline" contenteditable="true" spellcheck="false">
+<ul><li sid="n-trip">Trip to Lisbon<ul><li sid="n-flights">Flights<ul><li sid="n-fl-q">Questions</li><li sid="n-fl-book">Book TAP 1427, aisle seat</li></ul></li><li sid="n-hotel">Hotel<ul><li sid="n-ho-q">Questions<ul><li sid="n-ho-opt">Alfama guesthouse or Príncipe Real flat</li></ul></li></ul></li><li sid="n-packing">Packing<ul><li sid="n-pk-adapter">Plug adapter (type F)</li><li sid="n-pk-q">Questions</li></ul></li></ul></li>
+<li sid="n-work">Work<ul><li sid="n-wk-q">Questions</li><li sid="n-wk-deck">Q3 review deck due Friday</li></ul></li></ul>
+</div>
+
+--- edit: enter-splits-hotel-option
+kind: split-block
+actor: user
+note: Puts the caret after "or " in the hotel options bullet and presses Enter; the browser splits the item and keeps the trailing space as a non-breaking space.
+---
+<div class="outline" contenteditable="true" spellcheck="false">
+<ul><li sid="n-trip">Trip to Lisbon<ul><li sid="n-flights">Flights<ul><li sid="n-fl-q">Questions</li><li sid="n-fl-book">Book TAP 1427, aisle seat</li></ul></li><li sid="n-hotel">Hotel<ul><li sid="n-ho-q">Questions</li><li sid="n-ho-opt">Alfama guesthouse or&nbsp;</li><li sid="n-ho-opt-2">Príncipe Real flat</li></ul></li><li sid="n-packing">Packing<ul><li sid="n-pk-adapter">Plug adapter (type F)</li><li sid="n-pk-q">Questions</li></ul></li></ul></li>
+<li sid="n-work">Work<ul><li sid="n-wk-q">Questions</li><li sid="n-wk-deck">Q3 review deck due Friday</li></ul></li></ul>
+</div>
+
+--- edit: backspace-joins-packing-questions
+kind: join-block
+actor: user
+note: Presses Backspace at the start of the Packing "Questions" bullet, which joins its text onto the end of the plug adapter bullet.
+---
+<div class="outline" contenteditable="true" spellcheck="false">
+<ul><li sid="n-trip">Trip to Lisbon<ul><li sid="n-flights">Flights<ul><li sid="n-fl-q">Questions</li><li sid="n-fl-book">Book TAP 1427, aisle seat</li></ul></li><li sid="n-hotel">Hotel<ul><li sid="n-ho-q">Questions</li><li sid="n-ho-opt">Alfama guesthouse or Príncipe Real flat</li></ul></li><li sid="n-packing">Packing<ul><li sid="n-pk-adapter">Plug adapter (type F)Questions</li></ul></li></ul></li>
+<li sid="n-work">Work<ul><li sid="n-wk-q">Questions</li><li sid="n-wk-deck">Q3 review deck due Friday</li></ul></li></ul>
+</div>
+
+--- edit: type-into-work-questions
+kind: text-insert
+actor: user
+note: Types " for Marta" at the end of the "Questions" bullet under Work, the fourth of the identical bullets.
+---
+<div class="outline" contenteditable="true" spellcheck="false">
+<ul><li sid="n-trip">Trip to Lisbon<ul><li sid="n-flights">Flights<ul><li sid="n-fl-q">Questions</li><li sid="n-fl-book">Book TAP 1427, aisle seat</li></ul></li><li sid="n-hotel">Hotel<ul><li sid="n-ho-q">Questions</li><li sid="n-ho-opt">Alfama guesthouse or Príncipe Real flat</li></ul></li><li sid="n-packing">Packing<ul><li sid="n-pk-adapter">Plug adapter (type F)</li><li sid="n-pk-q">Questions</li></ul></li></ul></li>
+<li sid="n-work">Work<ul><li sid="n-wk-q">Questions for Marta</li><li sid="n-wk-deck">Q3 review deck due Friday</li></ul></li></ul>
+</div>
+
+--- edit: agent-pretty-prints-with-classes
+kind: reformat, attr-change
+actor: agent
+note: An agent rewrites the note source with one bullet per line and adds class="node" to every list item.
+---
+<div class="outline" contenteditable="true" spellcheck="false">
+  <ul>
+    <li class="node" sid="n-trip">
+      Trip to Lisbon
+      <ul>
+        <li class="node" sid="n-flights">
+          Flights
+          <ul>
+            <li class="node" sid="n-fl-q">Questions</li>
+            <li class="node" sid="n-fl-book">Book TAP 1427, aisle seat</li>
+          </ul>
+        </li>
+        <li class="node" sid="n-hotel">
+          Hotel
+          <ul>
+            <li class="node" sid="n-ho-q">Questions</li>
+            <li class="node" sid="n-ho-opt">Alfama guesthouse or Príncipe Real flat</li>
+          </ul>
+        </li>
+        <li class="node" sid="n-packing">
+          Packing
+          <ul>
+            <li class="node" sid="n-pk-adapter">Plug adapter (type F)</li>
+            <li class="node" sid="n-pk-q">Questions</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li class="node" sid="n-work">
+      Work
+      <ul>
+        <li class="node" sid="n-wk-q">Questions</li>
+        <li class="node" sid="n-wk-deck">Q3 review deck due Friday</li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+--- edit: collapse-trip
+kind: class-toggle
+actor: user
+note: Clicks the bullet of "Trip to Lisbon" to collapse it, which adds a collapsed class to that item.
+---
+<div class="outline" contenteditable="true" spellcheck="false">
+<ul><li class="collapsed" sid="n-trip">Trip to Lisbon<ul><li sid="n-flights">Flights<ul><li sid="n-fl-q">Questions</li><li sid="n-fl-book">Book TAP 1427, aisle seat</li></ul></li><li sid="n-hotel">Hotel<ul><li sid="n-ho-q">Questions</li><li sid="n-ho-opt">Alfama guesthouse or Príncipe Real flat</li></ul></li><li sid="n-packing">Packing<ul><li sid="n-pk-adapter">Plug adapter (type F)</li><li sid="n-pk-q">Questions</li></ul></li></ul></li>
+<li sid="n-work">Work<ul><li sid="n-wk-q">Questions</li><li sid="n-wk-deck">Q3 review deck due Friday</li></ul></li></ul>
+</div>
+
+--- both: type-into-work-questions + tab-indents-hotel-option
+<div class="outline" contenteditable="true" spellcheck="false">
+<ul><li sid="n-trip">Trip to Lisbon<ul><li sid="n-flights">Flights<ul><li sid="n-fl-q">Questions</li><li sid="n-fl-book">Book TAP 1427, aisle seat</li></ul></li><li sid="n-hotel">Hotel<ul><li sid="n-ho-q">Questions<ul><li sid="n-ho-opt">Alfama guesthouse or Príncipe Real flat</li></ul></li></ul></li><li sid="n-packing">Packing<ul><li sid="n-pk-adapter">Plug adapter (type F)</li><li sid="n-pk-q">Questions</li></ul></li></ul></li>
+<li sid="n-work">Work<ul><li sid="n-wk-q">Questions for Marta</li><li sid="n-wk-deck">Q3 review deck due Friday</li></ul></li></ul>
+</div>
+
+=== base: order-json-inspector
+context: A JSON inspector panel in an admin tool showing one order as nested details elements, where the keys "id" and "name" repeat at three levels and both items are the same product.
+tags: tree, deep-nesting, compact, hidden-state, details-open, identical-text
+
+--- before
+<div class="json-view"><details open sid="j-root"><summary>order <span class="type">{4}</span></summary><dl><div class="kv" sid="j-id"><dt>id</dt><dd class="num">88213</dd></div><div class="kv" sid="j-customer"><dt>customer</dt><dd><details open sid="j-cust"><summary><span class="type">{2}</span></summary><dl><div class="kv" sid="j-cust-id"><dt>id</dt><dd class="num">5120</dd></div><div class="kv" sid="j-cust-name"><dt>name</dt><dd class="str">"Ines Duarte"</dd></div></dl></details></dd></div><div class="kv" sid="j-items"><dt>items</dt><dd><details sid="j-items-arr"><summary><span class="type">[2]</span></summary><ol start="0"><li sid="j-item-0"><details open><summary><span class="type">{3}</span></summary><dl><div class="kv" sid="j-item-0-id"><dt>id</dt><dd class="num">301</dd></div><div class="kv" sid="j-item-0-name"><dt>name</dt><dd class="str">"Linen apron"</dd></div><div class="kv" sid="j-item-0-qty"><dt>qty</dt><dd class="num">1</dd></div></dl></details></li><li sid="j-item-1"><details open><summary><span class="type">{3}</span></summary><dl><div class="kv" sid="j-item-1-id"><dt>id</dt><dd class="num">302</dd></div><div class="kv" sid="j-item-1-name"><dt>name</dt><dd class="str">"Linen apron"</dd></div><div class="kv" sid="j-item-1-qty"><dt>qty</dt><dd class="num">2</dd></div></dl></details></li></ol></details></dd></div><div class="kv" sid="j-status"><dt>status</dt><dd class="str">"paid"</dd></div></dl></details></div>
+
+--- edit: expand-items
+kind: attr-change
+actor: user
+note: Clicks the items summary, which adds open to that details element.
+---
+<div class="json-view"><details open sid="j-root"><summary>order <span class="type">{4}</span></summary><dl><div class="kv" sid="j-id"><dt>id</dt><dd class="num">88213</dd></div><div class="kv" sid="j-customer"><dt>customer</dt><dd><details open sid="j-cust"><summary><span class="type">{2}</span></summary><dl><div class="kv" sid="j-cust-id"><dt>id</dt><dd class="num">5120</dd></div><div class="kv" sid="j-cust-name"><dt>name</dt><dd class="str">"Ines Duarte"</dd></div></dl></details></dd></div><div class="kv" sid="j-items"><dt>items</dt><dd><details open sid="j-items-arr"><summary><span class="type">[2]</span></summary><ol start="0"><li sid="j-item-0"><details open><summary><span class="type">{3}</span></summary><dl><div class="kv" sid="j-item-0-id"><dt>id</dt><dd class="num">301</dd></div><div class="kv" sid="j-item-0-name"><dt>name</dt><dd class="str">"Linen apron"</dd></div><div class="kv" sid="j-item-0-qty"><dt>qty</dt><dd class="num">1</dd></div></dl></details></li><li sid="j-item-1"><details open><summary><span class="type">{3}</span></summary><dl><div class="kv" sid="j-item-1-id"><dt>id</dt><dd class="num">302</dd></div><div class="kv" sid="j-item-1-name"><dt>name</dt><dd class="str">"Linen apron"</dd></div><div class="kv" sid="j-item-1-qty"><dt>qty</dt><dd class="num">2</dd></div></dl></details></li></ol></details></dd></div><div class="kv" sid="j-status"><dt>status</dt><dd class="str">"paid"</dd></div></dl></details></div>
+
+--- edit: collapse-customer
+kind: attr-change
+actor: user
+note: Clicks the customer summary, which removes open from that details element.
+---
+<div class="json-view"><details open sid="j-root"><summary>order <span class="type">{4}</span></summary><dl><div class="kv" sid="j-id"><dt>id</dt><dd class="num">88213</dd></div><div class="kv" sid="j-customer"><dt>customer</dt><dd><details sid="j-cust"><summary><span class="type">{2}</span></summary><dl><div class="kv" sid="j-cust-id"><dt>id</dt><dd class="num">5120</dd></div><div class="kv" sid="j-cust-name"><dt>name</dt><dd class="str">"Ines Duarte"</dd></div></dl></details></dd></div><div class="kv" sid="j-items"><dt>items</dt><dd><details sid="j-items-arr"><summary><span class="type">[2]</span></summary><ol start="0"><li sid="j-item-0"><details open><summary><span class="type">{3}</span></summary><dl><div class="kv" sid="j-item-0-id"><dt>id</dt><dd class="num">301</dd></div><div class="kv" sid="j-item-0-name"><dt>name</dt><dd class="str">"Linen apron"</dd></div><div class="kv" sid="j-item-0-qty"><dt>qty</dt><dd class="num">1</dd></div></dl></details></li><li sid="j-item-1"><details open><summary><span class="type">{3}</span></summary><dl><div class="kv" sid="j-item-1-id"><dt>id</dt><dd class="num">302</dd></div><div class="kv" sid="j-item-1-name"><dt>name</dt><dd class="str">"Linen apron"</dd></div><div class="kv" sid="j-item-1-qty"><dt>qty</dt><dd class="num">2</dd></div></dl></details></li></ol></details></dd></div><div class="kv" sid="j-status"><dt>status</dt><dd class="str">"paid"</dd></div></dl></details></div>
+
+--- edit: app-refetch-shipped
+kind: replace-subtree, text-edit
+actor: app
+note: The panel re-fetches the order and rebuilds the whole view from scratch: the status is now "shipped" and every details element is back to its default open state.
+---
+<div class="json-view"><details open sid="j-root"><summary>order <span class="type">{4}</span></summary><dl><div class="kv" sid="j-id"><dt>id</dt><dd class="num">88213</dd></div><div class="kv" sid="j-customer"><dt>customer</dt><dd><details open sid="j-cust"><summary><span class="type">{2}</span></summary><dl><div class="kv" sid="j-cust-id"><dt>id</dt><dd class="num">5120</dd></div><div class="kv" sid="j-cust-name"><dt>name</dt><dd class="str">"Ines Duarte"</dd></div></dl></details></dd></div><div class="kv" sid="j-items"><dt>items</dt><dd><details sid="j-items-arr"><summary><span class="type">[2]</span></summary><ol start="0"><li sid="j-item-0"><details open><summary><span class="type">{3}</span></summary><dl><div class="kv" sid="j-item-0-id"><dt>id</dt><dd class="num">301</dd></div><div class="kv" sid="j-item-0-name"><dt>name</dt><dd class="str">"Linen apron"</dd></div><div class="kv" sid="j-item-0-qty"><dt>qty</dt><dd class="num">1</dd></div></dl></details></li><li sid="j-item-1"><details open><summary><span class="type">{3}</span></summary><dl><div class="kv" sid="j-item-1-id"><dt>id</dt><dd class="num">302</dd></div><div class="kv" sid="j-item-1-name"><dt>name</dt><dd class="str">"Linen apron"</dd></div><div class="kv" sid="j-item-1-qty"><dt>qty</dt><dd class="num">2</dd></div></dl></details></li></ol></details></dd></div><div class="kv" sid="j-status"><dt>status</dt><dd class="str">"shipped"</dd></div></dl></details></div>
+
+--- edit: editor-pretty-print
+kind: reformat
+actor: editor
+note: A developer pastes the panel markup into a fixture file and formats it, one element per line.
+---
+<div class="json-view">
+  <details open sid="j-root">
+    <summary>order <span class="type">{4}</span></summary>
+    <dl>
+      <div class="kv" sid="j-id">
+        <dt>id</dt>
+        <dd class="num">88213</dd>
+      </div>
+      <div class="kv" sid="j-customer">
+        <dt>customer</dt>
+        <dd>
+          <details open sid="j-cust">
+            <summary><span class="type">{2}</span></summary>
+            <dl>
+              <div class="kv" sid="j-cust-id">
+                <dt>id</dt>
+                <dd class="num">5120</dd>
+              </div>
+              <div class="kv" sid="j-cust-name">
+                <dt>name</dt>
+                <dd class="str">"Ines Duarte"</dd>
+              </div>
+            </dl>
+          </details>
+        </dd>
+      </div>
+      <div class="kv" sid="j-items">
+        <dt>items</dt>
+        <dd>
+          <details sid="j-items-arr">
+            <summary><span class="type">[2]</span></summary>
+            <ol start="0">
+              <li sid="j-item-0">
+                <details open>
+                  <summary><span class="type">{3}</span></summary>
+                  <dl>
+                    <div class="kv" sid="j-item-0-id">
+                      <dt>id</dt>
+                      <dd class="num">301</dd>
+                    </div>
+                    <div class="kv" sid="j-item-0-name">
+                      <dt>name</dt>
+                      <dd class="str">"Linen apron"</dd>
+                    </div>
+                    <div class="kv" sid="j-item-0-qty">
+                      <dt>qty</dt>
+                      <dd class="num">1</dd>
+                    </div>
+                  </dl>
+                </details>
+              </li>
+              <li sid="j-item-1">
+                <details open>
+                  <summary><span class="type">{3}</span></summary>
+                  <dl>
+                    <div class="kv" sid="j-item-1-id">
+                      <dt>id</dt>
+                      <dd class="num">302</dd>
+                    </div>
+                    <div class="kv" sid="j-item-1-name">
+                      <dt>name</dt>
+                      <dd class="str">"Linen apron"</dd>
+                    </div>
+                    <div class="kv" sid="j-item-1-qty">
+                      <dt>qty</dt>
+                      <dd class="num">2</dd>
+                    </div>
+                  </dl>
+                </details>
+              </li>
+            </ol>
+          </details>
+        </dd>
+      </div>
+      <div class="kv" sid="j-status">
+        <dt>status</dt>
+        <dd class="str">"paid"</dd>
+      </div>
+    </dl>
+  </details>
+</div>
+
+--- edit: agent-adds-total-field
+kind: insert-element, text-edit
+actor: agent
+note: An agent adds a total field after items in the fixture and updates the key count in the root summary to {5}.
+---
+<div class="json-view"><details open sid="j-root"><summary>order <span class="type">{5}</span></summary><dl><div class="kv" sid="j-id"><dt>id</dt><dd class="num">88213</dd></div><div class="kv" sid="j-customer"><dt>customer</dt><dd><details open sid="j-cust"><summary><span class="type">{2}</span></summary><dl><div class="kv" sid="j-cust-id"><dt>id</dt><dd class="num">5120</dd></div><div class="kv" sid="j-cust-name"><dt>name</dt><dd class="str">"Ines Duarte"</dd></div></dl></details></dd></div><div class="kv" sid="j-items"><dt>items</dt><dd><details sid="j-items-arr"><summary><span class="type">[2]</span></summary><ol start="0"><li sid="j-item-0"><details open><summary><span class="type">{3}</span></summary><dl><div class="kv" sid="j-item-0-id"><dt>id</dt><dd class="num">301</dd></div><div class="kv" sid="j-item-0-name"><dt>name</dt><dd class="str">"Linen apron"</dd></div><div class="kv" sid="j-item-0-qty"><dt>qty</dt><dd class="num">1</dd></div></dl></details></li><li sid="j-item-1"><details open><summary><span class="type">{3}</span></summary><dl><div class="kv" sid="j-item-1-id"><dt>id</dt><dd class="num">302</dd></div><div class="kv" sid="j-item-1-name"><dt>name</dt><dd class="str">"Linen apron"</dd></div><div class="kv" sid="j-item-1-qty"><dt>qty</dt><dd class="num">2</dd></div></dl></details></li></ol></details></dd></div><div class="kv" sid="j-total"><dt>total</dt><dd class="num">54.00</dd></div><div class="kv" sid="j-status"><dt>status</dt><dd class="str">"paid"</dd></div></dl></details></div>
+
+--- edit: delete-second-item
+kind: delete-element, text-edit
+actor: user
+note: Deletes the second order item (the identical Linen apron with qty 2); the array summary shows [1].
+---
+<div class="json-view"><details open sid="j-root"><summary>order <span class="type">{4}</span></summary><dl><div class="kv" sid="j-id"><dt>id</dt><dd class="num">88213</dd></div><div class="kv" sid="j-customer"><dt>customer</dt><dd><details open sid="j-cust"><summary><span class="type">{2}</span></summary><dl><div class="kv" sid="j-cust-id"><dt>id</dt><dd class="num">5120</dd></div><div class="kv" sid="j-cust-name"><dt>name</dt><dd class="str">"Ines Duarte"</dd></div></dl></details></dd></div><div class="kv" sid="j-items"><dt>items</dt><dd><details sid="j-items-arr"><summary><span class="type">[1]</span></summary><ol start="0"><li sid="j-item-0"><details open><summary><span class="type">{3}</span></summary><dl><div class="kv" sid="j-item-0-id"><dt>id</dt><dd class="num">301</dd></div><div class="kv" sid="j-item-0-name"><dt>name</dt><dd class="str">"Linen apron"</dd></div><div class="kv" sid="j-item-0-qty"><dt>qty</dt><dd class="num">1</dd></div></dl></details></li></ol></details></dd></div><div class="kv" sid="j-status"><dt>status</dt><dd class="str">"paid"</dd></div></dl></details></div>
+
+--- both: collapse-customer + agent-adds-total-field
+<div class="json-view"><details open sid="j-root"><summary>order <span class="type">{5}</span></summary><dl><div class="kv" sid="j-id"><dt>id</dt><dd class="num">88213</dd></div><div class="kv" sid="j-customer"><dt>customer</dt><dd><details sid="j-cust"><summary><span class="type">{2}</span></summary><dl><div class="kv" sid="j-cust-id"><dt>id</dt><dd class="num">5120</dd></div><div class="kv" sid="j-cust-name"><dt>name</dt><dd class="str">"Ines Duarte"</dd></div></dl></details></dd></div><div class="kv" sid="j-items"><dt>items</dt><dd><details sid="j-items-arr"><summary><span class="type">[2]</span></summary><ol start="0"><li sid="j-item-0"><details open><summary><span class="type">{3}</span></summary><dl><div class="kv" sid="j-item-0-id"><dt>id</dt><dd class="num">301</dd></div><div class="kv" sid="j-item-0-name"><dt>name</dt><dd class="str">"Linen apron"</dd></div><div class="kv" sid="j-item-0-qty"><dt>qty</dt><dd class="num">1</dd></div></dl></details></li><li sid="j-item-1"><details open><summary><span class="type">{3}</span></summary><dl><div class="kv" sid="j-item-1-id"><dt>id</dt><dd class="num">302</dd></div><div class="kv" sid="j-item-1-name"><dt>name</dt><dd class="str">"Linen apron"</dd></div><div class="kv" sid="j-item-1-qty"><dt>qty</dt><dd class="num">2</dd></div></dl></details></li></ol></details></dd></div><div class="kv" sid="j-total"><dt>total</dt><dd class="num">54.00</dd></div><div class="kv" sid="j-status"><dt>status</dt><dd class="str">"paid"</dd></div></dl></details></div>
